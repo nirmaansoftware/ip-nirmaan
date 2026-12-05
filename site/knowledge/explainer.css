@@ -79,7 +79,7 @@ table.who thead th{font-size:14px;color:var(--soft)}
 .share{font-size:14px;color:var(--soft);margin-top:8px}
 @media(max-width:600px){
   table.who thead{display:none}
-  table.who,table.who tbody,table.who tr,table.who th,table.who td{display:block;width:100%}
+  table.who,table.who caption,table.who tbody,table.who tr,table.who th,table.who td{display:block;width:100%}
   table.who tr{padding:8px 0;border-bottom:1px solid var(--line)}
   table.who th,table.who td{border:0;padding:2px 0}
   table.who td::before{content:attr(data-label) ": ";font-weight:800;color:var(--soft)}
