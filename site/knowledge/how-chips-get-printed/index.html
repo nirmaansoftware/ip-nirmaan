@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How chips get printed · IP Nirmaan Knowledge</title>
+<meta name="description" content="Inside the machine that prints chips: ultraviolet light, a stencil, shrinking lenses and a wafer that is printed one rectangle at a time, explained for curious kids. Part 3.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/how-chips-get-printed/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/how-chips-get-printed/">
+<meta property="og:title" content="How chips get printed">
+<meta property="og:description" content="Inside the machine that prints chips with light, a stencil and shrinking lenses.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/knowledge/explainer-fonts.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+<style>
+/* VOICE everyday learning for a curious kid, part 3 of the wafer story: a closer look at printing
+   IDEA a giant slide projector that works like a rubber stamp: shrink a stencil with light, stamp it across the wafer
+   PICTURE a cutaway of the printing machine (light, stencil, lenses, table) beside a wafer you print field by field
+   COLOUR sunny sand yellow field, cobalt support, molten orange accent for printed spots, violet only for the light
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT title band with machine + wafer under it (stack on phone); then light sizes, line-up game, tricks, India, quiz */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14131c);--ink:light-dark(#1d1a2b,#f3f0e8);--soft:light-dark(#57526a,#b9b4c8);--hero:light-dark(#ffd24a,#2a2412);--tint:light-dark(#fff4cc,#232031);--card:light-dark(#ffffff,#1b1a26);--cob:#2f5bea;--hot:#ff5a1f;--uv:#8b5cf6;--line:light-dark(#ece6d2,#2f2b3d);--metal:light-dark(#4a4f6a,#8a90ad)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:800;max-width:16ch}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:10px}
+h3{font-size:22px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:light-dark(#2347c4,#9fb6ff)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:6px}
+.hero{background:var(--hero)}
+.crumbs{font-size:15px;font-weight:700;margin:0 0 clamp(14px,2vw,22px)}
+.crumbs a{color:inherit}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(18px,3vw,30px)}
+.lead{font-size:19px;max-width:46ch;margin:0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px)}
+.panel{background:var(--card);border-radius:20px;padding:clamp(14px,2vw,22px);display:flex;flex-direction:column}
+.panel h3{font-size:20px}
+.panel .cap{font-size:15px;color:var(--soft);margin:6px 0 0}
+.fig{position:relative}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.mfig{aspect-ratio:1/1}
+.wfig{aspect-ratio:1/1;max-width:440px;width:100%;margin:0 auto}
+.beam{stroke:var(--uv);stroke-width:3;stroke-dasharray:6 10;opacity:.7}
+.motion .beam{animation:fall .9s linear infinite}
+@keyframes fall{to{stroke-dashoffset:-16}}
+.lbl{font:800 18px Nunito,sans-serif;fill:var(--ink)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+button{font:800 16px Nunito,sans-serif;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:12px;min-height:44px;padding:0 18px;cursor:pointer}
+button.go{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.35;cursor:default}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.count{font-weight:800;font-variant-numeric:tabular-nums}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);margin-top:18px}
+.parts .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 17px Nunito,sans-serif;margin-bottom:8px}
+.parts p{font-size:16px}
+.like,.wow{padding:10px 14px;border-radius:12px;font-size:16px}
+.like{background:var(--tint)}
+.wow{background:color-mix(in srgb,var(--cob) 12%,var(--bg))}
+.like b{color:light-dark(#b8400f,#ff9a6b)}
+.wow b{color:light-dark(#2347c4,#9fb6ff)}
+.alt{background:var(--tint)}
+.alt .like{background:var(--bg)}
+.stage{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:18px}
+.lfig{aspect-ratio:2/1;background:var(--bg);border-radius:20px;overflow:hidden}
+.scale{font-size:14px;color:var(--soft);margin-top:8px}
+#ltxt{margin-top:16px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 12px;font-size:16px}
+.facts dt{font-weight:800}
+.facts dd{margin:0}
+.gfig{aspect-ratio:2.4/1;max-width:760px;background:var(--card);border-radius:20px;overflow:hidden}
+input[type=range]{width:100%;max-width:420px;height:44px;accent-color:var(--cob)}
+.verdict{font-weight:800;min-height:1.6em}
+.tricks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.tricks div{background:var(--tint);border-radius:16px;padding:16px 18px}
+.tricks svg{width:64px;height:64px;display:block;margin-bottom:8px}
+.tricks p{font-size:16px;margin:0}
+.india{background:var(--cob);color:#fff}
+.india .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.india a{color:#fff;font-weight:800}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+details{background:var(--tint);border-radius:14px;padding:14px 16px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+details p{margin:8px 0 0}
+.note{font-size:14px;color:var(--soft);margin-top:22px}
+.foot{border-top:2px solid var(--line);font-size:14px;color:var(--soft)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot a{color:inherit}
+@media(max-width:900px){.parts,.tricks{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.duo,.stage,.india .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.parts,.tricks{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">IP Nirmaan</a> / <a href="/knowledge/">Knowledge</a> / Part 3</nav>
+<div class="top">
+<h1>How chips get printed</h1>
+<p class="lead">Chip patterns are smaller than a virus, and they are printed with light. Here is the machine that does it, and how it stamps a whole wafer, one rectangle at a time.</p>
+</div>
+<div class="duo">
+<div class="panel">
+<h3>The printing machine, cut open</h3>
+<div class="fig mfig"><svg id="machine" viewBox="0 0 420 420" role="img" aria-label="Cutaway of the printing machine: ultraviolet light at the top shines through the stencil, a tower of shrinking lenses makes the picture smaller, and it lands on the wafer on a moving table"></svg></div>
+</div>
+<div class="panel">
+<h3>Print a whole wafer</h3>
+<div class="fig wfig"><svg id="wafer" viewBox="0 0 320 320" role="img" aria-label="A wafer divided into rectangles called fields. Fields turn orange as they are printed."></svg></div>
+<div class="row"><button class="go" id="print" type="button">Print the wafer</button><button id="reset" type="button">Start again</button><span><span class="count" id="done">0</span> of <span class="count" id="total">0</span> fields printed</span></div>
+<p class="cap">Each rectangle is one <b>field</b>, about the size of a postage stamp (26&nbsp;×&nbsp;33&nbsp;mm). The light prints one field, the table moves the wafer, and the next field is printed, back and forth in rows.</p>
+</div>
+</div>
+</div>
+</header>
+
+<main>
+<section class="band" id="inside">
+<div class="wrap">
+<h2>Four parts, top to bottom</h2>
+<p>The numbers match the drawing above. Every chip factory uses machines built like this, from older chips to the newest ones.</p>
+<div class="parts">
+<div><span class="n">1</span><h3>The light</h3><p>It starts with <b>ultraviolet</b> light, a colour our eyes can't see. It has more energy than the light from a bulb, and that energy is what changes the light-sensitive goo on the wafer.</p><p class="like"><b>It's like</b> the bulb inside a projector.</p></div>
+<div><span class="n">2</span><h3>The stencil</h3><p>The stencil, called a <b>mask</b>, is a plate of very pure glass with the chip's pattern drawn on it in a thin layer of chrome metal. Light only gets through the clear parts. A see-through cover keeps dust off it.</p><p class="wow"><b>Wow:</b> the pattern on the stencil is 4 times bigger than it will be on the wafer.</p></div>
+<div><span class="n">3</span><h3>The shrinking lenses</h3><p>A tall tower of polished lenses squeezes the picture down to a quarter of its size and focuses it sharply on the wafer, all the way across.</p><p class="like"><b>It's like</b> a magnifying glass used backwards: it makes things smaller instead of bigger.</p></div>
+<div><span class="n">4</span><h3>The moving table</h3><p>The wafer lies on a table that slides it under the light. After each field it zips to the next spot and stops dead still, in exactly the right place, again and again.</p><p class="wow"><b>Wow:</b> a busy machine can print more than 200 wafers an hour.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="light">
+<div class="wrap">
+<h2>Thinner light draws thinner lines</h2>
+<p>Light travels as a wave. The shorter the wave, the finer the lines it can draw, like swapping a fat marker for a sharp pencil. So chip makers keep finding light with shorter and shorter waves.</p>
+<div class="stage">
+<div>
+<div class="fig lfig"><svg id="lsvg" role="img" aria-label="The light's wave and the thinnest lines it can print, inside a box 700 nanometres wide"></svg></div>
+<p class="scale">The whole box is 700 nanometres wide, about one hundredth of the width of a hair. Top: one light wave. Bottom: the thinnest lines it can print in one pass.</p>
+</div>
+<div>
+<div class="row" id="lights" role="group" aria-label="Choose a light"></div>
+<div id="ltxt" aria-live="polite"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="lineup">
+<div class="wrap">
+<h2>Line up every layer</h2>
+<p>A chip is printed in dozens of layers, one on top of the other, and each new layer has to land exactly on the one below. Try it: slide the new layer of wires until each wire sits on its dot.</p>
+<div class="fig gfig"><svg id="gsvg" viewBox="0 0 600 250" role="img" aria-label="Three orange dots from the layer below and three copper wires from the new layer, which slide left and right"></svg></div>
+<p class="scale">Top: the new layer of copper wires. Bottom: the layer below, with the orange dots the wires must touch.</p>
+<div class="row"><label for="nudge"><b>Slide the new layer</b></label></div>
+<input id="nudge" type="range" min="-60" max="60" step="1" value="38">
+<p class="verdict" id="verdict" aria-live="polite"></p>
+<p class="wow"><b>Wow:</b> real machines line up every layer by themselves to within a few nanometres, using tiny marks printed on the wafer. A hair is about 80,000 nanometres wide.</p>
+</div>
+</section>
+
+<section class="band alt" id="tricks">
+<div class="wrap">
+<h2>Clever tricks</h2>
+<p>Making lines this small takes more than short light. Here are four tricks every chip factory uses.</p>
+<div class="tricks">
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6Q48 28 48 40a16 16 0 0 1-32 0Q16 28 32 6z" fill="#5fb7ff"/><path d="M24 40a8 8 0 0 0 8 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3>A drop of water</h3><p>Deep ultraviolet machines put a thin layer of very pure water between the last lens and the wafer. Light bends in water, and that lets it draw even finer lines.</p></div>
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#2f5bea"><rect x="8" y="10" width="6" height="44" rx="2"/><rect x="30" y="10" width="6" height="44" rx="2"/></g><g fill="#ff5a1f"><rect x="19" y="10" width="6" height="44" rx="2"/><rect x="41" y="10" width="6" height="44" rx="2"/></g><rect x="52" y="10" width="6" height="44" rx="2" fill="#2f5bea"/></svg><h3>Print twice</h3><p>When lines are too close together for one pass, the machine prints every other line first, then the lines in between. Some layers are printed three or four times.</p></div>
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="16" fill="#ffd34a"/><rect x="25" y="42" width="14" height="12" rx="3" fill="#7f90a8"/><path d="M26 26l4 6 4-10 4 4" stroke="#b8860b" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg><h3>Yellow rooms</h3><p>The rooms where wafers are printed use yellow light. Blue and ultraviolet light would change the goo before the machine is ready to print.</p></div>
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#4a4f6a" stroke-width="2"><rect x="8" y="22" width="34" height="34" rx="3" fill="#cdd9ff"/><rect x="15" y="15" width="34" height="34" rx="3" fill="#e6ecff"/><rect x="22" y="8" width="34" height="34" rx="3" fill="#fff"/></g><path d="M29 18h20M29 25h12M29 32h16" stroke="#2f5bea" stroke-width="3" stroke-linecap="round"/></svg><h3>Lots of stencils</h3><p>Every layer needs its own stencil. A modern chip often needs more than 60 different stencils, each one used in the right order.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band india" id="india">
+<div class="wrap">
+<div>
+<h2>What this means for India</h2>
+<p>India's first big chip factory, being built in Dholera, Gujarat, plans to start with chips of 28 nanometres and bigger. Those are printed with deep ultraviolet light and its water-drop trick, not extreme ultraviolet.</p>
+</div>
+<div>
+<p>These chips go into cars, TVs, washing machines, and the power and radio parts of phones, so they are needed in huge numbers. The newest phone and computer brains need extreme ultraviolet, and only one company in the world, ASML in the Netherlands, makes those machines.</p>
+<p><a href="/knowledge/india-sand-to-chips/">See the map of India's sand and chip factories in part 2</a></p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Quick quiz</h2>
+<div class="quiz">
+<details><summary>Why is the stencil bigger than the chip?</summary><p>It is 4 times bigger, and lenses shrink the picture. A bigger stencil is easier to make perfectly, and small mistakes on it shrink too.</p></details>
+<details><summary>Why do chip makers want shorter light waves?</summary><p>Shorter waves can draw thinner lines, and thinner lines mean more tiny switches fit on one chip.</p></details>
+<details><summary>Why is the wafer printed one field at a time?</summary><p>The lenses can only make a sharp picture over one small rectangle, so the table moves the wafer and the machine prints field after field.</p></details>
+</div>
+<p class="note">Numbers are typical for today's machines and 300 mm wafers; each factory and machine is a little different. Factory plans are as of late 2026.</p>
+</div>
+</section>
+</main>
+
+<footer class="band foot">
+<div class="wrap">
+<a href="/knowledge/sand-to-wafer/">Part 1: sand to wafer</a>
+<a href="/knowledge/india-sand-to-chips/">Part 2: India to chips</a>
+<a href="/knowledge/">More from IP Nirmaan Knowledge</a>
+<a href="https://www.nirmaan.online/privacy.html">Privacy</a>
+<a href="https://www.nirmaan.online/terms.html">Terms</a>
+<span>© 2026 Nirmaan</span>
+</div>
+</footer>
+
+<script src="/knowledge/how-chips-get-printed/printing.js"></script>
+</body>
+</html>

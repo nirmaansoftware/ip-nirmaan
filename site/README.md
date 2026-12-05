@@ -29,6 +29,7 @@ except the theme bootstrap every page shares (so the CSP needs no new hash).
 |---|---|
 | `/knowledge/sand-to-wafer/` | Part 1, "Sand to Silicon Wafer" |
 | `/knowledge/india-sand-to-chips/` | Part 2, "India Sand to Chips" |
+| `/knowledge/how-chips-get-printed/` | Part 3, written for this site (also published as a Claude artifact to preview) |
 
 To add one: put it in `knowledge/<slug>/index.html` with its script beside it,
 add a card to `knowledge/index.html` and a URL to `sitemap.xml`. The tests
