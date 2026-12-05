@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How plain sand becomes a shiny silicon wafer · IP Nirmaan Knowledge</title>
-<meta name="description" content="The trip from beach sand to a mirror-smooth silicon wafer, in 8 stops, explained for curious kids. Part 1 of 2.">
+<meta name="description" content="The trip from beach sand to a mirror-smooth silicon wafer, in 8 stops, explained for curious kids, with a deeper layer for engineers.">
 <link rel="canonical" href="https://ip.nirmaan.online/knowledge/sand-to-wafer/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="IP Nirmaan">
 <meta property="og:url" content="https://ip.nirmaan.online/knowledge/sand-to-wafer/">
 <meta property="og:title" content="How plain sand becomes a shiny silicon wafer">
-<meta property="og:description" content="The trip from beach sand to a mirror-smooth silicon wafer, in 8 stops, explained for curious kids.">
+<meta property="og:description" content="The trip from beach sand to a mirror-smooth silicon wafer, in 8 stops, explained for curious kids, with a deeper layer for engineers.">
 <meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
 <meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
 <meta name="color-scheme" content="light dark">
@@ -19,6 +19,7 @@
 <link rel="preload" href="/assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/knowledge/explainer-fonts.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
   <script>
     (function () {
       var root = document.documentElement;
@@ -54,7 +55,7 @@ h3{font-size:22px;font-weight:700}
 .hero{background:var(--hero)}
 .crumbs{font-size:15px;font-weight:700;margin:0 0 clamp(14px,2vw,22px)}
 .crumbs a{color:inherit}
-.crumbs a:focus-visible,.foot a:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:4px}
+.crumbs a:focus-visible,.foot a:focus-visible,.sources a:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:4px}
 .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(18px,3vw,34px)}
 .lead{font-size:19px;max-width:44ch;margin:0}
 .belt{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));row-gap:22px}
@@ -86,7 +87,7 @@ h3{font-size:22px;font-weight:700}
 .atoms figure{margin:0;text-align:center;font-size:14px;color:var(--soft)}
 .atoms svg{display:block;width:150px;height:100px;border-radius:10px;background:var(--tint);margin-bottom:4px}
 .next{background:var(--cob);color:#fff}
-.next .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,380px);gap:clamp(24px,5vw,64px);align-items:center}
+.band.next .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,380px);gap:clamp(24px,5vw,64px);align-items:center}
 .next p{font-size:18px;max-width:56ch}
 .chipfig{aspect-ratio:1/1;position:relative}
 .chipfig svg{position:absolute;inset:0;width:100%;height:100%}
@@ -96,11 +97,13 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 summary:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:6px}
 details p{margin:8px 0 0}
 .note{font-size:14px;color:var(--soft);margin-top:22px}
+.alt{background:var(--tint)}
+.sources a{color:light-dark(#2347c4,#9fb6ff)}
 .foot{border-top:2px solid var(--line);font-size:14px;color:var(--soft)}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}
 .foot a{color:inherit}
 @media(max-width:900px){.belt{grid-template-columns:repeat(4,minmax(0,1fr))}.st:nth-child(4) .pic::after{right:8%;border-radius:0 6px 6px 0}.st:nth-child(5) .pic::after{left:8%;border-radius:6px 0 0 6px}.quiz{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.belt{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(odd) .pic::after{left:8%;border-radius:6px 0 0 6px}.st:nth-child(even) .pic::after{right:8%;border-radius:0 6px 6px 0}.step,.next .wrap{grid-template-columns:minmax(0,1fr)}.art{width:min(240px,70%)}.chipfig{width:min(280px,80%)}}
+@media(max-width:600px){.belt{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(odd) .pic::after{left:8%;border-radius:6px 0 0 6px}.st:nth-child(even) .pic::after{right:8%;border-radius:0 6px 6px 0}.step,.band.next .wrap{grid-template-columns:minmax(0,1fr)}.art{width:min(240px,70%)}.chipfig{width:min(280px,80%)}}
 @media(prefers-reduced-motion:reduce){.pic::after{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -201,7 +204,7 @@ details p{margin:8px 0 0}
 
 <header class="band hero">
 <div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">IP Nirmaan</a> / <a href="/knowledge/">Knowledge</a> / Part 1</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">IP Nirmaan</a> / <a href="/knowledge/">Knowledge</a> / <a href="/knowledge/making-chips/">Making chips</a> / Part 1</nav>
 <div class="top">
 <h1>How plain sand becomes a shiny silicon wafer</h1>
 <p class="lead">Every chip in your phone is printed on a thin, shiny disc called a wafer. Here is its trip from the beach to the chip factory, in 8 stops. Tap a stop to jump to it.</p>
@@ -238,6 +241,15 @@ details p{margin:8px 0 0}
 <p>The quartz goes into a giant electric furnace together with <b>carbon</b> (things like coal and wood chips). At about 2,000 °C, hotter than lava, the carbon grabs the oxygen and leaves as a gas. What's left at the bottom is silicon that is about 99% pure.</p>
 <p class="like"><b>It's like</b> a new friend (carbon) taking oxygen's hand, so silicon is finally left on its own.</p>
 <p class="wow"><b>Wow:</b> 99% sounds very clean, but for chips it is still much too dirty. Keep going!</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: the furnace chemistry</summary>
+<p>This step is carbothermal reduction in a submerged electric arc furnace. The charge is quartz or quartzite mixed with carbon materials such as coal, coke, charcoal and wood chips. Several reactions run at the same time; the overall result is below. The quartz goes in as lumps, typically 5 to 100 mm: fine, powdery sand cannot be used, and wood chips keep the charge porous so the gas can pass evenly through it.</p>
+<dl class="facts">
+<dt>Overall reaction</dt><dd>SiO<sub>2</sub> + 2C → Si + 2CO</dd>
+<dt>Temperature</dt><dd>about 1,500 to 2,000 °C</dd>
+<dt>Product</dt><dd>metallurgical-grade silicon, about 98 to 99% silicon, refined in a ladle while molten</dd>
+</dl>
+</details>
 </div>
 </section>
 
@@ -248,6 +260,26 @@ details p{margin:8px 0 0}
 <p>The silicon is turned into a liquid that boils very easily. Boiling it and catching the vapour leaves the dirt behind, the same trick people use to make clean water. The clean vapour then flows over hot, thin silicon rods inside a big bell-shaped tank. Pure silicon settles onto the rods, and they grow fatter and fatter.</p>
 <p class="like"><b>It's like</b> frost slowly growing on a window, one tiny bit at a time.</p>
 <p class="wow"><b>Wow:</b> now it's about 99.999999999% pure. In a crowd of 100 billion silicon atoms, only about one is a stranger.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: trichlorosilane and the Siemens process</summary>
+<p>Ground metallurgical-grade silicon reacts with hydrogen chloride in a fluidized-bed reactor to make trichlorosilane (SiHCl<sub>3</sub>), a liquid that boils at about 32 °C. Distillation separates it from by-products such as silicon tetrachloride and removes most of the impurities that came with the silicon.</p>
+<p>In the Siemens process, the purified trichlorosilane and hydrogen flow into a closed bell-jar reactor over thin silicon rods heated by an electric current. Silicon deposits on the rods (a form of chemical vapour deposition) and the hydrogen chloride released is fed back into the process. The thick rods that come out are polysilicon: made of many small crystals, but extremely pure.</p>
+<dl class="facts">
+<dt>Trichlorosilane</dt><dd>Si + 3HCl → SiHCl<sub>3</sub> + H<sub>2</sub>, at about 300 to 350 °C</dd>
+<dt>Deposition</dt><dd>SiHCl<sub>3</sub> + H<sub>2</sub> → Si + 3HCl, on rods at about 1,100 °C</dd>
+<dt>Purity</dt><dd>stated by makers as 11 nines (99.999999999%) to 12 nines (99.9999999999%), with key impurities measured in parts per trillion</dd>
+</dl>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: polysilicon for chips. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hemlock Semiconductor</th><td data-label="Based in">United States</td><td data-label="What they make here">Hyper-pure polysilicon, made in Hemlock, Michigan; a supplier since 1961.</td></tr>
+<tr><th scope="row">OCI</th><td data-label="Based in">South Korea</td><td data-label="What they make here">High-purity polysilicon for semiconductor wafers.</td></tr>
+<tr><th scope="row">Tokuyama</th><td data-label="Based in">Japan</td><td data-label="What they make here">High-purity polycrystalline silicon, the raw material for semiconductor wafers.</td></tr>
+<tr><th scope="row">Wacker Chemie</th><td data-label="Based in">Germany</td><td data-label="What they make here">Hyperpure polysilicon, made at Burghausen and Nünchritz (Germany) and Charleston, Tennessee (US).</td></tr>
+</tbody>
+</table>
+</details>
 </div>
 </section>
 
@@ -262,6 +294,15 @@ details p{margin:8px 0 0}
 </div>
 <p class="like"><b>It's like</b> making rock candy on a string: the crystal grows on whatever you dip in.</p>
 <p class="wow"><b>Wow:</b> growing one crystal takes a day or more, and every atom in it lines up the same way, like a giant Lego build with no mistakes.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: the Czochralski method</summary>
+<p>Polysilicon chunks are melted in a high-purity quartz crucible, usually under an inert gas such as argon. Dopant atoms, for example boron or phosphorus, are added to the melt in precise amounts; they set the wafer's electrical resistance. A precisely oriented seed crystal on a rod is dipped into the melt, then slowly pulled up while it rotates, and the growing crystal copies the seed's atomic orientation.</p>
+<dl class="facts">
+<dt>Melt</dt><dd>about 1,420 °C (silicon melts at 1,414 °C)</dd>
+<dt>Crucible</dt><dd>high-purity quartz</dd>
+<dt>Ingot</dt><dd>up to about 2 metres long, weighing several hundred kilograms</dd>
+</dl>
+</details>
 </div>
 </section>
 
@@ -292,6 +333,15 @@ details p{margin:8px 0 0}
 <p>The saw leaves scratches. So the edges are rounded so they don't chip, both sides are ground flat, a chemical bath washes away the damaged top layer, and finally a spinning pad with a special polishing liquid rubs it until it shines like a mirror.</p>
 <p class="like"><b>It's like</b> sanding a piece of wood, then finishing with something softer than the softest cloth.</p>
 <p class="wow"><b>Wow:</b> if a wafer were as big as a football field, its biggest bump would be thinner than a sheet of paper.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: slicing, lapping, etching, polishing</summary>
+<p>Steps 5 to 7 turn the ingot into wafers. The ingot is ground to an even diameter and sliced with a wire saw, today usually diamond wire. Lapping with an alumina abrasive brings each slice to its target thickness and makes the two faces parallel. Chemical etching then removes the layer damaged by the machining. Finally, chemical-mechanical polishing with colloidal silica leaves a flat, mirror surface, and the wafer is cleaned and inspected.</p>
+<dl class="facts">
+<dt>Slices</dt><dd>around 1 mm thick after sawing</dd>
+<dt>Finished 300 mm wafer</dt><dd>typically about 775 µm thick</dd>
+<dt>Orientation mark</dt><dd>wafers of 200 mm and larger carry a single small notch</dd>
+</dl>
+</details>
 </div>
 </section>
 
@@ -302,21 +352,37 @@ details p{margin:8px 0 0}
 <p>All this happens in a <b>clean room</b>, much cleaner than a hospital. Workers wear "bunny suits" so not even a hair or skin flake lands on a wafer. Lasers scan every wafer for the tiniest speck. The good ones are packed into sealed boxes and sent off to the chip factory.</p>
 <p class="like"><b>It's like</b> wrapping a precious present so not one speck of dust can sneak in.</p>
 <p class="wow"><b>Wow:</b> a single speck of dust is bigger than the tiny wires on a modern chip, so one speck can ruin a chip.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: who makes the wafers</summary>
+<p>Wafer makers buy polysilicon, grow the crystals and finish the wafers, then ship them to chip factories. The companies below describe this work on their own pages.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: silicon wafers. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">GlobalWafers</th><td data-label="Based in">Taiwan</td><td data-label="What they make here">Silicon wafers from 3 to 12 inches across, including polished, epitaxial and SOI wafers.</td></tr>
+<tr><th scope="row">Shin-Etsu Chemical</th><td data-label="Based in">Japan</td><td data-label="What they make here">Semiconductor silicon wafers, made by its group company Shin-Etsu Handotai.</td></tr>
+<tr><th scope="row">Siltronic</th><td data-label="Based in">Germany</td><td data-label="What they make here">Silicon wafers, including 300 mm wafers, made in Asia, Europe and the US.</td></tr>
+<tr><th scope="row">SK siltron</th><td data-label="Based in">South Korea</td><td data-label="What they make here">Silicon wafers and silicon ingots.</td></tr>
+<tr><th scope="row">SUMCO</th><td data-label="Based in">Japan</td><td data-label="What they make here">Silicon wafers for the semiconductor industry.</td></tr>
+</tbody>
+</table>
+</details>
 </div>
 </section>
 
 </div></main>
 
-<section class="band next">
+<nav class="band next" aria-label="Keep reading">
 <div class="wrap">
 <div>
 <h2>And then the chips get printed</h2>
 <p>At the chip factory, light shines through a stencil to print super-tiny patterns onto the wafer, a bit like a projector drawing a picture. They coat, print, carve and add new layers, over and over, hundreds of times. At the end, the wafer is cut into little squares. Each square is a chip, and one wafer can hold hundreds of them.</p>
 <p><a href="/knowledge/india-sand-to-chips/" style="color:#fff;font-weight:800">Part 2: where India finds the sand, and how chips get printed</a></p>
+<p><a href="/knowledge/making-chips/" style="color:#fff;font-weight:800">Back to Making chips</a></p>
 </div>
 <div class="chipfig"><svg id="chips" viewBox="0 0 300 300" aria-hidden="true"></svg></div>
 </div>
-</section>
+</nav>
 
 <section class="band">
 <div class="wrap">
@@ -330,15 +396,47 @@ details p{margin:8px 0 0}
 </div>
 </section>
 
+<section class="band alt sources" id="sources"><div class="wrap">
+<h2>Sources and dates</h2>
+<ol>
+<li><a href="https://magazine.elkem.com/material-science-insights/from-quartz-to-silicon-to-silicones/">From quartz to silicon to silicones</a>, Elkem Magazine, 20 December 2023. Read on 6 December 2026.</li>
+<li><a href="https://www.elkem.com/products/silicon/silicon-metalloid/">Silicon metalloid</a>, Elkem, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Silicon">Silicon</a>, Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.wacker.com/cms/en-us/products/insights/pure-purer-wacker-poly.html">Pure, Purer, WACKER Poly</a>, Wacker Chemie, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Trichlorosilane">Trichlorosilane</a>, Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://de.wikipedia.org/wiki/Siemens-Verfahren">Siemens-Verfahren (in German)</a>, Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Polycrystalline_silicon">Polycrystalline silicon</a>, Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.tokuyama.co.jp/eng/products/electronic_materials/polysilicon.html/">High-purity Polycrystalline Silicon</a>, Tokuyama, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Czochralski_method">Czochralski method</a>, Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.sumcosi.com/english/products/process/">Manufacturing process</a>, SUMCO, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Wafer_(electronics)">Wafer (electronics)</a>, Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.hscpoly.com/about/">About HSC</a>, Hemlock Semiconductor, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.oci.co.kr/en/products/semiconductor/polysilicon">Polysilicon</a>, OCI, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.tokuyama.co.jp/eng/company/pdf/Tokuyama_Pamphlet.pdf">Tokuyama Corporation (company pamphlet)</a>, Tokuyama, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.wacker.com/cms/en-us/about-wacker/profile-and-organization/wacker-polysilicon.html">The Polysilicon division</a>, Wacker Chemie, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.wacker.com/cms/en-us/about-wacker/profile-and-organization/overview.html">Profile and organization</a>, Wacker Chemie, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.wacker.com/cms/en-us/press-and-media/press/press-releases/2025/press-releases-detail-2025-257922.html">WACKER commissions new production line for semiconductor-grade polysilicon at Burghausen site</a>, Wacker Chemie, 17 July 2025. Read on 6 December 2026.</li>
+<li><a href="https://www.sas-globalwafers.com/wp-content/uploads/2025/06/GWC-Company-Profile-EN202506.pdf">Company profile</a>, GlobalWafers, June 2025. Read on 6 December 2026.</li>
+<li><a href="https://www.shinetsu.co.jp/en/company/profile/">Company Profile</a>, Shin-Etsu Chemical, data as of 31 March 2026. Read on 6 December 2026.</li>
+<li><a href="https://www.shinetsu.co.jp/en/company/network/plant/">Plants</a>, Shin-Etsu Chemical, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.shinetsu.co.jp/en/company/network/domestic/">Shin-Etsu Group (Japan)</a>, Shin-Etsu Chemical, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.siltronic.com/fileadmin/investorrelations/2026/Q2/20260730_Press_release_Wafer_demand_supports_2026_sales_outlook.pdf">Wafer demand supports 2026 sales outlook</a>, Siltronic, 30 July 2026. Read on 6 December 2026.</li>
+<li><a href="https://www.sksiltron.com/en/company/summary.do">Company</a>, SK siltron, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.sumcosi.com/english/corporate/profile.html">Corporate Data</a>, SUMCO, data as of 31 December 2025. Read on 6 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 6 December 2026. Facts change; each figure says when it was true.</p>
+<p class="names">Company names belong to their owners. IP Nirmaan is not affiliated with any company named here, and naming one is not an endorsement.</p>
+</div></section>
+
 <footer class="band foot">
 <div class="wrap">
-<a href="/knowledge/">More from IP Nirmaan Knowledge</a>
+<nav class="topics" aria-label="Knowledge topics"><a href="/knowledge/making-chips/">Making chips</a> <a href="/knowledge/chip-ip/">Chip IP</a></nav>
 <a href="https://www.nirmaan.online/privacy.html">Privacy</a>
 <a href="https://www.nirmaan.online/terms.html">Terms</a>
 <span>© 2026 Nirmaan</span>
 </div>
 </footer>
 
-<script src="/knowledge/sand-to-wafer/wafer.js"></script>
+<script src="/knowledge/sand-to-wafer/wafer.js" defer></script>
 </body>
 </html>

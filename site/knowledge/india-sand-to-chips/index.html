@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where India finds the sand, and how chips get printed · IP Nirmaan Knowledge</title>
-<meta name="description" content="A map of where India finds quartz, coal and chip factories, then a step-by-step look at how a chip is printed on a wafer, explained for curious kids. Part 2 of 2.">
+<meta name="description" content="A map of where India finds quartz, coal and chip factories, then a step-by-step look at how a chip is printed on a wafer, explained for curious kids, with a deeper layer for engineers. Part 2.">
 <link rel="canonical" href="https://ip.nirmaan.online/knowledge/india-sand-to-chips/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="IP Nirmaan">
@@ -19,6 +19,7 @@
 <link rel="preload" href="/assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/knowledge/explainer-fonts.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
   <script>
     (function () {
       var root = document.documentElement;
@@ -55,7 +56,7 @@ a{color:light-dark(#2347c4,#9fb6ff)}
 .hero{background:var(--hero)}
 .crumbs{flex-basis:100%;font-size:15px;font-weight:700;margin:0 0 clamp(2px,1vw,10px)}
 .crumbs a{color:inherit}
-.crumbs a:focus-visible,.foot a:focus-visible,.back:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:4px}
+.crumbs a:focus-visible,.foot a:focus-visible,.back:focus-visible,.sources a:focus-visible,.deeper a:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:4px}
 .hero .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px}
 .lead{font-size:19px;max-width:46ch;margin:0}
 .back{display:inline-block;margin-top:10px;font-weight:700;color:inherit}
@@ -108,6 +109,7 @@ button:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
 .foot{border-top:2px solid var(--line);font-size:14px;color:var(--soft)}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}
 .foot a{color:inherit}
+.print details.deeper{background:var(--bg)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:900px){.trip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.mapgrid,.stage{grid-template-columns:minmax(0,1fr)}.after{grid-template-columns:minmax(0,1fr)}.after>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}}
@@ -119,7 +121,7 @@ button:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
 
 <header class="band hero">
 <div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">IP Nirmaan</a> / <a href="/knowledge/">Knowledge</a> / Part 2</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">IP Nirmaan</a> / <a href="/knowledge/">Knowledge</a> / <a href="/knowledge/making-chips/">Making chips</a> / Part 2</nav>
 <div>
 <h1>Where India finds the sand, and how chips get printed</h1>
 <a class="back" href="/knowledge/sand-to-wafer/">Part 1: how sand becomes a wafer</a>
@@ -128,6 +130,7 @@ button:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
 </div>
 </header>
 
+<main>
 <section class="band" id="map">
 <div class="wrap">
 <h2>India has lots of the sand, but not the super-clean step yet</h2>
@@ -144,6 +147,22 @@ button:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
 <div><span class="tag">Starting</span><b>Printing chips</b><span>Big new chip factories are being built in Gujarat and Assam.</span></div>
 </div>
 <p class="note">Pins are examples, not a full list. Factory status is as of late 2026.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: who prints chips for other companies</summary>
+<p>A foundry manufactures chips that other companies design. Pin 13, Tata Electronics' fab at Dholera, is still being made ready for production as of December 2026.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: foundries. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">GlobalFoundries</th><td data-label="Based in">United States</td><td data-label="What they make here">Chips for other companies; its global headquarters is its fab site in Malta, New York.</td></tr>
+<tr><th scope="row">Samsung</th><td data-label="Based in">South Korea</td><td data-label="What they make here">Chips for customers at fabs in Giheung, Hwaseong and Pyeongtaek (South Korea) and Austin and Taylor (Texas).</td></tr>
+<tr><th scope="row">SMIC</th><td data-label="Based in">China</td><td data-label="What they make here">Foundry services; headquartered in Shanghai.</td></tr>
+<tr><th scope="row">Tata Electronics</th><td data-label="Based in">India</td><td data-label="What they make here">A foundry fab at Dholera, Gujarat, being readied for production.</td></tr>
+<tr><th scope="row">TSMC</th><td data-label="Based in">Taiwan</td><td data-label="What they make here">Only its customers' chips (the pure-play model it pioneered); founded in 1987, headquarters in Hsinchu.</td></tr>
+</tbody>
+</table>
+<p class="share" data-asof="2026-06">TrendForce estimated TSMC's share of foundry revenue at about 72.5% in the second quarter of 2026. <a href="https://www.trendforce.com/presscenter/news/20260909-13225.html">TrendForce, 2Q26 foundry revenue press release, 9 September 2026</a></p>
+</details>
 </div>
 </section>
 
@@ -162,6 +181,17 @@ button:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
 <div class="nav"><button id="prev" type="button">Back</button><button id="next" type="button">Next</button></div>
 </div>
 </div>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: the chemistry of each step</summary>
+<p>The steps above are one simplified loop. Here is the chemistry behind them. The resist and developer chemistry is in part 3's Go deeper layer.</p>
+<dl class="facts">
+<dt>Oxidation</dt><dd>Dry: Si + O<sub>2</sub> → SiO<sub>2</sub>. Wet: Si + 2H<sub>2</sub>O → SiO<sub>2</sub> + 2H<sub>2</sub>. Usually at about 800 to 1,200 °C. Wet oxidation grows faster, so it is used for thick oxides; dry oxidation gives higher-quality oxide.</dd>
+<dt>Plasma etch</dt><dd>The plasma's source gas is usually small molecules rich in fluorine or chlorine. Fluorine gases such as CF<sub>4</sub>, SF<sub>6</sub> and NF<sub>3</sub> etch silicon and silicon dioxide, and CHF<sub>3</sub> etches silicon dioxide and silicon nitride; chlorine gases such as Cl<sub>2</sub> and BCl<sub>3</sub> etch aluminium. Plasma etching can be anisotropic: it cuts down faster than sideways, which gives steep walls.</dd>
+<dt>Doping</dt><dd>Ion implantation fires dopant ions into the silicon at energies from about 1 keV to 3 MeV. Boron makes p-type silicon (an acceptor); phosphorus and arsenic make n-type silicon (donors). An anneal afterwards restores the crystal and activates the dopants.</dd>
+<dt>Copper wires</dt><dd>Copper cannot be plasma etched in production, so it is laid in by the damascene method: trenches etched in the insulator are lined with a barrier (Ta, TaN, SiN or SiC) and a thin copper seed layer, then filled by electroplating, often from a bath of CuSO<sub>4</sub>·5H<sub>2</sub>O and sulfuric acid (Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu). Dual damascene fills a trench and the via under it at once. IBM, with Motorola, introduced copper wiring in 1997.</dd>
+<dt>CMP</dt><dd>Chemical-mechanical polishing then removes the extra copper. A corrosive slurry carrying abrasive particles, such as cerium dioxide, works against a porous polymer pad (pores about 30 to 50 μm): the chemistry attacks the surface while the abrasive wipes it flat.</dd>
+</dl>
+</details>
 </div>
 </section>
 
@@ -184,13 +214,61 @@ button:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
 </div>
 </div>
 <p class="note">Steps are simplified. Real chips also use other materials, and the most advanced factories use EUV light.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: who tests and packs chips</summary>
+<p>Many chips are packed and tested by outside firms called OSATs (outsourced semiconductor assembly and test). As of November 2026, the India Semiconductor Mission lists assembly and test plants in Sanand, Gujarat, that are in commercial production: Micron's (since February 2026), Kaynes Semicon's (since March 2026) and CG Semi's.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: packaging and test. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">Amkor</th><td data-label="Based in">United States</td><td data-label="What they make here">Outsourced semiconductor assembly and test (OSAT), headquartered in the United States.</td></tr>
+<tr><th scope="row">CG Semi</th><td data-label="Based in">India</td><td data-label="What they make here">Packaging and test in Sanand, Gujarat; a second facility is due in 2027.</td></tr>
+<tr><th scope="row">JCET</th><td data-label="Based in">China</td><td data-label="What they make here">Assembly services for chip packages and test for mixed-signal, RF, analog and digital chips.</td></tr>
+<tr><th scope="row">Kaynes Semicon</th><td data-label="Based in">India</td><td data-label="What they make here">Assembly, packaging and test in Sanand, Gujarat, built in phases.</td></tr>
+</tbody>
+</table>
+</details>
 <p><a href="/knowledge/how-chips-get-printed/"><b>Part 3: a closer look at how chips get printed</b></a></p>
 </div>
 </section>
 
+<section class="band alt sources" id="sources"><div class="wrap">
+<h2>Sources and dates</h2>
+<p>For the Go deeper layers. Wikipedia is used only for textbook chemistry.</p>
+<ol>
+<li><a href="https://en.wikipedia.org/wiki/Thermal_oxidation">Thermal oxidation</a>, Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Etching_(microfabrication)">Etching (microfabrication)</a>, Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Ion_implantation">Ion implantation</a>, Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Doping_(semiconductor)">Doping (semiconductor)</a>, Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Copper_interconnects">Copper interconnects</a>, Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Copper(II)_sulfate">Copper(II) sulfate</a>, Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Chemical-mechanical_polishing">Chemical-mechanical polishing</a>, Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.trendforce.com/presscenter/news/20260909-13225.html">Global foundry revenue in 2Q26 (press release)</a>, TrendForce, 9 September 2026. Read on 6 December 2026.</li>
+<li><a href="https://www.tsmc.com/english/aboutTSMC/company_profile">Company profile</a>, TSMC, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.tsmc.com/english/aboutTSMC/TSMC_Fabs">TSMC fabs</a>, TSMC, undated. Read on 6 December 2026.</li>
+<li><a href="https://semiconductor.samsung.com/foundry/manufacturing/manufacturing-sites">Manufacturing sites</a>, Samsung Foundry, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.smics.com/en/site/about_summary">About SMIC</a>, SMIC, undated. Read on 6 December 2026.</li>
+<li><a href="https://gf.com/manufacturing/malta/">Malta, New York manufacturing</a>, GlobalFoundries, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.tataelectronics.com/">Tata Electronics home page (semiconductor foundry; Dholera fab news)</a>, Tata Electronics, undated. Read on 6 December 2026.</li>
+<li><a href="https://ism.gov.in/">India Semiconductor Mission home page (project updates)</a>, India Semiconductor Mission, MeitY, updated 2 December 2026. Read on 6 December 2026.</li>
+<li><a href="https://amkor.com/blog/amkor-signs-pmt-with-u-s-dept-of-commerce-for-arizona-advanced-packaging-and-test-facility/">Amkor signs PMT with U.S. Dept. of Commerce for Arizona advanced packaging and test facility</a>, Amkor, 26 July 2024. Read on 6 December 2026.</li>
+<li><a href="https://www.cgsemi.com/">CG Semi home page</a>, CG Semi, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.jcetglobal.com/en/">JCET home page</a>, JCET, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.kaynessemicon.com/">Kaynes Semicon home page</a>, Kaynes Semicon, undated. Read on 6 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 6 December 2026. Facts change; each figure says when it was true.</p>
+<p class="names">Company names belong to their owners. IP Nirmaan is not affiliated with any company named here, and naming one is not an endorsement.</p>
+</div></section>
+
+<nav class="band next" aria-label="Keep reading"><div class="wrap">
+<a href="/knowledge/how-chips-get-printed/">Next: How chips get printed →</a>
+<a href="/knowledge/making-chips/">Back to Making chips</a>
+</div></nav>
+</main>
+
 <footer class="band foot">
 <div class="wrap">
-<a href="/knowledge/">More from IP Nirmaan Knowledge</a>
+<nav class="topics" aria-label="Knowledge topics"><a href="/knowledge/making-chips/">Making chips</a><a href="/knowledge/chip-ip/">Chip IP</a></nav>
 <a href="https://www.nirmaan.online/privacy.html">Privacy</a>
 <a href="https://www.nirmaan.online/terms.html">Terms</a>
 <span>© 2026 Nirmaan</span>

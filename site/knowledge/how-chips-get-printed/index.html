@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How chips get printed · IP Nirmaan Knowledge</title>
-<meta name="description" content="Inside the machine that prints chips: ultraviolet light, a stencil, shrinking lenses and a wafer that is printed one rectangle at a time, explained for curious kids. Part 3.">
+<meta name="description" content="Inside the machine that prints chips: ultraviolet light, a stencil, shrinking lenses and a wafer that is printed one rectangle at a time, explained for curious kids, with a deeper layer for engineers. Part 3.">
 <link rel="canonical" href="https://ip.nirmaan.online/knowledge/how-chips-get-printed/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="IP Nirmaan">
@@ -19,6 +19,7 @@
 <link rel="preload" href="/assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/knowledge/explainer-fonts.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
   <script>
     (function () {
       var root = document.documentElement;
@@ -122,7 +123,7 @@ details p{margin:8px 0 0}
 
 <header class="band hero">
 <div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">IP Nirmaan</a> / <a href="/knowledge/">Knowledge</a> / Part 3</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">IP Nirmaan</a> / <a href="/knowledge/">Knowledge</a> / <a href="/knowledge/making-chips/">Making chips</a> / Part 3</nav>
 <div class="top">
 <h1>How chips get printed</h1>
 <p class="lead">Chip patterns are smaller than a virus, and they are printed with light. Here is the machine that does it, and how it stamps a whole wafer, one rectangle at a time.</p>
@@ -153,6 +154,19 @@ details p{margin:8px 0 0}
 <div><span class="n">3</span><h3>The shrinking lenses</h3><p>A tall tower of polished lenses squeezes the picture down to a quarter of its size and focuses it sharply on the wafer, all the way across.</p><p class="like"><b>It's like</b> a magnifying glass used backwards: it makes things smaller instead of bigger.</p></div>
 <div><span class="n">4</span><h3>The moving table</h3><p>The wafer lies on a table that slides it under the light. After each field it zips to the next spot and stops dead still, in exactly the right place, again and again.</p><p class="wow"><b>Wow:</b> a busy machine can print more than 200 wafers an hour.</p></div>
 </div>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: who makes the printing machines</summary>
+<p>Lithography machines are named by their light: i-line steppers use a mercury lamp, KrF (248 nm) and ArF (193 nm) scanners use excimer lasers, ArF immersion scanners add the water layer, and EUV scanners use 13.5 nm light. As of December 2026, ASML's own EUV page describes the technology as unique to ASML; the other makers below build DUV and i-line machines.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: lithography machines. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">ASML</th><td data-label="Based in">Netherlands</td><td data-label="What they make here">EUV (NXE and EXE) and DUV lithography systems; headquarters in Veldhoven.</td></tr>
+<tr><th scope="row">Canon</th><td data-label="Based in">Japan</td><td data-label="What they make here">ArF dry scanners, KrF scanners and steppers, i-line steppers, and nanoimprint lithography equipment.</td></tr>
+<tr><th scope="row">Nikon</th><td data-label="Based in">Japan</td><td data-label="What they make here">ArF immersion, ArF and KrF scanners, and i-line steppers.</td></tr>
+</tbody>
+</table>
+</details>
 </div>
 </section>
 
@@ -183,6 +197,30 @@ details p{margin:8px 0 0}
 <input id="nudge" type="range" min="-60" max="60" step="1" value="38">
 <p class="verdict" id="verdict" aria-live="polite"></p>
 <p class="wow"><b>Wow:</b> real machines line up every layer by themselves to within a few nanometres, using tiny marks printed on the wafer. A hair is about 80,000 nanometres wide.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: building and checking each layer</summary>
+<p>How well one layer sits on the one below is called overlay. Optical metrology tools measure overlay, line widths (critical dimensions) and film thickness; optical and electron-beam inspection tools look for defects; mask inspection tools check the stencils and their blanks.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: inspection and metrology. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">ASML</th><td data-label="Based in">Netherlands</td><td data-label="What they make here">YieldStar optical overlay metrology and HMI electron-beam inspection and metrology.</td></tr>
+<tr><th scope="row">KLA</th><td data-label="Based in">United States</td><td data-label="What they make here">Process control for making wafers and reticles (stencils).</td></tr>
+<tr><th scope="row">Lasertec</th><td data-label="Based in">Japan</td><td data-label="What they make here">Inspection of EUV mask blanks, EUV and DUV masks, and SiC and GaN wafers.</td></tr>
+<tr><th scope="row">Onto Innovation</th><td data-label="Based in">United States</td><td data-label="What they make here">Wafer and panel inspection, critical-dimension and film metrology, and packaging steppers.</td></tr>
+</tbody>
+</table>
+<p>Each layer is laid down by deposition machines and carved by etch machines, between printing steps.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: etch and deposition equipment. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">ASM International</th><td data-label="Based in">Netherlands</td><td data-label="What they make here">Deposition: atomic layer deposition (ALD), epitaxy, PECVD and vertical furnaces.</td></tr>
+<tr><th scope="row">Lam Research</th><td data-label="Based in">United States</td><td data-label="What they make here">Deposition, etch, and strip and clean.</td></tr>
+<tr><th scope="row">Tokyo Electron</th><td data-label="Based in">Japan</td><td data-label="What they make here">Deposition, etch and cleaning, plus coater/developers that spin on and develop the resist.</td></tr>
+</tbody>
+</table>
+</details>
 </div>
 </section>
 
@@ -196,6 +234,25 @@ details p{margin:8px 0 0}
 <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="16" fill="#ffd34a"/><rect x="25" y="42" width="14" height="12" rx="3" fill="#7f90a8"/><path d="M26 26l4 6 4-10 4 4" stroke="#b8860b" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg><h3>Yellow rooms</h3><p>The rooms where wafers are printed use yellow light. Blue and ultraviolet light would change the goo before the machine is ready to print.</p></div>
 <div><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#4a4f6a" stroke-width="2"><rect x="8" y="22" width="34" height="34" rx="3" fill="#cdd9ff"/><rect x="15" y="15" width="34" height="34" rx="3" fill="#e6ecff"/><rect x="22" y="8" width="34" height="34" rx="3" fill="#fff"/></g><path d="M29 18h20M29 25h12M29 32h16" stroke="#2f5bea" stroke-width="3" stroke-linecap="round"/></svg><h3>Lots of stencils</h3><p>Every layer needs its own stencil. A modern chip often needs more than 60 different stencils, each one used in the right order.</p></div>
 </div>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: the chemistry of the goo</summary>
+<p>The goo is a photoresist. In a positive resist, light makes the exposed part soluble in the developer, so it washes away; in a negative resist, light makes it insoluble.</p>
+<p>Deep ultraviolet and EUV printing use chemically amplified resists. Light breaks up a photoacid generator (PAG) in the resist and frees an acid. During the post-exposure bake the acid spreads and catalyses "deprotection" reactions that make the surrounding polymer soluble. One acid molecule can drive many of these reactions, so little light is needed. The trade-off: acid that spreads too far blurs the edges, which is why these resists are very sensitive to the bake's time, temperature and delay.</p>
+<dl class="facts">
+<dt>Prebake</dt><dd>about 90 to 100 °C for 30 to 60 seconds on a hotplate, to drive off solvent</dd>
+<dt>Exposure</dt><dd>PAG + hν (193 nm) → acid cation + sulfonate anion</dd>
+<dt>Developer</dt><dd>a metal-ion-free base, tetramethylammonium hydroxide (TMAH) in water. Developers containing sodium hydroxide were dropped because sodium degrades the insulating gate oxide of transistors. Older DNQ-novolac resists are typically developed in about 0.26 N TMAH, and developer temperature may be held to within 0.2 °C.</dd>
+</dl>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: photoresist. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">JSR</th><td data-label="Based in">Japan</td><td data-label="What they make here">Photoresists from i-line to EUV, and multilayer materials.</td></tr>
+<tr><th scope="row">Shin-Etsu Chemical</th><td data-label="Based in">Japan</td><td data-label="What they make here">Photoresists for i-line, KrF, ArF and EUV.</td></tr>
+<tr><th scope="row">Tokyo Ohka Kogyo (TOK)</th><td data-label="Based in">Japan</td><td data-label="What they make here">g/i-line, KrF, ArF and EUV photoresists; it began making semiconductor photoresists in Japan in 1968.</td></tr>
+</tbody>
+</table>
+</details>
 </div>
 </section>
 
@@ -223,13 +280,51 @@ details p{margin:8px 0 0}
 <p class="note">Numbers are typical for today's machines and 300 mm wafers; each factory and machine is a little different. Factory plans are as of late 2026.</p>
 </div>
 </section>
+
+<section class="band alt sources" id="sources"><div class="wrap">
+<h2>Sources and dates</h2>
+<p>For the Go deeper layers. Wikipedia is used only for textbook chemistry and process background.</p>
+<ol>
+<li><a href="https://en.wikipedia.org/wiki/Photoresist">Photoresist</a>, Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Photolithography">Photolithography</a>, Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.asml.com/en/products/euv-lithography-systems">EUV lithography systems</a>, ASML, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.asml.com/en/products/metrology-and-inspection-systems">Metrology and inspection systems</a>, ASML, undated. Read on 6 December 2026.</li>
+<li><a href="https://global.canon/en/product/indtech/semicon/">Semiconductor lithography equipment</a>, Canon, undated. Read on 6 December 2026.</li>
+<li><a href="https://global.canon/en/corporate/profile/">Corporate profile</a>, Canon, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.nikon.com/business/semi/lineup/">Semiconductor lithography lineup</a>, Nikon, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.nikon.com/company/corporate/data/">Company data</a>, Nikon, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.fujifilm.com/us/en/business/semiconductor-materials/photoresists">Photoresists (KrF 248 nm, ArF 193 nm)</a>, Fujifilm, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.jsr.co.jp/jsr_e/products/em">Our electronic materials business</a>, JSR, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.jsr.co.jp/jsr_e/company/profile.shtml">Company profile</a>, JSR, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.shinetsu.co.jp/en/products/electronics-materials/photoresist/">Photoresist</a>, Shin-Etsu Chemical, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.shinetsu.co.jp/en/company/profile/">Company profile</a>, Shin-Etsu Chemical, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.tok.co.jp/eng/products/semiconductor">Semiconductor photoresists</a>, Tokyo Ohka Kogyo, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.tok.co.jp/eng/company/outline">Corporate outline</a>, Tokyo Ohka Kogyo, undated. Read on 6 December 2026.</li>
+<li><a href="https://ir.kla.com/">Investor relations</a>, KLA, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.lasertec.co.jp/en/products/semiconductor/">Semiconductor-related products</a>, Lasertec, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.lasertec.co.jp/en/company/profile/">Company overview</a>, Lasertec, undated. Read on 6 December 2026.</li>
+<li><a href="https://ontoinnovation.com/">Onto Innovation home page</a>, Onto Innovation, undated. Read on 6 December 2026.</li>
+<li><a href="https://ontoinnovation.com/contact/">Contact</a>, Onto Innovation, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.asm.com/">ASM home page (technologies)</a>, ASM International, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.asm.com/about/history">History</a>, ASM International, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.lamresearch.com/company/">Company</a>, Lam Research, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.lamresearch.com/company/locations/">Locations</a>, Lam Research, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.tel.com/product/">Products</a>, Tokyo Electron, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.tel.com/about/summary/">Corporate summary</a>, Tokyo Electron, undated. Read on 6 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 6 December 2026. Facts change; each figure says when it was true.</p>
+<p class="names">Company names belong to their owners. IP Nirmaan is not affiliated with any company named here, and naming one is not an endorsement.</p>
+</div></section>
+
+<nav class="band next" aria-label="Keep reading"><div class="wrap">
+<a href="/knowledge/">Pick the next topic →</a>
+<a href="/knowledge/making-chips/">Back to Making chips</a>
+</div></nav>
 </main>
 
 <footer class="band foot">
 <div class="wrap">
-<a href="/knowledge/sand-to-wafer/">Part 1: sand to wafer</a>
-<a href="/knowledge/india-sand-to-chips/">Part 2: India to chips</a>
-<a href="/knowledge/">More from IP Nirmaan Knowledge</a>
+<nav class="topics" aria-label="Knowledge topics"><a href="/knowledge/making-chips/">Making chips</a><a href="/knowledge/chip-ip/">Chip IP</a></nav>
 <a href="https://www.nirmaan.online/privacy.html">Privacy</a>
 <a href="https://www.nirmaan.online/terms.html">Terms</a>
 <span>© 2026 Nirmaan</span>
