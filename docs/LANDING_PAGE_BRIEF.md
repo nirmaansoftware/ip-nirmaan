@@ -83,8 +83,11 @@ Be honest and specific:
 - **Next:** recorded, repeated live evaluations that anyone can re-judge, formal proofs written by the AI workers, and physical design beyond small blocks.
 - **Not yet:** no customer has received IP from the system and nothing has been taped out. The reference blocks that run through the whole flow (a register block, a FIFO, an arbiter) prove the flow and its checks, not yet a model designing them unaided.
 
+### Knowledge
+After Status, before Design partners. One short teaser for the knowledge section (`/knowledge/`): eyebrow "Knowledge", title "How chips are made, designed and sold.", one line of text and a "Read the explainers" link. The explainers themselves follow `site/README.md` ("Knowledge section").
+
 ### Design partners
-After Status. Follows `council/records/2026-10-16-commercial-model-and-design-partners.md`, which holds the exact copy. No price. No partner is named without their written consent. One call to action, "Talk to us". Status says "We have no design partners yet." until one has signed.
+After Knowledge. Follows `council/records/2026-10-16-commercial-model-and-design-partners.md`, which holds the exact copy. No price. No partner is named without their written consent. One call to action, "Talk to us". Status says "We have no design partners yet." until one has signed.
 
 ### Footer
 "Talk to us", a link back to `nirmaan.online`, privacy and terms, and "Built by Nirmaan".

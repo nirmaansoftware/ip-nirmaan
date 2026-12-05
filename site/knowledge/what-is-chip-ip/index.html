@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is chip IP? · IP Nirmaan Knowledge</title>
+<meta name="description" content="Most chips are built from ready-made blocks: what a chip IP block is, the main kinds, soft and hard blocks, and how they are licensed, explained for curious kids, with a deeper layer for engineers.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/what-is-chip-ip/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/what-is-chip-ip/">
+<meta property="og:title" content="What is chip IP?">
+<meta property="og:description" content="Most chips are built from ready-made blocks that other companies design and license. What the blocks are, and how they are sold.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/knowledge/explainer-fonts.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+<style>
+/* VOICE everyday learning for a curious kid: a chip is built from ready-made blocks that companies sell
+   IDEA building a chip is like building with bought parts: each block is a design plus a licence to use it
+   PICTURE a die outline with eight labelled blocks on it; empty it, then snap the blocks back from a tray
+   COLOUR cobalt for the brain, soft cobalt for memory, warm orange for the links to the outside, grey for analog
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT title band with the chip and the tray beside it (stack on phone); then what a block is, the kinds,
+   soft and hard, two halves, licences, RISC-V, who sells, quiz */
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.dfig{aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.die{fill:var(--card);stroke:var(--ink);stroke-width:3}
+.pads{fill:none;stroke:var(--soft);stroke-width:8;stroke-dasharray:6 9}
+.slot{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 5}
+.tile rect{stroke:var(--ink);stroke-width:1.5}
+.tile text{font:800 15px Nunito,sans-serif;fill:var(--ink);text-anchor:middle}
+.tile{transform-box:fill-box;transform-origin:center}
+.tile.off{opacity:0;transform:translateY(28px) scale(.85)}
+.tile.new rect{stroke:var(--hot);stroke-width:4}
+.motion .tile{transition:opacity .35s ease,transform .4s cubic-bezier(.3,1.5,.5,1)}
+.k-cpu rect{fill:var(--cob)}
+.k-cpu text{fill:#fff}
+.k-mem rect{fill:color-mix(in srgb,var(--cob) 28%,var(--bg))}
+.k-io rect{fill:color-mix(in srgb,var(--hot) 28%,var(--bg))}
+.k-ana rect{fill:color-mix(in srgb,var(--ink) 14%,var(--bg))}
+.k-noc rect{fill:var(--tint)}
+.k-noc path{stroke:var(--soft);stroke-width:2;stroke-dasharray:10 8;fill:none}
+.k-sec rect{fill:color-mix(in srgb,var(--cob) 14%,var(--bg))}
+.tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.tray button{width:100%;padding:0 10px}
+#readout{min-height:5.2em;margin-top:14px;font-size:16px}
+.kinds{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.kinds li{background:var(--tint);border-radius:14px;padding:12px 16px;font-size:16px}
+.kinds b{display:block;font:800 19px "Baloo 2",Nunito,sans-serif}
+@media(max-width:760px){.stage,.kinds{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body class="explainer t-ip">
+
+<header class="band hero">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">IP Nirmaan</a> / <a href="/knowledge/">Knowledge</a> / <a href="/knowledge/chip-ip/">Chip IP</a> / Part 1</nav>
+<div class="top">
+<h1>What is chip IP?</h1>
+<p class="lead">Most chips are not drawn from scratch. They are built from ready-made blocks that other companies design and sell, and those blocks are called chip IP.</p>
+</div>
+<div class="stage">
+<div class="panel">
+<h3>Build a chip from blocks</h3>
+<div class="fig dfig"><svg id="chip" viewBox="0 0 400 400" role="img" aria-label="A chip seen from above with eight ready-made blocks on it: a CPU core and memory along the upper edge, the interconnect roads across the middle, PCIe, USB and a DDR memory link below them, and an analog block with a PLL and SerDes beside a security block at the bottom">
+<rect class="pads" x="8" y="8" width="384" height="384" rx="16"/>
+<rect class="die" x="16" y="16" width="368" height="368" rx="12"/>
+<g aria-hidden="true">
+<rect class="slot" x="30" y="30" width="165" height="120" rx="8"/><rect class="slot" x="205" y="30" width="165" height="120" rx="8"/>
+<rect class="slot" x="30" y="162" width="340" height="56" rx="8"/>
+<rect class="slot" x="30" y="230" width="106" height="74" rx="8"/><rect class="slot" x="147" y="230" width="106" height="74" rx="8"/><rect class="slot" x="264" y="230" width="106" height="74" rx="8"/>
+<rect class="slot" x="30" y="316" width="223" height="56" rx="8"/><rect class="slot" x="264" y="316" width="106" height="56" rx="8"/>
+</g>
+<g class="tile k-cpu" id="t-cpu"><rect x="30" y="30" width="165" height="120" rx="8"/><text x="112" y="96">CPU core</text></g>
+<g class="tile k-mem" id="t-mem"><rect x="205" y="30" width="165" height="120" rx="8"/><text x="287" y="96">Memory</text></g>
+<g class="tile k-noc" id="t-noc"><rect x="30" y="162" width="340" height="56" rx="8"/><path d="M42 177H358M42 203H358"/><text x="200" y="195">Interconnect</text></g>
+<g class="tile k-io" id="t-pcie"><rect x="30" y="230" width="106" height="74" rx="8"/><text x="83" y="272">PCIe</text></g>
+<g class="tile k-io" id="t-usb"><rect x="147" y="230" width="106" height="74" rx="8"/><text x="200" y="272">USB</text></g>
+<g class="tile k-io" id="t-ddr"><rect x="264" y="230" width="106" height="74" rx="8"/><text x="317" y="263">DDR</text><text x="317" y="282">memory link</text></g>
+<g class="tile k-ana" id="t-ana"><rect x="30" y="316" width="223" height="56" rx="8"/><text x="141" y="340">Analog</text><text x="141" y="359">PLL, SerDes</text></g>
+<g class="tile k-sec" id="t-sec"><rect x="264" y="316" width="106" height="56" rx="8"/><text x="317" y="349">Security</text></g>
+</svg></div>
+<p class="cap">A chip seen from above. Each coloured shape is one block, and most of them were designed by another company and bought ready-made.</p>
+</div>
+<div class="panel">
+<h3>The tray</h3>
+<div id="play" hidden>
+<p>Every block is on the chip. Empty it, then press each block to snap it back on and find out what it does.</p>
+<div class="row"><button class="go" id="empty" type="button">Empty the chip</button></div>
+<div class="tray" id="tray" role="group" aria-label="Blocks to put on the chip">
+<button type="button" data-k="cpu" aria-pressed="true">CPU core</button>
+<button type="button" data-k="mem" aria-pressed="true">Memory</button>
+<button type="button" data-k="pcie" aria-pressed="true">PCIe</button>
+<button type="button" data-k="usb" aria-pressed="true">USB</button>
+<button type="button" data-k="ddr" aria-pressed="true">DDR memory link</button>
+<button type="button" data-k="ana" aria-pressed="true">Analog (PLL, SerDes)</button>
+<button type="button" data-k="noc" aria-pressed="true">Interconnect</button>
+<button type="button" data-k="sec" aria-pressed="true">Security</button>
+</div>
+<p class="cap">A filled button means that block is on the chip.</p>
+</div>
+<p id="readout" aria-live="polite">All eight blocks are on the chip. The list under "Eight kinds of blocks" below says what each one does.</p>
+</div>
+</div>
+</div>
+</header>
+
+<main>
+<section class="band alt" id="block">
+<div class="wrap">
+<h2>A block is a design you are allowed to use</h2>
+<p>Making a chip means drawing an enormous number of tiny parts. Nobody draws all of them from nothing. Chip makers buy finished designs for the common parts, like the part that plugs into USB, and spend their own time on the part that makes their chip special.</p>
+<p>A bought design is called an <b>IP block</b>. IP stands for intellectual property. Here it means the design files, plus a licence: a promise in writing that you may use them in your chip. It is not the same thing as a patent.</p>
+<p class="like"><b>It's like</b> building a house with a ready-made kitchen and ready-made windows. You pick the pieces, then put your own house around them.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: what is actually sold</summary>
+<p>Synopsys describes semiconductor IP as "pre-designed circuits that engineers use as components of larger chip designs" (annual report for the fiscal year ended October 2025, as of October 2025). In this business "IP" means the design itself together with a licence agreement that sets which chips the buyer may build with it. A patent is a separate legal right over an invention; a block's design may be covered by patents and copyright, but licensing a block means licensing the design files, not buying a patent.</p>
+<p>Licences are usually nonexclusive: the same block is licensed to many chip companies. Cadence says it "generally license[s] our design IP under nonexclusive license agreements that provide usage rights for specific designs" (annual report for 2024, as of December 2024).</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="kinds">
+<div class="wrap">
+<h2>Eight kinds of blocks</h2>
+<p>These are the blocks in the picture above. A big chip, like the one in a phone, can have every one of these kinds.</p>
+<ul class="kinds" id="kindlist">
+<li data-k="cpu"><b>CPU core</b> <span class="what">It runs the programs, following the instructions that software gives it, one after another, very fast.</span> <span class="form">Usually soft.</span> <span class="who">Sold by processor IP companies; RISC-V cores also come from newer core companies and from open-source projects.</span></li>
+<li data-k="mem"><b>Memory</b> <span class="what">It keeps numbers right next to the CPU so the CPU does not have to wait. With it come standard cells, the tiny ready-made pieces of logic every chip is stitched from.</span> <span class="form">Usually hard, made for one factory's process.</span> <span class="who">Sold by big IP companies, which make a version for each factory's process.</span></li>
+<li data-k="pcie"><b>PCIe</b> <span class="what">A very fast link to other chips, like a graphics card or a storage drive.</span> <span class="form">The controller half is usually soft; the PHY half is hard.</span> <span class="who">Sold by interface IP companies, often as a controller and PHY pair.</span></li>
+<li data-k="usb"><b>USB</b> <span class="what">The link that talks to things you plug in: keyboards, phones, memory sticks.</span> <span class="form">The controller half is usually soft; the PHY half is hard.</span> <span class="who">Sold by interface IP companies, often as a controller and PHY pair.</span></li>
+<li data-k="ddr"><b>DDR memory link</b> <span class="what">It talks to the big memory chips that sit next to the chip on the circuit board.</span> <span class="form">The controller half is usually soft; the PHY half is hard.</span> <span class="who">Sold by interface IP companies, often as a controller and PHY pair.</span></li>
+<li data-k="ana"><b>Analog (PLL, SerDes)</b> <span class="what">A PLL makes the steady clock beat that keeps every part in step. A SerDes sends data very fast down just a few wires.</span> <span class="form">Hard: analog circuits are laid out for one factory's process.</span> <span class="who">Sold by analog IP specialists and by big IP companies.</span></li>
+<li data-k="noc"><b>Interconnect</b> <span class="what">The roads inside the chip that carry data between all the other blocks.</span> <span class="form">Usually soft, set up to fit each chip.</span> <span class="who">Sold by interconnect specialists, and by processor IP companies next to their cores.</span></li>
+<li data-k="sec"><b>Security</b> <span class="what">Security blocks, for example a root of trust that checks the chip starts up safely.</span> <span class="form">Usually soft.</span> <span class="who">Sold by security IP specialists and by big IP companies.</span></li>
+</ul>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: the families by their trade names</summary>
+<dl class="facts">
+<dt>Processor IP</dt><dd>CPU cores, plus related cores such as DSPs and neural network processors. A core implements an instruction set architecture (Arm, RISC-V and others).</dd>
+<dt>Foundation IP</dt><dd>Embedded memories (often produced by memory compilers), logic libraries of standard cells, and I/O libraries. Delivered per foundry process.</dd>
+<dt>Interface IP</dt><dd>Blocks for shared industry standards such as PCI Express, USB, DDR and LPDDR memory interfaces, HBM and UCIe. Usually a controller plus a PHY.</dd>
+<dt>Analog and mixed-signal</dt><dd>Phase-locked loops (PLLs) generate clocks; SerDes (serializer/deserializer) blocks send parallel data over a few high-speed serial lanes. Often part of a PHY.</dd>
+<dt>Interconnect</dt><dd>On-chip buses and networks-on-chip (NoC), which move data between the other blocks.</dd>
+<dt>Security</dt><dd>Security blocks, for example a root of trust that checks the chip starts up safely (secure boot).</dd>
+</dl>
+<p class="cap">Family names follow the product lists in Synopsys's annual report for the fiscal year ended October 2025 and its IP page, Arteris's company page and Rambus's root of trust page, read in December 2026.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="soft-hard">
+<div class="wrap">
+<h2>Some blocks are recipes, some come ready-baked</h2>
+<p>A <b>soft</b> block is a written description of what the circuit should do. The buyer's tools turn it into real shapes for whatever chip factory they use, so it travels easily.</p>
+<p>A <b>hard</b> block arrives already drawn, shape by shape, for one factory's way of making chips. It is finished and tested, but it only fits that one factory's process.</p>
+<p class="like"><b>It's like</b> a recipe compared with a cake. The recipe works in any kitchen. The cake is ready to eat, but it was baked to fit one tin.</p>
+<p class="wow"><b>Wow:</b> a hard block made for one factory can't simply be moved to another one. It has to be drawn again.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: RTL, netlists and layouts</summary>
+<p>Soft IP is usually delivered as synthesizable RTL in a hardware description language such as Verilog or VHDL; a netlist of generic gates also counts as soft, because it still goes through synthesis, placement and routing in the buyer's flow and can be compiled for any process technology.</p>
+<p>Hard IP (a hard macro) is a lower-level physical description specific to one process technology. Its layout obeys that foundry process's design rules, so a hard block delivered for one foundry's process cannot be easily ported to a different process or foundry. In exchange its timing and area are more predictable. Analog circuits, PHYs, memories and standard-cell libraries are usually hard; processor cores, controllers and interconnect are usually soft.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="two-halves">
+<div class="wrap">
+<h2>Talking to the outside takes two halves</h2>
+<p>Blocks like PCIe, USB and the DDR memory link have two halves. The <b>controller</b> knows the rules: how to pack the data, put it in order and check it arrived safely. The <b>PHY</b>, short for physical layer, does the electrical work of pushing signals out through the chip's pins and catching the ones coming in.</p>
+<p>The controller is usually soft. The PHY is full of analog circuits, so it is usually hard. Sellers often offer the two together as a pair.</p>
+<p class="like"><b>It's like</b> a post office. The clerk (the controller) sorts and labels the letters; the delivery van (the PHY) actually drives them down the road.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: how vendors package the pair</summary>
+<p>The controller is digital logic that implements the protocol of the standard; the PHY holds the mixed-signal circuits, including SerDes and clocking, that drive and receive the signals at the pins. Cadence lists its IP offerings as including "controllers and physical interfaces" (annual report for 2024, as of December 2024). Synopsys describes its PCI Express offering as a complete solution with PHYs and digital controllers (product page, as of December 2026).</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="licence">
+<div class="wrap">
+<h2>Pay to use it, and often a little for every chip</h2>
+<p>A chip company usually pays a <b>licence fee</b> to use a block's design. Often there is also a <b>royalty</b>: a small payment for every chip the company ships with that block inside. A chip that sells in huge numbers keeps paying, a little at a time.</p>
+<p class="like"><b>It's like</b> a song played on the radio. The station pays to use the song, and the songwriter gets a small payment each time it is played.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: fees and royalties in the companies' own words</summary>
+<p>Arm says it licenses its products to semiconductor companies, OEMs and other organizations, which pay a licence fee for access, and that it then receives "a per-unit royalty on substantially all chips shipped" that use its products. Its royalties are generally set either as a share of what each chip sells for or as a fixed amount per chip, and the rate typically falls as volumes grow (annual report for the year ended March 2025, as of March 2025).</p>
+<p>Synopsys says its design IP fees "are typically charged on a per design basis plus, in some cases, royalties" (annual report for the fiscal year ended October 2025, as of October 2025). This page gives no royalty rates.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="risc-v">
+<div class="wrap">
+<h2>An open rule book is not a free brain</h2>
+<p>Every CPU understands a set of instructions, its <b>instruction set</b>: the list of commands software can give it. One instruction set, called <b>RISC-V</b>, is open. Anyone may build a CPU that understands it, without asking or paying for the rules.</p>
+<p>But the rules are not the CPU. Someone still has to design the actual core that follows them. Some RISC-V cores are open source and free to use; many others are sold under licence, just like any other block.</p>
+<p class="like"><b>It's like</b> the rules of cricket. Anyone can play by them for free, but you still have to buy the bat.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: instruction set versus implementation</summary>
+<p>An architecture "defines the software instructions that can be executed by the CPU", as Arm puts it in its annual report for the year ended March 2025. The Arm architecture is licensed; RISC-V International describes RISC-V as "an open, royalty-free ISA", with its specifications under open licences (About RISC-V page updated 15 April 2026, as of April 2026).</p>
+<p>RISC-V International publishes the specifications only: it says it "does not manage or make available any open RISC-V implementations". Implementations come from others, who may offer "their own free or proprietary IP". So a team building a RISC-V chip writes its own core, uses an open-source core under that core's licence, or licenses a commercial core. The RISC-V instruction set is open and free to use; RISC-V cores are not automatically free.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="who">
+<div class="wrap">
+<h2>Who sells the blocks</h2>
+<p>A few big companies sell many kinds of block. Others sell just one kind, like only the roads inside the chip or only CPU cores. Big chip companies also draw many of their own blocks and buy the rest.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: companies that sell each kind</summary>
+<table class="who" data-asof="2026-12">
+<caption>Who sells it: chip IP blocks. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they sell here</th></tr></thead>
+<tbody>
+<tr><th scope="row">Arm</th><td data-label="Based in">United Kingdom</td><td data-label="What they sell here">CPU designs and the Arm architecture, licensed for a fee plus a royalty on chips shipped; also interconnect products.</td></tr>
+<tr><th scope="row">Arteris</th><td data-label="Based in">United States</td><td data-label="What they sell here">Network-on-chip interconnect IP that connects the blocks on a chip.</td></tr>
+<tr><th scope="row">Cadence</th><td data-label="Based in">United States</td><td data-label="What they sell here">Interface IP (controllers and physical interfaces for PCI Express and memory interfaces, plus SerDes and USB) and Tensilica configurable DSPs.</td></tr>
+<tr><th scope="row">Rambus</th><td data-label="Based in">United States</td><td data-label="What they sell here">Interface IP (memory and chip-to-chip controllers) and security blocks, for example a root of trust that checks the chip starts up safely.</td></tr>
+<tr><th scope="row">SiFive</th><td data-label="Based in">United States</td><td data-label="What they sell here">RISC-V processor core IP.</td></tr>
+<tr><th scope="row">Synopsys</th><td data-label="Based in">United States</td><td data-label="What they sell here">Interface IP (PCI Express, DDR, USB and others), foundation IP (logic libraries and embedded memories), security IP and ARC processors.</td></tr>
+</tbody>
+</table>
+<p class="cap">From each company's annual report or company page listed under Sources. Many other firms sell IP blocks; this table is a sample, not a ranking.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="quiz">
+<div class="wrap">
+<h2>Quick quiz</h2>
+<div class="quiz">
+<details><summary>Is a chip IP block the same as a patent?</summary><p>No. It is a design, plus a licence that says you may use it in your chip.</p></details>
+<details><summary>Why can't a hard block just move to another factory?</summary><p>It was drawn shape by shape for one factory's process, so for another factory it has to be drawn again.</p></details>
+<details><summary>What are the two halves of a USB or PCIe block?</summary><p>The controller, which knows the rules, and the PHY, which pushes the electrical signals through the pins.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<h2>Sources and dates</h2>
+<ol>
+<li><a href="https://www.sec.gov/Archives/edgar/data/883241/000088324125000028/snps-20251031.htm">Synopsys, Form 10-K annual report</a>, Synopsys, Inc. (SEC filing), fiscal year ended 31 October 2025. Read on 6 December 2026.</li>
+<li><a href="https://www.synopsys.com/designware-ip.html">Synopsys IP</a>, Synopsys, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.synopsys.com/designware-ip/interface-ip/pci-express.html">PCI Express IP Solutions</a>, Synopsys, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/1973239/000197323925000016/arm-20250331.htm">Arm Holdings plc, Form 20-F annual report</a>, Arm (SEC filing), fiscal year ended 31 March 2025. Read on 6 December 2026.</li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/813672/000081367225000024/cdns-20241231.htm">Cadence Design Systems, Form 10-K annual report</a>, Cadence (SEC filing), fiscal year ended 31 December 2024. Read on 6 December 2026.</li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm">Rambus, Form 10-K annual report</a>, Rambus Inc. (SEC filing), fiscal year ended 31 December 2024. Read on 6 December 2026.</li>
+<li><a href="https://www.rambus.com/security/root-of-trust/">Root of Trust and Root of Security IP</a>, Rambus, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.arteris.com/about/">About Arteris</a>, Arteris, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.sifive.com/about">About SiFive</a> and <a href="https://www.sifive.com/locations">SiFive locations</a>, SiFive, undated. Read on 6 December 2026.</li>
+<li><a href="https://riscv.org/about/">About RISC-V</a>, RISC-V International, updated 15 April 2026. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Semiconductor_intellectual_property_core">Semiconductor intellectual property core</a> (soft and hard cores, background only), Wikipedia, undated. Read on 6 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 6 December 2026. Facts change; each figure says when it was true.</p>
+<p class="names">Company names belong to their owners. IP Nirmaan is not affiliated with any company named here, and naming one is not an endorsement.</p>
+</div>
+</section>
+
+<nav class="band next" aria-label="Keep reading">
+<div class="wrap">
+<a href="/knowledge/">Pick the next topic</a>
+<a href="/knowledge/chip-ip/">Back to Chip IP</a>
+</div>
+</nav>
+</main>
+
+<footer class="band foot">
+<div class="wrap">
+<nav class="topics" aria-label="Knowledge topics">
+<a href="/knowledge/making-chips/">Making chips</a>
+<a href="/knowledge/chip-ip/">Chip IP</a>
+</nav>
+<a href="https://www.nirmaan.online/privacy.html">Privacy</a>
+<a href="https://www.nirmaan.online/terms.html">Terms</a>
+<span>© 2026 Nirmaan</span>
+</div>
+</footer>
+
+<script src="/knowledge/what-is-chip-ip/blocks.js" defer></script>
+</body>
+</html>
