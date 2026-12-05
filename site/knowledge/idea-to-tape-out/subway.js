@@ -47,6 +47,8 @@ function show(i) {
   if (next.disabled && document.activeElement === next) back.focus();
 }
 
-back.addEventListener('click', () => { if (at > 0) show(at - 1); });
-next.addEventListener('click', () => { if (at < STOPS.length - 1) show(at + 1); });
+if (dot && say && back && next) {
+  back.addEventListener('click', () => { if (at > 0) show(at - 1); });
+  next.addEventListener('click', () => { if (at < STOPS.length - 1) show(at + 1); });
+}
 }
