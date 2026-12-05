@@ -36,7 +36,8 @@ flat, so a page never moves when topics change.
 |---|---|
 | Making chips (`/knowledge/making-chips/`) | Part 1 `/knowledge/sand-to-wafer/` (the founder's artifact "Sand to Silicon Wafer"), Part 2 `/knowledge/india-sand-to-chips/` (the founder's artifact "India Sand to Chips"), Part 3 `/knowledge/how-chips-get-printed/` |
 | Chip IP (`/knowledge/chip-ip/`) | Part 1 `/knowledge/what-is-chip-ip/` |
-| Designing chips (`/knowledge/designing-chips/`) | Part 1 `/knowledge/idea-to-tape-out/`, Part 2 `/knowledge/checking-a-chip/` |
+| Chip design (`/knowledge/designing-chips/`) | Part 1 `/knowledge/idea-to-tape-out/`, Part 2 `/knowledge/checking-a-chip/` |
+| Who makes what (`/knowledge/who-makes-what/`) | Part 1 `/knowledge/chip-business-map/` |
 
 Facts on these pages follow the knowledge evidence rules: every number has a
 free source read on the date shown in the page's "Sources and dates" list;
