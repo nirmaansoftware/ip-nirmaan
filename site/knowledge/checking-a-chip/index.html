@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking a chip · IP Nirmaan Knowledge</title>
+<meta name="description" content="Why checking a chip design takes so much of the work: testbenches, coverage, assertions, formal checks, repeated test runs and sorting failures, explained for curious kids, with a deeper layer for engineers. Designing chips, part 2.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/checking-a-chip/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/checking-a-chip/">
+<meta property="og:title" content="Checking a chip">
+<meta property="og:description" content="Why checking a chip design takes so much of the work, and how engineers hunt for the bugs nobody has found yet.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/knowledge/explainer-fonts.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+<style>
+/* VOICE everyday learning for a curious kid: Designing chips, part 2, why checking is most of the job
+   IDEA a design faces more situations than anyone can try, and bugs hide where tests reach last
+   PICTURE the bug trap: 60 situations in a grid, a slider runs tests, squares light in a fixed order, hidden bugs show when reached
+   COLOUR warm orange tab tint, cobalt for situations tried, molten orange for bugs found
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT title band with the bug trap; then why, testbench, coverage, assertions, formal, regressions, triage, quiz */
+.trap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+#trap{display:block;width:100%;height:auto}
+.cell{fill:var(--bg);stroke:var(--soft);stroke-opacity:.5;stroke-width:1.5}
+.cell.on{fill:var(--cob);stroke:var(--cob);stroke-opacity:1}
+.bug{display:none}
+.bug.found{display:inline}
+.ax{font:700 17px Nunito,sans-serif;fill:var(--soft)}
+@media(max-width:600px){.ax{font-size:22px}}
+.axl{stroke:var(--soft);stroke-width:2}
+.motion .cell{transition:fill .3s,stroke .3s}
+.motion .bug.found{animation:pop .4s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(.3)}}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.sw.on{background:var(--cob)}
+.sw.off{background:var(--bg);border:1.5px solid var(--soft)}
+.sw.bk{background:var(--hot);border-radius:50%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;margin:10px 0 0}
+.key{font-size:15px;padding-left:1.2em;margin:10px 0 0}
+.key li{margin-bottom:4px}
+#trapout{min-height:3.2em}
+.keyh{margin:14px 0 6px}
+.deeper code{font-size:15px;overflow-wrap:anywhere}
+@media(max-width:760px){.trap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.motion .cell{transition:none}.motion .bug.found{animation:none}}
+</style>
+</head>
+<body class="explainer t-design">
+
+<header class="band hero">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">IP Nirmaan</a> / <a href="/knowledge/">Knowledge</a> / <a href="/knowledge/designing-chips/">Designing chips</a> / Part 2</nav>
+<div class="top">
+<h1>Checking a chip</h1>
+<p class="lead">Before a chip is made, its design is checked again and again. Here is why that takes so long, and how engineers hunt for the mistakes nobody has found yet.</p>
+</div>
+<div class="panel">
+<div class="trap">
+<svg id="trap" viewBox="0 0 560 352" role="img" aria-label="The bug trap: a grid of 60 squares, each one a situation the chip could face, from everyday jobs on the left to rare jobs on the right and from calm at the top to overloaded at the bottom. As drawn, 120 tests have run: 42 squares are tried and coloured blue, and 2 of 5 hidden bugs have shown up. The 3 bugs still hidden sit in squares no test has reached yet.">
+<defs><g id="bugshape"><path d="M-14 -5H14M-15 3H15M-13 11H13" style="fill:none;stroke:var(--hot);stroke-width:3;stroke-linecap:round"/><g style="fill:var(--hot);stroke:#fff;stroke-width:2"><ellipse rx="9" ry="12" cy="3"/><circle r="5.5" cy="-11"/></g></g></defs>
+<rect class="cell on" data-o="0" x="60" y="16" width="44" height="44" rx="6"/><rect class="cell on" data-o="1" x="108" y="16" width="44" height="44" rx="6"/><rect class="cell on" data-o="3" x="156" y="16" width="44" height="44" rx="6"/><rect class="cell on" data-o="5" x="204" y="16" width="44" height="44" rx="6"/><rect class="cell on" data-o="8" x="252" y="16" width="44" height="44" rx="6"/><rect class="cell on" data-o="12" x="300" y="16" width="44" height="44" rx="6"/><rect class="cell on" data-o="16" x="348" y="16" width="44" height="44" rx="6"/><rect class="cell on" data-o="21" x="396" y="16" width="44" height="44" rx="6"/><rect class="cell on" data-o="27" x="444" y="16" width="44" height="44" rx="6"/><rect class="cell on" data-o="33" x="492" y="16" width="44" height="44" rx="6"/>
+<rect class="cell on" data-o="2" x="60" y="64" width="44" height="44" rx="6"/><rect class="cell on" data-o="4" x="108" y="64" width="44" height="44" rx="6"/><rect class="cell on" data-o="7" x="156" y="64" width="44" height="44" rx="6"/><rect class="cell on" data-o="10" x="204" y="64" width="44" height="44" rx="6"/><rect class="cell on" data-o="14" x="252" y="64" width="44" height="44" rx="6"/><rect class="cell on" data-o="19" x="300" y="64" width="44" height="44" rx="6"/><rect class="cell on" data-o="24" x="348" y="64" width="44" height="44" rx="6"/><rect class="cell on" data-o="30" x="396" y="64" width="44" height="44" rx="6"/><rect class="cell on" data-o="36" x="444" y="64" width="44" height="44" rx="6"/><rect class="cell on" data-o="41" x="492" y="64" width="44" height="44" rx="6"/>
+<rect class="cell on" data-o="6" x="60" y="112" width="44" height="44" rx="6"/><rect class="cell on" data-o="9" x="108" y="112" width="44" height="44" rx="6"/><rect class="cell on" data-o="13" x="156" y="112" width="44" height="44" rx="6"/><rect class="cell on" data-o="17" x="204" y="112" width="44" height="44" rx="6"/><rect class="cell on" data-o="22" x="252" y="112" width="44" height="44" rx="6"/><rect class="cell on" data-o="28" x="300" y="112" width="44" height="44" rx="6"/><rect class="cell on" data-o="34" x="348" y="112" width="44" height="44" rx="6"/><rect class="cell on" data-o="39" x="396" y="112" width="44" height="44" rx="6"/><rect class="cell" data-o="44" x="444" y="112" width="44" height="44" rx="6"/><rect class="cell" data-o="48" x="492" y="112" width="44" height="44" rx="6"/>
+<rect class="cell on" data-o="11" x="60" y="160" width="44" height="44" rx="6"/><rect class="cell on" data-o="15" x="108" y="160" width="44" height="44" rx="6"/><rect class="cell on" data-o="20" x="156" y="160" width="44" height="44" rx="6"/><rect class="cell on" data-o="25" x="204" y="160" width="44" height="44" rx="6"/><rect class="cell on" data-o="31" x="252" y="160" width="44" height="44" rx="6"/><rect class="cell on" data-o="37" x="300" y="160" width="44" height="44" rx="6"/><rect class="cell" data-o="42" x="348" y="160" width="44" height="44" rx="6"/><rect class="cell" data-o="46" x="396" y="160" width="44" height="44" rx="6"/><rect class="cell" data-o="50" x="444" y="160" width="44" height="44" rx="6"/><rect class="cell" data-o="53" x="492" y="160" width="44" height="44" rx="6"/>
+<rect class="cell on" data-o="18" x="60" y="208" width="44" height="44" rx="6"/><rect class="cell on" data-o="23" x="108" y="208" width="44" height="44" rx="6"/><rect class="cell on" data-o="29" x="156" y="208" width="44" height="44" rx="6"/><rect class="cell on" data-o="35" x="204" y="208" width="44" height="44" rx="6"/><rect class="cell on" data-o="40" x="252" y="208" width="44" height="44" rx="6"/><rect class="cell" data-o="45" x="300" y="208" width="44" height="44" rx="6"/><rect class="cell" data-o="49" x="348" y="208" width="44" height="44" rx="6"/><rect class="cell" data-o="52" x="396" y="208" width="44" height="44" rx="6"/><rect class="cell" data-o="55" x="444" y="208" width="44" height="44" rx="6"/><rect class="cell" data-o="57" x="492" y="208" width="44" height="44" rx="6"/>
+<rect class="cell on" data-o="26" x="60" y="256" width="44" height="44" rx="6"/><rect class="cell on" data-o="32" x="108" y="256" width="44" height="44" rx="6"/><rect class="cell on" data-o="38" x="156" y="256" width="44" height="44" rx="6"/><rect class="cell" data-o="43" x="204" y="256" width="44" height="44" rx="6"/><rect class="cell" data-o="47" x="252" y="256" width="44" height="44" rx="6"/><rect class="cell" data-o="51" x="300" y="256" width="44" height="44" rx="6"/><rect class="cell" data-o="54" x="348" y="256" width="44" height="44" rx="6"/><rect class="cell" data-o="56" x="396" y="256" width="44" height="44" rx="6"/><rect class="cell" data-o="58" x="444" y="256" width="44" height="44" rx="6"/><rect class="cell" data-o="59" x="492" y="256" width="44" height="44" rx="6"/>
+<use class="bug found" data-o="6" href="#bugshape" x="82" y="134"/>
+<use class="bug found" data-o="33" href="#bugshape" x="514" y="38"/>
+<use class="bug" data-o="47" href="#bugshape" x="274" y="278"/>
+<use class="bug" data-o="55" href="#bugshape" x="466" y="230"/>
+<use class="bug" data-o="59" href="#bugshape" x="514" y="278"/>
+<path class="axl" d="M60 340H536M530 334l6 6-6 6"/>
+<text class="ax" x="60" y="327">everyday jobs</text><text class="ax" x="536" y="327" text-anchor="end">rare jobs</text>
+<path class="axl" d="M44 16V304M38 298l6 6 6-6"/>
+<text class="ax" transform="translate(16 16) rotate(90)">calm</text><text class="ax" transform="translate(16 304) rotate(90)" text-anchor="end">overloaded</text>
+</svg>
+<div>
+<h3>The bug trap</h3>
+<p>Each square is one situation the chip could face. Bugs hide in some of them, and nobody knows which. A bug only shows up when a test reaches its square.</p>
+<div class="row"><label for="tests"><b>Tests run:</b> <span class="count" id="tcount">120</span></label></div>
+<input id="tests" type="range" min="0" max="240" step="5" value="120">
+<p class="count" id="trapout" aria-live="polite">42 of 60 situations tried, 2 of 5 hidden bugs found</p>
+<p class="legend"><span><span class="sw off"></span>not tried yet</span><span><span class="sw on"></span>tried by a test</span><span><span class="sw bk"></span>bug found</span></p>
+<p class="cap">A made-up example. Tests reach everyday squares first; every new rare square takes more tests than the one before. Real chips face far more situations than 60.</p>
+</div>
+</div>
+<h3 class="keyh">Where the five bugs hide</h3>
+<ol class="key">
+<li>An everyday job while fairly busy: found after 5 tests.</li>
+<li>The rarest job while calm, in the upper right corner: found after 80 tests.</li>
+<li>An ordinary job while overloaded, on the bottom edge: found after 155 tests.</li>
+<li>A rare job while very busy: found after 210 tests.</li>
+<li>The rarest job while overloaded, in the bottom right corner: found only after all 240 tests.</li>
+</ol>
+</div>
+</div>
+</header>
+
+<main>
+<section class="band" id="why">
+<div class="wrap">
+<h2>A chip can't be fixed once it's made</h2>
+<p>When an app has a bug, its makers send an update. A chip is different: its wires are printed into the silicon. If a mistake slips through, the only full fix is to change the design and make new chips, and that takes a long time.</p>
+<p>So the design is checked, again and again, before anything is made. Checking takes a large share of the work on a chip.</p>
+<p class="like"><b>It's like</b> reading every page of a book very carefully before printing a million copies, because you can't rub out a mistake afterwards.</p>
+<p class="wow"><b>Wow:</b> a chip can face so many different situations that nobody can try them all. Teams have to choose which ones to try, and choosing well is a big part of the job.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: how much of the work is checking</summary>
+<p>Checking a design before it is built is called functional verification. The Wilson Research Group functional verification study is a recurring industry survey of chip projects, written up by Harry Foster on the Verification Horizons blog published by Siemens. Its 2018 edition (published January 2019) reports that the average total project time spent in verification on IC/ASIC projects was 53 percent, and that this share had not changed significantly from 2012 through 2018. That is about half of project time, according to the 2018 Wilson Research Group functional verification study.</p>
+<p>Designers check too. The 2022 edition (published December 2022) reports that design engineers spent on average 49 percent of their own time on verification and 51 percent on design.</p>
+<p>The rest of this page follows the main parts of that work: the testbench and its stimulus, coverage, assertions, formal checks, regressions, and debug and triage.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="testbench">
+<div class="wrap">
+<h2>A testbench pokes the design and checks the answers</h2>
+<p>Before it is a chip, the design is a long description written in a special language, a bit like a program. A <b>testbench</b> is a second program built around it. It feeds the design inputs, called <b>stimulus</b>, and checks every answer against what the plan says should happen.</p>
+<p>Some tests are written by hand, one situation at a time. Others pick their inputs by chance, inside rules, so they wander into situations nobody thought to write down. Each of those keeps a number called a <b>seed</b>, so the exact same run can be repeated later.</p>
+<p class="like"><b>It's like</b> a driving test: the examiner sets up situations on purpose, watches what the driver does, and marks every mistake.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: testbench terms, standards and open-source tools</summary>
+<p>The design is written at register transfer level (RTL), usually in SystemVerilog, Verilog or VHDL, and run in a logic simulator. Directed tests drive one planned scenario each. Constrained random tests let a solver pick input values that satisfy declared constraints, which reaches combinations no one listed; the seed makes each run repeatable. A scoreboard compares the design's outputs with a reference model's predictions.</p>
+<dl class="facts">
+<dt>SystemVerilog</dt><dd>IEEE 1800, a unified hardware design, specification and verification language. Its scope includes writing test benches using coverage, assertions, object-oriented programming and constrained random verification. IEEE 1800-2023 is free to download through the IEEE GET Program, courtesy of Accellera (Accellera press release, 4 March 2024).</dd>
+<dt>UVM</dt><dd>The Universal Verification Methodology, an Accellera standard published as IEEE 1800.2, a class library for building reusable SystemVerilog testbench components. As of December 2026, Accellera's downloads page lists the UVM 2020-3.2 reference implementation as the current release.</dd>
+<dt>cocotb</dt><dd>An open-source, coroutine-based cosimulation testbench environment for verifying VHDL and SystemVerilog RTL with testbenches written in Python, under the BSD licence. It works with commonly used RTL simulators, including Verilator and Icarus Verilog.</dd>
+<dt>Verilator</dt><dd>An open-source tool that compiles Verilog and SystemVerilog into an optimized, optionally multithreaded model wrapped in a C++ or SystemC module, licensed under the GNU LGPL version 3 or the Perl Artistic License 2.0.</dd>
+</dl>
+</details>
+</div>
+</section>
+
+<section class="band" id="coverage">
+<div class="wrap">
+<h2>Coverage keeps score of what has been tried</h2>
+<p><b>Coverage</b> is a checklist that fills itself in while tests run. One kind records which lines of the design have run at least once. Another kind records which situations from the test plan have really happened, such as "the memory was full when a new message arrived".</p>
+<p>Running every line once is not enough. A bug can hide in a mix of situations that each worked fine on its own. That is what the bug trap shows: the last squares are the hardest to reach, and the team keeps adding tests until the checklist is done.</p>
+<p class="wow"><b>Wow:</b> coverage tells you where you have looked. It can't tell you about a situation nobody thought to put on the list.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: code coverage, functional coverage and coverage closure</summary>
+<p>Code coverage is measured automatically by the simulator from the RTL: statement or line, branch, condition or expression, toggle (each signal bit seen at 0 and 1), and state machine states and transitions. Functional coverage is written by the verification engineer from the verification plan. In SystemVerilog it uses covergroups, coverpoints with bins, and crosses that record combinations of values, which is where the rare corners in the picture live.</p>
+<p>Coverage closure is the work of reaching the plan's coverage goals: adding directed tests, changing random constraints or seeds, and reviewing each remaining hole until it is covered or explained and waived. Full coverage measures the plan, not correctness: a scenario missing from the plan, or a check missing from the testbench, does not show up as a hole.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="assertions">
+<div class="wrap">
+<h2>Assertions are rules that shout the moment they break</h2>
+<p>An <b>assertion</b> is a rule written into the design or the testbench, such as "every question gets an answer soon" or "two parts never use the same wire at once". While tests run, the rule is checked at every tick of the chip's clock. The moment it breaks, it points at the exact time and place.</p>
+<p>Without rules like these, a mistake can stay quiet inside the chip for a long time and only cause trouble much later, far away from where it began.</p>
+<p class="like"><b>It's like</b> a smoke alarm: it doesn't put out the fire, but it tells you straight away that something is wrong, and where.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: SystemVerilog assertions</summary>
+<p>SystemVerilog Assertions (SVA) are part of IEEE 1800. Immediate assertions check a condition when a procedural statement runs. Concurrent assertions describe behaviour over time with sequences and properties, sampled on a clock edge. For example:</p>
+<p><code>assert property (@(posedge clk) req |-&gt; ##[1:4] ack);</code></p>
+<p>reads: whenever <code>req</code> is high on a rising clock edge, <code>ack</code> must be high on at least one clock edge 1 to 4 cycles later. A <code>cover property</code> statement records that a scenario actually happened, so assertions also feed functional coverage. The same properties can be checked in simulation and by formal tools, which is the next section.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="formal">
+<div class="wrap">
+<h2>Formal checking tries every input, but only so far</h2>
+<p>Tests try some situations. <b>Formal checking</b> uses maths to look at every possible input at once, step by step from the start, hunting for any way to break a rule. If it finds one, it hands back the exact steps that break it, so an engineer can watch the bug happen.</p>
+<p>There is a catch. Many formal checks only look a set number of steps ahead. Finding nothing in 20 steps means there is no way to break the rule within 20 steps. It does not mean the rule can never break: a way that needs 21 steps would be missed. To show a rule can never break, the tool needs an extra kind of reasoning called <b>induction</b>, and that doesn't always succeed.</p>
+<p class="wow"><b>Wow:</b> formal tools are good at small, tricky parts. On a whole big chip, the number of possibilities usually grows too large, so teams use them on the parts where they help most.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: bounded checks and full proofs</summary>
+<p>Bounded model checking (BMC) unrolls the design for k clock cycles from reset and asks a SAT or SMT solver whether any input sequence violates a property within those cycles. A violation comes back as a counterexample trace. No counterexample within k cycles is a bounded result, not a proof: a violation reachable only after more cycles is not examined.</p>
+<p>An unbounded proof needs more. k-induction adds an inductive step: if the property holds for k consecutive cycles from any state, it must hold on the next. The step can fail from states the design can never reach, and engineers then add helper assertions (invariants) to rule them out. Other unbounded methods exist, such as property directed reachability. None is certain to finish on a large design.</p>
+<dl class="facts">
+<dt>SymbiYosys</dt><dd>SBY, an open-source front end for Yosys-based formal verification flows from YosysHQ, under the ISC licence. Its <code>bmc</code> mode is a bounded model check of assertions in which only the specified number of cycles are considered (default depth 20); its <code>prove</code> mode is an unbounded model check, with k-induction in the smtbmc engine; <code>cover</code> generates a set of shortest traces that reach all cover statements.</dd>
+</dl>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="regressions">
+<div class="wrap">
+<h2>Every change means running the tests again</h2>
+<p>A chip design changes every day while engineers fix and add things. A fix in one place can break something somewhere else. So teams keep a big pile of tests, called a <b>regression</b>, and run all of it again and again, often overnight on a room full of computers.</p>
+<p>The chance-based tests get new seeds each time, so every run wanders into some new situations. In the morning, a list of passes and failures is waiting.</p>
+<p class="like"><b>It's like</b> checking every answer in your homework again after you change one, just in case the change broke another.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: regressions</summary>
+<p>A regression suite combines directed tests, constrained random tests with fresh seeds, and a fixed set of seeds known to reach important scenarios. Teams often run a short subset on every change and the full suite overnight or on a schedule. Coverage from every run is merged into one database, so progress toward closure is tracked across the whole suite, and tests that add no new coverage can be dropped or run less often. A failing test is recorded with its seed, simulator version and design revision, so it can be rerun exactly.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="triage">
+<div class="wrap">
+<h2>Then someone sorts the failures and finds the first cause</h2>
+<p>A night of tests can end with a long list of failures. Often many of them come from one single mistake. So the first job is <b>sorting</b>: failures with the same error go in one pile, and the team looks closely at one example from each pile.</p>
+<p>Then comes the detective work. The engineer reruns the failing test and goes back in time through the recorded signals, called <b>waveforms</b>, to the first moment something went wrong. The cause can be in the design or in the test itself, so both are suspects.</p>
+<p class="wow"><b>Wow:</b> surveys of chip projects find that checking engineers spend more of their time on this detective work than on anything else.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: debug and triage</summary>
+<p>Triage bins failures by signature, typically the first error message with run-specific details such as times, addresses and seeds removed, or the name of the assertion or scoreboard check that fired. Each bin gets an owner and a classification: design bug, testbench bug, or a tool or environment problem. The failing seed is rerun with full waveform dumping (VCD or FST files) and the engineer traces back from the first error, not the last, to the root cause.</p>
+<p>For verification engineers, debug is the largest single activity. The 2018 Wilson Research Group study (published January 2019) found that verification engineers spend more of their time in debugging than in any other activity, and that the share grew from 39 percent in 2016 to 44 percent in 2018. The 2022 edition (published December 2022) again found that IC/ASIC verification engineers spend more of their time debugging than on any other activity.</p>
+</details>
+</div>
+</section>
+
+<aside class="band alt" id="sorting-tool" aria-label="About IP Nirmaan">
+<div class="wrap">
+<p>IP Nirmaan builds a tool for the sorting step, called <a href="/#veritriage">VeriTriage</a>. It reads simulation logs, coverage and waveforms and explains failures from that recorded evidence. It has not yet been measured on a real team's regression.</p>
+</div>
+</aside>
+
+<section class="band" id="quiz">
+<div class="wrap">
+<h2>Quick quiz</h2>
+<div class="quiz">
+<details><summary>Why can't a chip be fixed with an update, like an app?</summary><p>Its wires are printed into the silicon. To fully fix a mistake you have to change the design and make new chips, so the checking happens first.</p></details>
+<details><summary>In the bug trap, why does the last bug take so many tests?</summary><p>It hides in the rarest corner, a situation tests reach last. Everyday situations get tried early; rare ones need many more tests.</p></details>
+<details><summary>A formal check looked 20 steps ahead and found nothing. Is the design free of bugs?</summary><p>Not for sure. It means no way to break the rule within 20 steps. A bug that needs more steps could still hide; showing it can never break needs induction.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<h2>Sources and dates</h2>
+<ol>
+<li><a href="https://blogs.sw.siemens.com/verificationhorizons/2019/01/29/part-8-the-2018-wilson-research-group-functional-verification-study/">Part 8: The 2018 Wilson Research Group Functional Verification Study</a>, Harry Foster, Verification Horizons blog, Siemens, 29 January 2019. Read on 6 December 2026.</li>
+<li><a href="https://blogs.sw.siemens.com/verificationhorizons/2022/12/12/part-8-the-2022-wilson-research-group-functional-verification-study/">Part 8: The 2022 Wilson Research Group Functional Verification Study</a>, Harry Foster, Verification Horizons blog, Siemens, 12 December 2022. Read on 6 December 2026.</li>
+<li><a href="https://standards.ieee.org/ieee/1800/7743/">IEEE 1800-2023, Standard for SystemVerilog: Unified Hardware Design, Specification, and Verification Language</a>, IEEE Standards Association, undated. Read on 6 December 2026.</li>
+<li><a href="https://accellera.org/news/press-releases/394-accellera-announces-ieee-1800-2023-standard-available-through-ieee-get-program">Accellera Announces IEEE 1800-2023 Standard Available Through IEEE GET Program</a>, Accellera, 4 March 2024. Read on 6 December 2026.</li>
+<li><a href="https://www.accellera.org/downloads/standards/uvm">Universal Verification Methodology (UVM) downloads</a>, Accellera, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.cocotb.org/">cocotb</a>, the cocotb project, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.veripool.org/verilator/">Verilator</a>, Veripool, undated. Read on 6 December 2026.</li>
+<li><a href="https://symbiyosys.readthedocs.io/en/latest/">SymbiYosys (SBY) documentation</a> and its <a href="https://symbiyosys.readthedocs.io/en/latest/reference.html">reference for the .sby file format</a>, YosysHQ, undated. Read on 6 December 2026.</li>
+<li><a href="https://github.com/YosysHQ/sby/blob/main/COPYING">SBY licence file (ISC)</a>, YosysHQ on GitHub, undated. Read on 6 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 6 December 2026. Facts change; each figure says when it was true.</p>
+<p class="names">Company names belong to their owners. IP Nirmaan is not affiliated with any company named here, and naming one is not an endorsement.</p>
+</div>
+</section>
+
+<nav class="band next" aria-label="Keep reading">
+<div class="wrap">
+<a href="/knowledge/">Pick the next topic →</a>
+<a href="/knowledge/designing-chips/">Back to Designing chips</a>
+</div>
+</nav>
+</main>
+
+<footer class="band foot">
+<div class="wrap">
+<nav class="topics" aria-label="Knowledge topics"><a href="/knowledge/making-chips/">Making chips</a><a href="/knowledge/chip-ip/">Chip IP</a><a href="/knowledge/designing-chips/">Designing chips</a></nav>
+<a href="https://www.nirmaan.online/privacy.html">Privacy</a>
+<a href="https://www.nirmaan.online/terms.html">Terms</a>
+<span>© 2026 Nirmaan</span>
+</div>
+</footer>
+
+<script src="/knowledge/checking-a-chip/bugtrap.js" defer></script>
+</body>
+</html>
