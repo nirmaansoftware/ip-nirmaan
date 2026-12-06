@@ -87,8 +87,8 @@ ${label(38, 1, 'Light', 212)}${label(123, 2, 'Stencil', 222)}${label(222, 3, 'Le
 {
   const LIGHTS = [
     {id: 'lamp', name: 'Lamp light', nm: 365, line: 350, made: 'Made by a very bright mercury lamp. Chips of the late 1980s and 1990s were printed this way, and some simple layers still are.', like: 'drawing with a fat marker.', wow: 'its lines were already more than a hundred times thinner than a hair.'},
-    {id: 'duv', name: 'Deep ultraviolet', nm: 193, line: 40, made: 'Made by a laser filled with argon and fluorine gas. With the water-drop trick, it prints most layers of almost every chip made today.', like: 'swapping the marker for a sharp pencil.', wow: 'with clever tricks it draws lines about five times thinner than its own wave.'},
-    {id: 'euv', name: 'Extreme ultraviolet', nm: 13.5, line: 15, made: 'Made by hitting tiny drops of melted tin with a laser, about 50,000 times a second. Air and glass swallow this light, so the machine works in a vacuum and uses mirrors instead of lenses. It prints the tiniest layers of the newest chips.', like: 'drawing with the tip of a needle.', wow: 'the machine is about as big as a bus, and it travels to the factory in about 40 shipping containers.'}
+    {id: 'duv', name: 'Deep ultraviolet', nm: 193, line: 40, made: 'Made by a laser filled with argon and fluorine gas. It prints many layers of almost every chip made today. With the water-drop trick it draws its finest lines.', like: 'swapping the marker for a sharp pencil.', wow: 'with clever tricks it draws lines about five times thinner than its own wave.'},
+    {id: 'euv', name: 'Extreme ultraviolet', nm: 13.5, line: 13, made: 'Made by hitting tiny drops of melted tin with a laser, up to 50,000 times a second. Air and glass swallow this light, so the machine works in a vacuum and uses mirrors instead of lenses. It prints the tiniest layers of the newest chips.', like: 'drawing with the tip of a needle.', wow: 'the machine is about as big as a bus, and it travels to the factory in about 40 shipping containers.'}
   ];
   const svg = $('lsvg');
   let cur = 1;

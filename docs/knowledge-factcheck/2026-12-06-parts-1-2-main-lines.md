@@ -1,7 +1,7 @@
 # Fact check: main lines of parts 1 and 2 (/knowledge/sand-to-wafer/, /knowledge/india-sand-to-chips/)
 
 Date: 2026-12-06. Written by the integrator (agent) from two fact-check seat passes (agent check), 2026-12-06.
-Never a sign-off or a person's approval. Every source was opened and read on 6 December 2026 (free, no login).
+Never a person's approval. Every source was opened and read on 6 December 2026 (free, no login).
 
 Scope: the founder's main lines, the part 2 map and its pins (chips.js), as published in this pull request. The
 Go deeper layers and Who makes it tables come later and have their own files. pib.gov.in and pmindia.gov.in
