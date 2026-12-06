@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import importlib.util
 import json
 import re
 from pathlib import Path
@@ -30,7 +31,8 @@ import pytest
 
 from nirmaan.company import CONSTITUTION
 
-SITE = Path(__file__).resolve().parent.parent / "site"
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
 HTML = (SITE / "index.html").read_text(encoding="utf-8")
 # The repository's README is public copy too (the GitHub page), so it follows
 # the same copy rules as the page.
@@ -412,18 +414,93 @@ def test_explainer_contract(url: str) -> None:
     assert sources and 'href="https://' in sources.group(0) and "Last checked:" in sources.group(0), url
     if '<table class="who"' in page:
         assert "IP Nirmaan is not affiliated with any company named here" in page, url
-    topics = re.search(r'<nav class="topics"[^>]*>.*?</nav>', page, re.S)
-    assert topics and re.findall(r'href="(/knowledge/[^"]+/)"', topics.group(0)) == _hubs(), url
-    nxt = re.search(r'<nav class="band next"[^>]*>.*?</nav>', page, re.S)
-    assert nxt, url
-    for ref in re.findall(r'href="(/[^"#]*)"', nxt.group(0)):
-        assert (SITE / ref.strip("/") / "index.html").is_file(), (url, ref)
+    assert '<nav class="pager"' in page and '<details class="srcs">' in sources.group(0), url
     if 'class="explainer' in page:
         assert 'href="/knowledge/explainer.css"' in page, url
         assert '<details class="deeper">' in page, url
         for body in re.findall(r'<svg[^>]*\brole="img"[^>]*>(.*?)</svg>', page, re.S):
             assert re.search(r"<(?:rect|path|circle|line|polyline|polygon|ellipse|text|g|use)\b", body), url
         assert not re.search(r"\son[a-z]+\s*=", page), url
+
+
+def _knav():
+    spec = importlib.util.spec_from_file_location("knowledge_nav", ROOT / "scripts" / "knowledge_nav.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_knowledge_navigation_is_generated_from_one_reading_path() -> None:
+    nav = _knav()
+    assert nav.main_check() == [], "run python3 scripts/knowledge_nav.py"
+    # The reading path is the hubs' order, with the hub cards' names and taglines.
+    assert [f"/knowledge/{s}/" for s, *_ in nav.PATH] == _explainers()
+    assert [f"/knowledge/{s}/" for s, *_ in nav.TOPICS] == _hubs()
+    cards = {}
+    for page_url in ["/knowledge/", *_hubs()]:
+        for href, name, tag in re.findall(r'<a href="(/knowledge/[^"]+/)">([^<]+)</a>\s*</h2>\s*'
+                                          r'<p class="product-card__tagline">([^<]+)</p>', _read(page_url)):
+            cards[href] = (name, tag)
+    for slug, topic, name, tag in nav.PATH:
+        assert cards[f"/knowledge/{slug}/"] == (name, tag), slug
+        assert f"/knowledge/{slug}/" in CARD_LINK.findall(_read(f"/knowledge/{topic}/")), slug
+    for slug, label, tag in nav.TOPICS:
+        assert cards[f"/knowledge/{slug}/"] == (label, tag), slug
+
+
+PAGER = re.compile(r'<nav class="k?pager".*?</nav>', re.S)
+
+
+def _pager_links(page: str) -> dict[str, str]:
+    pager = PAGER.findall(page)
+    assert len(pager) == 1
+    return {rel: href for href, rel in re.findall(r'href="([^"]+)" rel="(prev|next)"', pager[0])}
+
+
+def test_every_knowledge_page_ends_with_previous_and_next() -> None:
+    path = _explainers()
+    for i, url in enumerate(path):
+        page = _read(url)
+        links = _pager_links(page)
+        assert links == {"prev": path[i - 1] if i else "/knowledge/",
+                         "next": path[i + 1] if i + 1 < len(path) else "/knowledge/"}, url
+        assert f"Part {i + 1} of {len(path)}" in page, url
+        assert f'<link rel="prefetch" href="{links["next"]}" />' in page, url
+        # The pager comes after the story and before the folded sources.
+        assert page.index('<nav class="pager"') < page.index('id="sources"'), url
+    hubs = _hubs()
+    shell = ["/knowledge/", *hubs]
+    for i, url in enumerate(shell):
+        links = _pager_links(_read(url))
+        want = {"next": shell[i + 1] if i + 1 < len(shell) else path[0]}
+        if i:
+            want["prev"] = shell[i - 1]
+        assert links == want, url
+
+
+def test_explainers_carry_skip_link_topic_tabs_and_jump_list() -> None:
+    hubs = _hubs()
+    for url in _explainers():
+        page = _read(url)
+        assert '<a class="skip" href="#main">' in page and '<main id="main"' in page, url
+        tabs = re.search(r'<nav class="ktabs" aria-label="Knowledge topics">.*?</nav>', page, re.S)
+        assert tabs, url
+        assert re.findall(r'class="ktabs__link" href="([^"]+)"', tabs.group(0)) == ["/knowledge/", *hubs], url
+        assert re.findall(r'href="([^"]+)" aria-current="true"', tabs.group(0)) == [_hub_of(url)], url
+        assert '<nav class="topics"' not in page and '<nav class="band next"' not in page, url
+        ids = set(re.findall(r'\bid="([^"]+)"', page))
+        jump = re.search(r'<nav class="jump".*?</nav>', page, re.S)
+        targets = re.findall(r'href="#([^"]+)"', jump.group(0) if jump else page[:page.index("</header>")])
+        assert targets and set(targets) <= ids, url
+        sources = re.search(r'<section[^>]*id="sources".*?</section>', page, re.S).group(0)
+        count = re.search(r'class="srcs__count">\((\d+)\)<', sources)
+        assert count and int(count.group(1)) == len(re.findall(r"<li\b", sources)), url
+
+
+def test_knowledge_pages_stay_within_the_weight_budget() -> None:
+    for folder in sorted(p.parent for p in KNOWLEDGE.glob("*/index.html")):
+        weight = sum(f.stat().st_size for f in folder.iterdir() if f.suffix in {".html", ".js"})
+        assert weight <= 45_000, (folder.name, weight)
 
 
 BANNED_ON_KNOWLEDGE = [
