@@ -35,7 +35,7 @@ flat, so a page never moves when topics change.
 | Tab (hub) | Explainers, in reading order |
 |---|---|
 | How chips work (`/knowledge/how-chips-work/`) | Part 1 `/knowledge/inside-a-chip/` |
-| Making chips (`/knowledge/making-chips/`) | Part 1 `/knowledge/sand-to-wafer/` (the founder's artifact "Sand to Silicon Wafer"), Part 2 `/knowledge/india-sand-to-chips/` (the founder's artifact "India Sand to Chips"), Part 3 `/knowledge/how-chips-get-printed/` |
+| Making chips (`/knowledge/making-chips/`) | Part 1 `/knowledge/sand-to-wafer/` (the founder's artifact "Sand to Silicon Wafer"), Part 2 `/knowledge/india-sand-to-chips/` (the founder's artifact "India Sand to Chips"), Part 3 `/knowledge/how-chips-get-printed/`, Part 4 `/knowledge/wafer-to-chip/` |
 | Chip IP (`/knowledge/chip-ip/`) | Part 1 `/knowledge/what-is-chip-ip/` |
 | Chip design (`/knowledge/designing-chips/`) | Part 1 `/knowledge/idea-to-tape-out/`, Part 2 `/knowledge/checking-a-chip/` |
 | Who makes what (`/knowledge/who-makes-what/`) | Part 1 `/knowledge/chip-business-map/`, Part 2 `/knowledge/india-chip-companies/` |
@@ -237,6 +237,23 @@ unchanged. What was and was not checked:
 - **16 Links:** every pager and tab link reaches a page in `site/` (a test checks this); the 31 Sources
   links were opened on 2026-12-06 by the builder and again by the check pass; live links not yet checked.
 - **Facts:** every claim has a row in `docs/knowledge-factcheck/2026-12-06-india-chip-companies.md`.
+
+From wafer to finished chip, added 2026-12-06 (`/knowledge/wafer-to-chip/` with `trip.js`, part 4 of
+Making chips). No forms, cookies, keys or third-party loads, so items 3 to 5, 17 and 18 are unchanged.
+What was and was not checked:
+
+- **1, 2 Privacy and terms; 9 Sitemap:** the page has the site footer and is in `sitemap.xml` with its
+  own canonical URL (tests check both).
+- **6, 7 Meta and preview:** title, description, canonical and `og:` tags; it reuses `og-image.png`.
+- **10 Alt text:** no `<img>`; the station drawings and the cut-open drawing carry `role="img"` and a
+  label, and the same facts are in the text.
+- **11, 12 Size and speed:** speed not measured. The page's own HTML plus script is under the 45,000 byte
+  budget a test keeps. No new font or image.
+- **13, 14 Contrast and mobile:** not measured: looked at in a local browser at phone and desktop widths
+  (light), no sideways scroll and no console errors, with no recorded run committed.
+- **16 Links:** every pager and tab link reaches a page in `site/` (a test checks this); the Sources links
+  were opened on 2026-12-06 by the builder and again by the check pass; live links not yet checked.
+- **Facts:** every claim has a row in `docs/knowledge-factcheck/2026-12-06-wafer-to-chip.md`.
 
 ## Deploying
 

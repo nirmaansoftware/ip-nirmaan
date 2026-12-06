@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From wafer to finished chip · IP Nirmaan Knowledge</title>
+<meta name="description" content="How a printed wafer becomes chips you can use: tested, cut, wired, coated, tested again and sometimes stacked. Explained for curious kids, with a deeper layer for engineers.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/wafer-to-chip/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/wafer-to-chip/">
+<meta property="og:title" content="From wafer to finished chip">
+<meta property="og:description" content="A printed wafer is not yet a chip you can use. Follow one chip as it is tested, cut out, wired up, coated, tested again and stacked.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<style>
+/* VOICE everyday learning for a curious kid: what happens to a wafer after printing
+   IDEA one primary message: a printed wafer is not yet a chip you can use
+   PICTURE "The chip's trip after the printer": seven stations on a belt, then a cut side view of three ways to join a chip
+   COLOUR shared tokens only: cobalt belt and numbers, ink outlines and icons, card boxes; the current station turns ink
+   TYPE the site's own: Archivo display + Hanken Grotesk text
+   LAYOUT title band, trip under it (wide on big screens, tall on phones); one band per station; quiz, sources */
+.tripbox{background:var(--card);border-radius:20px;padding:clamp(12px,2vw,22px)}
+.tv{display:block;width:100%;height:auto}
+.tv-tall{display:none;max-width:400px;margin:0 auto}
+@media(max-width:640px){.tv-wide{display:none}.tv-tall{display:block}}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.defs *{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.defs .f{fill:currentColor}
+.belt{fill:none;stroke:color-mix(in srgb,var(--cob) 28%,var(--bg));stroke-linecap:round}
+.chev{fill:none;stroke:var(--cob);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.stn{cursor:pointer}
+.stn rect{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.stn circle{fill:var(--cob);stroke:var(--card);stroke-width:3}
+.stn text{fill:var(--ink);font:800 18px var(--body)}
+.tv-wide text,.stn .nt{text-anchor:middle}
+.stn .nt{fill:#fff;font-size:15px}
+.stn use{color:var(--ink)}
+.stn.on rect{fill:var(--ink)}
+.stn.on text:not(.nt),.stn.on use{fill:var(--bg);color:var(--bg)}
+.trip{margin:12px 0 0;padding-left:1.4em;max-width:80ch}
+.trip li{margin:2px 0}
+.pick{display:none}
+.js .pick{display:block}
+.readout{min-height:3.2em;font-weight:700;margin:12px 0 0;max-width:80ch}
+.stop{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0 0 4px}
+.side{background:var(--card);border-radius:20px;padding:clamp(12px,2vw,22px);margin:16px 0}
+.sv{display:block;width:100%;max-width:760px;height:auto;margin:0 auto}
+.sv .base{fill:color-mix(in srgb,var(--cob) 28%,var(--bg));stroke:var(--ink);stroke-width:2}
+.sv .die{fill:var(--ink)}
+.sv .w{fill:none;stroke:var(--cob);stroke-width:3}
+.sv .b{fill:var(--cob)}
+.sv text{fill:var(--ink);font:800 17px var(--body);text-anchor:middle}
+</style>
+<!-- knav:head -->
+<link rel="prefetch" href="/knowledge/what-is-chip-ip/" />
+<!-- /knav:head -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Overview</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/" aria-current="true">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/making-chips/">Making chips</a></li><li aria-current="page">Part 4</li></ol></nav>
+<p class="eyebrow">Making chips · Part 5 of 10 in Knowledge</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>From wafer to finished chip</h1>
+<p class="lead">A printed wafer holds many chips, but none of them can go into a phone yet. Each one is tested, cut out, given a body with metal contacts, and tested again. Follow one chip on its trip.</p>
+</div>
+<div class="tripbox">
+<h3>The chip's trip after the printer</h3>
+<svg class="defs" aria-hidden="true" focusable="false">
+<symbol id="i1" viewBox="-30 -25 60 50"><circle cx="0" cy="8" r="16"/><path d="M-16 8h32M0-8v32M-16-24l12 22M16-24l-12 22"/></symbol>
+<symbol id="i2" viewBox="-30 -25 60 50"><circle cx="0" cy="-6" r="14"/><circle cx="0" cy="-6" r="3"/><path d="M-26 17h21M3 17h23"/></symbol>
+<symbol id="i3" viewBox="-30 -25 60 50"><rect x="-26" y="12" width="52" height="8"/><rect class="f" x="-11" y="-1" width="22" height="10"/><path d="M0-24v15M-6-15l6 6 6-6"/></symbol>
+<symbol id="i4" viewBox="-30 -25 60 50"><rect x="-26" y="12" width="52" height="8"/><rect class="f" x="-11" y="-1" width="22" height="10"/><path d="M-8-1C-14-20-24-12-23 12M8-1C14-20 24-12 23 12"/></symbol>
+<symbol id="i5" viewBox="-30 -25 60 50"><rect class="f" x="-20" y="-16" width="40" height="26" rx="3"/><path d="M-15 10v10M-5 10v10M5 10v10M15 10v10"/></symbol>
+<symbol id="i6" viewBox="-30 -25 60 50"><rect x="-18" y="-18" width="36" height="36" rx="4"/><path d="M-9 0l6 7 12-14"/></symbol>
+<symbol id="i7" viewBox="-30 -25 60 50"><rect x="-26" y="14" width="52" height="7"/><rect class="f" x="-22" y="-2" width="14" height="13"/><rect x="-3" y="5" width="24" height="6"/><rect x="-3" y="-4" width="24" height="6"/><rect x="-3" y="-13" width="24" height="6"/><rect x="-3" y="-22" width="24" height="6"/></symbol>
+</svg>
+<svg class="tv tv-wide" viewBox="0 0 1000 220" role="img" aria-label="The chip's trip after the printer, left to right. 1 Probe: needles test every chip on the wafer. 2 Saw: the wafer is ground thin and cut into single chips. 3 Attach: each good chip is fixed onto a base. 4 Wire or bump: thin wires or tiny solder balls join it to the base. 5 Coat: a hard plastic coat and a printed name. 6 Final test: the finished chips are tested again, hot and cold, and sorted. 7 Stacked package: some packages hold several chips side by side or stacked.">
+<path class="belt" stroke-width="40" d="M0 115H1000"/>
+<path class="chev" d="M138 107l7 8-7 8M280 107l7 8-7 8M422 107l7 8-7 8M564 107l7 8-7 8M706 107l7 8-7 8M848 107l7 8-7 8"/>
+<g class="stn" data-k="0"><rect x="8" y="34" width="126" height="160" rx="14"/><circle cx="71" cy="34" r="14"/><text class="nt" x="71" y="39">1</text><use href="#i1" x="41" y="62" width="60" height="50"/><text x="71" y="150">Probe</text></g>
+<g class="stn" data-k="1"><rect x="150" y="34" width="126" height="160" rx="14"/><circle cx="213" cy="34" r="14"/><text class="nt" x="213" y="39">2</text><use href="#i2" x="183" y="62" width="60" height="50"/><text x="213" y="150">Saw</text></g>
+<g class="stn" data-k="2"><rect x="292" y="34" width="126" height="160" rx="14"/><circle cx="355" cy="34" r="14"/><text class="nt" x="355" y="39">3</text><use href="#i3" x="325" y="62" width="60" height="50"/><text x="355" y="150">Attach</text></g>
+<g class="stn" data-k="3"><rect x="434" y="34" width="126" height="160" rx="14"/><circle cx="497" cy="34" r="14"/><text class="nt" x="497" y="39">4</text><use href="#i4" x="467" y="62" width="60" height="50"/><text x="497" y="146">Wire</text><text x="497" y="170">or bump</text></g>
+<g class="stn" data-k="4"><rect x="576" y="34" width="126" height="160" rx="14"/><circle cx="639" cy="34" r="14"/><text class="nt" x="639" y="39">5</text><use href="#i5" x="609" y="62" width="60" height="50"/><text x="639" y="150">Coat</text></g>
+<g class="stn" data-k="5"><rect x="718" y="34" width="126" height="160" rx="14"/><circle cx="781" cy="34" r="14"/><text class="nt" x="781" y="39">6</text><use href="#i6" x="751" y="62" width="60" height="50"/><text x="781" y="146">Final</text><text x="781" y="170">test</text></g>
+<g class="stn" data-k="6"><rect x="860" y="34" width="126" height="160" rx="14"/><circle cx="923" cy="34" r="14"/><text class="nt" x="923" y="39">7</text><use href="#i7" x="893" y="62" width="60" height="50"/><text x="923" y="146">Stacked</text><text x="923" y="170">package</text></g>
+</svg>
+<svg class="tv tv-tall" viewBox="0 0 360 770" role="img" aria-label="The chip's trip after the printer, top to bottom. 1 Probe: needles test every chip on the wafer. 2 Saw: the wafer is ground thin and cut into single chips. 3 Attach: each good chip is fixed onto a base. 4 Wire or bump: thin wires or tiny solder balls join it to the base. 5 Coat: a hard plastic coat and a printed name. 6 Final test: the finished chips are tested again, hot and cold, and sorted. 7 Stacked package: some packages hold several chips side by side or stacked.">
+<path class="belt" stroke-width="36" d="M48 0V770"/>
+<path class="chev" d="M40 99l8 7 8-7M40 209l8 7 8-7M40 319l8 7 8-7M40 429l8 7 8-7M40 539l8 7 8-7M40 649l8 7 8-7"/>
+<g class="stn" data-k="0"><rect x="20" y="10" width="320" height="90" rx="14"/><circle cx="48" cy="55" r="14"/><text class="nt" x="48" y="60">1</text><use href="#i1" x="80" y="30" width="60" height="50"/><text x="160" y="62">Probe</text></g>
+<g class="stn" data-k="1"><rect x="20" y="120" width="320" height="90" rx="14"/><circle cx="48" cy="165" r="14"/><text class="nt" x="48" y="170">2</text><use href="#i2" x="80" y="140" width="60" height="50"/><text x="160" y="172">Saw</text></g>
+<g class="stn" data-k="2"><rect x="20" y="230" width="320" height="90" rx="14"/><circle cx="48" cy="275" r="14"/><text class="nt" x="48" y="280">3</text><use href="#i3" x="80" y="250" width="60" height="50"/><text x="160" y="282">Attach</text></g>
+<g class="stn" data-k="3"><rect x="20" y="340" width="320" height="90" rx="14"/><circle cx="48" cy="385" r="14"/><text class="nt" x="48" y="390">4</text><use href="#i4" x="80" y="360" width="60" height="50"/><text x="160" y="392">Wire or bump</text></g>
+<g class="stn" data-k="4"><rect x="20" y="450" width="320" height="90" rx="14"/><circle cx="48" cy="495" r="14"/><text class="nt" x="48" y="500">5</text><use href="#i5" x="80" y="470" width="60" height="50"/><text x="160" y="502">Coat</text></g>
+<g class="stn" data-k="5"><rect x="20" y="560" width="320" height="90" rx="14"/><circle cx="48" cy="605" r="14"/><text class="nt" x="48" y="610">6</text><use href="#i6" x="80" y="580" width="60" height="50"/><text x="160" y="612">Final test</text></g>
+<g class="stn" data-k="6"><rect x="20" y="670" width="320" height="90" rx="14"/><circle cx="48" cy="715" r="14"/><text class="nt" x="48" y="720">7</text><use href="#i7" x="80" y="690" width="60" height="50"/><text x="160" y="722">Stacked package</text></g>
+</svg>
+<ol class="trip" id="trip">
+<li><b>Probe:</b> tiny needles touch every chip on the wafer to check that it works. Bad chips are marked on a map.</li>
+<li><b>Saw:</b> the wafer is ground thin, then cut into single chips.</li>
+<li><b>Attach:</b> each good chip is fixed onto a base that has metal contacts.</li>
+<li><b>Wire or bump:</b> thin wires, or tiny solder balls under the chip, join it to the base.</li>
+<li><b>Coat:</b> a hard plastic coat protects the chip, and a name is printed on it.</li>
+<li><b>Final test:</b> the finished chips are tested again, hot and cold, and sorted.</li>
+<li><b>Stacked package:</b> some packages hold several chips, side by side or piled up.</li>
+</ol>
+<div class="pick">
+<div class="row" role="group" aria-label="Follow the chip">
+<button type="button" id="back">Back</button>
+<button type="button" class="go" id="next">Next</button>
+</div>
+<p class="readout" id="readout" aria-live="polite">Press Next, or tap a station, to follow the chip.</p>
+</div>
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (8)</summary><ol><li><a href="#probe">Every chip on the wafer gets checked first</a></li><li><a href="#cut">The wafer is made thin, then cut into single chips</a></li><li><a href="#wire">Each chip is fixed down and wired up</a></li><li><a href="#coat">A hard coat and a name</a></li><li><a href="#final">Tested again, hot and cold</a></li><li><a href="#stack">Some packages hold many chips</a></li><li><a href="#who">Some companies pack and test chips for others</a></li><li><a href="#quiz">Quick quiz</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band" id="probe">
+<div class="wrap">
+<p class="stop">Stop 1: Probe</p>
+<h2>Every chip on the wafer gets checked first</h2>
+<p>A machine brings the wafer and a card full of tiny needles together. The needles touch the little metal pads of one chip, and a tester sends signals in to see if the chip answers correctly. Then the wafer moves, and the needles check the next chip.</p>
+<p>Chips that fail are marked on a map of the wafer. Later, only the good ones are picked up. Nobody wants to spend work packing a chip that is already broken.</p>
+<p class="like"><b>It's like</b> a teacher checking every answer on a worksheet before it is handed in, and circling the wrong ones.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: wafer test and who builds the testers</summary>
+<p>Wafer test runs after the last wiring layers are made and before packaging. A wafer handler called a prober steps the wafer under a probe card, an array of microscopic needles that contacts the chip's bond pads, while automated test equipment (ATE) drives test patterns. Failing dies were once marked with a dot of ink; today the result is stored as a file called a wafer map, which the die attach step reads so that it picks only good dies.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: wafer and chip test equipment. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">Advantest</th><td data-label="Based in">Japan</td><td data-label="What they make here">Automated test equipment for chips, and handlers that carry chips to the tester and sort them by result.</td></tr>
+<tr><th scope="row">FormFactor</th><td data-label="Based in">United States</td><td data-label="What they make here">Probe cards and probe stations for testing chips on the wafer.</td></tr>
+<tr><th scope="row">Teradyne</th><td data-label="Based in">United States</td><td data-label="What they make here">Automated test equipment for semiconductors.</td></tr>
+<tr><th scope="row">Tokyo Seimitsu (Accretech)</th><td data-label="Based in">Japan</td><td data-label="What they make here">Probing machines that move and position wafers to test the chips on them.</td></tr>
+</tbody>
+</table>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="cut">
+<div class="wrap">
+<p class="stop">Stop 2: Saw</p>
+<h2>The wafer is made thin, then cut into single chips</h2>
+<p>First, the back of the wafer is ground away until it is very thin, so the finished chip can fit in thin things like bank cards. Then the wafer is stuck onto a sheet of sticky tape stretched across a metal ring, and cut along the narrow gaps between the chips.</p>
+<p>The cutting is done by a spinning blade covered in diamond grit, sprayed with very clean water, or by a laser. When it is done, every chip sits on the tape by itself, ready to be picked up.</p>
+<p class="like"><b>It's like</b> cutting a tray of baked biscuits into squares, while a sheet of baking paper underneath holds every piece in place.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: backgrinding and dicing</summary>
+<dl class="kfacts">
+<dt>Backgrinding</dt><dd>wafers are about 750 micrometres thick during processing, which keeps them rigid; they are commonly thinned to 50 to 75 micrometres, with UV-curable backgrinding tape protecting the patterned face</dd>
+<dt>Blade dicing</dt><dd>a blade with diamond particles turning at about 30,000 rpm, cooled with deionised water; the streets between dies are typically about 75 micrometres wide</dd>
+<dt>Stealth dicing</dt><dd>a pulsed laser makes a line of damage inside the silicon, then the tape is stretched outwards so the wafer breaks along it; no cooling liquid and very little debris</dd>
+</dl>
+<p>The pieces left on the dicing tape are called dies (or dice).</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: machines that thin and cut wafers. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">ASMPT</th><td data-label="Based in">Singapore</td><td data-label="What they make here">Laser dicing and grooving equipment.</td></tr>
+<tr><th scope="row">DISCO</th><td data-label="Based in">Japan</td><td data-label="What they make here">Dicing saws, laser saws, grinders and polishers, plus dicing blades and grinding wheels.</td></tr>
+<tr><th scope="row">Tokyo Seimitsu (Accretech)</th><td data-label="Based in">Japan</td><td data-label="What they make here">Dicing machines, precision blades and polish grinders.</td></tr>
+</tbody>
+</table>
+</details>
+</div>
+</section>
+
+<section class="band" id="wire">
+<div class="wrap">
+<p class="stop">Stops 3 and 4: Attach, then wire or bump</p>
+<h2>Each chip is fixed down and wired up</h2>
+<p>A machine picks up each good chip and fixes it onto a base: a small metal frame with legs, or a little board with metal lines inside. Now the chip needs to be joined to the base's contacts.</p>
+<p>There are two main ways. In <b>wire bonding</b>, a machine joins very thin metal wires from the chip's pads to the base, one wire after another. In <b>flip chip</b>, tiny balls of solder are put on the chip's pads, the chip is turned face down onto the base, and heat melts the balls so they join.</p>
+<div class="side">
+<h3>Three ways to join chips, cut open</h3>
+<svg class="sv" viewBox="0 0 760 200" role="img" aria-label="Side views, cut open. Left, wire bonding: a chip lies face up on its base, with thin wires looping from its top edges down to the base. Middle, flip chip: the chip lies face down on a row of small solder balls on the base. Right, stacked package: four memory chips piled on top of each other, beside another chip, both sitting on one shared layer on the base.">
+<rect class="base" x="20" y="130" width="200" height="22" rx="3"/><rect class="die" x="70" y="98" width="100" height="32"/><path class="w" d="M76 98C60 66 40 80 34 130M164 98C180 66 200 80 206 130"/><text x="120" y="186">Wire bonding</text>
+<rect class="base" x="280" y="130" width="200" height="22" rx="3"/><g class="b"><circle cx="338" cy="122" r="7"/><circle cx="360" cy="122" r="7"/><circle cx="382" cy="122" r="7"/><circle cx="404" cy="122" r="7"/><circle cx="426" cy="122" r="7"/></g><rect class="die" x="324" y="84" width="116" height="31"/><text x="380" y="186">Flip chip</text>
+<rect class="base" x="540" y="130" width="200" height="22" rx="3"/><rect class="base" x="556" y="112" width="168" height="16"/><rect class="die" x="566" y="82" width="58" height="28"/><rect class="die" x="644" y="92" width="70" height="18"/><rect class="die" x="644" y="70" width="70" height="18"/><rect class="die" x="644" y="48" width="70" height="18"/><rect class="die" x="644" y="26" width="70" height="18"/><text x="640" y="186">Stacked package</text>
+</svg>
+<p class="cap">Left: wires loop from the chip's top to the base. Middle: the chip sits face down on solder balls. Right: a pile of memory chips sits beside another chip on one shared layer (stop 7).</p>
+</div>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: die attach, wire bonding and flip chip</summary>
+<p>Die attach mounts and fixes the die to the package base: a metal lead frame or an organic substrate. Low-power parts are often glued with epoxy; high-power parts are usually eutectic bonded, and sintering is another option.</p>
+<p>Wire bonding joins each pad to the package with pressure, ultrasonic energy and, in some cases, heat (with heat it is called thermosonic bonding). It is generally considered the most cost-effective and flexible way to connect a die, and it is used for the vast majority of packages. Wires start under 10 micrometres across; copper ball bonding uses wire from 10 to 75 micrometres, and the industry has been moving from gold to copper because of the cost of gold.</p>
+<p>In flip chip (also called C4, controlled collapse chip connection), solder bumps are put on the pads while the dies are still on the wafer. The die is flipped face down, the solder is reflowed, and an underfill adhesive is added for strength. Connections are much shorter than wires, which means less inductance, and pads can sit across the whole die instead of only around its edge. Solder balls are often 75 to 500 micrometres across.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: die attach and bonding machines. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">ASMPT</th><td data-label="Based in">Singapore</td><td data-label="What they make here">Die bonding (including flip chip), thermosonic wire bonding, thermo-compression and hybrid bonding, and encapsulation.</td></tr>
+<tr><th scope="row">Besi</th><td data-label="Based in">Netherlands</td><td data-label="What they make here">Die attach equipment (including flip chip, thermo-compression and hybrid bonding), and packaging equipment for moulding, trim and form, and singulation.</td></tr>
+<tr><th scope="row">Kulicke &amp; Soffa</th><td data-label="Based in">Singapore</td><td data-label="What they make here">Ball bonders and wedge bonders, and thermo-compression bonding for advanced packaging.</td></tr>
+</tbody>
+</table>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="coat">
+<div class="wrap">
+<p class="stop">Stop 5: Coat</p>
+<h2>A hard coat and a name</h2>
+<p>The chip and its thin wires are easy to break, so they are covered in a plastic that sets hard. This coat is the body you see on a circuit board. A laser or ink then prints a name and a code on it.</p>
+<p>Last, the metal legs are trimmed and bent into shape. Some packages have no legs at all: rows of tiny solder balls underneath connect them to the board instead.</p>
+<p class="wow"><b>Wow:</b> the code printed on a chip often tells you the year and the week it was made.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: moulding, marking and package types</summary>
+<p>Many devices are moulded from an epoxy plastic, which can be, for example, a cresol-novolac. High-reliability parts may use ceramic packages with a metal lid brazed on. Encapsulation steps also include baking, plating, laser marking, and trim and form of the leads.</p>
+<p>The marking usually carries the maker's logo, the part number and a four-digit date code, often in YYWW form (year, then week). In a ball grid array (BGA) the package connects to the board through an array of solder balls; in flip-chip BGA the die sits face down on a substrate that routes its bumps out to those balls.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="final">
+<div class="wrap">
+<p class="stop">Stop 6: Final test</p>
+<h2>Tested again, hot and cold</h2>
+<p>After packing, the finished chips are tested once more. A machine puts each one into a socket, a tester checks it, and the machine sorts it by the result.</p>
+<p>Chips can be tested very hot and very cold, because chips in cars and planes must keep working in great heat and great cold. Some chips are also run hot for a while first, so weak ones fail in the factory and not in your hands. Chips that work but are a little slower can be sold as a slower model.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: final test, burn-in and binning</summary>
+<p>Final test runs packaged devices on automated test equipment, with a handler that moves devices to the test sockets, holds them at the test temperature and sorts them by result. For example, Advantest lists its M4841 handler as able to cool devices to minus 40 °C or heat them to 125 °C (optional range minus 55 °C to 175 °C), to simulate severe temperatures such as those in cars and aircraft, as of December 2026.</p>
+<p>Burn-in exercises parts, often at raised temperature and sometimes raised voltage, to force early ("infant mortality") failures under supervision, before parts ship. Binning sorts working parts by grade: a die with a defect may still be sold with a lower clock frequency or with the affected part disabled, and different bins can carry different model numbers.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="stack">
+<div class="wrap">
+<p class="stop">Stop 7: Stacked package</p>
+<h2>Some packages hold many chips</h2>
+<p>Some packages hold more than one chip. Chips can sit side by side on a thin shared layer that carries signals between them, or they can be piled on top of each other, with tiny metal paths running straight down through them.</p>
+<p>Building one big chip from several small ones helps: each small chip can be tested first, and each can be made in the way that suits its job. Some very fast memory is made as a pile of memory chips that sits right next to the main chip.</p>
+<p class="like"><b>It's like</b> building a house from rooms made in a workshop, checking each room, then joining them on site.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: chiplets, 2.5D, 3D and HBM</summary>
+<p>A chiplet is a small die with a well-defined part of a system's function, made to be combined with others in one package. Because each chiplet can be tested before assembly (a known good die), yield improves, and each can use the process, material or node that suits it. Chiplets may be connected with die-to-die standards such as UCIe.</p>
+<p>In 2.5D integration, dies sit side by side on a silicon, glass or organic interposer, mounted with micro bumps; the interposer carries through-silicon vias (TSVs) and redistribution wiring. In a 3D IC, dies are stacked and joined vertically, with TSVs (vertical connections that pass right through a die) or direct copper-to-copper connections, so that they behave as one device.</p>
+<p>High Bandwidth Memory (HBM) is a stack of DRAM dies linked by TSVs and microbumps, often connected to a GPU or CPU through a substrate such as a silicon interposer.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="who">
+<div class="wrap">
+<p class="stop">Who does this work</p>
+<h2>Some companies pack and test chips for others</h2>
+<p>Some companies do only this job: they test, cut, pack and test chips again for other chip companies. Some chip companies pack their own chips instead.</p>
+<p>India already does this work. Several packing and testing factories there were running by September 2026. <a href="/knowledge/india-chip-companies/">See which companies, and where, in Who makes chips in India?</a></p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: OSATs, and where India stands</summary>
+<p>Companies that sell assembly and test as a service are called OSATs (outsourced semiconductor assembly and test). Some chip makers package their own chips. In India the government calls these plants ATMP units (assembly, testing, marking and packaging). On 17 September 2026 PIB wrote that new lines at CDIL Semiconductors in Mohali and Suchi Semicon in Surat made five operational commercial ATMP units, with Micron, Kaynes and CG Semi, out of the twelve units approved under Semicon 1.0.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: assembly and test services (OSATs). Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">Amkor Technology</th><td data-label="Based in">United States</td><td data-label="What they make here">Semiconductor packaging and test services.</td></tr>
+<tr><th scope="row">ASE Technology Holding</th><td data-label="Based in">Taiwan</td><td data-label="What they make here">Wafer probing, IC packaging (flip chip, wire bonding, wafer-level and system-in-package) and final test services.</td></tr>
+<tr><th scope="row">Powertech Technology</th><td data-label="Based in">Taiwan</td><td data-label="What they make here">Chip probing, packaging and final test services, including final test of DRAM and flash memory.</td></tr>
+</tbody>
+</table>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="quiz">
+<div class="wrap">
+<h2>Quick quiz</h2>
+<div class="quiz">
+<details><summary>Why are the chips tested while they are still on the wafer?</summary><p>So that broken chips are marked early, and only the good ones are packed.</p></details>
+<details><summary>What are the two main ways to join a chip to its base?</summary><p>Thin wires stitched from the chip's pads (wire bonding), or tiny solder balls under a chip turned face down (flip chip).</p></details>
+<details><summary>Why is a finished chip tested again, hot and cold?</summary><p>A chip must still work after it is packed, and chips in cars and planes face great heat and great cold, so the finished chips are checked once more.</p></details>
+</div>
+</div>
+</section>
+
+<!-- knav:pager -->
+<nav class="pager" aria-label="Previous and next part">
+<div class="wrap">
+<p class="pager__where">Part 5 of 10 in Knowledge · Making chips</p>
+<div class="kpager">
+<a class="kpager__link kpager__prev" href="/knowledge/how-chips-get-printed/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">Printing a chip</b><span class="kpager__teaser">Inside the machine that prints chips with light.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/what-is-chip-ip/" rel="next"><span class="kpager__dir">Next topic: Chip IP</span><b class="kpager__name">What is chip IP?</b><span class="kpager__teaser">Most chips are built from ready-made blocks.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:pager -->
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(24)</span></summary>
+<ol>
+<li><a href="https://en.wikipedia.org/wiki/Wafer_testing">Wafer testing</a>, Wikipedia, undated (textbook background). Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Wafer_backgrinding">Wafer backgrinding</a>, Wikipedia, last edited 14 June 2026 (textbook background). Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Die_singulation">Die singulation</a>, Wikipedia, undated (textbook background). Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Integrated_circuit_packaging">Integrated circuit packaging</a>, Wikipedia, undated (textbook background). Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Wire_bonding">Wire bonding</a>, Wikipedia, undated (textbook background). Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Flip_chip">Flip chip</a>, Wikipedia, undated (textbook background). Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Burn-in">Burn-in</a>, Wikipedia, undated (textbook background). Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Product_binning">Product binning</a>, Wikipedia, undated (textbook background). Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Chiplet">Chiplet</a>, Wikipedia, undated (textbook background). Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Three-dimensional_integrated_circuit">Three-dimensional integrated circuit</a>, Wikipedia, undated (textbook background). Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Through-silicon_via">Through-silicon via</a>, Wikipedia, undated (textbook background). Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/High_Bandwidth_Memory">High Bandwidth Memory</a>, Wikipedia, undated (textbook background). Read on 6 December 2026.</li>
+<li><a href="https://www.advantest.com/en/investors/individual-investors/understand/">Learn More About Advantest</a> and <a href="https://www.advantest.com/en/products/component-test-system/test-handler/m4841/">M4841 Test Handler</a>, Advantest, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.formfactor.com/">Semiconductor Test and Measurement</a> and <a href="https://www.formfactor.com/company/our-history/">Our History</a>, FormFactor, undated. Read on 6 December 2026.</li>
+<li><a href="https://investors.teradyne.com/company-information/company-profile">Company Profile</a>, Teradyne, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.accretech.com/en/company/com_profile.html">Company Profile</a> and <a href="https://www.accretech.com/en/product/semicon/semi/probe_semi/index.html">Probing Machines</a>, Tokyo Seimitsu (Accretech), undated. Read on 6 December 2026.</li>
+<li><a href="https://www.disco.co.jp/eg/ir/mginfo/bg_business.html">Business</a> and <a href="https://www.disco.co.jp/eg/">Home</a>, DISCO, undated. Read on 6 December 2026.</li>
+<li><a href="https://semi.asmpt.com/en/company/">ASMPT SEMI Solutions</a>, ASMPT, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.besi.com/company/company-profile/">Company Profile</a> and <a href="https://www.besi.com/contact-us/headquarters/">Headquarters</a>, Besi, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.kns.com/">Kulicke &amp; Soffa (home page)</a>, undated, and <a href="https://investor.kns.com/2014-02-20-Kulicke-Soffa-Creates-Connections-and-Redefines-Solutions-at-the-Grand-Opening-of-Its-Corporate-Headquarters">Grand Opening of Its Corporate Headquarters</a>, 20 February 2014, and <a href="https://investor.kns.com/2026-11-18-Kulicke-Soffa-Reports-Fourth-Quarter-2026-Results">Fourth Quarter 2026 Results</a> (dateline Singapore), 18 November 2026, Kulicke &amp; Soffa. Read on 6 December 2026.</li>
+<li><a href="https://amkor.com/amkor-overview/">Amkor Overview</a> and <a href="https://amkor.com/contact-us/">Contact Us</a>, Amkor Technology, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.aseglobal.com/en/pdf/2025-aseh-csr-operating-model.pdf">Operating Model: Company Profile (2025 sustainability report chapter)</a> and <a href="https://www.aseglobal.com/about">About</a>, ASE Technology Holding, 2025 and undated. Read on 6 December 2026.</li>
+<li><a href="https://www.pti.com.tw/en/">Powertech Technology (home page)</a> and <a href="https://www.pti.com.tw/en/about/location">Locations</a>, Powertech Technology, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2311726">Prime Minister Shri Narendra Modi Inaugurates SEMICON India 2026</a>, Press Information Bureau, 17 September 2026. Read on 6 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 6 December 2026. Facts change; each figure says when it was true.</p>
+<p class="names">Company names belong to their owners. IP Nirmaan is not affiliated with any company named here, and naming one is not an endorsement.</p>
+</details>
+</div>
+</section>
+
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+<script src="/knowledge/wafer-to-chip/trip.js" defer></script>
+</body>
+</html>
