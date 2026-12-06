@@ -1,4 +1,4 @@
-/* The knowledge explainers' shared look (council record 2026-12-06).
+/* The knowledge explainers' shared look.
    1. Tokens on :root, the same values parts 1 to 3 carry inline; one hero tint per tab.
    2. Base rules, scoped to body.explainer, so parts 1 to 3 (which keep their own inline CSS) are untouched.
    3. Components, unscoped: Go deeper, Who makes it tables, sources, next band, and the navigation
@@ -92,7 +92,7 @@ table.who thead th{font-size:14px;color:var(--soft)}
 .band.next{background:var(--cob);color:#fff}
 .band.next .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
 
-/* 4. Navigation, written by scripts/knowledge_nav.py (council record 2026-12-06, knowledge flow) */
+/* 4. Navigation, written by scripts/knowledge_nav.py */
 .skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--ink);color:var(--bg);font:800 16px Nunito,system-ui,sans-serif;padding:10px 16px;border-radius:12px;text-decoration:none}
 .skip:focus{top:12px}
 nav.ktabs{background:var(--bg);border-bottom:2px solid var(--line);padding:8px max(5vw,16px)}

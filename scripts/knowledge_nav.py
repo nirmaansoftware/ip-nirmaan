@@ -7,7 +7,6 @@ The reading path (PATH) and the topics (TOPICS) are the single source of truth f
 and skip link at the top of every explainer, the "Jump to a stop" list under its hero, the previous and
 next pager at the end of every explainer, hub and the overview, the prefetch of the next page, and the
 Sources count. Names and teasers repeat the hub card texts (tests/test_landing_site.py checks they agree).
-Council record: 2026-12-06 knowledge flow meeting (K1 to K10).
 """
 from __future__ import annotations
 
