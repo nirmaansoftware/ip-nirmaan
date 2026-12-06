@@ -1,6 +1,7 @@
 # ip.nirmaan.online
 
-The IP Nirmaan landing page. Built from `docs/LANDING_PAGE_BRIEF.md`.
+The IP Nirmaan landing page, built from `docs/LANDING_PAGE_BRIEF.md`, and the
+knowledge section at `/knowledge/`.
 
 Three files, self-hosted fonts and icons; no build step, no dependencies, no tracking, and no third-party requests:
 
@@ -13,7 +14,27 @@ Three files, self-hosted fonts and icons; no build step, no dependencies, no tra
 **Vendored source commit:** `nirmaansoftware/Nirmaan` `bac3965b2d98388df7cb29a34e95992c86140ec0` (`website/src/static/`). `tests/test_landing_site.py` pins each copy's SHA-256 to that commit, so a change of even one byte fails CI. To sync: change Nirmaan first, copy the three files unchanged from the new commit, then update this line and the pins together.
 | `styles.css` | Only IP Nirmaan's own components: the plan terminal, the assurance ladder, the machine inside the scene, the organization numbers, the constitution articles, the VeriTriage graph and the status columns. It uses nirmaan.css's tokens and type, never its own. |
 | `motion.js` | Plays those components (terminal, ladder, counters, graph). It only animates toward what the HTML already says. |
-| `assets/fonts/`, `assets/motion/` | The self-hosted fonts (with their OFL licenses) and the page-transition masks, at the same paths as on nirmaan.online. |
+| `assets/fonts/`, `assets/motion/` | The self-hosted fonts (with their OFL licenses) and the page-transition masks, at the same paths as on nirmaan.online. `baloo2.woff2` and `nunito.woff2` (latin subset) are the knowledge explainers' own type. |
+| `knowledge/index.html` | The knowledge section: one `product-card` per explainer, on the same shell as `404.html` (nirmaan.online's nav, menu, page head, footer and dock). |
+| `knowledge/<slug>/` | One illustrated explainer each: `index.html` plus its script. They keep their own look (Baloo 2 and Nunito, from `knowledge/explainer-fonts.css`), not the shared components, and link back to `/knowledge/`. |
+
+## Knowledge section
+
+Illustrated explainers on how chips are made, written for a curious kid. Each
+was first drafted as a Claude artifact and is hosted here so it meets this
+site's rules: fonts self-hosted, no third-party requests, and no inline script
+except the theme bootstrap every page shares (so the CSP needs no new hash).
+
+| Page | Source artifact |
+|---|---|
+| `/knowledge/sand-to-wafer/` | Part 1, "Sand to Silicon Wafer" |
+| `/knowledge/india-sand-to-chips/` | Part 2, "India Sand to Chips" |
+| `/knowledge/how-chips-get-printed/` | Part 3, written for this site (also published as a Claude artifact to preview) |
+
+To add one: put it in `knowledge/<slug>/index.html` with its script beside it,
+add a card to `knowledge/index.html` and a URL to `sitemap.xml`. The tests
+check that the cards and the folders match, and that each page is in the
+sitemap with a canonical URL and the privacy and terms links.
 
 ## Preview
 
@@ -102,6 +123,18 @@ repository itself shows, without any unrecorded tool run:
   JavaScript and no new request.
 - Items 1 to 11 and 15 to 20 are untouched by the sync: no new markup, links,
   requests, forms or assets.
+
+Knowledge section, added 2026-12-06 (`/knowledge/` and two explainers). What
+was checked locally, in a browser against `python3 -m http.server`, and what was not:
+
+- **1, 2 Privacy and terms:** each knowledge page links to both (a test checks this).
+- **6 Meta:** title, description, canonical and `og:` tags on each page.
+- **9 Sitemap:** the three URLs are in `sitemap.xml` (a test checks this).
+- **10 Alt text:** no `<img>`; the drawings are `aria-hidden` or carry `role="img"` and a label.
+- **11 Compression:** the two added fonts are 33 KB and 39 KB.
+- **14 Mobile:** checked at 390 px: no sideways scroll.
+- **16 Links:** every local script, stylesheet and font a knowledge page loads exists (a test checks this); live links not yet checked.
+- **12, 13 Speed and contrast:** not measured (no Lighthouse run). One contrast fix made against the source artifact: the numbers on the dark coal and chip pins in part 2's legend were drawn in the grey text colour.
 
 ## Deploying
 

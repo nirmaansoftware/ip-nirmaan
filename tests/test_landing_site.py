@@ -10,6 +10,8 @@
 * Motion is opt-in and switched off under prefers-reduced-motion.
 * The launch list (Nirmaan's docs/engineering/list.md) is met: 404 page,
   robots and sitemap, social preview image, icons, and legal links.
+* The knowledge section (site/knowledge/) lists only explainers that exist,
+  each one in the sitemap, with its own canonical URL and the legal links.
 * The Content-Security-Policy in site/vercel.json allows inline scripts by
   hash only, and has the hash of every inline script on every page.
 """
@@ -72,9 +74,15 @@ TEXT_SUFFIXES = {".html", ".css", ".js", ".md", ".svg", ".txt", ".xml", ".json"}
 VENDORED = {"nirmaan.css", "site.js", "hero.js"}
 
 
+# Every page of the site, the knowledge section's included.
+PAGES = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html"))
+# Pages built on the shared shell (nirmaan.online's nav, menu and footer).
+SHELL_PAGES = ("index.html", "404.html", "knowledge/index.html")
+
+
 @pytest.mark.parametrize(
     "path",
-    sorted(p.name for p in SITE.iterdir()
+    sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*")
            if p.is_file() and p.suffix in TEXT_SUFFIXES and p.name not in VENDORED),
 )
 def test_no_dashes(path: str) -> None:
@@ -144,20 +152,20 @@ def test_the_scene_is_written_in_its_finished_state() -> None:
 def test_pages_load_nothing_from_third_parties() -> None:
     # Fonts are self-hosted: a third-party stylesheet would block the first
     # paint. Links to other sites are fine; loaded resources are not.
-    for name in ("index.html", "404.html"):
+    for name in PAGES:
         text = (SITE / name).read_text(encoding="utf-8")
         assert not re.search(r'src="https?://', text), name
         assert not re.search(r'<link[^>]+href="https?://(?!ip\.nirmaan\.online)', text), name
-    for name in ("styles.css", "nirmaan.css"):
-        assert "url(http" not in (SITE / name).read_text(encoding="utf-8"), name
-    for font in ("archivo", "hanken-grotesk", "jetbrains-mono"):
+    for path in SITE.rglob("*.css"):
+        assert "url(http" not in path.read_text(encoding="utf-8"), path.name
+    for font in ("archivo", "hanken-grotesk", "jetbrains-mono", "baloo2", "nunito"):
         assert (SITE / "assets" / "fonts" / f"{font}.woff2").is_file(), font
 
 
 def test_shared_components_come_from_nirmaan_online() -> None:
     # Both pages load nirmaan.online's stylesheet first and this site's own
     # after it, so every shared component is nirmaan.online's, unchanged.
-    for name in ("index.html", "404.html"):
+    for name in SHELL_PAGES:
         text = (SITE / name).read_text(encoding="utf-8")
         assert text.index('href="/nirmaan.css"') < text.index('href="/styles.css"'), name
         assert 'src="/site.js"' in text, name
@@ -210,7 +218,7 @@ def test_github_is_one_quiet_footer_link() -> None:
     # Founder decision 2026-10-16 (council record of that date): the source is
     # linked once, in the footer, never from the hero, the navigation or a
     # call to action.
-    for name in ("index.html", "404.html"):
+    for name in SHELL_PAGES:
         page = (SITE / name).read_text(encoding="utf-8")
         assert page.lower().count("github.com") == 1, name
         footer = page.split('class="footer__base', 1)[1]
@@ -263,7 +271,7 @@ def test_csp_script_src_has_exactly_the_inline_script_hashes() -> None:
     # A changed inline script (the theme bootstrap) changes its hash: put the
     # new one in site/vercel.json and drop the old one.
     used = set()
-    for path in sorted(SITE.glob("*.html")):
+    for path in sorted(SITE.rglob("*.html")):
         used |= _inline_script_hashes(path.read_text(encoding="utf-8"))
     assert used, "expected the inline theme bootstrap"
     allowed = {s for s in _csp()["script-src"] if s.startswith("'sha256-")}
@@ -287,3 +295,38 @@ def test_csp_is_strict_where_this_site_allows() -> None:
     # This site posts no form and calls no third party (no Web3Forms).
     assert csp["connect-src"] == ["'self'"]
     assert csp["form-action"] == ["'self'"]
+
+
+# The knowledge section: illustrated explainers, each a page of its own.
+KNOWLEDGE = SITE / "knowledge"
+
+
+def _explainers() -> list[str]:
+    index = (KNOWLEDGE / "index.html").read_text(encoding="utf-8")
+    return re.findall(r'<h2 class="product-card__name display">\s*<a href="(/knowledge/[^"]+/)">', index)
+
+
+def test_knowledge_lists_every_explainer_and_only_those() -> None:
+    listed = _explainers()
+    on_disk = sorted(f"/knowledge/{p.parent.name}/" for p in KNOWLEDGE.glob("*/index.html"))
+    assert listed and sorted(listed) == on_disk
+
+
+def test_knowledge_pages_are_findable_and_carry_the_legal_links() -> None:
+    sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+    for url in ["/knowledge/", *_explainers()]:
+        page = (SITE / url.strip("/") / "index.html").read_text(encoding="utf-8")
+        assert f"<loc>https://ip.nirmaan.online{url}</loc>" in sitemap, url
+        assert f'rel="canonical" href="https://ip.nirmaan.online{url}"' in page, url
+        assert "noindex" not in page, url
+        for link in ("https://www.nirmaan.online/privacy.html", "https://www.nirmaan.online/terms.html"):
+            assert f'href="{link}"' in page, (url, link)
+        # Every local script and stylesheet the page loads exists.
+        for ref in re.findall(r'(?:src|href)="(/[^"]+\.(?:js|css|woff2))"', page):
+            assert (SITE / ref.lstrip("/")).is_file(), (url, ref)
+
+
+def test_every_shell_page_links_to_knowledge_in_nav_menu_and_footer() -> None:
+    for name in SHELL_PAGES:
+        page = (SITE / name).read_text(encoding="utf-8")
+        assert len(re.findall(r'<a href="/knowledge/"', page)) == 3, name

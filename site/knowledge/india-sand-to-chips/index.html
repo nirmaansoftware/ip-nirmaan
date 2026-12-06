@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where India finds the sand, and how chips get printed · IP Nirmaan Knowledge</title>
+<meta name="description" content="A map of where India finds quartz, coal and chip factories, then a step-by-step look at how a chip is printed on a wafer, explained for curious kids. Part 2 of 2.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/india-sand-to-chips/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/india-sand-to-chips/">
+<meta property="og:title" content="Where India finds the sand, and how chips get printed">
+<meta property="og:description" content="A map of India's sand, coal and chip factories, then one round of chip printing, step by step.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/knowledge/explainer-fonts.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+<style>
+/* VOICE everyday learning for a curious kid, part 2 of the wafer story
+   IDEA a school atlas page, then a "zoom into the cake" cross-section you flip through like a picture book
+   PICTURE India map with numbered pins by kind; a live cross-section of the wafer that changes at each printing step
+   COLOUR sunny sand yellow field, cobalt, molten orange accent, violet only for the light rays
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT title band; map left + pin list right (stacks on phone); stepper drawing full width with step text beside it */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14131c);--ink:light-dark(#1d1a2b,#f3f0e8);--soft:light-dark(#57526a,#b9b4c8);--hero:light-dark(#ffd24a,#2a2412);--tint:light-dark(#fff4cc,#232031);--land:light-dark(#fff1c2,#262233);--edge:light-dark(#d9b24a,#4d4763);--cob:#2f5bea;--hot:#ff5a1f;--line:light-dark(#ece6d2,#2f2b3d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.2vw,54px);font-weight:800;max-width:18ch}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:10px}
+h3{font-size:22px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:light-dark(#2347c4,#9fb6ff)}
+.hero{background:var(--hero)}
+.crumbs{flex-basis:100%;font-size:15px;font-weight:700;margin:0 0 clamp(2px,1vw,10px)}
+.crumbs a{color:inherit}
+.crumbs a:focus-visible,.foot a:focus-visible,.back:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:4px}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px}
+.lead{font-size:19px;max-width:46ch;margin:0}
+.back{display:inline-block;margin-top:10px;font-weight:700;color:inherit}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:18px}
+.fig{position:relative}
+.mapfig{aspect-ratio:1/1.04;background:light-dark(#e6f1ff,#171a2a);border-radius:20px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.keys{display:grid;gap:18px}
+.key h3{display:flex;align-items:center;gap:10px;font-size:20px}
+.key ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.key li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;font-size:16px;line-height:1.35}
+.key li div span{color:var(--soft)}
+.pin{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font:800 13px/1 Nunito,sans-serif;flex:none}
+.p-sand{background:#ffc928;color:#1d1a2b;box-shadow:inset 0 0 0 2px #b8860b}
+.p-coal{background:#26252e;color:#fff;border-radius:6px}
+.p-solar{background:#c9d3e0;color:#1d1a2b;box-shadow:inset 0 0 0 2px #7f90a8;border-radius:6px}
+.p-chip{background:var(--cob);color:#fff}
+.trip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(24px,4vw,40px);border-radius:18px;overflow:hidden}
+.trip div{padding:16px 18px;position:relative}
+.trip div:nth-child(1){background:#ffe58a;color:#1d1a2b}
+.trip div:nth-child(2){background:#f6d2c4;color:#1d1a2b}
+.trip div:nth-child(3){background:#d9e1ec;color:#1d1a2b}
+.trip div:nth-child(4){background:#cdd9ff;color:#1d1a2b}
+.trip b{display:block;font-size:17px}
+.trip span{font-size:15px;line-height:1.35;display:block}
+.tag{display:inline-block;margin:0 0 6px;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:800;background:#1d1a2b;color:#fff}
+.tag.no{background:#c2410c}
+.print{background:var(--tint)}
+.stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:18px}
+.xfig{aspect-ratio:2/1.15;background:var(--bg);border-radius:20px;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px;transition:opacity .3s}
+.legend i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.legend .off{opacity:.3}
+.dots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.dots button,.nav button{font:800 16px Nunito,sans-serif;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:12px;min-width:44px;min-height:44px;cursor:pointer}
+.dots button[aria-current=step]{background:var(--ink);color:var(--bg)}
+.nav{display:flex;gap:10px;margin-top:14px}
+.nav button{padding:0 18px}
+.nav button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
+.like,.wow{padding:10px 14px;border-radius:12px}
+.like{background:var(--bg)}
+.wow{background:color-mix(in srgb,var(--cob) 12%,var(--bg))}
+.like b{color:light-dark(#b8400f,#ff9a6b)}
+.wow b{color:light-dark(#2347c4,#9fb6ff)}
+.after{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:18px}
+.after svg{width:100%;height:auto;max-width:220px;display:block;margin-bottom:8px}
+.note{font-size:14px;color:var(--soft);margin-top:20px}
+.foot{border-top:2px solid var(--line);font-size:14px;color:var(--soft)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:900px){.trip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.mapgrid,.stage{grid-template-columns:minmax(0,1fr)}.after{grid-template-columns:minmax(0,1fr)}.after>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}}
+@media(max-width:480px){.trip{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.legend span{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">IP Nirmaan</a> / <a href="/knowledge/">Knowledge</a> / Part 2</nav>
+<div>
+<h1>Where India finds the sand, and how chips get printed</h1>
+<a class="back" href="/knowledge/sand-to-wafer/">Part 1: how sand becomes a wafer</a>
+</div>
+<p class="lead">First, a map of where the ingredients and factories are in India. Then we zoom into a wafer and watch a chip get printed, one step at a time.</p>
+</div>
+</header>
+
+<section class="band" id="map">
+<div class="wrap">
+<h2>India has lots of the sand, but not the super-clean step yet</h2>
+<p>Quartz rock and silica sand are found in almost every state. Here are some famous spots, plus the coal that feeds the furnace and the new factories that use silicon.</p>
+<div class="mapgrid">
+<div class="fig mapfig"><svg id="india" role="img" aria-label="Map of India with numbered pins for sand, coal, solar wafer factories and chip factories"></svg></div>
+<div class="keys" id="keys"></div>
+</div>
+
+<div class="trip" aria-label="Where India stands today">
+<div><span class="tag">India has it</span><b>Quartz and sand</b><span>Plenty in the ground, already mined for glass and more.</span></div>
+<div><span class="tag no">Not yet</span><b>Super-clean silicon</b><span>India doesn't make this yet. The first plants are being planned.</span></div>
+<div><span class="tag no">Imported</span><b>Chip-grade wafers</b><span>They arrive by ship and plane, mostly from Japan, Taiwan, Korea and Germany.</span></div>
+<div><span class="tag">Starting</span><b>Printing chips</b><span>Big new chip factories are being built in Gujarat and Assam.</span></div>
+</div>
+<p class="note">Pins are examples, not a full list. Factory status is as of late 2026.</p>
+</div>
+</section>
+
+<section class="band print" id="print">
+<div class="wrap">
+<h2>How a chip gets printed on the wafer</h2>
+<p>Imagine cutting a slice out of the wafer, like cutting a cake to see its layers. Below is that slice, hugely zoomed in. Press <b>Next</b> to watch one round of printing.</p>
+<div class="stage">
+<div>
+<div class="fig xfig"><svg id="xsec" viewBox="0 0 600 345" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cross-section of the wafer at the current step"></svg></div>
+<div class="legend" id="legend"></div>
+</div>
+<div>
+<div class="dots" id="dots" role="group" aria-label="Choose a step"></div>
+<div id="steptxt" aria-live="polite"></div>
+<div class="nav"><button id="prev" type="button">Back</button><button id="next" type="button">Next</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="after">
+<div class="wrap">
+<h2>Repeat, test, cut and pack</h2>
+<p>One round of printing makes just one layer. A modern chip repeats it many times, stacking dozens of layers of switches and wires, like floors of a skyscraper. That takes about 1,000 steps and two to three months.</p>
+<div class="after">
+<div>
+<svg viewBox="0 0 220 140" aria-hidden="true"><circle cx="110" cy="80" r="56" fill="#cdd9ff" stroke="#7f90a8"/><path d="M70 60h80M62 80h96M70 100h80M90 34v92M110 26v108M130 34v92" stroke="#3b4aa8" stroke-opacity=".35"/><rect x="112" y="62" width="18" height="18" fill="#ff5a1f"/><path d="M60 8L118 64M160 8L126 64" stroke="#4a4f6a" stroke-width="3"/><rect x="40" y="0" width="140" height="12" rx="4" fill="#4a4f6a"/></svg>
+<div><h3>Test every chip</h3><p>Tiny needles touch each chip on the wafer to check it works. Broken ones are marked.</p></div>
+</div>
+<div>
+<svg viewBox="0 0 220 140" aria-hidden="true"><circle cx="110" cy="80" r="56" fill="#cdd9ff" stroke="#7f90a8"/><path d="M58 62h104M54 80h112M58 98h104M92 28v104M110 24v112M128 28v104" stroke="#1d1a2b" stroke-width="2"/><circle cx="176" cy="40" r="26" fill="#c9d3e0" stroke="#4a4f6a" stroke-width="3"/><circle cx="176" cy="40" r="6" fill="#4a4f6a"/></svg>
+<div><h3>Cut into squares</h3><p>A thin diamond saw cuts the wafer into hundreds of little squares. Each square is a chip.</p></div>
+</div>
+<div>
+<svg viewBox="0 0 220 140" aria-hidden="true"><g stroke="#9aa8bb" stroke-width="5"><path d="M74 46v-22M96 46v-22M118 46v-22M140 46v-22M74 116v22M96 116v22M118 116v22M140 116v22"/></g><rect x="56" y="44" width="104" height="74" rx="8" fill="#26252e"/><rect x="56" y="44" width="104" height="10" rx="5" fill="#3b3a46"/><rect x="92" y="66" width="32" height="30" fill="#ff5a1f" opacity=".85"/><circle cx="68" cy="56" r="4" fill="#5b5a66"/></svg>
+<div><h3>Pack it in a little house</h3><p>Each good chip gets a tough case with metal legs or tiny balls, so it can be soldered into a phone. India already has plants that do this.</p></div>
+</div>
+</div>
+<p class="note">Steps are simplified. Real chips also use other materials, and the most advanced factories use EUV light.</p>
+<p><a href="/knowledge/how-chips-get-printed/"><b>Part 3: a closer look at how chips get printed</b></a></p>
+</div>
+</section>
+
+<footer class="band foot">
+<div class="wrap">
+<a href="/knowledge/">More from IP Nirmaan Knowledge</a>
+<a href="https://www.nirmaan.online/privacy.html">Privacy</a>
+<a href="https://www.nirmaan.online/terms.html">Terms</a>
+<span>© 2026 Nirmaan</span>
+</div>
+</footer>
+
+<script src="/knowledge/india-sand-to-chips/chips.js"></script>
+</body>
+</html>

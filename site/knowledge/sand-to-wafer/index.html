@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How plain sand becomes a shiny silicon wafer · IP Nirmaan Knowledge</title>
+<meta name="description" content="The trip from beach sand to a mirror-smooth silicon wafer, in 8 stops, explained for curious kids. Part 1 of 2.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/sand-to-wafer/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/sand-to-wafer/">
+<meta property="og:title" content="How plain sand becomes a shiny silicon wafer">
+<meta property="og:description" content="The trip from beach sand to a mirror-smooth silicon wafer, in 8 stops, explained for curious kids.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/knowledge/explainer-fonts.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+<style>
+/* VOICE everyday learning for a curious kid: bright, warm, simple words
+   IDEA a factory conveyor belt carrying sand through 8 stations until a mirror wafer rolls off the end
+   PICTURE the moving belt with 8 drawn machines; each step below repeats its machine large
+   COLOUR sunny sand yellow field, cobalt support, molten orange accent, rainbow-sheen wafer
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT title across top, belt full width under it (8 across, 4x2 at 720, 2x4 on phone); steps as picture + text rows */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14131c);--ink:light-dark(#1d1a2b,#f3f0e8);--soft:light-dark(#57526a,#b9b4c8);--hero:light-dark(#ffd24a,#2a2412);--tint:light-dark(#fff4cc,#232031);--cob:#2f5bea;--hot:#ff5a1f;--line:light-dark(#ece6d2,#2f2b3d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:800;max-width:16ch}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:800;margin-bottom:10px}
+h3{font-size:22px;font-weight:700}
+.hero{background:var(--hero)}
+.crumbs{font-size:15px;font-weight:700;margin:0 0 clamp(14px,2vw,22px)}
+.crumbs a{color:inherit}
+.crumbs a:focus-visible,.foot a:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:4px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(18px,3vw,34px)}
+.lead{font-size:19px;max-width:44ch;margin:0}
+.belt{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));row-gap:22px}
+.st{color:inherit;text-decoration:none;display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:14px;padding-bottom:6px}
+.st:hover strong{text-decoration:underline;text-decoration-thickness:2px}
+.st:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
+.pic{position:relative;width:100%;aspect-ratio:1/1}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.pic::after{content:"";position:absolute;left:0;right:0;top:86%;height:11px;background:repeating-linear-gradient(90deg,#3b3f55 0 14px,#5b6080 14px 28px);animation:belt 1.4s linear infinite}
+.st:first-child .pic::after{left:8%;border-radius:6px 0 0 6px}
+.st:last-child .pic::after{right:8%;border-radius:0 6px 6px 0}
+@keyframes belt{to{background-position:28px 0}}
+.n{position:absolute;z-index:2;top:2%;left:6%;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 16px/30px Nunito,sans-serif}
+.st strong{font-size:16px;line-height:1.2;margin-top:8px}
+.st span{font-size:14px;line-height:1.3;color:var(--soft);padding-inline:4px}
+.hero .st span{color:inherit;opacity:.8}
+.step{display:grid;grid-template-columns:minmax(180px,280px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(22px,3vw,36px);border-top:2px solid var(--line)}
+.step:first-child{border-top:0}
+.art{position:relative;aspect-ratio:1/1;background:var(--tint);border-radius:50%}
+.art svg{position:absolute;inset:6%;width:88%;height:88%}
+.art .n{width:40px;height:40px;font-size:20px;line-height:40px;top:4%;left:4%}
+.txt p{margin:0 0 12px;max-width:66ch}
+.like,.wow{padding:10px 14px;border-radius:12px}
+.like{background:var(--tint)}
+.wow{background:color-mix(in srgb,var(--cob) 12%,var(--bg))}
+.like b{color:light-dark(#b8400f,#ff9a6b)}
+.wow b{color:light-dark(#2347c4,#9fb6ff)}
+.atoms{display:flex;flex-wrap:wrap;gap:12px 24px;margin:4px 0 14px}
+.atoms figure{margin:0;text-align:center;font-size:14px;color:var(--soft)}
+.atoms svg{display:block;width:150px;height:100px;border-radius:10px;background:var(--tint);margin-bottom:4px}
+.next{background:var(--cob);color:#fff}
+.next .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,380px);gap:clamp(24px,5vw,64px);align-items:center}
+.next p{font-size:18px;max-width:56ch}
+.chipfig{aspect-ratio:1/1;position:relative}
+.chipfig svg{position:absolute;inset:0;width:100%;height:100%}
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+details{background:var(--tint);border-radius:14px;padding:14px 16px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:6px}
+details p{margin:8px 0 0}
+.note{font-size:14px;color:var(--soft);margin-top:22px}
+.foot{border-top:2px solid var(--line);font-size:14px;color:var(--soft)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot a{color:inherit}
+@media(max-width:900px){.belt{grid-template-columns:repeat(4,minmax(0,1fr))}.st:nth-child(4) .pic::after{right:8%;border-radius:0 6px 6px 0}.st:nth-child(5) .pic::after{left:8%;border-radius:6px 0 0 6px}.quiz{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.belt{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(odd) .pic::after{left:8%;border-radius:6px 0 0 6px}.st:nth-child(even) .pic::after{right:8%;border-radius:0 6px 6px 0}.step,.next .wrap{grid-template-columns:minmax(0,1fr)}.art{width:min(240px,70%)}.chipfig{width:min(280px,80%)}}
+@media(prefers-reduced-motion:reduce){.pic::after{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<linearGradient id="gSand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe597"/><stop offset="1" stop-color="#e6a92f"/></linearGradient>
+<linearGradient id="gFire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe14d"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+<linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f1f5fa"/><stop offset="1" stop-color="#7f90a8"/></linearGradient>
+<linearGradient id="gMetalV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f5fa"/><stop offset="1" stop-color="#7a8aa2"/></linearGradient>
+<linearGradient id="gWafer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfd9ff"/><stop offset=".3" stop-color="#f3cdfb"/><stop offset=".55" stop-color="#c9f7ec"/><stop offset=".8" stop-color="#fff0b8"/><stop offset="1" stop-color="#b9c7f2"/></linearGradient>
+<pattern id="pGrid" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M9 0H0V9" fill="none" stroke="#5a6390" stroke-opacity=".35" stroke-width=".8"/></pattern>
+
+<symbol id="s-sand" viewBox="0 0 120 120">
+<ellipse cx="60" cy="104" rx="50" ry="6" fill="#000" opacity=".12"/>
+<path d="M8 104Q34 42 60 44Q88 46 114 104Z" fill="url(#gSand)"/>
+<path d="M60 44Q88 46 114 104H80Q78 70 60 44Z" fill="#c98a1c" opacity=".35"/>
+<g fill="#b77d14" opacity=".55"><circle cx="34" cy="86" r="1.6"/><circle cx="48" cy="72" r="1.4"/><circle cx="58" cy="92" r="1.8"/><circle cx="72" cy="80" r="1.4"/><circle cx="88" cy="94" r="1.6"/><circle cx="42" cy="98" r="1.3"/><circle cx="66" cy="62" r="1.3"/></g>
+<path d="M54 46L58 26L66 24L70 44L62 50Z" fill="#dff3ff"/><path d="M62 50L66 24L70 44Z" fill="#9ccbe6"/><path d="M54 46L58 26L60 27L57 47Z" fill="#fff"/>
+</symbol>
+
+<symbol id="s-furnace" viewBox="0 0 120 120">
+<ellipse cx="60" cy="104" rx="46" ry="6" fill="#000" opacity=".14"/>
+<circle cx="86" cy="12" r="6" fill="#b9bccb" opacity=".7"/><circle cx="96" cy="6" r="4.5" fill="#b9bccb" opacity=".5"/>
+<rect x="74" y="16" width="14" height="26" fill="#363a50"/>
+<rect x="20" y="34" width="80" height="70" rx="8" fill="#4a4f6a"/>
+<rect x="20" y="34" width="9" height="70" rx="4" fill="#626987"/>
+<path d="M40 104V76A20 20 0 0 1 80 76V104Z" fill="url(#gFire)"/>
+<path d="M52 104Q48 90 56 82Q56 92 62 88Q60 80 66 76Q72 90 68 104Z" fill="#fff5c2" opacity=".85"/>
+<g fill="#22232c"><circle cx="10" cy="100" r="5"/><circle cx="18" cy="102" r="4"/><circle cx="108" cy="101" r="4.5"/></g>
+</symbol>
+
+<symbol id="s-clean" viewBox="0 0 120 120">
+<ellipse cx="60" cy="106" rx="42" ry="5" fill="#000" opacity=".12"/>
+<rect x="22" y="94" width="76" height="12" rx="3" fill="#4a4f6a"/>
+<path d="M28 94V46A32 32 0 0 1 92 46V94Z" fill="#a8d2ff" fill-opacity=".35" stroke="#6f9fd4" stroke-width="2"/>
+<path d="M47 94V38H73V94" fill="none" stroke="url(#gMetal)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M47 94V38H73V94" fill="none" stroke="#ff7a2e" stroke-width="3.5" stroke-linejoin="round"/>
+<g fill="#6f9fd4" opacity=".7"><circle cx="36" cy="80" r="2.5"/><circle cx="38" cy="64" r="2"/><circle cx="84" cy="72" r="2.5"/><circle cx="82" cy="56" r="1.8"/><circle cx="60" cy="58" r="1.8"/></g>
+<path d="M34 50A27 27 0 0 1 52 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+</symbol>
+
+<symbol id="s-pull" viewBox="0 0 120 120">
+<ellipse cx="60" cy="106" rx="42" ry="5" fill="#000" opacity=".12"/>
+<line x1="60" y1="0" x2="60" y2="20" stroke="#4a4f6a" stroke-width="3"/>
+<rect x="56" y="18" width="8" height="6" fill="#4a4f6a"/>
+<path d="M58.5 24H61.5V32L74 44V68Q60 74 46 68V44L58.5 32Z" fill="url(#gMetal)"/>
+<path d="M30 56A30 7 0 0 0 90 56" fill="none" stroke="#2f5bea" stroke-width="3" stroke-linecap="round"/>
+<path d="M88 49L92 57L84 58Z" fill="#2f5bea"/>
+<path d="M22 76Q22 106 60 106Q98 106 98 76Z" fill="#d7dee8"/>
+<path d="M26 78Q28 102 60 102Q92 102 94 78Z" fill="url(#gFire)"/>
+<ellipse cx="60" cy="78" rx="36" ry="6" fill="#ffd34a"/>
+<path d="M46 68Q60 80 74 68L72 78H48Z" fill="#ffb347" opacity=".8"/>
+<path d="M22 76Q22 106 60 106" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+</symbol>
+
+<symbol id="s-ingot" viewBox="0 0 120 120">
+<ellipse cx="60" cy="102" rx="50" ry="5" fill="#000" opacity=".14"/>
+<path d="M96 52L114 68V74L96 92Z" fill="#8797ae"/>
+<rect x="16" y="52" width="80" height="40" fill="url(#gMetalV)"/>
+<ellipse cx="16" cy="72" rx="9" ry="20" fill="#e3e9f1" stroke="#9aa8bb"/>
+<line x1="20" y1="59" x2="94" y2="59" stroke="#fff" stroke-width="3" opacity=".9"/>
+<line x1="16" y1="91" x2="96" y2="91" stroke="#5f6e86" stroke-width="1.5"/>
+<path d="M14 56L18 52" stroke="#5f6e86" stroke-width="2"/>
+</symbol>
+
+<symbol id="s-slice" viewBox="0 0 120 120">
+<ellipse cx="56" cy="104" rx="52" ry="5" fill="#000" opacity=".12"/>
+<rect x="8" y="50" width="48" height="40" fill="url(#gMetalV)"/>
+<ellipse cx="8" cy="70" rx="7" ry="20" fill="#e3e9f1" stroke="#9aa8bb"/>
+<ellipse cx="56" cy="70" rx="7" ry="20" fill="url(#gWafer)" stroke="#9aa8bb"/>
+<g stroke="#2f5bea" stroke-width="1.6"><line x1="24" y1="30" x2="24" y2="100"/><line x1="34" y1="30" x2="34" y2="100"/><line x1="44" y1="30" x2="44" y2="100"/></g>
+<circle cx="34" cy="28" r="10" fill="none" stroke="#4a4f6a" stroke-width="4"/>
+<g stroke="#8a99b0" stroke-width="1.2"><ellipse cx="76" cy="74" rx="5" ry="20" fill="url(#gWafer)" transform="rotate(8 76 74)"/><ellipse cx="90" cy="78" rx="5" ry="20" fill="url(#gWafer)" transform="rotate(18 90 78)"/><ellipse cx="104" cy="84" rx="5" ry="19" fill="url(#gWafer)" transform="rotate(30 104 84)"/></g>
+</symbol>
+
+<symbol id="s-polish" viewBox="0 0 120 120">
+<line x1="58" y1="0" x2="58" y2="40" stroke="#4a4f6a" stroke-width="4"/>
+<rect x="42" y="38" width="32" height="24" rx="5" fill="#4a4f6a"/>
+<rect x="42" y="38" width="6" height="24" rx="3" fill="#626987"/>
+<ellipse cx="60" cy="92" rx="52" ry="14" fill="#1d3aa8"/>
+<ellipse cx="60" cy="86" rx="52" ry="14" fill="#2f5bea"/>
+<ellipse cx="58" cy="80" rx="28" ry="8" fill="url(#gWafer)" stroke="#9aa8bb"/>
+<g fill="#bfe3ff"><path d="M86 30Q90 38 86 40Q82 38 86 30Z"/><path d="M96 46Q100 54 96 56Q92 54 96 46Z"/></g>
+<path d="M22 60l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#ffd34a"/>
+</symbol>
+
+<symbol id="s-wafer" viewBox="0 0 120 120">
+<ellipse cx="60" cy="108" rx="40" ry="5" fill="#000" opacity=".14"/>
+<circle cx="60" cy="56" r="46" fill="url(#gWafer)" stroke="#8a99b0" stroke-width="1.5"/>
+<circle cx="60" cy="56" r="42" fill="url(#pGrid)"/>
+<path d="M57 102L60 97L63 102" fill="none" stroke="#5f6e86" stroke-width="2"/>
+<path d="M28 34A40 40 0 0 1 52 16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</symbol>
+</defs>
+</svg>
+
+<header class="band hero">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">IP Nirmaan</a> / <a href="/knowledge/">Knowledge</a> / Part 1</nav>
+<div class="top">
+<h1>How plain sand becomes a shiny silicon wafer</h1>
+<p class="lead">Every chip in your phone is printed on a thin, shiny disc called a wafer. Here is its trip from the beach to the chip factory, in 8 stops. Tap a stop to jump to it.</p>
+</div>
+<nav class="belt" aria-label="The 8 stops">
+<a class="st" href="#sand"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-sand"/></svg><b class="n">1</b></div><strong>Pick the sand</strong><span>quartz, full of silicon</span></a>
+<a class="st" href="#bake"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-furnace"/></svg><b class="n">2</b></div><strong>Bake out oxygen</strong><span>a 2,000 °C furnace</span></a>
+<a class="st" href="#clean"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-clean"/></svg><b class="n">3</b></div><strong>Make it super pure</strong><span>regrow it like frost</span></a>
+<a class="st" href="#grow"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-pull"/></svg><b class="n">4</b></div><strong>Grow one crystal</strong><span>dip, spin, pull</span></a>
+<a class="st" href="#ingot"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-ingot"/></svg><b class="n">5</b></div><strong>Shape the log</strong><span>a silver ingot</span></a>
+<a class="st" href="#slice"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-slice"/></svg><b class="n">6</b></div><strong>Slice it thin</strong><span>a diamond wire saw</span></a>
+<a class="st" href="#polish"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-polish"/></svg><b class="n">7</b></div><strong>Polish to a mirror</strong><span>spin and shine</span></a>
+<a class="st" href="#ship"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-wafer"/></svg><b class="n">8</b></div><strong>Clean and ship</strong><span>ready for chips</span></a>
+</nav>
+</div>
+</header>
+
+<main class="band"><div class="wrap">
+
+<section class="step" id="sand">
+<div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-sand"/></svg><b class="n">1</b></div>
+<div class="txt">
+<h2>Silicon is hiding inside ordinary sand</h2>
+<p>Grab a handful of beach sand. Much of it is quartz, and quartz is made of two things stuck together: <b>silicon</b> and <b>oxygen</b>. Silicon is the hero of our story. Factories choose very clean quartz rocks and sand, so there is less dirt to remove later.</p>
+<p class="like"><b>It's like</b> two best friends holding hands really tightly. Our first job is to pull them apart.</p>
+<p class="wow"><b>Wow:</b> after oxygen, silicon is the most common element in the ground under your feet.</p>
+</div>
+</section>
+
+<section class="step" id="bake">
+<div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-furnace"/></svg><b class="n">2</b></div>
+<div class="txt">
+<h2>A super-hot oven pulls the oxygen away</h2>
+<p>The quartz goes into a giant electric furnace together with <b>carbon</b> (things like coal and wood chips). At about 2,000 °C, hotter than lava, the carbon grabs the oxygen and leaves as a gas. What's left at the bottom is silicon that is about 99% pure.</p>
+<p class="like"><b>It's like</b> a new friend (carbon) taking oxygen's hand, so silicon is finally left on its own.</p>
+<p class="wow"><b>Wow:</b> 99% sounds very clean, but for chips it is still much too dirty. Keep going!</p>
+</div>
+</section>
+
+<section class="step" id="clean">
+<div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-clean"/></svg><b class="n">3</b></div>
+<div class="txt">
+<h2>Then it's cleaned again, and again</h2>
+<p>The silicon is turned into a liquid that boils very easily. Boiling it and catching the vapour leaves the dirt behind, the same trick people use to make clean water. The clean vapour then flows over hot, thin silicon rods inside a big bell-shaped tank. Pure silicon settles onto the rods, and they grow fatter and fatter.</p>
+<p class="like"><b>It's like</b> frost slowly growing on a window, one tiny bit at a time.</p>
+<p class="wow"><b>Wow:</b> now it's about 99.999999999% pure. In a crowd of 100 billion silicon atoms, only about one is a stranger.</p>
+</div>
+</section>
+
+<section class="step" id="grow">
+<div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-pull"/></svg><b class="n">4</b></div>
+<div class="txt">
+<h2>One perfect crystal is grown, very slowly</h2>
+<p>Chunks of the pure silicon are melted in a quartz bowl at about 1,420 °C. A tiny pinch of <b>boron</b> or <b>phosphorus</b> is stirred in: this "seasoning" will help the chips control electricity later. Then a small <b>seed crystal</b> on a rod touches the glowing liquid and is pulled upward very slowly while it spins. Silicon atoms freeze onto the seed and copy its exact pattern.</p>
+<div class="atoms">
+<figure><svg id="jumble" viewBox="0 0 150 100" aria-hidden="true"></svg>Melted: atoms jumbled</figure>
+<figure><svg id="neat" viewBox="0 0 150 100" aria-hidden="true"></svg>Crystal: perfect rows</figure>
+</div>
+<p class="like"><b>It's like</b> making rock candy on a string: the crystal grows on whatever you dip in.</p>
+<p class="wow"><b>Wow:</b> growing one crystal takes a day or more, and every atom in it lines up the same way, like a giant Lego build with no mistakes.</p>
+</div>
+</section>
+
+<section class="step" id="ingot">
+<div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-ingot"/></svg><b class="n">5</b></div>
+<div class="txt">
+<h2>Out comes a shiny silver log</h2>
+<p>The cooled crystal is called an <b>ingot</b>. Machines cut off the pointy ends, grind it perfectly round, and carve a tiny groove along its side so everyone knows which way the atoms face. X-rays check that the pattern really is perfect.</p>
+<p class="like"><b>It's like</b> a giant shiny salami waiting to be sliced.</p>
+<p class="wow"><b>Wow:</b> a big ingot can be about 2 metres long, taller than a grown-up, and weigh more than three grown-ups put together.</p>
+</div>
+</section>
+
+<section class="step" id="slice">
+<div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-slice"/></svg><b class="n">6</b></div>
+<div class="txt">
+<h2>A wire saw cuts it into thin discs</h2>
+<p>Silicon is very hard, so it's cut with a long, thin steel wire covered in tiny bits of <b>diamond</b>. The wire is wound back and forth many times, so it cuts hundreds of slices at once. Each slice is a <b>wafer</b>.</p>
+<p class="like"><b>It's like</b> slicing a loaf of bread, but every slice comes out exactly the same thickness.</p>
+<p class="wow"><b>Wow:</b> a big wafer is 300 mm across, about the size of a dinner plate, but less than 1 mm thick: about 8 sheets of paper stacked together.</p>
+</div>
+</section>
+
+<section class="step" id="polish">
+<div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-polish"/></svg><b class="n">7</b></div>
+<div class="txt">
+<h2>Each wafer is polished until it's a mirror</h2>
+<p>The saw leaves scratches. So the edges are rounded so they don't chip, both sides are ground flat, a chemical bath washes away the damaged top layer, and finally a spinning pad with a special polishing liquid rubs it until it shines like a mirror.</p>
+<p class="like"><b>It's like</b> sanding a piece of wood, then finishing with something softer than the softest cloth.</p>
+<p class="wow"><b>Wow:</b> if a wafer were as big as a football field, its biggest bump would be thinner than a sheet of paper.</p>
+</div>
+</section>
+
+<section class="step" id="ship">
+<div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-wafer"/></svg><b class="n">8</b></div>
+<div class="txt">
+<h2>Cleaned, checked, and sent to the chip factory</h2>
+<p>All this happens in a <b>clean room</b>, much cleaner than a hospital. Workers wear "bunny suits" so not even a hair or skin flake lands on a wafer. Lasers scan every wafer for the tiniest speck. The good ones are packed into sealed boxes and sent off to the chip factory.</p>
+<p class="like"><b>It's like</b> wrapping a precious present so not one speck of dust can sneak in.</p>
+<p class="wow"><b>Wow:</b> a single speck of dust is bigger than the tiny wires on a modern chip, so one speck can ruin a chip.</p>
+</div>
+</section>
+
+</div></main>
+
+<section class="band next">
+<div class="wrap">
+<div>
+<h2>And then the chips get printed</h2>
+<p>At the chip factory, light shines through a stencil to print super-tiny patterns onto the wafer, a bit like a projector drawing a picture. They coat, print, carve and add new layers, over and over, hundreds of times. At the end, the wafer is cut into little squares. Each square is a chip, and one wafer can hold hundreds of them.</p>
+<p><a href="/knowledge/india-sand-to-chips/" style="color:#fff;font-weight:800">Part 2: where India finds the sand, and how chips get printed</a></p>
+</div>
+<div class="chipfig"><svg id="chips" viewBox="0 0 300 300" aria-hidden="true"></svg></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Quick quiz</h2>
+<div class="quiz">
+<details><summary>Where does silicon come from?</summary><p>Sand and quartz rock, where it's stuck tightly to oxygen.</p></details>
+<details><summary>Why grow one perfect crystal?</summary><p>So electricity behaves the same everywhere on the wafer. Jumbled atoms would make chips that don't work properly.</p></details>
+<details><summary>Why must the room be so clean?</summary><p>One speck of dust is bigger than a chip's tiny wires, so it can break a chip.</p></details>
+</div>
+<p class="note">Numbers are typical for today's large 300 mm wafers; each factory does things a little differently.</p>
+</div>
+</section>
+
+<footer class="band foot">
+<div class="wrap">
+<a href="/knowledge/">More from IP Nirmaan Knowledge</a>
+<a href="https://www.nirmaan.online/privacy.html">Privacy</a>
+<a href="https://www.nirmaan.online/terms.html">Terms</a>
+<span>© 2026 Nirmaan</span>
+</div>
+</footer>
+
+<script src="/knowledge/sand-to-wafer/wafer.js"></script>
+</body>
+</html>
