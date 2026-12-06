@@ -164,6 +164,17 @@ was checked locally, in a browser against `python3 -m http.server`, and what was
 - **16 Links:** every local script, stylesheet and font a knowledge page loads exists (a test checks this); live links not yet checked.
 - **12, 13 Speed and contrast:** not measured (no Lighthouse run). One contrast fix made against the source artifact: the numbers on the dark coal and chip pins in part 2's legend were drawn in the grey text colour.
 
+Knowledge navigation, added 2026-12-06 (skip link, topic tabs, jump list, previous and next
+pager and folded Sources on every knowledge page, written by `scripts/knowledge_nav.py`). No page
+is added, so items 1 to 9, 11, 15 and 17 to 20 are unchanged. What was and was not checked:
+
+- **10 Alt text:** no images added; each new `<nav>` has an `aria-label`.
+- **16 Links:** a test follows every pager and tab link to a page in `site/`; live links not yet checked.
+- **12 Speed:** not measured. No new request; the next part is prefetched; a test keeps each
+  explainer's HTML plus script at most 45,000 bytes.
+- **13, 14 Contrast and mobile:** not measured: looked at by eye at 390 px and 1280 px, light and
+  dark, in a local browser, with no recorded run committed. The pager and tabs reuse the page's ink and paper colours.
+
 ## Deploying
 
 Deploy on Vercel as its own project with **Root Directory** set to `site`
