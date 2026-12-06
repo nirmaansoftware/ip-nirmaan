@@ -1,7 +1,7 @@
 # Fact check: main line of part 3 (/knowledge/how-chips-get-printed/)
 
 Date: 2026-12-06. Written by the integrator (agent) from a fact-check seat pass (agent check), 2026-12-06.
-Never a sign-off or a person's approval. Every source was opened and read on 6 December 2026 (free, no login).
+Never a person's approval. Every source was opened and read on 6 December 2026 (free, no login).
 Wikipedia is used only for process background, never for company facts.
 
 Scope: the main line in index.html (H) and the visible text in printing.js (J), as published in this pull
