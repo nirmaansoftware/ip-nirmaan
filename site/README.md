@@ -15,26 +15,44 @@ Three files, self-hosted fonts and icons; no build step, no dependencies, no tra
 | `styles.css` | Only IP Nirmaan's own components: the plan terminal, the assurance ladder, the machine inside the scene, the organization numbers, the constitution articles, the VeriTriage graph and the status columns. It uses nirmaan.css's tokens and type, never its own. |
 | `motion.js` | Plays those components (terminal, ladder, counters, graph). It only animates toward what the HTML already says. |
 | `assets/fonts/`, `assets/motion/` | The self-hosted fonts (with their OFL licenses) and the page-transition masks, at the same paths as on nirmaan.online. `baloo2.woff2` and `nunito.woff2` (latin subset) are the knowledge explainers' own type. |
-| `knowledge/index.html` | The knowledge section: one `product-card` per explainer, on the same shell as `404.html` (nirmaan.online's nav, menu, page head, footer and dock). |
-| `knowledge/<slug>/` | One illustrated explainer each: `index.html` plus its script. They keep their own look (Baloo 2 and Nunito, from `knowledge/explainer-fonts.css`), not the shared components, and link back to `/knowledge/`. |
+| `knowledge/index.html` | The knowledge overview: the topic tab bar (`.ktabs`, in `styles.css`) and one `product-card` per topic hub, on the same shell as `404.html` (nirmaan.online's nav, menu, page head, footer and dock). |
+| `knowledge/<hub>/index.html` | One page per topic tab (Making chips, Chip IP, ...): the same shell and tab bar, one `product-card` per explainer. |
+| `knowledge/<slug>/` | One illustrated explainer each: `index.html` plus its script, in their own look (Baloo 2 and Nunito, from `knowledge/explainer-fonts.css`), not the shared components. |
+| `knowledge/explainer.css` | The explainers' shared look: tokens, base rules scoped to `body.explainer`, and the Go deeper, Who makes it, sources and footer components. IP-only; never a copy of a nirmaan.css component. |
 
 ## Knowledge section
 
-Illustrated explainers on how chips are made, written for a curious kid. Each
-was first drafted as a Claude artifact and is hosted here so it meets this
-site's rules: fonts self-hosted, no third-party requests, and no inline script
-except the theme bootstrap every page shares (so the CSP needs no new hash).
+Illustrated explainers on how chips are made, designed and sold. The main line
+is written for a curious kid; a closed "Go deeper" layer per section holds the
+chemistry, the exact terms and the companies, for grown-ups and engineers.
+Every page meets this site's rules: fonts self-hosted, no third-party
+requests, and no inline script except the theme bootstrap every page shares
+(so the CSP needs no new hash).
 
-| Page | Source artifact |
+Topics are tabs, and each tab is a page of its own (a hub). Explainer URLs stay
+flat, so a page never moves when topics change.
+
+| Tab (hub) | Explainers, in reading order |
 |---|---|
-| `/knowledge/sand-to-wafer/` | Part 1, "Sand to Silicon Wafer" |
-| `/knowledge/india-sand-to-chips/` | Part 2, "India Sand to Chips" |
-| `/knowledge/how-chips-get-printed/` | Part 3, written for this site (also published as a Claude artifact to preview) |
+| Making chips (`/knowledge/making-chips/`) | Part 1 `/knowledge/sand-to-wafer/` (the founder's artifact "Sand to Silicon Wafer"), Part 2 `/knowledge/india-sand-to-chips/` (the founder's artifact "India Sand to Chips"), Part 3 `/knowledge/how-chips-get-printed/` |
+| Chip IP (`/knowledge/chip-ip/`) | Part 1 `/knowledge/what-is-chip-ip/` |
 
-To add one: put it in `knowledge/<slug>/index.html` with its script beside it,
-add a card to `knowledge/index.html` and a URL to `sitemap.xml`. The tests
-check that the cards and the folders match, and that each page is in the
-sitemap with a canonical URL and the privacy and terms links.
+Facts on these pages follow the knowledge evidence rules: every number has a
+free source read on the date shown in the page's "Sources and dates" list;
+company names are plain text, alphabetical, with no ranking words; market
+shares appear only as a named firm's dated estimate, with a link; no prices or
+currency amounts. Each page's claims and sources are listed in
+`docs/knowledge-factcheck/`.
+
+To add an explainer: put it in `knowledge/<slug>/index.html` with its script
+beside it (start from an existing new-style page: `<body class="explainer ...">`
+and `explainer.css`), add its card to its hub, a URL to `sitemap.xml`, and a
+fact-check file. To add a topic: a hub page from an existing one, its tab in
+the tab bar of every hub and the overview (the same markup everywhere), its
+card on the overview, and its link in every explainer's footer topics. The tests
+check that every explainer sits in exactly one hub, that the tab bar matches
+everywhere, the explainer contract (sources, dates, footer topics, working Next
+links) and that no ranking or hype words appear.
 
 ## Preview
 

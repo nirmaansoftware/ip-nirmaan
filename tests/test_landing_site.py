@@ -10,8 +10,10 @@
 * Motion is opt-in and switched off under prefers-reduced-motion.
 * The launch list (Nirmaan's docs/engineering/list.md) is met: 404 page,
   robots and sitemap, social preview image, icons, and legal links.
-* The knowledge section (site/knowledge/) lists only explainers that exist,
-  each one in the sitemap, with its own canonical URL and the legal links.
+* The knowledge section (site/knowledge/): every explainer sits in exactly one
+  topic hub, the tab bar is the same on every hub, every page is in the
+  sitemap with its own canonical URL and the legal links, and explainers keep
+  their contract (sources, dates, no ranking words).
 * The Content-Security-Policy in site/vercel.json allows inline scripts by
   hash only, and has the hash of every inline script on every page.
 """
@@ -297,25 +299,63 @@ def test_csp_is_strict_where_this_site_allows() -> None:
     assert csp["form-action"] == ["'self'"]
 
 
-# The knowledge section: illustrated explainers, each a page of its own.
+# The knowledge section: an overview, one hub page per topic (the tabs), and
+# the illustrated explainers each hub lists.
 KNOWLEDGE = SITE / "knowledge"
+CARD_LINK = re.compile(r'<h2 class="product-card__name display">\s*<a href="(/knowledge/[^"]+/)">')
+KNOWLEDGE_DIRS = sorted(f"/knowledge/{p.parent.name}/" for p in KNOWLEDGE.glob("*/index.html"))
+
+
+def _read(url: str) -> str:
+    return (SITE / url.strip("/") / "index.html").read_text(encoding="utf-8")
+
+
+def _hubs() -> list[str]:
+    return CARD_LINK.findall(_read("/knowledge/"))
+
+
+def _hub_parts() -> dict[str, list[str]]:
+    return {hub: CARD_LINK.findall(_read(hub)) for hub in _hubs()}
 
 
 def _explainers() -> list[str]:
-    index = (KNOWLEDGE / "index.html").read_text(encoding="utf-8")
-    return re.findall(r'<h2 class="product-card__name display">\s*<a href="(/knowledge/[^"]+/)">', index)
+    return [part for parts in _hub_parts().values() for part in parts]
 
 
-def test_knowledge_lists_every_explainer_and_only_those() -> None:
-    listed = _explainers()
-    on_disk = sorted(f"/knowledge/{p.parent.name}/" for p in KNOWLEDGE.glob("*/index.html"))
-    assert listed and sorted(listed) == on_disk
+def _hub_of(url: str) -> str:
+    return next(hub for hub, parts in _hub_parts().items() if url in parts)
+
+
+def test_knowledge_hubs_list_every_explainer_exactly_once() -> None:
+    parts = _hub_parts()
+    explainers = _explainers()
+    assert parts and all(parts.values()), "no hub may be empty"
+    assert len(explainers) == len(set(explainers))
+    assert not set(parts) & set(explainers)
+    assert sorted([*parts, *explainers]) == KNOWLEDGE_DIRS
+
+
+KTABS = re.compile(r'<nav class="ktabs" aria-label="Knowledge topics">.*?</nav>', re.S)
+
+
+def test_knowledge_tab_bar_is_the_same_on_every_shell_page() -> None:
+    hubs = _hubs()
+    first = None
+    for url in ["/knowledge/", *hubs]:
+        bars = KTABS.findall(_read(url))
+        assert len(bars) == 1, url
+        bar = bars[0]
+        assert re.findall(r'href="([^"]+)" aria-current="page"', bar) == [url], url
+        assert re.findall(r'class="ktabs__link" href="([^"]+)"', bar) == ["/knowledge/", *hubs], url
+        plain = bar.replace(' aria-current="page"', "")
+        first = first or plain
+        assert plain == first, url
 
 
 def test_knowledge_pages_are_findable_and_carry_the_legal_links() -> None:
     sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
-    for url in ["/knowledge/", *_explainers()]:
-        page = (SITE / url.strip("/") / "index.html").read_text(encoding="utf-8")
+    for url in ["/knowledge/", *_hubs(), *_explainers()]:
+        page = _read(url)
         assert f"<loc>https://ip.nirmaan.online{url}</loc>" in sitemap, url
         assert f'rel="canonical" href="https://ip.nirmaan.online{url}"' in page, url
         assert "noindex" not in page, url
@@ -326,7 +366,95 @@ def test_knowledge_pages_are_findable_and_carry_the_legal_links() -> None:
             assert (SITE / ref.lstrip("/")).is_file(), (url, ref)
 
 
+SHELL_REGIONS = {
+    "nav": re.compile(r'<nav class="nav__links".*?</nav>', re.S),
+    "menu": re.compile(r'<ul class="menu__links".*?</ul>', re.S),
+    "footer": re.compile(r'<footer class="footer">.*?</footer>', re.S),
+}
+
+
 def test_every_shell_page_links_to_knowledge_in_nav_menu_and_footer() -> None:
-    for name in SHELL_PAGES:
+    shell = [*SHELL_PAGES, *(hub.strip("/") + "/index.html" for hub in _hubs())]
+    for name in shell:
         page = (SITE / name).read_text(encoding="utf-8")
-        assert len(re.findall(r'<a href="/knowledge/"', page)) == 3, name
+        for region, pattern in SHELL_REGIONS.items():
+            found = pattern.findall(page)
+            assert len(found) == 1, (name, region)
+            assert len(re.findall(r'<a href="/knowledge/"', found[0])) == 1, (name, region)
+
+
+# Parts 1 to 3 predate the tabs: they meet the full contract once their Go
+# deeper layers, sources and footers land (listed here as they do).
+UPGRADED: set[str] = set()
+
+
+def _full_contract(url: str, page: str) -> bool:
+    return 'class="explainer' in page or url in UPGRADED
+
+
+@pytest.mark.parametrize("url", [u for u in KNOWLEDGE_DIRS if u not in CARD_LINK.findall(
+    (KNOWLEDGE / "index.html").read_text(encoding="utf-8"))])
+def test_explainer_contract(url: str) -> None:
+    page = _read(url)
+    assert url in _explainers(), url
+    assert page.count("<h1") == 1, url
+    assert re.search(r"<title>[^<]+</title>", page), url
+    assert re.search(r'<meta name="description" content="[^"]+"', page), url
+    crumbs = re.search(r'<nav class="crumbs"[^>]*>.*?</nav>', page, re.S)
+    assert crumbs and 'href="/knowledge/"' in crumbs.group(0), url
+    for svg in re.findall(r"<svg[^>]*\brole=\"img\"[^>]*>", page):
+        assert re.search(r'aria-label="[^"]+"', svg), (url, svg)
+    if not _full_contract(url, page):
+        return
+    assert f'href="{_hub_of(url)}"' in crumbs.group(0), url
+    sources = re.search(r'<section[^>]*id="sources".*?</section>', page, re.S)
+    assert sources and 'href="https://' in sources.group(0) and "Last checked:" in sources.group(0), url
+    if '<table class="who"' in page:
+        assert "IP Nirmaan is not affiliated with any company named here" in page, url
+    topics = re.search(r'<nav class="topics"[^>]*>.*?</nav>', page, re.S)
+    assert topics and re.findall(r'href="(/knowledge/[^"]+/)"', topics.group(0)) == _hubs(), url
+    nxt = re.search(r'<nav class="band next"[^>]*>.*?</nav>', page, re.S)
+    assert nxt, url
+    for ref in re.findall(r'href="(/[^"#]*)"', nxt.group(0)):
+        assert (SITE / ref.strip("/") / "index.html").is_file(), (url, ref)
+    if 'class="explainer' in page:
+        assert 'href="/knowledge/explainer.css"' in page, url
+        assert '<details class="deeper">' in page, url
+        for body in re.findall(r'<svg[^>]*\brole="img"[^>]*>(.*?)</svg>', page, re.S):
+            assert re.search(r"<(?:rect|path|circle|line|polyline|polygon|ellipse|text|g|use)\b", body), url
+        assert not re.search(r"\son[a-z]+\s*=", page), url
+
+
+BANNED_ON_KNOWLEDGE = [
+    "leader", "leaders", "leading", "best", "dominant", "dominates", "world-class", "cutting-edge",
+    "revolutionary", "guarantee", "guaranteed", "seamless", "game-changing", "next-gen",
+    "unparalleled", "designs chips", "AI verifies", "AI designs", "proved correct", "silicon-proven",
+    "design partner", "design partners",
+]
+
+
+def test_knowledge_pages_avoid_ranking_and_hype_words() -> None:
+    for path in sorted(KNOWLEDGE.rglob("*.html")):
+        page = path.read_text(encoding="utf-8")
+        text = re.sub(r"<(style|script)\b.*?</\1>", " ", page, flags=re.S)
+        text = re.sub(r"<[^>]+>", " ", text)
+        text = text.replace("best friends", "")  # part 1's "It's like", not a ranking
+        for word in BANNED_ON_KNOWLEDGE:
+            assert not re.search(rf"(?i)\b{re.escape(word)}\b", text), (path.name, path.parent.name, word)
+
+
+def test_who_makes_it_tables_and_shares_are_dated() -> None:
+    for path in sorted(KNOWLEDGE.rglob("*.html")):
+        page = path.read_text(encoding="utf-8")
+        for tag in re.findall(r'<table class="who"[^>]*>', page):
+            assert re.search(r'data-asof="\d{4}-\d{2}"', tag), (path.parent.name, tag)
+        for tag, body in re.findall(r'(<p class="share"[^>]*>)(.*?)</p>', page, re.S):
+            assert re.search(r'data-asof="\d{4}-\d{2}"', tag), (path.parent.name, tag)
+            assert 'href="https://' in body, (path.parent.name, body)
+
+
+def test_knowledge_tabs_style_sits_in_the_pages_layer() -> None:
+    css = (SITE / "styles.css").read_text(encoding="utf-8")
+    motion = css.index("@layer motion {")
+    assert css.index("@layer pages {") < css.index(".ktabs {") < motion
+    assert ".ktabs" not in css[motion:]
