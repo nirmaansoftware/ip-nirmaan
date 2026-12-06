@@ -41,6 +41,7 @@ PATH = [
     ("idea-to-tape-out", "designing-chips", "From idea to the factory", "The chip-design subway, stop by stop."),
     ("checking-a-chip", "designing-chips", "Checking a chip", "Why so much of chip design is checking."),
     ("chip-business-map", "who-makes-what", "The chip business map", "Follow a chip down the river, link by link."),
+    ("india-chip-companies", "who-makes-what", "Who makes chips in India?", "Which Indian company does which job, and what is running today."),
 ]
 
 LABEL = {slug: label for slug, label, _ in TOPICS}
