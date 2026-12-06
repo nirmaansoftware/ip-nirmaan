@@ -209,21 +209,7 @@ table.truth thead th{font-size:14px;color:var(--soft)}
 </table>
 <details class="deeper">
 <summary><span class="deeper__tag">For grown-ups</span> Go deeper: half adders, full adders and ripple carry</summary>
-<p>The circuit above is a half adder: an XOR gate gives the sum and an AND gate gives the carry. A full adder adds three bits, A, B and a carry in (C<sub>in</sub>), and outputs a sum S and a carry out (C<sub>out</sub>):</p>
-<table class="truth">
-<caption>1-bit full adder</caption>
-<thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C<sub>in</sub></th><th scope="col">C<sub>out</sub></th><th scope="col">S</th></tr></thead>
-<tbody>
-<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
-<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
-<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
-<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
-<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
-<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
-<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-</tbody>
-</table>
+<p>The circuit above is a half adder: an XOR gate gives the sum and an AND gate gives the carry. A full adder adds three bits, A, B and a carry in (C<sub>in</sub>), and outputs a sum S and a carry out (C<sub>out</sub>). S is 1 when an odd number of the three inputs are 1, and C<sub>out</sub> is 1 when at least two of them are 1. So 1 + 1 + 1 gives S = 1 and C<sub>out</sub> = 1: binary 11, which is three.</p>
 <p>A ripple-carry adder chains full adders: each one's C<sub>in</sub> is the C<sub>out</sub> of the adder before it, so the carry "ripples" from the lowest bit to the highest.</p>
 </details>
 </div>
