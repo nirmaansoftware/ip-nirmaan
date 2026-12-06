@@ -38,7 +38,7 @@ flat, so a page never moves when topics change.
 | Making chips (`/knowledge/making-chips/`) | Part 1 `/knowledge/sand-to-wafer/` (the founder's artifact "Sand to Silicon Wafer"), Part 2 `/knowledge/india-sand-to-chips/` (the founder's artifact "India Sand to Chips"), Part 3 `/knowledge/how-chips-get-printed/` |
 | Chip IP (`/knowledge/chip-ip/`) | Part 1 `/knowledge/what-is-chip-ip/` |
 | Chip design (`/knowledge/designing-chips/`) | Part 1 `/knowledge/idea-to-tape-out/`, Part 2 `/knowledge/checking-a-chip/` |
-| Who makes what (`/knowledge/who-makes-what/`) | Part 1 `/knowledge/chip-business-map/` |
+| Who makes what (`/knowledge/who-makes-what/`) | Part 1 `/knowledge/chip-business-map/`, Part 2 `/knowledge/india-chip-companies/` |
 
 Facts on these pages follow the knowledge evidence rules: every number has a
 free source read on the date shown in the page's "Sources and dates" list;
@@ -219,6 +219,24 @@ items 3 to 5, 17 and 18 are unchanged. What was and was not checked:
   link reaches a page in `site/` (tests check both); the Sources links were opened on 2026-12-06
   by the fact-check seat, and live links on the deployed site are not yet checked.
 - **Facts:** every claim on the explainer has a row in `docs/knowledge-factcheck/2026-12-06-inside-a-chip.md`.
+
+Who makes chips in India?, added 2026-12-06 (`/knowledge/india-chip-companies/` with `river.js`, part 2
+of Who makes what). No forms, cookies, keys or third-party loads, so items 3 to 5, 17 and 18 are
+unchanged. What was and was not checked:
+
+- **1, 2 Privacy and terms; 9 Sitemap:** the page has the site footer and is in `sitemap.xml` with its
+  own canonical URL (tests check both).
+- **6, 7 Meta and preview:** title, description, canonical and `og:` tags; it reuses `og-image.png`.
+- **10 Alt text:** no `<img>`; both river drawings carry `role="img"` and a label naming every link and
+  its India status, and the same facts are in the text.
+- **11, 12 Size and speed:** speed not measured. The page's own HTML plus script is about 40 KB, under
+  the 45,000 byte budget a test keeps. No new font or image.
+- **13, 14 Contrast and mobile:** not measured: looked at in a local browser at 390 px and 1280 px
+  (light), no sideways scroll and no console errors, with no recorded run committed. The status marks
+  differ by shape and word, not by colour alone.
+- **16 Links:** every pager and tab link reaches a page in `site/` (a test checks this); the 31 Sources
+  links were opened on 2026-12-06 by the builder and again by the check pass; live links not yet checked.
+- **Facts:** every claim has a row in `docs/knowledge-factcheck/2026-12-06-india-chip-companies.md`.
 
 ## Deploying
 
