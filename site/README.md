@@ -176,6 +176,25 @@ is added, so items 1 to 9, 11, 15 and 17 to 20 are unchanged. What was and was n
 - **13, 14 Contrast and mobile:** not measured: looked at by eye at 390 px and 1280 px, light and
   dark, in a local browser, with no recorded run committed. The pager and tabs reuse the page's ink and paper colours.
 
+How chips work, added 2026-12-06 (the hub `/knowledge/how-chips-work/` and the explainer
+`/knowledge/inside-a-chip/` with `switches.js`). No forms, cookies, keys or third-party loads, so
+items 3 to 5, 17 and 18 are unchanged. What was and was not checked:
+
+- **1, 2 Privacy and terms; 9 Sitemap:** both pages link to both and are in `sitemap.xml` with their
+  own canonical URL (a test checks this).
+- **6, 7 Meta and preview:** title, description, canonical and `og:` tags on both pages; they reuse
+  the site's `og-image.png` and its alt text.
+- **10 Alt text:** no `<img>`; the switch circuit drawing has `role="img"` and a label that names
+  what it shows, and its facts are also in the text.
+- **11, 12 Size and speed:** speed not measured. The explainer's HTML plus script is about 28 KB and
+  the hub about 19 KB; a test keeps each explainer at most 45,000 bytes. No new font or image.
+- **13, 14 Contrast and mobile:** not measured: looked at by eye at 390 px and 1280 px, light and
+  dark, in a local browser, with no recorded run committed.
+- **16 Links:** every local script and stylesheet the pages load exists, and every pager and tab
+  link reaches a page in `site/` (tests check both); the Sources links were opened on 2026-12-06
+  by the fact-check seat, and live links on the deployed site are not yet checked.
+- **Facts:** every claim on the explainer has a row in `docs/knowledge-factcheck/2026-12-06-inside-a-chip.md`.
+
 ## Deploying
 
 Deploy on Vercel as its own project with **Root Directory** set to `site`

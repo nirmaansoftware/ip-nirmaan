@@ -226,10 +226,10 @@ def write_shell() -> list[tuple[Path, str]]:
                 nxt = (url(first[0]), "Read it all from the start", f"Part 1: {first[2]}", first[3])
         page = re.sub(r'    <p class="section__text knowledge-after"><a class="link-arrow" href="/knowledge/">All topics'
                       r' <span aria-hidden="true">→</span></a></p>\n', "", page)
-        anchor = re.search(r"    </ul>\n(?:    <p class=\"section__text knowledge-after\">[^\n]*\n)?", page[page.index('<ul class="product-grid"'):])
-        cut = page.index('<ul class="product-grid"') + anchor.end()
         page = re.sub(r'<nav class="ktabs" aria-label="Knowledge topics">.*?</nav>', lambda _: shell_tabs(href),
                       page, count=1, flags=re.S)
+        anchor = re.search(r"    </ul>\n(?:    <p class=\"section__text knowledge-after\">[^\n]*\n)?", page[page.index('<ul class="product-grid"'):])
+        cut = page.index('<ul class="product-grid"') + anchor.end()
         if "<!-- knav:pager -->" in page:
             page = put(page, "pager", shell_pager(prev, nxt), "", before=True)
         else:
