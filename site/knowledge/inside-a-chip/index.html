@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is inside a chip? · IP Nirmaan Knowledge</title>
+<meta name="description" content="A chip is billions of tiny on-off switches wired together: how switches make gates, gates make adding and memory, and a clock keeps them in step, explained for curious kids, with a deeper layer for engineers.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/inside-a-chip/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/inside-a-chip/">
+<meta property="og:title" content="What is inside a chip?">
+<meta property="og:description" content="A chip is billions of tiny switches wired together. How switches make gates, gates make adding and memory, and a clock keeps them all in step.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/knowledge/explainer-fonts.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+<style>
+/* VOICE everyday learning for a curious kid: a chip is billions of tiny on-off switches wired together
+   IDEA switches make gates, gates make adding and remembering, a clock keeps them in step: that is computing
+   PICTURE two little circuits with a battery, two switches and a lamp: in a row (AND) and side by side (OR)
+   COLOUR ink wires, cobalt switch levers, a warm yellow lamp when it lights
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT title band with the circuits and the switch buttons beside them (stack on phone); then switches,
+   how small and how many, gates, adding, remembering, the clock, the whole chip, quiz */
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.cfig{aspect-ratio:420/380;max-width:520px;width:100%;margin:0 auto}
+.wire{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.cell{stroke:var(--ink);stroke-width:3}
+.dot{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.lever{stroke:var(--cob);stroke-width:5;stroke-linecap:round}
+.ctitle{font:800 17px "Baloo 2",Nunito,sans-serif;fill:var(--ink)}
+.lbl{font:800 15px Nunito,sans-serif;fill:var(--ink);text-anchor:middle}
+.lbl.end,.lbl.side{text-anchor:end;font-weight:700;fill:var(--soft)}
+.lbl.side{text-anchor:start}
+.lamp circle{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.lamp .fil{fill:none;stroke:var(--soft);stroke-width:2}
+.rays{fill:none;stroke:#e09a00;stroke-width:3;stroke-linecap:round;display:none}
+#pic .on,#pic.a .sa .off,#pic.b .sb .off{display:none}
+#pic.a .sa .on,#pic.b .sb .on{display:inline}
+#pic.andlit .l-and circle,#pic.orlit .l-or circle{fill:#ffd24a}
+#pic.andlit .l-and .rays,#pic.orlit .l-or .rays{display:inline}
+.motion .lamp circle{transition:fill .25s ease}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.pair button{width:100%}
+#readout,#addout{min-height:4.2em;margin-top:14px;font-size:16px}
+table.truth{border-collapse:collapse;font-size:15px;margin-top:14px;font-variant-numeric:tabular-nums}
+table.truth caption{text-align:left;font-weight:800;padding-bottom:6px}
+table.truth th,table.truth td{padding:6px 14px;border-bottom:1px solid var(--line);text-align:center}
+table.truth thead th{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.lamp circle{transition:none}}
+</style>
+<!-- knav:head -->
+<link rel="prefetch" href="/knowledge/sand-to-wafer/" />
+<!-- /knav:head -->
+</head>
+<body class="explainer t-work">
+<!-- knav:top -->
+<a class="skip" href="#main">Skip to the story</a>
+<nav class="ktabs" aria-label="Knowledge topics"><ul class="ktabs__list" role="list"><li><a class="ktabs__link" href="/knowledge/">Overview</a></li><li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li><li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li><li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li><li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li><li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li></ul></nav>
+<!-- /knav:top -->
+<header class="band hero">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">IP Nirmaan</a> / <a href="/knowledge/">Knowledge</a> / <a href="/knowledge/how-chips-work/">How chips work</a> / Part 1</nav>
+<div class="top">
+<h1>What is inside a chip?</h1>
+<p class="lead">A chip is billions of tiny on-off switches, wired together. Switches make gates, gates can add and remember, and a clock keeps them all in step: that is how a chip computes.</p>
+</div>
+<div class="stage">
+<div class="panel">
+<h3>Two switches and a lamp</h3>
+<div class="fig cfig"><svg id="pic" class="a orlit" viewBox="0 0 420 380" role="img" aria-label="Two small circuits, each with a battery, two switches named A and B, and a lamp. In the AND circuit the switches sit one after the other, so the lamp lights only when A and B are both on. In the OR circuit they sit side by side, so the lamp lights when either one is on. As drawn, switch A is on and switch B is off: the AND lamp is dark and the OR lamp is lit.">
+<text class="ctitle" x="20" y="30">AND: switches in a row</text>
+<path class="wire" d="M40 95V60H120M170 60H230M280 60H370V89M370 121V150H40V103"/>
+<path class="cell" d="M26 95H54M33 103H47"/>
+<g class="sa"><circle class="dot" cx="120" cy="60" r="4"/><circle class="dot" cx="170" cy="60" r="4"/><line class="lever on" x1="120" y1="60" x2="170" y2="60"/><line class="lever off" x1="120" y1="60" x2="162" y2="34"/></g>
+<g class="sb"><circle class="dot" cx="230" cy="60" r="4"/><circle class="dot" cx="280" cy="60" r="4"/><line class="lever on" x1="230" y1="60" x2="280" y2="60"/><line class="lever off" x1="230" y1="60" x2="272" y2="34"/></g>
+<text class="lbl" x="145" y="84">A</text><text class="lbl" x="255" y="84">B</text>
+<text class="lbl side" x="62" y="104">battery</text>
+<g class="lamp l-and"><circle cx="370" cy="105" r="16"/><path class="fil" d="M359 94l22 22M381 94l-22 22"/><path class="rays" d="M392 105h14M387 88l9-9M387 122l9 9"/></g>
+<text class="lbl end" x="346" y="110">lamp</text>
+<text class="ctitle" x="20" y="208">OR: switches side by side</text>
+<path class="wire" d="M40 285V240H175M225 240H370V279M370 311V350H40V293M135 240V300H175M225 300H290V240"/>
+<path class="cell" d="M26 285H54M33 293H47"/>
+<g class="sa"><circle class="dot" cx="175" cy="240" r="4"/><circle class="dot" cx="225" cy="240" r="4"/><line class="lever on" x1="175" y1="240" x2="225" y2="240"/><line class="lever off" x1="175" y1="240" x2="217" y2="214"/></g>
+<g class="sb"><circle class="dot" cx="175" cy="300" r="4"/><circle class="dot" cx="225" cy="300" r="4"/><line class="lever on" x1="175" y1="300" x2="225" y2="300"/><line class="lever off" x1="175" y1="300" x2="217" y2="274"/></g>
+<text class="lbl" x="200" y="266">A</text><text class="lbl" x="200" y="326">B</text>
+<text class="lbl side" x="62" y="294">battery</text>
+<g class="lamp l-or"><circle cx="370" cy="295" r="16"/><path class="fil" d="M359 284l22 22M381 284l-22 22"/><path class="rays" d="M392 295h14M387 278l9-9M387 312l9 9"/></g>
+<text class="lbl end" x="346" y="300">lamp</text>
+</svg></div>
+<p class="cap">Two tiny circuits. A switch lever lying flat along the wire is on; a lever lifted up is off. Current only reaches the lamp along a wire with no gap in it.</p>
+</div>
+<div class="panel">
+<h3>Flip the switches</h3>
+<div id="play" hidden>
+<p>Each button flips that switch in both circuits at once. Watch which lamp lights.</p>
+<div class="pair" role="group" aria-label="Switches">
+<button type="button" id="swa" aria-pressed="true">Switch A</button>
+<button type="button" id="swb" aria-pressed="false">Switch B</button>
+</div>
+<p class="cap">A filled button means that switch is on.</p>
+</div>
+<p id="readout" aria-live="polite">As drawn, switch A is on and switch B is off. The AND lamp stays dark, because it needs both switches on. The OR lamp is lit, because one switch is enough. The table under "Switches team up into gates" shows every case.</p>
+</div>
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><details><summary>Jump to a stop (8)</summary><ol><li><a href="#switches">A chip is full of tiny switches</a></li><li><a href="#tiny">So small, and so many</a></li><li><a href="#gates">Switches team up into gates</a></li><li><a href="#maths">Gates can add</a></li><li><a href="#memory">Gates can remember</a></li><li><a href="#clock">A clock keeps everyone in step</a></li><li><a href="#parts">Put it together and you have a whole chip</a></li><li><a href="#quiz">Quick quiz</a></li></ol></details></nav>
+<!-- /knav:jump -->
+
+<main id="main">
+<section class="band alt" id="switches">
+<div class="wrap">
+<h2>A chip is full of tiny switches</h2>
+<p>Inside every chip are tiny switches called <b>transistors</b>. A light switch needs your finger to flip it. A transistor is flipped by electricity: a small push of electricity on one wire turns it on, so current can flow through it, and taking the push away turns it off.</p>
+<p>On and off are the only two answers a switch can give. A chip counts on as 1 and off as 0, and everything it does is built from patterns of 1s and 0s.</p>
+<p class="like"><b>It's like</b> a tap. Turn the handle and water flows; turn it back and the water stops. In a transistor, the handle is an electric signal.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: the MOSFET and CMOS</summary>
+<p>The MOSFET (metal-oxide-semiconductor field-effect transistor) is by far the most common transistor in digital circuits. It has a source, a drain and an insulated gate above the body of the device. A voltage between gate and source creates a thin conducting layer, the channel, at the surface beneath the gate, and current then flows through the channel between source and drain. The insulating oxide keeps steady current from flowing into the gate, which isolates one logic stage from the stages before and after it.</p>
+<p>Digital chips use CMOS (complementary MOS): pairs of n-type and p-type MOSFETs arranged so that in a steady state one transistor of the pair is off. The series path from supply to ground is then broken, so a CMOS circuit draws significant power only for a moment while it switches. That low power when idle is one of its two key properties, with high noise immunity.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="tiny">
+<div class="wrap">
+<h2>So small, and so many</h2>
+<p>The switches in a chip are far too small to see with your eyes. One chip announced for a tablet computer has about 28 billion of them, as of May 2024.</p>
+<p>And they keep shrinking. As of May 2021, researchers showed a test chip built with a new shape of switch, and said that design can fit about 50 billion switches in a space roughly the size of a fingernail.</p>
+<p class="wow"><b>Wow:</b> if you counted one switch every second, without ever stopping to sleep, counting 28 billion would take you almost 900 years.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: counts, and what a node name means</summary>
+<p>Apple says its M4 chip "consists of 28 billion transistors built using a second-generation 3-nanometer technology" (Apple Newsroom, 7 May 2024, as of May 2024). Its successor, M5, is described as built using third-generation 3-nanometer technology, with no transistor count given (Apple Newsroom, 15 October 2025).</p>
+<p>IBM Research said in May 2021 that the gate-all-around nanosheet design behind its 2 nm test chip "enables us to fit 50 billion transistors in a space roughly the size of a fingernail". The same post explains that node names "refer to a specific generation of chips made using a particular type of semiconductor manufacturing process", and that "2 nm does not correspond to half pitch of contacted metal wires, as traditionally defined". So a node name such as 2 nm labels a generation of chips, not the half pitch of the metal wires that the name traditionally described.</p>
+<p class="cap">The "almost 900 years" in the main line is arithmetic: 28 billion seconds divided by the number of seconds in a year (about 31.6 million) is about 887 years.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="gates">
+<div class="wrap">
+<h2>Switches team up into gates</h2>
+<p>A few switches wired together make a <b>gate</b>: a tiny part that looks at its inputs and decides its output. The picture at the start of the page shows the two simplest ideas.</p>
+<p>Put two switches in a row and the lamp lights only if A <b>and</b> B are both on: that is an <b>AND gate</b>. Put them side by side and either one is enough: that is an <b>OR gate</b>. A <b>NOT gate</b> just flips: on goes in, off comes out. In a real chip the "lamp" is not a light. It is a wire that goes on to flip the next switches.</p>
+<table class="truth">
+<caption>Every case for the two circuits in the picture</caption>
+<thead><tr><th scope="col">Switch A</th><th scope="col">Switch B</th><th scope="col">AND lamp</th><th scope="col">OR lamp</th></tr></thead>
+<tbody>
+<tr><td>off</td><td>off</td><td>dark</td><td>dark</td></tr>
+<tr><td>off</td><td>on</td><td>dark</td><td>lit</td></tr>
+<tr><td>on</td><td>off</td><td>dark</td><td>lit</td></tr>
+<tr><td>on</td><td>on</td><td>lit</td><td>lit</td></tr>
+</tbody>
+</table>
+<p class="like"><b>It's like</b> a door with two locks. With AND, both keys must turn before it opens. With OR, there are two doors, and either key gets you in.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: gates from CMOS transistors</summary>
+<p>A CMOS inverter (NOT gate) connects its input to one p-type and one n-type transistor: when the input is low the output is high, and when the input is high the output is low.</p>
+<p>A two-input CMOS NAND gate uses four transistors: two p-type transistors in parallel between the supply and the output, and two n-type transistors in series between the output and ground. Its output is low only when both inputs are high. In CMOS, p-type transistors in parallel always pair with n-type transistors in series, and the other way round.</p>
+<p>NAND matters because any other logic function, AND and OR included, can be built from NAND gates alone.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="maths">
+<div class="wrap">
+<h2>Gates can add</h2>
+<p>Chips do maths with 1s and 0s. Adding two single bits gives only four cases: nothing plus nothing is nothing; one plus nothing is one; and one plus one is two, which a chip writes as 10, meaning "carry one, put down nothing", just as you carry when nine plus one makes ten.</p>
+<p>So an adder needs two lights. The <b>carry</b> light is an AND gate: it lights only when both bits are 1. The <b>sum</b> light lights when exactly one of the bits is 1. Chain many of these together and a chip can add numbers as big as you like.</p>
+<div id="addplay" hidden>
+<div class="pair" role="group" aria-label="Bits to add">
+<button type="button" id="bitx" aria-pressed="false">First bit</button>
+<button type="button" id="bity" aria-pressed="false">Second bit</button>
+</div>
+<p class="cap">A filled button means that bit is 1.</p>
+</div>
+<p id="addout" aria-live="polite">Every case is in the table below.</p>
+<table class="truth">
+<caption>Adding two bits</caption>
+<thead><tr><th scope="col">First bit</th><th scope="col">Second bit</th><th scope="col">Carry light</th><th scope="col">Sum light</th><th scope="col">Answer</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>off</td><td>off</td><td>zero</td></tr>
+<tr><td>0</td><td>1</td><td>off</td><td>on</td><td>one</td></tr>
+<tr><td>1</td><td>0</td><td>off</td><td>on</td><td>one</td></tr>
+<tr><td>1</td><td>1</td><td>on</td><td>off</td><td>two (10)</td></tr>
+</tbody>
+</table>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: half adders, full adders and ripple carry</summary>
+<p>The circuit above is a half adder: an XOR gate gives the sum and an AND gate gives the carry. A full adder adds three bits, A, B and a carry in (C<sub>in</sub>), and outputs a sum S and a carry out (C<sub>out</sub>). S is 1 when an odd number of the three inputs are 1, and C<sub>out</sub> is 1 when at least two of them are 1. So 1 + 1 + 1 gives S = 1 and C<sub>out</sub> = 1: binary 11, which is three.</p>
+<p>A ripple-carry adder chains full adders: each one's C<sub>in</sub> is the C<sub>out</sub> of the adder before it, so the carry "ripples" from the lowest bit to the highest.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="memory">
+<div class="wrap">
+<h2>Gates can remember</h2>
+<p>Wire two NOT gates in a loop, each one feeding the other. Now they hold each other steady: if one says on, the other says off, and they stay that way. The loop has two steady states, so it remembers one bit, a single 1 or 0, for as long as the power is on.</p>
+<p>A chip keeps small, fast memory like this right next to the parts doing the work. Bigger, cheaper memory stores each bit in a different way, as a tiny charge of electricity that slowly leaks and must keep being topped up.</p>
+<p class="like"><b>It's like</b> two friends on a seesaw. Once one end is down and the other is up, it stays put until someone pushes.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: SRAM and DRAM cells</summary>
+<p>A typical SRAM cell has six transistors (6T): four form two cross-coupled inverters that store the bit, and two access transistors control reads and writes. SRAM holds its data as long as power is applied and needs no refresh circuit. It is typically used for a CPU's caches and internal registers.</p>
+<p>Most modern DRAM uses a one-transistor, one-capacitor (1T1C) cell: the bit is stored as charge on the capacitor. The charge gradually leaks away, so an external refresh circuit periodically rewrites it. SRAM is faster than DRAM but costs more silicon area per bit, so DRAM is typically used for a computer's main memory.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="clock">
+<div class="wrap">
+<h2>A clock keeps everyone in step</h2>
+<p>Billions of switches can't all just do as they please. A chip has a <b>clock</b>: a steady beat, like a drum. On each tick, the parts of the chip take their next step together, then wait for the next tick.</p>
+<p>The clock in a computer's processor can tick billions of times every second.</p>
+<p class="like"><b>It's like</b> rowers in a long boat. A drummer beats time, and every rower pulls on the same beat, so the boat moves smoothly instead of splashing about.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: what gigahertz means</summary>
+<p>Clock speed is the number of cycles a processor executes per second, given in gigahertz (GHz): billions of cycles per second. In Intel's own example, a CPU with a clock speed of 3.2 GHz executes 3.2 billion cycles per second; older CPUs were measured in megahertz, millions of cycles per second (Intel, undated page, read in December 2026).</p>
+<p>The same page notes that how much a processor gets done also depends on how many calculations it can perform in each cycle, so clock speed alone does not settle how fast one chip is against another.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="parts">
+<div class="wrap">
+<h2>Put it together and you have a whole chip</h2>
+<p>A whole chip is like a city built from these pieces. <b>CPU cores</b> follow a program's instructions, step by step, in time with the clock's ticks. <b>Memory</b> keeps numbers close by so the cores don't have to wait. <b>Input and output</b> parts talk to the world outside: screens, keyboards and other chips.</p>
+<p>Many of these pieces are ready-made blocks that chip makers buy instead of drawing themselves. The Chip IP part, <a href="/knowledge/what-is-chip-ip/">What is chip IP?</a>, shows those blocks.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: one real chip's parts</summary>
+<p>Apple describes M4 as having an up-to-10-core CPU, "consisting of up to four performance cores and now six efficiency cores" (Apple Newsroom, 7 May 2024, as of May 2024). In computers generally, SRAM is typically used for the caches beside the cores and DRAM for the larger main memory (see the memory stop above).</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="quiz">
+<div class="wrap">
+<h2>Quick quiz</h2>
+<div class="quiz">
+<details><summary>What does a transistor do inside a chip?</summary><p>It works as a tiny on-off switch, flipped by electricity instead of a finger.</p></details>
+<details><summary>Two switches in a row light the lamp only when both are on. Which gate is that?</summary><p>An AND gate. Side by side, where either switch is enough, makes an OR gate.</p></details>
+<details><summary>What does the clock do?</summary><p>It can tick billions of times a second, and on each tick every part of the chip takes its next step together.</p></details>
+</div>
+</div>
+</section>
+
+<!-- knav:pager -->
+<nav class="pager" aria-label="Previous and next part">
+<div class="pager__wrap">
+<p class="pager__where">Part 1 of 8 in Knowledge · How chips work</p>
+<div class="pager__links">
+<a class="pager__link pager__prev" href="/knowledge/" rel="prev"><span class="pager__dir">Back to the start</span><b class="pager__name">Knowledge overview</b><span class="pager__teaser">Every topic and every part, on one page.</span></a>
+<a class="pager__link pager__next" href="/knowledge/sand-to-wafer/" rel="next"><span class="pager__dir">Next topic: Making chips</span><b class="pager__name">Sand to wafer</b><span class="pager__teaser">How plain sand becomes a shiny silicon wafer, in 8 stops.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:pager -->
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(10)</span></summary>
+<ol>
+<li><a href="https://www.apple.com/newsroom/2024/05/apple-introduces-m4-chip/">Apple introduces M4 chip</a>, Apple Newsroom, 7 May 2024. Read on 6 December 2026.</li>
+<li><a href="https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/">Apple unleashes M5, the next big leap in AI performance for Apple silicon</a>, Apple Newsroom, 15 October 2025. Read on 6 December 2026.</li>
+<li><a href="https://research.ibm.com/blog/2-nm-chip">Introducing the world's first 2 nm node chip</a>, IBM Research blog, 6 May 2021. Read on 6 December 2026.</li>
+<li><a href="https://www.intel.com/content/www/us/en/gaming/resources/cpu-clock-speed.html">CPU Speed: What Is CPU Clock Speed?</a>, Intel, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/MOSFET">MOSFET</a> (background only), Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/CMOS">CMOS</a> (background only), Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/NAND_gate">NAND gate</a> (background only), Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Adder_(electronics)">Adder (electronics)</a> (background only), Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Static_random-access_memory">Static random-access memory</a> (background only), Wikipedia, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Dynamic_random-access_memory">Dynamic random-access memory</a> (background only), Wikipedia, undated. Read on 6 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 6 December 2026. Facts change; each figure says when it was true.</p>
+<p class="names">Company names belong to their owners. IP Nirmaan is not affiliated with any company named here, and naming one is not an endorsement.</p>
+</details>
+</div>
+</section>
+</main>
+
+<footer class="band foot">
+<div class="wrap">
+<a href="https://www.nirmaan.online/privacy.html">Privacy</a>
+<a href="https://www.nirmaan.online/terms.html">Terms</a>
+<span>© 2026 Nirmaan</span>
+</div>
+</footer>
+
+<script src="/knowledge/inside-a-chip/switches.js" defer></script>
+</body>
+</html>

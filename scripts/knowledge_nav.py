@@ -20,6 +20,7 @@ KNOWLEDGE = SITE / "knowledge"
 
 # (slug, tab label, overview card tagline)
 TOPICS = [
+    ("how-chips-work", "How chips work", "What is inside a chip: billions of tiny switches, and how they compute."),
     ("making-chips", "Making chips", "From sand to a printed wafer: the materials, the machines and the chemistry."),
     ("chip-ip", "Chip IP", "The ready-made blocks most chips are built from, and who sells them."),
     ("designing-chips", "Chip design", "How an idea becomes a chip design, and why most of the work is checking it."),
@@ -28,6 +29,7 @@ TOPICS = [
 
 # The reading path, in order: (slug, topic slug, card name, card tagline)
 PATH = [
+    ("inside-a-chip", "how-chips-work", "What is inside a chip?", "Billions of tiny switches, and how they compute."),
     ("sand-to-wafer", "making-chips", "Sand to wafer", "How plain sand becomes a shiny silicon wafer, in 8 stops."),
     ("india-sand-to-chips", "making-chips", "India to chips", "Where India finds the sand, and how chips get printed."),
     ("how-chips-get-printed", "making-chips", "Printing a chip", "Inside the machine that prints chips with light."),
@@ -38,7 +40,7 @@ PATH = [
 ]
 
 LABEL = {slug: label for slug, label, _ in TOPICS}
-OVERVIEW = ("/knowledge/", "Knowledge overview", "All four topics and every part, on one page.")
+OVERVIEW = ("/knowledge/", "Knowledge overview", "Every topic and every part, on one page.")
 
 
 def url(slug: str) -> str:
@@ -193,6 +195,15 @@ def shell_pager(prev, nxt) -> str:
             + "\n".join(links) + "\n</nav>")
 
 
+def shell_tabs(current: str) -> str:
+    items = [("/knowledge/", "Overview")] + [(url(s), label) for s, label, _ in TOPICS]
+    cur = ' aria-current="page"'
+    lis = "\n".join(f'      <li><a class="ktabs__link" href="{h}"{cur if h == current else ""}>{label}</a></li>'
+                    for h, label in items)
+    return ('<nav class="ktabs" aria-label="Knowledge topics">\n  <div class="wrap">\n'
+            f'    <ul class="ktabs__list" role="list">\n{lis}\n    </ul>\n  </div>\n</nav>')
+
+
 def write_shell() -> list[tuple[Path, str]]:
     hubs = [(url(s), "Topic", label, tag) for s, label, tag in TOPICS]
     first = PATH[0]
@@ -215,6 +226,8 @@ def write_shell() -> list[tuple[Path, str]]:
                 nxt = (url(first[0]), "Read it all from the start", f"Part 1: {first[2]}", first[3])
         page = re.sub(r'    <p class="section__text knowledge-after"><a class="link-arrow" href="/knowledge/">All topics'
                       r' <span aria-hidden="true">→</span></a></p>\n', "", page)
+        page = re.sub(r'<nav class="ktabs" aria-label="Knowledge topics">.*?</nav>', lambda _: shell_tabs(href),
+                      page, count=1, flags=re.S)
         anchor = re.search(r"    </ul>\n(?:    <p class=\"section__text knowledge-after\">[^\n]*\n)?", page[page.index('<ul class="product-grid"'):])
         cut = page.index('<ul class="product-grid"') + anchor.end()
         if "<!-- knav:pager -->" in page:
