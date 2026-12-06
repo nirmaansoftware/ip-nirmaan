@@ -49,7 +49,7 @@ request. The Go deeper layers and Who makes it tables come later and have their 
 | 11 | Dozens of layers (H) | S8 | "Chips are made up of dozens of layers." | kept |
 | 12 | Layers lined up within a few nanometres using tiny marks (H) | S9 | "Alignment marks"; "overlay performance better than 2 nm" | kept |
 | 13 | Four tricks chip factories use (H) | S6 | most chips "are printed on dry lithography machines" | reworded (was "every chip factory uses") |
-| 14 | The best deep ultraviolet machines put a thin layer of very pure water under the last lens; light bends in water (H) | S7, S13 | "Immersion DUV systems differ from dry systems"; water "index of refraction is 1.44" | reworded (not every DUV machine is immersion) |
+| 14 | Many deep ultraviolet machines put a thin layer of very pure water under the last lens; light bends in water (H) | S7, S13 | "Immersion DUV systems differ from dry systems"; water "index of refraction is 1.44" | reworded (not every DUV machine is immersion) |
 | 15 | Some layers printed three or four times (H) | S18, S19 | "triple or quadruple patterning"; "quad-patterning" | kept |
 | 16 | Yellow light in the clean room (H) | S17 | "Yellow lighting prevents accidental exposure of UV-sensitive photoresist layer" | kept |
 | 17 | A modern chip can need 60 or more different stencils (H) | S18 | "about 80 to 85 at 7nm"; EUV drops it "into the 60s" | reworded (was "often needs more than 60") |

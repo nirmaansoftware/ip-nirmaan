@@ -383,9 +383,10 @@ def test_every_shell_page_links_to_knowledge_in_nav_menu_and_footer() -> None:
             assert len(re.findall(r'<a href="/knowledge/"', found[0])) == 1, (name, region)
 
 
-# Parts 1 to 3 predate the tabs: they meet the full contract once their Go
-# deeper layers, sources and footers land (listed here as they do).
-UPGRADED: set[str] = set()
+# Parts 1 to 3 predate the tabs and keep their own look (no body.explainer),
+# but carry the same Go deeper layers, sources and footers, so they meet the
+# full contract.
+UPGRADED = {"/knowledge/sand-to-wafer/", "/knowledge/india-sand-to-chips/", "/knowledge/how-chips-get-printed/"}
 
 
 def _full_contract(url: str, page: str) -> bool:
