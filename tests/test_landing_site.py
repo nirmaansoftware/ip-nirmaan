@@ -173,6 +173,30 @@ def test_shared_components_come_from_nirmaan_online() -> None:
         text = (SITE / name).read_text(encoding="utf-8")
         assert text.index('href="/nirmaan.css"') < text.index('href="/styles.css"'), name
         assert 'src="/site.js"' in text, name
+
+
+# Parts 1 to 3 move into the site's shell in the next pull request; until then they keep their
+# former look (knowledge/explainer-legacy.css) and their own skip link, crumbs and footer.
+LEGACY = {"/knowledge/sand-to-wafer/", "/knowledge/india-sand-to-chips/", "/knowledge/how-chips-get-printed/"}
+
+
+def test_explainers_sit_in_the_site_shell() -> None:
+    # Every explainer loads the site's stylesheets and script, and carries the overview page's own
+    # skip link, header, mobile menu and footer, byte for byte, so no tab feels like another site.
+    overview = (KNOWLEDGE / "index.html").read_text(encoding="utf-8")
+    want = {region: pattern.findall(overview) for region, pattern in SHELL_REGIONS.items()}
+    want["header"] = re.findall(r'<header class="nav".*?</header>', overview, re.S)
+    for url in [u for u in _explainers() if u not in LEGACY]:
+        page = _read(url)
+        assert page.index('href="/nirmaan.css"') < page.index('href="/styles.css"') < page.index(
+            'href="/knowledge/explainer.css"'), url
+        assert 'src="/site.js"' in page and '<a class="skip-link" href="#main">' in page, url
+        assert '<body class="page page--knowledge explainer" id="top">' in page, url
+        for region, found in want.items():
+            pattern = SHELL_REGIONS.get(region) or re.compile(r'<header class="nav".*?</header>', re.S)
+            assert pattern.findall(page) == found and len(found) == 1, (url, region)
+        assert page.index("</header>") < page.index('<nav class="ktabs"') < page.index('<main id="main"'), url
+        assert "Nunito" not in page and "Baloo" not in page, url
     for name in VENDORED:
         assert (SITE / name).is_file(), name
 
@@ -385,14 +409,9 @@ def test_every_shell_page_links_to_knowledge_in_nav_menu_and_footer() -> None:
             assert len(re.findall(r'<a href="/knowledge/"', found[0])) == 1, (name, region)
 
 
-# Parts 1 to 3 predate the tabs and keep their own look (no body.explainer),
-# but carry the same Go deeper layers, sources and footers, so they meet the
-# full contract.
-UPGRADED = {"/knowledge/sand-to-wafer/", "/knowledge/india-sand-to-chips/", "/knowledge/how-chips-get-printed/"}
-
-
-def _full_contract(url: str, page: str) -> bool:
-    return 'class="explainer' in page or url in UPGRADED
+# Parts 1 to 3 predate the rule that a picture's first state is drawn in the HTML: some of their
+# pictures are drawn by their script, so the static-picture check skips them.
+SCRIPT_DRAWN = {"/knowledge/sand-to-wafer/", "/knowledge/india-sand-to-chips/", "/knowledge/how-chips-get-printed/"}
 
 
 @pytest.mark.parametrize("url", [u for u in KNOWLEDGE_DIRS if u not in CARD_LINK.findall(
@@ -403,24 +422,23 @@ def test_explainer_contract(url: str) -> None:
     assert page.count("<h1") == 1, url
     assert re.search(r"<title>[^<]+</title>", page), url
     assert re.search(r'<meta name="description" content="[^"]+"', page), url
-    crumbs = re.search(r'<nav class="crumbs"[^>]*>.*?</nav>', page, re.S)
+    crumbs = re.search(r'<nav[^>]*\bclass="crumbs[^"]*"[^>]*>.*?</nav>', page, re.S)
     assert crumbs and 'href="/knowledge/"' in crumbs.group(0), url
     for svg in re.findall(r"<svg[^>]*\brole=\"img\"[^>]*>", page):
         assert re.search(r'aria-label="[^"]+"', svg), (url, svg)
-    if not _full_contract(url, page):
-        return
     assert f'href="{_hub_of(url)}"' in crumbs.group(0), url
     sources = re.search(r'<section[^>]*id="sources".*?</section>', page, re.S)
     assert sources and 'href="https://' in sources.group(0) and "Last checked:" in sources.group(0), url
     if '<table class="who"' in page:
         assert "IP Nirmaan is not affiliated with any company named here" in page, url
     assert '<nav class="pager"' in page and '<details class="srcs">' in sources.group(0), url
-    if 'class="explainer' in page:
-        assert 'href="/knowledge/explainer.css"' in page, url
-        assert '<details class="deeper">' in page, url
+    css = "explainer-legacy.css" if url in LEGACY else "explainer.css"
+    assert f'href="/knowledge/{css}"' in page, url
+    assert '<details class="deeper">' in page, url
+    if url not in SCRIPT_DRAWN:
         for body in re.findall(r'<svg[^>]*\brole="img"[^>]*>(.*?)</svg>', page, re.S):
             assert re.search(r"<(?:rect|path|circle|line|polyline|polygon|ellipse|text|g|use)\b", body), url
-        assert not re.search(r"\son[a-z]+\s*=", page), url
+    assert not re.search(r"\son[a-z]+\s*=", page), url
 
 
 def _knav():
@@ -478,11 +496,12 @@ def test_every_knowledge_page_ends_with_previous_and_next() -> None:
         assert links == want, url
 
 
-def test_explainers_carry_skip_link_topic_tabs_and_jump_list() -> None:
+def test_explainers_carry_topic_tabs_and_jump_list() -> None:
     hubs = _hubs()
     for url in _explainers():
         page = _read(url)
-        assert '<a class="skip" href="#main">' in page and '<main id="main"' in page, url
+        hero = page[page.index('<header class="band hero">'):]
+        hero = hero[:hero.index("</header>")]
         tabs = re.search(r'<nav class="ktabs" aria-label="Knowledge topics">.*?</nav>', page, re.S)
         assert tabs, url
         assert re.findall(r'class="ktabs__link" href="([^"]+)"', tabs.group(0)) == ["/knowledge/", *hubs], url
@@ -490,7 +509,7 @@ def test_explainers_carry_skip_link_topic_tabs_and_jump_list() -> None:
         assert '<nav class="topics"' not in page and '<nav class="band next"' not in page, url
         ids = set(re.findall(r'\bid="([^"]+)"', page))
         jump = re.search(r'<nav class="jump".*?</nav>', page, re.S)
-        targets = re.findall(r'href="#([^"]+)"', jump.group(0) if jump else page[:page.index("</header>")])
+        targets = re.findall(r'href="#([^"]+)"', jump.group(0) if jump else hero)
         assert targets and set(targets) <= ids, url
         sources = re.search(r'<section[^>]*id="sources".*?</section>', page, re.S).group(0)
         count = re.search(r'class="srcs__count">\((\d+)\)<', sources)
@@ -498,8 +517,12 @@ def test_explainers_carry_skip_link_topic_tabs_and_jump_list() -> None:
 
 
 def test_knowledge_pages_stay_within_the_weight_budget() -> None:
+    # A page's own HTML and script; the site's shell that knowledge_nav.py copies in (header, menu,
+    # tabs and footer, about 10 KB, the same on every page) is not counted.
+    shell = re.compile(r"<!-- knav:(top|foot) -->.*?<!-- /knav:\1 -->", re.S)
     for folder in sorted(p.parent for p in KNOWLEDGE.glob("*/index.html")):
-        weight = sum(f.stat().st_size for f in folder.iterdir() if f.suffix in {".html", ".js"})
+        weight = sum(len(shell.sub("", f.read_text(encoding="utf-8")).encode()) if f.suffix == ".html"
+                     else f.stat().st_size for f in folder.iterdir() if f.suffix in {".html", ".js"})
         assert weight <= 45_000, (folder.name, weight)
 
 
