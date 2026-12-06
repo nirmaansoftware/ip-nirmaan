@@ -65,8 +65,15 @@
 @media(max-width:760px){.trap{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.motion .cell{transition:none}.motion .bug.found{animation:none}}
 </style>
+<!-- knav:head -->
+<link rel="prefetch" href="/knowledge/chip-business-map/" />
+<!-- /knav:head -->
 </head>
 <body class="explainer t-design">
+<!-- knav:top -->
+<a class="skip" href="#main">Skip to the story</a>
+<nav class="ktabs" aria-label="Knowledge topics"><ul class="ktabs__list" role="list"><li><a class="ktabs__link" href="/knowledge/">Overview</a></li><li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li><li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li><li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li><li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li></ul></nav>
+<!-- /knav:top -->
 
 <header class="band hero">
 <div class="wrap">
@@ -116,8 +123,11 @@
 </div>
 </div>
 </header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><details><summary>Jump to a stop (8)</summary><ol><li><a href="#why">A chip can't be fixed once it's made</a></li><li><a href="#testbench">A testbench pokes the design and checks the answers</a></li><li><a href="#coverage">Coverage keeps score of what has been tried</a></li><li><a href="#assertions">Assertions are rules that shout the moment they break</a></li><li><a href="#formal">Formal checking tries every input, but only so far</a></li><li><a href="#regressions">Every change means running the tests again</a></li><li><a href="#triage">Then someone sorts the failures and finds the first cause</a></li><li><a href="#quiz">Quick quiz</a></li></ol></details></nav>
+<!-- /knav:jump -->
 
-<main>
+<main id="main">
 <section class="band" id="why">
 <div class="wrap">
 <h2>A chip can't be fixed once it's made</h2>
@@ -243,9 +253,21 @@
 </div>
 </section>
 
+<!-- knav:pager -->
+<nav class="pager" aria-label="Previous and next part">
+<div class="pager__wrap">
+<p class="pager__where">Part 6 of 7 in Knowledge · Chip design</p>
+<div class="pager__links">
+<a class="pager__link pager__prev" href="/knowledge/idea-to-tape-out/" rel="prev"><span class="pager__dir">Previous</span><b class="pager__name">From idea to the factory</b><span class="pager__teaser">The chip-design subway, stop by stop.</span></a>
+<a class="pager__link pager__next" href="/knowledge/chip-business-map/" rel="next"><span class="pager__dir">Next topic: Who makes what</span><b class="pager__name">The chip business map</b><span class="pager__teaser">Follow a chip down the river, link by link.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:pager -->
 <section class="band alt sources" id="sources">
 <div class="wrap">
-<h2>Sources and dates</h2>
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(9)</span></summary>
 <ol>
 <li><a href="https://blogs.sw.siemens.com/verificationhorizons/2019/01/29/part-8-the-2018-wilson-research-group-functional-verification-study/">Part 8: The 2018 Wilson Research Group Functional Verification Study</a>, Harry Foster, Verification Horizons blog, Siemens, 29 January 2019. Read on 6 December 2026.</li>
 <li><a href="https://blogs.sw.siemens.com/verificationhorizons/2022/12/12/part-8-the-2022-wilson-research-group-functional-verification-study/">Part 8: The 2022 Wilson Research Group Functional Verification Study</a>, Harry Foster, Verification Horizons blog, Siemens, 12 December 2022. Read on 6 December 2026.</li>
@@ -259,20 +281,14 @@
 </ol>
 <p class="checked">Last checked: 6 December 2026. Facts change; each figure says when it was true.</p>
 <p class="names">Company names belong to their owners. IP Nirmaan is not affiliated with any company named here, and naming one is not an endorsement.</p>
+</details>
 </div>
 </section>
 
-<nav class="band next" aria-label="Keep reading">
-<div class="wrap">
-<a href="/knowledge/">Pick the next topic →</a>
-<a href="/knowledge/designing-chips/">Back to Chip design</a>
-</div>
-</nav>
 </main>
 
 <footer class="band foot">
 <div class="wrap">
-<nav class="topics" aria-label="Knowledge topics"><a href="/knowledge/making-chips/">Making chips</a><a href="/knowledge/chip-ip/">Chip IP</a><a href="/knowledge/designing-chips/">Chip design</a><a href="/knowledge/who-makes-what/">Who makes what</a></nav>
 <a href="https://www.nirmaan.online/privacy.html">Privacy</a>
 <a href="https://www.nirmaan.online/terms.html">Terms</a>
 <span>© 2026 Nirmaan</span>

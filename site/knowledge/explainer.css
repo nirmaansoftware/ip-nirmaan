@@ -1,7 +1,8 @@
-/* The knowledge explainers' shared look (council record 2026-12-06).
+/* The knowledge explainers' shared look.
    1. Tokens on :root, the same values parts 1 to 3 carry inline; one hero tint per tab.
    2. Base rules, scoped to body.explainer, so parts 1 to 3 (which keep their own inline CSS) are untouched.
-   3. Components, unscoped: Go deeper, Who makes it tables, sources, topics footer, next band.
+   3. Components, unscoped: Go deeper, Who makes it tables, sources, next band, and the navigation
+      that scripts/knowledge_nav.py writes (skip link, topic tabs, jump list, pager, folded sources).
    Page pictures keep their own inline <style>. Nirmaan's own components never come here. */
 
 /* 1. Tokens */
@@ -87,9 +88,39 @@ table.who thead th{font-size:14px;color:var(--soft)}
 .sources ol{font-size:15px;padding-left:1.2em;max-width:900px}
 .sources li{margin-bottom:6px;overflow-wrap:anywhere}
 .checked,.names{font-size:14px;color:var(--soft)}
-.topics{display:flex;flex-wrap:wrap;gap:8px 20px;flex-basis:100%;margin-bottom:6px}
-.topics a{min-height:44px;display:inline-flex;align-items:center}
 .band.next{background:var(--cob);color:#fff}
 .band.next .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
-.band.next a{color:#fff;font-weight:800;font-size:18px;min-height:44px;display:inline-flex;align-items:center}
-.band.next a:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+
+/* 4. Navigation, written by scripts/knowledge_nav.py */
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--ink);color:var(--bg);font:800 16px Nunito,system-ui,sans-serif;padding:10px 16px;border-radius:12px;text-decoration:none}
+.skip:focus{top:12px}
+nav.ktabs{background:var(--bg);border-bottom:2px solid var(--line);padding:8px max(5vw,16px)}
+.ktabs__list{display:flex;flex-wrap:wrap;gap:6px;max-width:1240px;margin:0 auto;padding:0;list-style:none}
+nav.ktabs a.ktabs__link{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:999px;color:var(--ink);font:800 15px Nunito,system-ui,sans-serif;text-decoration:none}
+nav.ktabs a.ktabs__link:hover{border-color:var(--ink)}
+nav.ktabs a.ktabs__link[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ktabs__link:focus-visible,.jump a:focus-visible,.jump summary:focus-visible,.pager__link:focus-visible,.srcs>summary:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
+nav.jump{background:var(--bg);border-bottom:2px solid var(--line);padding:6px max(5vw,16px);font:16px/1.5 Nunito,system-ui,sans-serif}
+.jump details{max-width:1240px;margin:0 auto}
+.jump summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:800;color:var(--ink)}
+.jump ol{columns:2 320px;column-gap:40px;margin:4px 0 12px;padding-left:1.4em}
+.jump li{break-inside:avoid;padding:2px 0}
+nav.jump a{color:var(--link);display:inline-block;padding:6px 0}
+main section[id]{scroll-margin-top:12px}
+nav.pager{background:var(--tint);padding:clamp(28px,4vw,56px) max(5vw,16px);font:16px/1.45 Nunito,system-ui,sans-serif;color:var(--ink)}
+.pager__wrap{max-width:1240px;margin:0 auto}
+.pager__where{margin:0 0 12px;font-weight:800;color:var(--soft)}
+.pager__links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+nav.pager a.pager__link{display:grid;align-content:start;gap:4px;min-height:96px;padding:16px 20px;border:2px solid var(--ink);border-radius:18px;background:var(--bg);color:var(--ink);text-decoration:none}
+nav.pager a.pager__next{background:var(--ink);color:var(--bg);text-align:right}
+nav.pager a.pager__link:hover{border-color:var(--cob)}
+.pager__dir{font-weight:800;font-size:14px;letter-spacing:.02em}
+.pager__name{font:800 clamp(22px,2.6vw,28px)/1.1 "Baloo 2",Nunito,sans-serif}
+.pager__teaser{font-size:15px}
+@media(max-width:700px){.pager__links{grid-template-columns:minmax(0,1fr)}nav.pager a.pager__next{text-align:left}}
+details.srcs>summary{cursor:pointer;min-height:44px;display:list-item;list-style:disclosure-closed outside;margin-left:1.1em;padding:0;background:none}
+details.srcs[open]>summary{list-style-type:disclosure-open}
+details.srcs>summary h2{display:inline;margin:0}
+.srcs__count{color:var(--soft);font-weight:800;margin-left:.35em}
+details.srcs[open]>summary{margin-bottom:12px}
+

@@ -18,7 +18,7 @@ Three files, self-hosted fonts and icons; no build step, no dependencies, no tra
 | `knowledge/index.html` | The knowledge overview: the topic tab bar (`.ktabs`, in `styles.css`) and one `product-card` per topic hub, on the same shell as `404.html` (nirmaan.online's nav, menu, page head, footer and dock). |
 | `knowledge/<hub>/index.html` | One page per topic tab (Making chips, Chip IP, ...): the same shell and tab bar, one `product-card` per explainer. |
 | `knowledge/<slug>/` | One illustrated explainer each: `index.html` plus its script, in their own look (Baloo 2 and Nunito, from `knowledge/explainer-fonts.css`), not the shared components. |
-| `knowledge/explainer.css` | The explainers' shared look: tokens, base rules scoped to `body.explainer`, and the Go deeper, Who makes it, sources and footer components. IP-only; never a copy of a nirmaan.css component. |
+| `knowledge/explainer.css` | The explainers' shared look: tokens, base rules scoped to `body.explainer`, the Go deeper, Who makes it, sources and footer components, and the navigation components that `scripts/knowledge_nav.py` writes. IP-only; never a copy of a nirmaan.css component. |
 
 ## Knowledge section
 
@@ -49,12 +49,18 @@ currency amounts. Each page's claims and sources are listed in
 To add an explainer: put it in `knowledge/<slug>/index.html` with its script
 beside it (start from an existing new-style page: `<body class="explainer ...">`
 and `explainer.css`), add its card to its hub, a URL to `sitemap.xml`, and a
-fact-check file. To add a topic: a hub page from an existing one, its tab in
-the tab bar of every hub and the overview (the same markup everywhere), its
-card on the overview, and its link in every explainer's footer topics. The tests
-check that every explainer sits in exactly one hub, that the tab bar matches
-everywhere, the explainer contract (sources, dates, footer topics, working Next
-links) and that no ranking or hype words appear.
+fact-check file. Then add it to `PATH` in `scripts/knowledge_nav.py` and run
+`python3 scripts/knowledge_nav.py`: it writes the navigation into every knowledge
+page (the skip link and topic tabs at the top of each explainer, the "Jump to a
+stop" list under its hero, the Previous and Next pager at the end of every
+explainer, hub and the overview, the prefetch of the next page, and the folded
+Sources count). To add a topic: a hub page from an existing one, its tab in the
+tab bar of every hub and the overview (the same markup everywhere), its card on
+the overview, and its entry in `TOPICS`. The tests check that every explainer
+sits in exactly one hub, that the tab bar matches everywhere, that the generated
+navigation is in step with the script (`--check`) and follows the hubs' order,
+the explainer contract (sources, dates), the 45 KB page budget, and that no
+ranking or hype words appear.
 
 ## Preview
 
@@ -157,6 +163,17 @@ was checked locally, in a browser against `python3 -m http.server`, and what was
 - **14 Mobile:** not measured: looked at by eye at 390 px in a local browser, with no recorded run committed.
 - **16 Links:** every local script, stylesheet and font a knowledge page loads exists (a test checks this); live links not yet checked.
 - **12, 13 Speed and contrast:** not measured (no Lighthouse run). One contrast fix made against the source artifact: the numbers on the dark coal and chip pins in part 2's legend were drawn in the grey text colour.
+
+Knowledge navigation, added 2026-12-06 (skip link, topic tabs, jump list, previous and next
+pager and folded Sources on every knowledge page, written by `scripts/knowledge_nav.py`). No page
+is added, so items 1 to 9, 11, 15 and 17 to 20 are unchanged. What was and was not checked:
+
+- **10 Alt text:** no images added; each new `<nav>` has an `aria-label`.
+- **16 Links:** a test follows every pager and tab link to a page in `site/`; live links not yet checked.
+- **12 Speed:** not measured. No new request; the next part is prefetched; a test keeps each
+  explainer's HTML plus script at most 45,000 bytes.
+- **13, 14 Contrast and mobile:** not measured: looked at by eye at 390 px and 1280 px, light and
+  dark, in a local browser, with no recorded run committed. The pager and tabs reuse the page's ink and paper colours.
 
 ## Deploying
 

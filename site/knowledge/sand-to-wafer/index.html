@@ -106,8 +106,15 @@ details p{margin:8px 0 0}
 @media(max-width:600px){.belt{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(odd) .pic::after{left:8%;border-radius:6px 0 0 6px}.st:nth-child(even) .pic::after{right:8%;border-radius:0 6px 6px 0}.step,.band.next .wrap{grid-template-columns:minmax(0,1fr)}.art{width:min(240px,70%)}.chipfig{width:min(280px,80%)}}
 @media(prefers-reduced-motion:reduce){.pic::after{animation:none}html{scroll-behavior:auto}}
 </style>
+<!-- knav:head -->
+<link rel="prefetch" href="/knowledge/india-sand-to-chips/" />
+<!-- /knav:head -->
 </head>
 <body>
+<!-- knav:top -->
+<a class="skip" href="#main">Skip to the story</a>
+<nav class="ktabs" aria-label="Knowledge topics"><ul class="ktabs__list" role="list"><li><a class="ktabs__link" href="/knowledge/">Overview</a></li><li><a class="ktabs__link" href="/knowledge/making-chips/" aria-current="true">Making chips</a></li><li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li><li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li><li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li></ul></nav>
+<!-- /knav:top -->
 
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
 <defs>
@@ -222,7 +229,7 @@ details p{margin:8px 0 0}
 </div>
 </header>
 
-<main class="band"><div class="wrap">
+<main id="main" class="band"><div class="wrap">
 
 <section class="step" id="sand">
 <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#s-sand"/></svg><b class="n">1</b></div>
@@ -372,17 +379,15 @@ details p{margin:8px 0 0}
 
 </div></main>
 
-<nav class="band next" aria-label="Keep reading">
+<section class="band next">
 <div class="wrap">
 <div>
 <h2>And then the chips get printed</h2>
 <p>At the chip factory, light shines through a stencil to print super-tiny patterns onto the wafer, a bit like a projector drawing a picture. They coat, print, carve and add new layers, over and over, hundreds of times. At the end, the wafer is cut into little squares. Each square is a chip, and one wafer can hold hundreds of them.</p>
-<p><a href="/knowledge/india-sand-to-chips/" style="color:#fff;font-weight:800">Part 2: where India finds the sand, and how chips get printed</a></p>
-<p><a href="/knowledge/making-chips/" style="color:#fff;font-weight:800">Back to Making chips</a></p>
 </div>
 <div class="chipfig"><svg id="chips" viewBox="0 0 300 300" aria-hidden="true"></svg></div>
 </div>
-</nav>
+</section>
 
 <section class="band">
 <div class="wrap">
@@ -396,8 +401,20 @@ details p{margin:8px 0 0}
 </div>
 </section>
 
+<!-- knav:pager -->
+<nav class="pager" aria-label="Previous and next part">
+<div class="pager__wrap">
+<p class="pager__where">Part 1 of 7 in Knowledge · Making chips</p>
+<div class="pager__links">
+<a class="pager__link pager__prev" href="/knowledge/" rel="prev"><span class="pager__dir">Back to the start</span><b class="pager__name">Knowledge overview</b><span class="pager__teaser">All four topics and every part, on one page.</span></a>
+<a class="pager__link pager__next" href="/knowledge/india-sand-to-chips/" rel="next"><span class="pager__dir">Next</span><b class="pager__name">India to chips</b><span class="pager__teaser">Where India finds the sand, and how chips get printed.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:pager -->
 <section class="band alt sources" id="sources"><div class="wrap">
-<h2>Sources and dates</h2>
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(24)</span></summary>
 <ol>
 <li><a href="https://magazine.elkem.com/material-science-insights/from-quartz-to-silicon-to-silicones/">From quartz to silicon to silicones</a>, Elkem Magazine, 20 December 2023. Read on 6 December 2026.</li>
 <li><a href="https://www.elkem.com/products/silicon/silicon-metalloid/">Silicon metalloid</a>, Elkem, undated. Read on 6 December 2026.</li>
@@ -426,11 +443,11 @@ details p{margin:8px 0 0}
 </ol>
 <p class="checked">Last checked: 6 December 2026. Facts change; each figure says when it was true.</p>
 <p class="names">Company names belong to their owners. IP Nirmaan is not affiliated with any company named here, and naming one is not an endorsement.</p>
+</details>
 </div></section>
 
 <footer class="band foot">
 <div class="wrap">
-<nav class="topics" aria-label="Knowledge topics"><a href="/knowledge/making-chips/">Making chips</a><a href="/knowledge/chip-ip/">Chip IP</a><a href="/knowledge/designing-chips/">Chip design</a><a href="/knowledge/who-makes-what/">Who makes what</a></nav>
 <a href="https://www.nirmaan.online/privacy.html">Privacy</a>
 <a href="https://www.nirmaan.online/terms.html">Terms</a>
 <span>© 2026 Nirmaan</span>
