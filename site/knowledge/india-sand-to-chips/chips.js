@@ -43,7 +43,7 @@ const drawMap = () => {
     const [x, y] = P(p.lon, p.lat);
     const sh = {sand:`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffc928" stroke="#b8860b" stroke-width="2"/>`, coal:`<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="5" fill="#26252e"/>`, solar:`<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="5" fill="#c9d3e0" stroke="#7f90a8" stroke-width="2"/>`, chip:`<circle cx="${x}" cy="${y}" r="${r}" fill="#2f5bea"/>`}[p.k];
     const fg = p.k === 'coal' || p.k === 'chip' ? '#fff' : '#1d1a2b';
-    return `<g>${sh}<text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="13" font-weight="800" font-family="Nunito,sans-serif" fill="${fg}">${p.n}</text></g>`;
+    return `<g>${sh}<text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="13" font-weight="800" font-family="Hanken Grotesk,sans-serif" fill="${fg}">${p.n}</text></g>`;
   };
   map.innerHTML = `<path d="${d}" fill="var(--land)" stroke="var(--edge)" stroke-width="1.5" stroke-linejoin="round"/>` + PINS.map(pin).join('');
 };

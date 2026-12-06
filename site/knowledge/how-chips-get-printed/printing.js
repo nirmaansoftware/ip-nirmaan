@@ -13,7 +13,7 @@ const $ = id => document.getElementById(id);
   }).join('');
   const chrome = [[84, 104], [116, 128], [140, 160], [172, 184], [196, 216]].map(([a, b]) => `<rect x="${a}" y="118" width="${b - a}" height="10" fill="#3b3f55"/>`).join('');
   const label = (y, n, t, x0) => `<path d="M${x0} ${y}H262" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="3 3"/>` +
-    (n ? `<circle cx="280" cy="${y}" r="12" style="fill:var(--ink)"/><text x="280" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="800" font-family="Nunito,sans-serif" style="fill:var(--bg)">${n}</text>` : '') +
+    (n ? `<circle cx="280" cy="${y}" r="12" style="fill:var(--ink)"/><text x="280" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="800" font-family="Hanken Grotesk,sans-serif" style="fill:var(--bg)">${n}</text>` : '') +
     `<text class="lbl" x="${n ? 298 : 270}" y="${y + 5}">${t}</text>`;
   $('machine').innerHTML = `
 <defs><linearGradient id="mw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd9ff"/><stop offset=".35" stop-color="#f3cdfb"/><stop offset=".65" stop-color="#c9f7ec"/><stop offset="1" stop-color="#fff0b8"/></linearGradient></defs>
@@ -109,7 +109,7 @@ ${label(38, 1, 'Light', 212)}${label(123, 2, 'Stencil', 222)}${label(222, 3, 'Le
     const l = LIGHTS[i];
     document.querySelectorAll('#lights button').forEach((b, n) => b.setAttribute('aria-pressed', n === i ? 'true' : 'false'));
     const n = Math.floor(700 / (2 * l.line));
-    $('ltxt').innerHTML = `<h3>${l.name}</h3><dl class="facts"><dt>One wave</dt><dd>${l.nm} nanometres</dd><dt>Thinnest lines</dt><dd>about ${l.line} nanometres, so ${n} ${n === 1 ? 'line fits' : 'lines fit'} in the box</dd></dl><p>${l.made}</p><p class="like"><b>It's like</b> ${l.like}</p><p class="wow"><b>Wow:</b> ${l.wow}</p>`;
+    $('ltxt').innerHTML = `<h3>${l.name}</h3><dl class="kfacts"><dt>One wave</dt><dd>${l.nm} nanometres</dd><dt>Thinnest lines</dt><dd>about ${l.line} nanometres, so ${n} ${n === 1 ? 'line fits' : 'lines fit'} in the box</dd></dl><p>${l.made}</p><p class="like"><b>It's like</b> ${l.like}</p><p class="wow"><b>Wow:</b> ${l.wow}</p>`;
     draw();
   };
   $('lights').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick([...b.parentNode.children].indexOf(b)); });

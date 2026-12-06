@@ -162,7 +162,7 @@ def test_pages_load_nothing_from_third_parties() -> None:
         assert not re.search(r'<link[^>]+href="https?://(?!ip\.nirmaan\.online)', text), name
     for path in SITE.rglob("*.css"):
         assert "url(http" not in path.read_text(encoding="utf-8"), path.name
-    for font in ("archivo", "hanken-grotesk", "jetbrains-mono", "baloo2", "nunito"):
+    for font in ("archivo", "hanken-grotesk", "jetbrains-mono"):
         assert (SITE / "assets" / "fonts" / f"{font}.woff2").is_file(), font
 
 
@@ -175,18 +175,13 @@ def test_shared_components_come_from_nirmaan_online() -> None:
         assert 'src="/site.js"' in text, name
 
 
-# Parts 1 to 3 move into the site's shell in the next pull request; until then they keep their
-# former look (knowledge/explainer-legacy.css) and their own skip link, crumbs and footer.
-LEGACY = {"/knowledge/sand-to-wafer/", "/knowledge/india-sand-to-chips/", "/knowledge/how-chips-get-printed/"}
-
-
 def test_explainers_sit_in_the_site_shell() -> None:
     # Every explainer loads the site's stylesheets and script, and carries the overview page's own
     # skip link, header, mobile menu and footer, byte for byte, so no tab feels like another site.
     overview = (KNOWLEDGE / "index.html").read_text(encoding="utf-8")
     want = {region: pattern.findall(overview) for region, pattern in SHELL_REGIONS.items()}
     want["header"] = re.findall(r'<header class="nav".*?</header>', overview, re.S)
-    for url in [u for u in _explainers() if u not in LEGACY]:
+    for url in _explainers():
         page = _read(url)
         assert page.index('href="/nirmaan.css"') < page.index('href="/styles.css"') < page.index(
             'href="/knowledge/explainer.css"'), url
@@ -422,7 +417,7 @@ def test_explainer_contract(url: str) -> None:
     assert page.count("<h1") == 1, url
     assert re.search(r"<title>[^<]+</title>", page), url
     assert re.search(r'<meta name="description" content="[^"]+"', page), url
-    crumbs = re.search(r'<nav[^>]*\bclass="crumbs[^"]*"[^>]*>.*?</nav>', page, re.S)
+    crumbs = re.search(r'<nav aria-label="Breadcrumb" class="crumbs mono">.*?</nav>', page, re.S)
     assert crumbs and 'href="/knowledge/"' in crumbs.group(0), url
     for svg in re.findall(r"<svg[^>]*\brole=\"img\"[^>]*>", page):
         assert re.search(r'aria-label="[^"]+"', svg), (url, svg)
@@ -432,8 +427,7 @@ def test_explainer_contract(url: str) -> None:
     if '<table class="who"' in page:
         assert "IP Nirmaan is not affiliated with any company named here" in page, url
     assert '<nav class="pager"' in page and '<details class="srcs">' in sources.group(0), url
-    css = "explainer-legacy.css" if url in LEGACY else "explainer.css"
-    assert f'href="/knowledge/{css}"' in page, url
+    assert 'href="/knowledge/explainer.css"' in page, url
     assert '<details class="deeper">' in page, url
     if url not in SCRIPT_DRAWN:
         for body in re.findall(r'<svg[^>]*\brole="img"[^>]*>(.*?)</svg>', page, re.S):

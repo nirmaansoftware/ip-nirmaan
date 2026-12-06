@@ -16,10 +16,12 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/knowledge/explainer-fonts.css">
-<link rel="stylesheet" href="/knowledge/explainer-legacy.css">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
   <script>
     (function () {
       var root = document.documentElement;
@@ -33,70 +35,33 @@
       }
     })();
   </script>
+  <script src="/site.js" defer></script>
 <style>
 /* VOICE everyday learning for a curious kid, part 3 of the wafer story: a closer look at printing
    IDEA a giant slide projector that works like a rubber stamp: shrink a stencil with light, stamp it across the wafer
    PICTURE a cutaway of the printing machine (light, stencil, lenses, table) beside a wafer you print field by field
    COLOUR sunny sand yellow field, cobalt support, molten orange accent for printed spots, violet only for the light
-   TYPE Baloo 2 display + Nunito text
+   TYPE the site's own: Archivo display + Hanken Grotesk text
    LAYOUT title band with machine + wafer under it (stack on phone); then light sizes, line-up game, tricks, India, quiz */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14131c);--ink:light-dark(#1d1a2b,#f3f0e8);--soft:light-dark(#57526a,#b9b4c8);--hero:light-dark(#ffd24a,#2a2412);--tint:light-dark(#fff4cc,#232031);--card:light-dark(#ffffff,#1b1a26);--cob:#2f5bea;--hot:#ff5a1f;--uv:#8b5cf6;--line:light-dark(#ece6d2,#2f2b3d);--metal:light-dark(#4a4f6a,#8a90ad)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h1{font-size:clamp(36px,5.4vw,56px);font-weight:800;max-width:16ch}
-h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:10px}
-h3{font-size:22px;font-weight:700;margin-bottom:6px}
-p{margin:0 0 12px;max-width:66ch}
-a{color:light-dark(#2347c4,#9fb6ff)}
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:6px}
-.hero{background:var(--hero)}
-.crumbs{font-size:15px;font-weight:700;margin:0 0 clamp(14px,2vw,22px)}
-.crumbs a{color:inherit}
-.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(18px,3vw,30px)}
-.lead{font-size:19px;max-width:46ch;margin:0}
+:root{--uv:#8b5cf6;--metal:light-dark(#4a4f6a,#8a90ad)}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px)}
-.panel{background:var(--card);border-radius:20px;padding:clamp(14px,2vw,22px);display:flex;flex-direction:column}
-.panel h3{font-size:20px}
-.panel .cap{font-size:15px;color:var(--soft);margin:6px 0 0}
-.fig{position:relative}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .mfig{aspect-ratio:1/1}
 .wfig{aspect-ratio:1/1;max-width:440px;width:100%;margin:0 auto}
 .beam{stroke:var(--uv);stroke-width:3;stroke-dasharray:6 10;opacity:.7}
 .motion .beam{animation:fall .9s linear infinite}
 @keyframes fall{to{stroke-dashoffset:-16}}
-.lbl{font:800 18px Nunito,sans-serif;fill:var(--ink)}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
-button{font:800 16px Nunito,sans-serif;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:12px;min-height:44px;padding:0 18px;cursor:pointer}
-button.go{background:var(--ink);color:var(--bg)}
-button:disabled{opacity:.35;cursor:default}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.count{font-weight:800;font-variant-numeric:tabular-nums}
+.lbl{font:800 18px var(--body);fill:var(--ink)}
 .parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);margin-top:18px}
-.parts .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 17px Nunito,sans-serif;margin-bottom:8px}
+.parts .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 17px var(--body);margin-bottom:8px}
 .parts p{font-size:16px}
-.like,.wow{padding:10px 14px;border-radius:12px;font-size:16px}
-.like{background:var(--tint)}
-.wow{background:color-mix(in srgb,var(--cob) 12%,var(--bg))}
-.like b{color:light-dark(#b8400f,#ff9a6b)}
-.wow b{color:light-dark(#2347c4,#9fb6ff)}
-.alt{background:var(--tint)}
-.alt .like{background:var(--bg)}
-.stage{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:18px}
+.kstage{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:18px}
 .lfig{aspect-ratio:2/1;background:var(--bg);border-radius:20px;overflow:hidden}
 .scale{font-size:14px;color:var(--soft);margin-top:8px}
 #ltxt{margin-top:16px}
-.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 12px;font-size:16px}
-.facts dt{font-weight:800}
-.facts dd{margin:0}
+.kfacts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 12px;font-size:16px}
+.kfacts dt{font-weight:800}
+.kfacts dd{margin:0}
 .gfig{aspect-ratio:2.4/1;max-width:760px;background:var(--card);border-radius:20px;overflow:hidden}
-input[type=range]{width:100%;max-width:420px;height:44px;accent-color:var(--cob)}
 .verdict{font-weight:800;min-height:1.6em}
 .tricks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
 .tricks div{background:var(--tint);border-radius:16px;padding:16px 18px}
@@ -105,16 +70,8 @@ input[type=range]{width:100%;max-width:420px;height:44px;accent-color:var(--cob)
 .india{background:var(--cob);color:#fff}
 .india .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
 .india a{color:#fff;font-weight:800}
-.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
-details{background:var(--tint);border-radius:14px;padding:14px 16px}
-summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
-details p{margin:8px 0 0}
-.note{font-size:14px;color:var(--soft);margin-top:22px}
-.foot{border-top:2px solid var(--line);font-size:14px;color:var(--soft)}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}
-.foot a{color:inherit}
 @media(max-width:900px){.parts,.tricks{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.duo,.stage,.india .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.duo,.kstage,.india .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.parts,.tricks{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -122,15 +79,85 @@ details p{margin:8px 0 0}
 <link rel="prefetch" href="/knowledge/what-is-chip-ip/" />
 <!-- /knav:head -->
 </head>
-<body>
+<body class="page page--knowledge explainer" id="top">
 <!-- knav:top -->
-<a class="skip" href="#main">Skip to the story</a>
-<nav class="ktabs" aria-label="Knowledge topics"><ul class="ktabs__list" role="list"><li><a class="ktabs__link" href="/knowledge/">Overview</a></li><li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li><li><a class="ktabs__link" href="/knowledge/making-chips/" aria-current="true">Making chips</a></li><li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li><li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li><li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li></ul></nav>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Overview</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/" aria-current="true">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
 <!-- /knav:top -->
 
+<main id="main" tabindex="-1">
 <header class="band hero">
 <div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">IP Nirmaan</a> / <a href="/knowledge/">Knowledge</a> / <a href="/knowledge/making-chips/">Making chips</a> / Part 3</nav>
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/making-chips/">Making chips</a></li><li aria-current="page">Part 3</li></ol></nav>
+<p class="eyebrow">Making chips · Part 4 of 8 in Knowledge</p>
+<!-- /knav:crumbs -->
 <div class="top">
 <h1>How chips get printed</h1>
 <p class="lead">Chip patterns are smaller than a virus, and they are printed with light. Here is the machine that does it, and how it stamps a whole wafer, one rectangle at a time.</p>
@@ -150,10 +177,9 @@ details p{margin:8px 0 0}
 </div>
 </header>
 <!-- knav:jump -->
-<nav class="jump" aria-label="Stops on this page"><details><summary>Jump to a stop (5)</summary><ol><li><a href="#inside">Four parts, top to bottom</a></li><li><a href="#light">Thinner light draws thinner lines</a></li><li><a href="#lineup">Line up every layer</a></li><li><a href="#tricks">Clever tricks</a></li><li><a href="#india">What this means for India</a></li></ol></details></nav>
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (5)</summary><ol><li><a href="#inside">Four parts, top to bottom</a></li><li><a href="#light">Thinner light draws thinner lines</a></li><li><a href="#lineup">Line up every layer</a></li><li><a href="#tricks">Clever tricks</a></li><li><a href="#india">What this means for India</a></li></ol></details></div></nav>
 <!-- /knav:jump -->
 
-<main id="main">
 <section class="band" id="inside">
 <div class="wrap">
 <h2>Four parts, top to bottom</h2>
@@ -184,7 +210,7 @@ details p{margin:8px 0 0}
 <div class="wrap">
 <h2>Thinner light draws thinner lines</h2>
 <p>Light travels as a wave. The shorter the wave, the finer the lines it can draw, like swapping a fat marker for a sharp pencil. So chip makers keep finding light with shorter and shorter waves.</p>
-<div class="stage">
+<div class="kstage">
 <div>
 <div class="fig lfig"><svg id="lsvg" role="img" aria-label="The light's wave and the thinnest lines it can print, inside a box 700 nanometres wide"></svg></div>
 <p class="scale">The whole box is 700 nanometres wide, about one hundredth of the width of a hair. Top: one light wave. Bottom: the thinnest lines it can print in one pass.</p>
@@ -248,7 +274,7 @@ details p{margin:8px 0 0}
 <summary><span class="deeper__tag">For grown-ups</span> Go deeper: the chemistry of the goo</summary>
 <p>The goo is a photoresist. In a positive resist, light makes the exposed part soluble in the developer, so it washes away; in a negative resist, light makes it insoluble.</p>
 <p>Deep ultraviolet and EUV printing use chemically amplified resists. Light breaks up a photoacid generator (PAG) in the resist and frees an acid. During the post-exposure bake the acid spreads and catalyses "deprotection" reactions that make the surrounding polymer soluble. One acid molecule can drive many of these reactions, so little light is needed. The trade-off: acid that spreads too far blurs the edges, which is why these resists are very sensitive to the bake's time, temperature and delay.</p>
-<dl class="facts">
+<dl class="kfacts">
 <dt>Prebake</dt><dd>about 90 to 100 °C for 30 to 60 seconds on a hotplate, to drive off solvent</dd>
 <dt>Exposure</dt><dd>PAG + hν (193 nm) → acid cation + sulfonate anion</dd>
 <dt>Developer</dt><dd>a metal-ion-free base, tetramethylammonium hydroxide (TMAH) in water. Developers containing sodium hydroxide were dropped because sodium degrades the insulating gate oxide of transistors. Older DNQ-novolac resists are typically developed in about 0.26 N TMAH, and developer temperature may be held to within 0.2 °C.</dd>
@@ -293,11 +319,11 @@ details p{margin:8px 0 0}
 
 <!-- knav:pager -->
 <nav class="pager" aria-label="Previous and next part">
-<div class="pager__wrap">
+<div class="wrap">
 <p class="pager__where">Part 4 of 8 in Knowledge · Making chips</p>
-<div class="pager__links">
-<a class="pager__link pager__prev" href="/knowledge/india-sand-to-chips/" rel="prev"><span class="pager__dir">Previous</span><b class="pager__name">India to chips</b><span class="pager__teaser">Where India finds the sand, and how chips get printed.</span></a>
-<a class="pager__link pager__next" href="/knowledge/what-is-chip-ip/" rel="next"><span class="pager__dir">Next topic: Chip IP</span><b class="pager__name">What is chip IP?</b><span class="pager__teaser">Most chips are built from ready-made blocks.</span></a>
+<div class="kpager">
+<a class="kpager__link kpager__prev" href="/knowledge/india-sand-to-chips/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">India to chips</b><span class="kpager__teaser">Where India finds the sand, and how chips get printed.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/what-is-chip-ip/" rel="next"><span class="kpager__dir">Next topic: Chip IP</span><b class="kpager__name">What is chip IP?</b><span class="kpager__teaser">Most chips are built from ready-made blocks.</span></a>
 </div>
 </div>
 </nav>
@@ -339,15 +365,69 @@ details p{margin:8px 0 0}
 </details>
 </div></section>
 
-</main>
 
-<footer class="band foot">
-<div class="wrap">
-<a href="https://www.nirmaan.online/privacy.html">Privacy</a>
-<a href="https://www.nirmaan.online/terms.html">Terms</a>
-<span>© 2026 Nirmaan</span>
-</div>
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
 </footer>
+<!-- /knav:foot -->
 
 <script src="/knowledge/how-chips-get-printed/printing.js"></script>
 </body>
