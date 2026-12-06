@@ -2,8 +2,8 @@
 Date: 2026-12-06. Written by the builder (agent). Checked by qa-evidence, market-research and claims pass (agent check), 2026-12-06.
 
 Scope: the claims added tonight (three Go deeper layers, two Who makes it tables, one share line). The main
-line, the map and chips.js are unchanged and were not re-checked here; the India outline's provenance stays
-an open question for the founder (spec E11). All sources opened and read on 6 December 2026.
+line, the map pins and the India outline's source are recorded in 2026-12-06-parts-1-2-main-lines.md. All
+sources opened and read on 6 December 2026.
 
 | # | Claim as on the page | Source (title, publisher, date, URL) | Where in the source | Verdict |
 |---|---|---|---|---|
