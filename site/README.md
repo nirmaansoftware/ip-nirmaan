@@ -165,6 +165,17 @@ was checked locally, in a browser against `python3 -m http.server`, and what was
 - **16 Links:** every local script, stylesheet and font a knowledge page loads exists (a test checks this); live links not yet checked.
 - **12, 13 Speed and contrast:** not measured (no Lighthouse run). One contrast fix made against the source artifact: the numbers on the dark coal and chip pins in part 2's legend were drawn in the grey text colour.
 
+Knowledge navigation update (pages `/knowledge/how-chips-work/` and `/knowledge/inside-a-chip/`, script `switches.js`, and on every knowledge page a skip link, tabs, pager and folded sources). Launch-list items touched, and what was not measured:
+
+- **6 Meta:** the two pages keep title, description, canonical and `og:` tags.
+- **9 Sitemap:** both URLs are in `sitemap.xml` (a test checks this).
+- **10 Alt text:** no `<img>` added; drawings stay `aria-hidden` or carry `role="img"` and a label.
+- **12 Page load speed: not measured.** `switches.js` is one added script on the knowledge pages; no Lighthouse run is recorded.
+- **13 Contrast: not measured.** No Lighthouse or contrast run is recorded for the tabs, pager or folded sources.
+- **14 Mobile: not measured.** No recorded run at 390 px is committed for the new navigation.
+- **16 Links:** the skip link, tabs and pager targets are local; live links not yet checked.
+- Items 1 to 5, 7, 8, 11, 15 and 17 to 20 are not changed by this update.
+
 ## Deploying
 
 Deploy on Vercel as its own project with **Root Directory** set to `site`
