@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From idea to tape-out · IP Nirmaan Knowledge</title>
+<meta name="description" content="How an idea becomes a chip design, stop by stop: the plan, the code, the checks, the layout, the timing loop and tape-out, explained for curious kids, with a deeper layer for engineers.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/idea-to-tape-out/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/idea-to-tape-out/">
+<meta property="og:title" content="From idea to tape-out">
+<meta property="og:description" content="How an idea becomes a chip design, stop by stop, and why the road loops back before the design goes to the factory.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/knowledge/explainer-fonts.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+<style>
+/* VOICE everyday learning for a curious kid, part 1 of designing chips: the whole road from idea to factory
+   IDEA a subway line: every stop is a step, and one loop line sends you back when the timing does not fit
+   PICTURE a vertical subway map (fits a phone), a ring you move station by station, a readout beside it
+   COLOUR warm orange hero tint, cobalt main line, molten orange for the loop and the ring
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT title band with map + readout (stack on phone); then plan, code, checking, gates, floor, loop, tools, quiz */
+.metro{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.sfig{aspect-ratio:2/3;width:100%;max-width:360px;margin:0 auto}
+.line{stroke:var(--cob);stroke-width:8;stroke-linecap:round;fill:none}
+.loop{stroke:var(--hot);stroke-width:5;stroke-dasharray:3 8;stroke-linecap:round;fill:none}
+.arw{fill:var(--hot)}
+.stop{fill:var(--bg);stroke:var(--ink);stroke-width:4}
+.st.on .stop{fill:var(--hot)}
+.nm{font:800 19px Nunito,sans-serif;fill:var(--ink)}
+.sub{font:600 14px Nunito,sans-serif;fill:var(--soft)}
+.lt{font:800 14px Nunito,sans-serif;fill:var(--ink)}
+.ring{fill:none;stroke:var(--hot);stroke-width:5}
+.motion #dot{transition:transform .45s ease}
+.motion .stop{transition:fill .3s}
+html:not(.js) .ride{display:none}
+#say{min-height:9em;margin-top:12px}
+#say span{display:block;margin-top:6px}
+.key{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.metro{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body class="explainer t-design">
+
+<header class="band hero">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">IP Nirmaan</a> / <a href="/knowledge/">Knowledge</a> / <a href="/knowledge/designing-chips/">Designing chips</a> / Part 1</nav>
+<div class="top">
+<h1>From idea to tape-out</h1>
+<p class="lead">Before a factory can make a chip, someone has to draw it, down to the last tiny wire. Getting from an idea to that drawing is a long ride with many stops, and one loop that can send you back.</p>
+</div>
+<div class="metro">
+<div class="panel">
+<h3>The chip-design subway</h3>
+<div class="fig sfig"><svg viewBox="0 0 360 540" role="img" aria-label="A subway map with eight stations in one vertical line, in order: Spec, Architecture, RTL, Verification, Synthesis, Place and route, Signoff checks, Tape-out. A dotted orange loop line runs from Signoff checks back up to Synthesis and to Place and route, for timing closure. An orange ring marks the station you are at, starting at Spec.">
+<path class="line" d="M120 36V498"/>
+<path class="loop" d="M108 432H74Q58 432 58 416V316Q58 300 74 300H100M58 366H100"/>
+<path class="arw" d="M100 292l12 8-12 8zM100 358l12 8-12 8z"/>
+<text class="lt" transform="rotate(-90 32 366)" x="32" y="366" text-anchor="middle">Timing loop</text>
+<g class="st on"><circle class="stop" cx="120" cy="36" r="12"/><text class="nm" x="146" y="41">Spec</text><text class="sub" x="146" y="60">what it must do</text></g>
+<g class="st"><circle class="stop" cx="120" cy="102" r="12"/><text class="nm" x="146" y="107">Architecture</text><text class="sub" x="146" y="126">the big blocks</text></g>
+<g class="st"><circle class="stop" cx="120" cy="168" r="12"/><text class="nm" x="146" y="173">RTL</text><text class="sub" x="146" y="192">the design as code</text></g>
+<g class="st"><circle class="stop" cx="120" cy="234" r="12"/><text class="nm" x="146" y="239">Verification</text><text class="sub" x="146" y="258">is it right?</text></g>
+<g class="st"><circle class="stop" cx="120" cy="300" r="12"/><text class="nm" x="146" y="305">Synthesis</text><text class="sub" x="146" y="324">code becomes gates</text></g>
+<g class="st"><circle class="stop" cx="120" cy="366" r="12"/><text class="nm" x="146" y="371">Place and route</text><text class="sub" x="146" y="390">gates get a place</text></g>
+<g class="st"><circle class="stop" cx="120" cy="432" r="12"/><text class="nm" x="146" y="437">Signoff checks</text><text class="sub" x="146" y="456">timing, rules, match</text></g>
+<g class="st"><circle class="stop" cx="120" cy="498" r="12"/><text class="nm" x="146" y="503">Tape-out</text><text class="sub" x="146" y="522">off to the factory</text></g>
+<g id="dot"><circle class="ring" cx="120" cy="36" r="20"/></g>
+</svg></div>
+<p class="key">Blue line: the usual order. Dotted orange loop: when signals are too slow, the work goes back to synthesis or to place and route, then through the checks again.</p>
+</div>
+<div class="panel">
+<h3>Ride the line</h3>
+<div class="row ride"><button id="back" type="button" disabled>Back</button><button class="go" id="next" type="button">Next</button></div>
+<p id="say" aria-live="polite"><b>Station 1 of 8: Spec.</b> People write down what the chip must do: its jobs, how fast it must be, how much power it may use and what it connects to. <span>Tools: none special yet. This stop is documents, sums and long talks.</span></p>
+<p class="cap">Press Next to ride from the idea to the factory. Every station is explained in words below, and the tools at each one are listed in the last Go deeper.</p>
+</div>
+</div>
+</div>
+</header>
+
+<main>
+<section class="band" id="plan">
+<div class="wrap">
+<h2>First, a plan on paper</h2>
+<p>Every chip starts with a list of wishes: what it should do, how fast, how much power it may use, and what it plugs into. That list is the <b>spec</b>.</p>
+<p>Next comes the <b>architecture</b>: the big blocks the chip needs, like a brain that follows instructions, memory to keep things in, and doors to the outside world, and how data travels between them.</p>
+<p class="like"><b>It's like</b> building a house: first the list of rooms you need, then a rough floor plan, long before anyone lays a brick.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: the words for the plan</summary>
+<dl class="facts">
+<dt>Specification</dt><dd>The functional and performance requirements: features, interfaces, clock frequency, power budget, area.</dd>
+<dt>Architecture</dt><dd>The split into blocks (processor cores, memories, interconnect, interface controllers) and how they communicate. Microarchitecture is the next level down: pipelines, buffers and state machines inside each block.</dd>
+<dt>PPA</dt><dd>Performance, power and area, the three quantities a design trades against each other. Tool makers use the term in their own product pages.</dd>
+</dl>
+<p>Architects often model a design in an ordinary programming language before any hardware code exists, to compare options quickly.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="code">
+<div class="wrap">
+<h2>Then the plan is written as code</h2>
+<p>Engineers write the chip down in a special kind of code that describes hardware instead of a program. This code is called <b>RTL</b>. It says what each part does every time the chip's clock ticks.</p>
+<p>Before anything runs, a checker called a <b>lint</b> tool reads the code and points at likely mistakes, like a spelling checker for hardware.</p>
+<p class="wow"><b>Wow:</b> the code never draws a single wire. It only says what should happen, and the tools later work out the circuit.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: hardware description languages</summary>
+<p>RTL means register-transfer level: the design is described as registers and the logic that moves and changes data between them on each clock edge. It is written in a hardware description language (HDL). The common ones are Verilog, its successor SystemVerilog, and VHDL.</p>
+<p>Lint checks catch code that is legal but suspicious, for example widths that do not match or logic that cannot be built as intended. Verilator, an open-source Verilog and SystemVerilog tool, lists "lint code-quality checks" among its features. GHDL is an open-source analyzer, compiler and simulator for VHDL.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="check">
+<div class="wrap">
+<h2>Then it is checked, again and again</h2>
+<p>A mistake found now is quick to fix. The same mistake found after the factory has made the chip can mean fixing the design and making the chip all over again. So engineers test the code before anything is built: they feed it pretend inputs and check every answer against the spec.</p>
+<p>This checking, called <b>verification</b>, runs alongside the code writing and takes a large share of all the work on a chip. It is big enough to have its own page: <a href="/knowledge/checking-a-chip/">Part 2, Checking a chip</a>.</p>
+<p class="like"><b>It's like</b> test-driving a car in a game before building the real one, on every road you can think of.</p>
+</div>
+</section>
+
+<section class="band alt" id="gates">
+<div class="wrap">
+<h2>Code becomes gates</h2>
+<p>A tool called <b>synthesis</b> reads the code and builds it out of tiny ready-made parts called <b>cells</b>, each a small group of switches that does one simple job. Each factory has its own list of cells that it knows how to make.</p>
+<p>Here the team also adds secret test doors, called <b>design for test</b>. After the factory makes each chip, a testing machine uses these doors to check that every part came out right.</p>
+<p class="like"><b>It's like</b> turning a recipe into a shopping list: the words become a list of exact parts and how they connect.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: netlists, cells and scan chains</summary>
+<dl class="facts">
+<dt>Logic synthesis</dt><dd>Maps RTL to a gate-level netlist: instances of standard cells from a library made for the target process, and the nets that join them. Yosys, an open-source framework for Verilog RTL synthesis, can map designs to ASIC standard-cell libraries.</dd>
+<dt>Standard cells</dt><dd>Pre-designed gates and flip-flops with fixed height, characterised for timing and power. Cell libraries ship with or alongside the foundry's process design kit.</dd>
+<dt>DFT</dt><dd>Design for testing adds testability features. Flip-flops are connected into scan chains, so test data can be shifted in, the circuit clocked once, and the result shifted out and compared with the expected values.</dd>
+<dt>ATPG</dt><dd>Automatic test pattern generation produces those test vectors; it is much easier when DFT rules were followed.</dd>
+</dl>
+</details>
+</div>
+</section>
+
+<section class="band" id="floor">
+<div class="wrap">
+<h2>Every gate gets a place on the floor</h2>
+<p>Now the design becomes a real drawing. First the <b>floorplan</b>: where the big blocks sit on the chip. Then <b>placement</b> gives every cell its own spot, and <b>routing</b> draws the metal wires that join them, in many layers stacked like the floors of a building.</p>
+<p>The chip's clock is its heartbeat, and every part must hear the beat at the same moment. So the tools grow a <b>clock tree</b>: branching wires that carry the beat to every corner.</p>
+<p class="wow"><b>Wow:</b> no person places these cells by hand. Tools place them, and engineers steer the tools and check what comes out.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: the physical design steps</summary>
+<p>The open-source OpenROAD documentation lists the main physical design steps in order:</p>
+<dl class="facts">
+<dt>Floorplanning</dt><dd>Define the chip area and utilisation, place the input and output pins, plan power distribution.</dd>
+<dt>Placement</dt><dd>Global placement of macros such as memories and of standard cells, then detailed placement that legalises them onto the grid.</dd>
+<dt>Clock tree synthesis</dt><dd>Build the clock network, inserting buffers and resizing cells for the clock and other high-fanout nets.</dd>
+<dt>Routing</dt><dd>Global routing creates routing guides; detailed routing draws design-rule-correct wires that meet timing and power constraints.</dd>
+<dt>Chip finishing</dt><dd>Final timing verification and final physical verification.</dd>
+</dl>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="loop">
+<div class="wrap">
+<h2>Final checks, and the loop back</h2>
+<p>Before the drawing leaves, it must pass the <b>signoff checks</b>. Is every signal on time? Does the drawing obey all of the factory's rules about sizes and gaps? Does the drawing match the circuit the code described?</p>
+<p>Often the first answer is no, usually because some signal arrives too late. Then the team goes back round the loop: change the gates or move the cells, and check everything again. Getting every signal on time is called <b>timing closure</b>, and it can take many trips round.</p>
+<p>When every check passes, the drawing is sent to the factory. That moment is called <b>tape-out</b>. The factory turns the drawing into stencils and <a href="/knowledge/how-chips-get-printed/">prints the chip with light</a>.</p>
+<p class="like"><b>It's like</b> a school bag check before a trip: if something is missing, you go back, fix it and check the whole bag again.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: timing, DRC, LVS and tape-out</summary>
+<dl class="facts">
+<dt>Static timing analysis</dt><dd>Computes the expected timing of a synchronous circuit without full circuit simulation. A setup violation is a signal that arrives too late for the next clock edge; a hold violation is a signal that changes too soon after it.</dd>
+<dt>Timing closure</dt><dd>The iterative process of making every path meet its timing requirements: improve the layout (placement and routing) or restructure the netlist, which can mean going back to synthesis or the RTL, then analyse again, and repeat until all constraints are met.</dd>
+<dt>DRC</dt><dd>Design rule checking: the layout is checked against the foundry's geometric rules (widths, spacings, overlaps).</dd>
+<dt>LVS</dt><dd>Layout versus schematic: the circuit extracted from the layout is compared with the netlist it should implement.</dd>
+<dt>Tape-out</dt><dd>The final stage of design, when the photomask data goes to the fabrication facility. Layout is commonly exchanged as GDSII files, which is why full flows are described as "RTL-to-GDSII". Most chips then go through further iterations, called spins, as errors found in testing the first parts are fixed.</dd>
+</dl>
+</details>
+</div>
+</section>
+
+<section class="band" id="tools">
+<div class="wrap">
+<h2>Every station has its tools</h2>
+<p>No one draws a chip on paper any more. At every station engineers use special software. Some of it is free and open, so anyone can read it, use it and improve it. Some is sold by companies that make chip design tools, known as EDA (electronic design automation) companies.</p>
+<p>The tools also need a rule book from the factory, called a <b>design kit</b>. It tells the tools exactly what that factory can make, and often which cells it offers.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: the tools at each station, and what a PDK is</summary>
+<p>Each station of the map above, with open-source tools and commercial makers named on their own pages. As of December 2026.</p>
+<dl class="facts">
+<dt>Spec, Architecture</dt><dd>No dedicated chip tools: documents, spreadsheets and models in ordinary programming languages.</dd>
+<dt>RTL</dt><dd>Open source: Verilator (lint), GHDL (VHDL). Commercial: the simulators used for verification also read and check the code.</dd>
+<dt>Verification</dt><dd>Open source: Verilator (simulation), GHDL, Yosys (formal property checks). Commercial: Siemens EDA (Questa One, listed under verification).</dd>
+<dt>Synthesis</dt><dd>Open source: Yosys. Commercial: Cadence (digital and signoff flows), Synopsys (Fusion Compiler, sold as an RTL-to-GDSII tool).</dd>
+<dt>Place and route</dt><dd>Open source: OpenROAD. Commercial: Cadence (digital and signoff flows), Synopsys (Fusion Compiler).</dd>
+<dt>Signoff checks</dt><dd>Open source: OpenROAD (final timing), KLayout (runs DRC and LVS scripts), Magic (a layout tool the OpenROAD flow uses for DRC). Commercial: Cadence (signoff), Siemens EDA (Calibre, physical verification with design rule checking).</dd>
+<dt>Tape-out</dt><dd>Open source: KLayout (views large mask layout files). No new commercial tool: the work moves to the foundry.</dd>
+</dl>
+<p>The open-source tools and their licences, as each project states them: Yosys (ISC licence); Verilator (LGPL version 3 or Perl Artistic Licence 2.0); GHDL (GPL version 2); OpenROAD (BSD 3-Clause), which calls itself an RTL-to-GDSII flow; Magic, a layout tool written in the 1980s at Berkeley by John Ousterhout (Berkeley open-source licence); KLayout, a mask layout viewer and editor.</p>
+<p>A process design kit (PDK) is the set of files that models a foundry's process for the design tools: device models for simulation, design rules and the rule decks for DRC and LVS, layer and technology data, and often standard cell libraries. The SkyWater SKY130 PDK, a collaboration between Google and SkyWater Technology Foundry for SkyWater's 130 nm node, is released under the Apache 2.0 licence; its own documentation calls it an experimental preview.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: chip design software (EDA). Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">Cadence Design Systems</th><td data-label="Based in">United States (San Jose, California)</td><td data-label="What they make here">Software for digital design and signoff, and for analog and custom design.</td></tr>
+<tr><th scope="row">Siemens EDA</th><td data-label="Based in">Germany (part of Siemens, headquartered in Munich)</td><td data-label="What they make here">EDA software, hardware and services, including Calibre for physical verification.</td></tr>
+<tr><th scope="row">Silvaco</th><td data-label="Based in">United States (Santa Clara, California)</td><td data-label="What they make here">Software for process and device simulation (TCAD), circuit simulation and custom chip design, and chip IP.</td></tr>
+<tr><th scope="row">Synopsys</th><td data-label="Based in">United States (Sunnyvale, California)</td><td data-label="What they make here">Silicon design software and chip IP, including Fusion Compiler for synthesis and implementation.</td></tr>
+</tbody>
+</table>
+</details>
+</div>
+</section>
+
+<section class="band" id="quiz">
+<div class="wrap">
+<h2>Quick quiz</h2>
+<div class="quiz">
+<details><summary>What is RTL?</summary><p>The chip written down as code. It says what each part does every time the clock ticks, and tools later turn it into a circuit.</p></details>
+<details><summary>Why does the subway have a loop?</summary><p>If some signal arrives too late, the design fails its timing check. The team goes back to synthesis or place and route, fixes it and checks again, until everything is on time.</p></details>
+<details><summary>What happens at tape-out?</summary><p>The finished, checked drawing of the chip is sent to the factory, which turns it into stencils and prints the chip.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<h2>Sources and dates</h2>
+<ol>
+<li><a href="https://yosyshq.net/yosys/">Yosys Open SYnthesis Suite: About</a>, YosysHQ, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.veripool.org/verilator/">Welcome to Verilator</a>, Veripool, undated. Read on 6 December 2026.</li>
+<li><a href="https://ghdl.github.io/ghdl/">GHDL documentation</a>, GHDL project, undated. Read on 6 December 2026.</li>
+<li><a href="https://openroad.org/">OpenROAD project</a>, OpenROAD Initiative, undated. Read on 6 December 2026.</li>
+<li><a href="https://openroad.readthedocs.io/en/latest/main/README.html">OpenROAD documentation</a>, The OpenROAD Project, undated. Read on 6 December 2026.</li>
+<li><a href="http://opencircuitdesign.com/magic/magic.html">Magic VLSI</a>, Open Circuit Design, updated 28 October 2025. Read on 6 December 2026.</li>
+<li><a href="https://www.klayout.de/">KLayout Layout Viewer And Editor</a>, klayout.de, undated. Read on 6 December 2026.</li>
+<li><a href="https://github.com/google/skywater-pdk">SkyWater Open Source PDK (README)</a>, Google and SkyWater on GitHub, undated. Read on 6 December 2026.</li>
+<li><a href="https://skywater-pdk.readthedocs.io/en/main/">SkyWater SKY130 PDK documentation</a>, undated. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Process_design_kit">Process design kit</a>, Wikipedia, last edited 12 December 2025. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Design_for_testing">Design for testing</a>, Wikipedia, last edited 21 August 2026. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Static_timing_analysis">Static timing analysis</a>, Wikipedia, last edited 29 November 2026. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Timing_closure">Timing closure</a>, Wikipedia, last edited 4 July 2026. Read on 6 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Tape-out">Tape-out</a>, Wikipedia, last edited 17 November 2026. Read on 6 December 2026.</li>
+<li><a href="https://investor.cadence.com/news/news-details/2026/Cadence-Announces-Third-Quarter-2026-Financial-Results-Webcast/default.aspx">Cadence Announces Third Quarter 2026 Financial Results Webcast</a>, Cadence Design Systems, 5 October 2026. Read on 6 December 2026.</li>
+<li><a href="https://investor.cadence.com/news/news-details/2026/Cadence-Reports-Third-Quarter-2026-Financial-Results/default.aspx">Cadence Reports Third Quarter 2026 Financial Results</a>, Cadence Design Systems, 26 October 2026. Read on 6 December 2026.</li>
+<li><a href="https://www.siemens.com/en-us/company/electronic-design-automation/">EDA software, hardware and tools</a>, Siemens, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.siemens.com/en-us/products/ic/calibre-design/physical-verification/">Calibre Physical Verification</a>, Siemens, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.siemens.com/global/en/general/legal.html">Corporate information</a>, Siemens, undated. Read on 6 December 2026.</li>
+<li><a href="https://silvaco.com/company/">Silvaco Group: TCAD, EDA Software and Design IP</a>, Silvaco, undated. Read on 6 December 2026.</li>
+<li><a href="https://investor.synopsys.com/overview/default.aspx">Synopsys Investor Relations</a>, Synopsys, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.synopsys.com/company.html">About Us</a>, Synopsys, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.synopsys.com/implementation-and-signoff/physical-implementation/fusion-compiler.html">Fusion Compiler: RTL-to-GDSII Design Solution</a>, Synopsys, undated. Read on 6 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 6 December 2026. Facts change; each figure says when it was true.</p>
+<p class="names">Company names belong to their owners. IP Nirmaan is not affiliated with any company named here, and naming one is not an endorsement.</p>
+</div>
+</section>
+
+<nav class="band next" aria-label="Keep reading">
+<div class="wrap">
+<a href="/knowledge/checking-a-chip/">Next: Checking a chip →</a>
+<a href="/knowledge/designing-chips/">Back to Designing chips</a>
+</div>
+</nav>
+</main>
+
+<footer class="band foot">
+<div class="wrap">
+<nav class="topics" aria-label="Knowledge topics"><a href="/knowledge/making-chips/">Making chips</a><a href="/knowledge/chip-ip/">Chip IP</a><a href="/knowledge/designing-chips/">Designing chips</a></nav>
+<a href="https://www.nirmaan.online/privacy.html">Privacy</a>
+<a href="https://www.nirmaan.online/terms.html">Terms</a>
+<span>© 2026 Nirmaan</span>
+</div>
+</footer>
+
+<script src="/knowledge/idea-to-tape-out/subway.js" defer></script>
+</body>
+</html>
