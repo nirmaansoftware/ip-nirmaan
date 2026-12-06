@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The chip business map · IP Nirmaan Knowledge</title>
+<meta name="description" content="Who makes the design tools, the ready-made blocks, the chips, the machines and the packages, link by link, and where India stands: explained for curious kids, with a deeper layer for engineers.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/chip-business-map/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/chip-business-map/">
+<meta property="og:title" content="The chip business map">
+<meta property="og:description" content="Follow a chip down the river: who makes the design tools, the designs, the chips and the packages, and where India stands.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/knowledge/explainer-fonts.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+<style>
+/* VOICE everyday learning for a curious kid: who does which job before a chip reaches your hands
+   IDEA the chip business is a river: tools and blocks flow to designers, designs flow to the factory, chips flow on to packaging and into devices
+   PICTURE "The chip river": seven labelled links on a river, with machines and materials flowing in as a side stream at the factory
+   COLOUR the shared tokens only: cobalt water, ink outlines, card boxes; a pressed link turns ink
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT title band with the river under it (wide river on big screens, a tall river on phones); one band per link; quiz, sources */
+.riverbox{background:var(--card);border-radius:20px;padding:clamp(12px,2vw,22px)}
+.rv{display:block;width:100%;height:auto}
+.rv-tall{display:none;max-width:400px;margin:0 auto}
+@media(max-width:640px){.rv-wide{display:none}.rv-tall{display:block}}
+.water{fill:none;stroke:color-mix(in srgb,var(--cob) 28%,var(--bg));stroke-linecap:round}
+.flow{fill:none;stroke:var(--cob);stroke-width:3;stroke-dasharray:3 19;stroke-linecap:round}
+.motion .flow{animation:flow 1.8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.chev{fill:none;stroke:var(--cob);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.stn rect{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.stn circle{fill:var(--cob);stroke:var(--card);stroke-width:3}
+.stn .nt{fill:#fff;font:800 15px Nunito,sans-serif}
+.stn .t{fill:var(--ink);font:800 19px Nunito,sans-serif}
+.stn .t.s{font-size:17px}
+.stn.on rect{fill:var(--ink)}
+.stn.on .t{fill:var(--bg)}
+.motion .stn rect,.motion .stn .t{transition:fill .25s}
+.pick{display:none}
+.js .pick{display:block}
+.readout{min-height:3.2em;font-weight:700;margin:12px 0 0;max-width:80ch}
+.stop{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0 0 4px}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}.stn rect,.stn .t{transition:none}}
+</style>
+</head>
+<body class="explainer t-business">
+
+<header class="band hero">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">IP Nirmaan</a> / <a href="/knowledge/">Knowledge</a> / <a href="/knowledge/who-makes-what/">Who makes what</a> / Part 1</nav>
+<div class="top">
+<h1>The chip business map</h1>
+<p class="lead">A chip passes through many hands before it reaches your pocket, like water flowing down a river. Follow the river to see who does each job, and where India stands.</p>
+</div>
+<div class="riverbox">
+<h3>The chip river</h3>
+<svg class="rv rv-wide" viewBox="0 0 1000 280" role="img" aria-label="The chip river, flowing left to right: 1 EDA tools, 2 chip IP, 3 chip design companies, 4 foundries, with 5 equipment and materials flowing into the foundries as a side stream, then 6 packaging and test, then 7 devices">
+<path class="water" stroke-width="46" d="M0 110C120 80 200 140 330 110S560 80 660 110 880 140 1000 110"/>
+<path class="water" stroke-width="22" d="M580 214C580 190 584 170 580 150"/>
+<path class="flow" d="M0 110C120 80 200 140 330 110S560 80 660 110 880 140 1000 110"/>
+<path class="chev" d="M162 101l8 9-8 9M327 101l8 9-8 9M492 101l8 9-8 9M657 101l8 9-8 9M822 101l8 9-8 9M571 186l9-9 9 9"/>
+<g class="stn" data-k="eda"><rect x="15" y="68" width="140" height="84" rx="14"/><circle cx="85" cy="68" r="14"/><text class="nt" x="85" y="73" text-anchor="middle">1</text><text class="t" x="85" y="122" text-anchor="middle">EDA tools</text></g>
+<g class="stn" data-k="ip"><rect x="180" y="68" width="140" height="84" rx="14"/><circle cx="250" cy="68" r="14"/><text class="nt" x="250" y="73" text-anchor="middle">2</text><text class="t" x="250" y="122" text-anchor="middle">Chip IP</text></g>
+<g class="stn" data-k="design"><rect x="345" y="68" width="140" height="84" rx="14"/><circle cx="415" cy="68" r="14"/><text class="nt" x="415" y="73" text-anchor="middle">3</text><text class="t" x="415" y="110" text-anchor="middle">Chip design</text><text class="t" x="415" y="134" text-anchor="middle">companies</text></g>
+<g class="stn" data-k="foundry"><rect x="510" y="68" width="140" height="84" rx="14"/><circle cx="580" cy="68" r="14"/><text class="nt" x="580" y="73" text-anchor="middle">4</text><text class="t" x="580" y="122" text-anchor="middle">Foundries</text></g>
+<g class="stn" data-k="packaging"><rect x="675" y="68" width="140" height="84" rx="14"/><circle cx="745" cy="68" r="14"/><text class="nt" x="745" y="73" text-anchor="middle">6</text><text class="t" x="745" y="110" text-anchor="middle">Packaging</text><text class="t" x="745" y="134" text-anchor="middle">and test</text></g>
+<g class="stn" data-k="devices"><rect x="840" y="68" width="140" height="84" rx="14"/><circle cx="910" cy="68" r="14"/><text class="nt" x="910" y="73" text-anchor="middle">7</text><text class="t" x="910" y="122" text-anchor="middle">Devices</text></g>
+<g class="stn" data-k="machines"><rect x="455" y="212" width="250" height="56" rx="14"/><circle cx="455" cy="240" r="14"/><text class="nt" x="455" y="245" text-anchor="middle">5</text><text class="t" x="584" y="247" text-anchor="middle">Equipment and materials</text></g>
+</svg>
+<svg class="rv rv-tall" viewBox="0 0 360 810" role="img" aria-label="The chip river, flowing top to bottom: 1 EDA tools, 2 chip IP, 3 chip design companies, 4 foundries, with 5 equipment and materials flowing into the foundries as a side stream, then 6 packaging and test, then 7 devices">
+<path class="water" stroke-width="40" d="M130 0C100 120 160 200 130 300S100 500 130 600 160 760 130 810"/>
+<path class="water" stroke-width="20" d="M258 430C258 470 252 490 236 504"/>
+<path class="flow" d="M130 0C100 120 160 200 130 300S100 500 130 600 160 760 130 810"/>
+<path class="chev" d="M121 104l9 8 9-8M121 224l9 8 9-8M121 392l9 8 9-8M121 560l9 8 9-8M121 686l9 8 9-8M248 474l8 10 10-6"/>
+<g class="stn" data-k="eda"><rect x="20" y="14" width="220" height="76" rx="14"/><circle cx="48" cy="52" r="14"/><text class="nt" x="48" y="57" text-anchor="middle">1</text><text class="t" x="74" y="59">EDA tools</text></g>
+<g class="stn" data-k="ip"><rect x="20" y="134" width="220" height="76" rx="14"/><circle cx="48" cy="172" r="14"/><text class="nt" x="48" y="177" text-anchor="middle">2</text><text class="t" x="74" y="179">Chip IP</text></g>
+<g class="stn" data-k="design"><rect x="20" y="254" width="220" height="76" rx="14"/><circle cx="48" cy="292" r="14"/><text class="nt" x="48" y="297" text-anchor="middle">3</text><text class="t" x="74" y="287">Chip design</text><text class="t" x="74" y="311">companies</text></g>
+<g class="stn" data-k="machines"><rect x="166" y="356" width="182" height="74" rx="14"/><circle cx="190" cy="393" r="14"/><text class="nt" x="190" y="398" text-anchor="middle">5</text><text class="t s" x="212" y="388">Equipment</text><text class="t s" x="212" y="410">and materials</text></g>
+<g class="stn" data-k="foundry"><rect x="20" y="464" width="220" height="76" rx="14"/><circle cx="48" cy="502" r="14"/><text class="nt" x="48" y="507" text-anchor="middle">4</text><text class="t" x="74" y="509">Foundries</text></g>
+<g class="stn" data-k="packaging"><rect x="20" y="594" width="220" height="76" rx="14"/><circle cx="48" cy="632" r="14"/><text class="nt" x="48" y="637" text-anchor="middle">6</text><text class="t" x="74" y="627">Packaging</text><text class="t" x="74" y="651">and test</text></g>
+<g class="stn" data-k="devices"><rect x="20" y="714" width="220" height="76" rx="14"/><circle cx="48" cy="752" r="14"/><text class="nt" x="48" y="757" text-anchor="middle">7</text><text class="t" x="74" y="759">Devices</text></g>
+</svg>
+<p class="cap">Tools and ready-made blocks flow to the designers. Designs flow to the factory, where machines and materials flow in too. Finished chips flow on to packaging and test, and then into the devices you use. Every link has its own section below.</p>
+<div class="pick">
+<div class="row" id="pick" role="group" aria-label="Choose a link in the chip river">
+<button type="button" aria-pressed="false" data-k="eda">1 EDA tools</button>
+<button type="button" aria-pressed="false" data-k="ip">2 Chip IP</button>
+<button type="button" aria-pressed="false" data-k="design">3 Chip design companies</button>
+<button type="button" aria-pressed="false" data-k="foundry">4 Foundries</button>
+<button type="button" aria-pressed="false" data-k="machines">5 Equipment and materials</button>
+<button type="button" aria-pressed="false" data-k="packaging">6 Packaging and test</button>
+<button type="button" aria-pressed="false" data-k="devices">7 Devices</button>
+</div>
+<p class="readout" id="readout" aria-live="polite">Tap a link to see some of the companies that work there and where India stands.</p>
+</div>
+</div>
+</div>
+</header>
+
+<main>
+<section class="band" id="eda">
+<div class="wrap">
+<p class="stop">Link 1: EDA tools</p>
+<h2>Chips are drawn with special software</h2>
+<p>A chip has billions of tiny switches, far too many to draw by hand. So chip designers use special drawing software called <b>EDA tools</b> (electronic design automation). The software helps them draw the chip, and it checks the drawing again and again for mistakes before anything is made.</p>
+<p class="like"><b>It's like</b> a drawing app with a strict teacher built in: it points out every mistake before your drawing leaves the desk.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: who makes EDA tools, and India</summary>
+<p>EDA software covers the whole flow from an idea to a chip: writing and simulating the design in a hardware description language (RTL), verification, logic synthesis, place and route, timing analysis, and the physical checks that come before tape-out. Commercial flows are sold as software licences; open-source tools also exist.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: EDA tools. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">Cadence</th><td data-label="Based in">United States</td><td data-label="What they make here">Software for the engineering design of chips and the systems around them.</td></tr>
+<tr><th scope="row">Siemens EDA</th><td data-label="Based in">Germany (parent company Siemens AG, Munich)</td><td data-label="What they make here">EDA software, hardware and services for the design, verification and manufacturing of chips and electronic systems.</td></tr>
+<tr><th scope="row">Synopsys</th><td data-label="Based in">United States</td><td data-label="What they make here">Chip design software, chip IP, and simulation and analysis software.</td></tr>
+</tbody>
+</table>
+<p class="india"><b>India, as of September 2026:</b> under the Chips to Startup programme, EDA tools have been deployed across 320 academic institutions, and 105 start-ups and MSMEs receive EDA tool support under the Design Linked Incentive scheme. The ChipIN Centre at C-DAC gives shared, central access to chip design tools.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="ip">
+<div class="wrap">
+<p class="stop">Link 2: Chip IP</p>
+<h2>Some parts come ready-made</h2>
+<p>Most chips are not drawn from scratch. Designers buy ready-made blocks from other companies: a brain block that runs programs, a block that talks to memory, a block for USB. These blocks are called <b>chip IP</b>. The buyer gets the design files and a licence that says how they may use them.</p>
+<p class="like"><b>It's like</b> building with LEGO: you can buy a ready-made set of wheels instead of shaping every wheel yourself.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: who sells chip IP, and India</summary>
+<p>"IP" here means design files plus a licence, not a patent. Soft IP is delivered as RTL and can be built on many processes; a hard IP block is laid out for one foundry process. Common families are processor cores, interface blocks (PCIe, USB, DDR memory controllers and their PHYs), analog blocks such as PLLs and SerDes, and security blocks, for example a root of trust that checks the chip starts up safely. The RISC-V instruction set is open and free to use; RISC-V cores are not automatically free.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: chip IP. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">Arm</th><td data-label="Based in">United Kingdom</td><td data-label="What they make here">Processor architecture, processor designs and compute subsystems, offered under IP licences. Its company page counts more than 375 billion Arm-based chips shipped, as of December 2026.</td></tr>
+<tr><th scope="row">Cadence</th><td data-label="Based in">United States</td><td data-label="What they make here">Interface and memory IP, including HBM, UCIe, PCIe, DDR and SerDes, as of February 2026.</td></tr>
+<tr><th scope="row">Synopsys</th><td data-label="Based in">United States</td><td data-label="What they make here">Chip IP, sold alongside its design software.</td></tr>
+</tbody>
+</table>
+<p class="india"><b>India, as of December 2026:</b> the Design Linked Incentive scheme offers design infrastructure support, such as EDA tools and IP cores, for early prototypes, and it has funded projects that include microprocessor IP (PIB, July 2025). Design of chips is one of the six pillars of Semicon 2.0, the next phase of the Semicon India Programme.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="design">
+<div class="wrap">
+<p class="stop">Link 3: Chip design companies</p>
+<h2>Designers decide what the chip does</h2>
+<p>Chip design companies decide what a chip should do, for a phone, a games console or a car. Then they draw it, using the software and the ready-made blocks.</p>
+<p>Many of them never build a factory at all. They send the finished drawing to a chip factory and pay it to make the chips. These are called <b>fabless</b> companies: "fab" is short for fabrication, the chip-making factory.</p>
+<p class="wow"><b>Wow:</b> a chip can take years to design and months to make.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: who designs the chips, and India</summary>
+<p>A fabless company creates and sells chip designs but buys wafer manufacturing from a foundry and packaging and test from an OSAT. An integrated device manufacturer (IDM) both creates and manufactures its own chips. Some system companies, such as phone and cloud companies, also create chips for their own products.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: chip design companies. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">AMD</th><td data-label="Based in">United States</td><td data-label="What they make here">Chips for data centres, embedded systems, gaming and PCs.</td></tr>
+<tr><th scope="row">MediaTek</th><td data-label="Based in">Taiwan</td><td data-label="What they make here">A fabless company: system-on-chip products for mobile devices, home entertainment, connectivity and IoT products.</td></tr>
+<tr><th scope="row">NVIDIA</th><td data-label="Based in">United States</td><td data-label="What they make here">Chips, systems and software for AI computing.</td></tr>
+<tr><th scope="row">Qualcomm</th><td data-label="Based in">United States</td><td data-label="What they make here">Processors, modems, RF systems and connectivity products.</td></tr>
+</tbody>
+</table>
+<p class="india"><b>India, as of September 2026:</b> 24 chip design projects have been approved for financial support under the Design Linked Incentive scheme, and by April 2026, 211 chips had been taped out by 75 institutions.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="foundry">
+<div class="wrap">
+<p class="stop">Link 4: Foundries</p>
+<h2>Foundries make chips for everyone else</h2>
+<p>A <b>foundry</b> is a chip factory that makes chips from other companies' drawings. It prints the patterns onto round silicon wafers with light, layer by layer, in super-clean rooms. <a href="/knowledge/how-chips-get-printed/">See how chips get printed</a>.</p>
+<p class="like"><b>It's like</b> a printing press that prints books for many different writers.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: who runs foundries, and India</summary>
+<p>A pure-play foundry makes only its customers' chips and sells none of its own. Each foundry gives designers a process design kit (PDK) for each manufacturing process, and a finished layout is tied to the process it was drawn for.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: foundries. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">GlobalFoundries</th><td data-label="Based in">United States</td><td data-label="What they make here">Chips for customers, at sites that include Malta, New York and Burlington, Vermont, plus Dresden and Singapore.</td></tr>
+<tr><th scope="row">Samsung Foundry</th><td data-label="Based in">South Korea</td><td data-label="What they make here">The foundry business of Samsung Electronics: chips for customers, on processes down to 2 nm, as of July 2026.</td></tr>
+<tr><th scope="row">SMIC</th><td data-label="Based in">China</td><td data-label="What they make here">Chips for customers on 8-inch and 12-inch wafers; headquartered in Shanghai.</td></tr>
+<tr><th scope="row">Tata Electronics</th><td data-label="Based in">India</td><td data-label="What they make here">Building India's first commercial chip fab, in Dholera, Gujarat, planned for 50,000 wafer starts a month, as of March 2025.</td></tr>
+<tr><th scope="row">TSMC</th><td data-label="Based in">Taiwan</td><td data-label="What they make here">Founded in 1987 as a pure-play foundry, making only its customers' chips.</td></tr>
+</tbody>
+</table>
+<p class="share" data-asof="2026-06">TrendForce estimated TSMC's share of the foundry market at about 72.5% in 2Q26. <a href="https://www.trendforce.com/presscenter/news/20260909-13225.html">TrendForce, press release on global foundry revenue in 2Q26, 9 September 2026</a></p>
+<p class="india"><b>India, as of September 2026:</b> Tata Electronics is setting up India's first commercial chip fab in Dholera, Gujarat, with fiscal support from the India Semiconductor Mission, and ASML agreed in May 2026 to support it. The government's Semi-Conductor Laboratory (SCL) in Mohali makes chips designed at Indian institutions.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="machines">
+<div class="wrap">
+<p class="stop">Link 5: Equipment and materials</p>
+<h2>Machines and materials flow into the factory</h2>
+<p>A foundry does not build its own machines. It buys them: machines that print with light, machines that carve tiny trenches, machines that lay down thin films and machines that check for mistakes.</p>
+<p>It also needs a steady flow of materials: very pure silicon wafers, light-sensitive goo, special gases and chemicals. <a href="/knowledge/sand-to-wafer/">See how sand becomes a wafer</a>.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: who makes the machines and materials, and India</summary>
+<p>Front-end equipment covers lithography, deposition, etch, cleaning, ion implantation, and inspection and metrology. Materials include silicon wafers, photoresists, photomasks and mask blanks, process gases, wet chemicals and polishing slurries.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: equipment and materials. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">ASML</th><td data-label="Based in">Netherlands</td><td data-label="What they make here">Lithography machines, both DUV and EUV, that print chip patterns.</td></tr>
+<tr><th scope="row">Lam Research</th><td data-label="Based in">United States</td><td data-label="What they make here">Equipment for deposition, etch, and strip and clean steps.</td></tr>
+<tr><th scope="row">Shin-Etsu Chemical</th><td data-label="Based in">Japan</td><td data-label="What they make here">Semiconductor silicon, photoresists and photomask blanks.</td></tr>
+<tr><th scope="row">Tokyo Electron</th><td data-label="Based in">Japan</td><td data-label="What they make here">Semiconductor production equipment, including plasma etch systems.</td></tr>
+</tbody>
+</table>
+<p class="india"><b>India, as of December 2026:</b> machines and materials is one of the six pillars of Semicon 2.0, which the Union Cabinet approved in July 2026; the India Semiconductor Mission issued guidelines for this pillar, together with the fab and packaging pillars, on 16 September 2026.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="packaging">
+<div class="wrap">
+<p class="stop">Link 6: Packaging and test</p>
+<h2>Then every chip gets a coat and a check-up</h2>
+<p>A finished wafer holds many chips. It is cut into single chips, and each one goes into a protective <b>package</b> with tiny metal contacts, so it can connect to a circuit board. Then every chip is tested, and only the ones that pass move on.</p>
+<p class="like"><b>It's like</b> putting a new phone in a sturdy case and checking it switches on before it goes to the shop.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: who packages and tests chips, and India</summary>
+<p>Back-end steps include wafer probe test, dicing, die attach, wire bonding or flip-chip bumping, moulding and final test. Advanced packaging places several dies (chiplets) in one package. ATMP stands for assembly, testing, marking and packaging; an OSAT (outsourced semiconductor assembly and test) does this work for other companies.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: packaging and test. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">Amkor Technology</th><td data-label="Based in">United States</td><td data-label="What they make here">Semiconductor packaging and test services.</td></tr>
+<tr><th scope="row">JCET</th><td data-label="Based in">China</td><td data-label="What they make here">Wafer-level, flip-chip and wire-bond packaging, and test.</td></tr>
+<tr><th scope="row">Tata Electronics</th><td data-label="Based in">India</td><td data-label="What they make here">Packaging on traditional, advanced and wafer platforms.</td></tr>
+</tbody>
+</table>
+<p class="india"><b>India, as of November 2026:</b> in a post dated 3 November 2026 on its home page, the India Semiconductor Mission lists five Semicon 1.0 projects that have commenced commercial production: Micron, Kaynes Semicon, CG Semi, CDIL Semiconductors and Suchi Semicon. A PIB backgrounder had counted three facilities in commercial production, as of September 2026. Micron's ATMP plant and the Kaynes Semicon and CG Semi OSAT plants are in Sanand, Gujarat; Suchi Semicon's OSAT plant is in Surat, Gujarat. In all, 12 projects had been approved under the Mission as of May 2026.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="devices">
+<div class="wrap">
+<p class="stop">Link 7: Devices</p>
+<h2>Last stop: the things you use</h2>
+<p>Packaged chips are soldered onto circuit boards inside phones, laptops, cars, TVs and washing machines. Device makers plan the gadget, and often hire factories to put it together.</p>
+<p class="wow"><b>Wow:</b> one phone holds many chips: a main brain, plus chips for memory, radio, power and the camera.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: who makes the devices, and India</summary>
+<p>Device makers (OEMs) define and sell the product; many contract the assembly to electronics manufacturing services (EMS) companies, which build devices for several brands.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: devices. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">Apple</th><td data-label="Based in">United States</td><td data-label="What they make here">iPhone, iPad, Mac, Apple Watch, Vision and AirPods.</td></tr>
+<tr><th scope="row">Dixon Technologies</th><td data-label="Based in">India</td><td data-label="What they make here">An EMS company: phones, telecom equipment, displays, home appliances, hearables, lighting and computing devices.</td></tr>
+<tr><th scope="row">Samsung Electronics</th><td data-label="Based in">South Korea</td><td data-label="What they make here">Galaxy phones, TVs and displays, and memory chips.</td></tr>
+</tbody>
+</table>
+<p class="india"><b>India, as of September 2026:</b> India makes 99.2 percent of the mobile phones it uses, and it has turned from a net importer of mobile phones into a net exporter.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="quiz">
+<div class="wrap">
+<h2>Quick quiz</h2>
+<div class="quiz">
+<details><summary>Why do chip designers need special software?</summary><p>A chip has billions of tiny switches, far too many to draw by hand. The software helps draw the chip and checks it for mistakes.</p></details>
+<details><summary>What is a foundry?</summary><p>A chip factory that makes chips from other companies' drawings. Companies that send their drawings there and own no factory are called fabless.</p></details>
+<details><summary>What happens to a chip after the wafer is printed?</summary><p>The wafer is cut into single chips. Each chip gets a protective package and is tested before it goes into a device.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band sources" id="sources">
+<div class="wrap">
+<h2>Sources and dates</h2>
+<ol>
+<li><a href="https://www.trendforce.com/presscenter/news/20260909-13225.html">Press release on global foundry revenue in 2Q26, as SMIC narrows market share gap with Samsung</a>, TrendForce, 9 September 2026. Read on 6 December 2026.</li>
+<li><a href="https://www.ism.gov.in/">India Semiconductor Mission (home page)</a>, India Semiconductor Mission, MeitY, last updated 2 December 2026. Read on 6 December 2026.</li>
+<li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2310311">SEMICON India 2026 and the Making of a Chip Powerhouse</a>, Press Information Bureau, 15 September 2026. Read on 6 December 2026.</li>
+<li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2150464">23 Chip-Design Projects Sanctioned for Financial Support under Design Linked Incentive (DLI) Scheme</a>, Press Information Bureau, 30 July 2025. Read on 6 December 2026.</li>
+<li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2108602">India Semiconductor Mission, Tata Electronics, and Tata Semiconductor Manufacturing Sign Fiscal Support Agreement for Semiconductor Fab</a>, Press Information Bureau, 5 March 2025. Read on 6 December 2026.</li>
+<li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2261878">Prime Minister witnesses signing of agreement between ASML and Tata Electronics for Semiconductor manufacturing</a>, Press Information Bureau, 16 May 2026. Read on 6 December 2026.</li>
+<li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2258119">Cabinet approves two more semiconductor manufacturing units</a>, Press Information Bureau, 5 May 2026. Read on 6 December 2026.</li>
+<li><a href="https://www.arm.com/company">About Arm</a>, Arm, undated. Read on 6 December 2026.</li>
+<li><a href="https://investor.cadence.com/news/news-details/2026/Cadence-Reports-Fourth-Quarter-and-Fiscal-Year-2025-Financial-Results/default.aspx">Cadence Reports Fourth Quarter and Fiscal Year 2025 Financial Results</a>, Cadence, 17 February 2026. Read on 6 December 2026.</li>
+<li><a href="https://www.siemens.com/en-us/company/electronic-design-automation/">EDA software, hardware and tools</a> and <a href="https://www.siemens.com/en-us/company/global-locations/germany/munich-corporate-headquarters/">Munich Corporate Headquarters</a>, Siemens, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.synopsys.com/company.html">About Us</a> and <a href="https://www.synopsys.com/company/contact-synopsys/office-locations.html">Office Locations</a>, Synopsys, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.amd.com/en/corporate.html">About AMD</a>, AMD, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.mediatek.com/company/discover">About MediaTek</a> and <a href="https://www.mediatek.com/press-room/mediatek-successfully-develops-first-chip-using-tsmcs-3nm-process-set-for-volume-production-in-2024">press release datelined Hsinchu, Taiwan</a>, MediaTek, 7 September 2023. Read on 6 December 2026.</li>
+<li><a href="https://www.nvidia.com/en-us/about-nvidia/">About Us</a> and <a href="https://www.nvidia.com/en-us/contact/">Contact Us</a>, NVIDIA, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.qualcomm.com/company/about">Our Company</a> and <a href="https://www.qualcomm.com/news/releases/2026/10/qualcomm-schedules-fourth-quarter-and-fiscal-2026-earnings-relea">press release datelined San Diego</a>, Qualcomm, 22 October 2026. Read on 6 December 2026.</li>
+<li><a href="https://gf.com/about-us/">About GF</a>, GlobalFoundries, undated, and <a href="https://www.sec.gov/Archives/edgar/data/1709048/000170904826000022/gfs-20251231.htm">Form 20-F for the year ended 31 December 2025</a> (cover page: principal executive offices, Malta, New York), GlobalFoundries, 2026. Read on 6 December 2026.</li>
+<li><a href="https://semiconductor.samsung.com/foundry/">Foundry Overview</a> and <a href="https://news.samsung.com/global/samsung-electronics-announces-second-quarter-2026-results">Samsung Electronics Announces Second Quarter 2026 Results</a>, Samsung Electronics, 30 July 2026. Read on 6 December 2026.</li>
+<li><a href="https://www.smics.com/en/site/about_summary">About SMIC</a>, SMIC, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.tataelectronics.com/">Tata Electronics (home page)</a>, Tata Electronics, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.tsmc.com/english/aboutTSMC/company_profile">Company Info</a>, TSMC, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.asml.com/en/company/about-asml">About ASML</a>, ASML, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.lamresearch.com/company/">Company</a> and <a href="https://www.lamresearch.com/company/locations/">Locations</a>, Lam Research, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.shinetsu.co.jp/en/company/profile/">Company Profile</a>, Shin-Etsu Chemical, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.tel.com/about/">About TEL</a>, <a href="https://www.tel.com/about/summary/index.html">Company Info</a> and <a href="https://www.tel.com/news/ir/2025/20250206_002.html">Announcement of New Production Building Construction in Miyagi</a>, Tokyo Electron, 6 February 2025. Read on 6 December 2026.</li>
+<li><a href="https://amkor.com/">Semiconductor Packaging and Test Services</a> and <a href="https://amkor.com/contact-us/">Contact Us</a>, Amkor Technology, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.jcetglobal.com/en/site/worldwide-locations">Worldwide Locations</a>, JCET Group, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.apple.com/">Apple (home page)</a> and <a href="https://www.apple.com/contact/">Contact</a>, Apple, undated. Read on 6 December 2026.</li>
+<li><a href="https://www.dixoninfo.com/">Electronics Manufacturing Services</a> and <a href="https://www.dixoninfo.com/get-in-touch">Get In Touch</a>, Dixon Technologies, undated. Read on 6 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 6 December 2026. Facts change; each figure says when it was true.</p>
+<p class="names">Company names belong to their owners. IP Nirmaan is not affiliated with any company named here, and naming one is not an endorsement.</p>
+</div>
+</section>
+
+<nav class="band next" aria-label="Keep reading">
+<div class="wrap">
+<a href="/knowledge/">Pick the next topic →</a>
+<a href="/knowledge/who-makes-what/">Back to Who makes what</a>
+</div>
+</nav>
+</main>
+
+<footer class="band foot">
+<div class="wrap">
+<nav class="topics" aria-label="Knowledge topics"><a href="/knowledge/making-chips/">Making chips</a><a href="/knowledge/chip-ip/">Chip IP</a><a href="/knowledge/designing-chips/">Chip design</a><a href="/knowledge/who-makes-what/">Who makes what</a></nav>
+<a href="https://www.nirmaan.online/privacy.html">Privacy</a>
+<a href="https://www.nirmaan.online/terms.html">Terms</a>
+<span>© 2026 Nirmaan</span>
+</div>
+</footer>
+
+<script src="/knowledge/chip-business-map/river.js" defer></script>
+</body>
+</html>
