@@ -14,11 +14,11 @@ Three files, self-hosted fonts and icons; no build step, no dependencies, no tra
 **Vendored source commit:** `nirmaansoftware/Nirmaan` `bac3965b2d98388df7cb29a34e95992c86140ec0` (`website/src/static/`). `tests/test_landing_site.py` pins each copy's SHA-256 to that commit, so a change of even one byte fails CI. To sync: change Nirmaan first, copy the three files unchanged from the new commit, then update this line and the pins together.
 | `styles.css` | Only IP Nirmaan's own components: the plan terminal, the assurance ladder, the machine inside the scene, the organization numbers, the constitution articles, the VeriTriage graph and the status columns. It uses nirmaan.css's tokens and type, never its own. |
 | `motion.js` | Plays those components (terminal, ladder, counters, graph). It only animates toward what the HTML already says. |
-| `assets/fonts/`, `assets/motion/` | The self-hosted fonts (with their OFL licenses) and the page-transition masks, at the same paths as on nirmaan.online. `baloo2.woff2` and `nunito.woff2` (latin subset) are the knowledge explainers' own type. |
+| `assets/fonts/`, `assets/motion/` | The self-hosted fonts (with their OFL licenses) and the page-transition masks, at the same paths as on nirmaan.online. `baloo2.woff2` and `nunito.woff2` (latin subset) are the former explainer type, still used by parts 1 to 3 until they move into the site's shell. |
 | `knowledge/index.html` | The knowledge overview: the topic tab bar (`.ktabs`, in `styles.css`) and one `product-card` per topic hub, on the same shell as `404.html` (nirmaan.online's nav, menu, page head, footer and dock). |
 | `knowledge/<hub>/index.html` | One page per topic tab (Making chips, Chip IP, ...): the same shell and tab bar, one `product-card` per explainer. |
-| `knowledge/<slug>/` | One illustrated explainer each: `index.html` plus its script, in their own look (Baloo 2 and Nunito, from `knowledge/explainer-fonts.css`), not the shared components. |
-| `knowledge/explainer.css` | The explainers' shared look: tokens, base rules scoped to `body.explainer`, the Go deeper, Who makes it, sources and footer components, and the navigation components that `scripts/knowledge_nav.py` writes. IP-only; never a copy of a nirmaan.css component. |
+| `knowledge/<slug>/` | One illustrated explainer each: `index.html` plus its script, on the same shell as the overview (nirmaan.online's nav, menu and footer, copied in by `scripts/knowledge_nav.py`) and the site's fonts and colours. Each page keeps its pictures' own inline `<style>`. Parts 1 to 3 of Making chips keep their former look (`knowledge/explainer-legacy.css`, Baloo 2 and Nunito) until the next pull request moves them too. |
+| `knowledge/explainer.css` | What sits inside an explainer's `<main>`, in the site's `pages` layer: the pictures' colour names mapped onto nirmaan.css tokens, the content base (headings, hero, panels, buttons, asides, quiz), the Go deeper, Who makes it and sources components, and the jump list and pager band. IP-only; never a copy of a nirmaan.css component. |
 
 ## Knowledge section
 
@@ -48,12 +48,14 @@ currency amounts. Each page's claims and sources are listed in
 `docs/knowledge-factcheck/`.
 
 To add an explainer: put it in `knowledge/<slug>/index.html` with its script
-beside it (start from an existing new-style page: `<body class="explainer ...">`
-and `explainer.css`), add its card to its hub, a URL to `sitemap.xml`, and a
+beside it (start from an existing page: its head loads `nirmaan.css`, `styles.css`,
+`explainer.css` and `site.js`, its body is `<body class="page page--knowledge explainer" id="top">`,
+and `<main id="main" tabindex="-1">` holds the hero, the stops and the sources), add its card to its hub, a URL to `sitemap.xml`, and a
 fact-check file. Then add it to `PATH` in `scripts/knowledge_nav.py` and run
 `python3 scripts/knowledge_nav.py`: it writes the navigation into every knowledge
-page (the skip link and topic tabs at the top of each explainer, the "Jump to a
-stop" list under its hero, the Previous and Next pager at the end of every
+page (the site's skip link, header, menu and footer, copied from the overview, and
+the topic tabs under the header of every knowledge page; each explainer's
+breadcrumb, and the "Jump to a stop" list under its hero, the Previous and Next pager at the end of every
 explainer, hub and the overview, the prefetch of the next page, and the folded
 Sources count). To add a topic: a hub page from an existing one, its tab in the
 tab bar of every hub and the overview (the same markup everywhere), its card on
@@ -175,6 +177,23 @@ is added, so items 1 to 9, 11, 15 and 17 to 20 are unchanged. What was and was n
   explainer's HTML plus script at most 45,000 bytes.
 - **13, 14 Contrast and mobile:** not measured: looked at by eye at 390 px and 1280 px, light and
   dark, in a local browser, with no recorded run committed. The pager and tabs reuse the page's ink and paper colours.
+
+Explainers in the site's shell, 2026-12-06 (the five explainers outside Making chips: What is inside a
+chip?, What is chip IP?, From idea to the factory, Checking a chip and The chip business map now carry
+nirmaan.online's header, menu and footer, its fonts and colours; the topic tabs sit under the header
+on every knowledge page; Making chips' three parts follow in the next pull request). No page added, no form, cookie, key or
+third-party load. What was and was not checked:
+
+- **1, 2 Privacy and terms; 20 CTA:** each moved explainer now has the site footer (Privacy, Terms) and
+  the header's "Talk to us"; a test checks the header, menu and footer match the overview byte for byte.
+- **6, 9 Meta and sitemap:** unchanged.
+- **10 Alt text:** no `<img>` added; the pictures are unchanged.
+- **11, 12 Size and speed:** speed not measured. Each moved page adds about 10 KB of shared header,
+  menu and footer markup and loads the site's stylesheets, fonts and `site.js`, which the rest of the
+  site already loads; the page budget test counts a page's own HTML and script without that shell.
+- **13, 14 Contrast and mobile:** not measured: looked at by eye at 390 px and 1280 px, light and dark,
+  in a local browser, with no recorded run committed. Text uses the site's own ink and paper tokens.
+- **16 Links:** the header, menu and footer links are the overview's; live links not yet checked.
 
 How chips work, added 2026-12-06 (the hub `/knowledge/how-chips-work/` and the explainer
 `/knowledge/inside-a-chip/` with `switches.js`). No forms, cookies, keys or third-party loads, so

@@ -1,127 +1,139 @@
-/* The knowledge explainers' shared look.
-   1. Tokens on :root, the same values parts 1 to 3 carry inline; one hero tint per tab.
-   2. Base rules, scoped to body.explainer, so parts 1 to 3 (which keep their own inline CSS) are untouched.
-   3. Components, unscoped: Go deeper, Who makes it tables, sources, next band, and the navigation
-      that scripts/knowledge_nav.py writes (skip link, topic tabs, jump list, pager, folded sources).
-   Page pictures keep their own inline <style>. Nirmaan's own components never come here. */
+/* The knowledge explainers, inside the site's own shell.
+   The page around an explainer (header, menu, topic tabs, footer, fonts, colours, buttons in the
+   shell) is nirmaan.css and styles.css. This file only styles what sits inside an explainer's <main>,
+   on the site's tokens and type, and maps the colour names the pictures use onto those tokens.
+   It sits in the site's pages layer, and every base rule has zero specificity (:where), so site
+   components used inside <main> (the crumbs, the eyebrow, the .kpager cards) keep their own look.
+   Page pictures keep their own inline <style>. */
+@layer pages {
 
-/* 1. Tokens */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14131c);--ink:light-dark(#1d1a2b,#f3f0e8);--soft:light-dark(#57526a,#b9b4c8);--hero:light-dark(#ffd24a,#2a2412);--tint:light-dark(#fff4cc,#232031);--card:light-dark(#ffffff,#1b1a26);--cob:#2f5bea;--hot:#ff5a1f;--line:light-dark(#ece6d2,#2f2b3d);--link:light-dark(#2347c4,#9fb6ff)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-.explainer.t-work{--hero:color-mix(in srgb,#1aa37a 16%,var(--bg))}
-.explainer.t-making{--hero:light-dark(#ffd24a,#2a2412)}
-.explainer.t-ip{--hero:color-mix(in srgb,var(--cob) 16%,var(--bg))}
-.explainer.t-design{--hero:color-mix(in srgb,var(--hot) 16%,var(--bg))}
-.explainer.t-business{--hero:color-mix(in srgb,var(--ink) 7%,var(--bg))}
+  /* 1. The colour names the pictures use, on the site's tokens */
+  .explainer {
+    --bg: var(--paper); --card: var(--paper); --tint: var(--paper-2); --hero: var(--paper-2);
+    --soft: var(--ink-2); --link: var(--blue);
+    --cob: #2E43F5;   /* the site's blue, kept in dark mode too: white text sits on it in the pictures */
+    --hot: #ff5a1f;   /* the pictures' warm accent */
+  }
 
-/* 2. Base, scoped */
-.explainer,.explainer *{box-sizing:border-box;min-width:0}
-html:has(body.explainer){scroll-behavior:smooth}
-body.explainer{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
-.explainer .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.explainer .wrap{max-width:1240px;margin:0 auto}
-.explainer h1,.explainer h2,.explainer h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
-.explainer h1{font-size:clamp(36px,5.4vw,56px);font-weight:800;max-width:18ch}
-.explainer h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:10px}
-.explainer h3{font-size:22px;font-weight:700;margin-bottom:6px}
-.explainer p{margin:0 0 12px;max-width:66ch}
-.explainer a{color:var(--link)}
-.explainer a:focus-visible,.explainer button:focus-visible,.explainer input:focus-visible,.explainer summary:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:6px}
-.explainer .hero{background:var(--hero)}
-.explainer .crumbs{font-size:15px;font-weight:700;margin:0 0 clamp(14px,2vw,22px)}
-.explainer .crumbs a{color:inherit}
-.explainer .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(18px,3vw,30px)}
-.explainer .lead{font-size:19px;max-width:46ch;margin:0}
-.explainer .panel{background:var(--card);border-radius:20px;padding:clamp(14px,2vw,22px);display:flex;flex-direction:column}
-.explainer .panel h3{font-size:20px}
-.explainer .cap{font-size:15px;color:var(--soft);margin:6px 0 0}
-.explainer .fig{position:relative}
-.explainer .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.explainer .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
-.explainer button{font:800 16px Nunito,sans-serif;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:12px;min-height:44px;padding:0 18px;cursor:pointer}
-.explainer button.go{background:var(--ink);color:var(--bg)}
-.explainer button:disabled{opacity:.35;cursor:default}
-.explainer button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.explainer input[type=range]{width:100%;max-width:420px;height:44px;accent-color:var(--cob)}
-.explainer .count{font-weight:800;font-variant-numeric:tabular-nums}
-.explainer .like,.explainer .wow{padding:10px 14px;border-radius:12px;font-size:16px}
-.explainer .like{background:var(--tint)}
-.explainer .wow{background:color-mix(in srgb,var(--cob) 12%,var(--bg))}
-.explainer .like b{color:light-dark(#b8400f,#ff9a6b)}
-.explainer .wow b{color:var(--link)}
-.explainer .alt{background:var(--tint)}
-.explainer .alt .like{background:var(--bg)}
-.explainer .quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
-.explainer .quiz details{background:var(--tint);border-radius:14px;padding:14px 16px}
-.explainer .quiz summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
-.explainer .quiz details p{margin:8px 0 0}
-.explainer .note{font-size:14px;color:var(--soft);margin-top:22px}
-.explainer .foot{border-top:2px solid var(--line);font-size:14px;color:var(--soft)}
-.explainer .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}
-.explainer .foot a{color:inherit}
-@media(max-width:900px){.explainer .quiz{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html:has(body.explainer){scroll-behavior:auto}}
+  /* 2. Content base, inside <main> only */
+  :where(.explainer main) * { min-width: 0; }
+  :where(.explainer main) .band { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem); }
+  :where(.explainer main) .band + .band { border-top: 1px solid var(--line); }
+  :where(.explainer main) .alt { background: var(--paper-2); }
+  :where(.explainer main) :is(h1, h2, h3) {
+    font-family: var(--display); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;
+    text-wrap: balance; margin: 0;
+  }
+  :where(.explainer main) h1 { font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.25rem); max-width: 18ch; }
+  :where(.explainer main) h2 { font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem); margin-bottom: var(--s2); }
+  :where(.explainer main) h3 { font-size: var(--fs-h3); font-weight: 750; margin-bottom: var(--s1); }
+  :where(.explainer main) p { margin: 0 0 var(--s2); max-width: 66ch; }
+  :where(.explainer main) a { color: var(--link); text-underline-offset: 0.18em; }
+  :where(.explainer main) :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
-/* 3. Components, unscoped (parts 1 to 3 use these too) */
-details.deeper{background:var(--tint);border-left:4px solid var(--cob);border-radius:14px;padding:14px 16px;margin-top:16px;max-width:900px;font:16px/1.55 Nunito,system-ui,sans-serif}
-.alt details.deeper{background:var(--bg)}
-details.deeper>summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:800}
-details.deeper>summary:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:6px}
-details.deeper p{margin:10px 0 0;max-width:72ch}
-details.deeper .cap{color:var(--soft);font-size:14px}
-.deeper__tag{display:inline-block;font:800 13px/1.6 Nunito,system-ui,sans-serif;background:var(--cob);color:#fff;border-radius:999px;padding:2px 10px;margin-right:8px}
-.deeper .facts{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px 16px;margin:12px 0 0}
-.deeper .facts dt{font-weight:800}
-.deeper .facts dd{margin:0}
-table.who{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
-table.who caption{text-align:left;font-weight:800;padding-bottom:6px;caption-side:top}
-table.who th,table.who td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-table.who thead th{font-size:14px;color:var(--soft)}
-.share{font-size:14px;color:var(--soft);margin-top:8px}
-@media(max-width:600px){
-  table.who thead{display:none}
-  table.who,table.who caption,table.who tbody,table.who tr,table.who th,table.who td{display:block;width:100%}
-  table.who tr{padding:8px 0;border-bottom:1px solid var(--line)}
-  table.who th,table.who td{border:0;padding:2px 0}
-  table.who td::before{content:attr(data-label) ": ";font-weight:800;color:var(--soft)}
+  /* The hero: the site's page head (grid paper, crumbs, eyebrow), with the page's picture in it */
+  :where(.explainer main) .hero {
+    position: relative; overflow: visible; border-bottom: 1px solid var(--line);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+  }
+  :where(.explainer main) .hero .crumbs { margin-bottom: var(--s2); flex-basis: 100%; }
+  :where(.explainer main) .crumbs a { color: inherit; }
+  :where(.explainer main) .crumbs a:hover { color: var(--ink); }
+  :where(.explainer main) .hero .eyebrow { margin: 0 0 var(--s3); flex-basis: 100%; max-width: none; }
+  :where(.explainer main) .top {
+    display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
+    gap: var(--s2) var(--s5); margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+  :where(.explainer main) .lead { font-size: var(--fs-lede); line-height: 1.5; color: var(--ink-2); max-width: 46ch; margin: 0; }
+
+  /* Pictures, panels and controls */
+  :where(.explainer main) .panel {
+    background: var(--paper); border: 1px solid var(--line-2); padding: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+    display: flex; flex-direction: column;
+  }
+  :where(.explainer main) .panel h3 { font-size: 1.25rem; }
+  :where(.explainer main) .cap { font-size: var(--fs-small); color: var(--ink-2); margin: var(--s1) 0 0; }
+  :where(.explainer main) .fig { position: relative; }
+  :where(.explainer main) .fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  :where(.explainer main) .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin-top: 0.75rem; }
+  :where(.explainer main) button {
+    font: 600 0.975rem/1.2 var(--body); letter-spacing: -0.005em;
+    border: 1px solid var(--ink); background: var(--paper); color: var(--ink);
+    min-height: 2.75rem; padding: 0 1.1rem; cursor: pointer;
+    transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+  }
+  :where(.explainer main) button:hover { background: var(--paper-2); }
+  :where(.explainer main) :is(button.go, button[aria-pressed=true]) { background: var(--ink); color: var(--paper); }
+  :where(.explainer main) button.go:hover { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
+  :where(.explainer main) button:disabled { opacity: 0.4; cursor: default; }
+  :where(.explainer main) input[type=range] { width: 100%; max-width: 420px; height: 44px; accent-color: var(--blue); }
+  :where(.explainer main) .count { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* Asides and the quiz */
+  :where(.explainer main) :is(.like, .wow) { padding: 0.75rem 1rem; font-size: 1rem; border-left: 3px solid; }
+  :where(.explainer main) .like { background: var(--paper-2); border-color: var(--hot); }
+  :where(.explainer main) .alt .like { background: var(--paper); }
+  :where(.explainer main) .wow { background: var(--blue-wash); border-color: var(--blue); }
+  :where(.explainer main) .like b { color: light-dark(#b8400f, #ff9a6b); }
+  :where(.explainer main) .wow b { color: var(--blue); }
+  :where(.explainer main) .quiz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s3); }
+  :where(.explainer main) .quiz details { background: var(--paper-2); border: 1px solid var(--line-2); padding: 0.9rem 1rem; }
+  :where(.explainer main) .alt .quiz details { background: var(--paper); }
+  :where(.explainer main) .quiz summary { cursor: pointer; font-family: var(--display); font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+  :where(.explainer main) .quiz details p { margin: var(--s1) 0 0; }
+  :where(.explainer main) .note { font-size: var(--fs-small); color: var(--ink-3); margin-top: var(--s3); }
+  @media (max-width: 900px) { :where(.explainer main) .quiz { grid-template-columns: minmax(0, 1fr); } }
+
+  /* 3. Components (Go deeper, Who makes it, sources, part 1's printing band) */
+  details.deeper {
+    background: var(--paper-2); border: 1px solid var(--line-2); border-left: 3px solid var(--blue);
+    padding: 0.9rem 1rem; margin-top: var(--s2); max-width: 900px; font-size: 1rem; line-height: 1.55;
+  }
+  .alt details.deeper { background: var(--paper); }
+  details.deeper > summary { cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-weight: 600; }
+  details.deeper p { margin: 0.6rem 0 0; max-width: 72ch; }
+  details.deeper .cap { color: var(--ink-2); font-size: 0.875rem; }
+  .deeper__tag {
+    display: inline-block; font-family: var(--mono); font-size: var(--fs-mono); letter-spacing: 0.12em;
+    text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 0.15rem 0.5rem; margin-right: 0.5rem;
+  }
+  .deeper .kfacts { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 0.4rem 1rem; margin: 0.75rem 0 0; }
+  .deeper .kfacts dt { font-weight: 600; }
+  .deeper .kfacts dd { margin: 0; }
+  table.who { width: 100%; border-collapse: collapse; font-size: 0.9375rem; margin-top: 0.9rem; }
+  table.who caption { text-align: left; font-weight: 600; padding-bottom: 0.4rem; caption-side: top; }
+  table.who th, table.who td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: top; }
+  table.who thead th { font-family: var(--mono); font-size: var(--fs-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+  .share { font-size: var(--fs-small); color: var(--ink-3); margin-top: var(--s1); }
+  @media (max-width: 600px) {
+    table.who thead { display: none; }
+    table.who, table.who caption, table.who tbody, table.who tr, table.who th, table.who td { display: block; width: 100%; }
+    table.who tr { padding: 0.5rem 0; border-bottom: 1px solid var(--line-2); }
+    table.who th, table.who td { border: 0; padding: 2px 0; }
+    table.who td::before { content: attr(data-label) ": "; font-weight: 600; color: var(--ink-3); }
+  }
+  .sources ol { font-size: var(--fs-small); padding-left: 1.2em; max-width: 900px; }
+  .sources li { margin-bottom: 0.4rem; overflow-wrap: anywhere; }
+  :is(.checked, .names) { font-size: 0.875rem; color: var(--ink-3); }
+  .band.next { background: var(--cob); color: #fff; }
+  .band.next .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s5); }
+
+  /* 4. Navigation inside <main>, written by scripts/knowledge_nav.py (the tab row is styles.css) */
+  nav.jump { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .jump summary {
+    cursor: pointer; min-height: 3rem; display: flex; align-items: center; gap: 0.5rem;
+    font-family: var(--mono); font-size: var(--fs-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2);
+  }
+  .jump ol { columns: 2 320px; column-gap: 2.5rem; margin: 0.25rem 0 0.75rem; padding-left: 1.4em; }
+  .jump li { break-inside: avoid; padding: 2px 0; }
+  nav.jump a { color: var(--ink); display: inline-block; padding: 0.35rem 0; text-underline-offset: 0.18em; }
+  nav.jump a:hover { color: var(--blue); }
+  nav.pager { background: var(--paper-2); border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem); }
+  .pager__where { margin: 0 0 var(--s2); font-family: var(--mono); font-size: var(--fs-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+  nav.pager .kpager { margin-top: 0; }
+  details.srcs > summary { cursor: pointer; min-height: 44px; display: list-item; list-style: disclosure-closed outside; margin-left: 1.1em; }
+  details.srcs[open] > summary { list-style-type: disclosure-open; margin-bottom: 0.75rem; }
+  details.srcs > summary h2 { display: inline; margin: 0; }
+  .srcs__count { color: var(--ink-3); font-weight: 600; margin-left: 0.35em; }
 }
-.sources ol{font-size:15px;padding-left:1.2em;max-width:900px}
-.sources li{margin-bottom:6px;overflow-wrap:anywhere}
-.checked,.names{font-size:14px;color:var(--soft)}
-.band.next{background:var(--cob);color:#fff}
-.band.next .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
-
-/* 4. Navigation, written by scripts/knowledge_nav.py */
-.skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--ink);color:var(--bg);font:800 16px Nunito,system-ui,sans-serif;padding:10px 16px;border-radius:12px;text-decoration:none}
-.skip:focus{top:12px}
-nav.ktabs{background:var(--bg);border-bottom:2px solid var(--line);padding:8px max(5vw,16px)}
-.ktabs__list{display:flex;flex-wrap:wrap;gap:6px;max-width:1240px;margin:0 auto;padding:0;list-style:none}
-nav.ktabs a.ktabs__link{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:999px;color:var(--ink);font:800 15px Nunito,system-ui,sans-serif;text-decoration:none}
-nav.ktabs a.ktabs__link:hover{border-color:var(--ink)}
-nav.ktabs a.ktabs__link[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.ktabs__link:focus-visible,.jump a:focus-visible,.jump summary:focus-visible,.pager__link:focus-visible,.srcs>summary:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
-nav.jump{background:var(--bg);border-bottom:2px solid var(--line);padding:6px max(5vw,16px);font:16px/1.5 Nunito,system-ui,sans-serif}
-.jump details{max-width:1240px;margin:0 auto}
-.jump summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:800;color:var(--ink)}
-.jump ol{columns:2 320px;column-gap:40px;margin:4px 0 12px;padding-left:1.4em}
-.jump li{break-inside:avoid;padding:2px 0}
-nav.jump a{color:var(--link);display:inline-block;padding:6px 0}
-main section[id]{scroll-margin-top:12px}
-nav.pager{background:var(--tint);padding:clamp(28px,4vw,56px) max(5vw,16px);font:16px/1.45 Nunito,system-ui,sans-serif;color:var(--ink)}
-.pager__wrap{max-width:1240px;margin:0 auto}
-.pager__where{margin:0 0 12px;font-weight:800;color:var(--soft)}
-.pager__links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-nav.pager a.pager__link{display:grid;align-content:start;gap:4px;min-height:96px;padding:16px 20px;border:2px solid var(--ink);border-radius:18px;background:var(--bg);color:var(--ink);text-decoration:none}
-nav.pager a.pager__next{background:var(--ink);color:var(--bg);text-align:right}
-nav.pager a.pager__link:hover{border-color:var(--cob)}
-.pager__dir{font-weight:800;font-size:14px;letter-spacing:.02em}
-.pager__name{font:800 clamp(22px,2.6vw,28px)/1.1 "Baloo 2",Nunito,sans-serif}
-.pager__teaser{font-size:15px}
-@media(max-width:700px){.pager__links{grid-template-columns:minmax(0,1fr)}nav.pager a.pager__next{text-align:left}}
-details.srcs>summary{cursor:pointer;min-height:44px;display:list-item;list-style:disclosure-closed outside;margin-left:1.1em;padding:0;background:none}
-details.srcs[open]>summary{list-style-type:disclosure-open}
-details.srcs>summary h2{display:inline;margin:0}
-.srcs__count{color:var(--soft);font-weight:800;margin-left:.35em}
-details.srcs[open]>summary{margin-bottom:12px}
-
