@@ -1,5 +1,0 @@
-/* The knowledge explainers' own type: Baloo 2 and Nunito, self-hosted (latin
-   subset, SIL Open Font License, see assets/fonts/OFL-*.txt) so the pages load
-   nothing from a third party. */
-@font-face{font-family:"Baloo 2";font-style:normal;font-weight:700 800;font-display:swap;src:url(/assets/fonts/baloo2.woff2) format("woff2")}
-@font-face{font-family:Nunito;font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/nunito.woff2) format("woff2")}

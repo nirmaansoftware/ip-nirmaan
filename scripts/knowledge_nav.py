@@ -108,40 +108,23 @@ def crumbs(i: int) -> str:
             f'<p class="eyebrow">{html.escape(LABEL[topic])} · Part {i + 1} of {len(PATH)} in Knowledge</p>')
 
 
-def legacy(page: str) -> bool:
-    """Parts 1 to 3 keep their former look until they move into the site's shell (next pull request)."""
-    return "/nirmaan.css" not in page
-
-
-def legacy_top(topic: str) -> str:
-    items = ['<li><a class="ktabs__link" href="/knowledge/">Overview</a></li>']
-    for slug, label, _ in TOPICS:
-        cur = ' aria-current="true"' if slug == topic else ""
-        items.append(f'<li><a class="ktabs__link" href="{url(slug)}"{cur}>{label}</a></li>')
-    return ('<a class="skip" href="#main">Skip to the story</a>\n'
-            '<nav class="ktabs" aria-label="Knowledge topics"><ul class="ktabs__list" role="list">'
-            + "".join(items) + "</ul></nav>")
-
-
-def explainer_pager(i: int, old: bool = False) -> str:
+def explainer_pager(i: int) -> str:
     slug, topic, _, _ = PATH[i]
-    cls = "pager" if old else "kpager"
     prev, nxt = neighbours(i)
     links = []
     if prev:
         label = "Previous" if prev[1] == topic else f"Previous topic: {LABEL[prev[1]]}"
-        links.append(pager_link("prev", url(prev[0]), label, prev[2], prev[3], cls))
+        links.append(pager_link("prev", url(prev[0]), label, prev[2], prev[3], "kpager"))
     else:
-        links.append(pager_link("prev", *OVERVIEW[:1], "Back to the start", OVERVIEW[1], OVERVIEW[2], cls))
+        links.append(pager_link("prev", *OVERVIEW[:1], "Back to the start", OVERVIEW[1], OVERVIEW[2], "kpager"))
     if nxt:
         label = "Next" if nxt[1] == topic else f"Next topic: {LABEL[nxt[1]]}"
-        links.append(pager_link("next", url(nxt[0]), label, nxt[2], nxt[3], cls))
+        links.append(pager_link("next", url(nxt[0]), label, nxt[2], nxt[3], "kpager"))
     else:
-        links.append(pager_link("next", OVERVIEW[0], "You read every part", "All topics", OVERVIEW[2], cls))
-    wrap, grid = ("pager__wrap", "pager__links") if old else ("wrap", "kpager")
-    return (f'<nav class="pager" aria-label="Previous and next part">\n<div class="{wrap}">\n'
+        links.append(pager_link("next", OVERVIEW[0], "You read every part", "All topics", OVERVIEW[2], "kpager"))
+    return (f'<nav class="pager" aria-label="Previous and next part">\n<div class="wrap">\n'
             f'<p class="pager__where">Part {i + 1} of {len(PATH)} in Knowledge · {html.escape(LABEL[topic])}</p>\n'
-            f'<div class="{grid}">\n' + "\n".join(links) + "\n</div>\n</div>\n</nav>")
+            f'<div class="kpager">\n' + "\n".join(links) + "\n</div>\n</div>\n</nav>")
 
 
 def stops(page: str) -> list[tuple[str, str]]:
@@ -166,10 +149,8 @@ def jump_list(page: str) -> str | None:
     if not found or all(f'href="#{sid}"' in header for sid, _ in found):
         return None  # the hero already links to every stop (part 1's belt)
     items = "".join(f'<li><a href="#{sid}">{html.escape(name, quote=False)}</a></li>' for sid, name in found)
-    inner = f'<details><summary>Jump to a stop ({len(found)})</summary><ol>{items}</ol></details>'
-    if legacy(page):
-        return f'<nav class="jump" aria-label="Stops on this page">{inner}</nav>'
-    return f'<nav class="jump" aria-label="Stops on this page"><div class="wrap">{inner}</div></nav>'
+    return (f'<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details>'
+            f'<summary>Jump to a stop ({len(found)})</summary><ol>{items}</ol></details></div></nav>')
 
 
 def fold_sources(page: str) -> str:
@@ -217,23 +198,17 @@ def write_explainer(i: int, shell: tuple[str, str]) -> tuple[Path, str]:
     pre = url(nxt[0]) if nxt else OVERVIEW[0]
     page = put(page, "head", f'<link rel="prefetch" href="{pre}" />', "</head>", before=True)
     body = re.search(r"<body[^>]*>", page).group(0)
-    old = legacy(page)
-    if old:
-        page = put(page, "top", legacy_top(topic), body, before=False)
-    else:
-        page = put(page, "top", shell[0] + "\n\n" + shell_tabs(url(topic), "true"), body, before=False)
-        page = put(page, "crumbs", crumbs(i), HERO + '\n<div class="wrap">', before=False)
+    page = put(page, "top", shell[0] + "\n\n" + shell_tabs(url(topic), "true"), body, before=False)
+    page = put(page, "crumbs", crumbs(i), HERO + '\n<div class="wrap">', before=False)
     jl = jump_list(page)
     if jl and "<!-- knav:jump -->" in page:
         page = put(page, "jump", jl, "", before=False)
     elif jl:
         end = hero_span(page)[1]
         page = page[:end] + "\n" + block("jump", jl) + page[end:]
-    page = put(page, "pager", explainer_pager(i, old), re.search(r'<section[^>]*\bid="sources"', page).group(0),
-               before=True)
+    page = put(page, "pager", explainer_pager(i), re.search(r'<section[^>]*\bid="sources"', page).group(0), before=True)
     page = fold_sources(page)
-    if not old:
-        page = put(page, "foot", shell[1], "</main>", before=False)
+    page = put(page, "foot", shell[1], "</main>", before=False)
     return path, page
 
 

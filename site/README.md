@@ -14,10 +14,10 @@ Three files, self-hosted fonts and icons; no build step, no dependencies, no tra
 **Vendored source commit:** `nirmaansoftware/Nirmaan` `bac3965b2d98388df7cb29a34e95992c86140ec0` (`website/src/static/`). `tests/test_landing_site.py` pins each copy's SHA-256 to that commit, so a change of even one byte fails CI. To sync: change Nirmaan first, copy the three files unchanged from the new commit, then update this line and the pins together.
 | `styles.css` | Only IP Nirmaan's own components: the plan terminal, the assurance ladder, the machine inside the scene, the organization numbers, the constitution articles, the VeriTriage graph and the status columns. It uses nirmaan.css's tokens and type, never its own. |
 | `motion.js` | Plays those components (terminal, ladder, counters, graph). It only animates toward what the HTML already says. |
-| `assets/fonts/`, `assets/motion/` | The self-hosted fonts (with their OFL licenses) and the page-transition masks, at the same paths as on nirmaan.online. `baloo2.woff2` and `nunito.woff2` (latin subset) are the former explainer type, still used by parts 1 to 3 until they move into the site's shell. |
+| `assets/fonts/`, `assets/motion/` | The self-hosted fonts (with their OFL licenses) and the page-transition masks, at the same paths as on nirmaan.online. |
 | `knowledge/index.html` | The knowledge overview: the topic tab bar (`.ktabs`, in `styles.css`) and one `product-card` per topic hub, on the same shell as `404.html` (nirmaan.online's nav, menu, page head, footer and dock). |
 | `knowledge/<hub>/index.html` | One page per topic tab (Making chips, Chip IP, ...): the same shell and tab bar, one `product-card` per explainer. |
-| `knowledge/<slug>/` | One illustrated explainer each: `index.html` plus its script, on the same shell as the overview (nirmaan.online's nav, menu and footer, copied in by `scripts/knowledge_nav.py`) and the site's fonts and colours. Each page keeps its pictures' own inline `<style>`. Parts 1 to 3 of Making chips keep their former look (`knowledge/explainer-legacy.css`, Baloo 2 and Nunito) until the next pull request moves them too. |
+| `knowledge/<slug>/` | One illustrated explainer each: `index.html` plus its script, on the same shell as the overview (nirmaan.online's nav, menu and footer, copied in by `scripts/knowledge_nav.py`) and the site's fonts and colours. Each page keeps its pictures' own inline `<style>`. |
 | `knowledge/explainer.css` | What sits inside an explainer's `<main>`, in the site's `pages` layer: the pictures' colour names mapped onto nirmaan.css tokens, the content base (headings, hero, panels, buttons, asides, quiz), the Go deeper, Who makes it and sources components, and the jump list and pager band. IP-only; never a copy of a nirmaan.css component. |
 
 ## Knowledge section
@@ -194,6 +194,12 @@ third-party load. What was and was not checked:
 - **13, 14 Contrast and mobile:** not measured: looked at by eye at 390 px and 1280 px, light and dark,
   in a local browser, with no recorded run committed. Text uses the site's own ink and paper tokens.
 - **16 Links:** the header, menu and footer links are the overview's; live links not yet checked.
+
+Making chips' three parts in the site's shell, 2026-12-06 (Sand to wafer, India to chips, Printing a
+chip), the same way as the five above. Their page-wide inline CSS (colours, type, bands, buttons) is
+gone in favour of `explainer.css`; their pictures' own CSS stays. The Baloo 2 and Nunito fonts, no
+longer used anywhere, are deleted (with their OFL files and NOTICE entry). Items 1, 2, 6, 9 to 14, 16
+and 20 as in the note above: nothing measured, looked at by eye at 390 px and 1280 px, light and dark.
 
 How chips work, added 2026-12-06 (the hub `/knowledge/how-chips-work/` and the explainer
 `/knowledge/inside-a-chip/` with `switches.js`). No forms, cookies, keys or third-party loads, so

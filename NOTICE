@@ -12,12 +12,7 @@ This product includes third-party files under their own licences:
 - PicoRV32, Copyright (C) 2015 Claire Xenia Wolf, ISC-style licence:
   src/nirmaan/integrations/firmware_soc/picorv32.v (notice in the file header).
 - Fonts under the SIL Open Font License: site/assets/fonts/
-  (see the OFL-*.txt files there). Among them, for the knowledge explainers:
-  Baloo 2, Copyright 2019 The Baloo 2 Project Authors (OFL-baloo2.txt), and
-  Nunito, Copyright 2014 The Nunito Project Authors (OFL-nunito.txt). Both
-  files are the latin subsets served by Google Fonts (baloo2 v23, nunito v32),
-  so they are Modified Versions under the OFL; neither licence names a
-  Reserved Font Name.
+  (see the OFL-*.txt files there).
 - The India outline in site/knowledge/india-sand-to-chips/chips.js is
   simplified from Natural Earth, Admin 0 Countries at 1:10m, India point of
   view (ne_10m_admin_0_countries_ind, nvkelso/natural-earth-vector commit
