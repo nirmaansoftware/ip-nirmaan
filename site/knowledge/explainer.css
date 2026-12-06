@@ -9,6 +9,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#14131c);--ink:light-dark(#1d1a2b,#f3f0e8);--soft:light-dark(#57526a,#b9b4c8);--hero:light-dark(#ffd24a,#2a2412);--tint:light-dark(#fff4cc,#232031);--card:light-dark(#ffffff,#1b1a26);--cob:#2f5bea;--hot:#ff5a1f;--line:light-dark(#ece6d2,#2f2b3d);--link:light-dark(#2347c4,#9fb6ff)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
+.explainer.t-work{--hero:color-mix(in srgb,#1aa37a 16%,var(--bg))}
 .explainer.t-making{--hero:light-dark(#ffd24a,#2a2412)}
 .explainer.t-ip{--hero:color-mix(in srgb,var(--cob) 16%,var(--bg))}
 .explainer.t-design{--hero:color-mix(in srgb,var(--hot) 16%,var(--bg))}

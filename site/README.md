@@ -34,6 +34,7 @@ flat, so a page never moves when topics change.
 
 | Tab (hub) | Explainers, in reading order |
 |---|---|
+| How chips work (`/knowledge/how-chips-work/`) | Part 1 `/knowledge/inside-a-chip/` |
 | Making chips (`/knowledge/making-chips/`) | Part 1 `/knowledge/sand-to-wafer/` (the founder's artifact "Sand to Silicon Wafer"), Part 2 `/knowledge/india-sand-to-chips/` (the founder's artifact "India Sand to Chips"), Part 3 `/knowledge/how-chips-get-printed/` |
 | Chip IP (`/knowledge/chip-ip/`) | Part 1 `/knowledge/what-is-chip-ip/` |
 | Chip design (`/knowledge/designing-chips/`) | Part 1 `/knowledge/idea-to-tape-out/`, Part 2 `/knowledge/checking-a-chip/` |
