@@ -151,7 +151,9 @@ was checked locally, in a browser against `python3 -m http.server`, and what was
 - **9 Sitemap:** the three URLs are in `sitemap.xml` (a test checks this).
 - **10 Alt text:** no `<img>`; the drawings are `aria-hidden` or carry `role="img"` and a label.
 - **11 Compression:** the two added fonts are 33 KB and 39 KB.
-- **14 Mobile:** checked at 390 px: no sideways scroll.
+- **Facts:** every claim in the two main lines and the part 2 map has a source row in
+  `docs/knowledge-factcheck/2026-12-06-parts-1-2-main-lines.md`; two of the founder's lines have none and are flagged there.
+- **14 Mobile:** not measured: looked at by eye at 390 px in a local browser, with no recorded run committed.
 - **16 Links:** every local script, stylesheet and font a knowledge page loads exists (a test checks this); live links not yet checked.
 - **12, 13 Speed and contrast:** not measured (no Lighthouse run). One contrast fix made against the source artifact: the numbers on the dark coal and chip pins in part 2's legend were drawn in the grey text colour.
 
