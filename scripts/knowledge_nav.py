@@ -33,7 +33,7 @@ PATH = [
     ("india-sand-to-chips", "making-chips", "India to chips", "Where India finds the sand, and how chips get printed."),
     ("how-chips-get-printed", "making-chips", "Printing a chip", "Inside the machine that prints chips with light."),
     ("what-is-chip-ip", "chip-ip", "What is chip IP?", "Most chips are built from ready-made blocks."),
-    ("idea-to-tape-out", "designing-chips", "From idea to tape-out", "The chip-design subway, stop by stop."),
+    ("idea-to-tape-out", "designing-chips", "From idea to the factory", "The chip-design subway, stop by stop."),
     ("checking-a-chip", "designing-chips", "Checking a chip", "Why so much of chip design is checking."),
     ("chip-business-map", "who-makes-what", "The chip business map", "Follow a chip down the river, link by link."),
 ]
@@ -116,7 +116,7 @@ def stops(page: str) -> list[tuple[str, str]]:
         body = main[opening.end():nxt if nxt != -1 else len(main)]
         h2 = re.search(r"<h2[^>]*>(.*?)</h2>", body, re.S)
         if h2:
-            found.append((sid, re.sub(r"<[^>]+>", "", h2.group(1)).strip()))
+            found.append((sid, html.unescape(re.sub(r"<[^>]+>", "", h2.group(1))).strip()))
     return found
 
 
@@ -142,7 +142,7 @@ def fold_sources(page: str) -> str:
     else:
         h2 = re.match(r"<h2[^>]*>(.*?)</h2>\s*", inner, re.S)
         title_html, rest = (h2.group(1), inner[h2.end():]) if h2 else ("Sources and dates", inner)
-    title = re.sub(r"<[^>]+>", "", title_html).strip()
+    title = html.unescape(re.sub(r"<[^>]+>", "", title_html)).strip()
     n = len(re.findall(r"<li\b", rest))
     out = (f'<details class="srcs">\n<summary><h2>{html.escape(title, quote=False)}</h2>'
               f' <span class="srcs__count">({n})</span></summary>\n{rest}\n</details>')
