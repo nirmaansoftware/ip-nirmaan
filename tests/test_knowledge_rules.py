@@ -52,7 +52,6 @@ ALLOWLIST: dict[tuple[str, str], str] = {
     ("no-infinite", "how-chips-get-printed"): "W0-6c: the .beam dashes run forever",
     ("js-api", "how-chips-get-printed"): "W0-6c: printing.js prints the fields on a setInterval timer",
     ("drawn-svg", "india-sand-to-chips"): "W0-6c (extend): the map and cross-section are drawn by chips.js",
-    ("product", "checking-a-chip"): "W0-6d: the VeriTriage line after the triage stop is removed",
 }
 
 FIX_ID = re.compile(r"^W0-6[a-d]\b")
