@@ -118,6 +118,42 @@ register (`data-kit="bits"`, `site/README.md`). It costs about 1 KB at 4 bits,
 slots carry `data-kit-v` (0 is the top bit) and its reading line
 `data-kit-read`, the hooks the register writes the stored row into.
 
+`bits` and `bit-states` both take `--readings`, a comma list drawn from
+`unsigned`, `signed` and `hex` (shown in that order, each at most once; default
+all three, the same bytes as before the option). A lesson taught before two's
+complement draws its row and its table with `--readings unsigned,hex`, so the
+reading line, the table's columns and what the register reads aloud carry no
+signed value; give both drawings the same list. In a `[[picture]]` the option
+goes in `argv` like any other. Unsigned and hex only saves 3,009 bytes on an
+8-bit table (about 16 KB instead of 19 KB).
+
+## Marking the answer of a predict moment
+
+A page pastes a drawing byte for byte, so the drawer itself marks the part
+that answers a predict question with `data-kit-answer`, the kit's predict
+mode (`site/README.md`, "predict mode"). Without these options every drawing
+keeps the same bytes as before them.
+
+- `wave --answer NAME` (repeatable): NAME is a drawn signal, as its label
+  (the `data-signal` value: `carry` for `half_adder_tb.carry=carry`, `q` for
+  a plain `top.q`). The SVG's `g.kd-sig[data-signal="NAME"]` gets
+  `data-kit-answer=""`, and with `--format html` that signal's column does:
+  its `th` and every `td` under it. Step, time and the other signals stay
+  visible. A name that is not drawn is refused (exit 2).
+- `bits --answer read` marks only the reading line (`text.kd-read`, with
+  `data-kit-read`, in the SVG; `p.kd-read` with `--format html`), so the bits
+  stay visible while the reader predicts. `bit-states --answer read` marks
+  the reading columns (their `th` and every `td`), never the `bits` column of
+  patterns.
+- `--answer-for ID`, with any `--answer`, writes `data-kit-answer="ID"`
+  instead of the bare mark, for a drawing outside the predict player `ID`
+  (for example a bit register beside a predict stepper). ID starts with a
+  letter, then letters, digits, `-` or `_`; `--answer-for` alone is refused.
+
+In a `[[picture]]` the options go in `argv`, and `folder --check` compares the
+marked bytes like any others. Mark the picture and its `--format html` table
+the same way, or the table gives the answer away.
+
 ## State machines
 
 A state diagram needs no simulator either. Write the machine as a small TOML

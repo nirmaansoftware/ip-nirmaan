@@ -367,3 +367,42 @@ def test_a_tap_on_a_time_point_shows_the_answers_too(tmp_path: Path) -> None:
 ], ids=["no-wave-js", "scripts-off", "not-predicting"])
 def test_without_the_setup_nothing_is_hidden(page: str, scripts: list[Path], tmp_path: Path) -> None:
     assert _hidden(kit_dom.run(page, scripts, [], tmp_path)[0]) == []
+
+
+def _marked_lesson(signal: str) -> str:
+    """The cursor in predict mode with one signal marked by the drawer itself (``--answer``), not
+    wrapped: the picture and the table are pasted as drawn."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("knowledge_draw", ROOT / "scripts" / "knowledge_draw.py")
+    kd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(kd)
+    recipe = tomllib.loads(_read(EXAMPLE / "run.toml"))
+    drawn = {p["out"]: kd.render(kd.parse([*p["argv"], "--answer", signal]), base=EXAMPLE)
+             for p in recipe["picture"] if p["out"].startswith("half_adder-wave")}
+    return lesson(drawn["half_adder-wave.svg"], drawn["half_adder-wave.html"]).replace(
+        '<figure class="wave" data-kit="wave"', '<figure class="wave" data-kit="wave" data-kit-predict').replace(
+        READOUT_FIRST, READOUT_PREDICT)
+
+
+def test_a_drawn_answer_mark_follows_the_contract() -> None:
+    page = _marked_lesson("carry")
+    assert page.count("data-kit-answer") == 1 + 1 + 4 and wave_problems(page) == []
+
+
+@pytest.mark.skipif(kit_dom.NODE is None, reason="node is not installed")
+def test_a_marked_signal_hides_only_its_row_and_column_until_the_first_step(tmp_path: Path) -> None:
+    presses = [("[data-kit-next]", 0), ("[data-kit-back]", 0)]
+    load, *steps = kit_dom.run(_marked_lesson("carry"), SCRIPTS, presses, tmp_path)
+    hidden = _hidden(load)
+    assert [(n.tag, n.attrs.get("data-signal"), n.words()) for n in hidden] == [
+        ("g", "carry", "carry"), ("th", None, "carry"), ("td", None, "0"), ("td", None, "0"), ("td", None, "0"),
+        ("td", None, "1")]
+    head = load.find(lambda n: n.tag == "thead")[0]
+    assert [c.words() for c in head.find(lambda n: n.tag == "th") if c not in hidden] == [
+        "Step", "Time", "a", "b", "sum", "total"]
+    for row in load.find(lambda n: n.tag == "tr" and n.has("data-cycle")):
+        cells = [c for c in row.children if c.tag in {"th", "td"}]
+        assert [cells.index(c) for c in cells if c in hidden] == [5]
+    for k, snap in enumerate(steps):
+        assert _hidden(snap) == [], k

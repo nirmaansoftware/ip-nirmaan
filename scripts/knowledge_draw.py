@@ -5,7 +5,7 @@ time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
         --expect sum=0110 --id ha-tt --label "Truth table of a half adder"
     python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --id g1 --label "..."
     python3 scripts/knowledge_draw.py bits --value -56 --width 8 --signed --id b8 --label "..."
-    python3 scripts/knowledge_draw.py bit-states --width 4 --id b4 --label "..."
+    python3 scripts/knowledge_draw.py bit-states --width 4 --readings unsigned,hex --id b4 --label "..."
     python3 scripts/knowledge_draw.py wave --vcd run.vcd --signals clk,d,q=Q --clock clk --id w1 --label "..."
     python3 scripts/knowledge_draw.py fsm --spec machine.toml --id m1 --label "..."
     python3 scripts/knowledge_draw.py folder knowledge-src/<slug> [--check]
@@ -28,6 +28,10 @@ Rules the output keeps, so lessons and the kit can rely on them:
   stores every pattern, so the kit's bit register only looks rows up. A state machine's table has
   one ``tr[data-step]`` per clock with the state, input, output, taken transition and next state,
   all worked out here; a page script only shows the next stored row.
+- ``--answer`` marks the part of a drawing that answers a predict question with ``data-kit-answer``
+  (``data-kit-answer="ID"`` with ``--answer-for ID``), the kit's predict mode (``NKit.hold`` in
+  ``site/knowledge/kit/v1/core.js``): ``wave --answer NAME`` marks a signal's row and its table
+  column, ``bits``/``bit-states --answer read`` mark the reading only. Without it nothing changes.
 
 Standard library only. Nothing here imports the product packages.
 """
@@ -65,6 +69,11 @@ def _svg_open(kind: str, ident: str, label: str, width: float, height: float) ->
         raise ValueError("an aria-label is required")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-{kind}" id="{ident}" '
             f'viewBox="0 0 {_num(width)} {_num(height)}" role="img" aria-label="{_esc(label)}">')
+
+
+def answer_attr(answer_for: str | None) -> str:
+    """The predict mark: bare for an answer inside the player, ``="ID"`` for one outside it."""
+    return f' data-kit-answer="{_esc(answer_for or "")}"'
 
 
 def _text(x: float, y: float, cls: str, body: str, anchor: str = "middle") -> str:
@@ -287,19 +296,39 @@ def to_hex(bits: str) -> str:
     return "0x" + format(int(bits, 2), f"0{(len(bits) + 3) // 4}X")
 
 
+READINGS = ("unsigned", "signed", "hex")  # every reading, in the order a drawing shows them
+
+
 def bits_readout(bits: str) -> dict[str, str]:
     return {"bits": bits, "unsigned": str(from_bits(bits, False)), "signed": str(from_bits(bits, True)),
             "hex": to_hex(bits)}
 
 
-def bits_svg(value: int, width: int, signed: bool, ident: str, label: str) -> str:
+def readings_arg(text: str) -> tuple[str, ...]:
+    """``--readings``: a comma list drawn from READINGS, shown in READINGS order. A lesson taught
+    before two's complement asks for ``unsigned,hex``."""
+    names = [n.strip() for n in text.split(",") if n.strip()]
+    bad = [n for n in names if n not in READINGS]
+    if not names or bad or len(set(names)) != len(names):
+        raise argparse.ArgumentTypeError(f"readings are a comma list of {', '.join(READINGS)}, "
+                                         f"each at most once; got {text!r}")
+    return tuple(n for n in READINGS if n in names)
+
+
+def reading_line(read: Mapping[str, str], readings: Sequence[str] = READINGS) -> str:
+    """The words a bit row reads aloud, the same words the kit's register builds from a stored row."""
+    return ", ".join(f"{name} {read[name]}" for name in readings)
+
+
+def bits_svg(value: int, width: int, signed: bool, ident: str, label: str,
+             readings: Sequence[str] = READINGS, answer: str = "") -> str:
     bits = to_bits(value, width)
     read = bits_readout(bits)
     box, gap, left = 52, 6, 8
     total = left * 2 + width * box + (width - 1) * gap
     parts = [_svg_open("bits", ident, label, total, 150)]
-    parts.append(f'<g class="kd-bitrow" data-bits="{bits}" data-unsigned="{read["unsigned"]}" '
-                 f'data-signed="{read["signed"]}" data-hex="{read["hex"]}">')
+    data = "".join(f' data-{name}="{read[name]}"' for name in readings)
+    parts.append(f'<g class="kd-bitrow" data-bits="{bits}"{data}>')
     for i, bit in enumerate(bits):
         k = width - 1 - i
         weight = -(2 ** k) if signed and k == width - 1 else 2 ** k
@@ -312,14 +341,14 @@ def bits_svg(value: int, width: int, signed: bool, ident: str, label: str) -> st
                      f'data-kit-v="{i}">{bit}</text>'
                      + _text(x + box / 2, 100, "kd-w", str(weight)) + "</g>")
     parts.append("</g>")
-    line = f"unsigned {read['unsigned']}, signed {read['signed']}, hex {read['hex']}"
-    parts.append(f'<text class="kd-read" x="{left}" y="136" text-anchor="start" data-kit-read="">'
-                 f"{_esc(line)}</text>")
+    parts.append(f'<text class="kd-read" x="{left}" y="136" text-anchor="start" data-kit-read=""{answer}>'
+                 f"{_esc(reading_line(read, readings))}</text>")
     parts.append("</svg>")
     return "".join(parts) + "\n"
 
 
-def bits_html(value: int, width: int, signed: bool, ident: str, label: str) -> str:
+def bits_html(value: int, width: int, signed: bool, ident: str, label: str,
+              readings: Sequence[str] = READINGS, answer: str = "") -> str:
     bits = to_bits(value, width)
     read = bits_readout(bits)
     weights = [-(2 ** k) if signed and k == width - 1 else 2 ** k for k in range(width - 1, -1, -1)]
@@ -329,25 +358,28 @@ def bits_html(value: int, width: int, signed: bool, ident: str, label: str) -> s
     return (f'<table class="kd-table kd-bits-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f'<thead><tr><td></td>{idx}</tr></thead><tbody><tr><th scope="row">Value</th>{vals}</tr>'
             f'<tr><th scope="row">Weight</th>{wts}</tr></tbody></table>'
-            f'<p class="kd-read">unsigned {read["unsigned"]}, signed {read["signed"]}, hex {read["hex"]}</p>\n')
+            f'<p class="kd-read"{answer}>{_esc(reading_line(read, readings))}</p>\n')
 
 
 MAX_STATE_BITS = 8
 
 
-def bit_states_html(width: int, ident: str, label: str) -> str:
-    """Every pattern of ``width`` bits, in counting order, read unsigned, signed and hex: the stored
-    states of the kit's bit register (``data-kit="bits"``). A row header holds the pattern; the
-    column headers are the words the register reads aloud. 4 bits take about 1 KB, 8 bits about 17 KB.
+def bit_states_html(width: int, ident: str, label: str, readings: Sequence[str] = READINGS,
+                    answer: str = "") -> str:
+    """Every pattern of ``width`` bits, in counting order, read unsigned, signed and hex (or only
+    ``readings``): the stored states of the kit's bit register (``data-kit="bits"``). A row header
+    holds the pattern; the column headers are the words the register reads aloud. 4 bits take about
+    1 KB, 8 bits about 19 KB, or about 16 KB read unsigned and hex only. ``answer`` (a predict mark)
+    goes on the reading columns' heads and cells, never on the pattern.
     """
     if not 1 <= width <= MAX_STATE_BITS:
         raise ValueError(f"a table of every state takes a width of 1 to {MAX_STATE_BITS} bits")
-    head = "".join(f'<th scope="col">{name}</th>' for name in ("bits", "unsigned", "signed", "hex"))
+    head = '<th scope="col">bits</th>' + "".join(f'<th scope="col"{answer}>{name}</th>' for name in readings)
     body = []
     for pattern in range(2 ** width):
         read = bits_readout(format(pattern, f"0{width}b"))
-        body.append(f'<tr><th scope="row">{read["bits"]}</th><td>{read["unsigned"]}</td><td>{read["signed"]}</td>'
-                    f'<td>{read["hex"]}</td></tr>')
+        cells = "".join(f"<td{answer}>{read[name]}</td>" for name in readings)
+        body.append(f'<tr><th scope="row">{read["bits"]}</th>{cells}</tr>')
     return (f'<table class="kd-table kd-states-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f'<thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table>\n')
 
@@ -515,8 +547,11 @@ def _parse_signal_args(items: Sequence[str]) -> list[tuple[str, str]]:
 
 
 def _wave_model(vcd: Vcd, signal_args: Sequence[str], clock: str | None, start: int | None,
-                stop: int | None, radix: str):
+                stop: int | None, radix: str, answers: Sequence[str] = ()):
     pairs = _parse_signal_args(signal_args)
+    unknown = [a for a in answers if a not in {label for _, label in pairs}]
+    if unknown:
+        raise ValueError(f"--answer names a drawn signal; not drawn: {', '.join(unknown)}")
     sigs = [vcd.find(name) for name, _ in pairs]
     labels = [label for _, label in pairs]
     clk = vcd.find(clock) if clock else None
@@ -526,8 +561,9 @@ def _wave_model(vcd: Vcd, signal_args: Sequence[str], clock: str | None, start: 
 
 
 def wave_svg(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock: str | None = None,
-             start: int | None = None, stop: int | None = None, radix: str = "hex") -> str:
-    sigs, labels, clk, marks, values = _wave_model(vcd, signal_args, clock, start, stop, radix)
+             start: int | None = None, stop: int | None = None, radix: str = "hex",
+             answers: Sequence[str] = (), answer_for: str | None = None) -> str:
+    sigs, labels, clk, marks, values = _wave_model(vcd, signal_args, clock, start, stop, radix, answers)
     left, slot, row, pad = 96, 64, 44, 8
     steps = len(marks) - 1
     width = left + steps * slot + 28
@@ -553,7 +589,8 @@ def wave_svg(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock
         y0 = top + row * n
         hi, lo, mid = y0 + 8, y0 + row - 8, y0 + row / 2
         cls = "kd-sig kd-clk" if sig is clk else ("kd-sig kd-sig-bit" if sig.width == 1 else "kd-sig kd-sig-bus")
-        parts.append(f'<g class="{cls}" data-signal="{_esc(name)}">')
+        mark = answer_attr(answer_for) if name in answers else ""
+        parts.append(f'<g class="{cls}" data-signal="{_esc(name)}"{mark}>')
         parts.append(_text(left - 12, mid + 5, "kd-name", name, anchor="end"))
         segs = _segments(sig, marks[0], marks[-1])
         if sig.width == 1:
@@ -594,12 +631,14 @@ def wave_svg(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock
 
 
 def wave_html(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock: str | None = None,
-              start: int | None = None, stop: int | None = None, radix: str = "hex") -> str:
-    _sigs, labels, _clk, marks, values = _wave_model(vcd, signal_args, clock, start, stop, radix)
+              start: int | None = None, stop: int | None = None, radix: str = "hex",
+              answers: Sequence[str] = (), answer_for: str | None = None) -> str:
+    _sigs, labels, _clk, marks, values = _wave_model(vcd, signal_args, clock, start, stop, radix, answers)
+    marks_at = [answer_attr(answer_for) if n in answers else "" for n in labels]
     head = '<th scope="col">Step</th><th scope="col">Time</th>' + "".join(
-        f'<th scope="col">{_esc(n)}</th>' for n in labels)
+        f'<th scope="col"{m}>{_esc(n)}</th>' for n, m in zip(labels, marks_at))
     body = "".join(f'<tr data-cycle="{k}"><th scope="row">{k}</th><td>{_esc(_time_text(marks[k], vcd.timescale))}'
-                   "</td>" + "".join(f"<td>{_esc(v)}</td>" for v in row) + "</tr>"
+                   "</td>" + "".join(f"<td{m}>{_esc(v)}</td>" for v, m in zip(row, marks_at)) + "</tr>"
                    for k, row in enumerate(values))
     return (f'<table class="kd-table kd-wave-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
@@ -809,6 +848,12 @@ def _int(text: str) -> int:
     return int(text, 0)
 
 
+def _ident(text: str) -> str:
+    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", text):
+        raise argparse.ArgumentTypeError(f"an id starts with a letter, then letters, digits, - or _; got {text!r}")
+    return text
+
+
 def parser() -> argparse.ArgumentParser:
     top = argparse.ArgumentParser(prog="knowledge_draw.py", description=__doc__.split("\n\n")[0])
     sub = top.add_subparsers(dest="command", required=True)
@@ -830,13 +875,25 @@ def parser() -> argparse.ArgumentParser:
     gate.add_argument("--out", dest="out_name", default="y", help="the output's name (default y)")
     gate.add_argument("--expect", action="append", default=[], help="NAME=BITS: the column you expect, row 0 first")
     common(gate)
+    def answer_for(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--answer-for", type=_ident, metavar="ID",
+                       help='mark data-kit-answer="ID" (an answer outside the predict player ID) instead of bare')
+
+    read_help = "mark the reading line (bit-states: the reading columns) as the predict answer"
+    readings_help = f"the readings shown, comma separated, from {','.join(READINGS)} (default all three)"
     bits = sub.add_parser("bits", help="a row of bits with weights, read unsigned, signed and hex")
     bits.add_argument("--value", type=_int, required=True, help="decimal, 0b or 0x; negative for two's complement")
     bits.add_argument("--width", type=int, required=True)
     bits.add_argument("--signed", action="store_true", help="label the top bit with its negative weight")
+    bits.add_argument("--readings", type=readings_arg, default=READINGS, help=readings_help)
+    bits.add_argument("--answer", choices=("read",), help=read_help)
+    answer_for(bits)
     common(bits)
     states = sub.add_parser("bit-states", help="a table of every pattern of WIDTH bits (HTML only), for the kit")
     states.add_argument("--width", type=int, required=True, help=f"1 to {MAX_STATE_BITS}")
+    states.add_argument("--readings", type=readings_arg, default=READINGS, help=readings_help)
+    states.add_argument("--answer", choices=("read",), help=read_help)
+    answer_for(states)
     states.add_argument("--id", required=True, help="id of the table is ID-table")
     states.add_argument("--label", required=True, help="the table's caption")
     states.add_argument("-o", "--output", help="write here instead of stdout")
@@ -847,6 +904,9 @@ def parser() -> argparse.ArgumentParser:
     wave.add_argument("--from", dest="start", type=int, help="first time drawn (VCD units)")
     wave.add_argument("--to", dest="stop", type=int, help="last time drawn (VCD units)")
     wave.add_argument("--radix", choices=("hex", "dec", "bin"), default="hex")
+    wave.add_argument("--answer", action="append", default=[], metavar="NAME",
+                      help="mark this drawn signal (its label) as the predict answer: its row and table column")
+    answer_for(wave)
     common(wave)
     fsm = sub.add_parser("fsm", help="a state machine diagram and its run over an input sequence")
     fsm.add_argument("--spec", required=True, help="TOML file: kind, inputs, outputs, states, transitions, "
@@ -856,6 +916,24 @@ def parser() -> argparse.ArgumentParser:
     folder.add_argument("folder")
     folder.add_argument("--check", action="store_true", help="write nothing; exit 1 if a picture differs")
     return top
+
+
+def parse(argv: Sequence[str] | None = None) -> argparse.Namespace:
+    """The command line, with the checks that need more than one option."""
+    top = parser()
+    args = top.parse_args(argv)
+    if getattr(args, "answer_for", None) and not args.answer:
+        top.error("--answer-for needs --answer")
+    if args.command == "wave" and args.answer:
+        names = [s.strip() for s in args.signals.split(",") if s.strip()]
+        try:
+            drawn = [label for _, label in _parse_signal_args(names)]
+        except ValueError:
+            return args  # render reports the bad label
+        unknown = [a for a in args.answer if a not in drawn]
+        if unknown:
+            top.error(f"--answer {', '.join(unknown)}: not a drawn signal; drawn: {', '.join(drawn)}")
+    return args
 
 
 def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
@@ -873,10 +951,12 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
             return gate_svg(args.kind, inputs, args.out_name, args.id, args.label)
         return truth_table_html(inputs, [args.out_name], rows, args.id, args.label)
     if args.command == "bit-states":
-        return bit_states_html(args.width, args.id, args.label)
+        return bit_states_html(args.width, args.id, args.label, args.readings,
+                               answer_attr(args.answer_for) if args.answer else "")
     if args.command == "bits":
         draw = bits_svg if args.format == "svg" else bits_html
-        return draw(args.value, args.width, args.signed, args.id, args.label)
+        return draw(args.value, args.width, args.signed, args.id, args.label, args.readings,
+                    answer_attr(args.answer_for) if args.answer else "")
     if args.command == "fsm":
         import tomllib
 
@@ -886,7 +966,8 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
     vcd = parse_vcd((base / args.vcd).read_text(encoding="utf-8"))
     names = [s.strip() for s in args.signals.split(",") if s.strip()]
     draw = wave_svg if args.format == "svg" else wave_html
-    return draw(vcd, names, args.id, args.label, args.clock, args.start, args.stop, args.radix)
+    return draw(vcd, names, args.id, args.label, args.clock, args.start, args.stop, args.radix,
+                args.answer, args.answer_for)
 
 
 def pictures(folder: Path) -> list[tuple[Path, list[str]]]:
@@ -905,7 +986,7 @@ def pictures(folder: Path) -> list[tuple[Path, list[str]]]:
 def run_folder(folder: Path, check: bool) -> int:
     differ = 0
     for target, argv in pictures(folder):
-        args = parser().parse_args(argv)
+        args = parse(argv)
         if args.command == "folder" or args.output:
             raise ValueError("a [[picture]] argv names one drawing and no -o")
         text = render(args, base=folder)
@@ -919,7 +1000,7 @@ def run_folder(folder: Path, check: bool) -> int:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    args = parser().parse_args(argv)
+    args = parse(argv)
     try:
         if args.command == "folder":
             return run_folder(Path(args.folder), args.check)
