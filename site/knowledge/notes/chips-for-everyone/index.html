@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <title>Course notes: Chips for everyone · IP Nirmaan Knowledge</title>
+  <meta name="description" content="Every lesson of Chips for everyone on one page, to read or print." />
+  <link rel="canonical" href="https://ip.nirmaan.online/knowledge/notes/chips-for-everyone/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="IP Nirmaan" />
+  <meta property="og:url" content="https://ip.nirmaan.online/knowledge/notes/chips-for-everyone/" />
+  <meta property="og:title" content="Course notes: Chips for everyone · IP Nirmaan Knowledge" />
+  <meta property="og:description" content="Every lesson of Chips for everyone on one page, to read or print." />
+  <meta property="og:image" content="https://ip.nirmaan.online/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Nirmaansoftware" />
+
+
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/nirmaan.css" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chips for everyone","item":"https://ip.nirmaan.online/knowledge/chips-for-everyone/"},{"@type":"ListItem","position":4,"name":"Course notes","item":"https://ip.nirmaan.online/knowledge/notes/chips-for-everyone/"}]}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/" aria-current="true">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<section class="page-head" aria-labelledby="page-title">
+  <div class="page-head__grid" aria-hidden="true"></div>
+  <div class="wrap page-head__inner">
+    <div class="page-head__copy">
+      <nav aria-label="Breadcrumb" class="crumbs mono">
+        <ol role="list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+          <li><a href="/knowledge/chips-for-everyone/">Chips for everyone</a></li>
+          <li aria-current="page">Course notes</li>
+        </ol>
+      </nav>
+      <p class="eyebrow">Course notes · 12 lessons</p>
+      <h1 class="page-head__title display" id="page-title">
+        <span class="line"><span class="accent">Course notes</span></span>
+      </h1>
+      <p class="lede">Every lesson of Chips for everyone on one page, to read or print.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="notes-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title display" id="notes-title">Chips for everyone</h2>
+      <p class="section__text">0 of 12 lessons have an "In one minute" section and 8 of 12 mark their words. Lessons written before these sections show only their title and link here.</p>
+    </div>
+    <div class="knotes">
+    <article class="knotes__lesson" aria-labelledby="n-inside-a-chip">
+      <h2 class="kroute__course" id="n-inside-a-chip">1. <a href="/knowledge/inside-a-chip/">What is inside a chip?</a></h2>
+      <p class="kroute__tag">Billions of tiny switches, and how they compute.</p>
+      <h3>In one minute</h3>
+      <p class="knotes__missing">This lesson has no "In one minute" section yet.</p>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Transistors</dt><dd>Inside every chip are tiny switches called transistors. <a href="/knowledge/inside-a-chip/#term-transistors">From What is inside a chip?</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-kinds-of-chips">
+      <h2 class="kroute__course" id="n-kinds-of-chips">2. <a href="/knowledge/kinds-of-chips/">Many kinds of chips</a></h2>
+      <p class="kroute__tag">Chips that think, remember, sense, talk and handle power.</p>
+      <h3>In one minute</h3>
+      <p class="knotes__missing">This lesson has no "In one minute" section yet.</p>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Camera sensor</dt><dd>A camera sensor is a chip covered in tiny light catchers, one for each dot of the picture. <a href="/knowledge/kinds-of-chips/#term-camera-sensor">From Many kinds of chips</a></dd></div>
+      <div class="kgloss__item"><dt>CPU</dt><dd>A CPU is the all-rounder: it can do many different jobs, one step after another, very fast. <a href="/knowledge/kinds-of-chips/#term-cpu">From Many kinds of chips</a></dd></div>
+      <div class="kgloss__item"><dt>FPGA</dt><dd>An FPGA is different: its wiring can be changed later, again and again, so one chip can become many different circuits. <a href="/knowledge/kinds-of-chips/#term-fpga">From Many kinds of chips</a></dd></div>
+      <div class="kgloss__item"><dt>System on a chip</dt><dd>A phone has no room for lots of separate thinking chips, so it puts a CPU, a GPU, an AI part and more onto one chip, called a system on a chip. <a href="/knowledge/kinds-of-chips/#term-system-on-a-chip">From Many kinds of chips</a></dd></div>
+      <div class="kgloss__item"><dt>Working memory</dt><dd>Working memory is very fast and holds whatever the phone is busy with right now, but it forgets everything when the power goes off. <a href="/knowledge/kinds-of-chips/#term-working-memory">From Many kinds of chips</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-sand-to-wafer">
+      <h2 class="kroute__course" id="n-sand-to-wafer">3. <a href="/knowledge/sand-to-wafer/">Sand to wafer</a></h2>
+      <p class="kroute__tag">How plain sand becomes a shiny silicon wafer, in 8 stops.</p>
+      <h3>In one minute</h3>
+      <p class="knotes__missing">This lesson has no "In one minute" section yet.</p>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Ingot</dt><dd>The cooled crystal is called an ingot. <a href="/knowledge/sand-to-wafer/#term-ingot">From Sand to wafer</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-india-sand-to-chips">
+      <h2 class="kroute__course" id="n-india-sand-to-chips">4. <a href="/knowledge/india-sand-to-chips/">India to chips</a></h2>
+      <p class="kroute__tag">Where India finds the sand, and how chips get printed.</p>
+      <h3>In one minute</h3>
+      <p class="knotes__missing">This lesson has no "In one minute" section yet.</p>
+      <h3>Words in this lesson</h3>
+      <p class="knotes__missing">This lesson marks no defined words yet.</p>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-how-chips-get-printed">
+      <h2 class="kroute__course" id="n-how-chips-get-printed">5. <a href="/knowledge/how-chips-get-printed/">Printing a chip</a></h2>
+      <p class="kroute__tag">Inside the machine that prints chips with light.</p>
+      <h3>In one minute</h3>
+      <p class="knotes__missing">This lesson has no "In one minute" section yet.</p>
+      <h3>Words in this lesson</h3>
+      <p class="knotes__missing">This lesson marks no defined words yet.</p>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-wafer-to-chip">
+      <h2 class="kroute__course" id="n-wafer-to-chip">6. <a href="/knowledge/wafer-to-chip/">From wafer to finished chip</a></h2>
+      <p class="kroute__tag">How each chip is tested, cut out, packed and stacked.</p>
+      <h3>In one minute</h3>
+      <p class="knotes__missing">This lesson has no "In one minute" section yet.</p>
+      <h3>Words in this lesson</h3>
+      <p class="knotes__missing">This lesson marks no defined words yet.</p>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-what-is-chip-ip">
+      <h2 class="kroute__course" id="n-what-is-chip-ip">7. <a href="/knowledge/what-is-chip-ip/">What is chip IP?</a></h2>
+      <p class="kroute__tag">Most chips are built from ready-made blocks.</p>
+      <h3>In one minute</h3>
+      <p class="knotes__missing">This lesson has no "In one minute" section yet.</p>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>IP block</dt><dd>A bought design is called an IP block. <a href="/knowledge/what-is-chip-ip/#term-ip-block">From What is chip IP?</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-how-chips-talk">
+      <h2 class="kroute__course" id="n-how-chips-talk">8. <a href="/knowledge/how-chips-talk/">How chips talk to each other</a></h2>
+      <p class="kroute__tag">Shared rule books, lanes and packets, and checking the rules are kept.</p>
+      <h3>In one minute</h3>
+      <p class="knotes__missing">This lesson has no "In one minute" section yet.</p>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Chiplets</dt><dd>Some packages now hold several small chips side by side, called chiplets. <a href="/knowledge/how-chips-talk/#term-chiplets">From How chips talk to each other</a></dd></div>
+      <div class="kgloss__item"><dt>Packets</dt><dd>A long message is cut into small pieces called packets. <a href="/knowledge/how-chips-talk/#term-packets">From How chips talk to each other</a></dd></div>
+      <div class="kgloss__item"><dt>Standard</dt><dd>They still understand each other, because each one follows the same written rule book, called a standard. <a href="/knowledge/how-chips-talk/#term-standard">From How chips talk to each other</a></dd></div>
+      <div class="kgloss__item"><dt>Verification IP</dt><dd>First, while it is still a design inside a computer, the team tests it in a simulation with a ready-made partner called verification IP. <a href="/knowledge/how-chips-talk/#term-verification-ip">From How chips talk to each other</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-idea-to-tape-out">
+      <h2 class="kroute__course" id="n-idea-to-tape-out">9. <a href="/knowledge/idea-to-tape-out/">From idea to the factory</a></h2>
+      <p class="kroute__tag">The chip-design subway, stop by stop.</p>
+      <h3>In one minute</h3>
+      <p class="knotes__missing">This lesson has no "In one minute" section yet.</p>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Cells</dt><dd>A tool called synthesis reads the code and builds it out of tiny ready-made parts called cells, each a small group of switches that does one simple job. <a href="/knowledge/idea-to-tape-out/#term-cells">From From idea to the factory</a></dd></div>
+      <div class="kgloss__item"><dt>Design kit</dt><dd>The tools also need a rule book from the factory, called a design kit. <a href="/knowledge/idea-to-tape-out/#term-design-kit">From From idea to the factory</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-checking-a-chip">
+      <h2 class="kroute__course" id="n-checking-a-chip">10. <a href="/knowledge/checking-a-chip/">Checking a chip</a></h2>
+      <p class="kroute__tag">Why so much of chip design is checking.</p>
+      <h3>In one minute</h3>
+      <p class="knotes__missing">This lesson has no "In one minute" section yet.</p>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Coverage</dt><dd>Coverage is a checklist that fills itself in while tests run. <a href="/knowledge/checking-a-chip/#term-coverage">From Checking a chip</a></dd></div>
+      <div class="kgloss__item"><dt>Regression</dt><dd>So teams keep a big pile of tests, called a regression, and run all of it again and again, often overnight on a room full of computers. <a href="/knowledge/checking-a-chip/#term-regression">From Checking a chip</a></dd></div>
+      <div class="kgloss__item"><dt>Waveforms</dt><dd>The engineer reruns the failing test and goes back in time through the recorded signals, called waveforms, to the first moment something went wrong. <a href="/knowledge/checking-a-chip/#term-waveforms">From Checking a chip</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-chip-business-map">
+      <h2 class="kroute__course" id="n-chip-business-map">11. <a href="/knowledge/chip-business-map/">The chip business map</a></h2>
+      <p class="kroute__tag">Follow a chip down the river, link by link.</p>
+      <h3>In one minute</h3>
+      <p class="knotes__missing">This lesson has no "In one minute" section yet.</p>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>EDA tools</dt><dd>So chip designers use special drawing software called EDA tools (electronic design automation). <a href="/knowledge/chip-business-map/#term-eda-tools">From The chip business map</a></dd></div>
+      <div class="kgloss__item"><dt>Foundry</dt><dd>A foundry is a chip factory that makes chips from other companies' drawings. <a href="/knowledge/chip-business-map/#term-foundry">From The chip business map</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-india-chip-companies">
+      <h2 class="kroute__course" id="n-india-chip-companies">12. <a href="/knowledge/india-chip-companies/">Who makes chips in India?</a></h2>
+      <p class="kroute__tag">Which Indian company does which job, and what is running today.</p>
+      <h3>In one minute</h3>
+      <p class="knotes__missing">This lesson has no "In one minute" section yet.</p>
+      <h3>Words in this lesson</h3>
+      <p class="knotes__missing">This lesson marks no defined words yet.</p>
+    </article>
+    </div>
+  </div>
+</section>
+<!-- knav:end -->
+<div class="wrap kend">
+<nav class="kpager" aria-label="Previous and next">
+<a class="kpager__link kpager__prev" href="/knowledge/chips-for-everyone/" rel="prev"><span class="kpager__dir">Back to the course</span><b class="kpager__name">Chips for everyone</b><span class="kpager__teaser">How chips work, how they are made and designed, and who makes them, one picture at a time.</span></a>
+</nav>
+</div>
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<!-- /knav:end -->
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
