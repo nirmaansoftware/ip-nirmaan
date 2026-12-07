@@ -1,0 +1,28 @@
+# A Moore machine that watches a serial input x and sets y to 1 for one clock after it has seen
+# 1, 0, 1 in a row (overlapping: the last 1 may start the next 1, 0, 1). Drawn by
+# scripts/knowledge_draw.py fsm (see run.toml); not a simulator run.
+
+kind = "moore"
+inputs = ["x"]
+outputs = ["y"]
+reset = "A"
+sequence = ["1", "0", "1", "1", "0", "1", "0", "0", "1", "0", "1", "1"]
+
+# A: nothing useful seen; B: seen 1; C: seen 1, 0; D: seen 1, 0, 1.
+states = [
+  { name = "A", out = "0" },
+  { name = "B", out = "0" },
+  { name = "C", out = "0" },
+  { name = "D", out = "1" },
+]
+
+transitions = [
+  { from = "A", to = "A", on = "0" },
+  { from = "A", to = "B", on = "1" },
+  { from = "B", to = "B", on = "1" },
+  { from = "B", to = "C", on = "0" },
+  { from = "C", to = "A", on = "0" },
+  { from = "C", to = "D", on = "1" },
+  { from = "D", to = "B", on = "1" },
+  { from = "D", to = "C", on = "0" },
+]
