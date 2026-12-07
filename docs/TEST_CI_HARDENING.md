@@ -313,3 +313,89 @@ their recorded results, and, on the Verilator CI installs, for both registered b
 the same external symbols with and without the two words (the guard file's
 `test_the_cosim_images_external_symbols_are_the_same_with_and_without_verilate_jobs`). The pull request names the
 CI run and job of each. No record of gate ET5 was made on a build with these words, and none covers one.
+
+## 11. The CI fast path for docs and site pull requests (2026-12-07)
+
+**Founder decision, 2026-12-07:** speed up merges; a CI fast path for pull requests that change
+only docs and the static site is approved by the founder. Before it, every pull request, a
+one-line docs fix included, ran the EDA install and the whole suite: about 20 minutes, with
+`no-tools` sometimes near its 20-minute limit.
+
+**What it is.** A first job, `classify`, decides the path from the pull request's own changes:
+`git diff --name-status --no-renames base...head` (from the merge base, so a change on `main` is
+not counted), read by `scripts/ci_paths.py`. A pull request whose every changed path is on the
+allowlist below takes the fast path. Any other pull request, any push to `main` and any other
+event take the full path, and so does anything the classifier cannot read (no base commit, a
+git error, an empty change list, an odd path such as one with `..`, a classifier that fails).
+With renames off, a rename is a deletion and an addition, so both sides are judged: a rename
+out of the allowlist, or into it, is the full path. On a pull request `classify` runs the
+classifier from the base commit (`git show <base>:scripts/ci_paths.py`), so a pull request
+cannot widen its own fast path by editing the rules; the pull request that first adds the file
+takes the full path for that reason.
+
+**The allowlist** (`ALLOW` in `scripts/ci_paths.py`): `docs/**`, `site/**`, `knowledge-src/**`,
+`scripts/knowledge_*.py`, `scripts/knowledge_catalog/**`, `scripts/knowledge_templates/**`,
+`tests/test_knowledge_*.py`, `tests/kit_dom.py`, `tests/test_landing_site.py`,
+`council/records/**`. The catalog and template folders are read only by
+`scripts/knowledge_nav.py` and the knowledge tests, so they are on it too. Still the full path,
+inside the allowlist (`DENY`):
+
+| Path | Why |
+|---|---|
+| `docs/REVIEW_MECHANISM.md`, `docs/CODEOWNERS`, `docs/pr-loop.plist` | review-control files (`pr_review.py` CONFIG `carry` control, the loop's `fixer_forbidden`) |
+| `docs/evidence/**` | read by `tests/test_live_eval_controls.py`, which the fast path does not run |
+| `knowledge-src/_example/**`, `scripts/knowledge_record.py`, `tests/test_knowledge_draw.py` | read by `test_example_runs_on_the_real_tools`, which needs iverilog, vvp and Verilator |
+
+**What each required check does.**
+
+| Check | Full path | Fast path |
+|---|---|---|
+| `test` | as before: every shard passed, `scripts/shards.py` | passes only when `test (fast path)` passed and the four shards were skipped; its log says the EDA suite did not run |
+| `no-tools` | as before: the whole suite on 3.11 | the same job and the same no-tool and no-SDK check, then only the fast-path tests |
+| `physical-design` | as before | passes only when both PD shards were skipped; its log says no PD test ran and why |
+| `test-union` | as before | `scripts/check_test_union.py` over the two fast reports (`test-fast.xml`, `no-tools.xml`): every fast-path test ran in at least one job. It fails if either report is missing or a full-path report is present, and its log says the full suite and the PD tests were skipped |
+| `dashes` | unchanged | unchanged; it does not depend on the classifier |
+
+`test (fast path)` is a new job that runs only on the fast path: the fast-path tests on Python
+3.12 with the `ai` and `dev` extras and no EDA tool. The four test shards and the two PD shards
+show as skipped, and the classify job's log lists every changed path with its verdict. `test`,
+`no-tools`, `physical-design` and `test-union` each print which path they took ("Which path"). The required names do not change, so the
+ruleset and the review loop need no change.
+
+**The fast-path tests** (`FAST_TESTS`): `tests/test_knowledge_*.py` and
+`tests/test_landing_site.py`, and every other test that reads a path the allowlist lets
+through: `test_status_docs.py` (`docs/ROADMAP.md`, `docs/history/`, `docs/WHOLE_FLOW.md`,
+`docs/whole_flow/`, `site/stats.json`, `site/index.html`, through `scripts/status.py` and
+`scripts/history.py`), `test_release_mirrors.py` (`site/stats.json`, `site/index.html`,
+`docs/ROADMAP.md`), `test_review_cleanups.py` (every tracked `.md`), `test_review_teams.py` and
+`test_seat_map.py` (every tracked path), `test_nirmaan_architecture.py` (`docs/NIRMAAN*.md`),
+`test_nirmaan_model_routing.py` (`docs/MODEL_SELECTION.md`),
+`test_practising_skills_have_cases.py` (`docs/EVAL_SKILLS_MUST_FAIL.md`), `test_laws.py` (every
+test module), `test_eval_without_knowledge.py` and `test_gate_contracts.py` (they import
+`test_knowledge_packet.py` and `test_knowledge_gate_claims.py`), and `tests/test_ci_paths.py`.
+Run locally with no EDA tool on PATH (Python 3.11), they are 715 tests, all ran and none skipped,
+in about three minutes. The one test in them that needs an EDA tool
+(`FAST_DESELECT`: `test_example_runs_on_the_real_tools`) is deselected on the fast path, and
+every path it reads is in `DENY`, so a change that could break it takes the full path, where it
+runs with its tools required.
+
+**Why it is safe.** The fast path skips a test only when nothing the pull request changed can
+reach it. How the list was checked: every test file, script and module under `src/` was searched
+for the allowlisted folders (path strings and `ROOT / "docs"`-style joins), for whole-tree scans
+(`git ls-files`, `rglob` from the repository root) and for imports of the allowlisted test
+modules. `src/` reads none of these folders (`src/nirmaan/org/knowledge.py` reads `knowledge/`,
+which is not on the list). The tests that read them are in the fast-path tests or their paths are
+denied, as the tables above say. `tests/test_ci_paths.py` keeps it so: it fails when a test outside
+the fast path names an allowlisted folder in code (string constants, not prose) without being
+listed as one that names it without reading it (temporary repositories, path classifiers, a
+placement `site`), when a test imports an allowlisted test module, when a test loads a script that
+reads those folders, when a fast-path test gains a `needs` decorator without a deselection, or
+when a deselected test's reads are not all denied. It cannot see a path a test builds at run time
+from parts; such a reader is found by review, and a full run on `main` after every merge (pushes
+always take the full path) catches what slips through.
+
+**Not verified here.** The workflow was checked with `actionlint` and the structure tests in
+`tests/test_ci.py`; the first fast-path and full-path runs in GitHub Actions are the proof that
+the skipped shards, the step conditions and the artifact names behave as described. The
+`classify` job adds about half a minute before every other job on the full path, since all of
+them now wait for it.

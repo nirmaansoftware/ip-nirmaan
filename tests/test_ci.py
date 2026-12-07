@@ -269,10 +269,61 @@ def test_the_required_test_jobs_gather_their_shards_and_fail_unless_all_passed()
         assert f'--shard "$SHARD/{count}" --shard-profile {job}' in shard_job
         assert f"name: {job} (shard ${{{{ matrix.shard }}}}/{count})" in shard_job
         assert job in weights
-        assert f"needs: [{job}-shard]" in body and "\n    if: always()\n" in body
+        fast_job = ", test-fast" if job == "test" else ""
+        assert f"needs: [classify, {job}-shard{fast_job}]" in body and "\n    if: always()\n" in body
         assert f"RESULT: ${{{{ needs.{job}-shard.result }}}}" in body
         assert 'test "$RESULT" = success' in body and "python3 scripts/shards.py shards/*.json" in body
         assert f"pattern: shards-{job}-*" in body
         assert f"junit-{job}-${{{{ matrix.shard }}}}" in shard_job
-    assert "needs: [test, no-tools, physical-design]" in jobs["test-union"]
+    assert "needs: [classify, test, no-tools, physical-design]" in jobs["test-union"]
     assert "pattern: junit-*" in jobs["test-union"]
+
+
+# --- The CI fast path (scripts/ci_paths.py, docs/TEST_CI_HARDENING.md section 11) -----------------
+#
+# Every step that runs only on one path carries exactly one of these two conditions, so a
+# failed or missing classification always means the full path.
+
+FAST = "needs.classify.result == 'success' && needs.classify.outputs.path == 'fast'"
+FULL = "needs.classify.result != 'success' || needs.classify.outputs.path != 'fast'"
+
+
+def _steps(body: str) -> list[str]:
+    return re.split(r"^      - ", body, flags=re.MULTILINE)[1:]
+
+
+def test_the_fast_path_skips_only_the_eda_jobs_and_every_required_job_still_reports():
+    jobs = _jobs((ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
+    classify = jobs["classify"]
+    # On a pull request the classifier is main's, read from the base commit, and a failure is the full path.
+    assert 'git show "$BASE_SHA:scripts/ci_paths.py"' in classify and "fetch-depth: 0" in classify
+    assert classify.count('echo "path=full" >> "$GITHUB_OUTPUT"') == 2
+    assert "BASE_SHA: ${{ github.event.pull_request.base.sha }}" in classify
+    # The heavy jobs run unless the classifier said fast; the fast job only when it did.
+    for job in ("test-shard", "physical-design-shard"):
+        assert "    needs: [classify]\n    if: needs.classify.outputs.path != 'fast'\n" in jobs[job], job
+    assert "    needs: [classify]\n    if: needs.classify.outputs.path == 'fast'\n" in jobs["test-fast"]
+    assert "    needs: [classify]\n    if: always()\n" in jobs["no-tools"]
+    assert "NIRMAAN_REQUIRE_EDA" not in jobs["test-fast"] and "apt-get" not in jobs["test-fast"]
+    for job in ("test", "no-tools", "physical-design", "test-union", "test-fast"):
+        for step in _steps(jobs[job]):
+            conditions = re.findall(r"^        if: (.*)$", step, re.MULTILINE)
+            assert conditions in ([], ["always()"], [FAST], [FULL]), (job, step.splitlines()[0], conditions)
+            if conditions == [FAST]:
+                assert "fast path" in step, (job, step.splitlines()[0])  # the log says which path it took
+    # The full-path steps of the required jobs are today's, behind FULL.
+    assert any(FULL in s and 'test "$RESULT" = success' in s for s in _steps(jobs["test"]))
+    assert any(FULL in s and 'test "$RESULT" = success' in s for s in _steps(jobs["physical-design"]))
+    assert any(FULL in s and 'run: python -m pytest -q -rs --junitxml="$RUNNER_TEMP/junit/no-tools.xml"' in s
+               for s in _steps(jobs["no-tools"]))
+    # On the fast path the aggregates pass only when their shards were skipped (never on a
+    # failed shard), and `test` only when the fast tests passed.
+    assert any(FAST in s and 'test "$FAST" = success' in s and 'test "$SHARDS" = skipped' in s for s in _steps(jobs["test"]))
+    assert any(FAST in s and 'test "$SHARDS" = skipped' in s for s in _steps(jobs["physical-design"]))
+    # The fast tests write the reports test-union reads, and it checks they are the only ones.
+    assert "name: junit-test-fast" in jobs["test-fast"] and "--junitxml=\"$RUNNER_TEMP/junit/test-fast.xml\"" in jobs["test-fast"]
+    assert 'python scripts/ci_paths.py tests' in jobs["test-fast"] and 'python scripts/ci_paths.py tests' in jobs["no-tools"]
+    assert "for report in test-fast no-tools; do" in jobs["test-union"] and "a full-path report on the fast path" in jobs["test-union"]
+    assert "python3 scripts/check_test_union.py reports/*.xml" in jobs["test-union"]
+    # dashes does not depend on the classifier: it runs the same on both paths.
+    assert "needs:" not in jobs["dashes"]
