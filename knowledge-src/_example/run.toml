@@ -21,6 +21,17 @@ argv = ["wave", "--vcd", "half_adder.vcd", "--signals", "half_adder_tb.a=a,half_
         "--id", "ha-wave", "--format", "html",
         "--label", "The half adder run, step by step"]
 
+# A state machine needs no simulator: knowledge_draw.py works out every step from the data file.
+[[picture]]
+out = "detector-fsm.svg"
+argv = ["fsm", "--spec", "detector.toml", "--id", "det",
+        "--label", "State diagram of a Moore machine that finds 1, 0, 1 on input x: four states A, B, C and D in a ring; D, reached after 1, 0, 1, sets output y to 1; A is the reset state."]
+
+[[picture]]
+out = "detector-fsm.html"
+argv = ["fsm", "--spec", "detector.toml", "--id", "det", "--format", "html",
+        "--label", "The detector, clock by clock"]
+
 # Circuits of gates from small netlists (knowledge_draw.py circuit); no simulator needed.
 [[picture]]
 out = "mux2-circuit.svg"
