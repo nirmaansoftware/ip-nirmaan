@@ -390,7 +390,7 @@ whether that meets "two independent sources" is an open question below.
   5. (two lessons back: cft-02) Is a latch edge-triggered or level-sensitive? Answer: level-sensitive.
 - **Terms:** clock, clock period, clock frequency, duty cycle, synchronous circuit, clock skew.
 - **Recorded run:** yes. Register, 4 ns logic delay, register, at 100 MHz with 1 ns clock-to-q; Icarus Verilog; `knowledge-src/clock-signal/`.
-- **Simplified model:** "Simplified model: fixed delays and a perfect clock edge; real clocks also wobble from cycle to cycle."
+- **Simplified model:** "Simplified model: fixed delays, one perfect clock edge that reaches both flip-flops at the same instant, and flip-flops with no setup or hold time; real clocks also wobble from cycle to cycle and reach different flip-flops at slightly different times."
 - **Go deeper:** how a clock is spread across a chip (a tree or a grid) and why arrival times differ (W-CLK, background, and M5 on skew); clock jitter named, with no number.
 - **Sources:** M5 (single-clock synchronous discipline; registers capture at the rising edge; the period must exceed every register-to-register path; clock skew), K11 (a synchronous counter's flip-flops share one clock), T4 (setup and hold), KAC1 (period and frequency as reciprocals), W-DUTY (duty cycle), W-CLK for background (square wave, 50% duty cycle, edges, distribution).
 - **Passes:** check pass and a separate domain pass (timing).
