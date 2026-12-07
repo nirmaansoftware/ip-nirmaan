@@ -4,10 +4,11 @@
 Every lesson page that is a draft or live, other than the twelve "Chips for everyone" explainers, has
 the C8 parts in order: the header (generated "Lesson k of N", time and level; the "In one line" lead; 2
 or 3 objectives starting with an observable verb; "Before this"), a warm-up from lesson 3 on, the central
-picture as a stepper with a "predict, then press Next" readout, 3 to 6 stops, a worked example, "Try it",
-"Check yourself" (4 to 6 questions, each with its scripts-off reveal), "In one minute" (three ideas),
-"Words in this lesson" (its <dfn> terms), the sources fold, then the generated notes lines and pager. Its
-kit tags are the catalog's components; it keeps within 45,000 bytes of its own HTML and script (C9; "own"
+picture as exactly one player (a stepper, or a wave or fsm player in predict mode) with a "predict, then
+press Next" readout, 3 to 6 stops, a worked example, "Try it", "Check yourself" (4 to 6 questions, each with
+its scripts-off reveal), "In one minute" (three ideas), "Words in this lesson" (its <dfn> terms), the
+sources fold, then the generated notes lines and pager. Its kit tags are the catalog's components, which
+hold quiz and at least one of stepper, wave and fsm; it keeps within 45,000 bytes of its own HTML and script (C9; "own"
 is knowledge_nav.own_bytes: the page folder's .html and .js less the site shell the generator copies into
 every page alike, its header, menu, tabs and footer) and 4,000 of its own script; an inline <style>, if
 any, is layout only (no animation, transition or @keyframes, no colour but the site's tokens); every
@@ -26,7 +27,11 @@ from pathlib import Path
 
 import pytest
 from test_knowledge_catalog import NAV, TEST_COURSE, TEST_LESSONS, TEST_TITLE, add_test_course
-from test_knowledge_kit import quiz_problems, stepper_problems
+from test_knowledge_kit import PLAYERS, _kit, parse, quiz_problems, stepper_problems
+from test_knowledge_kit_fsm import fsm_problems
+from test_knowledge_kit_fsm import predict_lesson as fsm_picture
+from test_knowledge_kit_wave import predict_lesson as wave_picture
+from test_knowledge_kit_wave import wave_problems
 
 ROOT = Path(__file__).resolve().parent.parent
 FIRST_COURSE = "chips-for-everyone"  # the twelve explainers predate the template (C4)
@@ -52,6 +57,24 @@ def _region(page: str, name: str) -> str | None:
 
 def _h2(body: str) -> list[str]:
     return [_text(h) for h in re.findall(r"<h2\b[^>]*>(.*?)</h2>", body, re.S)]
+
+
+PLAYER_PROBLEMS = {"stepper": stepper_problems, "wave": wave_problems, "fsm": fsm_problems}
+assert tuple(PLAYER_PROBLEMS) == PLAYERS
+
+
+def picture_problems(picture: str) -> list[str]:
+    """The central picture is one player that steps through stored states, and follows its contract.
+    A wave or fsm player is in predict mode: its table and drawing show every answer before the first
+    step unless the script holds them back. (A stepper's predict mode stays optional, as before.)"""
+    roots = parse(picture).find(lambda n: any(_kit(n, k) for k in PLAYERS))
+    if len(roots) != 1:
+        return [f"one player among {', '.join(PLAYERS)}, found {len(roots)}"]
+    name = next(k for k in PLAYERS if _kit(roots[0], k))
+    problems = PLAYER_PROBLEMS[name](picture)
+    if name != "stepper" and not roots[0].has("data-kit-predict"):
+        problems.append(f"a {name} picture is in predict mode (data-kit-predict)")
+    return problems
 
 
 def anatomy_problems(page: str, lesson, cat, folder: Path) -> list[str]:
@@ -92,7 +115,7 @@ def anatomy_problems(page: str, lesson, cat, folder: Path) -> list[str]:
     if not any('<details class="deeper">' in by[s][1] for s in stops):
         problems.append("no Go deeper in the stops")
     picture = by["picture"][0]
-    problems += [f"picture: {p}" for p in stepper_problems(picture)]
+    problems += [f"picture: {p}" for p in picture_problems(picture)]
     readout = re.search(r"<p data-kit-readout[^>]*>(.*?)</p>", picture, re.S)
     if not readout or not re.search(r"(?i)\bpredict\b", readout.group(1)) or "Next" not in readout.group(1):
         problems.append("picture: the first readout asks to predict, then press Next")
@@ -126,8 +149,8 @@ def anatomy_problems(page: str, lesson, cat, folder: Path) -> list[str]:
             or '<nav class="pager"' not in end:
         problems.append("after the sources: the notice and trademark lines, then the pager")
 
-    if not {"stepper", "quiz"} <= set(lesson.kit):
-        problems.append(f"catalog kit {list(lesson.kit)} lacks stepper and quiz")
+    if "quiz" not in lesson.kit or not set(PLAYERS) & set(lesson.kit):
+        problems.append(f"catalog kit {list(lesson.kit)} lacks quiz and one of {', '.join(PLAYERS)}")
     used = {k for v in re.findall(r'\bdata-kit="([^"]+)"', own) for k in v.split()} - {"play"}
     if used != set(lesson.kit):
         problems.append(f"kit used on the page {sorted(used)} is not the catalog's {sorted(lesson.kit)}")
@@ -334,6 +357,58 @@ def test_the_anatomy_check_catches_a_broken_lesson(site, monkeypatch, change, pr
     path = _filled(site, monkeypatch)
     path.write_text(change(path.read_text(encoding="utf-8")), encoding="utf-8")
     assert any(problem in p for p in _problems(site)), _problems(site)
+
+
+STEPPER_PICTURE = re.compile(r'<div class="panel kpic" data-kit="stepper".*?<p data-kit-readout.*?</div>\n</div>\n', re.S)
+PICTURES = {"wave": wave_picture, "fsm": fsm_picture}
+
+
+def _filled_with(site: Path, monkeypatch, player: str) -> Path:
+    """A filled lesson whose catalog kit is the player and quiz, and whose central picture is the
+    player's predict-mode fixture in place of the template's stepper."""
+    _set_row(NAV.CATALOG / f"{TEST_COURSE}.toml", "tc-03", (
+        f'{{id = "tc-03", slug = "{SLUG}", title = "{TITLE}", tagline = "A lesson only the tests start."'
+        f', prerequisites = {PREREQS}, kit = ["{player}", "quiz"]}},'))
+    path = _filled(site, monkeypatch)
+    page = path.read_text(encoding="utf-8")
+    assert len(STEPPER_PICTURE.findall(page)) == 1
+    path.write_text(STEPPER_PICTURE.sub(lambda _: PICTURES[player](), page), encoding="utf-8")
+    return path
+
+
+@pytest.mark.parametrize("player", sorted(PICTURES))
+def test_a_wave_or_fsm_picture_in_predict_mode_passes_the_anatomy(site, monkeypatch, player) -> None:
+    _filled_with(site, monkeypatch, player)
+    assert _problems(site) == []
+
+
+@pytest.mark.parametrize("player", sorted(PICTURES))
+@pytest.mark.parametrize(("change", "problem"), [
+    (lambda p: p.replace(" data-kit-predict", "", 1), "picture is in predict mode (data-kit-predict)"),
+    (lambda p: re.sub(r' data-kit-answer(="\w+")?', "", p), "data-kit-predict hides at least one data-kit-answer"),
+    (lambda p: p.replace("then press Next.", "then look."), "predict, then press Next"),
+], ids=["no-predict", "no-answer", "no-next"])
+def test_the_anatomy_check_catches_a_broken_wave_or_fsm_picture(site, monkeypatch, player, change, problem) -> None:
+    path = _filled_with(site, monkeypatch, player)
+    page = path.read_text(encoding="utf-8")
+    assert change(page) != page
+    path.write_text(change(page), encoding="utf-8")
+    assert any(problem in p for p in _problems(site)), _problems(site)
+
+
+def test_the_picture_holds_exactly_one_player(site, monkeypatch) -> None:
+    path = _filled(site, monkeypatch)
+    page = path.read_text(encoding="utf-8")
+    path.write_text(STEPPER_PICTURE.sub(lambda m: m.group(0) + wave_picture(), page), encoding="utf-8")
+    assert "picture: one player among stepper, wave, fsm, found 2" in _problems(site)
+
+
+def test_the_catalog_kit_needs_quiz_and_a_player(site, monkeypatch) -> None:
+    _set_row(NAV.CATALOG / f"{TEST_COURSE}.toml", "tc-03", (
+        f'{{id = "tc-03", slug = "{SLUG}", title = "{TITLE}", tagline = "A lesson only the tests start."'
+        f', prerequisites = {PREREQS}, kit = ["gates", "quiz"]}},'))
+    _filled(site, monkeypatch)
+    assert any("lacks quiz and one of stepper, wave, fsm" in p for p in _problems(site))
 
 
 LAYOUT = """<style>
