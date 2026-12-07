@@ -17,7 +17,7 @@ argv = ["truth-table", "--in", "A,B,C", "--out", "F=~A & ~B & ~C | ~A & B & ~C |
 out = "fold-map.svg"
 argv = ["kmap", "--in", "A,B,C", "--out", "F=~A & ~B & ~C | ~A & B & ~C | A & ~B & ~C | A & B & ~C",
         "--expect", "F=10101010", "--group", "0,2,4,6", "--answer", "0", "--steps", "--id", "km",
-        "--label", "K-map of F(A, B, C): rows A = 0 and 1, columns BC in Gray order 00, 01, 11, 10. Both rows read 1, 0, 0, 1. One group of four joins columns 00 and 10 across the edges: F = C'."]
+        "--label", "K-map of F(A, B, C): rows A = 0 and 1, columns BC in Gray order 00, 01, 11, 10. Both rows read 1, 0, 0, 1."]
 
 # Stop 6: four inputs, the four corners.
 [[picture]]

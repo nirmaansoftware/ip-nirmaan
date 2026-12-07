@@ -12,7 +12,7 @@ C10 and C17; `knowledge-src/README.md` has the commands). A lesson's folder is o
 Either way every drawn file is pasted into the page byte for byte (tests/test_knowledge_lesson_anatomy.py
 checks it).
 
-Drawings only. `run.toml` lists seven pictures; every function is written as the OR of its minterms,
+Drawings only. `run.toml` lists six pictures; every function is written as the OR of its minterms,
 and `--expect` checks each column, so each map is drawn from the same truth table data as its table:
 
 - `fold-table.svg`, `fold-map.svg`: the central picture, F = minterms 0, 2, 4 and 6, its truth table and
