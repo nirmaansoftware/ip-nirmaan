@@ -9,7 +9,7 @@
   "inputs": {
     "d_latch.sv": "48fa9f8bfc366ca7b1a70587c01b0f3307c36d296a12f869cd3e97639d6d3bde",
     "d_latch_pulse_tb.sv": "cd8018da9005bab906dcfdb14044ecce544a96436e272f22324043a3988723d3",
-    "d_latch_tb.sv": "c65e0250377fd63dfe95a9638ef79b37a13367a6d7728c83afec82154c6448fd"
+    "d_latch_tb.sv": "75b7e47eaaec4063015023cdae57b4608ca7513e18282e58d37f1965796dec33"
   },
   "outputs": {
     "latch.vcd": "dfd9f712de0fbacbac5f02a615548ea166c0e49611fabe8610936478a1624789",
@@ -60,10 +60,10 @@
       "command": "vvp -n latch.vvp",
       "exit_code": 0,
       "log_lines": 3,
-      "log_sha256": "58ed2ef3ad00c6cb50068bd6065bd4fdf599ddd6e601c944f163f29439195a55",
+      "log_sha256": "dc0a7a737d8fcd2ed9009ec43842e676cfcc3666046bd1ea61a150135a9b8c74",
       "output": [
         "VCD info: dumpfile latch.vcd opened for output.",
-        "PASS: q matched at all 8 checks",
+        "PASS: q matched at all 7 checks",
         "d_latch_tb.sv:41: $finish called at 30 (1ns)"
       ]
     },

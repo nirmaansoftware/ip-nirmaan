@@ -37,7 +37,7 @@ module d_latch_tb;
         #3 d = 1'b1;               // 24 ns: open, q follows
         #1 expect_q(1'b1);
         #5;                        // 30 ns
-        if (errors == 0) $display("PASS: q matched at all 8 checks");
+        if (errors == 0) $display("PASS: q matched at all 7 checks");
         $finish;
     end
 endmodule
