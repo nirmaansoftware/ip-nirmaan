@@ -90,6 +90,7 @@ python3 scripts/knowledge_draw.py bits --value -56 --width 8 --signed --id b8 --
 python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --expect y=1110 --id nand --label "A NAND gate"
 python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --expect y=1110 --id nand \
     --label "NAND truth table" --format html
+python3 scripts/knowledge_draw.py bit-states --width 4 --id b4 --label "Every pattern of four bits"
 ```
 
 The truth table is evaluated for every input row; `--expect` fails the command
@@ -108,6 +109,13 @@ A lesson with drawings and no simulator run keeps them in `knowledge-src/<slug>/
 too: its `run.toml` holds only `[[picture]]` entries, and `knowledge_draw.py
 folder <dir> --check` checks them. Such a folder is never passed to
 `knowledge_record.py`, which needs inputs and steps.
+
+`bit-states` writes a table of every pattern of 1 to 8 bits, in counting
+order, read unsigned, signed and hex: the stored states of the kit's bit
+register (`data-kit="bits"`, `site/README.md`). It costs about 1 KB at 4 bits,
+5 KB at 6 and 19 KB at 8, so keep a lesson's register small. A bit row's value
+slots carry `data-kit-v` (0 is the top bit) and its reading line
+`data-kit-read`, the hooks the register writes the stored row into.
 
 ## Classes the drawings use
 

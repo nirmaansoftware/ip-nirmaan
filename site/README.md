@@ -111,6 +111,8 @@ complete. No fetch, no storage, no randomness, no timers that repeat
 | `v1/gates.js` | `data-kit="gates"`: gates and truth table player; native toggle buttons `[data-kit-input]` (`aria-pressed`) pick the stored row `tr[data-in]` of a table drawn by `knowledge_draw.py`, which gets `is-on` and `aria-current`; the picture's `[data-kit-in]` and `[data-kit-out]` slots show its bits, the readout its `data-say`; nothing evaluated | 3,000 |
 | `v1/kit.css` | Styles for the above, and base styles for drawings (`.kd`) and their tables (`.kd-table`); motion under `.motion`, transform and opacity only | 3,000 |
 | `v1/gates.css` | Styles for `gates.js`: the drawing in the text colour, the row in use marked; a page using the gates player links it | 3,000 |
+| `v1/bits.js` | `data-kit="bits"`: bit register; native toggle buttons `[data-kit-bit]` (`aria-pressed`, top bit first) pick the stored row of a `knowledge_draw.py bit-states` table (its `th scope=row` holds the pattern), which gets `is-on` and `aria-current`; the picture's `[data-kit-v]` slots show the pattern, `[data-kit-read]` and the readout the row's unsigned, signed and hex readings; nothing converted | 3,000 |
+| `v1/bits.css` | Styles for `bits.js`: the drawing in the text colour, the row in use marked; a page using the bit register links it | 3,000 |
 
 The kit's JS and CSS together stay within 30,000 bytes, and one page loads at
 most 12,000 of them (council record 2026-12-07, C9). The served files carry no

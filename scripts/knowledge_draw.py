@@ -5,6 +5,7 @@
         --expect sum=0110 --id ha-tt --label "Truth table of a half adder"
     python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --id g1 --label "..."
     python3 scripts/knowledge_draw.py bits --value -56 --width 8 --signed --id b8 --label "..."
+    python3 scripts/knowledge_draw.py bit-states --width 4 --id b4 --label "..."
     python3 scripts/knowledge_draw.py wave --vcd run.vcd --signals clk,d,q=Q --clock clk --id w1 --label "..."
     python3 scripts/knowledge_draw.py folder knowledge-src/<slug> [--check]
 
@@ -20,7 +21,9 @@ Rules the output keeps, so lessons and the kit can rely on them:
 - every state a reader can reach is in the markup: a waveform has one ``g.kd-cycle`` per step with
   ``data-x0``, ``data-x1`` and ``data-values``, so a page script moves a cursor without computing;
   a truth table's HTML rows carry ``data-in``, ``data-out`` and ``data-say``, and a gate symbol's
-  value slots carry ``data-kit-in`` and ``data-kit-out``, so the gates player only looks rows up.
+  value slots carry ``data-kit-in`` and ``data-kit-out``, so the gates player only looks rows up;
+  a bit row's value slots carry ``data-kit-v`` and its reading ``data-kit-read``, and ``bit-states``
+  stores every pattern, so the kit's bit register only looks rows up.
 
 Standard library only. Nothing here imports the product packages.
 """
@@ -300,11 +303,13 @@ def bits_svg(value: int, width: int, signed: bool, ident: str, label: str) -> st
         parts.append(f'<g class="{cls}" id="{ident}-b{k}" data-bit="{k}" data-v="{bit}" data-w="{weight}">'
                      + _text(x + box / 2, 18, "kd-idx", f"bit {k}")
                      + f'<rect class="kd-bit-box" x="{x}" y="28" width="{box}" height="{box}" rx="6"/>'
-                     + _text(x + box / 2, 63, "kd-bit-v", bit)
+                     + f'<text class="kd-bit-v" x="{_num(x + box / 2)}" y="63" text-anchor="middle" '
+                     f'data-kit-v="{i}">{bit}</text>'
                      + _text(x + box / 2, 100, "kd-w", str(weight)) + "</g>")
     parts.append("</g>")
     line = f"unsigned {read['unsigned']}, signed {read['signed']}, hex {read['hex']}"
-    parts.append(_text(left, 136, "kd-read", line, anchor="start"))
+    parts.append(f'<text class="kd-read" x="{left}" y="136" text-anchor="start" data-kit-read="">'
+                 f"{_esc(line)}</text>")
     parts.append("</svg>")
     return "".join(parts) + "\n"
 
@@ -320,6 +325,26 @@ def bits_html(value: int, width: int, signed: bool, ident: str, label: str) -> s
             f'<thead><tr><td></td>{idx}</tr></thead><tbody><tr><th scope="row">Value</th>{vals}</tr>'
             f'<tr><th scope="row">Weight</th>{wts}</tr></tbody></table>'
             f'<p class="kd-read">unsigned {read["unsigned"]}, signed {read["signed"]}, hex {read["hex"]}</p>\n')
+
+
+MAX_STATE_BITS = 8
+
+
+def bit_states_html(width: int, ident: str, label: str) -> str:
+    """Every pattern of ``width`` bits, in counting order, read unsigned, signed and hex: the stored
+    states of the kit's bit register (``data-kit="bits"``). A row header holds the pattern; the
+    column headers are the words the register reads aloud. 4 bits take about 1 KB, 8 bits about 17 KB.
+    """
+    if not 1 <= width <= MAX_STATE_BITS:
+        raise ValueError(f"a table of every state takes a width of 1 to {MAX_STATE_BITS} bits")
+    head = "".join(f'<th scope="col">{name}</th>' for name in ("bits", "unsigned", "signed", "hex"))
+    body = []
+    for pattern in range(2 ** width):
+        read = bits_readout(format(pattern, f"0{width}b"))
+        body.append(f'<tr><th scope="row">{read["bits"]}</th><td>{read["unsigned"]}</td><td>{read["signed"]}</td>'
+                    f'<td>{read["hex"]}</td></tr>')
+    return (f'<table class="kd-table kd-states-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
+            f'<thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table>\n')
 
 
 # --- VCD --------------------------------------------------------------------------------------------
@@ -615,6 +640,11 @@ def parser() -> argparse.ArgumentParser:
     bits.add_argument("--width", type=int, required=True)
     bits.add_argument("--signed", action="store_true", help="label the top bit with its negative weight")
     common(bits)
+    states = sub.add_parser("bit-states", help="a table of every pattern of WIDTH bits (HTML only), for the kit")
+    states.add_argument("--width", type=int, required=True, help=f"1 to {MAX_STATE_BITS}")
+    states.add_argument("--id", required=True, help="id of the table is ID-table")
+    states.add_argument("--label", required=True, help="the table's caption")
+    states.add_argument("-o", "--output", help="write here instead of stdout")
     wave = sub.add_parser("wave", help="a waveform from a VCD file")
     wave.add_argument("--vcd", required=True)
     wave.add_argument("--signals", required=True, help="NAME or NAME=LABEL, comma separated, top row first")
@@ -643,6 +673,8 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
         if args.format == "svg":
             return gate_svg(args.kind, inputs, args.out_name, args.id, args.label)
         return truth_table_html(inputs, [args.out_name], rows, args.id, args.label)
+    if args.command == "bit-states":
+        return bit_states_html(args.width, args.id, args.label)
     if args.command == "bits":
         draw = bits_svg if args.format == "svg" else bits_html
         return draw(args.value, args.width, args.signed, args.id, args.label)
