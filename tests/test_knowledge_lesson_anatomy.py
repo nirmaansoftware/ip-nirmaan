@@ -161,18 +161,25 @@ def test_every_new_lesson_follows_the_anatomy() -> None:
 PREREQS = '["cfe-01", "dl-01"]'  # one live lesson, one planned
 
 
+def _set_row(toml: Path, lesson_id: str, row: str) -> None:
+    """Replace one lesson's catalog row whatever it holds now, so the tests do not depend on how
+    far the real catalog has been filled in."""
+    text = toml.read_text(encoding="utf-8")
+    pattern = re.compile(rf'^\s*\{{id = "{lesson_id}".*$', re.M)
+    assert len(pattern.findall(text)) == 1, lesson_id
+    toml.write_text(pattern.sub(lambda _: "  " + row, text), encoding="utf-8")
+
+
 @pytest.fixture
 def site(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """A copy of site/knowledge and the catalog; lesson 3 of Digital logic gets its catalog row."""
     shutil.copytree(NAV.KNOWLEDGE, tmp_path / "site" / "knowledge")
     shutil.copy(NAV.SITE / "sitemap.xml", tmp_path / "site" / "sitemap.xml")
     shutil.copytree(NAV.CATALOG, tmp_path / "catalog")
-    toml = tmp_path / "catalog" / "digital-logic.toml"
-    row = '{id = "dl-03", title = "Gates and truth tables"}'
-    assert row in toml.read_text(encoding="utf-8")
-    toml.write_text(toml.read_text(encoding="utf-8").replace(row, row[:-1] + (
-        ', tagline = "AND, OR and NOT, and the table that lists every answer."'
-        f', prerequisites = {PREREQS}, kit = ["stepper", "quiz"]}}')), encoding="utf-8")
+    _set_row(tmp_path / "catalog" / "digital-logic.toml", "dl-03", (
+        '{id = "dl-03", slug = "gates-and-truth-tables", title = "Gates and truth tables",'
+        ' tagline = "AND, OR and NOT, and the table that lists every answer."'
+        f', prerequisites = {PREREQS}, kit = ["stepper", "quiz"]}},'))
     monkeypatch.setattr(NAV, "SITE", tmp_path / "site")
     monkeypatch.setattr(NAV, "KNOWLEDGE", tmp_path / "site" / "knowledge")
     monkeypatch.setattr(NAV, "CATALOG", tmp_path / "catalog")
@@ -283,10 +290,9 @@ def test_a_lessons_own_script_counts_against_its_budget(site, monkeypatch) -> No
 
 
 def test_lesson_one_has_no_warm_up_and_keeps_only_its_kit_examples(site) -> None:
-    toml = NAV.CATALOG / "digital-logic.toml"
-    row = '{id = "dl-01", title = "Bits, binary and hex"}'
-    toml.write_text(toml.read_text(encoding="utf-8").replace(row, row[:-1] + ', kit = ["stepper", "quiz", "bits"]}'),
-                    encoding="utf-8")
+    _set_row(NAV.CATALOG / "digital-logic.toml", "dl-01", (
+        '{id = "dl-01", slug = "bits-binary-and-hex", title = "Bits, binary and hex",'
+        ' kit = ["stepper", "quiz", "bits"]},'))
     page = NAV.scaffold("digital-logic", "bits-binary-and-hex", "2026-12-07")[0].read_text(encoding="utf-8")
     assert 'id="warm-up"' not in page and "<!--[" not in page
     assert page.count("<!-- example:") == 1 and "<!-- example: bit register" in page
