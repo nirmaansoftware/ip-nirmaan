@@ -87,20 +87,40 @@ Truth tables and bit rows need no simulator:
 python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \
     --expect sum=0110 --expect carry=0001 --id ha-tt --label "Truth table of a half adder"
 python3 scripts/knowledge_draw.py bits --value -56 --width 8 --signed --id b8 --label "Eight bits holding -56"
+python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --expect y=1110 --id nand --label "A NAND gate"
+python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --expect y=1110 --id nand \
+    --label "NAND truth table" --format html
 ```
 
 The truth table is evaluated for every input row; `--expect` fails the command
 when a column you wrote down disagrees. Add `--format html` to any command for
 the same data as a table, the text equivalent of the picture.
 
+`gate` draws one gate symbol (`and`, `or`, `xor`, `nand`, `nor`, `xnor` with 2
+to 4 inputs, `not` with one) showing its first row, every input 0; with
+`--format html` it writes that gate's truth table, from the same expression.
+`--expect` checks the gate's column in either format.
+Truth table rows in HTML carry `data-in`, `data-out` and `data-say` (the row in
+words), and the symbol's value slots `data-kit-in` and `data-kit-out`: the
+hooks the kit's gates player (`data-kit="gates"`, `site/README.md`) reads.
+
+A lesson with drawings and no simulator run keeps them in `knowledge-src/<slug>/`
+too: its `run.toml` holds only `[[picture]]` entries, and `knowledge_draw.py
+folder <dir> --check` checks them. Such a folder is never passed to
+`knowledge_record.py`, which needs inputs and steps.
+
 ## Classes the drawings use
 
-The drawings carry no colours. The kit stylesheet colours them with the site's
-custom properties. Classes: `kd` on every drawing, then `kd-tt`, `kd-bits` or
+The drawings carry no colours. The kit's stylesheets colour them with the
+site's custom properties (in a player, lines and text in the text colour,
+shapes unfilled).
+Classes: `kd` on every drawing, then `kd-tt`, `kd-gate`, `kd-bits` or
 `kd-wave`; truth tables `kd-tt-row` (with `data-in`, `data-out`), `kd-tt-bg`,
-`kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; bit rows `kd-bitrow`,
-`kd-bit`, `kd-sign`, `kd-bit-box`, `kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`;
-waveforms `kd-cycle` (with `data-cycle`, `data-t0`, `data-t1`, `data-x0`,
-`data-x1`, `data-values`), `kd-slot`, `kd-sig`, `kd-clk`, `kd-sig-bit`,
-`kd-sig-bus`, `kd-name`, `kd-line`, `kd-edge`, `kd-x`, `kd-z`, `kd-bus`,
-`kd-val`, `kd-tick`, `kd-time`, `kd-cursor`; tables `kd-table`.
+`kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; gates `kd-gate-body`,
+`kd-gate-back` (the extra curve of xor and xnor), `kd-bubble`, `kd-wire`,
+`kd-name`, `kd-v`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
+`kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`; waveforms `kd-cycle` (with
+`data-cycle`, `data-t0`, `data-t1`, `data-x0`, `data-x1`, `data-values`),
+`kd-slot`, `kd-sig`, `kd-clk`, `kd-sig-bit`, `kd-sig-bus`, `kd-name`,
+`kd-line`, `kd-edge`, `kd-x`, `kd-z`, `kd-bus`, `kd-val`, `kd-tick`,
+`kd-time`, `kd-cursor`; tables `kd-table`.
