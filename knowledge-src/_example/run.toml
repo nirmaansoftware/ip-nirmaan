@@ -1,0 +1,22 @@
+# What scripts/knowledge_record.py runs for this folder, and what scripts/knowledge_draw.py draws
+# from the kept output. Paths are relative to this folder. See knowledge-src/README.md.
+
+inputs = ["half_adder.v", "half_adder_tb.v"]
+outputs = ["half_adder.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "half_adder_tb.v", "half_adder.v"],
+  ["iverilog", "-g2012", "-Wall", "-o", "half_adder.vvp", "half_adder.v", "half_adder_tb.v"],
+  ["vvp", "-n", "half_adder.vvp"],
+]
+
+[[picture]]
+out = "half_adder-wave.svg"
+argv = ["wave", "--vcd", "half_adder.vcd", "--signals", "half_adder_tb.a=a,half_adder_tb.b=b,half_adder_tb.sum=sum,half_adder_tb.carry=carry,half_adder_tb.total=total", "--radix", "dec",
+        "--id", "ha-wave",
+        "--label", "Waveform of the half adder run: a and b step through 00, 01, 10 and 11 every 10 ns; sum is 0, 1, 1, 0; carry is 0, 0, 0, 1; total, the two outputs read as one number, is 0, 1, 1, 2."]
+
+[[picture]]
+out = "half_adder-wave.html"
+argv = ["wave", "--vcd", "half_adder.vcd", "--signals", "half_adder_tb.a=a,half_adder_tb.b=b,half_adder_tb.sum=sum,half_adder_tb.carry=carry,half_adder_tb.total=total", "--radix", "dec",
+        "--id", "ha-wave", "--format", "html",
+        "--label", "The half adder run, step by step"]

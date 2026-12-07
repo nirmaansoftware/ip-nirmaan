@@ -1,0 +1,53 @@
+$date <stripped> $end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module half_adder_tb $end
+$var wire 2 ! total [1:0] $end
+$var wire 1 " sum $end
+$var wire 1 # carry $end
+$var reg 1 $ a $end
+$var reg 1 % b $end
+$var integer 32 & errors [31:0] $end
+$var integer 32 ' i [31:0] $end
+$scope module dut $end
+$var wire 1 $ a $end
+$var wire 1 % b $end
+$var wire 1 # carry $end
+$var wire 1 " sum $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 '
+b0 &
+0%
+0$
+0#
+0"
+b0 !
+$end
+#10
+b1 !
+1"
+1%
+b1 '
+#20
+1$
+0%
+b10 '
+#30
+b10 !
+0"
+1#
+1%
+b11 '
+#40
+b100 '
