@@ -49,10 +49,15 @@
 .st:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
 .pic{position:relative;width:100%;aspect-ratio:1/1}
 .pic svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.pic::after{content:"";position:absolute;left:0;right:0;top:86%;height:11px;background:repeating-linear-gradient(90deg,#3b3f55 0 14px,#5b6080 14px 28px);animation:belt 1.4s linear infinite}
+.pic::after{content:"";position:absolute;left:0;right:0;top:86%;height:11px;background:repeating-linear-gradient(90deg,#3b3f55 0 14px,#5b6080 14px 28px)}
 .st:first-child .pic::after{left:8%;border-radius:6px 0 0 6px}
 .st:last-child .pic::after{right:8%;border-radius:0 6px 6px 0}
-@keyframes belt{to{background-position:28px 0}}
+/* Motion plays once, only under html.motion: the belt rolls out from stop 1 to stop 8 and each machine fades in as its belt arrives. */
+.st:nth-child(2){--d:.25s}.st:nth-child(3){--d:.5s}.st:nth-child(4){--d:.75s}.st:nth-child(5){--d:1s}.st:nth-child(6){--d:1.25s}.st:nth-child(7){--d:1.5s}.st:nth-child(8){--d:1.75s}
+html.motion .pic::after{transform-origin:left;animation:belt .5s ease-out var(--d,0s) backwards}
+html.motion .pic svg{animation:arrive .5s ease-out var(--d,0s) backwards}
+@keyframes belt{from{transform:scaleX(0)}}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}}
 .n{position:absolute;z-index:2;top:2%;left:6%;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 16px/30px var(--body)}
 .st strong{font-size:16px;line-height:1.2;margin-top:8px}
 .st span{font-size:14px;line-height:1.3;color:var(--soft);padding-inline:4px}
@@ -73,7 +78,7 @@
 .chipfig svg{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:900px){.belt{grid-template-columns:repeat(4,minmax(0,1fr))}.st:nth-child(4) .pic::after{right:8%;border-radius:0 6px 6px 0}.st:nth-child(5) .pic::after{left:8%;border-radius:6px 0 0 6px}.quiz{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.belt{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(odd) .pic::after{left:8%;border-radius:6px 0 0 6px}.st:nth-child(even) .pic::after{right:8%;border-radius:0 6px 6px 0}.step,.band.next .wrap{grid-template-columns:minmax(0,1fr)}.art{width:min(240px,70%)}.chipfig{width:min(280px,80%)}}
-@media(prefers-reduced-motion:reduce){.pic::after{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <!-- knav:head -->
 <link rel="prefetch" href="/knowledge/india-sand-to-chips/" />
