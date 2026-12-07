@@ -90,3 +90,18 @@ returned 403, so other sources were used.
 
 Rows 7 and 12 have no source found; they are the founder's lines, left unchanged and flagged for the founder.
 
+
+---
+
+## 2026-12-07: the belt plays once (W0-6a)
+
+No claim changed. The belt picture's stripes no longer scroll forever (council record
+2026-12-07-knowledge-courses, C12 and C27): every animation is scoped under `html.motion`, the belt
+rolls out once from stop 1 to stop 8 (`transform` only) and each machine fades in as its belt arrives
+(`opacity` and `transform`), about 2.3 seconds in all. With reduced motion or scripts off the belt is
+drawn still, as before.
+
+Browser check: 2026-12-07, Playwright (Chromium) against `python3 -m http.server` on the worktree's
+`site/`: 390 px and 1280 px, light and dark; reduced motion (no `motion` class, no animations); scripts
+off (belt and machines drawn); every animation runs one iteration and none is running 3 seconds after
+load; no console errors or warnings, no failed or off-site requests, no sideways scroll.
