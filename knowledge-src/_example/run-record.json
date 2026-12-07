@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-07",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "half_adder.v": "20f6e40e541029d654f741fb2c00866f167f24e56e1e5c29945381ca6aa6ee8b",
+    "half_adder_tb.v": "e506ebe547e3c25f95208ef9b4a2b3785bef8fef091d2a7ef9e600d8b18f5af5"
+  },
+  "outputs": {
+    "half_adder.vcd": "16baae92b1cf54b95b364c393f0e5c437eb34ed13112e2462cbd02e1468b84cf"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing half_adder_tb.v half_adder.v",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "3df8e5bfcc9ffa6320ed2b8c6598a1e5c7eee39c91df1fdecb0450b59645f1ef",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.052 <date> rev vUNKNOWN-built20260905",
+        "- Verilator: Built from 0.049 MB sources in 3 modules, into 0.020 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o half_adder.vvp half_adder.v half_adder_tb.v",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n half_adder.vvp",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "31d3f4dc400344aaa460b369f093f6754fd832702cba4e2cf738b7e0665f0c34",
+      "output": [
+        "VCD info: dumpfile half_adder.vcd opened for output.",
+        "PASS: all 4 rows match a + b",
+        "half_adder_tb.v:27: $finish called at 40 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "PATH",
+      "version": "Icarus Verilog version 13.0 (stable) (v13_0)"
+    },
+    "verilator": {
+      "from": "PATH",
+      "version": "Verilator 5.052 2026-09-05 rev vUNKNOWN-built20260905"
+    },
+    "vvp": {
+      "from": "PATH",
+      "version": "Icarus Verilog runtime version 13.0 (stable) (v13_0)"
+    }
+  }
+}
