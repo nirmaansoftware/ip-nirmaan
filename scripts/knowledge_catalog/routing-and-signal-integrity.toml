@@ -1,0 +1,13 @@
+title = "Routing and signal integrity"
+level = "E"
+start_with = "idea-to-tape-out"
+
+lessons = [
+  {id = "rsi-01", title = "Metal layers and vias"},
+  {id = "rsi-02", title = "Global routing and congestion"},
+  {id = "rsi-03", title = "Detailed routing"},
+  {id = "rsi-04", title = "The antenna effect"},
+  {id = "rsi-05", title = "Fill and density"},
+  {id = "rsi-06", title = "IR drop and electromigration"},
+  {id = "rsi-07", title = "Crosstalk"},
+]

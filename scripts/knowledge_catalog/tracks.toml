@@ -1,0 +1,44 @@
+# The Knowledge catalog (council record 2026-12-07, C20); not deployed. The tabs ("Start", then the
+# tracks in order) and their courses; start, then the tracks' courses, is the suggested route.
+# Course files: see knowledge_nav.load_catalog.
+
+start = ["chips-for-everyone"]
+
+[[tracks]]
+slug = "how-chips-work"
+label = "How chips work"
+tagline = "What is inside a chip, how it computes, and the many kinds of chips."
+glyph = "04 24 44 03 13 23 33 43 22 01 11 21 31 41 00 20 40"
+courses = ["electricity-for-chips", "digital-logic", "clocks-flip-flops-and-timing", "semiconductors", "mosfet", "cmos-circuits", "how-a-processor-works", "analog-and-mixed-signal"]
+
+[[tracks]]
+slug = "making-chips"
+label = "Making chips"
+tagline = "From sand to a finished chip: the materials, the machines and the chemistry."
+glyph = "04 14 24 34 44 03 13 23 33 43 02 12 22 32 42 11 21 31 20"
+courses = ["fabrication-and-packaging", "testing-chips-in-the-factory"]
+
+[[tracks]]
+slug = "chip-ip"
+label = "Chip IP"
+tagline = "The ready-made blocks most chips are built from, who sells them, and how chips talk."
+glyph = "04 14 34 44 03 13 33 43 01 11 31 41 00 10 30 40"
+courses = ["buses-on-a-chip", "chips-that-talk", "ip-blocks-and-integration"]
+
+[[tracks]]
+slug = "designing-chips"
+label = "Chip design"
+tagline = "How an idea becomes a chip design, and why most of the work is checking it."
+glyph = "44 23 33 43 22 01 11 21 00"
+groups = [
+  {name = "Designing", courses = ["verilog-and-systemverilog", "state-machines-in-rtl", "microarchitecture", "memories-on-a-chip", "clock-domain-crossing"]},
+  {name = "Checking", courses = ["testbenches-from-zero", "systemverilog-for-verification", "constrained-random", "functional-coverage", "assertions", "reusable-testbenches", "formal-verification", "regressions-debug-and-triage", "is-it-done", "verification-beyond-simulation"]},
+  {name = "Building", courses = ["cells-and-libraries", "logic-synthesis", "static-timing-analysis", "low-power-design", "design-for-test", "self-test-boundary-scan-and-diagnosis", "floorplan-placement-and-clock-tree", "routing-and-signal-integrity", "physical-verification", "open-pdks-and-the-open-flow"]},
+]
+
+[[tracks]]
+slug = "who-makes-what"
+label = "Who makes what"
+tagline = "The chip business link by link, and where India stands."
+glyph = "34 44 33 12 22 32 11 00 10"
+courses = ["careers-in-a-chip-team"]

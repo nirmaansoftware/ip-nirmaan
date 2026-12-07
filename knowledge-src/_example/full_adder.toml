@@ -1,0 +1,29 @@
+# A full adder from two half adders and an OR: s = a ^ b ^ cin, cout = a.b + (a ^ b).cin.
+inputs = ["a", "b", "cin"]
+outputs = ["s", "cout"]
+expect = { s = "01101001", cout = "00010111" }
+
+[[gate]]
+id = "p"
+type = "xor"
+in = ["a", "b"]
+
+[[gate]]
+id = "g"
+type = "and"
+in = ["a", "b"]
+
+[[gate]]
+id = "s"
+type = "xor"
+in = ["p", "cin"]
+
+[[gate]]
+id = "t"
+type = "and"
+in = ["p", "cin"]
+
+[[gate]]
+id = "cout"
+type = "or"
+in = ["t", "g"]

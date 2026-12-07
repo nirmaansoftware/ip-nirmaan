@@ -58,6 +58,20 @@ abstract and patents); polysilicon capacity figures; the OCI and Tokuyama joint 
 seen in search snippets (not from a free analyst release); the OCI newsroom item (undated year) and the
 Gunsan plant claim; SK siltron's "made in Gumi"; Shin-Etsu Handotai as "subsidiary".
 
+
+## 2026-12-07: the atom pictures and the chip wafer drawn in the HTML (W0-6c, extend)
+
+No claim changed. The two atom pictures in step 4 ("Melted: atoms jumbled", "Crystal: perfect rows")
+and the chip-covered wafer in the closing band were drawn by wafer.js; they are now static SVG in the
+page, with the same shapes and the same fixed-seed jumble, and wafer.js (1,817 bytes) is deleted. The
+page leaves the script-drawn list in tests/test_landing_site.py.
+
+Browser check: 2026-12-07, Playwright (Chromium) against a local static server on the worktree's
+`site/`, with the page from commit 347552c1 served beside it: the three pictures are pixel-identical to
+the old script-drawn ones at 390 px and 1280 px. 390 px and 1280 px, light and dark, reduced motion,
+scripts on and off: every picture drawn. No console errors, no failed or off-site requests, no sideways scroll. (The belt's endless
+animation is fixed on its own branch, W0-6a.)
+
 ---
 
 Moved here unchanged from `2026-12-06-parts-1-2-main-lines.md` on 2026-12-07, when fact-check files were renamed by slug.
@@ -90,3 +104,18 @@ returned 403, so other sources were used.
 
 Rows 7 and 12 have no source found; they are the founder's lines, left unchanged and flagged for the founder.
 
+
+---
+
+## 2026-12-07: the belt plays once (W0-6a)
+
+No claim changed. The belt picture's stripes no longer scroll forever (council record
+2026-12-07-knowledge-courses, C12 and C27): every animation is scoped under `html.motion`, the belt
+rolls out once from stop 1 to stop 8 (`transform` only) and each machine fades in as its belt arrives
+(`opacity` and `transform`), about 2.3 seconds in all. With reduced motion or scripts off the belt is
+drawn still, as before.
+
+Browser check: 2026-12-07, Playwright (Chromium) against `python3 -m http.server` on the worktree's
+`site/`: 390 px and 1280 px, light and dark; reduced motion (no `motion` class, no animations); scripts
+off (belt and machines drawn); every animation runs one iteration and none is running 3 seconds after
+load; no console errors or warnings, no failed or off-site requests, no sideways scroll.

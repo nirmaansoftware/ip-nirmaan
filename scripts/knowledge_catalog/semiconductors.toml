@@ -1,0 +1,13 @@
+title = "Semiconductors"
+level = "S"
+
+lessons = [
+  {id = "sc-01", title = "Why silicon: crystals and bonds"},
+  {id = "sc-02", title = "Energy bands in one picture"},
+  {id = "sc-03", title = "Electrons and holes"},
+  {id = "sc-04", title = "Doping: n-type and p-type"},
+  {id = "sc-05", title = "Drift and diffusion"},
+  {id = "sc-06", title = "The pn junction and its depletion region"},
+  {id = "sc-07", title = "The diode under bias"},
+  {id = "sc-08", title = "Direct and indirect band gap"},
+]
