@@ -1,0 +1,54 @@
+# The pictures of /knowledge/gates-and-truth-tables/, drawn by scripts/knowledge_draw.py (no recorded run).
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/gates-and-truth-tables --check
+
+[[picture]]
+out = "nand-gate.svg"
+argv = ["gate", "--type", "nand", "--in", "A,B", "--out", "Y", "--id", "g-nand", "--label", "NAND gate: inputs A and B, output Y"]
+
+[[picture]]
+out = "nand-table.html"
+argv = ["truth-table", "--in", "A,B", "--out", "Y=~(A & B)", "--expect", "Y=1110", "--id", "g-nand", "--label", "NAND truth table", "--format", "html"]
+
+[[picture]]
+out = "and-gate.svg"
+argv = ["gate", "--type", "and", "--in", "A,B", "--out", "Y", "--id", "g-and", "--label", "AND gate: inputs A and B, output Y"]
+
+[[picture]]
+out = "and-table.html"
+argv = ["truth-table", "--in", "A,B", "--out", "Y=A & B", "--expect", "Y=0001", "--id", "g-and", "--label", "AND truth table", "--format", "html"]
+
+[[picture]]
+out = "or-gate.svg"
+argv = ["gate", "--type", "or", "--in", "A,B", "--out", "Y", "--id", "g-or", "--label", "OR gate: inputs A and B, output Y"]
+
+[[picture]]
+out = "or-table.html"
+argv = ["truth-table", "--in", "A,B", "--out", "Y=A | B", "--expect", "Y=0111", "--id", "g-or", "--label", "OR truth table", "--format", "html"]
+
+[[picture]]
+out = "nor-gate.svg"
+argv = ["gate", "--type", "nor", "--in", "A,B", "--out", "Y", "--id", "g-nor", "--label", "NOR gate: inputs A and B, output Y"]
+
+[[picture]]
+out = "nor-table.html"
+argv = ["truth-table", "--in", "A,B", "--out", "Y=~(A | B)", "--expect", "Y=1000", "--id", "g-nor", "--label", "NOR truth table", "--format", "html"]
+
+[[picture]]
+out = "xor-gate.svg"
+argv = ["gate", "--type", "xor", "--in", "A,B", "--out", "Y", "--id", "g-xor", "--label", "XOR gate: inputs A and B, output Y"]
+
+[[picture]]
+out = "xor-table.html"
+argv = ["truth-table", "--in", "A,B", "--out", "Y=A ^ B", "--expect", "Y=0110", "--id", "g-xor", "--label", "XOR truth table", "--format", "html"]
+
+[[picture]]
+out = "not-table.html"
+argv = ["truth-table", "--in", "A", "--out", "Y=~A", "--expect", "Y=10", "--id", "g-not", "--label", "NOT truth table", "--format", "html"]
+
+[[picture]]
+out = "nand-only-table.html"
+argv = ["truth-table", "--in", "A,B", "--out", "X=~(A & A)", "--out", "Y=~(~(A & B) & ~(A & B))", "--out", "Z=~(~(A & A) & ~(B & B))", "--expect", "X=1100", "--expect", "Y=0001", "--expect", "Z=0111", "--id", "nand-only", "--label", "NAND gates only: X = NOT A (one NAND), Y = AND (two), Z = OR (three)", "--format", "html"]
+
+[[picture]]
+out = "example-table.html"
+argv = ["truth-table", "--in", "A,B,C", "--out", "P=A & B", "--out", "Q=~C", "--out", "F=(A & B) | ~C", "--expect", "P=00000011", "--expect", "Q=10101010", "--expect", "F=10101011", "--id", "ex", "--label", "F = (A AND B) OR (NOT C), with P = A AND B and Q = NOT C", "--format", "html"]
