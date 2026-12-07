@@ -19,7 +19,7 @@ steps = [
 out = "flip-flop-wave.svg"
 argv = ["wave", "--vcd", "flip_flop.vcd", "--signals", "flip_flop_tb.clk=CLK,flip_flop_tb.d=D,flip_flop_tb.q_latch=Q(latch),flip_flop_tb.q_ff=Q(FF)",
         "--id", "ffw", "--answer", "Q(FF)",
-        "--label", "Waveform of the recorded run, 0 to 38 ns. CLK is 1 from 0 to 5 ns and rises at 10, 20 and 30 ns, 1 for 5 ns each time. D rises at 13 ns and falls at 24 ns. Q(latch), the Q of a latch enabled by CLK, rises at 13 ns and falls at 24 ns. Q(FF), the Q of a rising-edge flip-flop, rises at 21 ns and falls at 31 ns."]
+        "--label", "Waveform of the recorded run, 0 to 38 ns. CLK is 1 from 0 to 5 ns and rises at 10, 20 and 30 ns, 1 for 5 ns each time. D rises at 13 ns and falls at 24 ns. Q(latch), the Q of a latch enabled by CLK, rises at 13 ns and falls at 24 ns. Q(FF), the flip-flop's Q, is in the table below."]
 
 [[picture]]
 out = "flip-flop-wave.html"

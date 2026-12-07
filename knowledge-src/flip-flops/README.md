@@ -18,7 +18,7 @@ course's pages); the files here are what its waveforms and its stepper's states 
 - `d_latch.sv`: the D latch, written behaviourally (`always_latch`): while `en` is 1, `q` follows `d`;
   while `en` is 0, `q` holds. No delay.
 - `d_flip_flop.sv`: the rising-edge D flip-flop: at each rising edge of `clk` it copies `d`, and `q`
-  shows the copy 1 ns later (the clock-to-q delay, a teaching model, not a real process). `q` starts at 0.
+  shows the copy 1 ns later (the clock-to-q delay, a teaching model, not taken from a real chip). `q` starts at 0.
 - `master_slave.sv`: a flip-flop built from two `d_latch` instances, the master enabled by NOT `clk`, the
   slave by `clk`; `m` is the master's output. No delay. Not drawn: the stepper in stop 2 states its values.
 - `flip_flop_tb.sv`: the bench for the central picture, the stepper and the worked example. One `clk` (1
