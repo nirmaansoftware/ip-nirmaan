@@ -376,7 +376,8 @@ def test_track_pages_list_every_live_lesson_and_course_once() -> None:
     for hub, found in parts.items():
         assert all(_hub_of(u) == hub for u in found if u in _explainers()), hub
     drafts = [lesson.url for lesson in CATALOG.lessons if NAV.state(lesson) == "draft"]
-    assert KNOWLEDGE_DIRS == sorted([*parts, *COURSES, *_explainers(), *drafts])
+    learner = [f"/knowledge/{slug}/" for slug in NAV.LEARNER]  # glossary and A to Z
+    assert KNOWLEDGE_DIRS == sorted([*parts, *COURSES, *_explainers(), *drafts, *learner])
 
 
 KTABS = re.compile(r'<nav class="ktabs" aria-label="Knowledge topics">.*?</nav>', re.S)
