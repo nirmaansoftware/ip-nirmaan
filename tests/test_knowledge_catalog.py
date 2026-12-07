@@ -83,6 +83,22 @@ def test_schema_problems_are_reported(tmp_path: Path) -> None:
     assert any("stray.toml: not placed" in p for p in NAV.load_catalog(_catalog(tmp_path, _lesson(1))).problems)
 
 
+def test_start_with_must_name_a_lesson(tmp_path: Path) -> None:
+    rows = "\n".join([_lesson(1), _lesson(2), _lesson(3)])
+    for name, ok in (("l2", True), ("c", False), ("t", False)):
+        folder = _catalog(tmp_path, rows)
+        text = (folder / "c.toml").read_text()
+        (folder / "c.toml").write_text(f'start_with = "{name}"\n' + text)
+        assert any("start_with" in p for p in NAV.load_catalog(folder).problems) is not ok, name
+
+
+def test_the_home_builds_when_no_course_is_published(tmp_path: Path) -> None:
+    cat = NAV.load_catalog(_catalog(tmp_path, "\n".join([_lesson(1), _lesson(2), _lesson(3)])))
+    assert cat.problems == [] and NAV.published(cat) == []
+    _, page = NAV.write_home(cat)
+    assert "Start with the first course" not in page
+
+
 def _sitemap_urls() -> list[str]:
     return [u.removeprefix(NAV.SITE_URL) for u in
             re.findall(r"<loc>([^<]+)</loc>", (SITE / "sitemap.xml").read_text(encoding="utf-8"))]
