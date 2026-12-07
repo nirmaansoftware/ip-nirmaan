@@ -75,6 +75,9 @@
 <!-- knav:head -->
 <link rel="prefetch" href="/knowledge/idea-to-tape-out/" />
 <!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chips for everyone","item":"https://ip.nirmaan.online/knowledge/chips-for-everyone/"},{"@type":"ListItem","position":4,"name":"How chips talk to each other","item":"https://ip.nirmaan.online/knowledge/how-chips-talk/"}]},{"@type":"LearningResource","name":"How chips talk to each other","description":"Shared rule books, lanes and packets, and checking the rules are kept.","url":"https://ip.nirmaan.online/knowledge/how-chips-talk/","educationalLevel":"For anyone","timeRequired":"PT13M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Chips for everyone","url":"https://ip.nirmaan.online/knowledge/chips-for-everyone/"}}]}</script>
+<!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
 <!-- knav:top -->
@@ -238,7 +241,7 @@
 <section class="band" id="rules">
 <div class="wrap">
 <h2>Two chips can only talk if they follow the same rules</h2>
-<p>The main chip in a laptop, its memory, its camera and the gadget you plug into it were often made by different companies. They still understand each other, because each one follows the same written rule book, called a <b>standard</b>. A standard says what each wire is for, how fast to send, what a message looks like, and what to do when something goes wrong.</p>
+<p>The main chip in a laptop, its memory, its camera and the gadget you plug into it were often made by different companies. They still understand each other, because each one follows the same written rule book, called a <b><dfn id="term-standard">standard</dfn></b>. A standard says what each wire is for, how fast to send, what a message looks like, and what to do when something goes wrong.</p>
 <p>These rules are not written by one chip maker alone. Groups of companies meet, agree on them, write them down and publish them. A new version of a standard can be written so it still works with the old one: the USB version published in October 2022, for example, still works with older USB gadgets.</p>
 <p class="like"><b>It's like</b> a language. Two people from different towns can chat because they learned the same words and the same grammar.</p>
 <details class="deeper">
@@ -280,7 +283,7 @@
 <section class="band" id="packets">
 <div class="wrap">
 <h2>Messages travel in packets, with a label and a check code</h2>
-<p>A long message is cut into small pieces called <b>packets</b>. Each packet starts with a label that says where it is going and, on many links, which number it is. Then comes the data itself, and at the end a <b>check code</b> worked out from the data.</p>
+<p>A long message is cut into small pieces called <b><dfn id="term-packets">packets</dfn></b>. Each packet starts with a label that says where it is going and, on many links, which number it is. Then comes the data itself, and at the end a <b>check code</b> worked out from the data.</p>
 <p>The receiving chip works out the check code again from what arrived. If the two agree, it answers "got it". If they don't, some bits were damaged on the way, so it throws the packet away. On many links it then asks for the packet again, and the sender keeps a copy of each packet until it hears "got it". That is what the picture at the top shows.</p>
 <p class="like"><b>It's like</b> writing the number of sweets on the outside of a parcel. If the count inside doesn't match the number on the box, you know something went wrong on the way.</p>
 <details class="deeper">
@@ -310,7 +313,7 @@
 <div class="wrap">
 <h2>One gadget, many kinds of link</h2>
 <p>Open up a laptop and you find many links, each with its own rule book. One joins the main chip to its memory chips. A fast one reaches the storage drive or a graphics chip. Others carry pictures from the camera and out to the screen, and USB talks to whatever you plug in. Ethernet carries the internet down a cable, and Wi-Fi carries it by radio.</p>
-<p>Some packages now hold several small chips side by side, called <b>chiplets</b>. They talk across very short links inside the package, and those links have a rule book too. <a href="/knowledge/wafer-to-chip/#stack">From wafer to finished chip</a> shows how such packages are put together.</p>
+<p>Some packages now hold several small chips side by side, called <b><dfn id="term-chiplets">chiplets</dfn></b>. They talk across very short links inside the package, and those links have a rule book too. <a href="/knowledge/wafer-to-chip/#stack">From wafer to finished chip</a> shows how such packages are put together.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For grown-ups</span> Go deeper: which standard carries what</summary>
 <dl class="kfacts">
@@ -330,7 +333,7 @@
 <div class="wrap">
 <h2>Every block is checked against the rule book</h2>
 <p>A link block that breaks a rule may not work with chips and gadgets from other companies. So before anyone trusts a new block, it is checked against the rule book, twice over.</p>
-<p>First, while it is still a design inside a computer, the team tests it in a simulation with a ready-made partner called <b>verification IP</b>. It plays the chip at the other end of the link: it sends packets, watches every answer and points out any answer that breaks a rule. How testbenches and rule checks work is explained in <a href="/knowledge/checking-a-chip/">Checking a chip</a>.</p>
+<p>First, while it is still a design inside a computer, the team tests it in a simulation with a ready-made partner called <b><dfn id="term-verification-ip">verification IP</dfn></b>. It plays the chip at the other end of the link: it sends packets, watches every answer and points out any answer that breaks a rule. How testbenches and rule checks work is explained in <a href="/knowledge/checking-a-chip/">Checking a chip</a>.</p>
 <p>Later, real chips and gadgets are tested too. Some of the groups that write the rule books hold testing events and name official test labs, and products that pass can be listed as meeting the standard.</p>
 <p class="wow"><b>Wow:</b> verification IP doesn't know what the team wants to test. It reports what was sent and spots broken rules, but the engineers still have to understand the rule book to write good tests.</p>
 <details class="deeper">
