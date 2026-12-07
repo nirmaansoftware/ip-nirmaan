@@ -43,7 +43,7 @@ At the top, for the whole course:
   for each, the lessons it needs. An edge never points forward in the suggested
   route (the catalog test fails if it does, C6).
 - **Total time**: a target. The page shows "About N minutes", computed from the
-  word count, never typed.
+  word count (drawn tables left out, `docs/KNOWLEDGE_RULES.md`), never typed.
 - **Whole-course check**: the plan for the course page's 10 questions with
   worked answers (C8).
 - **Coverage check**: which lessons cover which topics of a public syllabus.

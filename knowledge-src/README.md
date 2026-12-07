@@ -118,6 +118,15 @@ register (`data-kit="bits"`, `site/README.md`). It costs about 1 KB at 4 bits,
 slots carry `data-kit-v` (0 is the top bit) and its reading line
 `data-kit-read`, the hooks the register writes the stored row into.
 
+`bits` and `bit-states` both take `--readings`, a comma list drawn from
+`unsigned`, `signed` and `hex` (shown in that order, each at most once; default
+all three, the same bytes as before the option). A lesson taught before two's
+complement draws its row and its table with `--readings unsigned,hex`, so the
+reading line, the table's columns and what the register reads aloud carry no
+signed value; give both drawings the same list. In a `[[picture]]` the option
+goes in `argv` like any other. Unsigned and hex only saves 3,009 bytes on an
+8-bit table (about 16 KB instead of 19 KB).
+
 ## State machines
 
 A state diagram needs no simulator either. Write the machine as a small TOML
