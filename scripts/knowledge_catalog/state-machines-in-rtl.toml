@@ -1,0 +1,9 @@
+title = "State machines in RTL"
+level = "S"
+
+lessons = [
+  {id = "fsm-01", title = "Coding a state machine"},
+  {id = "fsm-02", title = "State encoding: binary, one-hot, Gray"},
+  {id = "fsm-03", title = "Worked example: a sequence detector"},
+  {id = "fsm-04", title = "Worked example: a serial receiver"},
+]

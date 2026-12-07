@@ -13,11 +13,18 @@ This product includes third-party files under their own licences:
   src/nirmaan/integrations/firmware_soc/picorv32.v (notice in the file header).
 - Fonts under the SIL Open Font License: site/assets/fonts/
   (see the OFL-*.txt files there).
-- The India outline in site/knowledge/india-sand-to-chips/chips.js is
+- The India outline in site/knowledge/india-sand-to-chips/index.html is
   simplified from Natural Earth, Admin 0 Countries at 1:10m, India point of
   view (ne_10m_admin_0_countries_ind, nvkelso/natural-earth-vector commit
-  9380cca), which is in the public domain. Every vertex lies within 0.007
-  degrees of a Natural Earth vertex (coordinates rounded to 0.01 degrees).
+  9380cca), which is in the public domain. Every vertex lay within 0.007
+  degrees of a Natural Earth vertex (coordinates rounded to 0.01 degrees);
+  the page stores them projected into its picture and rounded to 0.1 drawing
+  units, which moves each by less than 0.004 degrees more.
+
+Quoted third-party words in docs/knowledge-factcheck/ and
+docs/knowledge-blueprints/: each file names its sources in its Sources list.
+Quoted words belong to their authors and stay under the licence named for
+their source; this repository's LICENSE does not cover them.
 
 This product also includes nirmaan.online's shared stylesheet and scripts,
 copied unchanged from the nirmaansoftware/Nirmaan repository, which Nirmaan

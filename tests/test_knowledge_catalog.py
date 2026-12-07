@@ -37,7 +37,20 @@ def test_catalog_schema_and_every_lesson_folder_is_a_catalog_entry() -> None:
     assert set(NAV.LEVELS.values()) == {"For anyone", "For students", "For engineers"}
     published = {c.slug for c in CAT.courses.values() if c.published}
     for folder in (p.parent.name for p in KNOWLEDGE.glob("*/index.html")):
+        if folder in NAV.LEARNER:  # the glossary and the A to Z (tests/test_knowledge_learner_pages.py)
+            continue
         assert folder in slugs and (folder in published or folder not in CAT.courses), folder
+
+
+def test_the_whole_curriculum_map_is_seeded() -> None:
+    # 37 courses and 241 lessons through Wave 5, 2 later courses (10 lessons), and the 12 live lessons.
+    assert len(CAT.courses) == 40
+    assert len(list((ROOT / "scripts" / "knowledge_catalog").glob("*.toml"))) == 41
+    assert sum(lesson.status == "planned" for lesson in CAT.lessons) == 251
+    assert [t.label for t in CAT.tracks] == ["How chips work", "Making chips", "Chip IP", "Chip design",
+                                             "Who makes what"]
+    design = next(t for t in CAT.tracks if t.slug == "designing-chips")
+    assert [name for name, _ in design.groups] == ["Designing", "Checking", "Building"]
 
 
 def test_the_first_release_courses_are_seeded() -> None:
@@ -107,6 +120,8 @@ def test_sitemap_is_exactly_the_live_pages() -> None:
     for course in CAT.courses.values():
         if course.published:
             live += [f"/knowledge/{course.slug}/", *(lesson.url for lesson in course.lessons)]
+    live += ["/knowledge/a-z/", "/knowledge/glossary/"]
+    live += [f"/knowledge/notes/{c.slug}/" for c in CAT.courses.values() if c.published]
     assert _sitemap_urls() == live
     for url in live[1:]:
         assert (SITE / url.strip("/") / "index.html").is_file(), url
@@ -196,3 +211,16 @@ def test_headings_keep_powers_and_indexes_as_plain_text() -> None:
     assert NAV.plain("A truth table lists every row: 2<sup>n</sup> of them") == (
         "A truth table lists every row: 2^n of them")
     assert NAV.plain("2<sup>10</sup> and t<sub>PD</sub> &amp; more") == "2^(10) and t_(PD) & more"
+
+
+def test_reading_time_skips_drawn_tables_and_counts_written_ones(tmp_path: Path, monkeypatch) -> None:
+    prose = "<p>" + "word " * 400 + "</p>"
+    cells = "".join(f"<tr><td>{n}</td><td>row {n}</td></tr>" for n in range(200))
+    drawn = f'<table class="kd-table kd-states-table" id="r-table"><caption>All</caption>{cells}</table>'
+    written = f'<table class="facts"><caption>All</caption>{cells}</table>'
+    monkeypatch.setattr(NAV, "KNOWLEDGE", tmp_path)
+    lesson = NAV.Lesson(id="t", slug="t", title="T", level="S", status="draft", course="c", number=1)
+    (tmp_path / "t").mkdir()
+    for table, want in ((drawn, 2), (written, 5)):  # 400 words; 400 plus 601 in the written table
+        (tmp_path / "t" / "index.html").write_text(f"<main>{prose}{table}</main>", encoding="utf-8")
+        assert NAV.minutes(lesson) == want

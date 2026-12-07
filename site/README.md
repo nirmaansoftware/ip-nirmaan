@@ -30,8 +30,8 @@ Every page meets this site's rules: fonts self-hosted, no third-party
 requests, and no inline script except the theme bootstrap every page shares
 (so the CSP needs no new hash).
 
-Tracks, courses and lessons (council record 2026-12-07): the tabs are the overview and five tracks
-(the hubs); the twelve explainers are the course "Chips for everyone"; a published course has a page at
+Tracks, courses and lessons (council record 2026-12-07): the tabs are "Start" (the overview)
+and five tracks (the hubs); the twelve explainers are the course "Chips for everyone"; a published course has a page at
 `/knowledge/<course>/`.
 
 `scripts/knowledge_catalog/` is the source of truth: `tracks.toml` places the courses (in suggested-route
@@ -109,9 +109,9 @@ storage, no randomness, no timers that repeat (`tests/test_knowledge_kit.py`).
 | `v1/core.js` | `NKit`: motion gate, aria-live readout, arrow keys, play once in view with Replay (`data-kit="play"`), predict mode's held answers (`NKit.hold`), Go deeper opened for printing | 3,000 |
 | `v1/stepper.js` | `data-kit="stepper"`: Back, Next, arrow keys, Home, End or a tap walk the items of `[data-kit-steps]`; `[data-kit-at=k]` parts get `is-on`, the readout copies item k; with `data-kit-predict`, `[data-kit-answer]` parts wait for the first step | 3,000 |
 | `v1/quiz.js` | `data-kit="quiz"`: Check yourself, one `fieldset` per question; Check shows the page's own words for the chosen option; unlimited retries, nothing kept | 3,000 |
-| `v1/gates.js` | `data-kit="gates"`: gates and truth table player; native toggle buttons `[data-kit-input]` (`aria-pressed`) pick the stored row `tr[data-in]` of a table drawn by `knowledge_draw.py`, which gets `is-on` and `aria-current`; the picture's `[data-kit-in]` and `[data-kit-out]` slots show its bits, the readout its `data-say`; nothing evaluated | 3,000 |
+| `v1/gates.js` | `data-kit="gates"`: gates and truth table player; native toggle buttons `[data-kit-input]` (`aria-pressed`) pick the stored row `tr[data-in]` of a table drawn by `knowledge_draw.py`, which gets `is-on` and `aria-current`; the picture's `[data-kit-in]` and `[data-kit-out]` slots show its bits, the readout its `data-say`; a circuit's row fills each `[data-kit-net]` slot from its `data-nets` and marks `[data-kit-wire]` wires at 1 `is-on`; rows with `data-from` are the states of a circuit with a loop, and a press moves only to a row whose `data-from` names the row shown; nothing evaluated | 3,000 |
 | `v1/kit.css` | Styles for the above, and base styles for drawings (`.kd`) and their tables (`.kd-table`); motion under `.motion`, transform and opacity only | 3,000 |
-| `v1/gates.css` | Styles for `gates.js`: the drawing in the text colour, the row in use marked; a page using the gates player links it | 3,000 |
+| `v1/gates.css` | Styles for `gates.js`: the drawing in the text colour, the row in use and a circuit's wires at 1 marked; a page using the gates player links it | 3,000 |
 | `v1/bits.js` | `data-kit="bits"`: bit register; native toggle buttons `[data-kit-bit]` (`aria-pressed`, top bit first) pick the stored row of a `knowledge_draw.py bit-states` table (its `th scope=row` holds the pattern), which gets `is-on` and `aria-current`; the picture's `[data-kit-v]` slots show the pattern, `[data-kit-read]` and the readout the row's unsigned, signed and hex readings; nothing converted | 3,000 |
 | `v1/bits.css` | Styles for `bits.js`: the drawing in the text colour, the row in use marked; a page using the bit register links it | 3,000 |
 | `v1/wave.js` | `data-kit="wave"`: a cursor over a waveform drawn by `knowledge_draw.py wave`; Previous, Next, arrow keys, Home, End or a tap move it across the stored time points (`g.kd-cycle`); that point and its `tr[data-cycle]` row get `is-on`, the readout fills `data-kit-say` (`{t}` time, `{v}` values); with `data-kit-predict`, `[data-kit-answer]` parts wait for the first move | 3,000 |
@@ -161,10 +161,19 @@ How the kit works:
   class, so with scripts off, before the script runs, or if it fails, the
   picture is complete; printing shows the answers too. Nothing animates when
   the answers appear, so reduced motion changes nothing. An answer may be the
-  steps list, a drawn table (wrap it: `<div data-kit-answer>`, since drawings
-  are pasted byte for byte) or part of a drawing, never Next, Back or the
+  steps list, a drawn table or part of a drawing, never Next, Back or the
   readout. Mark only the part that answers the question; hidden answers keep
-  their space. The readout's first words pose the question. Tests:
+  their space. Drawings are pasted byte for byte, so a page does not edit one
+  to mark a part: the drawer marks it (`knowledge-src/README.md`, "Marking
+  the answer of a predict moment"). `wave --answer NAME` marks one signal's
+  row in the SVG (`g.kd-sig`) and its column cells in the table, so the
+  inputs stay in view while the reader predicts the output;
+  `bits --answer read` and `bit-states --answer read` mark only the reading,
+  never the bits; `--answer-for ID` gives the mark for an answer outside
+  player `ID`. `kit-hidden` works the same on an SVG group (its children
+  inherit `visibility`) and on a table cell (the column keeps its width), so
+  `core.js` needs nothing more. To hide a whole drawing, wrap it:
+  `<div data-kit-answer>`. The readout's first words pose the question. Tests:
   `answer_problems` and `predict_problems` in `tests/test_knowledge_kit.py`,
   used by `stepper_problems` there and by `wave_problems` and `fsm_problems`
   in `tests/test_knowledge_kit_wave.py` and `_fsm.py`, which also run the

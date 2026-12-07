@@ -1,0 +1,12 @@
+title = "Formal verification"
+level = "E"
+start_with = "checking-a-chip"
+
+lessons = [
+  {id = "fv-01", title = "All inputs at once: states and reachability"},
+  {id = "fv-02", title = "Bounded model checking and counterexamples"},
+  {id = "fv-03", title = "Full proofs: induction and helper invariants"},
+  {id = "fv-04", title = "Assumptions and over-constraint"},
+  {id = "fv-05", title = "Equivalence checking"},
+  {id = "fv-06", title = "Where formal fits on a real chip"},
+]
