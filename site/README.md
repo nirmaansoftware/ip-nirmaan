@@ -90,6 +90,26 @@ preference, and every animated rule is scoped to it (a test checks this).
 
 The terminal and the ladder have a Replay button.
 
+### Knowledge kit
+
+Shared lesson scripts in `knowledge/kit/v1/`, served with an immutable cache
+header, so a changed file gets a new version folder, never an edit in place. A
+page loads `core.js` first, then only the components it uses, all `defer`, and
+opts in with `data-kit="<name>"`. The kit reads every word from the page and
+only moves between states the HTML already holds; with scripts off the page is
+complete. No fetch, no storage, no randomness, no timers that repeat
+(`tests/test_knowledge_kit.py`).
+
+| File | What it does | Ceiling (bytes) |
+|---|---|---|
+| `v1/core.js` | `NKit`: motion gate, aria-live readout, arrow keys, play once in view with Replay (`data-kit="play"`), Go deeper opened for printing | 3,000 |
+| `v1/stepper.js` | `data-kit="stepper"`: Back, Next, arrow keys, Home, End or a tap walk the items of `[data-kit-steps]`; `[data-kit-at=k]` parts get `is-on`, the readout copies item k | 3,000 |
+| `v1/quiz.js` | `data-kit="quiz"`: Check yourself, one `fieldset` per question; Check shows the page's own words for the chosen option; unlimited retries, nothing kept | 3,000 |
+| `v1/kit.css` | Styles for the above; motion under `.motion`, transform and opacity only | 3,000 |
+
+The kit's JS and CSS together stay within 30,000 bytes, and one page loads at
+most 12,000 of them (council record 2026-12-07, C9).
+
 ## Rules (enforced by `tests/test_landing_site.py`)
 
 - Stat tiles match `stats.json` (see below).
