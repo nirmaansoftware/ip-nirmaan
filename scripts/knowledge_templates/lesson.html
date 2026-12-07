@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[title]] · IP Nirmaan Knowledge</title>
+<meta name="description" content="[[tagline]]">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/[[slug]]/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/[[slug]]/">
+<meta property="og:title" content="[[title]]">
+<meta property="og:description" content="[[tagline]]">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<!-- example: page style (delete this comment, or replace it with the page's own style element). Layout only,
+in the site's pages layer, for example @layer pages { .kgrid { display: grid; gap: var(--s2); } }. No animation,
+transition or @keyframes, and no colour but the site's tokens, var(--ink-2), var(--line-2) and the like; it
+counts in the page's 45,000 bytes (C9), and the anatomy test checks it. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<!-- /knav:kit -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>[[title]]</h1>
+<p class="lead" id="in-one-line">{{fill: In one line: one plain sentence a class 10 student can read}}</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>{{fill: trace (or predict, compute, explain) objective O1 from the blueprint row}}</li>
+<li>{{fill: predict (or trace, compute, explain) objective O2; a third, O3, is optional}}</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!--[warm-up]-->
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>{{fill: one retrieval question from a prerequisite lesson}}</summary><p>{{fill: its answer, in one or two sentences}}</p></details>
+</div>
+</div>
+</section>
+<!--[/warm-up]-->
+<section class="band" id="picture">
+<div class="wrap">
+<h2>{{fill: what the central picture shows}}</h2>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
+<svg viewBox="0 0 300 80" role="img" aria-label="{{fill: the whole picture in words}}">
+<g data-kit-at="0"><rect x="10" y="10" width="80" height="60" fill="none" stroke="currentColor"/><text x="50" y="45" text-anchor="middle" fill="currentColor">{{fill: A}}</text></g>
+<g data-kit-at="1"><rect x="110" y="10" width="80" height="60" fill="none" stroke="currentColor"/><text x="150" y="45" text-anchor="middle" fill="currentColor">{{fill: B}}</text></g>
+<g data-kit-at="2"><rect x="210" y="10" width="80" height="60" fill="none" stroke="currentColor"/><text x="250" y="45" text-anchor="middle" fill="currentColor">{{fill: C}}</text></g>
+</svg>
+<ol data-kit-steps>
+<li>{{fill: step 1, one sentence}}</li>
+<li>{{fill: step 2, one sentence}}</li>
+<li>{{fill: step 3, one sentence}}</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the picture">
+<button type="button" data-kit-back>Back</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Predict {{fill: what happens at step 2}}, then press Next.</p>
+</div>
+</div>
+<p class="cap">{{fill: a caption; for a computing picture the "Simplified model" line, for a drawn waveform "Drawn to explain; not a simulation run"}}</p>
+</div>
+</section>
+<!--[kit:gates]--><!-- example: gates player (delete this comment). Draw the symbol with
+python3 scripts/knowledge_draw.py gate --type and --in a,b --id and2 --label "...", and its table with
+truth-table --in a,b --out "y=a & b" --expect y=0001 --id and2 --label "..." --format html (--expect fails on a wrong column), and wrap:
+<div class="gates" data-kit="gates">[svg][table]<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="Inputs">
+<button type="button" data-kit-input aria-pressed="false">a</button> ...</div>
+<p data-kit-readout aria-live="polite">Press an input to flip it.</p></div></div> --><!--[/kit:gates]-->
+<!--[kit:bits]--><!-- example: bit register (delete this comment). Draw with
+python3 scripts/knowledge_draw.py bits --value 5 --width 4 --id b4 --label "..." and bit-states --width 4 --id b4, and wrap:
+<div class="bits" data-kit="bits">[svg][table]<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="Flip a bit">
+<button type="button" data-kit-bit aria-pressed="false">bit 3</button> ... (top bit first)</div>
+<p data-kit-readout aria-live="polite">Press a bit to flip it.</p></div></div> --><!--[/kit:bits]-->
+<!--[kit:wave]--><!-- example: waveform cursor (delete this comment). Draw from a recorded run
+(knowledge-src/README.md), with knowledge_draw.py wave, and wrap:
+<figure class="wave" data-kit="wave" data-kit-say="At {t}: {v}.">[svg]<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor"><button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button></div>
+<p data-kit-readout aria-live="polite">Press Next to put the cursor on the first time point.</p></div>[table]</figure> --><!--[/kit:wave]-->
+<!--[kit:fsm]--><!-- example: state machine player (delete this comment). Draw with knowledge_draw.py fsm, and wrap:
+<figure class="fsm" data-kit="fsm" data-kit-say="Clock {k}: in state {s} with {i}, so {o}; at the clock edge it moves to {n}.">[svg]<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="Step through the clocks">
+<button type="button" data-kit-back>Back</button><button type="button" data-kit-next>Next</button></div>
+<p data-kit-readout aria-live="polite">Press Next to run the first clock.</p></div>[table]</figure> --><!--[/kit:fsm]-->
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>{{fill: stop 1 heading}}</h2>
+<p>{{fill: first-year student level. Define each new word once: <dfn id="term-example">example term</dfn>}}</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: {{fill: topic}}</summary>
+<p>{{fill: working-engineer level; nothing a Check yourself question tests lives only here}}</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>{{fill: stop 2 heading}}</h2>
+<p>{{fill: text}}</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>{{fill: stop 3 heading; 3 to 6 stops, add sections like this one}}</h2>
+<p>{{fill: text}}</p>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: {{fill: what is worked out}}</h2>
+<p>{{fill: numbers worked step by step; numbers that look like real delays say "teaching model, not a real process"}}</p>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>{{fill: the one thing the learner changes, and what to look for}}</p>
+<div class="quiz kone">
+<details><summary>{{fill: Show what happens}}</summary><p>{{fill: what happens, and why}}</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>{{fill: optional one line: pick an answer and press Check; nothing is counted or kept}}</p>
+<fieldset class="kit-q">
+<legend>{{fill: Q1, tied to O1}}</legend>
+<label><input type="radio" name="q1" value="a"> {{fill: option}}</label>
+<label><input type="radio" name="q1" value="b"> {{fill: option}}</label>
+<label><input type="radio" name="q1" value="c"> {{fill: option}}</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>{{fill: Yes: why}}</li>
+<li data-kit-for="b">{{fill: Not quite: why}}</li>
+<li data-kit-for="c">{{fill: Not quite: why}}</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>{{fill: Q2, tied to O2}}</legend>
+<label><input type="radio" name="q2" value="a"> {{fill: option}}</label>
+<label><input type="radio" name="q2" value="b"> {{fill: option}}</label>
+<label><input type="radio" name="q2" value="c"> {{fill: option}}</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">{{fill: Not quite: why}}</li>
+<li data-kit-for="b" data-kit-right>{{fill: Yes: why}}</li>
+<li data-kit-for="c">{{fill: Not quite: why}}</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>{{fill: Q3, on the lesson's misconception}}</legend>
+<label><input type="radio" name="q3" value="a"> {{fill: option}}</label>
+<label><input type="radio" name="q3" value="b"> {{fill: option}}</label>
+<label><input type="radio" name="q3" value="c"> {{fill: option}}</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">{{fill: Not quite: why}}</li>
+<li data-kit-for="b">{{fill: Not quite: why}}</li>
+<li data-kit-for="c" data-kit-right>{{fill: Yes: why}}</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>{{fill: Q4, from two lessons back in the suggested route}}</legend>
+<label><input type="radio" name="q4" value="a"> {{fill: option}}</label>
+<label><input type="radio" name="q4" value="b"> {{fill: option}}</label>
+<label><input type="radio" name="q4" value="c"> {{fill: option}}</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>{{fill: Yes: why}}</li>
+<li data-kit-for="b">{{fill: Not quite: why}}</li>
+<li data-kit-for="c">{{fill: Not quite: why}}</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>{{fill: key idea 1}}</li>
+<li>{{fill: key idea 2}}</li>
+<li>{{fill: key idea 3}}</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2></summary>
+<ol>
+<li><a href="https://{{fill: URL}}">{{fill: title}}</a>, {{fill: publisher}}, {{fill: date or undated}}. Read on {{fill: D Month YYYY}}.</li>
+<li><a href="https://{{fill: URL}}">{{fill: title}}</a>, {{fill: publisher}}, {{fill: date or undated}}. Read on {{fill: D Month YYYY}}.</li>
+</ol>
+<p class="checked">Last checked: {{fill: D Month YYYY}}.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<!-- /knav:end -->
+</main>
+</body>
+</html>
