@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplexers, decoders and encoders · IP Nirmaan Knowledge</title>
+<meta name="description" content="Choosing one input, lighting one output, and naming the one that is on.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/multiplexers-and-decoders/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/multiplexers-and-decoders/">
+<meta property="og:title" content="Multiplexers, decoders and encoders">
+<meta property="og:description" content="Choosing one input, lighting one output, and naming the one that is on.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion. */
+@layer pages {
+  .kscroll { overflow-x: auto; }
+  .kcirc svg { display: block; width: 100%; max-width: 26rem; height: auto; margin-top: var(--s2); }
+  .bits svg { display: block; width: 100%; max-width: 18rem; height: auto; margin-top: var(--s2); }
+  .kstates { margin-top: var(--s2); }
+  .kd-table { margin-top: 0.5rem; }
+  .kd-table caption { font-size: var(--fs-small); }
+  .kd-table :is(th, td) { text-align: center; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/gates.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/bits.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/gates.js" defer></script>
+<script src="/knowledge/kit/v1/bits.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Multiplexers, decoders and encoders","item":"https://ip.nirmaan.online/knowledge/multiplexers-and-decoders/"}]},{"@type":"LearningResource","name":"Multiplexers, decoders and encoders","description":"Choosing one input, lighting one output, and naming the one that is on.","url":"https://ip.nirmaan.online/knowledge/multiplexers-and-decoders/","educationalLevel":"For students","timeRequired":"PT10M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Digital logic</li><li aria-current="page">Multiplexers, decoders and encoders</li></ol></nav>
+<p class="eyebrow">Lesson 6 of 8 in Digital logic · About 10 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Digital logic, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Multiplexers, decoders and encoders</h1>
+<p class="lead" id="in-one-line">A multiplexer lets a number choose which one of several inputs reaches its single output, like a channel selector; a decoder turns a number into one switched-on wire, and an encoder does the reverse.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>trace which input a multiplexer passes to its output for a given select code;</li>
+<li>compute how many select lines a multiplexer needs and how many outputs a decoder has;</li>
+<li>explain why an encoder needs a priority rule when more than one input is on.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Bits, binary and hex, Gates and truth tables and Boolean algebra and De Morgan's laws.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Two select lines name one of four inputs</a></li><li><a href="#stop-1">A multiplexer is a switch steered by a number</a></li><li><a href="#stop-2">Inside a 2-to-1 multiplexer: Y = S'·I0 + S·I1</a></li><li><a href="#stop-3">A decoder: n inputs, 2^n outputs, exactly one high</a></li><li><a href="#stop-4">Encoders, and the priority encoder</a></li><li><a href="#stop-5">A multiplexer as a lookup table</a></li><li><a href="#stop-6">A demultiplexer: a decoder with a data input</a></li><li><a href="#example">Worked example: a decoder, a priority encoder and an XOR</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>Write a sum of products (an OR of AND terms, one for each row whose output is 1) for a 2-input function that is 1 only when A = 1 and B = 0.</summary><p>AB', that is A AND NOT B. Only one row gives 1, so there is one term, and it is 1 only for A = 1, B = 0. A multiplexer is built the same way.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Two select lines name one of four inputs</h2>
+<p>A 4-to-1 multiplexer passes one of four data inputs, I0 to I3, to its output Y; two select lines, S1 and S0, say which. Below is its select half: each line E0 to E3 opens the AND gate of one data input, so the one E that is 1 decides which input reaches Y.</p>
+<div class="kpic" id="mux-steps" data-kit="stepper" data-kit-predict data-kit-count="Code {k} of {n}.">
+<ol data-kit-steps data-kit-answer>
+<li>00 is the number 0: E0 = 1, so Y = I0.</li>
+<li>01 is 1: E1 = 1, so Y = I1.</li>
+<li>10 is 2: E2 = 1, so Y = I2. Press S1 below and watch E2.</li>
+<li>11 is 3: E3 = 1, so Y = I3. Each code sets exactly one E.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Choose a select code">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">00</button>
+<button type="button" data-kit-at="1">01</button>
+<button type="button" data-kit-at="2">10</button>
+<button type="button" data-kit-at="3">11</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">S1S0 = 10. Predict which data input reaches Y, then press Next.</p>
+</div>
+</div>
+<div class="gates kcirc" data-kit="gates">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-circuit" id="sel2" viewBox="0 0 356 434" role="img" aria-label="The select half of a 4-to-1 multiplexer. S1 and S0 each go through a NOT gate. Four AND gates each take one pattern of the select lines and drive one enable line: E0 for 00, E1 for 01, E2 for 10, E3 for 11. Each enable line opens the AND gate of one data input, I0 to I3. Shown with S1 = S0 = 0, so E0 = 1."><g class="kd-g" data-gate="nS1"><path class="kd-gate-body" d="M80 146L120 170L80 194Z"/><circle class="kd-bubble" cx="125" cy="170" r="5"/></g><g class="kd-g" data-gate="nS0"><path class="kd-gate-body" d="M80 218L120 242L80 266Z"/><circle class="kd-bubble" cx="125" cy="242" r="5"/></g><g class="kd-g" data-gate="E0"><path class="kd-gate-body" d="M228 26H248A36 36 0 0 1 248 98H228Z"/></g><g class="kd-g" data-gate="E1"><path class="kd-gate-body" d="M228 122H248A36 36 0 0 1 248 194H228Z"/></g><g class="kd-g" data-gate="E2"><path class="kd-gate-body" d="M228 218H248A36 36 0 0 1 248 290H228Z"/></g><g class="kd-g" data-gate="E3"><path class="kd-gate-body" d="M228 314H248A36 36 0 0 1 248 386H228Z"/></g><path class="kd-wire" data-kit-wire="S1" d="M32 170H80M202 242H228M54 338H228M54 406H202M54 170V406M202 242V406"/><circle class="kd-dot" data-kit-wire="S1" cx="54" cy="170" r="3"/><circle class="kd-dot" data-kit-wire="S1" cx="54" cy="338" r="3"/><circle class="kd-dot" data-kit-wire="S1" cx="202" cy="338" r="3"/><path class="kd-wire" data-kit-wire="S0" d="M214 170H228M32 242H80M66 362H228M66 420H214M66 242V420M214 170V420"/><circle class="kd-dot" data-kit-wire="S0" cx="66" cy="242" r="3"/><circle class="kd-dot" data-kit-wire="S0" cx="66" cy="362" r="3"/><circle class="kd-dot" data-kit-wire="S0" cx="214" cy="362" r="3"/><path class="kd-wire is-on" data-kit-wire="nS1" d="M178 50H228M178 146H228M130 170H178M178 50V170"/><circle class="kd-dot is-on" data-kit-wire="nS1" cx="178" cy="146" r="3"/><path class="kd-wire is-on" data-kit-wire="nS0" d="M190 74H228M130 242H190M190 266H228M190 74V266"/><circle class="kd-dot is-on" data-kit-wire="nS0" cx="190" cy="242" r="3"/><path class="kd-wire is-on" data-kit-wire="E0" d="M284 62H324"/><path class="kd-wire" data-kit-wire="E1" d="M284 158H324"/><path class="kd-wire" data-kit-wire="E2" d="M284 254H324"/><path class="kd-wire" data-kit-wire="E3" d="M284 350H324"/><text class="kd-name" x="26" y="175" text-anchor="end">S1</text><text class="kd-name" x="26" y="247" text-anchor="end">S0</text><text class="kd-net" x="134" y="164" text-anchor="start">nS1</text><text class="kd-net" x="134" y="236" text-anchor="start">nS0</text><text class="kd-name" x="330" y="67" text-anchor="start">E0</text><text class="kd-name" x="330" y="163" text-anchor="start">E1</text><text class="kd-name" x="330" y="259" text-anchor="start">E2</text><text class="kd-name" x="330" y="355" text-anchor="start">E3</text><text class="kd-v" x="42" y="164" text-anchor="middle" data-kit-net="S1">0</text><text class="kd-v" x="42" y="236" text-anchor="middle" data-kit-net="S0">0</text><text class="kd-v" x="165" y="164" text-anchor="start" data-kit-net="nS1">1</text><text class="kd-v" x="165" y="236" text-anchor="start" data-kit-net="nS0">1</text><text class="kd-v" x="312" y="56" text-anchor="middle" data-kit-net="E0">1</text><text class="kd-v" x="312" y="152" text-anchor="middle" data-kit-net="E1">0</text><text class="kd-v" x="312" y="248" text-anchor="middle" data-kit-net="E2">0</text><text class="kd-v" x="312" y="344" text-anchor="middle" data-kit-net="E3">0</text></svg>
+<details class="kstates" data-kit-answer="mux-steps"><summary>Every select code: 4</summary>
+<table class="kd-table kd-tt-table" id="sel2-table"><caption>Every select code and the one enable line it sets</caption><thead><tr><th scope="col" class="kd-in">S1</th><th scope="col" class="kd-in">S0</th><th scope="col" class="kd-out">E0</th><th scope="col" class="kd-out">E1</th><th scope="col" class="kd-out">E2</th><th scope="col" class="kd-out">E3</th></tr></thead><tbody><tr data-row="0" data-in="00" data-out="1000" data-nets="S1=0 S0=0 nS1=1 nS0=1 E0=1 E1=0 E2=0 E3=0" data-say="S1 = 0, S0 = 0, so E0 = 1, E1 = 0, E2 = 0, E3 = 0"><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="01" data-out="0100" data-nets="S1=0 S0=1 nS1=1 nS0=0 E0=0 E1=1 E2=0 E3=0" data-say="S1 = 0, S0 = 1, so E0 = 0, E1 = 1, E2 = 0, E3 = 0"><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr data-row="2" data-in="10" data-out="0010" data-nets="S1=1 S0=0 nS1=0 nS0=1 E0=0 E1=0 E2=1 E3=0" data-say="S1 = 1, S0 = 0, so E0 = 0, E1 = 0, E2 = 1, E3 = 0"><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr data-row="3" data-in="11" data-out="0001" data-nets="S1=1 S0=1 nS1=0 nS0=0 E0=0 E1=0 E2=0 E3=1" data-say="S1 = 1, S0 = 1, so E0 = 0, E1 = 0, E2 = 0, E3 = 1"><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>
+</details>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="Select lines"><button type="button" data-kit-input aria-pressed="false">S1</button><button type="button" data-kit-input aria-pressed="false">S0</button></div>
+<p data-kit-readout aria-live="polite">Press S1 or S0 to flip it.</p></div>
+</div>
+<p class="cap">The buttons pick a stored row and light the wires at 1. This select half is also a 2-to-4 decoder (stop 3). Simplified model: outputs change the instant an input changes. Real gates take a short time to respond.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>A multiplexer is a switch steered by a number</h2>
+<p>A <dfn id="term-multiplexer">multiplexer</dfn> (mux) has several data inputs, one output and a few <dfn id="term-select-line">select line</dfn>s. The select lines hold a binary number, the select code, and the data input with that number is connected to the output. It acts like a rotary switch turned by bits instead of a hand.</p>
+<p>Each select line is one bit, so n lines make an n-bit number with 2<sup>n</sup> codes. That is why n select lines choose among 2<sup>n</sup> inputs, not n: 2 lines choose among 4, 3 among 8, 4 among 16. Going back, 64 inputs need 6 lines, since 2<sup>6</sup> = 64.</p>
+<div class="bits" data-kit="bits">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-bits" id="sel" viewBox="0 0 242 150" role="img" aria-label="Four select lines holding 1101, with place weights 8, 4, 2 and 1: read as a number, 13"><g class="kd-bitrow" data-bits="1101" data-unsigned="13"><g class="kd-bit" id="sel-b3" data-bit="3" data-v="1" data-w="8"><text class="kd-idx" x="34" y="18" text-anchor="middle">bit 3</text><rect class="kd-bit-box" x="8" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="34" y="63" text-anchor="middle" data-kit-v="0">1</text><text class="kd-w" x="34" y="100" text-anchor="middle">8</text></g><g class="kd-bit" id="sel-b2" data-bit="2" data-v="1" data-w="4"><text class="kd-idx" x="92" y="18" text-anchor="middle">bit 2</text><rect class="kd-bit-box" x="66" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="92" y="63" text-anchor="middle" data-kit-v="1">1</text><text class="kd-w" x="92" y="100" text-anchor="middle">4</text></g><g class="kd-bit" id="sel-b1" data-bit="1" data-v="0" data-w="2"><text class="kd-idx" x="150" y="18" text-anchor="middle">bit 1</text><rect class="kd-bit-box" x="124" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="150" y="63" text-anchor="middle" data-kit-v="2">0</text><text class="kd-w" x="150" y="100" text-anchor="middle">2</text></g><g class="kd-bit" id="sel-b0" data-bit="0" data-v="1" data-w="1"><text class="kd-idx" x="208" y="18" text-anchor="middle">bit 0</text><rect class="kd-bit-box" x="182" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="208" y="63" text-anchor="middle" data-kit-v="3">1</text><text class="kd-w" x="208" y="100" text-anchor="middle">1</text></g></g><text class="kd-read" x="8" y="136" text-anchor="start" data-kit-read="">unsigned 13</text></svg>
+<details class="kstates"><summary>Every code: 16</summary>
+<table class="kd-table kd-states-table" id="sel-table"><caption>Every code of four select lines, read as a number: 16 codes, 0 to 15</caption><thead><tr><th scope="col">bits</th><th scope="col">unsigned</th></tr></thead><tbody><tr><th scope="row">0000</th><td>0</td></tr><tr><th scope="row">0001</th><td>1</td></tr><tr><th scope="row">0010</th><td>2</td></tr><tr><th scope="row">0011</th><td>3</td></tr><tr><th scope="row">0100</th><td>4</td></tr><tr><th scope="row">0101</th><td>5</td></tr><tr><th scope="row">0110</th><td>6</td></tr><tr><th scope="row">0111</th><td>7</td></tr><tr><th scope="row">1000</th><td>8</td></tr><tr><th scope="row">1001</th><td>9</td></tr><tr><th scope="row">1010</th><td>10</td></tr><tr><th scope="row">1011</th><td>11</td></tr><tr><th scope="row">1100</th><td>12</td></tr><tr><th scope="row">1101</th><td>13</td></tr><tr><th scope="row">1110</th><td>14</td></tr><tr><th scope="row">1111</th><td>15</td></tr></tbody></table>
+</details>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="Flip a select line"><button type="button" data-kit-bit aria-pressed="true">S3</button><button type="button" data-kit-bit aria-pressed="true">S2</button><button type="button" data-kit-bit aria-pressed="false">S1</button><button type="button" data-kit-bit aria-pressed="true">S0</button></div>
+<p data-kit-readout aria-live="polite">Press a select line to flip it.</p></div>
+</div>
+<p class="cap">The four select lines of a 16-to-1 multiplexer, S3 as bit 3. Read as an unsigned number (a plain count from 0), 1101 is 8 + 4 + 1 = 13, so input I13 reaches the output. 0000 to 1111 are 16 codes.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: a 16-to-1 from 4-to-1s</summary>
+<p>Four 4-to-1 multiplexers share S1 and S0 and each picks one input from its group of four (I0 to I3, I4 to I7, I8 to I11, I12 to I15). A fifth, steered by S3 and S2, picks one of their outputs. For 1101, S3S2 = 11 picks the group I12 to I15 and S1S0 = 01 its second input: I13. Large multiplexers are built as trees like this, also from 2-to-1s.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Inside a 2-to-1 multiplexer: Y = S'·I0 + S·I1</h2>
+<p>Write · for AND, + for OR and a prime for NOT, so S' is NOT S. A 2-to-1 multiplexer has one select line: Y = I0 when S = 0, and Y = I1 when S = 1. As an equation, Y = S'·I0 + S·I1. When S = 0, S' = 1, so the first term equals I0 and the second is 0; when S = 1 it is the other way round.</p>
+<div class="gates kcirc" data-kit="gates">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-circuit" id="mux2" viewBox="0 0 411 208" role="img" aria-label="A 2-to-1 multiplexer built from gates. S goes through a NOT gate. The top AND gate takes I0 and NOT S, the bottom one S and I1, and an OR gate joins them into Y. Shown with every input 0."><g class="kd-g" data-gate="nS"><path class="kd-gate-body" d="M68 86L108 110L68 134Z"/><circle class="kd-bubble" cx="113" cy="110" r="5"/></g><g class="kd-g" data-gate="a0"><path class="kd-gate-body" d="M171 26H191A36 36 0 0 1 191 98H171Z"/></g><g class="kd-g" data-gate="a1"><path class="kd-gate-body" d="M171 122H191A36 36 0 0 1 191 194H171Z"/></g><g class="kd-g" data-gate="Y"><path class="kd-gate-body" d="M292 74Q302 110 292 146Q325.6 146 348 110Q325.6 74 292 74Z"/></g><path class="kd-wire" data-kit-wire="S" d="M32 110H68M54 146H171M54 110V146"/><circle class="kd-dot" data-kit-wire="S" cx="54" cy="110" r="3"/><path class="kd-wire" data-kit-wire="I0" d="M32 50H171"/><path class="kd-wire" data-kit-wire="I1" d="M32 170H171"/><path class="kd-wire is-on" data-kit-wire="nS" d="M157 74H171M118 110H157M157 74V110"/><path class="kd-wire" data-kit-wire="a0" d="M227 62H266M266 98H296.4M266 62V98"/><path class="kd-wire" data-kit-wire="a1" d="M278 122H296.4M227 158H278M278 122V158"/><path class="kd-wire" data-kit-wire="Y" d="M348 110H388"/><text class="kd-name" x="26" y="115" text-anchor="end">S</text><text class="kd-name" x="26" y="55" text-anchor="end">I0</text><text class="kd-name" x="26" y="175" text-anchor="end">I1</text><text class="kd-net" x="122" y="104" text-anchor="start">nS</text><text class="kd-net" x="231" y="56" text-anchor="start">a0</text><text class="kd-net" x="231" y="152" text-anchor="start">a1</text><text class="kd-name" x="394" y="115" text-anchor="start">Y</text><text class="kd-v" x="42" y="104" text-anchor="middle" data-kit-net="S">0</text><text class="kd-v" x="42" y="44" text-anchor="middle" data-kit-net="I0">0</text><text class="kd-v" x="42" y="164" text-anchor="middle" data-kit-net="I1">0</text><text class="kd-v" x="144" y="104" text-anchor="start" data-kit-net="nS">1</text><text class="kd-v" x="253" y="56" text-anchor="start" data-kit-net="a0">0</text><text class="kd-v" x="253" y="152" text-anchor="start" data-kit-net="a1">0</text><text class="kd-v" x="376" y="104" text-anchor="middle" data-kit-net="Y">0</text></svg>
+<details class="kstates"><summary>Every row: 8</summary>
+<table class="kd-table kd-tt-table" id="mux2-table"><caption>Every row of the 2-to-1 multiplexer: Y is I0 when S = 0 and I1 when S = 1</caption><thead><tr><th scope="col" class="kd-in">S</th><th scope="col" class="kd-in">I0</th><th scope="col" class="kd-in">I1</th><th scope="col" class="kd-out">Y</th></tr></thead><tbody><tr data-row="0" data-in="000" data-out="0" data-nets="S=0 I0=0 I1=0 nS=1 a0=0 a1=0 Y=0" data-say="S = 0, I0 = 0, I1 = 0, so Y = 0"><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="001" data-out="0" data-nets="S=0 I0=0 I1=1 nS=1 a0=0 a1=0 Y=0" data-say="S = 0, I0 = 0, I1 = 1, so Y = 0"><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr data-row="2" data-in="010" data-out="1" data-nets="S=0 I0=1 I1=0 nS=1 a0=1 a1=0 Y=1" data-say="S = 0, I0 = 1, I1 = 0, so Y = 1"><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr data-row="3" data-in="011" data-out="1" data-nets="S=0 I0=1 I1=1 nS=1 a0=1 a1=0 Y=1" data-say="S = 0, I0 = 1, I1 = 1, so Y = 1"><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="4" data-in="100" data-out="0" data-nets="S=1 I0=0 I1=0 nS=0 a0=0 a1=0 Y=0" data-say="S = 1, I0 = 0, I1 = 0, so Y = 0"><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="5" data-in="101" data-out="1" data-nets="S=1 I0=0 I1=1 nS=0 a0=0 a1=1 Y=1" data-say="S = 1, I0 = 0, I1 = 1, so Y = 1"><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr data-row="6" data-in="110" data-out="0" data-nets="S=1 I0=1 I1=0 nS=0 a0=0 a1=0 Y=0" data-say="S = 1, I0 = 1, I1 = 0, so Y = 0"><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr data-row="7" data-in="111" data-out="1" data-nets="S=1 I0=1 I1=1 nS=0 a0=0 a1=1 Y=1" data-say="S = 1, I0 = 1, I1 = 1, so Y = 1"><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+</details>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="2-to-1 multiplexer inputs"><button type="button" data-kit-input aria-pressed="false">S</button><button type="button" data-kit-input aria-pressed="false">I0</button><button type="button" data-kit-input aria-pressed="false">I1</button></div>
+<p data-kit-readout aria-live="polite">Press S, I0 or I1 to flip it.</p></div>
+</div>
+<p>So a multiplexer is one AND gate per data input, each opened by its own select pattern, and an OR gate to join them. With the picture's enable lines, the 4-to-1 is Y = E0·I0 + E1·I1 + E2·I2 + E3·I3, where E0 = S1'S0', E1 = S1'S0, E2 = S1S0' and E3 = S1S0. Exactly one E is 1 for any code, so exactly one data input gets through.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>A decoder: n inputs, 2<sup>n</sup> outputs, exactly one high</h2>
+<p>A <dfn id="term-decoder">decoder</dfn> turns an n-bit code into 2<sup>n</sup> output lines and sets to 1 only the line whose number the code is. A group of lines in which exactly one is 1 is called <dfn id="term-one-hot">one-hot</dfn>. The picture's select half is a 2-to-4 decoder: inputs S1 S0, outputs E0 to E3. Named the usual way, with inputs A1 A0: Y0 = A1'A0', Y1 = A1'A0, Y2 = A1A0', Y3 = A1A0.</p>
+<p>A typical use is choosing one of many devices: four lines and a 4-to-16 decoder can pick which of 16 devices should listen, instead of 16 separate lines.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: decoders inside memories</summary>
+<p>In a read-only memory, the address goes to a decoder, whose one active output selects one row of stored bits; N address bits give 2<sup>N</sup> rows, the size of the truth table it holds. Large memories split the address: some bits drive the row decoder and the rest drive multiplexers that pick among columns, which keeps the lines shorter and faster.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Encoders, and the priority encoder</h2>
+<p>An <dfn id="term-encoder">encoder</dfn> does the reverse of a decoder: it has 2<sup>n</sup> inputs, expects exactly one to be on, and outputs that input's number in n bits. A 4-to-2 encoder gives 10 when I2 is on. From gates, Y1 = I2 + I3 (the inputs whose number has bit 1 set) and Y0 = I1 + I3.</p>
+<p>When two inputs are on, it goes wrong. With I1 and I2 on, Y1 = 1 from I2 and Y0 = 1 from I1: the output 11 names I3, which is off. A <dfn id="term-priority-encoder">priority encoder</dfn> adds a rule: the highest-numbered input that is on wins, so I1 and I2 give 10. Its equations are Y1 = I3 + I2 and Y0 = I3 + I2'·I1. It also has a valid output, V = I3 + I2 + I1 + I0, so that the 00 of I0 differs from no input at all.</p>
+<details class="kstates"><summary>Both encoders, every row: 16</summary>
+<div class="kscroll">
+<table class="kd-table kd-tt-table" id="enc-table"><caption>A plain 4-to-2 encoder (P1 P0) and a priority encoder (Y1 Y0, valid V), for every row of I3 I2 I1 I0</caption><thead><tr><th scope="col" class="kd-in">I3</th><th scope="col" class="kd-in">I2</th><th scope="col" class="kd-in">I1</th><th scope="col" class="kd-in">I0</th><th scope="col" class="kd-out">P1</th><th scope="col" class="kd-out">P0</th><th scope="col" class="kd-out">Y1</th><th scope="col" class="kd-out">Y0</th><th scope="col" class="kd-out">V</th></tr></thead><tbody><tr data-row="0" data-in="0000" data-out="00000" data-say="I3 = 0, I2 = 0, I1 = 0, I0 = 0, so P1 = 0, P0 = 0, Y1 = 0, Y0 = 0, V = 0"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="0001" data-out="00001" data-say="I3 = 0, I2 = 0, I1 = 0, I0 = 1, so P1 = 0, P0 = 0, Y1 = 0, Y0 = 0, V = 1"><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr data-row="2" data-in="0010" data-out="01011" data-say="I3 = 0, I2 = 0, I1 = 1, I0 = 0, so P1 = 0, P0 = 1, Y1 = 0, Y0 = 1, V = 1"><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr data-row="3" data-in="0011" data-out="01011" data-say="I3 = 0, I2 = 0, I1 = 1, I0 = 1, so P1 = 0, P0 = 1, Y1 = 0, Y0 = 1, V = 1"><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr data-row="4" data-in="0100" data-out="10101" data-say="I3 = 0, I2 = 1, I1 = 0, I0 = 0, so P1 = 1, P0 = 0, Y1 = 1, Y0 = 0, V = 1"><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr data-row="5" data-in="0101" data-out="10101" data-say="I3 = 0, I2 = 1, I1 = 0, I0 = 1, so P1 = 1, P0 = 0, Y1 = 1, Y0 = 0, V = 1"><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr data-row="6" data-in="0110" data-out="11101" data-say="I3 = 0, I2 = 1, I1 = 1, I0 = 0, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 0, V = 1"><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr data-row="7" data-in="0111" data-out="11101" data-say="I3 = 0, I2 = 1, I1 = 1, I0 = 1, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 0, V = 1"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr data-row="8" data-in="1000" data-out="11111" data-say="I3 = 1, I2 = 0, I1 = 0, I0 = 0, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="9" data-in="1001" data-out="11111" data-say="I3 = 1, I2 = 0, I1 = 0, I0 = 1, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="10" data-in="1010" data-out="11111" data-say="I3 = 1, I2 = 0, I1 = 1, I0 = 0, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="11" data-in="1011" data-out="11111" data-say="I3 = 1, I2 = 0, I1 = 1, I0 = 1, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="12" data-in="1100" data-out="11111" data-say="I3 = 1, I2 = 1, I1 = 0, I0 = 0, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="13" data-in="1101" data-out="11111" data-say="I3 = 1, I2 = 1, I1 = 0, I0 = 1, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="14" data-in="1110" data-out="11111" data-say="I3 = 1, I2 = 1, I1 = 1, I0 = 0, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="15" data-in="1111" data-out="11111" data-say="I3 = 1, I2 = 1, I1 = 1, I0 = 1, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+</div>
+</details>
+<p class="cap">P1 P0 is the plain encoder, Y1 Y0 the priority encoder. They agree whenever at most one input is on, and differ in rows such as 0110 (P = 11, Y = 10).</p>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>A multiplexer as a lookup table</h2>
+<p>Connect a function's inputs to the select lines and tie each data input to a fixed 0 or 1: the output column of its truth table. The select code picks the row, and the multiplexer outputs the value stored for it. With S1 = A, S0 = B and data inputs 0, 1, 1, 0, a 4-to-1 multiplexer gives A XOR B (columns Y and X agree).</p>
+<table class="kd-table kd-tt-table" id="lut-table"><caption>Y: a 4-to-1 multiplexer with S1 = A, S0 = B and data inputs 0, 1, 1, 0. X: A XOR B</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-out">Y</th><th scope="col" class="kd-out">X</th></tr></thead><tbody><tr data-row="0" data-in="00" data-out="00" data-say="A = 0, B = 0, so Y = 0, X = 0"><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="01" data-out="11" data-say="A = 0, B = 1, so Y = 1, X = 1"><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="2" data-in="10" data-out="11" data-say="A = 1, B = 0, so Y = 1, X = 1"><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr data-row="3" data-in="11" data-out="00" data-say="A = 1, B = 1, so Y = 0, X = 0"><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table>
+<p>Other constants give any other 2-input function, with no new gates; a 2<sup>n</sup>-to-1 multiplexer can make any function of n inputs.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: universal, then too big</summary>
+<p>Multiplexers can build AND, OR and NOT, so they are universal. Lookup tables of this kind are how some programmable chips work: the constants are set after the chip is made. The cost doubles with each input, so it pays off up to about 5 or 6 inputs.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>A demultiplexer: a decoder with a data input</h2>
+<p>A <dfn id="term-demultiplexer">demultiplexer</dfn> works the other way round from a multiplexer: one data input D, select lines and 2<sup>n</sup> outputs. The select code chooses which output receives D; every other output stays 0. Inside, it is a decoder whose output k is ANDed with D: code 10 with D = 1 gives Y2 = 1, and with D = 0 every output is 0.</p>
+</div>
+</section>
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: a decoder, a priority encoder and an XOR</h2>
+<ul>
+<li>2-to-4 decoder, A1A0 = 10: Y0 = A1'A0' = 0·1 = 0, Y1 = A1'A0 = 0·0 = 0, Y2 = A1A0' = 1·1 = 1, Y3 = A1A0 = 1·0 = 0. Only Y2 is high.</li>
+<li>Priority encoder, I3 I2 I1 I0 = 0110: I2 and I1 are on, and I2 is higher, so the output is 10. Check: Y1 = I3 + I2 = 0 + 1 = 1, Y0 = I3 + I2'·I1 = 0 + 0·1 = 0, V = 1.</li>
+<li>Multiplexer as XOR, A = 1 and B = 0: the select code 10 picks I2, which is tied to 1, so Y = 1 = 1 XOR 0 (row 10 of the table above).</li>
+</ul>
+</div>
+</section>
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Suppose the data inputs of the 4-to-1 are tied to I0 to I3 = 0, 0, 0, 1. Then Y = E3. In the picture, step S1 and S0 through 00, 01, 10 and 11 and watch E3.</p>
+<div class="quiz kone">
+<details><summary>Show what happens</summary><p>E3, and so Y, is 1 only for 11, where S1 = 1 and S0 = 1: the multiplexer now computes S1 AND S0. The data inputs 0001 are the AND gate's truth table column.</p></details>
+</div>
+</div>
+</section>
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A 4-to-1 multiplexer has S1S0 = 01 and data inputs I0 to I3 = 1, 0, 1, 1. What is Y?</legend>
+<label><input type="radio" name="q1" value="a"> 1, the value of I0</label>
+<label><input type="radio" name="q1" value="b"> 0, the value of I1</label>
+<label><input type="radio" name="q1" value="c"> 1, because most inputs are 1</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: I0 is chosen by 00. The code 01 is the number 1.</li>
+<li data-kit-for="b" data-kit-right>Yes. 01 is 1, so Y = I1 = 0, whatever the other inputs are.</li>
+<li data-kit-for="c">Not quite: a multiplexer does not vote. It passes one input: I1 = 0.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>How many select lines does a 16-to-1 multiplexer need?</legend>
+<label><input type="radio" name="q2" value="a"> 16, one per input</label>
+<label><input type="radio" name="q2" value="b"> 8</label>
+<label><input type="radio" name="q2" value="c"> 4</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the select lines form a number, and 16 lines make 65,536 codes.</li>
+<li data-kit-for="b">Not quite: 8 lines make 2<sup>8</sup> = 256 codes.</li>
+<li data-kit-for="c" data-kit-right>Yes. 2<sup>4</sup> = 16: codes 0000 to 1111 name inputs I0 to I15.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A 3-to-8 decoder gets 101. Which output is high?</legend>
+<label><input type="radio" name="q3" value="a"> Y5 only</label>
+<label><input type="radio" name="q3" value="b"> Y2 and Y0, one for each 1</label>
+<label><input type="radio" name="q3" value="c"> Y3</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. 101 is 4 + 1 = 5, and a decoder's outputs are one-hot.</li>
+<li data-kit-for="b">Not quite: that copies the bits. A decoder sets one line, the one the whole number names.</li>
+<li data-kit-for="c">Not quite: 101 is 5, not 3.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A plain 4-to-2 encoder, Y1 = I2 + I3 and Y0 = I1 + I3, has I1 and I2 both on. What does it output?</legend>
+<label><input type="radio" name="q4" value="a"> 10, because I2 is the higher input</label>
+<label><input type="radio" name="q4" value="b"> 11, which names I3, an input that is off</label>
+<label><input type="radio" name="q4" value="c"> 01, because I1 is the lower input</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is what a priority encoder gives. This one has no rule: I2 sets Y1 and I1 sets Y0.</li>
+<li data-kit-for="b" data-kit-right>Yes. Both ORs see a 1, so the output is 11, a wrong answer; a priority rule would pick I2 and give 10.</li>
+<li data-kit-for="c">Not quite: Y1 = I2 + I3 = 1, so the output starts with 1.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From "Boolean algebra and De Morgan's laws": remove the bar from NOT(A·B·C).</legend>
+<label><input type="radio" name="q5" value="a"> A'·B'·C'</label>
+<label><input type="radio" name="q5" value="b"> A + B + C</label>
+<label><input type="radio" name="q5" value="c"> A' + B' + C'</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: breaking the bar also turns the ANDs into ORs. A'·B'·C' is NOT(A + B + C).</li>
+<li data-kit-for="b">Not quite: the bar stays over each letter.</li>
+<li data-kit-for="c" data-kit-right>Yes. The bar breaks over each letter and every AND becomes OR: the result is 0 only when A, B and C are all 1.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A multiplexer passes the data input whose number is on its select lines: n select lines choose among 2<sup>n</sup> inputs, not n.</li>
+<li>A decoder sets exactly one of 2<sup>n</sup> outputs (one-hot); a demultiplexer is a decoder that sends a data input to that output.</li>
+<li>An encoder turns one active input into its number; when several are on, a priority encoder lets the highest win.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-multiplexer">multiplexer</a></li>
+<li><a href="#term-select-line">select line</a></li>
+<li><a href="#term-decoder">decoder</a></li>
+<li><a href="#term-one-hot">one-hot</a></li>
+<li><a href="#term-encoder">encoder</a></li>
+<li><a href="#term-priority-encoder">priority encoder</a></li>
+<li><a href="#term-demultiplexer">demultiplexer</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(7)</span></summary>
+<ol>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_9.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 9: Combinational Logic Functions</a>, Tony R. Kuphaldt (chapter by David Zitzelsberger), undated. Read on 7 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/">6.004 Computation Structures, 4.1 Annotated Slides: Combinational Logic</a>, MIT OpenCourseWare, Spring 2017. Read on 7 December 2026.</li>
+<li><a href="https://en.wikibooks.org/wiki/Digital_Circuits/Multiplexers-Demultiplexers">Digital Circuits: Multiplexers-Demultiplexers</a>, Wikibooks, last edited 14 June 2017. Read on 7 December 2026.</li>
+<li><a href="https://en.wikibooks.org/wiki/Digital_Circuits/Encoders-Decoders">Digital Circuits: Encoders-Decoders</a>, Wikibooks, last edited 11 October 2018. Read on 7 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Priority_encoder">Priority encoder</a>, Wikipedia (background), last edited 26 May 2026. Read on 7 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/One-hot">One-hot</a>, Wikipedia (background), last edited 15 November 2026. Read on 7 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_7.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 7: Boolean Algebra</a>, Tony R. Kuphaldt, undated. Read on 7 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 7 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 6 of 8 in Digital logic</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

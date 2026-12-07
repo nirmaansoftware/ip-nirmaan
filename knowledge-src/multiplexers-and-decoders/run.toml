@@ -1,0 +1,59 @@
+# The pictures of /knowledge/multiplexers-and-decoders/, drawn by scripts/knowledge_draw.py (no recorded run).
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/multiplexers-and-decoders --check
+# Select codes are read unsigned only: a code is a plain count, and the page needs no signed reading.
+# The central picture's table of rows is the predict moment's answer: the page wraps its fold in
+# data-kit-answer="mux-steps", so it waits for the first step of the predict stepper.
+
+# The central picture: the select half of a 4-to-1 multiplexer (a 2-to-4 decoder), for the gates player.
+[[picture]]
+out = "select-circuit.svg"
+argv = ["circuit", "--netlist", "select.toml", "--id", "sel2",
+        "--label", "The select half of a 4-to-1 multiplexer. S1 and S0 each go through a NOT gate. Four AND gates each take one pattern of the select lines and drive one enable line: E0 for 00, E1 for 01, E2 for 10, E3 for 11. Each enable line opens the AND gate of one data input, I0 to I3. Shown with S1 = S0 = 0, so E0 = 1."]
+
+[[picture]]
+out = "select-circuit.html"
+argv = ["circuit", "--netlist", "select.toml", "--id", "sel2", "--format", "html",
+        "--label", "Every select code and the one enable line it sets"]
+
+# Stop 1: the four select lines of a 16-to-1 multiplexer, as a bit register.
+[[picture]]
+out = "select-code.svg"
+argv = ["bits", "--value", "0b1101", "--width", "4", "--readings", "unsigned", "--id", "sel",
+        "--label", "Four select lines holding 1101, with place weights 8, 4, 2 and 1: read as a number, 13"]
+
+[[picture]]
+out = "select-states.html"
+argv = ["bit-states", "--width", "4", "--readings", "unsigned", "--id", "sel",
+        "--label", "Every code of four select lines, read as a number: 16 codes, 0 to 15"]
+
+# Stop 2: a 2-to-1 multiplexer for the gates player, data inputs as buttons.
+[[picture]]
+out = "mux2-circuit.svg"
+argv = ["circuit", "--netlist", "mux2.toml", "--id", "mux2",
+        "--label", "A 2-to-1 multiplexer built from gates. S goes through a NOT gate. The top AND gate takes I0 and NOT S, the bottom one S and I1, and an OR gate joins them into Y. Shown with every input 0."]
+
+[[picture]]
+out = "mux2-circuit.html"
+argv = ["circuit", "--netlist", "mux2.toml", "--id", "mux2", "--format", "html",
+        "--label", "Every row of the 2-to-1 multiplexer: Y is I0 when S = 0 and I1 when S = 1"]
+
+# Stop 4: a plain 4-to-2 encoder (P1, P0) beside a priority encoder (Y1, Y0 and the valid output V),
+# for all 16 rows of I3 I2 I1 I0. They differ only in rows with more than one input on.
+[[picture]]
+out = "encoder-table.html"
+argv = ["truth-table", "--in", "I3,I2,I1,I0",
+        "--out", "P1=I2 | I3", "--out", "P0=I1 | I3",
+        "--out", "Y1=I3 | I2", "--out", "Y0=I3 | (~I2 & I1)", "--out", "V=I3 | I2 | I1 | I0",
+        "--expect", "P1=0000111111111111", "--expect", "P0=0011001111111111",
+        "--expect", "Y1=0000111111111111", "--expect", "Y0=0011000011111111", "--expect", "V=0111111111111111",
+        "--id", "enc", "--format", "html",
+        "--label", "A plain 4-to-2 encoder (P1 P0) and a priority encoder (Y1 Y0, valid V), for every row of I3 I2 I1 I0"]
+
+# Stop 5: a 4-to-1 multiplexer as a lookup table. S1 = A, S0 = B, data inputs 0, 1, 1, 0 (the mux
+# equation with those constants, column Y) beside A XOR B (column X).
+[[picture]]
+out = "xor-lut.html"
+argv = ["truth-table", "--in", "A,B",
+        "--out", "Y=(~A & ~B & 0) | (~A & B & 1) | (A & ~B & 1) | (A & B & 0)",
+        "--out", "X=A ^ B", "--expect", "Y=0110", "--expect", "X=0110", "--id", "lut", "--format", "html",
+        "--label", "Y: a 4-to-1 multiplexer with S1 = A, S0 = B and data inputs 0, 1, 1, 0. X: A XOR B"]
