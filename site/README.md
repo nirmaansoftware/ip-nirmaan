@@ -183,7 +183,7 @@ was checked locally, in a browser against `python3 -m http.server`, and what was
 - **10 Alt text:** no `<img>`; the drawings are `aria-hidden` or carry `role="img"` and a label.
 - **11 Compression:** the two added fonts are 33 KB and 39 KB.
 - **Facts:** every claim in the two main lines and the part 2 map has a source row in
-  `docs/knowledge-factcheck/2026-12-06-parts-1-2-main-lines.md`; two of the founder's lines have none and are flagged there.
+  `docs/knowledge-factcheck/sand-to-wafer.md` and `docs/knowledge-factcheck/india-sand-to-chips.md`; two of the founder's lines have none and are flagged there.
 - **14 Mobile:** not measured: looked at by eye at 390 px in a local browser, with no recorded run committed.
 - **16 Links:** every local script, stylesheet and font a knowledge page loads exists (a test checks this); live links not yet checked.
 - **12, 13 Speed and contrast:** not measured (no Lighthouse run). One contrast fix made against the source artifact: the numbers on the dark coal and chip pins in part 2's legend were drawn in the grey text colour.
@@ -239,7 +239,7 @@ items 3 to 5, 17 and 18 are unchanged. What was and was not checked:
 - **16 Links:** every local script and stylesheet the pages load exists, and every pager and tab
   link reaches a page in `site/` (tests check both); the Sources links were opened on 2026-12-06
   by the fact-check seat, and live links on the deployed site are not yet checked.
-- **Facts:** every claim on the explainer has a row in `docs/knowledge-factcheck/2026-12-06-inside-a-chip.md`.
+- **Facts:** every claim on the explainer has a row in `docs/knowledge-factcheck/inside-a-chip.md`.
 
 Who makes chips in India?, added 2026-12-06 (`/knowledge/india-chip-companies/` with `river.js`, part 2
 of Who makes what). No forms, cookies, keys or third-party loads, so items 3 to 5, 17 and 18 are
@@ -257,7 +257,7 @@ unchanged. What was and was not checked:
   differ by shape and word, not by colour alone.
 - **16 Links:** every pager and tab link reaches a page in `site/` (a test checks this); the 31 Sources
   links were opened on 2026-12-06 by the builder and again by the check pass; live links not yet checked.
-- **Facts:** every claim has a row in `docs/knowledge-factcheck/2026-12-06-india-chip-companies.md`.
+- **Facts:** every claim has a row in `docs/knowledge-factcheck/india-chip-companies.md`.
 
 From wafer to finished chip, added 2026-12-06 (`/knowledge/wafer-to-chip/` with `trip.js`, part 4 of
 Making chips). No forms, cookies, keys or third-party loads, so items 3 to 5, 17 and 18 are unchanged.
@@ -274,7 +274,7 @@ What was and was not checked:
   (light), no sideways scroll and no console errors, with no recorded run committed.
 - **16 Links:** every pager and tab link reaches a page in `site/` (a test checks this); the Sources links
   were opened on 2026-12-06 by the builder and again by the check pass; live links not yet checked.
-- **Facts:** every claim has a row in `docs/knowledge-factcheck/2026-12-06-wafer-to-chip.md`.
+- **Facts:** every claim has a row in `docs/knowledge-factcheck/wafer-to-chip.md`.
 
 Many kinds of chips, added 2026-12-07 (`/knowledge/kinds-of-chips/` with `chips.js`, part 2 of How chips
 work). No forms, cookies, keys or third-party loads, so items 3 to 5, 17 and 18 are unchanged. What was and
@@ -291,7 +291,7 @@ was not checked:
   (light), no sideways scroll and no console errors, with no recorded run committed.
 - **16 Links:** every pager and tab link reaches a page in `site/` (a test checks this); the Sources links
   were opened by the builder and again by the check pass; live links not yet checked.
-- **Facts:** every claim has a row in `docs/knowledge-factcheck/2026-12-06-kinds-of-chips.md`.
+- **Facts:** every claim has a row in `docs/knowledge-factcheck/kinds-of-chips.md`.
 
 How chips talk to each other, added 2026-12-07 (`/knowledge/how-chips-talk/` with `talk.js`, part 2 of
 Chip IP). No forms, cookies, keys or third-party loads, so items 3 to 5, 17 and 18 are unchanged. What was
@@ -308,7 +308,7 @@ and was not checked:
   (light), no sideways scroll and no console errors, with no recorded run committed.
 - **16 Links:** every pager and tab link reaches a page in `site/` (a test checks this); the Sources links
   were opened by the builder and again by the check pass; live links not yet checked.
-- **Facts:** every claim has a row in `docs/knowledge-factcheck/2026-12-07-how-chips-talk.md`.
+- **Facts:** every claim has a row in `docs/knowledge-factcheck/how-chips-talk.md`.
 
 ## Deploying
 
