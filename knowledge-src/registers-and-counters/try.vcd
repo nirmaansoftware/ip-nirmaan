@@ -1,0 +1,142 @@
+$date <stripped> $end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module try_tb $end
+$var wire 1 ! mid $end
+$var wire 4 " q_c4 [3:0] $end
+$var wire 4 # q_c [3:0] $end
+$var wire 4 $ q_b [3:0] $end
+$var wire 4 % q_a [3:0] $end
+$var parameter 4 & SEQ_A $end
+$var parameter 4 ' SEQ_B $end
+$var parameter 4 ( SEQ_C $end
+$var reg 1 ) clk $end
+$var reg 1 * in_a $end
+$var reg 1 + in_b $end
+$var reg 1 , in_c $end
+$var integer 32 - errors [31:0] $end
+$scope module c4 $end
+$var wire 1 ) clk $end
+$var parameter 4 . START $end
+$var parameter 32 / WIDTH $end
+$var reg 4 0 q [3:0] $end
+$upscope $end
+$scope module sa $end
+$var wire 1 ) clk $end
+$var wire 1 * din $end
+$var reg 4 1 q [3:0] $end
+$upscope $end
+$scope module sb $end
+$var wire 1 ) clk $end
+$var wire 1 + din $end
+$var reg 4 2 q [3:0] $end
+$upscope $end
+$scope module sc $end
+$var wire 1 ) clk $end
+$var wire 1 , din $end
+$var reg 4 3 q [3:0] $end
+$upscope $end
+$scope begin clock $end
+$upscope $end
+$scope task expect_words $end
+$upscope $end
+$scope task set_inputs $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100 /
+b1101 .
+b1001 (
+b100 '
+b1110 &
+$end
+#0
+$dumpvars
+b0 3
+b0 2
+b0 1
+b1101 0
+b0 -
+1,
+0+
+1*
+0)
+b0 %
+b0 $
+b0 #
+b1101 "
+1!
+$end
+#10
+0!
+1)
+#11
+b1 %
+b1 1
+b1 #
+b1 3
+b1110 "
+b1110 0
+#12
+0,
+1+
+#15
+1!
+0)
+#20
+0!
+1)
+#21
+b1111 "
+b1111 0
+b10 #
+b10 3
+b1 $
+b1 2
+b11 %
+b11 1
+#22
+0+
+#25
+1!
+0)
+#30
+0!
+1)
+#31
+b111 %
+b111 1
+b10 $
+b10 2
+b100 #
+b100 3
+b0 "
+b0 0
+#32
+1,
+0*
+#35
+1!
+0)
+#40
+0!
+1)
+#41
+b1 "
+b1 0
+b1001 #
+b1001 3
+b100 $
+b100 2
+b1110 %
+b1110 1
+#45
+1!
+0)
+#48

@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-07",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "counter_tb.sv": "c7b02634c6ece10f0bf5baa4118ce56ec5f633b8232de70b32929b5499a7cb6c",
+    "load_register.sv": "a506c11c1982586bb01891b2b62a3635d56cf2062e2d8837ead3686bd4ef94cf",
+    "ripple_counter.sv": "b97d2a21310335af15b2dabc0ab578e6d8166328bb184c474dd66490f608821e",
+    "shift_register.sv": "911931bb3675122a17b6eef039c7d4090d3827df770d854a837bf3dcf0a8c5cc",
+    "shift_tb.sv": "eb0ba57103d763bfef81fc0eaa48d3e8524f822edf222a8772ea61d6e6b3476f",
+    "sync_counter.sv": "fd757c3ebb825ad5cea9fcd7aec085b7fd1be92623b891599f737e22d096fb52",
+    "try_tb.sv": "0e17d2450242aa08e39120d2d2224d31a36ee4fe5ab09c3d297a42e3dce53cd8"
+  },
+  "outputs": {
+    "counter.vcd": "6039483e4aa409a67f8d584891563d900ca6ba69d4ef22d62e181fcbba802f0f",
+    "shift.vcd": "7e7b241c52bbd98c93768072916ae4c199afeb775bc54f9b2eeed59087dc152a",
+    "try.vcd": "d4e48c568ff4343bb91ab167a18d42846ee14e5ea6af8db75b4ec1bf3f3d9f9e"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing shift_tb.sv shift_register.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "a0592d56c7b7da0103d8de24ae837d5167562902e82ef911ce63502225da3351",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.051 MB sources in 4 modules, into 0.044 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing try_tb.sv shift_register.sv sync_counter.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "a5e111fe457f22f4d8fcc21bc448176cb0cba13bbc95fe09c31b607de9111765",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.068 MB sources in 5 modules, into 0.043 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing counter_tb.sv load_register.sv sync_counter.sv ripple_counter.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "d637ed9b8164bd7386582aa4b8bacce6e5d8412e39b376512b9f021fdb55f976",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.090 MB sources in 6 modules, into 0.085 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o shift.vvp shift_register.sv shift_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n shift.vvp",
+      "exit_code": 0,
+      "log_lines": 7,
+      "log_sha256": "1681e5a209336952b7d0d30e33243c79ae15eab121df4eb3be00f93cf4128d50",
+      "output": [
+        "VCD info: dumpfile shift.vcd opened for output.",
+        "11 ns: sr 0001, s5 0001",
+        "21 ns: sr 0010, s5 0011",
+        "31 ns: sr 0101, s5 0110",
+        "41 ns: sr 1010, s5 1101",
+        "PASS: sr 0001 0010 0101 1010, s5 1101 after four edges; every change 1 ns after an edge",
+        "shift_tb.sv:80: $finish called at 48 (1ns)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o try.vvp shift_register.sv sync_counter.sv try_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n try.vvp",
+      "exit_code": 0,
+      "log_lines": 8,
+      "log_sha256": "20a200469409feba10f24c59a261ce43c181026cb7e64f5274030b7d5f84750d",
+      "output": [
+        "VCD info: dumpfile try.vcd opened for output.",
+        "5 ns: A 0000, B 0000, C 0000, counter 1101",
+        "17 ns: A 0001, B 0000, C 0001, counter 1110",
+        "27 ns: A 0011, B 0001, C 0010, counter 1111",
+        "37 ns: A 0111, B 0010, C 0100, counter 0000",
+        "47 ns: A 1110, B 0100, C 1001, counter 0001",
+        "PASS: A 1110, B 0100, C 1001 after four edges; counter 1101 1110 1111 0000 0001",
+        "try_tb.sv:67: $finish called at 48 (1ns)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o counter.vvp load_register.sv sync_counter.sv ripple_counter.sv counter_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n counter.vvp",
+      "exit_code": 0,
+      "log_lines": 22,
+      "log_sha256": "c055d1ae2dfb64b9ce2851d562d17baf18419dd8113e793389008e3364b6b1f5",
+      "output": [
+        "VCD info: dumpfile counter.vcd opened for output.",
+        "11 ns: synchronous counter sw shows 0000",
+        "11 ns: ripple counter rq shows 0010",
+        "11 ns: ripple counter rw shows 1110",
+        "12 ns: ripple counter rq shows 0000",
+        "12 ns: ripple counter rw shows 1100",
+        "13 ns: ripple counter rq shows 0100",
+        "13 ns: ripple counter rw shows 1000",
+        "14 ns: ripple counter rw shows 0000",
+        "15 ns: register 0110, c3 111, sw 0000",
+        "21 ns: synchronous counter sw shows 0001",
+        "21 ns: ripple counter rw shows 0001",
+        "21 ns: ripple counter rq shows 0101",
+        "25 ns: register 1010, c3 000, sw 0001",
+        "31 ns: synchronous counter sw shows 0010",
+        "31 ns: ripple counter rq shows 0100",
+        "31 ns: ripple counter rw shows 0000",
+        "32 ns: ripple counter rq shows 0110",
+        "32 ns: ripple counter rw shows 0010",
+        "35 ns: register 1010, c3 001, sw 0010",
+        "PASS: register kept 0110, loaded 1010, kept it; c3 110 111 000 001; ripple from 1111 through 1110 1100 1000 to 0000; ripple from 0011 through 0010 0000 to 0100; all 13 ripple changes",
+        "counter_tb.sv:84: $finish called at 38 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}
