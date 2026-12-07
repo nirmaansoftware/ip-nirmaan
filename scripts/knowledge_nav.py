@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import datetime
 import html
+import json
 import re
 import sys
 import tomllib
@@ -38,7 +39,7 @@ WORDS_PER_MINUTE = 200
 NOTES = ("Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.",
          "Company, product, protocol and tool names are trademarks of their owners.")  # C29
 HOME = ("/knowledge/", "Knowledge home", "Every track and course.")
-HOME_TAB = "Overview"  # the first tab, the Knowledge home
+HOME_TAB = "Start"  # the first tab, the Knowledge home
 HERO = '<header class="band hero">'
 
 
@@ -191,7 +192,9 @@ def state(lesson: Lesson) -> str:
 def site_problems(cat: Catalog) -> list[str]:
     allowed = {t.slug for t in cat.tracks} | {c.slug for c in published(cat)} | {x.slug for x in cat.lessons}
     problems = [f"site/knowledge/{p.parent.name}/ is not a track, a published course or a catalog lesson"
-                for p in sorted(KNOWLEDGE.glob("*/index.html")) if p.parent.name not in allowed]
+                for p in sorted(KNOWLEDGE.glob("*/index.html")) if p.parent.name not in allowed | set(LEARNER)]
+    problems += [f"site/knowledge/{NOTES_DIR}/{p.parent.name}/ is not a published course"
+                 for p in sorted((KNOWLEDGE / NOTES_DIR).glob("*/index.html")) if p.parent.name not in allowed]
     problems += [f"{x.course}.toml: {x.id}: kit component {c} is not in site/knowledge/kit/{KIT_VERSION}/"
                  for x in cat.lessons if state(x) != "planned" for c in x.kit
                  if not (KNOWLEDGE / "kit" / KIT_VERSION / f"{c}.js").is_file()]
@@ -351,10 +354,10 @@ def lesson_end(cat: Catalog, lesson: Lesson) -> tuple[str, str | None]:
 
 
 def plain(markup: str) -> str:
-    """A heading as plain text; a power or an index keeps its meaning ("2<sup>n</sup>" reads "2^n")."""
+    """Markup as plain text on one line; a power or an index keeps its meaning ("2<sup>n</sup>" reads "2^n")."""
     markup = re.sub(r"<sup>(.*?)</sup>", lambda m: "^" + (m[1] if len(m[1]) == 1 else f"({m[1]})"), markup)
     markup = re.sub(r"<sub>(.*?)</sub>", lambda m: "_" + (m[1] if len(m[1]) == 1 else f"({m[1]})"), markup)
-    return html.unescape(re.sub(r"<[^>]+>", "", markup)).strip()
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", markup)).split())
 
 
 def stops(page: str) -> list[tuple[str, str]]:
@@ -638,9 +641,276 @@ def write_course(cat: Catalog, course: Course, home: str) -> tuple[Path, str]:
 def write_sitemap(cat: Catalog) -> tuple[Path, str]:
     urls = ["/", "/knowledge/"] + [url(t.slug) for t in cat.tracks]
     urls += [u for c in published(cat) for u in [url(c.slug), *(x.url for x in c.lessons)]]
+    urls += learner_urls(cat)
     return SITE / "sitemap.xml", ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/'
                                   'schemas/sitemap/0.9">\n' + "".join(f"  <url>\n    <loc>{SITE_URL}{u}</loc>\n  </url>\n"
                                                                        for u in urls) + "</urlset>\n")
+
+
+# ---- Learner pages (council record 2026-12-07 C14, W0-9) --------------------------------------------------
+# The glossary, the A to Z, one printable notes page per published course, the "Look it up" links on the
+# Knowledge home and a course page, and JSON-LD on every knowledge page. Terms come from the live lessons'
+# <dfn id> (or a <dfn> whose parent element carries the id); "In one minute" from a lesson's
+# <section id="in-one-minute">. The lessons live today predate both: the notes page says what is missing.
+
+LEARNER = {"a-z": ("A to Z", "Every lesson, course and defined word, in one list."),
+           "glossary": ("Glossary", "Every word a lesson defines, with the sentence that defines it.")}
+NOTES_DIR = "notes"
+AZ_SCRIPT = "/knowledge/a-z/filter.js"
+DFN = re.compile(r'(?:<(\w+)\b[^>]*\bid="([^"]+)"[^>]*>\s*)?<dfn\b([^>]*)>(.*?)</dfn>', re.S)
+BLOCK = re.compile(r"</?(?:p|li|dd|dt|td|th|h[1-6]|figcaption|div|section|summary|blockquote|ol|ul)\b[^>]*>")
+PROVIDER = {"@type": "Organization", "name": "IP Nirmaan", "url": SITE_URL + "/"}
+
+
+@dataclass(frozen=True)
+class Term:
+    name: str  # as the lesson writes it
+    sentence: str
+    lesson: Lesson
+    anchor: str
+
+    @property
+    def key(self) -> str:
+        return " ".join(self.name.split()).casefold()
+
+    @property
+    def slug(self) -> str:
+        return slugify(self.name)
+
+    @property
+    def href(self) -> str:
+        return f"{self.lesson.url}#{self.anchor}"
+
+
+def lesson_main(lesson: Lesson) -> str:
+    """A lesson's <main>, less its generated regions."""
+    page = (KNOWLEDGE / lesson.slug / "index.html").read_text(encoding="utf-8")
+    return re.sub(r"<!-- knav:(\w+) -->.*?<!-- /knav:\1 -->", " ", page[page.index("<main"):page.index("</main>")],
+                  flags=re.S)
+
+
+def lesson_terms(lesson: Lesson) -> tuple[list[Term], list[str]]:
+    """Every <dfn> in a lesson with its anchor and the sentence around it."""
+    main, terms, problems = lesson_main(lesson), [], []
+    for m in DFN.finditer(main):
+        own = re.search(r'\bid="([^"]+)"', m.group(3))
+        anchor = own.group(1) if own else m.group(2)
+        name = plain(m.group(4))
+        if not anchor or not name:
+            problems.append(f"{lesson.slug}: a <dfn> needs its text and an id on it or its parent (C14)")
+            continue
+        start = m.start() + (m.group(0).index("<dfn") if m.group(2) else 0)
+        before = [b.end() for b in BLOCK.finditer(main, 0, start)]
+        after = BLOCK.search(main, m.end())
+        chunk = main[before[-1] if before else 0:start] + "\x00" + main[m.end():after.start() if after else len(main)]
+        sentence = next(s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"“\x00])", plain(chunk)) if "\x00" in s)
+        terms.append(Term(name, sentence.replace("\x00", name).strip(), lesson, anchor))
+    return terms, problems
+
+
+def glossary_terms(cat: Catalog) -> list[Term]:
+    """The live lessons' terms, A to Z; a term defined twice fails the generator (C14)."""
+    terms, problems = [], []
+    for lesson in (x for x in cat.lessons if x.status == "live"):
+        found, bad = lesson_terms(lesson)
+        terms += found
+        problems += bad
+    by_key: dict[str, list[Term]] = {}
+    for term in terms:
+        by_key.setdefault(term.key, []).append(term)
+    problems += [f"term {k!r} is defined more than once: " + ", ".join(f"{t.lesson.slug}#{t.anchor}" for t in ts)
+                 + " (C14: one definition per term)" for k, ts in by_key.items() if len(ts) > 1]
+    if problems:
+        raise SystemExit("knowledge terms:\n  " + "\n  ".join(problems))
+    return sorted(terms, key=lambda t: t.key)
+
+
+def learner_urls(cat: Catalog) -> list[str]:
+    return [url(s) for s in LEARNER] + [url(f"{NOTES_DIR}/{c.slug}") for c in published(cat)]
+
+
+def head_block(trail: list[tuple[str, str]], eyebrow: str, title: str, lede: str) -> str:
+    items = "".join(f'          <li><a href="{h}">{esc(t)}</a></li>\n' for h, t in trail)
+    return (f'<section class="page-head" aria-labelledby="page-title">\n'
+            f'  <div class="page-head__grid" aria-hidden="true"></div>\n  <div class="wrap page-head__inner">\n'
+            f'    <div class="page-head__copy">\n      <nav aria-label="Breadcrumb" class="crumbs mono">\n'
+            f'        <ol role="list">\n{items}          <li aria-current="page">{esc(title)}</li>\n'
+            f'        </ol>\n      </nav>\n      <p class="eyebrow">{esc(eyebrow)}</p>\n'
+            f'      <h1 class="page-head__title display" id="page-title">\n'
+            f'        <span class="line"><span class="accent">{esc(title)}</span></span>\n      </h1>\n'
+            f'      <p class="lede">{esc(lede)}</p>\n    </div>\n  </div>\n</section>\n\n')
+
+
+def shell_page(cat: Catalog, home: str, href: str, title: str, lede: str, main: str, head: str = "") -> str:
+    """A learner page on the Knowledge home's shell, as write_course builds a course page."""
+    full = f"{title} · IP Nirmaan Knowledge"
+    page = home
+    for attr, value in (("<title>", full), ('name="description" content="', lede),
+                        ('rel="canonical" href="', SITE_URL + href), ('property="og:url" content="', SITE_URL + href),
+                        ('property="og:title" content="', full), ('property="og:description" content="', lede)):
+        page = re.sub(re.escape(attr) + r'[^"<]*', lambda _, v=attr + html.escape(value, attr != "<title>"): v, page, count=1)
+    page = set_tabs(page, shell_tabs(cat, "/knowledge/", "true"))
+    page = re.sub(r'<main id="main".*?</main>', lambda _: f'<main id="main" tabindex="-1">\n{main}\n</main>', page,
+                  count=1, flags=re.S)
+    page = re.sub(r'<div class="dock".*?</div>\n\n|  <!--.*?-->\n|<!-- knav:ld -->.*?<!-- /knav:ld -->\n', "", page,
+                  flags=re.S)  # the home's own JSON-LD goes; learner_pass writes this page's after `head`
+    return page.replace("</head>", head + "</head>", 1) if head else page
+
+
+def section(label: str, title: str, text: str, body: str) -> str:
+    return (f'<section class="section" aria-labelledby="{label}">\n  <div class="wrap">\n'
+            f'    <div class="section__head">\n      <h2 class="section__title display" id="{label}">{title}</h2>\n'
+            f'      <p class="section__text">{text}</p>\n    </div>\n{body}\n  </div>\n</section>\n')
+
+
+def term_list(terms: list[Term], cls: str, ids: bool) -> str:
+    items = "".join(f'      <div class="{cls}__item"' + (f' id="{t.slug}"' if ids else "") + ">"
+                    f'<dt>{esc(t.name[:1].upper() + t.name[1:])}</dt><dd>{esc(t.sentence)} '
+                    f'<a href="{t.href}">From {esc(t.lesson.title)}</a></dd></div>\n' for t in terms)
+    return f'    <dl class="{cls}">\n{items}    </dl>'
+
+
+def learner_end(prev) -> str:
+    return block("end", shell_end(prev, None))
+
+
+def write_glossary(cat: Catalog, home: str, terms: list[Term]) -> tuple[Path, str]:
+    live = [x for x in cat.lessons if x.status == "live"]
+    sources = len({t.lesson.slug for t in terms})
+    text = (f"{len(terms)} word{'s' * (len(terms) != 1)} from {sources} of the {len(live)} live lessons, each with the"
+            " sentence that defines it and a link to where it is used. A word joins this list when a lesson marks"
+            " where it defines it." if terms else "No lesson marks a defined word yet.")
+    body = term_list(terms, "kgloss", True) if terms else ""
+    main = (head_block([("/", "Home"), ("/knowledge/", "Knowledge")], "Knowledge · Glossary", "Glossary",
+                       LEARNER["glossary"][1]) + section("words-title", "Words, A to Z", text, body)
+            + learner_end((HOME[0], "Previous", *HOME[1:])))
+    return KNOWLEDGE / "glossary" / "index.html", shell_page(cat, home, url("glossary"), "Glossary",
+                                                              LEARNER["glossary"][1], main)
+
+
+def write_a_z(cat: Catalog, home: str, terms: list[Term]) -> tuple[Path, str]:
+    """Every live lesson and course and every glossary word; a small own script filters it in place (G9)."""
+    entries = ([(x.title, x.url, "Lesson") for x in cat.lessons if x.status == "live"]
+               + [(c.title, url(c.slug), "Course") for c in published(cat)]
+               + [(t.name[:1].upper() + t.name[1:], f"/knowledge/glossary/#{t.slug}", "Word") for t in terms])
+    entries.sort(key=lambda e: (e[0].casefold(), e[2]))
+    items = "".join(f'      <li><a href="{h}">{esc(name)}</a> <span class="kaz__kind">{kind}</span></li>\n'
+                    for name, h, kind in entries)
+    counts = {k: sum(e[2] == k for e in entries) for k in ("Lesson", "Course", "Word")}
+    text = (f"{counts['Lesson']} lessons, {counts['Course']} course{'s' * (counts['Course'] != 1)} and "
+            f"{counts['Word']} word{'s' * (counts['Word'] != 1)}. Type to narrow the list, or use your browser's find.")
+    body = ('    <div class="kaz" role="search" data-az hidden>\n      <label for="az-q">Filter the list</label>\n'
+            '      <input id="az-q" type="search" autocomplete="off" spellcheck="false" />\n'
+            '      <output for="az-q" aria-live="polite"></output>\n    </div>\n'
+            f'    <ul class="kaz__list" id="az-list" role="list">\n{items}    </ul>')
+    main = (head_block([("/", "Home"), ("/knowledge/", "Knowledge")], "Knowledge · A to Z", "A to Z", LEARNER["a-z"][1])
+            + section("az-title", "Everything, A to Z", text, body) + learner_end((HOME[0], "Previous", *HOME[1:])))
+    head = f'  <script src="{AZ_SCRIPT}" defer></script>\n'
+    return KNOWLEDGE / "a-z" / "index.html", shell_page(cat, home, url("a-z"), "A to Z", LEARNER["a-z"][1], main, head)
+
+
+def one_minute(lesson: Lesson) -> str | None:
+    """The body of a lesson's "In one minute" section, its heading and ids dropped, its own links made whole."""
+    m = re.search(r'<section[^>]*\bid="in-one-minute"[^>]*>(.*?)</section>', lesson_main(lesson), re.S)
+    if not m:
+        return None
+    body = re.sub(r"<h2\b.*?</h2>|\sid=\"[^\"]*\"", "", m.group(1), flags=re.S)
+    body = re.sub(r'</?div\b[^>]*>', "", body).replace('href="#', f'href="{lesson.url}#')
+    return "\n".join(line.strip() for line in body.strip().splitlines() if line.strip())
+
+
+def write_notes(cat: Catalog, home: str, course: Course, terms: list[Term]) -> tuple[Path, str]:
+    """A course's notes: each lesson's "In one minute" and its words, generated from what the lessons hold."""
+    parts, have_recap, have_words = [], 0, 0
+    for x in course.lessons:
+        recap, words = one_minute(x), [t for t in terms if t.lesson == x]
+        have_recap += recap is not None
+        have_words += bool(words)
+        parts.append(
+            f'    <article class="knotes__lesson" aria-labelledby="n-{x.slug}">\n'
+            f'      <h2 class="kroute__course" id="n-{x.slug}">{x.number}. <a href="{x.url}">{esc(x.title)}</a></h2>\n'
+            f'      <p class="kroute__tag">{esc(x.tagline)}</p>\n      <h3>In one minute</h3>\n'
+            + (f"      {recap}\n" if recap else '      <p class="knotes__missing">This lesson has no "In one minute"'
+               " section yet.</p>\n")
+            + "      <h3>Words in this lesson</h3>\n"
+            + (term_list(sorted(words, key=lambda t: t.key), "kgloss", False) + "\n" if words
+               else '      <p class="knotes__missing">This lesson marks no defined words yet.</p>\n')
+            + "    </article>")
+    n = len(course.lessons)
+    text = (f'{have_recap} of {n} lessons have an "In one minute" section and {have_words} of {n} mark their words.'
+            " Lessons written before these sections show only their title and link here.")
+    lede = f"Every lesson of {course.title} on one page, to read or print."
+    href = url(f"{NOTES_DIR}/{course.slug}")
+    main = (head_block([("/", "Home"), ("/knowledge/", "Knowledge"), (url(course.slug), course.title)],
+                       f"Course notes · {n} lessons", "Course notes", lede)
+            + section("notes-title", esc(course.title), text, '    <div class="knotes">\n' + "\n".join(parts)
+                      + "\n    </div>")
+            + learner_end((url(course.slug), "Back to the course", course.title, course.tagline)))
+    return (KNOWLEDGE / NOTES_DIR / course.slug / "index.html",
+            shell_page(cat, home, href, f"Course notes: {course.title}", lede, main))
+
+
+def learner_pages(cat: Catalog, home: str) -> list[tuple[Path, str]]:
+    terms = glossary_terms(cat)
+    return ([write_a_z(cat, home, terms), write_glossary(cat, home, terms)]
+            + [write_notes(cat, home, c, terms) for c in published(cat)])
+
+
+def look_it_up(cat: Catalog) -> str:
+    """The Knowledge home's links to the learner pages."""
+    links_ = [(url(s), title, text) for s, (title, text) in LEARNER.items()]
+    links_ += [(url(f"{NOTES_DIR}/{c.slug}"), f"Course notes: {c.title}", "Every lesson's summary and words on one"
+                " page, ready to print.") for c in published(cat)]
+    items = "".join(f'        <li><a href="{h}">{esc(t)}</a><span class="kroute__tag">{esc(x)}</span></li>\n'
+                    for h, t, x in links_)
+    return section("lookup-title", "Look it up", "Find a lesson or a word, or print a course's notes.",
+                   f'    <div class="kroute">\n      <ul class="kroute__lessons klookup" role="list">\n{items}      </ul>\n'
+                   "    </div>").rstrip("\n")
+
+
+def structured_data(cat: Catalog, path: Path, page: str) -> str:
+    """JSON-LD: a BreadcrumbList from the page's own breadcrumb; a Course or a LearningResource where it is one.
+    Free to read; no credential, rating, review or price field (C29, W0-9)."""
+    here = "/" + path.parent.relative_to(SITE).as_posix() + "/"
+    crumbs_ = re.search(r'<nav aria-label="Breadcrumb" class="crumbs mono">(.*?)</nav>', page, re.S).group(1)
+    trail = [(h, plain(t)) for h, t in re.findall(r'<li><a href="([^"]+)">(.*?)</a></li>', crumbs_)]
+    trail.append((here, plain(re.search(r'<li aria-current="page">(.*?)</li>', crumbs_).group(1))))
+    graph = [{"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": name, "item": SITE_URL + h} for i, (h, name) in enumerate(trail, 1)]}]
+    lesson = next((x for x in cat.lessons if x.url == here), None)
+    course = cat.courses.get(here.strip("/").removeprefix("knowledge/"))
+    common = {"inLanguage": "en-IN", "isAccessibleForFree": True, "provider": PROVIDER}
+    if lesson:
+        whole = cat.courses[lesson.course]
+        graph.append({"@type": "LearningResource", "name": lesson.title, "description": lesson.tagline,
+                      "url": SITE_URL + here, "educationalLevel": LEVELS[lesson.level],
+                      "timeRequired": f"PT{minutes(lesson)}M", **common,
+                      **({"isPartOf": {"@type": "Course", "name": whole.title, "url": SITE_URL + url(whole.slug)}}
+                         if whole.published else {})})
+    elif course and course.published:
+        graph.append({"@type": "Course", "name": course.title, "description": course.tagline, "url": SITE_URL + here,
+                      "educationalLevel": " · ".join(LEVELS[c] for c in course.level.split("/")),
+                      "timeRequired": f"PT{sum(map(minutes, course.lessons))}M", **common,
+                      "hasPart": [{"@type": "LearningResource", "name": x.title, "url": SITE_URL + x.url}
+                                  for x in course.lessons]})
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
+    return f'<script type="application/ld+json">{data.replace("<", chr(92) + "u003c")}</script>'
+
+
+def learner_pass(cat: Catalog, path: Path, page: str) -> str:
+    """The learner additions on every generated knowledge page: JSON-LD in the head, "Look it up" on the
+    Knowledge home, the course notes link on a course page."""
+    if path.suffix != ".html":
+        return page
+    page = put(page, "ld", structured_data(cat, path, page), "</head>", before=True)
+    if path == KNOWLEDGE / "index.html":
+        page = put(page, "lookup", look_it_up(cat), "<!-- knav:end -->", before=True)
+    course = cat.courses.get(path.parent.name)
+    if course and course.published and path.parent.parent == KNOWLEDGE:
+        page = re.sub(r'(<p class="section__text">You will be able to [^<]*</p>\n)', lambda m: m.group(1) + (
+            f'      <p class="section__text"><a href="{url(f"{NOTES_DIR}/{course.slug}")}">Course notes</a>:'
+            " every lesson's summary and words on one page, ready to print.</p>\n"), page, count=1)
+    return page
 
 
 def pages() -> list[tuple[Path, str]]:
@@ -650,9 +920,11 @@ def pages() -> list[tuple[Path, str]]:
         raise SystemExit("knowledge catalog:\n  " + "\n  ".join(problems))
     shell = site_shell()
     home = write_home(cat)
-    return ([write_lesson(cat, x, shell) for x in cat.lessons if state(x) != "planned"] + [home]
-            + [write_track(cat, i) for i in range(len(cat.tracks))]
-            + [write_course(cat, c, home[1]) for c in published(cat)] + [write_sitemap(cat)])
+    out = ([write_lesson(cat, x, shell) for x in cat.lessons if state(x) != "planned"] + [home]
+           + [write_track(cat, i) for i in range(len(cat.tracks))]
+           + [write_course(cat, c, home[1]) for c in published(cat)] + learner_pages(cat, home[1])
+           + [write_sitemap(cat)])
+    return [(path, learner_pass(cat, path, page)) for path, page in out]
 
 
 def main_check() -> list[Path]:
@@ -716,7 +988,7 @@ def scaffold(course_slug: str, slug: str, today: str) -> list[Path]:
 def write_all() -> int:
     for path, page in pages():
         if not path.is_file() or path.read_text(encoding="utf-8") != page:
-            path.parent.mkdir(exist_ok=True)
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(page, encoding="utf-8")
             print(f"wrote: {path.relative_to(SITE.parent)}")
     return 0

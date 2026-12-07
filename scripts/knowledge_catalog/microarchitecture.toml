@@ -1,0 +1,11 @@
+title = "Microarchitecture"
+level = "S/E"
+
+lessons = [
+  {id = "ua-01", title = "Datapath and control"},
+  {id = "ua-02", title = "The valid/ready handshake"},
+  {id = "ua-03", title = "Backpressure and the skid buffer"},
+  {id = "ua-04", title = "Pipelining your own RTL"},
+  {id = "ua-05", title = "Sharing: arbiters"},
+  {id = "ua-06", title = "Power and area trade-offs"},
+]

@@ -1,0 +1,12 @@
+title = "Logic synthesis"
+level = "S/E"
+start_with = "idea-to-tape-out"
+
+lessons = [
+  {id = "syn-01", title = "From RTL to gates"},
+  {id = "syn-02", title = "Logic optimisation"},
+  {id = "syn-03", title = "Technology mapping"},
+  {id = "syn-04", title = "Constraints are the contract (SDC)"},
+  {id = "syn-05", title = "Reading a synthesis report"},
+  {id = "syn-06", title = "Equivalence checking after synthesis"},
+]

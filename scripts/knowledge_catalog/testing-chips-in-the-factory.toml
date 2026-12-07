@@ -1,0 +1,14 @@
+title = "Testing chips in the factory"
+level = "A/S"
+start_with = "wafer-to-chip"
+
+lessons = [
+  {id = "tcf-01", title = "Built right, or designed right? Testing is not verification"},
+  {id = "tcf-02", title = "How a defect looks to a tester: fault models"},
+  {id = "tcf-03", title = "Wafer probe and the wafer map"},
+  {id = "tcf-04", title = "Yield: why big chips fail more often"},
+  {id = "tcf-05", title = "Final test, burn-in and the bathtub curve"},
+  {id = "tcf-06", title = "Binning: hard bins, soft bins, speed bins"},
+  {id = "tcf-07", title = "Test quality: coverage, escapes and defect level"},
+  {id = "tcf-08", title = "Known good die: testing chiplets before stacking"},
+]
