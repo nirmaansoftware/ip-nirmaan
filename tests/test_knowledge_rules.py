@@ -42,10 +42,6 @@ ALLOWLIST: dict[tuple[str, str], str] = {
     ("no-infinite", "sand-to-wafer"): "W0-6a: the belt runs forever; it plays once",
     # Found by these tests, not named in the council's defect list (C27); the
     # same kind of fix as W0-6a.
-    ("no-infinite", "chip-business-map"): "W0-6a (extend): the .flow dashes run forever",
-    ("no-infinite", "india-chip-companies"): "W0-6a (extend): the .flow dashes run forever",
-    ("motion-scope", "india-sand-to-chips"): "W0-6a (extend): .legend span transition, not under html.motion",
-    ("motion-scope", "explainer.css"): "W0-6a (extend): the button colour transition, not under html.motion",
     ("pointer-only", "kinds-of-chips"): "W0-6b: the chips in the picture take a click but no keyboard",
     ("pointer-only", "wafer-to-chip"): "W0-6b (extend): the stations take a click but no keyboard",
     ("drawn-svg", "how-chips-get-printed"): "W0-6c: four pictures are drawn by printing.js",

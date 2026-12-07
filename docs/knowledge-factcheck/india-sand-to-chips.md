@@ -75,3 +75,15 @@ returned 403, so other sources were used.
 
 Likely to change soon: row 12 (Kurnool, planned), row 15 (polysilicon), row 13 (Jagiroad, formal opening
 expected December 2026 or January 2027). Re-check them at the next edit of the page.
+
+## 2026-12-07: motion scoped and played once (W0-6a, extend)
+
+No claim changed. The legend's fade (`.legend span`, opacity) now runs only under `html.motion`, once per change; it was unscoped. The shared explainer.css no longer gives buttons a colour transition (it was
+not under `html.motion` and animated colours, not transform or opacity); button colours now change at
+once. Council record 2026-12-07-knowledge-courses, C12.
+
+Browser check: 2026-12-07, Playwright (Chromium) against a local static server on the worktree's
+`site/`: 390 px and 1280 px, light and dark. Reduced motion: no `motion` class, no animation on load,
+and pressing a button starts only the site-wide 0.01 ms resets (nothing visibly moves). Motion on: each
+animation runs one iteration and nothing is running a second after it. No console errors, no failed or
+off-site requests, no sideways scroll.

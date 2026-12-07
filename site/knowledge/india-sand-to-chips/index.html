@@ -72,7 +72,8 @@
 .kstage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:18px}
 .xfig{aspect-ratio:2/1.15;background:var(--bg);border-radius:20px;overflow:hidden}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px}
-.legend span{display:inline-flex;align-items:center;gap:6px;transition:opacity .3s}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+html.motion .legend span{transition:opacity .3s}
 .legend i{width:16px;height:16px;border-radius:4px;display:inline-block}
 .legend .off{opacity:.3}
 .dots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -88,7 +89,6 @@
 @media(max-width:900px){.trip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.mapgrid,.kstage{grid-template-columns:minmax(0,1fr)}.kafter{grid-template-columns:minmax(0,1fr)}.kafter>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}}
 @media(max-width:480px){.trip{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.legend span{transition:none}}
 </style>
 <!-- knav:head -->
 <link rel="prefetch" href="/knowledge/how-chips-get-printed/" />
