@@ -104,3 +104,45 @@ request. The Go deeper layers and Who makes it tables come later and have their 
 | 27 | Extreme ultraviolet thinnest lines about 13 nm (J) | S1 | "resolution of 13 nm" | reworded (was 15) |
 | 28 | Extreme ultraviolet prints the tiniest layers of the newest chips (J) | S10 | "used for the most critical layers with the smallest features" | kept |
 | 29 | The machine is about as big as a bus and travels in about 40 shipping containers (J) | S22 | "roughly the size of a bus"; "40 shipping containers, 20 trucks and three Boeing 747s" | kept (press source; no ASML page found stating it) |
+
+## 2026-12-07: the pictures drawn in the HTML (W0-6c)
+
+No claim changed; rows marked (J) above now sit in index.html, word for word. The four pictures were
+drawn by printing.js and were empty with scripts off (council record 2026-12-07-knowledge-courses,
+C10, C12 and C27). Now:
+
+- The machine cutaway, the wafer (83 fields in print order, the first 21 printed), the three lights'
+  drawings in a fixed 700 by 350 box (one unit is one nanometre, as before) and the line-up picture at
+  its starting position are all static SVG in the page. Every light's text (Lamp light, Deep
+  ultraviolet, Extreme ultraviolet) and the three line-up verdicts are in the HTML too.
+- printing.js (9,914 bytes before, 2,423 after) only moves between stored states: it marks fields
+  printed one by one on a 110 ms `setTimeout` (all at once without `html.motion`), shows the chosen
+  light's drawing and text, and slides the new layer. `setInterval` is gone.
+- The light beam no longer runs its dashes forever: under `html.motion` it fades in once (`opacity`).
+- The light wave is drawn with repeated quadratic arcs, one per half wave, instead of a sampled sine;
+  its length (365, 193 and 13.5 nm) and the line widths and counts (1, 8 and 26 lines) are unchanged.
+- With scripts off, the buttons and the slider are hidden, the deep ultraviolet drawing shows, and the
+  three lights' texts are listed one after another.
+
+Browser check: 2026-12-07, Playwright (Chromium) against `python3 -m http.server` on the worktree's
+`site/`, with the same page from commit 347552c1 served beside it: 390 px and 1280 px, light and dark,
+reduced motion, scripts off. The machine, wafer and line-up pictures are pixel-identical to the old
+script-drawn ones at 1280 px; the lights' drawing matches them by eye. Scripts off: all four pictures
+drawn, "21 of 83 fields printed", the verdict shown, controls hidden. Scripts on: Print the wafer runs
+field by field to 83 of 83 (all at once under reduced motion), Start again clears it; the light buttons
+switch drawing, text and `aria-pressed` by keyboard (Enter and Space); the slider by arrow keys gives
+"Close" at 6 and "Lined up!" at 1. The beam animation runs one iteration. No console errors or
+warnings and no failed requests (two runs saw a local server connection reset on a font or script,
+which did not recur on six reruns), no off-site requests, no sideways scroll.
+
+Later the same day: with scripts off, the lamp text ("1 line fits") had sat beside the deep
+ultraviolet drawing (8 lines). Now, with scripts off only, the light section is one column: the
+drawing (at most 660 px wide), a line under it saying "The drawing shows deep ultraviolet. Lamp light
+and extreme ultraviolet are described after it.", then the deep ultraviolet text, then lamp light and
+extreme ultraviolet, each under its own heading and none beside a drawing. Scripts on is unchanged.
+
+Browser check (scripts off, rerun): 2026-12-07, Playwright (Chromium): 390 px and 1280 px, light and
+dark, scripts off: the drawing shows deep ultraviolet, the line under it shows, all three texts sit below
+the drawing with deep ultraviolet first. Scripts on at 390 and 1280 px: the line is hidden and the
+chosen light's text sits beside (1280 px) or under (390 px) its drawing as before. No console errors
+(one local server connection reset on a font in one run), no off-site requests, no sideways scroll.

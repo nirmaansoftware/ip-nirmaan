@@ -52,7 +52,6 @@
 .defs .f{fill:currentColor}
 .belt{fill:none;stroke:color-mix(in srgb,var(--cob) 28%,var(--bg));stroke-linecap:round}
 .chev{fill:none;stroke:var(--cob);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-.stn{cursor:pointer}
 .stn rect{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
 .stn circle{fill:var(--cob);stroke:var(--card);stroke-width:3}
 .stn text{fill:var(--ink);font:800 18px var(--body)}
@@ -140,7 +139,7 @@
 <nav class="ktabs" aria-label="Knowledge topics">
   <div class="wrap">
     <ul class="ktabs__list" role="list">
-      <li><a class="ktabs__link" href="/knowledge/">Overview</a></li>
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
       <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
       <li><a class="ktabs__link" href="/knowledge/making-chips/" aria-current="true">Making chips</a></li>
       <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
@@ -205,11 +204,20 @@
 <li><b>Stacked package:</b> some packages hold several chips, side by side or piled up.</li>
 </ol>
 <div class="pick">
+<div class="row" role="group" aria-label="Pick a station">
+<button type="button" class="sk" data-k="0" aria-pressed="false">1 Probe</button>
+<button type="button" class="sk" data-k="1" aria-pressed="false">2 Saw</button>
+<button type="button" class="sk" data-k="2" aria-pressed="false">3 Attach</button>
+<button type="button" class="sk" data-k="3" aria-pressed="false">4 Wire or bump</button>
+<button type="button" class="sk" data-k="4" aria-pressed="false">5 Coat</button>
+<button type="button" class="sk" data-k="5" aria-pressed="false">6 Final test</button>
+<button type="button" class="sk" data-k="6" aria-pressed="false">7 Stacked package</button>
+</div>
 <div class="row" role="group" aria-label="Follow the chip">
 <button type="button" id="back">Back</button>
 <button type="button" class="go" id="next">Next</button>
 </div>
-<p class="readout" id="readout" aria-live="polite">Press Next, or tap a station, to follow the chip.</p>
+<p class="readout" id="readout" aria-live="polite">Press Next, or pick a station, to follow the chip.</p>
 </div>
 </div>
 </div>

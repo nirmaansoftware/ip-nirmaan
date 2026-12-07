@@ -50,7 +50,6 @@
 .ph{fill:none;stroke:var(--ink);stroke-width:4}
 .bd{fill:color-mix(in srgb,var(--cob) 22%,var(--bg))}
 .tr{fill:none;stroke:var(--cob);stroke-width:4;stroke-linecap:round}
-.chp{cursor:pointer}
 .chp rect{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
 .chp circle{fill:var(--cob);stroke:var(--card);stroke-width:3}
 .chp text{fill:var(--ink);font:800 18px var(--body);text-anchor:middle}
@@ -128,7 +127,7 @@
 <nav class="ktabs" aria-label="Knowledge topics">
   <div class="wrap">
     <ul class="ktabs__list" role="list">
-      <li><a class="ktabs__link" href="/knowledge/">Overview</a></li>
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
       <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
       <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
       <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
@@ -190,11 +189,21 @@
 <li><b>Audio:</b> turns your voice into numbers, and numbers back into sound.</li>
 </ol>
 <div class="pick">
-<div class="row" role="group" aria-label="Visit the chips">
+<div class="row" role="group" aria-label="Pick a chip">
+<button type="button" class="ck" data-k="0" aria-pressed="false">1 SoC</button>
+<button type="button" class="ck" data-k="1" aria-pressed="false">2 Memory</button>
+<button type="button" class="ck" data-k="2" aria-pressed="false">3 Storage</button>
+<button type="button" class="ck" data-k="3" aria-pressed="false">4 Power</button>
+<button type="button" class="ck" data-k="4" aria-pressed="false">5 Radio</button>
+<button type="button" class="ck" data-k="5" aria-pressed="false">6 Camera</button>
+<button type="button" class="ck" data-k="6" aria-pressed="false">7 Motion</button>
+<button type="button" class="ck" data-k="7" aria-pressed="false">8 Audio</button>
+</div>
+<div class="row" role="group" aria-label="Visit the chips in order">
 <button type="button" id="back">Back</button>
 <button type="button" class="go" id="next">Next</button>
 </div>
-<p class="readout" id="readout" aria-live="polite">Press Next, or tap a chip, to visit each one.</p>
+<p class="readout" id="readout" aria-live="polite">Press Next, or pick a chip, to visit each one.</p>
 </div>
 </div>
 </div>

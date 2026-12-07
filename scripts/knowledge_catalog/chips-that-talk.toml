@@ -1,0 +1,13 @@
+title = "Chips that talk"
+level = "S"
+start_with = "how-chips-talk"
+
+lessons = [
+  {id = "ctt-01", title = "What is in a system on a chip"},
+  {id = "ctt-02", title = "Memory maps"},
+  {id = "ctt-03", title = "Interrupts and DMA"},
+  {id = "ctt-04", title = "Slow serial links: UART, SPI and I2C"},
+  {id = "ctt-05", title = "Fast serial links: lanes, encoding and CRC (PCI Express as the example)"},
+  {id = "ctt-06", title = "Memory interfaces (DDR in one picture)"},
+  {id = "ctt-07", title = "Chiplet links (UCIe as the example)"},
+]
