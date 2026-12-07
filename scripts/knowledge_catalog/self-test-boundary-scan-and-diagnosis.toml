@@ -1,0 +1,12 @@
+title = "Self-test, boundary scan and diagnosis"
+level = "E"
+start_with = "idea-to-tape-out"
+
+lessons = [
+  {id = "bist-01", title = "Memory BIST with March tests"},
+  {id = "bist-02", title = "Memory repair"},
+  {id = "bist-03", title = "Logic BIST: LFSR patterns and MISR signatures"},
+  {id = "bist-04", title = "Boundary scan and the JTAG TAP"},
+  {id = "bist-05", title = "Wrapping cores (IEEE 1500 and 1687)"},
+  {id = "bist-06", title = "Diagnosis: from failing bits to a suspect net"},
+]

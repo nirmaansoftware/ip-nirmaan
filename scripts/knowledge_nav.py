@@ -32,7 +32,7 @@ WORDS_PER_MINUTE = 200
 NOTES = ("Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.",
          "Company, product, protocol and tool names are trademarks of their owners.")  # C29
 HOME = ("/knowledge/", "Knowledge home", "Every track and course.")
-HOME_TAB = "Overview"  # the first tab, the Knowledge home
+HOME_TAB = "Start"  # the first tab, the Knowledge home
 HERO = '<header class="band hero">'
 
 
