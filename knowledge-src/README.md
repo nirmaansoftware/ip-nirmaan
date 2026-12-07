@@ -2,8 +2,8 @@
 
 Not deployed. Each lesson that shows a circuit's behaviour keeps its small
 example here, in `knowledge-src/<slug>/`, beside its page in
-`site/knowledge/<slug>/` (council record 2026-12-07, C17 and C21). A lesson
-pull request may add or change only its own folder here.
+`site/knowledge/<slug>/`. A lesson pull request should add or change only its
+own folder here.
 
 A folder holds:
 
