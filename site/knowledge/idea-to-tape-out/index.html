@@ -226,7 +226,7 @@ html:not(.js) .ride{display:none}
 <section class="band alt" id="gates">
 <div class="wrap">
 <h2>Code becomes gates</h2>
-<p>A tool called <b>synthesis</b> reads the code and builds it out of tiny ready-made parts called <b>cells</b>, each a small group of switches that does one simple job. Each factory has its own list of cells that it knows how to make.</p>
+<p>A tool called <b>synthesis</b> reads the code and builds it out of tiny ready-made parts called <b><dfn id="term-cells">cells</dfn></b>, each a small group of switches that does one simple job. Each factory has its own list of cells that it knows how to make.</p>
 <p>Here the team also adds secret test doors, called <b>design for test</b>. After the factory makes each chip, a testing machine uses these doors to check that every part came out right.</p>
 <p class="like"><b>It's like</b> turning a recipe into a shopping list: the words become a list of exact parts and how they connect.</p>
 <details class="deeper">
@@ -265,7 +265,7 @@ html:not(.js) .ride{display:none}
 <div class="wrap">
 <h2>Final checks, and the loop back</h2>
 <p>Before the drawing leaves, it must pass the <b>signoff checks</b>. Is every signal on time? Does the drawing obey all of the factory's rules about sizes and gaps? Does the drawing match the circuit the code described?</p>
-<p>Often the first answer is no, usually because some signal arrives too late. Then the team goes back round the loop: change the gates or move the cells, and check everything again. Getting every signal on time is called <b>timing closure</b>, and it can take many trips round.</p>
+<p>Often the first answer is no, usually because some signal arrives too late. Then the team goes back round the loop: change the gates or move the cells, and check everything again. Getting every signal on time is called <b><dfn id="term-timing-closure">timing closure</dfn></b>, and it can take many trips round.</p>
 <p>When every check passes, the drawing is sent to the factory. That moment is called <b>tape-out</b>. The factory turns the drawing into stencils and <a href="/knowledge/how-chips-get-printed/">prints the chip with light</a>.</p>
 <p class="like"><b>It's like</b> a school bag check before a trip: if something is missing, you go back, fix it and check the whole bag again.</p>
 <details class="deeper">
@@ -285,7 +285,7 @@ html:not(.js) .ride{display:none}
 <div class="wrap">
 <h2>Every station has its tools</h2>
 <p>No one draws a chip on paper any more. At every station engineers use special software. Some of it is free and open, so anyone can read it, use it and improve it. Some is sold by companies that make chip design tools, known as EDA (electronic design automation) companies.</p>
-<p>The tools also need a rule book from the factory, called a <b>design kit</b>. It tells the tools exactly what that factory can make, and often which cells it offers.</p>
+<p>The tools also need a rule book from the factory, called a <b><dfn id="term-design-kit">design kit</dfn></b>. It tells the tools exactly what that factory can make, and often which cells it offers.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For grown-ups</span> Go deeper: the tools at each station, and what a PDK is</summary>
 <p>Each station of the map above, with open-source tools and commercial makers named on their own pages. As of December 2026.</p>

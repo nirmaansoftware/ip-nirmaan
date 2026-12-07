@@ -238,7 +238,7 @@
 <section class="band" id="coverage">
 <div class="wrap">
 <h2>Coverage keeps score of what has been tried</h2>
-<p><b>Coverage</b> is a checklist that fills itself in while tests run. One kind records which lines of the design have run at least once. Another kind records which situations from the test plan have really happened, such as "the memory was full when a new message arrived".</p>
+<p><b><dfn id="term-coverage">Coverage</dfn></b> is a checklist that fills itself in while tests run. One kind records which lines of the design have run at least once. Another kind records which situations from the test plan have really happened, such as "the memory was full when a new message arrived".</p>
 <p>Running every line once is not enough. A bug can hide in a mix of situations that each worked fine on its own. That is what the bug trap shows: the last squares are the hardest to reach, and the team keeps adding tests until the checklist is done.</p>
 <p class="wow"><b>Wow:</b> coverage tells you where you have looked. It can't tell you about a situation nobody thought to put on the list.</p>
 <details class="deeper">
@@ -284,7 +284,7 @@
 <section class="band alt" id="regressions">
 <div class="wrap">
 <h2>Every change means running the tests again</h2>
-<p>A chip design changes every day while engineers fix and add things. A fix in one place can break something somewhere else. So teams keep a big pile of tests, called a <b>regression</b>, and run all of it again and again, often overnight on a room full of computers.</p>
+<p>A chip design changes every day while engineers fix and add things. A fix in one place can break something somewhere else. So teams keep a big pile of tests, called a <b><dfn id="term-regression">regression</dfn></b>, and run all of it again and again, often overnight on a room full of computers.</p>
 <p>The chance-based tests get new seeds each time, so every run wanders into some new situations. In the morning, a list of passes and failures is waiting.</p>
 <p class="like"><b>It's like</b> checking every answer in your homework again after you change one, just in case the change broke another.</p>
 <details class="deeper">
@@ -298,7 +298,7 @@
 <div class="wrap">
 <h2>Then someone sorts the failures and finds the first cause</h2>
 <p>A night of tests can end with a long list of failures. Often many of them come from one single mistake. So the first job is <b>sorting</b>: failures with the same error go in one pile, and the team looks closely at one example from each pile.</p>
-<p>Then comes the detective work. The engineer reruns the failing test and goes back in time through the recorded signals, called <b>waveforms</b>, to the first moment something went wrong. The cause can be in the design or in the test itself, so both are suspects.</p>
+<p>Then comes the detective work. The engineer reruns the failing test and goes back in time through the recorded signals, called <b><dfn id="term-waveforms">waveforms</dfn></b>, to the first moment something went wrong. The cause can be in the design or in the test itself, so both are suspects.</p>
 <p class="wow"><b>Wow:</b> surveys of chip projects find that checking engineers spend more of their time on this detective work than on anything else.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For grown-ups</span> Go deeper: debug and triage</summary>
