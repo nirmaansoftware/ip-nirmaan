@@ -247,7 +247,9 @@ company, prices.
   qualification and not recognised by AICTE, UGC or any university." and
   "Company, product, protocol and tool names are trademarks of their owners."
 - "Free" said once on a page, never "forever". Times only as "About N
-  minutes", computed from the word count.
+  minutes", computed from the word count. The count leaves out generated
+  navigation, pictures, scripts, sources and drawn tables (class `kd-table`,
+  from `knowledge_draw.py`); a table a person wrote counts.
 - Titles name the concept, never a trademark: "How a fast serial link works
   (PCI Express as the example)". No exam syllabus tags on pages.
 - The council's roles are agents. No page presents one as a person, a teacher
