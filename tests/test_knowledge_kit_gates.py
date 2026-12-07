@@ -110,7 +110,7 @@ def test_gates_script_evaluates_nothing() -> None:
     # No Boolean or arithmetic operators on the bits: it reads stored rows and copies them.
     code = kit._code(GATES_JS.read_text(encoding="utf-8"))
     assert not re.search(r"[^&]&[^&]|[^|]\|[^|]|\^|<<|>>|\bparseInt\b|\bNumber\(", code)
-    assert "rows.find(r => r.dataset.in === key)" in code
+    assert "rows.find(r => r.dataset.in === key && live(r))" in code
     assert "row.dataset.say" in code and "row.dataset.out[" in code
 
 
