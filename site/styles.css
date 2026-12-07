@@ -274,7 +274,54 @@
   .kroute__tag { display: block; color: var(--ink-2); font-size: var(--fs-small); }
   .knotice { border-top: 1px solid var(--line); padding-block: var(--s3); color: var(--ink-2); font-size: var(--fs-small); }
   .knotice p { margin: 0; max-width: 66ch; }
+  /* Learner pages (council record 2026-12-07, C14): a lesson's defined words, the glossary, the A to Z with
+     its filter and the course notes, all written by scripts/knowledge_nav.py. */
+  .page--knowledge dfn { font-style: inherit; }
+  .page--knowledge :is(dfn[id], .kgloss__item) { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+  .kgloss { display: grid; gap: var(--s3); margin: var(--s4) 0 0; max-width: 72ch; }
+  .kgloss dt { font-family: var(--display); font-weight: 800; font-size: 1.25rem; }
+  .kgloss dd { margin: 0.25rem 0 0; color: var(--ink-2); }
+  .kgloss a { color: var(--ink); text-underline-offset: 0.18em; }
+  .kgloss__item:target { box-shadow: inset 3px 0 0 var(--blue); padding-left: 1rem; }
+  .kaz { display: grid; gap: 0.5rem; max-width: 32rem; margin: var(--s4) 0 0; }
+  .kaz[hidden], .kaz__list [hidden] { display: none; }
+  .kaz label, .kaz__kind, .knotes h3 { font-family: var(--mono); font-size: var(--fs-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+  .kaz input { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line-2); background: var(--paper); color: var(--ink); font: inherit; }
+  .kaz input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .kaz output { min-height: 1.4em; color: var(--ink-2); font-size: var(--fs-small); }
+  .kaz__list { list-style: none; margin: var(--s4) 0 0; padding: 0; columns: 2 18rem; column-gap: var(--s5); }
+  .kaz__list li { break-inside: avoid; border-bottom: 1px solid var(--line); }
+  .kaz__list a { display: inline-block; padding-block: 0.65rem; color: var(--ink); text-underline-offset: 0.18em; }
+  .kaz__kind { margin-left: 0.5rem; color: var(--ink-3); }
+  .knotes { display: grid; gap: var(--s5); margin-top: var(--s4); max-width: 72ch; }
+  .knotes__lesson { border-top: 1px solid var(--line-2); padding-top: var(--s3); }
+  .knotes__lesson h2 a { color: var(--ink); text-underline-offset: 0.18em; }
+  .knotes h3 { margin: var(--s3) 0 0.5rem; }
+  .knotes__missing { color: var(--ink-3); font-size: var(--fs-small); }
+  .knotes .kgloss { gap: var(--s2); margin-top: 0.5rem; }
+  .knotes .kgloss dt { font-size: var(--fs-body); }
+  .kroute .klookup { padding-left: 0; list-style: none; }
+  /* Print: the page's own words only, Go deeper and the sources open, each source's address shown. The kit's
+     core also opens Go deeper before printing where a page loads it; ::details-content covers the rest. */
+  @media print {
+    .page--knowledge :is(.skip-link, .nav, .menu, .ktabs, .crumbs, .jump, .pager, .kend, .footer, .dock, .kaz,
+      .page-head__grid, .page-head__mark, button) { display: none !important; }
+    .page--knowledge :is(.section, .page-head, .band) { padding-block: 1.5rem; }
+    .page--knowledge details::details-content { content-visibility: visible; height: auto; }
+    .page--knowledge #sources a[href^="http"]::after { content: " (" attr(href) ")"; overflow-wrap: anywhere; color: var(--ink-2); }
+    .page--knowledge :is(.kgloss__item, figure, svg) { break-inside: avoid; }
+  }
+}
 
+/* Printed knowledge pages use the light colours whatever the screen theme (the tokens are unlayered). */
+@media print {
+  :root:has(> body.page--knowledge) {
+    --paper: #FFFFFF; --paper-2: #F4F4F1; --paper-3: #EBEBE6;
+    --ink: #131313; --ink-2: #4F4F4A; --ink-3: #62625C;
+    --line: rgb(19 19 19 / 0.11); --line-2: rgb(19 19 19 / 0.22);
+    --blue: #2E43F5; --blue-ink: #FFFFFF; --blue-wash: rgb(46 67 245 / 0.09); --grid: transparent;
+    color-scheme: light;
+  }
 }
 
 
