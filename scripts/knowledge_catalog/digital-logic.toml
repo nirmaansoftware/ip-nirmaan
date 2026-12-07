@@ -1,0 +1,13 @@
+title = "Digital logic"
+level = "S"
+
+lessons = [
+  {id = "dl-01", title = "Bits, binary and hex"},
+  {id = "dl-02", title = "Negative numbers: two's complement"},
+  {id = "dl-03", title = "Gates and truth tables"},
+  {id = "dl-04", title = "Boolean algebra and De Morgan's laws"},
+  {id = "dl-05", title = "Simplifying with K-maps"},
+  {id = "dl-06", title = "Multiplexers, decoders and encoders"},
+  {id = "dl-07", title = "Adders: half, full and ripple carry"},
+  {id = "dl-08", title = "Comparators and a tiny ALU"},
+]

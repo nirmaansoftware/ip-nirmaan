@@ -1,55 +1,209 @@
-"""Knowledge navigation: one reading path, written into every knowledge page.
+"""Knowledge navigation, written from the catalog into every knowledge page.
 
     python3 scripts/knowledge_nav.py          # write the navigation into site/knowledge/
     python3 scripts/knowledge_nav.py --check  # exit 1 if any page differs from what it would write
+    git diff --name-only origin/main... | python3 scripts/knowledge_nav.py guard  # a lesson PR's paths
 
-The reading path (PATH) and the topics (TOPICS) are the single source of truth for: the topic tab row
-under the site header on every knowledge page, each explainer's breadcrumb, its "Jump to a stop" list
-under the hero, the previous and next pager at the end of every explainer, hub and the overview, the
-prefetch of the next page, and the Sources count. Names and teasers repeat the hub card texts
-(tests/test_landing_site.py checks they agree).
-
-Every explainer also gets the site's own skip link, header, mobile menu and footer, copied from the
-overview page (site/knowledge/index.html), so moving between knowledge pages never leaves the site.
+From the catalog (scripts/knowledge_catalog/, council record 2026-12-07 C20) this writes, between
+`<!-- knav:NAME -->` markers, every lesson's shell, tabs, breadcrumb, "Lesson k of N in <course>" (N is the
+planned count), jump list, notes lines and in-course pager; the track and home cards, the Suggested route,
+the course pages and site/sitemap.xml. Nothing planned appears. A lesson folder still "planned" in the
+catalog is a draft: noindex, its own navigation only, linked from nowhere (C21).
 """
 from __future__ import annotations
 
 import html
 import re
 import sys
+import tomllib
+from dataclasses import dataclass, field
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 KNOWLEDGE = SITE / "knowledge"
-
-# (slug, tab label, overview card tagline)
-TOPICS = [
-    ("how-chips-work", "How chips work", "What is inside a chip, how it computes, and the many kinds of chips."),
-    ("making-chips", "Making chips", "From sand to a finished chip: the materials, the machines and the chemistry."),
-    ("chip-ip", "Chip IP", "The ready-made blocks most chips are built from, who sells them, and how chips talk."),
-    ("designing-chips", "Chip design", "How an idea becomes a chip design, and why most of the work is checking it."),
-    ("who-makes-what", "Who makes what", "The chip business link by link, and where India stands."),
-]
-
-# The reading path, in order: (slug, topic slug, card name, card tagline)
-PATH = [
-    ("inside-a-chip", "how-chips-work", "What is inside a chip?", "Billions of tiny switches, and how they compute."),
-    ("kinds-of-chips", "how-chips-work", "Many kinds of chips", "Chips that think, remember, sense, talk and handle power."),
-    ("sand-to-wafer", "making-chips", "Sand to wafer", "How plain sand becomes a shiny silicon wafer, in 8 stops."),
-    ("india-sand-to-chips", "making-chips", "India to chips", "Where India finds the sand, and how chips get printed."),
-    ("how-chips-get-printed", "making-chips", "Printing a chip", "Inside the machine that prints chips with light."),
-    ("wafer-to-chip", "making-chips", "From wafer to finished chip", "How each chip is tested, cut out, packed and stacked."),
-    ("what-is-chip-ip", "chip-ip", "What is chip IP?", "Most chips are built from ready-made blocks."),
-    ("how-chips-talk", "chip-ip", "How chips talk to each other", "Shared rule books, lanes and packets, and checking the rules are kept."),
-    ("idea-to-tape-out", "designing-chips", "From idea to the factory", "The chip-design subway, stop by stop."),
-    ("checking-a-chip", "designing-chips", "Checking a chip", "Why so much of chip design is checking."),
-    ("chip-business-map", "who-makes-what", "The chip business map", "Follow a chip down the river, link by link."),
-    ("india-chip-companies", "who-makes-what", "Who makes chips in India?", "Which Indian company does which job, and what is running today."),
-]
-
-LABEL = {slug: label for slug, label, _ in TOPICS}
-OVERVIEW = ("/knowledge/", "Knowledge overview", "Every topic and every part, on one page.")
+CATALOG = Path(__file__).resolve().parent / "knowledge_catalog"
+SITE_URL = "https://ip.nirmaan.online"
+LEVELS = {"A": "For anyone", "S": "For students", "E": "For engineers"}  # C5, C29
+COURSE_LEVELS = {"A", "S", "E", "A/S", "S/E"}
+STATUSES = ("planned", "draft", "live")
+RESERVED = {"kit", "glossary", "a-z", "notes"}  # C3
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+WORDS_PER_MINUTE = 200
+NOTES = ("Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.",
+         "Company, product, protocol and tool names are trademarks of their owners.")  # C29
+HOME = ("/knowledge/", "Knowledge home", "Every track and course.")
+HOME_TAB = "Overview"  # the first tab, the Knowledge home
 HERO = '<header class="band hero">'
+
+
+@dataclass(frozen=True)
+class Lesson:
+    id: str
+    slug: str
+    title: str
+    level: str
+    status: str
+    course: str
+    number: int
+    tagline: str = ""
+    prerequisites: tuple = ()
+    kit: tuple = ()
+    module: str = ""  # a heading on the course page; in a Start course, the track that lists the lesson
+    summary: str = ""
+    glyph: str = ""
+
+    @property
+    def url(self) -> str:
+        return url(self.slug)
+
+
+@dataclass(frozen=True)
+class Course:
+    slug: str
+    title: str
+    level: str
+    track: str  # "" for a course under Start
+    lessons: tuple
+    tagline: str = ""
+    outcomes: str = ""
+    start_with: str = ""
+
+    @property
+    def published(self) -> bool:  # C7: a course goes live whole
+        return bool(self.lessons) and all(lesson.status == "live" for lesson in self.lessons)
+
+
+@dataclass(frozen=True)
+class Track:
+    slug: str
+    label: str
+    tagline: str
+    glyph: str
+    groups: tuple  # (heading or "", course slugs)
+
+
+@dataclass
+class Catalog:
+    start: tuple
+    tracks: tuple
+    courses: dict  # slug: Course, in suggested-route order
+    problems: list = field(default_factory=list)
+
+    @property
+    def lessons(self) -> list[Lesson]:
+        return [lesson for course in self.courses.values() for lesson in course.lessons]
+
+
+def slugify(title: str) -> str:
+    """A lesson's default slug: its title less any "(... as the example)"."""
+    return re.sub(r"[^a-z0-9]+", "-", re.sub(r"\s*\([^)]*\)", "", title).lower().replace("'", "")).strip("-")
+
+
+def load_catalog(folder: Path = CATALOG) -> Catalog:
+    """A <course>.toml has title, level ("A", "S", "E", "A/S", "S/E"), tagline and outcomes once published,
+    start_with, and lessons: id and title, with slug, level and status defaulting to slugify(title), the
+    course's first level and "planned", and tagline, prerequisites, kit, module, summary, glyph if known."""
+    data = tomllib.loads((folder / "tracks.toml").read_text(encoding="utf-8"))
+    tracks = tuple(Track(t["slug"], t["label"], t["tagline"], t.get("glyph", ""),
+                         tuple((g.get("name", ""), tuple(g["courses"])) for g in t.get("groups", []))
+                         or (("", tuple(t.get("courses", []))),)) for t in data["tracks"])
+    placed = [(c, "") for c in data.get("start", [])] + [(c, t.slug) for t in tracks for _, cs in t.groups for c in cs]
+    files = {p.stem for p in folder.glob("*.toml")} - {"tracks"}
+    names = [c for c, _ in placed]
+    cat = Catalog(tuple(data.get("start", [])), tracks, {})
+    cat.problems += [f"tracks.toml: course {c} is placed twice" for c in sorted({c for c in names if names.count(c) > 1})]
+    cat.problems += [f"{c}.toml: not placed in tracks.toml" for c in sorted(files - set(names))]
+    for slug, track in placed:
+        if slug not in files:
+            cat.problems.append(f"tracks.toml: course {slug} has no file {slug}.toml")
+            continue
+        raw = tomllib.loads((folder / f"{slug}.toml").read_text(encoding="utf-8"))
+        lessons = []
+        for n, item in enumerate(raw.get("lessons", []), 1):
+            if not all(isinstance(item.get(k), str) for k in ("id", "title")):
+                cat.problems.append(f"{slug}.toml: lesson {n} needs an id and a title")
+                continue
+            lessons.append(Lesson(item["id"], item.get("slug", slugify(item["title"])), item["title"],
+                                  item.get("level", raw.get("level", "")[:1]), item.get("status", "planned"), slug, n,
+                                  item.get("tagline", ""), tuple(item.get("prerequisites", [])),
+                                  tuple(item.get("kit", [])), item.get("module", ""), item.get("summary", ""),
+                                  item.get("glyph", "")))
+        cat.courses[slug] = Course(slug, raw.get("title", ""), raw.get("level", ""), track, tuple(lessons),
+                                   raw.get("tagline", ""), raw.get("outcomes", ""), raw.get("start_with", ""))
+    cat.problems += schema_problems(cat)
+    return cat
+
+
+def schema_problems(cat: Catalog) -> list[str]:
+    problems, seen, ids = [], {}, set()
+    for kind, slug in ([("track", t.slug) for t in cat.tracks] + [("course", c) for c in cat.courses]
+                       + [("lesson", lesson.slug) for lesson in cat.lessons]):
+        if not SLUG.fullmatch(slug) or slug in RESERVED:
+            problems.append(f"{kind} slug {slug!r} is not allowed")
+        if slug in seen:
+            problems.append(f"slug {slug} is both a {seen[slug]} and a {kind}")
+        seen.setdefault(slug, kind)
+    order = {lesson.id: i for i, lesson in enumerate(cat.lessons)}
+    for course in cat.courses.values():
+        at = f"{course.slug}.toml"
+        if not course.title or course.level not in COURSE_LEVELS:
+            problems.append(f"{at}: needs a title and a level in {sorted(COURSE_LEVELS)}")
+        if course.track and not 3 <= len(course.lessons) <= 10:
+            problems.append(f"{at}: a course has 3 to 10 lessons (C1)")
+        if course.start_with and course.start_with not in {x.slug for x in cat.lessons}:
+            problems.append(f"{at}: start_with {course.start_with} is not a lesson")
+        if any(lesson.status == "live" for lesson in course.lessons) and not course.published:
+            problems.append(f"{at}: a course goes live with all its lessons or none (C7)")
+        if course.published and not (course.tagline and course.outcomes):
+            problems.append(f"{at}: a published course needs a tagline and outcomes")
+        for lesson in course.lessons:
+            if lesson.id in ids:
+                problems.append(f"{at}: {lesson.id}: id used twice")
+            ids.add(lesson.id)
+            if lesson.status not in STATUSES:
+                problems.append(f"{at}: {lesson.id}: status {lesson.status!r} is not one of {STATUSES}")
+            if lesson.level not in LEVELS:
+                problems.append(f"{at}: {lesson.id}: level {lesson.level!r} is not one of {sorted(LEVELS)}")
+            if lesson.status == "live" and not lesson.tagline:
+                problems.append(f"{at}: {lesson.id}: a live lesson needs a tagline")
+            if not course.track and lesson.module not in {t.slug for t in cat.tracks}:
+                problems.append(f"{at}: {lesson.id}: a Start course lesson names its track as module")
+            for pre in lesson.prerequisites:  # C6
+                if order.get(pre, len(order)) >= order[lesson.id]:
+                    problems.append(f"{at}: {lesson.id}: prerequisite {pre} is not an earlier lesson in the route")
+    return problems
+
+
+def state(lesson: Lesson) -> str:
+    """live; draft (a page, but its course is not published); or planned (no page)."""
+    if lesson.status == "planned" and (KNOWLEDGE / lesson.slug / "index.html").is_file():
+        return "draft"
+    return lesson.status
+
+
+def site_problems(cat: Catalog) -> list[str]:
+    allowed = {t.slug for t in cat.tracks} | {c.slug for c in published(cat)} | {x.slug for x in cat.lessons}
+    problems = [f"site/knowledge/{p.parent.name}/ is not a track, a published course or a catalog lesson"
+                for p in sorted(KNOWLEDGE.glob("*/index.html")) if p.parent.name not in allowed]
+    return problems + [f"{x.course}.toml: {x.id} is {x.status} but has no page" for x in cat.lessons
+                       if x.status != "planned" and not (KNOWLEDGE / x.slug / "index.html").is_file()]
+
+
+def lesson_pr_problems(paths: list[str], cat: Catalog | None = None) -> list[str]:
+    """C21, C22: a lesson pull request changes only its lessons' own files, for one lesson or two of one course."""
+    lessons = {x.slug: x for x in (cat or load_catalog()).lessons}
+    problems, slugs = [], set()
+    for path in paths:
+        m = re.fullmatch(r"site/knowledge/([^/]+)/.+|docs/knowledge-factcheck/([^/]+)\.md|knowledge-src/([^/]+)/.+", path)
+        slug = next((g for g in m.groups() if g), None) if m else None
+        if slug not in lessons:
+            problems.append(f"{path}: not a file of a catalog lesson")
+        slugs |= {slug} & set(lessons)
+    if len(slugs) > 2:
+        problems.append(f"{len(slugs)} lessons in one pull request; the most is two (C22)")
+    if len({lessons[s].course for s in slugs}) > 1:
+        problems.append("lessons from more than one course (C22)")
+    return problems
 
 
 def url(slug: str) -> str:
@@ -80,10 +234,46 @@ def pager_link(kind: str, href: str, label: str, name: str, teaser: str, cls: st
             f'<span class="{cls}__teaser">{html.escape(teaser)}</span></a>')
 
 
-def neighbours(i: int):
-    prev = PATH[i - 1] if i > 0 else None
-    nxt = PATH[i + 1] if i + 1 < len(PATH) else None
-    return prev, nxt
+def fill(page: str, name: str, body: str) -> str:
+    if f"<!-- knav:{name} -->" not in page:
+        raise SystemExit(f"no <!-- knav:{name} --> markers")
+    return put(page, name, body, "", before=True)
+
+
+def esc(text: str) -> str:
+    return html.escape(text, quote=False)
+
+
+def published(cat: Catalog) -> list[Course]:
+    return [c for c in cat.courses.values() if c.published]
+
+
+def track_of(cat: Catalog, lesson: Lesson) -> Track:
+    slug = cat.courses[lesson.course].track or lesson.module
+    return next(t for t in cat.tracks if t.slug == slug)
+
+
+def next_course(cat: Catalog, course: Course) -> Course | None:
+    route = published(cat)
+    return route[route.index(course) + 1] if route.index(course) + 1 < len(route) else None
+
+
+def minutes(lesson: Lesson) -> int:
+    """Reading time from the page's own words: no generated region, picture, script or sources."""
+    page = (KNOWLEDGE / lesson.slug / "index.html").read_text(encoding="utf-8")
+    main = re.sub(r"<!-- knav:(\w+) -->.*?<!-- /knav:\1 -->|<(svg|script|style)\b.*?</\2>|<section[^>]*"
+                  r'\bid="sources".*?</section>', " ", page[page.index("<main"):page.index("</main>")], flags=re.S)
+    words = len(re.findall(r"\w+(?:['\u2019]\w+)*", html.unescape(re.sub(r"<[^>]+>", " ", main))))
+    return max(1, round(words / WORDS_PER_MINUTE))
+
+
+def about(n: int) -> str:
+    return f"About {n} minute{'s' * (n != 1)}"
+
+
+def course_meta(course: Course) -> str:
+    level = " · ".join(LEVELS[code] for code in course.level.split("/"))
+    return f"{len(course.lessons)} lessons · {about(sum(map(minutes, course.lessons)))} · {level}"
 
 
 def site_shell() -> tuple[str, str]:
@@ -102,33 +292,46 @@ def hero_span(page: str) -> tuple[int, int]:
     return start, page.index("</header>", start) + len("</header>")
 
 
-def crumbs(i: int) -> str:
-    _, topic, _, _ = PATH[i]
-    part = 1 + [s for s, t, _, _ in PATH if t == topic].index(PATH[i][0])
-    return ('<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list">'
-            '<li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li>'
-            f'<li><a href="{url(topic)}">{html.escape(LABEL[topic])}</a></li>'
-            f'<li aria-current="page">Part {part}</li></ol></nav>\n'
-            f'<p class="eyebrow">{html.escape(LABEL[topic])} · Part {i + 1} of {len(PATH)} in Knowledge</p>')
+def crumbs(cat: Catalog, lesson: Lesson) -> str:
+    course = cat.courses[lesson.course]
+    trail = '<li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li>'
+    if course.track:
+        trail += f'<li><a href="{url(course.track)}">{esc(track_of(cat, lesson).label)}</a></li>'
+    trail += (f'<li><a href="{url(course.slug)}">{esc(course.title)}</a></li>' if course.published
+              else f"<li>{esc(course.title)}</li>")
+    out = (f'<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list">{trail}'
+           f'<li aria-current="page">{esc(lesson.title)}</li></ol></nav>\n'
+           f'<p class="eyebrow">Lesson {lesson.number} of {len(course.lessons)} in {esc(course.title)}'
+           f' · {about(minutes(lesson))} · {LEVELS[lesson.level]}</p>')
+    if not course.published:  # C21
+        out += f'\n<p class="kdraft">Draft: this lesson belongs to {esc(course.title)}, a course that is not yet published.</p>'
+    return out
 
 
-def explainer_pager(i: int) -> str:
-    slug, topic, _, _ = PATH[i]
-    prev, nxt = neighbours(i)
-    links = []
-    if prev:
-        label = "Previous" if prev[1] == topic else f"Previous topic: {LABEL[prev[1]]}"
-        links.append(pager_link("prev", url(prev[0]), label, prev[2], prev[3], "kpager"))
-    else:
-        links.append(pager_link("prev", *OVERVIEW[:1], "Back to the start", OVERVIEW[1], OVERVIEW[2], "kpager"))
-    if nxt:
-        label = "Next" if nxt[1] == topic else f"Next topic: {LABEL[nxt[1]]}"
-        links.append(pager_link("next", url(nxt[0]), label, nxt[2], nxt[3], "kpager"))
-    else:
-        links.append(pager_link("next", OVERVIEW[0], "You read every part", "All topics", OVERVIEW[2], "kpager"))
-    return (f'<nav class="pager" aria-label="Previous and next part">\n<div class="wrap">\n'
-            f'<p class="pager__where">Part {i + 1} of {len(PATH)} in Knowledge · {html.escape(LABEL[topic])}</p>\n'
-            f'<div class="kpager">\n' + "\n".join(links) + "\n</div>\n</div>\n</nav>")
+def links(prev, nxt) -> str:
+    return "\n".join(pager_link(kind, *link, "kpager") for kind, link in (("prev", prev), ("next", nxt)) if link)
+
+
+def notes() -> str:
+    return '<div class="knotice">\n<div class="wrap">\n' + "\n".join(f"<p>{n}</p>" for n in NOTES) + "\n</div>\n</div>"
+
+
+def lesson_end(cat: Catalog, lesson: Lesson) -> tuple[str, str | None]:
+    """The notes lines and the in-course pager (C20), and the page to prefetch."""
+    course = cat.courses[lesson.course]
+    k, n = lesson.number, len(course.lessons)
+    if course.published:
+        here = f'Lesson {k} of {n} in <a href="{url(course.slug)}">{esc(course.title)}</a>'
+        p, q, later = course.lessons[k - 2] if k > 1 else None, course.lessons[k] if k < n else None, next_course(cat, course)
+        prev = (p.url, "Previous", p.title, p.tagline) if p else (url(course.slug), "Course page", course.title, course.tagline)
+        nxt = ((q.url, "Next", q.title, q.tagline) if q
+               else (url(later.slug), "Next course", later.title, later.tagline) if later
+               else (url(course.slug), "Back to the course", course.title, "Every lesson in this course, on one page."))
+    else:  # a draft links out to the Knowledge home only; nothing links in
+        here, prev, nxt = f"Lesson {k} of {n} in {esc(course.title)}", None, (HOME[0], "Back to", *HOME[1:])
+    pager = (f'<nav class="pager" aria-label="Previous and next lesson">\n<div class="wrap">\n'
+             f'<p class="pager__where">{here}</p>\n<div class="kpager">\n{links(prev, nxt)}\n</div>\n</div>\n</nav>')
+    return notes() + "\n" + pager, nxt[0] if course.published else None
 
 
 def stops(page: str) -> list[tuple[str, str]]:
@@ -179,6 +382,7 @@ def fold_sources(page: str) -> str:
 def drop_once(page: str, slug: str) -> str:
     """One-time removals that the pager and tab row replace (no-ops after the first run)."""
     page = re.sub(r'<nav class="topics"[^>]*>.*?</nav>\n?', "", page, flags=re.S)
+    page = page.replace("knav:pager -->", "knav:end -->")  # the notes lines and pager, where the pager was
     old = re.search(r'<nav class="band next" aria-label="Keep reading">.*?</nav>\n?', page, re.S)
     if old:
         if 'class="chipfig"' in old.group(0):
@@ -193,103 +397,224 @@ def drop_once(page: str, slug: str) -> str:
     return page
 
 
-def write_explainer(i: int, shell: tuple[str, str]) -> tuple[Path, str]:
-    slug, topic, _, _ = PATH[i]
-    path = KNOWLEDGE / slug / "index.html"
-    page = path.read_text(encoding="utf-8")
-    page = drop_once(page, slug)
-    _, nxt = neighbours(i)
-    pre = url(nxt[0]) if nxt else OVERVIEW[0]
-    page = put(page, "head", f'<link rel="prefetch" href="{pre}" />', "</head>", before=True)
+def write_lesson(cat: Catalog, lesson: Lesson, shell: tuple[str, str]) -> tuple[Path, str]:
+    path = KNOWLEDGE / lesson.slug / "index.html"
+    page = drop_once(path.read_text(encoding="utf-8"), lesson.slug)
+    end, pre = lesson_end(cat, lesson)
+    head = f'<link rel="prefetch" href="{pre}" />' if pre else '<meta name="robots" content="noindex" />'
+    page = put(page, "head", head, "</head>", before=True)
     body = re.search(r"<body[^>]*>", page).group(0)
-    page = put(page, "top", shell[0] + "\n\n" + shell_tabs(url(topic), "true"), body, before=False)
-    page = put(page, "crumbs", crumbs(i), HERO + '\n<div class="wrap">', before=False)
+    tabs = shell_tabs(cat, url(track_of(cat, lesson).slug), "true")
+    page = put(page, "top", shell[0] + "\n\n" + tabs, body, before=False)
+    page = put(page, "crumbs", crumbs(cat, lesson), HERO + '\n<div class="wrap">', before=False)
     jl = jump_list(page)
     if jl and "<!-- knav:jump -->" in page:
         page = put(page, "jump", jl, "", before=False)
     elif jl:
-        end = hero_span(page)[1]
-        page = page[:end] + "\n" + block("jump", jl) + page[end:]
-    page = put(page, "pager", explainer_pager(i), re.search(r'<section[^>]*\bid="sources"', page).group(0), before=True)
+        end_ = hero_span(page)[1]
+        page = page[:end_] + "\n" + block("jump", jl) + page[end_:]
     page = fold_sources(page)
+    page = put(page, "end", end, "</main>", before=True)
     page = put(page, "foot", shell[1], "</main>", before=False)
     return path, page
 
 
-def shell_pager(prev, nxt) -> str:
-    links = []
-    if prev:
-        links.append(pager_link("prev", *prev, "kpager"))
-    if nxt:
-        links.append(pager_link("next", *nxt, "kpager"))
-    return ('<nav class="kpager" aria-label="Previous and next topic">\n'
-            + "\n".join(links) + "\n</nav>")
+def shell_end(prev, nxt) -> str:
+    return (f'<div class="wrap kend">\n<nav class="kpager" aria-label="Previous and next">\n{links(prev, nxt)}\n'
+            f'</nav>\n</div>\n{notes()}')
 
 
-def shell_tabs(current: str, state: str = "page") -> str:
-    """The topic tab row; `state` is "page" on the overview and hubs, "true" on a topic's explainers."""
-    items = [("/knowledge/", "Overview")] + [(url(s), label) for s, label, _ in TOPICS]
-    cur = f' aria-current="{state}"'
+def shell_tabs(cat: Catalog, current: str, state_: str = "page") -> str:
+    """The tab row: the Knowledge home and the tracks (C2); `state_` is "page" on the home and
+    track pages, "true" on a lesson or course page."""
+    items = [("/knowledge/", HOME_TAB)] + [(url(t.slug), t.label) for t in cat.tracks]
+    cur = f' aria-current="{state_}"'
     lis = "\n".join(f'      <li><a class="ktabs__link" href="{h}"{cur if h == current else ""}>{label}</a></li>'
                     for h, label in items)
     return ('<nav class="ktabs" aria-label="Knowledge topics">\n  <div class="wrap">\n'
             f'    <ul class="ktabs__list" role="list">\n{lis}\n    </ul>\n  </div>\n</nav>')
 
 
-def write_shell() -> list[tuple[Path, str]]:
-    hubs = [(url(s), "Topic", label, tag) for s, label, tag in TOPICS]
-    first = PATH[0]
-    seq = [("/knowledge/", None)] + [(h[0], h) for h in hubs]
-    out = []
-    for k, (href, me) in enumerate(seq):
-        path = SITE / href.strip("/") / "index.html"
-        page = path.read_text(encoding="utf-8")
-        if k == 0:
-            prev = None
-            nxt = (hubs[0][0], "Start with the first topic", hubs[0][2], hubs[0][3])
-        else:
-            p = seq[k - 1]
-            prev = ((OVERVIEW[0], "Previous", OVERVIEW[1], OVERVIEW[2]) if p[1] is None
-                    else (p[0], "Previous topic", p[1][2], p[1][3]))
-            if k + 1 < len(seq):
-                n = seq[k + 1][1]
-                nxt = (n[0], "Next topic", n[2], n[3])
-            else:
-                nxt = (url(first[0]), "Read it all from the start", f"Part 1: {first[2]}", first[3])
-        page = re.sub(r'    <p class="section__text knowledge-after"><a class="link-arrow" href="/knowledge/">All topics'
-                      r' <span aria-hidden="true">→</span></a></p>\n', "", page)
-        # The tab row sits right under the site header, as on the explainers.
-        page = re.sub(r'<nav class="ktabs" aria-label="Knowledge topics">.*?</nav>\n*', "", page, count=1, flags=re.S)
-        at = page.index('<main id="main"')
-        page = page[:at] + shell_tabs(href) + "\n\n" + page[at:]
-        anchor = re.search(r"    </ul>\n(?:    <p class=\"section__text knowledge-after\">[^\n]*\n)?", page[page.index('<ul class="product-grid"'):])
-        cut = page.index('<ul class="product-grid"') + anchor.end()
-        if "<!-- knav:pager -->" in page:
-            page = put(page, "pager", shell_pager(prev, nxt), "", before=True)
-        else:
-            page = page[:cut] + block("pager", shell_pager(prev, nxt)) + "\n" + page[cut:]
-        out.append((path, page))
-    return out
+def set_tabs(page: str, tabs: str) -> str:
+    page = re.sub(r'<nav class="ktabs" aria-label="Knowledge topics">.*?</nav>\n*', "", page, count=1, flags=re.S)
+    at = page.index('<main id="main"')
+    return page[:at] + tabs + "\n\n" + page[at:]
+
+
+def card(d: int, href: str, name: str, eyebrow: str, tagline: str, text: str, more: str, cells: str = "") -> str:
+    """A product-card; `cells` is its 5x5 picture as "xy" cells in the order its blocks fall."""
+    svg = "".join(f'<rect x="{c[0]}" y="{c[1]}" width="1" height="1" style="--i:{i}"/>' for i, c in enumerate(cells.split()))
+    svg = (f'          <svg class="glyph product-card__glyph" viewBox="0 0 5 5" aria-hidden="true" focusable="false"'
+           f' shape-rendering="crispEdges">{svg}</svg>\n') if svg else ""
+    text = f'        <p class="product-card__text">{esc(text)}</p>\n' if text else ""
+    return (f'      <li class="product-card" data-reveal style="--d: {d}">\n        <div class="product-card__top">\n{svg}'
+            f'          <p class="eyebrow">{esc(eyebrow)}</p>\n        </div>\n'
+            f'        <h2 class="product-card__name display">\n          <a href="{href}">{esc(name)}</a>\n        </h2>\n'
+            f'        <p class="product-card__tagline">{esc(tagline)}</p>\n{text}'
+            f'        <p class="product-card__more mono" aria-hidden="true">{more} →</p>\n      </li>')
+
+
+def grid(cards: list[str]) -> str:
+    return '    <ul class="product-grid" role="list">\n' + "\n".join(cards) + "\n    </ul>"
+
+
+def and_list(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def in_track(cat: Catalog, track: Track) -> tuple[list[Lesson], list[tuple[str, list[Course]]]]:
+    """A track's live Start lessons (listed first, C4) and published courses by group."""
+    first = [x for c in cat.start for x in cat.courses[c].lessons if x.module == track.slug and x.status == "live"]
+    groups = [(name or "Courses", [cat.courses[c] for c in cs if cat.courses[c].published]) for name, cs in track.groups]
+    return first, [(name, cs) for name, cs in groups if cs]
+
+
+def course_card(d: int, course: Course) -> str:
+    return card(d, url(course.slug), course.title, course_meta(course), course.tagline, "", "Open course")
+
+
+def write_home(cat: Catalog) -> tuple[Path, str]:
+    path = KNOWLEDGE / "index.html"
+    cards = []
+    for d, track in enumerate(cat.tracks):
+        first, groups = in_track(cat, track)
+        courses = [c for _, cs in groups for c in cs]
+        count = len(first) + sum(len(c.lessons) for c in courses)
+        text = f"Courses: {and_list([c.title for c in courses])}. " if courses else ""
+        if first:
+            text += f"Lessons: {and_list([x.title for x in first])}" + "."[:not first[-1].title.endswith("?")]
+        cards.append(card(d, url(track.slug), track.label, f"{count} lesson{'s' * (count != 1)}", track.tagline,
+                          text, "Open track", track.glyph))
+    route = "\n".join(f'      <li>\n        <h3 class="kroute__course"><a href="{url(c.slug)}">{esc(c.title)}</a></h3>\n'
+                      f'        <p class="kroute__meta mono">{course_meta(c)}</p>\n{lesson_list(c.lessons, False)}\n'
+                      "      </li>" for c in published(cat))
+    page = set_tabs(path.read_text(encoding="utf-8"), shell_tabs(cat, "/knowledge/"))
+    page = fill(page, "tracks", grid(cards))
+    page = fill(page, "route", '<section class="section" aria-labelledby="route-title">\n  <div class="wrap">\n'
+                '    <div class="section__head">\n      <h2 class="section__title display" id="route-title">'
+                'Suggested route</h2>\n      <p class="section__text">Every published lesson, course by course, in the'
+                ' order we suggest.</p>\n    </div>\n    <ol class="kroute" role="list">\n' + route
+                + "\n    </ol>\n  </div>\n</section>")
+    c = next(iter(published(cat)), None)
+    first = (url(c.slug), "Start with the first course", c.title, c.tagline) if c else None
+    return path, fill(page, "end", shell_end(None, first))
+
+
+def write_track(cat: Catalog, i: int) -> tuple[Path, str]:
+    track = cat.tracks[i]
+    path = KNOWLEDGE / track.slug / "index.html"
+    first, groups = in_track(cat, track)
+    parts = []
+    if first and groups:
+        parts.append(f'    <h2 class="section__title display">{esc(cat.courses[first[0].course].title)}</h2>')
+    if first:
+        n = len(cat.courses[first[0].course].lessons)
+        parts.append(grid([card(d, x.url, x.title, f"Lesson {x.number} of {n} · {about(minutes(x))}", x.tagline,
+                                x.summary, f"Read lesson {x.number}", x.glyph) for d, x in enumerate(first)]))
+    for name, courses in groups:
+        parts += [f'    <h2 class="section__title display">{esc(name)}</h2>',
+                  grid([course_card(d, c) for d, c in enumerate(courses)])]
+    page = set_tabs(path.read_text(encoding="utf-8"), shell_tabs(cat, url(track.slug)))
+    page = fill(page, "cards", "\n".join(parts))
+    p = cat.tracks[i - 1] if i else None
+    prev = (url(p.slug), "Previous track", p.label, p.tagline) if p else (HOME[0], "Previous", *HOME[1:])
+    n_ = cat.tracks[i + 1] if i + 1 < len(cat.tracks) else None
+    c = next(iter(published(cat)), None)
+    nxt = (url(n_.slug), "Next track", n_.label, n_.tagline) if n_ else (
+        (url(c.slug), "Start with the first course", c.title, c.tagline) if c else None)
+    return path, fill(page, "end", shell_end(prev, nxt))
+
+
+def lesson_list(lessons, detail: bool, indent: str = "        ") -> str:
+    """Lessons with their reading time; on a course page also their level label and tagline."""
+    items = "\n".join(f'{indent}  <li><a href="{x.url}">{esc(x.title)}</a> <span class="kroute__time">{about(minutes(x))}'
+                      + (f' · {LEVELS[x.level]}</span><span class="kroute__tag">{esc(x.tagline)}</span>' if detail
+                         else "</span>") + "</li>" for x in lessons)
+    return f'{indent}<ol class="kroute__lessons" start="{lessons[0].number}">\n{items}\n{indent}</ol>'
+
+
+def write_course(cat: Catalog, course: Course, home: str) -> tuple[Path, str]:
+    """A published course's page, written whole on the Knowledge home's shell."""
+    href, full = url(course.slug), f"{course.title} · IP Nirmaan Knowledge"
+    page = home
+    for attr, value in (("<title>", full), ('name="description" content="', course.tagline),
+                        ('rel="canonical" href="', SITE_URL + href), ('property="og:url" content="', SITE_URL + href),
+                        ('property="og:title" content="', full), ('property="og:description" content="', course.tagline)):
+        page = re.sub(re.escape(attr) + r'[^"<]*', lambda _, v=attr + html.escape(value, attr != "<title>"): v, page, count=1)
+    page = set_tabs(page, shell_tabs(cat, url(course.track) if course.track else "/knowledge/", "true"))
+    trail = "".join(f'          <li><a href="{h}">{esc(t)}</a></li>\n' for h, t in [("/", "Home"), ("/knowledge/", "Knowledge")]
+                    + [(url(t.slug), t.label) for t in cat.tracks if t.slug == course.track])
+    start = next((f'    <p class="section__text">Start with <a href="{x.url}">{esc(x.title)}</a>, from'
+                  f' {esc(cat.courses[x.course].title)}.</p>\n' for x in cat.lessons if x.slug == course.start_with), "")
+    modules: list[tuple[str, list[Lesson]]] = []
+    for x in course.lessons:
+        if not modules or modules[-1][0] != x.module:
+            modules.append((x.module, []))
+        modules[-1][1].append(x)
+    labels = {t.slug: t.label for t in cat.tracks}
+    lists = "\n".join((f'    <h3 class="kroute__course">{esc(labels.get(m, m))}</h3>\n' if m else "")
+                      + lesson_list(xs, True, "    ") for m, xs in modules)
+    route = published(cat)
+    before = route[route.index(course) - 1] if route.index(course) else None
+    prev = (url(before.slug), "Previous course", before.title, before.tagline) if before else (HOME[0], "Previous", *HOME[1:])
+    one = course.lessons[0]
+    main = (f'<main id="main" tabindex="-1">\n<section class="page-head" aria-labelledby="page-title">\n'
+            f'  <div class="page-head__grid" aria-hidden="true"></div>\n  <div class="wrap page-head__inner">\n'
+            f'    <div class="page-head__copy">\n      <nav aria-label="Breadcrumb" class="crumbs mono">\n'
+            f'        <ol role="list">\n{trail}          <li aria-current="page">{esc(course.title)}</li>\n'
+            f'        </ol>\n      </nav>\n      <p class="eyebrow">Course · {course_meta(course)}</p>\n'
+            f'      <h1 class="page-head__title display" id="page-title">\n'
+            f'        <span class="line"><span class="accent">{esc(course.title)}</span></span>\n      </h1>\n'
+            f'      <p class="lede">{esc(course.tagline)}</p>\n    </div>\n  </div>\n</section>\n\n'
+            f'<section class="section" aria-labelledby="lessons-title">\n  <div class="wrap">\n'
+            f'    <div class="section__head">\n      <h2 class="section__title display" id="lessons-title">The lessons</h2>\n'
+            f'      <p class="section__text">You will be able to {esc(course.outcomes)}</p>\n    </div>\n'
+            f'{start}  <div class="kroute">\n{lists}\n  </div>\n  </div>\n</section>\n'
+            + block("end", shell_end(prev, (one.url, "Start with lesson 1", one.title, one.tagline))) + "\n</main>")
+    page = re.sub(r'<main id="main".*?</main>', lambda _: main, page, count=1, flags=re.S)
+    page = re.sub(r'<div class="dock".*?</div>\n\n|  <!--.*?-->\n', "", page, flags=re.S)  # as on the lessons
+    return KNOWLEDGE / course.slug / "index.html", page
+
+
+def write_sitemap(cat: Catalog) -> tuple[Path, str]:
+    urls = ["/", "/knowledge/"] + [url(t.slug) for t in cat.tracks]
+    urls += [u for c in published(cat) for u in [url(c.slug), *(x.url for x in c.lessons)]]
+    return SITE / "sitemap.xml", ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/'
+                                  'schemas/sitemap/0.9">\n' + "".join(f"  <url>\n    <loc>{SITE_URL}{u}</loc>\n  </url>\n"
+                                                                       for u in urls) + "</urlset>\n")
 
 
 def pages() -> list[tuple[Path, str]]:
+    cat = load_catalog()
+    problems = cat.problems + site_problems(cat)
+    if problems:
+        raise SystemExit("knowledge catalog:\n  " + "\n  ".join(problems))
     shell = site_shell()
-    return [write_explainer(i, shell) for i in range(len(PATH))] + write_shell()
+    home = write_home(cat)
+    return ([write_lesson(cat, x, shell) for x in cat.lessons if state(x) != "planned"] + [home]
+            + [write_track(cat, i) for i in range(len(cat.tracks))]
+            + [write_course(cat, c, home[1]) for c in published(cat)] + [write_sitemap(cat)])
 
 
 def main_check() -> list[Path]:
-    """The pages that differ from what this script would write (empty when in step)."""
-    return [path for path, page in pages() if path.read_text(encoding="utf-8") != page]
+    """The files that differ from what this script would write (empty when in step)."""
+    return [path for path, page in pages() if not path.is_file() or path.read_text(encoding="utf-8") != page]
 
 
 def main() -> int:
+    if sys.argv[1:2] == ["guard"]:
+        problems = lesson_pr_problems([line.strip() for line in sys.stdin if line.strip()])
+        for problem in problems:
+            print(problem)
+        return 1 if problems else 0
     if "--check" in sys.argv[1:]:
         stale = main_check()
         for path in stale:
             print(f"differs: {path.relative_to(SITE.parent)}")
         return 1 if stale else 0
     for path, page in pages():
-        if path.read_text(encoding="utf-8") != page:
+        if not path.is_file() or path.read_text(encoding="utf-8") != page:
+            path.parent.mkdir(exist_ok=True)
             path.write_text(page, encoding="utf-8")
             print(f"wrote: {path.relative_to(SITE.parent)}")
     return 0
