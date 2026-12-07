@@ -37,9 +37,7 @@ FACTCHECK = ROOT / "docs" / "knowledge-factcheck"
 
 # (check, target): the fix. A target is a page folder's name ("index" for
 # /knowledge/ itself) or a shared file's path under site/knowledge/.
-ALLOWLIST: dict[tuple[str, str], str] = {
-    ("product", "checking-a-chip"): "W0-6d: the VeriTriage line after the triage stop is removed",
-}
+ALLOWLIST: dict[tuple[str, str], str] = {}
 
 FIX_ID = re.compile(r"^W0-6[a-d]\b")
 
