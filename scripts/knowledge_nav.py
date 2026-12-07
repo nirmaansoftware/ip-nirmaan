@@ -272,10 +272,16 @@ def next_course(cat: Catalog, course: Course) -> Course | None:
 
 
 def minutes(lesson: Lesson) -> int:
-    """Reading time from the page's own words: no generated region, picture, script or sources."""
+    """Reading time from the page's own words: no generated region, picture, drawn table (class
+    ``kd-table``, written by knowledge_draw.py), script or sources. A table a person wrote counts."""
     page = (KNOWLEDGE / lesson.slug / "index.html").read_text(encoding="utf-8")
+    return reading_minutes(page[page.index("<main"):page.index("</main>")])
+
+
+def reading_minutes(main: str) -> int:
     main = re.sub(r"<!-- knav:(\w+) -->.*?<!-- /knav:\1 -->|<(svg|script|style)\b.*?</\2>|<section[^>]*"
-                  r'\bid="sources".*?</section>', " ", page[page.index("<main"):page.index("</main>")], flags=re.S)
+                  r'\bid="sources".*?</section>|<table\b[^>]*\bclass="(?:[^"]*\s)?kd-table[\s"].*?</table>',
+                  " ", main, flags=re.S)
     words = len(re.findall(r"\w+(?:['\u2019]\w+)*", html.unescape(re.sub(r"<[^>]+>", " ", main))))
     return max(1, round(words / WORDS_PER_MINUTE))
 
@@ -995,9 +1001,10 @@ def main() -> int:
         for path in scaffold(sys.argv[2], sys.argv[3], datetime.date.today().isoformat()):
             print(f"created: {path.relative_to(SITE.parent)}")
         lesson = next(x for x in load_catalog().lessons if x.slug == sys.argv[3])
-        if not {"stepper", "quiz"} <= set(lesson.kit):
-            print(f"note: the catalog's kit for {lesson.id} is {list(lesson.kit)}; every lesson uses at least"
-                  " stepper and quiz, set in the catalog by its own change, never by a lesson pull request")
+        if "quiz" not in lesson.kit or not {"stepper", "wave", "fsm"} & set(lesson.kit):
+            print(f"note: the catalog's kit for {lesson.id} is {list(lesson.kit)}; every lesson uses quiz and, for"
+                  " its central picture, at least one of stepper, wave and fsm, set in the catalog by its own"
+                  " change, never by a lesson pull request")
         return write_all()
     if sys.argv[1:2] == ["guard"]:
         problems = lesson_pr_problems([line.strip() for line in sys.stdin if line.strip()])

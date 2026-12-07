@@ -10,8 +10,9 @@ council/records/2026-12-07-knowledge-courses.md, C9 to C12).
 * kit.css animates only under html.motion, only transform and opacity, never forever.
 * kit.css gives knowledge_draw.py drawings (.kd) and tables (.kd-table) base styles on the site's
   colour tokens at zero specificity, so a component's own CSS always wins inside its player.
-* Predict mode (data-kit-predict, data-kit-answer): the script hides the answers until the first
-  step, through a class it sets; the HTML hides nothing, so with scripts off the picture is complete.
+* Predict mode (data-kit-predict, data-kit-answer) on a stepper, wave or fsm player: core.js hides
+  the answers once the player is set up, through a class it sets, and the player shows them at the
+  first step; the HTML hides nothing, so with scripts off the picture is complete.
 * The markup a lesson writes for a stepper or a quiz is checked here against small HTML
   fixtures (not deployed): the stepper contract, and the quiz's scripts-off fallback.
 
@@ -402,34 +403,49 @@ def stepper_problems(html: str) -> list[str]:
                 problems.append("the picture has an aria-label and is drawn in the HTML")
         if any(k.startswith("on") for n in root.walk() for k in n.attrs):
             problems.append("no on* attributes")
-        if root.has("data-kit-predict"):
-            ident = root.attrs.get("id")
-            answers = root.find(lambda n: n.has("data-kit-answer"))
-            answers += [n for n in doc.find(lambda n: bool(ident) and n.attrs.get("data-kit-answer") == ident)
-                        if n not in answers]
-            if not answers:
-                problems.append("data-kit-predict hides at least one data-kit-answer")
-            if any(n.has(a) for ans in answers for n in ans.walk()
-                   for a in ("data-kit-next", "data-kit-back", "data-kit-readout")):
-                problems.append("an answer never holds Next, Back or the readout")
+        problems += answer_problems(root, doc)
     return problems + predict_problems(doc)
+
+
+# The players that step through stored states and so can hold a "predict, then press Next" moment.
+PLAYERS = ("stepper", "wave", "fsm")
+
+
+def answer_problems(root: Node, doc: Node) -> list[str]:
+    """A player in predict mode: what its answers break; [] when it is not in predict mode."""
+    if not root.has("data-kit-predict"):
+        return []
+    problems = []
+    ident = root.attrs.get("id")
+    answers = root.find(lambda n: n.has("data-kit-answer"))
+    answers += [n for n in doc.find(lambda n: bool(ident) and n.attrs.get("data-kit-answer") == ident)
+                if n not in answers]
+    if not answers:
+        problems.append("data-kit-predict hides at least one data-kit-answer")
+    if any(n.has(a) for ans in answers for n in ans.walk()
+           for a in ("data-kit-next", "data-kit-back", "data-kit-readout")):
+        problems.append("an answer never holds Next, Back or the readout")
+    return problems
 
 
 HIDING_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?![.\d])")
 
 
 def predict_problems(doc: Node) -> list[str]:
-    """Predict mode on a whole page: every answer belongs to a predict stepper, and the HTML
-    hides nothing, so with scripts off the picture is complete."""
+    """Predict mode on a whole page: every answer belongs to a player (stepper, wave or fsm) in
+    predict mode, and the HTML hides nothing, so with scripts off the picture is complete."""
     problems = []
-    predict = [n for n in doc.find(lambda n: _kit(n, "stepper")) if n.has("data-kit-predict")]
-    ids = {n.attrs.get("id") for n in predict} - {None, ""}
+
+    def predicting(n: Node) -> bool:
+        return any(_kit(n, k) for k in PLAYERS) and n.has("data-kit-predict")
+
+    ids = {n.attrs.get("id") for n in doc.find(predicting)} - {None, ""}
     for ans in doc.find(lambda n: n.has("data-kit-answer")):
         named = ans.attrs.get("data-kit-answer")
         if named and named not in ids:
-            problems.append("every data-kit-answer=<id> names a stepper with data-kit-predict")
-        if not named and not ans.inside(lambda n: _kit(n, "stepper") and n.has("data-kit-predict")):
-            problems.append("a bare data-kit-answer sits inside a stepper with data-kit-predict")
+            problems.append("every data-kit-answer=<id> names a player with data-kit-predict")
+        if not named and not ans.inside(predicting):
+            problems.append("a bare data-kit-answer sits inside a player with data-kit-predict")
         for n in ans.walk():
             if n.has("hidden") or HIDING_STYLE.search(n.attrs.get("style") or ""):
                 problems.append("the HTML hides no answer: the script hides it, so scripts off shows it")
@@ -545,10 +561,10 @@ def test_the_predict_fixture_follows_the_contract() -> None:
 
 
 @pytest.mark.parametrize(("change", "problem"), [
-    ((" data-kit-predict ", " "), "a bare data-kit-answer sits inside a stepper with data-kit-predict"),
+    ((" data-kit-predict ", " "), "a bare data-kit-answer sits inside a player with data-kit-predict"),
     (('data-kit-answer="saw"', 'data-kit-answer="cut"'),
-     "every data-kit-answer=<id> names a stepper with data-kit-predict"),
-    (('id="saw" ', ''), "every data-kit-answer=<id> names a stepper with data-kit-predict"),
+     "every data-kit-answer=<id> names a player with data-kit-predict"),
+    (('id="saw" ', ''), "every data-kit-answer=<id> names a player with data-kit-predict"),
     (('<div class="kit-ctl">', '<div class="kit-ctl" data-kit-answer>'), "an answer never holds Next, Back or the readout"),
     (('<p data-kit-readout', '<p data-kit-answer data-kit-readout'), "an answer never holds Next, Back or the readout"),
     ((' data-kit-answer>Saw', ' data-kit-answer hidden>Saw'),
@@ -569,6 +585,14 @@ def test_a_predict_stepper_needs_an_answer() -> None:
     assert "data-kit-predict hides at least one data-kit-answer" in stepper_problems(bare)
 
 
+def test_only_a_stepper_wave_or_fsm_player_takes_predict_mode() -> None:
+    gates = predict_problems(parse(PREDICT.replace('data-kit="stepper"', 'data-kit="gates"')))
+    assert "a bare data-kit-answer sits inside a player with data-kit-predict" in gates
+    assert "every data-kit-answer=<id> names a player with data-kit-predict" in gates
+    for player in PLAYERS:
+        assert predict_problems(parse(PREDICT.replace('data-kit="stepper"', f'data-kit="{player}"'))) == []
+
+
 def test_predict_mode_hides_only_through_the_class_the_script_sets() -> None:
     # Scripts off: no rule hides an answer by its attribute, so the picture stays whole.
     for selector, _ in INNER_RULE.findall(KIT_CSS):
@@ -576,11 +600,22 @@ def test_predict_mode_hides_only_through_the_class_the_script_sets() -> None:
     rules = {s.strip(): dict(_declarations(b)) for s, b in INNER_RULE.findall(KIT_CSS)}
     assert rules[".kit-hidden"] == {"visibility": "visible"}  # the last one, inside @media print
     assert ".kit-hidden { visibility: hidden; }" in KIT_CSS
-    code = _code(_read(CURRENT / "stepper.js"))
+    # core.js hides and shows; a player asks it to hold its answers only once it is set up (its
+    # last line, so a player that fails part way hides nothing) and shows them at every step.
+    code = _code(_read(CURRENT / "core.js"))
     assert code.count("kit-hidden") == 2
     assert re.search(r"hasAttribute\('data-kit-predict'\) \?.*?\[data-kit-answer\].*?: \[\];\s*"
                      r"held\.forEach\(a => a\.classList\.add\('kit-hidden'\)\)", code, re.S)
-    assert "held.splice(0).forEach(a => a.classList.remove('kit-hidden'))" in code
+    assert "return () => held.splice(0).forEach(a => a.classList.remove('kit-hidden'))" in code
+    for name in (n for n in KIT_JS if n != "core.js"):
+        player = _code(_read(CURRENT / name))
+        if name[:-3] in PLAYERS:
+            assert "kit-hidden" not in player, name
+            assert player.rstrip().endswith("const reveal = NKit.hold(el);\n});"), name
+            show = re.search(r"const show = i => \{(.*?)\n\};", player, re.S).group(1)
+            assert "\nreveal();" in show, name
+        else:
+            assert "NKit.hold" not in player and "kit-hidden" not in player, name
 
 
 @pytest.mark.parametrize("path", sorted(p.relative_to(SITE).as_posix() for p in KNOWLEDGE.rglob("*.html")))
@@ -634,3 +669,17 @@ def test_the_quiz_contract_catches_a_broken_page(change: tuple[str, str], proble
 
 def test_two_questions_may_not_share_a_radio_name() -> None:
     assert "radio names are unique on the page" in quiz_problems(QUIZ + QUIZ)
+
+
+def test_the_stepper_still_holds_its_answers_until_the_first_step(tmp_path: Path) -> None:
+    # Predict mode moved into core.js (NKit.hold); the stepper behaves as before, named answer included.
+    import kit_dom  # a local import: kit_dom imports this module
+
+    if kit_dom.NODE is None:
+        pytest.skip("node is not installed")
+    presses = [("[data-kit-next]", 0), ("[data-kit-back]", 0)]
+    load, *steps = kit_dom.run(PREDICT, [CURRENT / "core.js", CURRENT / "stepper.js"], presses, tmp_path)
+    hidden = [n for n in load.walk() if "kit-hidden" in n.classes()]
+    assert [(n.tag, n.attrs.get("data-kit-answer")) for n in hidden] == [("text", None), ("p", "saw")]
+    for snap in steps:
+        assert not [n for n in snap.walk() if "kit-hidden" in n.classes()]
