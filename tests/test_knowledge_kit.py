@@ -1,5 +1,5 @@
-"""The knowledge kit: shared lesson scripts in site/knowledge/kit/. The rules below are new
-rules this pull request proposes; no council record sets them yet.
+"""The knowledge kit: shared lesson scripts in site/knowledge/kit/ (council record
+council/records/2026-12-07-knowledge-courses.md, C9 to C12).
 
 * Every kit file has its own byte ceiling (3,000 per file, applied to core.js and kit.css
   too), the kit stays
@@ -8,12 +8,16 @@ rules this pull request proposes; no council record sets them yet.
 * Kit scripts call no network, storage, clock or random API, carry no lesson text, and only
   move between states the page already holds.
 * kit.css animates only under html.motion, only transform and opacity, never forever.
+* kit.css gives knowledge_draw.py drawings (.kd) and tables (.kd-table) base styles on the site's
+  colour tokens at zero specificity, so a component's own CSS always wins inside its player.
+* Predict mode (data-kit-predict, data-kit-answer): the script hides the answers until the first
+  step, through a class it sets; the HTML hides nothing, so with scripts off the picture is complete.
 * The markup a lesson writes for a stepper or a quiz is checked here against small HTML
   fixtures (not deployed): the stepper contract, and the quiz's scripts-off fallback.
 
-Not expressible here, checked in a browser instead (recorded in a lesson's fact-check file):
-that the readout is announced, that focus stays on a button at either end, and that nothing
-animates under reduced motion.
+Not expressible here, and not measured yet: that the readout is announced, that focus stays
+on a button at either end, and that nothing animates under reduced motion. No page uses the
+kit yet; the first lesson that does records these browser checks in its fact-check file.
 """
 
 from __future__ import annotations
@@ -256,8 +260,23 @@ def test_kit_targets_are_at_least_44_px(selector: str) -> None:
 
 def test_kit_css_uses_the_site_tokens_for_colour() -> None:
     for prop, value in (d for _, b in INNER_RULE.findall(KIT_CSS) for d in _declarations(b)):
-        if "color" in prop or prop in {"background", "border", "border-left"}:
-            assert not re.search(r"#[0-9a-fA-F]{3,8}\b|\brgb", value), (prop, value)
+        if "color" in prop or prop in {"fill", "stroke"} or prop.startswith(("background", "border")):
+            assert not re.search(r"#[0-9a-fA-F]{3,8}\b|\brgb|\bhsl|\b(?:black|white)\b", value), (prop, value)
+        if prop in {"fill", "stroke"}:
+            assert value in {"none", "currentColor"} or re.fullmatch(r"var\(--[\w-]+\)", value), (prop, value)
+
+
+def test_drawings_get_base_styles_that_a_component_always_overrides() -> None:
+    # knowledge_draw.py writes no colours, so a drawing or table outside a player needs these;
+    # :where() keeps them at zero specificity, so any component or page rule wins.
+    rules = {s.strip(): dict(_declarations(b)) for s, b in INNER_RULE.findall(KIT_CSS)}
+    assert rules[":where(.kd)"] == {"fill": "none", "stroke": "currentColor", "stroke-width": "2"}
+    assert rules[":where(.kd text, .kd-head, .kd-wh-head, .kd-dot)"] == {"fill": "currentColor", "stroke": "none"}
+    assert "border-collapse" in rules[":where(.kd-table)"]
+    drawing = [s for s in rules if re.search(r"\.kd\b|\.kd-", s)]
+    assert len(drawing) >= 5
+    for selector in drawing:
+        assert selector.startswith(":where(") and selector.endswith(")") and selector.count(":where(") == 1, selector
 
 
 # ---- Markup contract, on fixtures ------------------------------------------------------
@@ -340,7 +359,8 @@ def _is_button(node: Node) -> bool:
 def stepper_problems(html: str) -> list[str]:
     """What a page's stepper markup breaks; [] when it follows the contract."""
     problems = []
-    roots = parse(html).find(lambda n: _kit(n, "stepper"))
+    doc = parse(html)
+    roots = doc.find(lambda n: _kit(n, "stepper"))
     if not roots:
         return ["no data-kit=stepper"]
     for root in roots:
@@ -376,6 +396,39 @@ def stepper_problems(html: str) -> list[str]:
                 problems.append("the picture has an aria-label and is drawn in the HTML")
         if any(k.startswith("on") for n in root.walk() for k in n.attrs):
             problems.append("no on* attributes")
+        if root.has("data-kit-predict"):
+            ident = root.attrs.get("id")
+            answers = root.find(lambda n: n.has("data-kit-answer"))
+            answers += [n for n in doc.find(lambda n: bool(ident) and n.attrs.get("data-kit-answer") == ident)
+                        if n not in answers]
+            if not answers:
+                problems.append("data-kit-predict hides at least one data-kit-answer")
+            if any(n.has(a) for ans in answers for n in ans.walk()
+                   for a in ("data-kit-next", "data-kit-back", "data-kit-readout")):
+                problems.append("an answer never holds Next, Back or the readout")
+    return problems + predict_problems(doc)
+
+
+HIDING_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?![.\d])")
+
+
+def predict_problems(doc: Node) -> list[str]:
+    """Predict mode on a whole page: every answer belongs to a predict stepper, and the HTML
+    hides nothing, so with scripts off the picture is complete."""
+    problems = []
+    predict = [n for n in doc.find(lambda n: _kit(n, "stepper")) if n.has("data-kit-predict")]
+    ids = {n.attrs.get("id") for n in predict} - {None, ""}
+    for ans in doc.find(lambda n: n.has("data-kit-answer")):
+        named = ans.attrs.get("data-kit-answer")
+        if named and named not in ids:
+            problems.append("every data-kit-answer=<id> names a stepper with data-kit-predict")
+        if not named and not ans.inside(lambda n: _kit(n, "stepper") and n.has("data-kit-predict")):
+            problems.append("a bare data-kit-answer sits inside a stepper with data-kit-predict")
+        for n in ans.walk():
+            if n.has("hidden") or HIDING_STYLE.search(n.attrs.get("style") or ""):
+                problems.append("the HTML hides no answer: the script hides it, so scripts off shows it")
+    if any("kit-hidden" in n.classes() for n in doc.walk()):
+        problems.append("kit-hidden is set only by the script, never in the HTML")
     return problems
 
 
@@ -470,8 +523,63 @@ QUIZ = """
 """
 
 
+PREDICT = STEPPER.replace(
+    'data-kit="stepper" data-kit-count', 'id="saw" data-kit="stepper" data-kit-predict data-kit-count').replace(
+    '<text x="150" y="45">Saw</text>', '<text x="150" y="45" data-kit-answer>Saw</text>') + (
+    '<p data-kit-answer="saw">The saw cuts the wafer into single chips.</p>\n')
+
+
 def test_the_stepper_fixture_follows_the_contract() -> None:
     assert stepper_problems(STEPPER) == []
+
+
+def test_the_predict_fixture_follows_the_contract() -> None:
+    assert PREDICT != STEPPER and PREDICT.count("data-kit-answer") == 2
+    assert stepper_problems(PREDICT) == []
+
+
+@pytest.mark.parametrize(("change", "problem"), [
+    ((" data-kit-predict ", " "), "a bare data-kit-answer sits inside a stepper with data-kit-predict"),
+    (('data-kit-answer="saw"', 'data-kit-answer="cut"'),
+     "every data-kit-answer=<id> names a stepper with data-kit-predict"),
+    (('id="saw" ', ''), "every data-kit-answer=<id> names a stepper with data-kit-predict"),
+    (('<div class="kit-ctl">', '<div class="kit-ctl" data-kit-answer>'), "an answer never holds Next, Back or the readout"),
+    (('<p data-kit-readout', '<p data-kit-answer data-kit-readout'), "an answer never holds Next, Back or the readout"),
+    ((' data-kit-answer>Saw', ' data-kit-answer hidden>Saw'),
+     "the HTML hides no answer: the script hides it, so scripts off shows it"),
+    (('<p data-kit-answer="saw">', '<p data-kit-answer="saw" style="visibility: hidden">'),
+     "the HTML hides no answer: the script hides it, so scripts off shows it"),
+    (('<p data-kit-answer="saw">', '<p data-kit-answer="saw" class="kit-hidden">'),
+     "kit-hidden is set only by the script, never in the HTML"),
+])
+def test_the_predict_contract_catches_a_broken_page(change: tuple[str, str], problem: str) -> None:
+    broken = PREDICT.replace(*change)
+    assert broken != PREDICT
+    assert problem in stepper_problems(broken)
+
+
+def test_a_predict_stepper_needs_an_answer() -> None:
+    bare = PREDICT.replace(" data-kit-answer>Saw", ">Saw").replace('<p data-kit-answer="saw">', "<p>")
+    assert "data-kit-predict hides at least one data-kit-answer" in stepper_problems(bare)
+
+
+def test_predict_mode_hides_only_through_the_class_the_script_sets() -> None:
+    # Scripts off: no rule hides an answer by its attribute, so the picture stays whole.
+    for selector, _ in INNER_RULE.findall(KIT_CSS):
+        assert "data-kit-answer" not in selector and "data-kit-predict" not in selector, selector
+    rules = {s.strip(): dict(_declarations(b)) for s, b in INNER_RULE.findall(KIT_CSS)}
+    assert rules[".kit-hidden"] == {"visibility": "visible"}  # the last one, inside @media print
+    assert ".kit-hidden { visibility: hidden; }" in KIT_CSS
+    code = _code(_read(CURRENT / "stepper.js"))
+    assert code.count("kit-hidden") == 2
+    assert re.search(r"hasAttribute\('data-kit-predict'\) \?.*?\[data-kit-answer\].*?: \[\];\s*"
+                     r"held\.forEach\(a => a\.classList\.add\('kit-hidden'\)\)", code, re.S)
+    assert "held.splice(0).forEach(a => a.classList.remove('kit-hidden'))" in code
+
+
+@pytest.mark.parametrize("path", sorted(p.relative_to(SITE).as_posix() for p in KNOWLEDGE.rglob("*.html")))
+def test_pages_hide_no_predict_answer_in_their_html(path: str) -> None:
+    assert predict_problems(parse(_read(SITE / path))) == [], path
 
 
 @pytest.mark.parametrize(("change", "problem"), [
