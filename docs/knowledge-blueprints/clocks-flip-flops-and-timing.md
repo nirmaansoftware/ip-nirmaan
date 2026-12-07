@@ -170,6 +170,7 @@ values; ours differ).
 | K10 | Tony R. Kuphaldt, Lessons in Electric Circuits, Volume IV (Digital), chapter 10 "Multivibrators" (feedback, S-R latch, gated latches, D latch, edge-triggered flip-flops, asynchronous inputs), https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_10.html | free, no login | CC BY |
 | K11 | Same book, chapter 11 "Sequential Circuits" (asynchronous and synchronous counters, finite state machines; marked incomplete by the book, its counter sections are complete), https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_11.html | free, no login | CC BY |
 | K12 | Same book, chapter 12 "Shift Registers" (serial-in serial-out, parallel-in serial-out, serial-in parallel-out, ring and Johnson counters), https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_12.html | free, no login | CC BY |
+| KAC1 | Same author, Lessons in Electric Circuits, Volume II (AC), chapter 1 "Basic AC Theory", section "AC waveforms" (period, frequency, frequency as the reciprocal of the period), https://www.ibiblio.org/kuphaldt/electricCircuits/AC/AC_1.html | free, no login | CC BY 4.0 |
 | M4 | MIT OpenCourseWare, 6.004 Computation Structures (Spring 2017), 4.1 Annotated Slides, "Combinational Logic" (glitches and how covering all prime implicants prevents them), https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/ | free, no login | CC BY-NC-SA 4.0 |
 | M5 | Same course, 5.1 Annotated Slides, "Sequential Logic" (digital state; D latch; D register as two latches; propagation and contamination delay; the clock-period constraint with propagation delays; the hold constraint with contamination delays, which does not involve the clock period; filler gates to fix hold; single-clock discipline; clock skew), https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/ | free, no login | CC BY-NC-SA 4.0 |
 | M6 | Same course, 6.1 Annotated Slides, "Finite State Machines" (state transition diagrams; Moore and Mealy; equivalent states; synchronizers and metastability), https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/ | free, no login | CC BY-NC-SA 4.0 |
@@ -182,6 +183,7 @@ values; ours differ).
 | W-STA | Wikipedia, "Static timing analysis" (critical path, arrival and required time, slack; setup as a max-time and hold as a min-time violation), https://en.wikipedia.org/wiki/Static_timing_analysis | background only | CC BY-SA 4.0 |
 | W-HZ | Wikipedia, "Hazard (logic)" (static and dynamic hazards; the consensus term), https://en.wikipedia.org/wiki/Hazard_(logic) | background only | CC BY-SA 4.0 |
 | W-CLK | Wikipedia, "Clock signal" (square wave, edges, distribution, arrival differences), https://en.wikipedia.org/wiki/Clock_signal | background only | CC BY-SA 4.0 |
+| W-DUTY | Wikipedia, "Duty cycle" (duty cycle as high time over the period), https://en.wikipedia.org/w/index.php?title=Duty_cycle&oldid=1388711749 | free, no login | CC BY-SA 4.0 |
 | G1 | GATE 2026 EC syllabus, https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/EC_2026_Syllabus.pdf | free, no login; text read with pdftotext | coverage check only, never cited on a page |
 | G2 | GATE 2026 EE syllabus, https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/EE_2026_Syllabus.pdf | free, no login; text read with pdftotext | coverage check only, never cited on a page |
 
@@ -390,7 +392,7 @@ whether that meets "two independent sources" is an open question below.
 - **Recorded run:** yes. Register, 4 ns logic delay, register, at 100 MHz with 1 ns clock-to-q; Icarus Verilog; `knowledge-src/clock-signal/`.
 - **Simplified model:** "Simplified model: fixed delays and a perfect clock edge; real clocks also wobble from cycle to cycle."
 - **Go deeper:** how a clock is spread across a chip (a tree or a grid) and why arrival times differ (W-CLK, background, and M5 on skew); clock jitter named, with no number.
-- **Sources:** M5 (single-clock synchronous discipline; registers capture at the rising edge; the period must exceed every register-to-register path; clock skew), K11 (a synchronous counter's flip-flops share one clock), W-CLK for background (square wave, 50% duty cycle, edges, distribution).
+- **Sources:** M5 (single-clock synchronous discipline; registers capture at the rising edge; the period must exceed every register-to-register path; clock skew), K11 (a synchronous counter's flip-flops share one clock), T4 (setup and hold), KAC1 (period and frequency as reciprocals), W-DUTY (duty cycle), W-CLK for background (square wave, 50% duty cycle, edges, distribution).
 - **Passes:** check pass and a separate domain pass (timing).
 
 ### cft-05: Delay and glitches
