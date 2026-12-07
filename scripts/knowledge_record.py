@@ -1,4 +1,4 @@
-"""Knowledge run records: run a lesson's example or lab for real and record what happened (council C17).
+"""Knowledge run records: run a lesson's example or lab for real and record what happened.
 
     python3 scripts/knowledge_record.py knowledge-src/<slug>           # run, then write run-record.json
     python3 scripts/knowledge_record.py --verify knowledge-src/<slug>  # run again; exit 1 on any drift

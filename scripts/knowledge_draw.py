@@ -1,4 +1,4 @@
-"""Knowledge drawings: truth tables, bit rows and waveforms, drawn at build time (council C10, C17).
+"""Knowledge drawings: truth tables, bit rows and waveforms, drawn at build time.
 
     python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \\
         --expect sum=0110 --id ha-tt --label "Truth table of a half adder"
