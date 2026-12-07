@@ -1,12 +1,15 @@
 # The pictures of /knowledge/bits-binary-and-hex/, drawn by scripts/knowledge_draw.py (no recorded run).
 # Check: python3 scripts/knowledge_draw.py folder knowledge-src/bits-binary-and-hex --check
 # Drawn with --readings unsigned,hex: two's complement is the next lesson, so no signed reading here.
+# The register marks its reading line as the answer of the predict stepper read-b6 (--answer read
+# --answer-for read-b6), so during the predict moment the cells and weights stay visible. The 8-bit
+# table is not marked (514 marks would add about 13 KB); the page hides its whole fold instead.
 # bits and bit-states take no --expect; the worked numbers are recomputed by an independent script
 # (docs/knowledge-factcheck/bits-binary-and-hex.md, Runs).
 
 [[picture]]
 out = "register.svg"
-argv = ["bits", "--value", "0b10110110", "--width", "8", "--readings", "unsigned,hex", "--id", "reg", "--label", "An 8-bit register: bits 7 to 0, each with its place weight below it, from 128 down to 1, and the pattern's readings"]
+argv = ["bits", "--value", "0b10110110", "--width", "8", "--readings", "unsigned,hex", "--answer", "read", "--answer-for", "read-b6", "--id", "reg", "--label", "An 8-bit register: bits 7 to 0, each with its place weight below it, from 128 down to 1, and the pattern's readings"]
 
 [[picture]]
 out = "register-states.html"

@@ -16,7 +16,8 @@ Drawings only. `run.toml` lists three pictures, each drawn with `--readings unsi
 before the two's complement lesson) and pasted into the page byte for byte:
 
 - `register.svg`: the 8-bit register of the central picture, starting at 1011 0110 (`bits`), with the
-  `data-kit-v` slots and the `data-kit-read` line the kit's bit register (`data-kit="bits"`) writes into.
+  `data-kit-v` slots and the `data-kit-read` line the kit's bit register (`data-kit="bits"`) writes into; its
+  reading line is marked as the answer of the predict stepper `read-b6` (`--answer read --answer-for read-b6`).
 - `register-states.html`: every pattern of 8 bits with its readings (`bit-states --width 8`, 256 rows,
   about 16 KB): the stored states of that register, in a fold under the picture.
 - `nibble-states.html`: every pattern of 4 bits with its hex digit (`bit-states --width 4`), in stop 4.
