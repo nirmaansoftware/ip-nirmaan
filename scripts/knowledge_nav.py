@@ -3,15 +3,18 @@
     python3 scripts/knowledge_nav.py          # write the navigation into site/knowledge/
     python3 scripts/knowledge_nav.py --check  # exit 1 if any page differs from what it would write
     git diff --name-only origin/main... | python3 scripts/knowledge_nav.py guard  # a lesson PR's paths
+    python3 scripts/knowledge_nav.py new <course> <slug>  # start a planned lesson from the template
 
 From the catalog (scripts/knowledge_catalog/, council record 2026-12-07 C20) this writes, between
 `<!-- knav:NAME -->` markers, every lesson's shell, tabs, breadcrumb, "Lesson k of N in <course>" (N is the
-planned count), jump list, notes lines and in-course pager; the track and home cards, the Suggested route,
+planned count), jump list, notes lines and in-course pager, and in a lesson built from the template its kit tags,
+"Before this" line and "Words in this lesson" list; the track and home cards, the Suggested route,
 the course pages and site/sitemap.xml. Nothing planned appears. A lesson folder still "planned" in the
 catalog is a draft: noindex, its own navigation only, linked from nowhere (C21).
 """
 from __future__ import annotations
 
+import datetime
 import html
 import re
 import sys
@@ -22,6 +25,9 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent / "site"
 KNOWLEDGE = SITE / "knowledge"
 CATALOG = Path(__file__).resolve().parent / "knowledge_catalog"
+TEMPLATES = Path(__file__).resolve().parent / "knowledge_templates"  # C8, C25: lesson, fact-check file, source README
+KIT_VERSION = "v1"  # C9: the kit folder every page names
+PLACEHOLDER = re.compile(r"\{\{fill:|<!-- example:")  # what a builder replaces or deletes in a scaffolded lesson
 SITE_URL = "https://ip.nirmaan.online"
 LEVELS = {"A": "For anyone", "S": "For students", "E": "For engineers"}  # C5, C29
 COURSE_LEVELS = {"A", "S", "E", "A/S", "S/E"}
@@ -99,10 +105,11 @@ def slugify(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", re.sub(r"\s*\([^)]*\)", "", title).lower().replace("'", "")).strip("-")
 
 
-def load_catalog(folder: Path = CATALOG) -> Catalog:
+def load_catalog(folder: Path | None = None) -> Catalog:
     """A <course>.toml has title, level ("A", "S", "E", "A/S", "S/E"), tagline and outcomes once published,
     start_with, and lessons: id and title, with slug, level and status defaulting to slugify(title), the
     course's first level and "planned", and tagline, prerequisites, kit, module, summary, glyph if known."""
+    folder = folder or CATALOG
     data = tomllib.loads((folder / "tracks.toml").read_text(encoding="utf-8"))
     tracks = tuple(Track(t["slug"], t["label"], t["tagline"], t.get("glyph", ""),
                          tuple((g.get("name", ""), tuple(g["courses"])) for g in t.get("groups", []))
@@ -150,7 +157,7 @@ def schema_problems(cat: Catalog) -> list[str]:
             problems.append(f"{at}: needs a title and a level in {sorted(COURSE_LEVELS)}")
         if course.track and not 3 <= len(course.lessons) <= 10:
             problems.append(f"{at}: a course has 3 to 10 lessons (C1)")
-        if course.start_with and course.start_with not in seen:
+        if course.start_with and course.start_with not in {x.slug for x in cat.lessons}:
             problems.append(f"{at}: start_with {course.start_with} is not a lesson")
         if any(lesson.status == "live" for lesson in course.lessons) and not course.published:
             problems.append(f"{at}: a course goes live with all its lessons or none (C7)")
@@ -185,6 +192,9 @@ def site_problems(cat: Catalog) -> list[str]:
     allowed = {t.slug for t in cat.tracks} | {c.slug for c in published(cat)} | {x.slug for x in cat.lessons}
     problems = [f"site/knowledge/{p.parent.name}/ is not a track, a published course or a catalog lesson"
                 for p in sorted(KNOWLEDGE.glob("*/index.html")) if p.parent.name not in allowed]
+    problems += [f"{x.course}.toml: {x.id}: kit component {c} is not in site/knowledge/kit/{KIT_VERSION}/"
+                 for x in cat.lessons if state(x) != "planned" for c in x.kit
+                 if not (KNOWLEDGE / "kit" / KIT_VERSION / f"{c}.js").is_file()]
     return problems + [f"{x.course}.toml: {x.id} is {x.status} but has no page" for x in cat.lessons
                        if x.status != "planned" and not (KNOWLEDGE / x.slug / "index.html").is_file()]
 
@@ -334,6 +344,13 @@ def lesson_end(cat: Catalog, lesson: Lesson) -> tuple[str, str | None]:
     return notes() + "\n" + pager, nxt[0] if course.published else None
 
 
+def plain(markup: str) -> str:
+    """A heading as plain text; a power or an index keeps its meaning ("2<sup>n</sup>" reads "2^n")."""
+    markup = re.sub(r"<sup>(.*?)</sup>", lambda m: "^" + (m[1] if len(m[1]) == 1 else f"({m[1]})"), markup)
+    markup = re.sub(r"<sub>(.*?)</sub>", lambda m: "_" + (m[1] if len(m[1]) == 1 else f"({m[1]})"), markup)
+    return html.unescape(re.sub(r"<[^>]+>", "", markup)).strip()
+
+
 def stops(page: str) -> list[tuple[str, str]]:
     main = page[page.index("<main"):page.index("</main>")]
     found = []
@@ -345,7 +362,7 @@ def stops(page: str) -> list[tuple[str, str]]:
         body = main[opening.end():nxt if nxt != -1 else len(main)]
         h2 = re.search(r"<h2[^>]*>(.*?)</h2>", body, re.S)
         if h2:
-            found.append((sid, html.unescape(re.sub(r"<[^>]+>", "", h2.group(1))).strip()))
+            found.append((sid, plain(h2.group(1))))
     return found
 
 
@@ -397,12 +414,48 @@ def drop_once(page: str, slug: str) -> str:
     return page
 
 
+def kit_tags(lesson: Lesson) -> str:
+    """C9: kit.css and core.js, then each component the catalog names (with its stylesheet, if it has one)."""
+    at = f"/knowledge/kit/{KIT_VERSION}/"
+    css = ["kit"] + [c for c in lesson.kit if (KNOWLEDGE / "kit" / KIT_VERSION / f"{c}.css").is_file()]
+    return "\n".join([f'<link rel="stylesheet" href="{at}{c}.css">' for c in css]
+                     + [f'<script src="{at}{c}.js" defer></script>' for c in ("core", *lesson.kit)])
+
+
+def before_this(cat: Catalog, lesson: Lesson) -> str:
+    """C8 item 2: the prerequisites, linked only once live (a draft or planned lesson is linked from nowhere)."""
+    lessons = {x.id: x for x in cat.lessons}
+    names = [f'<a href="{x.url}">{esc(x.title)}</a>' if x.status == "live" else esc(x.title)
+             for x in (lessons[i] for i in lesson.prerequisites)]
+    return f"<p><b>Before this:</b> {and_list(names) if names else 'nothing; this lesson starts from the beginning'}.</p>"
+
+
+def words(page: str) -> str:
+    """C8 item 9: the lesson's <dfn> terms in page order, each linked to where it is defined."""
+    main = re.sub(r"<!--.*?-->", "", page[page.index("<main"):page.index("</main>")], flags=re.S)
+    items, seen = [], set()
+    for attrs, term in re.findall(r"<dfn\b([^>]*)>(.*?)</dfn>", main, re.S):
+        text = html.unescape(re.sub(r"<[^>]+>", "", term)).strip()
+        if text.lower() in seen:
+            continue
+        seen.add(text.lower())
+        anchor = re.search(r'\bid="([^"]+)"', attrs)
+        items.append(f'<li><a href="#{anchor.group(1)}">{esc(text)}</a></li>' if anchor else f"<li>{esc(text)}</li>")
+    return '<ul class="kwords" role="list">\n' + "\n".join(items) + "\n</ul>"
+
+
 def write_lesson(cat: Catalog, lesson: Lesson, shell: tuple[str, str]) -> tuple[Path, str]:
     path = KNOWLEDGE / lesson.slug / "index.html"
     page = drop_once(path.read_text(encoding="utf-8"), lesson.slug)
     end, pre = lesson_end(cat, lesson)
     head = f'<link rel="prefetch" href="{pre}" />' if pre else '<meta name="robots" content="noindex" />'
     page = put(page, "head", head, "</head>", before=True)
+    if lesson.kit or "<!-- knav:kit -->" in page:
+        page = put(page, "kit", kit_tags(lesson), "</head>", before=True)
+    if "<!-- knav:before -->" in page:
+        page = fill(page, "before", before_this(cat, lesson))
+    if "<!-- knav:words -->" in page:
+        page = fill(page, "words", words(page))
     body = re.search(r"<body[^>]*>", page).group(0)
     tabs = shell_tabs(cat, url(track_of(cat, lesson).slug), "true")
     page = put(page, "top", shell[0] + "\n\n" + tabs, body, before=False)
@@ -495,8 +548,9 @@ def write_home(cat: Catalog) -> tuple[Path, str]:
                 'Suggested route</h2>\n      <p class="section__text">Every published lesson, course by course, in the'
                 ' order we suggest.</p>\n    </div>\n    <ol class="kroute" role="list">\n' + route
                 + "\n    </ol>\n  </div>\n</section>")
-    c = published(cat)[0]
-    return path, fill(page, "end", shell_end(None, (url(c.slug), "Start with the first course", c.title, c.tagline)))
+    c = next(iter(published(cat)), None)
+    first = (url(c.slug), "Start with the first course", c.title, c.tagline) if c else None
+    return path, fill(page, "end", shell_end(None, first))
 
 
 def write_track(cat: Catalog, i: int) -> tuple[Path, str]:
@@ -518,9 +572,9 @@ def write_track(cat: Catalog, i: int) -> tuple[Path, str]:
     p = cat.tracks[i - 1] if i else None
     prev = (url(p.slug), "Previous track", p.label, p.tagline) if p else (HOME[0], "Previous", *HOME[1:])
     n_ = cat.tracks[i + 1] if i + 1 < len(cat.tracks) else None
-    c = published(cat)[0]
+    c = next(iter(published(cat)), None)
     nxt = (url(n_.slug), "Next track", n_.label, n_.tagline) if n_ else (
-        url(c.slug), "Start with the first course", c.title, c.tagline)
+        (url(c.slug), "Start with the first course", c.title, c.tagline) if c else None)
     return path, fill(page, "end", shell_end(prev, nxt))
 
 
@@ -600,7 +654,79 @@ def main_check() -> list[Path]:
     return [path for path, page in pages() if not path.is_file() or path.read_text(encoding="utf-8") != page]
 
 
+SHELL = re.compile(r"<!-- knav:(top|foot) -->.*?<!-- /knav:\1 -->", re.S)
+
+
+def own_bytes(folder: Path) -> int:
+    """C9's "own HTML and script" of a page folder: its .html and .js files, less the site shell this script
+    copies into every page alike (knav:top, the skip link, header, menu and tabs; knav:foot, the footer).
+    Everything else counts: the head, any inline <style>, the drawings, and the generated crumbs, jump list,
+    Words list, notes lines and pager. The kit is budgeted on its own (C9)."""
+    return sum(len(SHELL.sub("", f.read_text(encoding="utf-8")).encode()) if f.suffix == ".html"
+               else f.stat().st_size for f in folder.iterdir() if f.suffix in {".html", ".js"})
+
+
+def lesson_files(slug: str) -> tuple[Path, Path, Path]:
+    """A lesson's own files (C21): its page, its fact-check file and its simulation sources' README."""
+    root = SITE.parent
+    return (KNOWLEDGE / slug / "index.html", root / "docs" / "knowledge-factcheck" / f"{slug}.md",
+            root / "knowledge-src" / slug / "README.md")
+
+
+def scaffold(course_slug: str, slug: str, today: str) -> list[Path]:
+    """Start a planned lesson from the templates (C8, C25 item 2); never edits the catalog. A lesson folder
+    whose catalog status is still "planned" is a draft (C21). Refuses, writing nothing, unless the course and a
+    planned lesson with that slug exist and none of the lesson's files does."""
+    cat = load_catalog()
+    if cat.problems:
+        raise SystemExit("knowledge catalog:\n  " + "\n  ".join(cat.problems))
+    course = cat.courses.get(course_slug)
+    if course is None:
+        raise SystemExit(f"no course {course_slug!r} in scripts/knowledge_catalog/")
+    lesson = next((x for x in course.lessons if x.slug == slug), None)
+    if lesson is None:
+        raise SystemExit(f"no lesson {slug!r} in {course_slug}.toml")
+    if lesson.status != "planned":
+        raise SystemExit(f"{slug} is {lesson.status} in {course_slug}.toml; new starts a planned lesson only")
+    files = lesson_files(slug)
+    if any(f.exists() for f in (files[0].parent, *files[1:])):
+        raise SystemExit(f"{slug} is already started: " + ", ".join(
+            str(f.relative_to(SITE.parent)) for f in (files[0].parent, *files[1:]) if f.exists()))
+    page = (TEMPLATES / "lesson.html").read_text(encoding="utf-8")
+    keep = {"warm-up"} if lesson.number >= 3 else set()  # C8 item 3: a warm-up from lesson 3 on
+    keep |= {f"kit:{c}" for c in lesson.kit}
+    page = re.sub(r"<!--\[([\w:-]+)\]-->(.*?)<!--\[/\1\]-->\n?",
+                  lambda m: m.group(2) + "\n" if m.group(1) in keep else "", page, flags=re.S)
+    page = (page.replace("[[title]]", esc(lesson.title)).replace("[[slug]]", slug)
+            .replace("[[tagline]]", html.escape(lesson.tagline) or "{{fill: a tagline, set in the catalog}}"))
+    texts = [page] + [(TEMPLATES / name).read_text(encoding="utf-8").replace("[[title]]", lesson.title)
+                      .replace("[[slug]]", slug).replace("[[date]]", today) for name in ("factcheck.md", "src-readme.md")]
+    for path, text in zip(files, texts):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    return list(files)
+
+
+def write_all() -> int:
+    for path, page in pages():
+        if not path.is_file() or path.read_text(encoding="utf-8") != page:
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(page, encoding="utf-8")
+            print(f"wrote: {path.relative_to(SITE.parent)}")
+    return 0
+
+
 def main() -> int:
+    if sys.argv[1:2] == ["new"]:
+        if len(sys.argv) != 4:
+            raise SystemExit("usage: python3 scripts/knowledge_nav.py new <course> <slug>")
+        for path in scaffold(sys.argv[2], sys.argv[3], datetime.date.today().isoformat()):
+            print(f"created: {path.relative_to(SITE.parent)}")
+        lesson = next(x for x in load_catalog().lessons if x.slug == sys.argv[3])
+        if not {"stepper", "quiz"} <= set(lesson.kit):
+            print(f"note: the catalog's kit for {lesson.id} is {list(lesson.kit)}; every lesson uses at least"
+                  " stepper and quiz, set in the catalog by its own change, never by a lesson pull request")
+        return write_all()
     if sys.argv[1:2] == ["guard"]:
         problems = lesson_pr_problems([line.strip() for line in sys.stdin if line.strip()])
         for problem in problems:
@@ -611,12 +737,7 @@ def main() -> int:
         for path in stale:
             print(f"differs: {path.relative_to(SITE.parent)}")
         return 1 if stale else 0
-    for path, page in pages():
-        if not path.is_file() or path.read_text(encoding="utf-8") != page:
-            path.parent.mkdir(exist_ok=True)
-            path.write_text(page, encoding="utf-8")
-            print(f"wrote: {path.relative_to(SITE.parent)}")
-    return 0
+    return write_all()
 
 
 if __name__ == "__main__":
