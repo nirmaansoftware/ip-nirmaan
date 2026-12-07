@@ -1,0 +1,53 @@
+# The recorded run behind /knowledge/moore-and-mealy/ and the pictures drawn from it and from the two
+# machines written as data (council record 2026-12-07, C10 and C17). Paths are relative to this folder;
+# see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/moore-and-mealy
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/moore-and-mealy --check
+
+inputs = ["mealy_detector.sv", "moore_detector.sv", "detectors_tb.sv"]
+outputs = ["detectors.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "detectors_tb.sv", "mealy_detector.sv", "moore_detector.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "detectors.vvp", "mealy_detector.sv", "moore_detector.sv", "detectors_tb.sv"],
+  ["vvp", "-n", "detectors.vvp"],
+]
+
+# The central picture: the two state diagrams (drawn from data, not from the run) ...
+[[picture]]
+out = "moore-diagram.svg"
+argv = ["fsm", "--spec", "moore.toml", "--id", "mm-moore",
+        "--label", "State diagram of the Moore detector: states A, output 0; B, output 0; C, output 1; A is first. From every state, input 0 leads to A. Input 1 leads from A to B, from B to C, and from C to C."]
+
+[[picture]]
+out = "mealy-diagram.svg"
+argv = ["fsm", "--spec", "mealy.toml", "--id", "mm-mealy",
+        "--label", "State diagram of the Mealy detector: states S0 and S1; S0 is first. Arrows are labelled input/output. From S0: 0/0 to S0, 1/0 to S1. From S1: 0/0 to S0, 1/1 to S1."]
+
+# ... and the recorded run, one column per clock cycle (the clock sets the columns and is not drawn: every
+# column starts at its rising edge). Both machines' states and outputs are the predict answer, marked by
+# the drawer; x stays in view.
+[[picture]]
+out = "detectors-wave.svg"
+argv = ["wave", "--vcd", "detectors.vcd", "--clock", "detectors_tb.clk", "--radix", "bin",
+        "--signals", "detectors_tb.x=x,detectors_tb.s_mealy=s(Mealy),detectors_tb.y_mealy=y(Mealy),detectors_tb.s_moore=s(Moore),detectors_tb.y_moore=y(Moore)",
+        "--id", "mm-wave", "--answer", "s(Mealy)", "--answer", "y(Mealy)", "--answer", "s(Moore)", "--answer", "y(Moore)",
+        "--label", "Waveform of the recorded run, 0 to 80 ns, one column per clock cycle (cycles 0 to 7, each starting at a rising edge of the clock, 10 ns apart). The input x is 0, 1, 1, 1, 0, 1, 1, 0. Each machine's state and output are in the table below."]
+
+[[picture]]
+out = "detectors-wave.html"
+argv = ["wave", "--vcd", "detectors.vcd", "--clock", "detectors_tb.clk", "--radix", "bin",
+        "--signals", "detectors_tb.x=x,detectors_tb.s_mealy=s(Mealy),detectors_tb.y_mealy=y(Mealy),detectors_tb.s_moore=s(Moore),detectors_tb.y_moore=y(Moore)",
+        "--id", "mm-wave", "--answer", "s(Mealy)", "--answer", "y(Mealy)", "--answer", "s(Moore)", "--answer", "y(Moore)", "--format", "html",
+        "--label", "The run, one clock cycle per row"]
+
+# Try it: the Mealy detector as a state machine player, over the inputs 1, 0, 1, 1, 1, 0, 0, 1
+# (the reader traces the Moore detector on the picture's diagram).
+[[picture]]
+out = "mealy-try.svg"
+argv = ["fsm", "--spec", "mealy.toml", "--id", "me-try",
+        "--label", "The Mealy detector again: from S0, 0/0 to S0, 1/0 to S1; from S1, 0/0 to S0, 1/1 to S1."]
+
+[[picture]]
+out = "mealy-try.html"
+argv = ["fsm", "--spec", "mealy.toml", "--id", "me-try", "--format", "html",
+        "--label", "The Mealy detector, clock by clock, for the same inputs"]
