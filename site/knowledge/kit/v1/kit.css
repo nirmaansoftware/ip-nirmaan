@@ -1,0 +1,48 @@
+/* Knowledge kit v1 (site/README.md, "Knowledge kit"), on the site's tokens. Controls show with
+   scripts on; a quiz's written answers hide only once quiz.js wired it. Motion: under .motion,
+   transform and opacity only, plays once. */
+@layer pages {
+  .kit-ctl { display: none; }
+  .js .kit-ctl { display: block; }
+  .kit-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin-top: 0.75rem; }
+  [data-kit] button { min-height: 2.75rem; min-width: 2.75rem; }
+  [data-kit-readout] { min-height: 3.2em; font-weight: 700; margin: 0.75rem 0 0; max-width: 80ch; }
+
+  /* Stepper: the current item and part; data-kit-dim fades the other parts */
+  [data-kit-steps] > .is-on { font-weight: 700; }
+  [data-kit-steps] > .is-on::marker { color: var(--blue); }
+  svg [data-kit-at] { cursor: pointer; }
+  [data-kit-dim][data-kit-step] [data-kit-at]:not(.is-on) { opacity: 0.35; }
+  button[data-kit-at][aria-current] { background: var(--ink); color: var(--paper); }
+
+  /* Check yourself */
+  .kit-q { border: 1px solid var(--line-2); background: var(--paper-2); padding: 0.9rem 1rem; margin: var(--s2) 0 0; max-width: 72ch; }
+  .kit-q > legend { float: left; width: 100%; padding: 0; margin-bottom: 0.4rem; font-family: var(--display); font-weight: 700; }
+  .kit-q > legend + * { clear: both; }
+  .kit-q label { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; cursor: pointer; }
+  .kit-q input[type=radio] { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--blue); }
+  [data-kit-feedback] { min-height: 1.5em; margin: 0.5rem 0 0; padding-left: 0.75rem; border-left: 3px solid transparent; }
+  [data-kit-feedback].is-right { border-left-color: var(--blue); }
+  [data-kit-feedback].is-wrong { border-left-style: dashed; border-left-color: var(--ink-3); }
+  .kit-reveal > summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; font-weight: 600; }
+  .kit-reveal ul { margin: 0.25rem 0 0; padding-left: 1.2em; }
+  [data-kit-ready] .kit-reveal { display: none; }
+
+  /* Replay: only where something can play */
+  [data-kit-replay] { display: none; }
+  .motion [data-kit-ready] [data-kit-replay] { display: inline-flex; align-items: center; }
+
+  @media print {
+    .js .kit-ctl, .motion [data-kit-ready] [data-kit-replay] { display: none; }
+    [data-kit-ready] .kit-reveal { display: block; }
+  }
+}
+
+@layer motion {
+  .motion [data-kit] [data-kit-at] { transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out); }
+  .motion [data-kit-feedback]:not(:empty) { animation: kit-in 0.3s var(--ease-out) both; }
+  @keyframes kit-in { from { opacity: 0; transform: translateY(0.25rem); } }
+  @media (prefers-reduced-motion: reduce) {
+    .motion [data-kit] * { animation: none; transition: none; }
+  }
+}
