@@ -38,8 +38,6 @@ FACTCHECK = ROOT / "docs" / "knowledge-factcheck"
 # (check, target): the fix. A target is a page folder's name ("index" for
 # /knowledge/ itself) or a shared file's path under site/knowledge/.
 ALLOWLIST: dict[tuple[str, str], str] = {
-    ("motion-scope", "sand-to-wafer"): "W0-6a: the belt animation, not under html.motion",
-    ("no-infinite", "sand-to-wafer"): "W0-6a: the belt runs forever; it plays once",
     # Found by these tests, not named in the council's defect list (C27); the
     # same kind of fix as W0-6a.
     ("no-infinite", "chip-business-map"): "W0-6a (extend): the .flow dashes run forever",

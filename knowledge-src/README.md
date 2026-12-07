@@ -2,8 +2,8 @@
 
 Not deployed. Each lesson that shows a circuit's behaviour keeps its small
 example here, in `knowledge-src/<slug>/`, beside its page in
-`site/knowledge/<slug>/` (council record 2026-12-07, C17 and C21). A lesson
-pull request may add or change only its own folder here.
+`site/knowledge/<slug>/`. A lesson pull request should add or change only its
+own folder here.
 
 A folder holds:
 
@@ -72,8 +72,12 @@ version, exit code or stripped output. `--check` fails when a committed
 picture differs from what the script draws now. Neither writes anything.
 
 A record made on one machine verifies only where the same tool versions are
-installed. Record with the versions CI uses, and copy the record's tools and
-the output hash into the lesson's fact-check file.
+installed. Record a lesson's run with the versions CI uses, and copy the
+record's tools and the output hash into the lesson's fact-check file. The
+`_example` record is the exception for now: it was made with local tools
+(Icarus Verilog 13.0, Verilator 5.052), CI checks it by its hashes only, and a
+later pull request re-records it with CI's versions and adds a `--verify` step
+to CI.
 
 ## Drawing without a run
 
