@@ -1,0 +1,35 @@
+# The pictures of /knowledge/boolean-algebra/, drawn by scripts/knowledge_draw.py (no recorded run).
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/boolean-algebra --check
+# Every identity is drawn with --expect (or the netlist's expect): both sides must give the column written by hand.
+
+[[picture]]
+out = "demorgan-circuit.svg"
+argv = ["circuit", "--netlist", "demorgan.toml", "--id", "dm", "--label", "Three circuits fed by inputs A and B. X: a NAND gate. Y: A and B each through an inverter, giving notA and notB, then an OR gate. Z: notA and notB into an AND gate."]
+
+[[picture]]
+out = "demorgan-table.html"
+argv = ["circuit", "--netlist", "demorgan.toml", "--id", "dm", "--label", "Every row: X = NOT(A AND B), Y = (NOT A) OR (NOT B), Z = (NOT A) AND (NOT B)", "--format", "html"]
+
+[[picture]]
+out = "identities-one.html"
+argv = ["truth-table", "--in", "A", "--out", "P=A | 0", "--out", "Q=A & 1", "--out", "R=A | 1", "--out", "S=A & 0", "--out", "T=A | A", "--out", "U=A & A", "--out", "V=A | ~A", "--out", "W=A & ~A", "--expect", "P=01", "--expect", "Q=01", "--expect", "R=11", "--expect", "S=00", "--expect", "T=01", "--expect", "U=01", "--expect", "V=11", "--expect", "W=00", "--id", "id1", "--label", "One input, eight identities: P = A + 0, Q = A·1, R = A + 1, S = A·0, T = A + A, U = A·A, V = A + A', W = A·A'", "--format", "html"]
+
+[[picture]]
+out = "identities-two.html"
+argv = ["truth-table", "--in", "A,B", "--out", "P=A | (A & B)", "--out", "Q=A | (~A & B)", "--out", "R=A | B", "--expect", "P=0011", "--expect", "Q=0111", "--expect", "R=0111", "--id", "id2", "--label", "P = A + AB is the A column; Q = A + A'B is the same column as R = A + B", "--format", "html"]
+
+[[picture]]
+out = "laws-table.html"
+argv = ["truth-table", "--in", "A,B", "--out", "P=~(A & B)", "--out", "Q=~A | ~B", "--out", "R=~(A | B)", "--out", "S=~A & ~B", "--expect", "P=1110", "--expect", "Q=1110", "--expect", "R=1000", "--expect", "S=1000", "--id", "laws", "--label", "De Morgan's laws, row by row: P = (A·B)' and Q = A' + B' agree; R = (A + B)' and S = A'·B' agree", "--format", "html"]
+
+[[picture]]
+out = "sop-table.html"
+argv = ["truth-table", "--in", "A,B,C", "--out", "F=(~A & B & ~C) | (~A & B & C) | (A & B & C)", "--expect", "F=00110001", "--id", "sop", "--label", "F = A'BC' + A'BC + ABC is 1 in rows 010, 011 and 111 only", "--format", "html"]
+
+[[picture]]
+out = "example-table.html"
+argv = ["truth-table", "--in", "A,B", "--out", "F=(A & B) | (A & ~B) | (~A & B)", "--out", "G=A | B", "--expect", "F=0111", "--expect", "G=0111", "--id", "ex", "--label", "F = AB + AB' + A'B and G = A + B give the same column", "--format", "html"]
+
+[[picture]]
+out = "example-demorgan.html"
+argv = ["truth-table", "--in", "A,B,C", "--out", "P=~(A | (B & C))", "--out", "Q=~A & (~B | ~C)", "--expect", "P=11100000", "--expect", "Q=11100000", "--id", "ex2", "--label", "P = (A + BC)' and Q = A'(B' + C') give the same column", "--format", "html"]
