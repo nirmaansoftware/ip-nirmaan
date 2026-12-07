@@ -13,6 +13,7 @@ catalog is a draft: noindex, its own navigation only, linked from nowhere (C21).
 from __future__ import annotations
 
 import html
+import json
 import re
 import sys
 import tomllib
@@ -587,8 +588,8 @@ def write_sitemap(cat: Catalog) -> tuple[Path, str]:
 
 
 # ---- Learner pages (council record 2026-12-07 C14, W0-9) --------------------------------------------------
-# The glossary, the A to Z, one printable notes page per published course, and the "Look it up" links on the
-# Knowledge home and a course page. Terms come from the live lessons'
+# The glossary, the A to Z, one printable notes page per published course, the "Look it up" links on the
+# Knowledge home and a course page, and JSON-LD on every knowledge page. Terms come from the live lessons'
 # <dfn id> (or a <dfn> whose parent element carries the id); "In one minute" from a lesson's
 # <section id="in-one-minute">. The lessons live today predate both: the notes page says what is missing.
 
@@ -598,6 +599,7 @@ NOTES_DIR = "notes"
 AZ_SCRIPT = "/knowledge/a-z/filter.js"
 DFN = re.compile(r'(?:<(\w+)\b[^>]*\bid="([^"]+)"[^>]*>\s*)?<dfn\b([^>]*)>(.*?)</dfn>', re.S)
 BLOCK = re.compile(r"</?(?:p|li|dd|dt|td|th|h[1-6]|figcaption|div|section|summary|blockquote|ol|ul)\b[^>]*>")
+PROVIDER = {"@type": "Organization", "name": "IP Nirmaan", "url": SITE_URL + "/"}
 
 
 @dataclass(frozen=True)
@@ -694,7 +696,8 @@ def shell_page(cat: Catalog, home: str, href: str, title: str, lede: str, main: 
     page = set_tabs(page, shell_tabs(cat, "/knowledge/", "true"))
     page = re.sub(r'<main id="main".*?</main>', lambda _: f'<main id="main" tabindex="-1">\n{main}\n</main>', page,
                   count=1, flags=re.S)
-    page = re.sub(r'<div class="dock".*?</div>\n\n|  <!--.*?-->\n', "", page, flags=re.S)
+    page = re.sub(r'<div class="dock".*?</div>\n\n|  <!--.*?-->\n|<!-- knav:ld -->.*?<!-- /knav:ld -->\n', "", page,
+                  flags=re.S)  # the home's own JSON-LD goes; learner_pass writes this page's after `head`
     return page.replace("</head>", head + "</head>", 1) if head else page
 
 
@@ -809,11 +812,41 @@ def look_it_up(cat: Catalog) -> str:
                    "    </div>").rstrip("\n")
 
 
+def structured_data(cat: Catalog, path: Path, page: str) -> str:
+    """JSON-LD: a BreadcrumbList from the page's own breadcrumb; a Course or a LearningResource where it is one.
+    Free to read; no credential, rating, review or price field (C29, W0-9)."""
+    here = "/" + path.parent.relative_to(SITE).as_posix() + "/"
+    crumbs_ = re.search(r'<nav aria-label="Breadcrumb" class="crumbs mono">(.*?)</nav>', page, re.S).group(1)
+    trail = [(h, plain(t)) for h, t in re.findall(r'<li><a href="([^"]+)">(.*?)</a></li>', crumbs_)]
+    trail.append((here, plain(re.search(r'<li aria-current="page">(.*?)</li>', crumbs_).group(1))))
+    graph = [{"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": name, "item": SITE_URL + h} for i, (h, name) in enumerate(trail, 1)]}]
+    lesson = next((x for x in cat.lessons if x.url == here), None)
+    course = cat.courses.get(here.strip("/").removeprefix("knowledge/"))
+    common = {"inLanguage": "en-IN", "isAccessibleForFree": True, "provider": PROVIDER}
+    if lesson:
+        whole = cat.courses[lesson.course]
+        graph.append({"@type": "LearningResource", "name": lesson.title, "description": lesson.tagline,
+                      "url": SITE_URL + here, "educationalLevel": LEVELS[lesson.level],
+                      "timeRequired": f"PT{minutes(lesson)}M", **common,
+                      **({"isPartOf": {"@type": "Course", "name": whole.title, "url": SITE_URL + url(whole.slug)}}
+                         if whole.published else {})})
+    elif course and course.published:
+        graph.append({"@type": "Course", "name": course.title, "description": course.tagline, "url": SITE_URL + here,
+                      "educationalLevel": " · ".join(LEVELS[c] for c in course.level.split("/")),
+                      "timeRequired": f"PT{sum(map(minutes, course.lessons))}M", **common,
+                      "hasPart": [{"@type": "LearningResource", "name": x.title, "url": SITE_URL + x.url}
+                                  for x in course.lessons]})
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
+    return f'<script type="application/ld+json">{data.replace("<", chr(92) + "u003c")}</script>'
+
+
 def learner_pass(cat: Catalog, path: Path, page: str) -> str:
-    """The learner additions on generated knowledge pages: "Look it up" on the Knowledge home, the course
-    notes link on a course page."""
+    """The learner additions on every generated knowledge page: JSON-LD in the head, "Look it up" on the
+    Knowledge home, the course notes link on a course page."""
     if path.suffix != ".html":
         return page
+    page = put(page, "ld", structured_data(cat, path, page), "</head>", before=True)
     if path == KNOWLEDGE / "index.html":
         page = put(page, "lookup", look_it_up(cat), "<!-- knav:end -->", before=True)
     course = cat.courses.get(path.parent.name)

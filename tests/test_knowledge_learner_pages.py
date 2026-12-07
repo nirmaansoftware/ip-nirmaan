@@ -1,9 +1,10 @@
 """The learner pages (council record 2026-12-07: C3 reserved paths, C14 glossary, A to Z and print, G9 the
-A to Z ceiling; W0-9): the glossary, the A to Z and its filter, the course notes and the print stylesheet,
-all written by scripts/knowledge_nav.py from the lessons and the catalog."""
+A to Z ceiling; W0-9): the glossary, the A to Z and its filter, the course notes, the print stylesheet and
+the JSON-LD, all written by scripts/knowledge_nav.py from the lessons and the catalog."""
 from __future__ import annotations
 
 import importlib.util
+import json
 import re
 import shutil
 import sys
@@ -21,6 +22,7 @@ SITE_URL = "https://ip.nirmaan.online"
 # the page's own HTML and script, less the shared shell, within 45,000 bytes; its script within 4,000.
 A_Z_CEILING = 45_000
 OWN_SCRIPT_CEILING = 4_000
+BANNED_FIELDS = ("credential", "rating", "review", "offer", "price")
 
 
 def _load(name: str, path: Path):
@@ -192,6 +194,53 @@ def test_notes_carry_a_lesson_s_in_one_minute_section(site_copy: Path) -> None:
     notes = dict(NAV.pages())[site_copy / "notes" / "chips-for-everyone" / "index.html"]
     assert '<ul><li>Chips are <a href="/knowledge/inside-a-chip/#s1">switches</a>.</li></ul>' in notes
     assert "1 of 12 lessons have" in notes
+
+
+def _ld(page: str) -> dict:
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+    assert len(blocks) == 1 and "</" not in blocks[0]
+    return json.loads(blocks[0])
+
+
+def _fields(node, out: list) -> list:
+    if isinstance(node, dict):
+        for key, value in node.items():
+            out.append(key)
+            if key == "@type":
+                out.append(value)
+            _fields(value, out)
+    elif isinstance(node, list):
+        for value in node:
+            _fields(value, out)
+    return out
+
+
+KNOWLEDGE_PAGES = sorted("/" + p.parent.relative_to(SITE).as_posix() + "/" for p in KNOWLEDGE.glob("**/index.html"))
+
+
+@pytest.mark.parametrize("url", KNOWLEDGE_PAGES)
+def test_structured_data_parses_and_never_claims_a_credential_rating_or_price(url: str) -> None:
+    page = _read(url)
+    data = _ld(page)
+    assert data["@context"] == "https://schema.org"
+    graph = {node["@type"]: node for node in data["@graph"]}
+    crumbs = re.search(r'<nav aria-label="Breadcrumb" class="crumbs mono">(.*?)</nav>', page, re.S).group(1)
+    visible = re.findall(r'<a href="([^"]+)">([^<]+)</a>', crumbs)
+    names = [(item["item"], item["name"]) for item in graph["BreadcrumbList"]["itemListElement"]]
+    assert names[:-1] == [(SITE_URL + h, n) for h, n in visible] and names[-1][0] == SITE_URL + url
+    assert [i["position"] for i in graph["BreadcrumbList"]["itemListElement"]] == list(range(1, len(names) + 1))
+    lesson = next((x for x in CAT.lessons if x.url == url), None)
+    course = next((c for c in PUBLISHED if f"/knowledge/{c.slug}/" == url), None)
+    kinds = {"BreadcrumbList"} | ({"LearningResource"} if lesson else set()) | ({"Course"} if course else set())
+    assert set(graph) == kinds, url
+    for kind in kinds - {"BreadcrumbList"}:
+        assert graph[kind]["isAccessibleForFree"] is True and graph[kind]["url"] == SITE_URL + url
+    if course:
+        assert [p["url"] for p in graph["Course"]["hasPart"]] == [SITE_URL + x.url for x in course.lessons]
+    if lesson and CAT.courses[lesson.course].published:
+        assert graph["LearningResource"]["isPartOf"]["url"] == f"{SITE_URL}/knowledge/{lesson.course}/"
+    fields = [str(f).casefold() for f in _fields(data, [])]
+    assert not [f for f in fields if any(b in f for b in BANNED_FIELDS)], url
 
 
 def test_the_learner_pages_are_findable_and_linked_from_the_knowledge_home() -> None:
