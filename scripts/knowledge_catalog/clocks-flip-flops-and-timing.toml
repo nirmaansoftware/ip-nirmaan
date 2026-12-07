@@ -1,0 +1,14 @@
+title = "Clocks, flip-flops and timing"
+level = "S"
+
+lessons = [
+  {id = "cft-01", title = "Why circuits need memory"},
+  {id = "cft-02", title = "Latches"},
+  {id = "cft-03", title = "Flip-flops: the edge matters"},
+  {id = "cft-04", title = "The clock"},
+  {id = "cft-05", title = "Delay and glitches"},
+  {id = "cft-06", title = "Setup time and hold time"},
+  {id = "cft-07", title = "How fast can it run? The critical path"},
+  {id = "cft-08", title = "Registers, counters and shift registers"},
+  {id = "cft-09", title = "State machines: Moore and Mealy"},
+]

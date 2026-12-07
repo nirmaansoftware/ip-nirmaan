@@ -1,0 +1,155 @@
+"""The Knowledge catalog (scripts/knowledge_catalog/) and what knowledge_nav.py makes of it (council
+record 2026-12-07: C3 slugs, C6 prerequisites, C20 catalog and numbering, C21 drafts and the path guard)."""
+from __future__ import annotations
+
+import importlib.util
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+KNOWLEDGE = SITE / "knowledge"
+
+
+def _knav():
+    spec = importlib.util.spec_from_file_location("knowledge_nav", ROOT / "scripts" / "knowledge_nav.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod  # dataclasses look their module up here
+    spec.loader.exec_module(mod)
+    return mod
+
+
+NAV = _knav()
+CAT = NAV.load_catalog()
+
+
+def test_catalog_schema_and_every_lesson_folder_is_a_catalog_entry() -> None:
+    assert CAT.problems == [] and NAV.site_problems(CAT) == []
+    ids = [lesson.id for lesson in CAT.lessons]
+    slugs = [t.slug for t in CAT.tracks] + list(CAT.courses) + [lesson.slug for lesson in CAT.lessons]
+    assert len(ids) == len(set(ids)) and len(slugs) == len(set(slugs)) and not set(slugs) & NAV.RESERVED
+    assert {lesson.status for lesson in CAT.lessons} <= set(NAV.STATUSES)
+    assert {lesson.level for lesson in CAT.lessons} <= set(NAV.LEVELS)
+    assert set(NAV.LEVELS.values()) == {"For anyone", "For students", "For engineers"}
+    published = {c.slug for c in CAT.courses.values() if c.published}
+    for folder in (p.parent.name for p in KNOWLEDGE.glob("*/index.html")):
+        assert folder in slugs and (folder in published or folder not in CAT.courses), folder
+
+
+def test_the_first_release_courses_are_seeded() -> None:
+    assert [lesson.slug for lesson in CAT.lessons if lesson.status == "live"] == [
+        "inside-a-chip", "kinds-of-chips", "sand-to-wafer", "india-sand-to-chips", "how-chips-get-printed",
+        "wafer-to-chip", "what-is-chip-ip", "how-chips-talk", "idea-to-tape-out", "checking-a-chip",
+        "chip-business-map", "india-chip-companies"]
+    assert len(CAT.courses["digital-logic"].lessons) == 8
+    assert len(CAT.courses["clocks-flip-flops-and-timing"].lessons) == 9
+
+
+def _catalog(tmp_path: Path, lessons: str, extra: str = "") -> Path:
+    (tmp_path / "tracks.toml").write_text(
+        'start = []\n[[tracks]]\nslug = "t"\nlabel = "T"\ntagline = "T."\ncourses = ["c"]\n' + extra)
+    (tmp_path / "c.toml").write_text(f'title = "C"\nlevel = "S"\nlessons = [\n{lessons}\n]\n')
+    return tmp_path
+
+
+def _lesson(n: int, extra: str = "") -> str:
+    return f'  {{id = "c-{n}", slug = "l{n}", title = "L{n}", level = "S", status = "planned"{extra}}},'
+
+
+def test_a_prerequisite_must_come_earlier_in_the_route(tmp_path: Path) -> None:
+    good = "\n".join([_lesson(1), _lesson(2, ', prerequisites = ["c-1"]'), _lesson(3)])
+    assert NAV.load_catalog(_catalog(tmp_path, good)).problems == []
+    bad = "\n".join([_lesson(1, ', prerequisites = ["c-2"]'), _lesson(2), _lesson(3)])
+    assert any("prerequisite c-2" in p for p in NAV.load_catalog(_catalog(tmp_path, bad)).problems)
+    unknown = "\n".join([_lesson(1, ', prerequisites = ["nope"]'), _lesson(2), _lesson(3)])
+    assert any("prerequisite nope" in p for p in NAV.load_catalog(_catalog(tmp_path, unknown)).problems)
+
+
+def test_schema_problems_are_reported(tmp_path: Path) -> None:
+    rows = "\n".join([_lesson(1), _lesson(1).replace('"l1"', '"glossary"'),
+                      _lesson(3, "").replace('"planned"', '"soon"').replace('"S"', '"Expert"')])
+    problems = NAV.load_catalog(_catalog(tmp_path, rows)).problems
+    for want in ("id used twice", "'glossary' is not allowed", "status 'soon'", "level 'Expert'"):
+        assert any(want in p for p in problems), want
+    half = "\n".join([_lesson(1).replace('"planned"', '"live"'), _lesson(2), _lesson(3)])
+    assert any("all its lessons or none" in p for p in NAV.load_catalog(_catalog(tmp_path, half)).problems)
+    (tmp_path / "stray.toml").write_text('title = "S"\nlevel = "S"\nlessons = []\n')
+    assert any("stray.toml: not placed" in p for p in NAV.load_catalog(_catalog(tmp_path, _lesson(1))).problems)
+
+
+def _sitemap_urls() -> list[str]:
+    return [u.removeprefix(NAV.SITE_URL) for u in
+            re.findall(r"<loc>([^<]+)</loc>", (SITE / "sitemap.xml").read_text(encoding="utf-8"))]
+
+
+def test_sitemap_is_exactly_the_live_pages() -> None:
+    live = ["/", "/knowledge/", *(f"/knowledge/{t.slug}/" for t in CAT.tracks)]
+    for course in CAT.courses.values():
+        if course.published:
+            live += [f"/knowledge/{course.slug}/", *(lesson.url for lesson in course.lessons)]
+    assert _sitemap_urls() == live
+    for url in live[1:]:
+        assert (SITE / url.strip("/") / "index.html").is_file(), url
+
+
+def test_planned_lessons_appear_nowhere() -> None:
+    planned = {lesson.url for lesson in CAT.lessons if NAV.state(lesson) == "planned"}
+    text = "\n".join(p.read_text(encoding="utf-8") for p in SITE.rglob("*.html"))
+    linked = set(re.findall(r'href="(/knowledge/[^"#]+/)', text))
+    assert not linked & planned
+    unpublished = [c for c in CAT.courses.values() if not c.published]
+    assert not linked & {f"/knowledge/{c.slug}/" for c in unpublished}
+    assert "coming soon" not in text.lower()
+
+
+@pytest.fixture
+def draft_site(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """A copy of site/knowledge with one new lesson folder, as a lesson pull request would add it."""
+    site = tmp_path / "site"
+    shutil.copytree(KNOWLEDGE, site / "knowledge")
+    shutil.copy(SITE / "sitemap.xml", site / "sitemap.xml")
+    draft = next(lesson for lesson in CAT.lessons if lesson.slug == "gates-and-truth-tables")
+    (site / "knowledge" / draft.slug).mkdir()
+    shutil.copy(KNOWLEDGE / "inside-a-chip" / "index.html", site / "knowledge" / draft.slug / "index.html")
+    monkeypatch.setattr(NAV, "SITE", site)
+    monkeypatch.setattr(NAV, "KNOWLEDGE", site / "knowledge")
+    return site, draft
+
+
+def test_a_draft_is_noindex_unlinked_and_changes_no_other_file(draft_site) -> None:
+    site, draft = draft_site
+    assert NAV.state(draft) == "draft"
+    written = {path: page for path, page in NAV.pages()}
+    page = written[site / "knowledge" / draft.slug / "index.html"]
+    head = re.search(r"<!-- knav:head -->(.*?)<!-- /knav:head -->", page, re.S).group(1)
+    assert '<meta name="robots" content="noindex" />' in head and "prefetch" not in head
+    assert "Lesson 3 of 8 in Digital logic" in page
+    assert "Draft: this lesson belongs to Digital logic, a course that is not yet published." in page
+    assert 'href="/knowledge/digital-logic/"' not in page  # the course page does not exist yet
+    pager = re.search(r'<nav class="pager".*?</nav>', page, re.S).group(0)
+    assert re.findall(r'href="([^"]+)" rel="(?:prev|next)"', pager) == ["/knowledge/"]
+    for path, other in written.items():
+        if path.parent.name != draft.slug:
+            assert draft.url not in other, path
+            # A lesson pull request touches only its own folder: every shared page stays as it is.
+            assert other == (ROOT / path.relative_to(site.parent)).read_text(encoding="utf-8"), path
+
+
+def test_lesson_pr_path_guard() -> None:
+    ok = ["site/knowledge/gates-and-truth-tables/index.html", "site/knowledge/gates-and-truth-tables/gates.js",
+          "docs/knowledge-factcheck/gates-and-truth-tables.md", "knowledge-src/gates-and-truth-tables/and.v"]
+    assert NAV.lesson_pr_problems(ok, CAT) == []
+    two = ok + ["site/knowledge/bits-binary-and-hex/index.html"]
+    assert NAV.lesson_pr_problems(two, CAT) == []
+    shared = ok + ["site/sitemap.xml", "scripts/knowledge_catalog/digital-logic.toml", "site/knowledge/index.html"]
+    assert [p.split(":")[0] for p in NAV.lesson_pr_problems(shared, CAT)] == shared[4:]
+    assert NAV.lesson_pr_problems(["site/knowledge/digital-logic/index.html"], CAT)  # a course page
+    assert NAV.lesson_pr_problems(["site/knowledge/no-such-lesson/index.html"], CAT)
+    three = two + ["docs/knowledge-factcheck/simplifying-with-k-maps.md"]
+    assert any("most is two" in p for p in NAV.lesson_pr_problems(three, CAT))
+    mixed = ok + ["site/knowledge/latches/index.html"]
+    assert any("more than one course" in p for p in NAV.lesson_pr_problems(mixed, CAT))

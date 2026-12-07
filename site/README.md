@@ -17,6 +17,7 @@ Three files, self-hosted fonts and icons; no build step, no dependencies, no tra
 | `assets/fonts/`, `assets/motion/` | The self-hosted fonts (with their OFL licenses) and the page-transition masks, at the same paths as on nirmaan.online. |
 | `knowledge/index.html` | The knowledge overview: the topic tab bar (`.ktabs`, in `styles.css`) and one `product-card` per topic hub, on the same shell as `404.html` (nirmaan.online's nav, menu, page head, footer and dock). |
 | `knowledge/<hub>/index.html` | One page per topic tab (Making chips, Chip IP, ...): the same shell and tab bar, one `product-card` per explainer. |
+| `knowledge/<course>/index.html` | One page per published course, written whole by `scripts/knowledge_nav.py`: outcomes and every lesson with its time and level. |
 | `knowledge/<slug>/` | One illustrated explainer each: `index.html` plus its script, on the same shell as the overview (nirmaan.online's nav, menu and footer, copied in by `scripts/knowledge_nav.py`) and the site's fonts and colours. Each page keeps its pictures' own inline `<style>`. |
 | `knowledge/explainer.css` | What sits inside an explainer's `<main>`, in the site's `pages` layer: the pictures' colour names mapped onto nirmaan.css tokens, the content base (headings, hero, panels, buttons, asides, quiz), the Go deeper, Who makes it and sources components, and the jump list and pager band. IP-only; never a copy of a nirmaan.css component. |
 
@@ -29,16 +30,16 @@ Every page meets this site's rules: fonts self-hosted, no third-party
 requests, and no inline script except the theme bootstrap every page shares
 (so the CSP needs no new hash).
 
-Topics are tabs, and each tab is a page of its own (a hub). Explainer URLs stay
-flat, so a page never moves when topics change.
+Tracks, courses and lessons (council record 2026-12-07): the tabs are the overview and five tracks
+(the hubs); the twelve explainers are the course "Chips for everyone"; a published course has a page at
+`/knowledge/<course>/`.
 
-| Tab (hub) | Explainers, in reading order |
-|---|---|
-| How chips work (`/knowledge/how-chips-work/`) | Part 1 `/knowledge/inside-a-chip/`, Part 2 `/knowledge/kinds-of-chips/` |
-| Making chips (`/knowledge/making-chips/`) | Part 1 `/knowledge/sand-to-wafer/` (the founder's artifact "Sand to Silicon Wafer"), Part 2 `/knowledge/india-sand-to-chips/` (the founder's artifact "India Sand to Chips"), Part 3 `/knowledge/how-chips-get-printed/`, Part 4 `/knowledge/wafer-to-chip/` |
-| Chip IP (`/knowledge/chip-ip/`) | Part 1 `/knowledge/what-is-chip-ip/`, Part 2 `/knowledge/how-chips-talk/` |
-| Chip design (`/knowledge/designing-chips/`) | Part 1 `/knowledge/idea-to-tape-out/`, Part 2 `/knowledge/checking-a-chip/` |
-| Who makes what (`/knowledge/who-makes-what/`) | Part 1 `/knowledge/chip-business-map/`, Part 2 `/knowledge/india-chip-companies/` |
+`scripts/knowledge_catalog/` is the source of truth: `tracks.toml` places the courses (in suggested-route
+order) and each `<course>.toml` lists every planned lesson. `python3 scripts/knowledge_nav.py` writes all
+navigation, the cards, the course pages and `sitemap.xml` from it (`--check` fails when out of step).
+A lesson pull request adds only `knowledge/<slug>/`, `docs/knowledge-factcheck/<slug>.md` and
+`knowledge-src/<slug>/` (`knowledge_nav.py guard` checks the paths); until its course is published the
+page is an unlinked, `noindex` draft. One pull request publishes a course by setting its lessons `live`.
 
 Facts on these pages follow the knowledge evidence rules: every number has a
 free source read on the date shown in the page's "Sources and dates" list;
@@ -47,23 +48,8 @@ shares appear only as a named firm's dated estimate, with a link; no prices or
 currency amounts. Each page's claims and sources are listed in
 `docs/knowledge-factcheck/`.
 
-To add an explainer: put it in `knowledge/<slug>/index.html` with its script
-beside it (start from an existing page: its head loads `nirmaan.css`, `styles.css`,
-`explainer.css` and `site.js`, its body is `<body class="page page--knowledge explainer" id="top">`,
-and `<main id="main" tabindex="-1">` holds the hero, the stops and the sources), add its card to its hub, a URL to `sitemap.xml`, and a
-fact-check file. Then add it to `PATH` in `scripts/knowledge_nav.py` and run
-`python3 scripts/knowledge_nav.py`: it writes the navigation into every knowledge
-page (the site's skip link, header, menu and footer, copied from the overview, and
-the topic tabs under the header of every knowledge page; each explainer's
-breadcrumb, and the "Jump to a stop" list under its hero, the Previous and Next pager at the end of every
-explainer, hub and the overview, the prefetch of the next page, and the folded
-Sources count). To add a topic: a hub page from an existing one, its tab in the
-tab bar of every hub and the overview (the same markup everywhere), its card on
-the overview, and its entry in `TOPICS`. The tests check that every explainer
-sits in exactly one hub, that the tab bar matches everywhere, that the generated
-navigation is in step with the script (`--check`) and follows the hubs' order,
-the explainer contract (sources, dates), the 45 KB page budget, and that no
-ranking or hype words appear.
+The tests check the catalog, one numbering per screen, drafts, the sitemap, the explainer
+contract (sources, dates), the 45 KB page budget, and that no ranking or hype words appear.
 
 ## Preview
 
