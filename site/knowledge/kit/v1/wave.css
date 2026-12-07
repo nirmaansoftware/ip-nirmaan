@@ -1,20 +1,18 @@
-/* Kit v1, wave.js: the drawing in the text colour; the cursor shows once moved. Link after kit.css. */
 @layer pages {
-  .kd-wave { fill: none; stroke: currentColor; stroke-width: 2; font: 13px var(--mono); }
-  .kd-wave text { fill: currentColor; stroke: none; }
-  .kd-wave .kd-slot { stroke: none; }
-  .kd-wave .kd-x { fill: var(--line-2); }
-  .kd-wave .kd-z { stroke-dasharray: 4 3; }
-  .kd-wave .kd-tick { stroke-width: 1; }
-  .kd-cursor { stroke: var(--blue); stroke-width: 3; visibility: hidden; }
-  [data-kit-step] .kd-cursor { visibility: visible; }
-  .kd-cycle.is-on .kd-slot { fill: var(--blue-wash); }
-  [data-kit] tr.is-on { font-weight: 700; }
+.kd-wave { fill: none; stroke: currentColor; stroke-width: 2; font: 13px var(--mono); }
+.kd-wave text { fill: currentColor; stroke: none; }
+.kd-wave .kd-slot { stroke: none; }
+.kd-wave .kd-x { fill: var(--line-2); }
+.kd-wave .kd-z { stroke-dasharray: 4 3; }
+.kd-wave .kd-tick { stroke-width: 1; }
+.kd-cursor { stroke: var(--blue); stroke-width: 3; visibility: hidden; }
+[data-kit-step] .kd-cursor { visibility: visible; }
+.kd-cycle.is-on .kd-slot { fill: var(--blue-wash); }
+[data-kit] tr.is-on { font-weight: 700; }
 }
-
 @layer motion {
-  .motion .kd-cursor { transition: transform 0.2s var(--ease-out); }
-  @media (prefers-reduced-motion: reduce) {
-    .motion .kd-cursor { transition: none; }
-  }
+.motion .kd-cursor { transition: transform 0.2s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+.motion .kd-cursor { transition: none; }
+}
 }

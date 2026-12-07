@@ -162,14 +162,48 @@ How the kit works:
   dots, no outline on row and step backgrounds, and gives `table.kd-table`
   rules, padding and a mono face on the site's tokens. These rules sit inside
   `:where()`, at zero specificity, so a component's CSS (`gates.css`,
-  `fsm.css`) or a lesson's own style always wins where it sets the same
-  property, whatever the order of the links. Sizing stays with the lesson: an
-  SVG with only a `viewBox` fills its container's width.
+  `bits.css`, `wave.css`, `fsm.css`) or a lesson's own style always wins
+  where it sets the same property, whatever the order of the links. Sizing
+  stays with the lesson: an SVG with only a `viewBox` fills its container's
+  width.
 - In a quiz, each `fieldset` is one question: the learner picks a radio, then
   presses Check, and the feedback copies the explanation the page wrote for
   that option (`[data-kit-for="<value>"]` inside the question's
   `details.kit-reveal`, the scripts-off fallback, which `kit.css` hides once
   the quiz is wired). Retries are unlimited; nothing is counted or kept.
+- The bit register (`bits.js`, `bits.css`) reads a table drawn by
+  `knowledge_draw.py bit-states`, one row per pattern, its `th scope=row`
+  holding the bits. Each native toggle button `[data-kit-bit]` is one bit, top
+  bit first, its state in `aria-pressed`. A press flips it and looks up the row
+  whose header holds the pressed pattern: that row gets `is-on` and
+  `aria-current`, every `[data-kit-v="i"]` slot shows bit i, every
+  `[data-kit-read]` shows the row's readings named by the column headers
+  ("unsigned 5, signed 5, hex 0x5"), the register gets `data-kit-bits`, and
+  the readout says the pattern and the readings. When wired it marks the row
+  of the pattern the picture already shows, without a word. Nothing is
+  converted in the page.
+- The waveform cursor (`wave.js`, `wave.css`) reads a picture and table drawn
+  by `knowledge_draw.py wave`: one `g.kd-cycle` per time point (`data-x0`,
+  `data-time`, `data-values` as `a=0;b=1`) and one `tr[data-cycle]` per point.
+  Previous and Next (`data-kit-back`, `data-kit-next`), the arrow keys, Home,
+  End or a tap on a point move the `.kd-cursor` to that point's `data-x0`; the
+  point and its row get `is-on` and `aria-current="time"`, and the readout
+  fills the page's `data-kit-say` (`{t}` the time, `{v}` the values, comma
+  separated). Before the first press nothing is chosen and the cursor is
+  hidden; `wave.css` shows it once the player has `data-kit-step`, and the
+  cursor glides only under `.motion`, never under reduced motion. Focus moves
+  to the other button when one turns off at either end, as in the stepper.
+- The state machine player (`fsm.js`, `fsm.css`) reads a diagram and table
+  drawn by `knowledge_draw.py fsm`: `g.kd-state[data-state]` per state,
+  `g.kd-arc[data-t]` per transition and one `tr[data-step]` per clock with
+  `data-clock`, `data-state`, `data-in`, `data-out`, `data-t` and `data-next`,
+  all worked out at build time. Back and Next, the arrow keys, Home and End
+  show one stored clock: its row, its state and the transition it takes get
+  `is-on` and `aria-current="step"`, and the readout fills the page's
+  `data-kit-say` (`{k}` clock, `{s}` state, `{i}` input, `{o}` output, `{n}`
+  next state). Before the first press nothing is chosen. `fsm.css` gives the
+  diagram's text a halo in the page colour so labels read over lines, marks
+  the clock shown in blue, and moves nothing.
 
 ## Rules (enforced by `tests/test_landing_site.py`)
 
