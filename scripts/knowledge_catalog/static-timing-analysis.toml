@@ -1,0 +1,13 @@
+title = "Static timing analysis"
+level = "E"
+start_with = "idea-to-tape-out"
+
+lessons = [
+  {id = "sta-01", title = "Why static: paths, not test inputs"},
+  {id = "sta-02", title = "Setup and hold, two checks"},
+  {id = "sta-03", title = "Arrival, required and slack"},
+  {id = "sta-04", title = "Skew, jitter and uncertainty"},
+  {id = "sta-05", title = "Wires: parasitics and extraction"},
+  {id = "sta-06", title = "Many corners, many modes"},
+  {id = "sta-07", title = "Fixing a failing path"},
+]

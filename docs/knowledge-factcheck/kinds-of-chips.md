@@ -83,3 +83,19 @@ Company facts come only from each company's own pages, filings or reports. Textb
 - Companies left out by choice so that no row needs a merger, ownership or distress note (E5): none is named on the page.
 - No currency amounts, shares, rankings or shipment counts from any source are on the page.
 - WSTS autumn 2026 forecast: removed by the check pass (its URL carries market-size figures).
+
+## 2026-12-07: a keyboard path to every chip (W0-6b)
+
+No claim changed. The chips in "One phone, many chips" took a click but no keyboard (council record
+2026-12-07-knowledge-courses, C12 and C27). Below the list there is now a row of eight native buttons,
+"1 SoC" to "8 Audio", one per chip, with `aria-pressed` showing the chip that is lit; Back and Next stay.
+A button, Back, Next or a tap on a chip lights the same chip and writes the same readout. The chips in
+the picture are no longer styled as clickable. The readout's first line now reads "Press Next, or pick a
+chip, to visit each one."
+
+Browser check: 2026-12-07, Playwright (Chromium) against `python3 -m http.server` on the worktree's
+`site/`: 390 px and 1280 px, light and dark, and reduced motion: keyboard only (Tab to the chip buttons,
+Enter and Space on each of the eight: the right chip lit in the picture, one button pressed, readout
+"Chip n of 8" with the list's line, a 3 px focus outline, buttons 44 px tall; Back and Next by
+keyboard); a tap on a chip still lights it. Scripts off: the picture and the list show, the buttons are
+hidden. No console errors or warnings, no failed or off-site requests, no sideways scroll.

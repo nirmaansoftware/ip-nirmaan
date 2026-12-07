@@ -28,4 +28,17 @@ standard verification practice stated without a number; no source is cited for t
 | 19 | Regressions rerun often overnight; fresh seeds plus fixed seeds; subset per change, full suite on a schedule; merged coverage; failing seed recorded for rerun | Background | n/a | reworded: "thousands of runs every night" from the brief removed (no free source read tonight for a count); kept qualitative |
 | 20 | Triage bins failures by signature, assigns owners, classifies design vs testbench vs tool; reruns failing seed with VCD or FST waveforms; trace from the first error | Background | n/a | kept, no number |
 | 21 | Bug trap picture: 60 made-up situations, fixed order, bugs found after 5, 80, 155, 210 and 240 tests | Illustration, labelled "A made-up example" on the page; counts recomputed from bugtrap.js (floor(sqrt(15 t))) | n/a | reworded (SVG label said the 3 hidden bugs sit in "rare squares"; one is on an ordinary job, so "rare" dropped) |
-| 22 | IP Nirmaan line after the triage section, exactly as spec E8, linking /#veritriage | Spec E8; site/index.html section id="veritriage" exists | n/a | kept, verbatim |
+| 22 | IP Nirmaan line after the triage section, exactly as spec E8, linking /#veritriage | Spec E8; site/index.html section id="veritriage" exists | n/a | removed 2026-12-07 (W0-6d): lessons mention no products (council record 2026-12-07-knowledge-courses, C19); was kept, verbatim |
+
+## 2026-12-07: the product line removed (W0-6d)
+
+Row 22's line ("IP Nirmaan builds a tool for the sorting step, called VeriTriage ...", with its link to
+/#veritriage and its "not yet been measured" caveat) is removed from the page, under council record
+2026-12-07-knowledge-courses, C19: lessons mention no products. This changes a public page. No teaching
+claim changed; the triage stop now leads straight to Check yourself, and no other text referred to the
+removed line.
+
+Browser check: 2026-12-07, Playwright (Chromium) against `python3 -m http.server` on the worktree's
+`site/`: 390 px and 1280 px, light and dark, reduced motion, scripts off: no "IP Nirmaan" or
+"VeriTriage" in the page's main text, the triage stop followed by Check yourself; no console errors or
+warnings, no failed or off-site requests, no sideways scroll.

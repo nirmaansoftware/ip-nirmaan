@@ -1,0 +1,36 @@
+# An S-R latch of two cross-coupled NOR gates: q = NOR(r, qn), qn = NOR(s, q). A circuit with a
+# loop lists every state a reader can reach by pressing S and R, starting from the first.
+inputs = ["s", "r"]
+outputs = ["q", "qn"]
+
+[[gate]]
+id = "q"
+type = "nor"
+in = ["r", "qn"]
+col = 0
+
+[[gate]]
+id = "qn"
+type = "nor"
+in = ["q", "s"]
+col = 0
+
+[[state]]  # held, reset
+in = { s = 0, r = 0 }
+out = { q = 0, qn = 1 }
+
+[[state]]  # set
+in = { s = 1, r = 0 }
+out = { q = 1, qn = 0 }
+
+[[state]]  # held, set
+in = { s = 0, r = 0 }
+out = { q = 1, qn = 0 }
+
+[[state]]  # reset
+in = { s = 0, r = 1 }
+out = { q = 0, qn = 1 }
+
+[[state]]  # both pressed: q and qn are both 0
+in = { s = 1, r = 1 }
+out = { q = 0, qn = 0 }
