@@ -22,10 +22,19 @@ button[data-kit-at][aria-current] { background: var(--ink); color: var(--paper);
 .kit-reveal ul { margin: 0.25rem 0 0; padding-left: 1.2em; }
 [data-kit-ready] .kit-reveal { display: none; }
 [data-kit-replay] { display: none; }
+.kit-hidden { visibility: hidden; }
+:where(.kd) { fill: none; stroke: currentColor; stroke-width: 2; }
+:where(.kd text, .kd-head, .kd-wh-head, .kd-dot) { fill: currentColor; stroke: none; }
+:where(.kd-tt-bg, .kd-slot) { stroke: none; }
+:where(.kd-x) { fill: var(--line-2); }
+:where(.kd-table) { border-collapse: collapse; font-family: var(--mono); }
+:where(.kd-table caption) { text-align: left; color: var(--ink-2); }
+:where(.kd-table :is(th, td)) { padding: 0.2rem 0.9rem; border-bottom: 1px solid var(--line-2); }
 .motion [data-kit-ready] [data-kit-replay] { display: inline-flex; align-items: center; }
 @media print {
 .js .kit-ctl, .motion [data-kit-ready] [data-kit-replay] { display: none; }
 [data-kit-ready] .kit-reveal { display: block; }
+.kit-hidden { visibility: visible; }
 }
 }
 @layer motion {

@@ -7,6 +7,9 @@ const back = q('[data-kit-back]'), next = q('[data-kit-next]'), out = q('[data-k
 const count = el.dataset.kitCount || '';
 const n = items.length;
 let at = -1;
+const held = el.hasAttribute('data-kit-predict') ? [...el.querySelectorAll('[data-kit-answer]'),
+...(el.id ? document.querySelectorAll(`[data-kit-answer="${CSS.escape(el.id)}"]`) : [])] : [];
+held.forEach(a => a.classList.add('kit-hidden'));
 const mark = (node, on) => {
 node.classList.toggle('is-on', on);
 if (on) node.setAttribute('aria-current', 'step');
@@ -16,6 +19,7 @@ const show = i => {
 const had = document.activeElement;
 at = Math.max(0, Math.min(n - 1, i));
 el.dataset.kitStep = at;
+held.splice(0).forEach(a => a.classList.remove('kit-hidden'));
 parts.forEach(p => {
 const k = Number(p.dataset.kitAt);
 p.classList.toggle('is-past', k < at);

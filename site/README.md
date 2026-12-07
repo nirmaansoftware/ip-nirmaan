@@ -103,9 +103,9 @@ complete. No fetch, no storage, no randomness, no timers that repeat
 | File | What it does | Ceiling (bytes) |
 |---|---|---|
 | `v1/core.js` | `NKit`: motion gate, aria-live readout, arrow keys, play once in view with Replay (`data-kit="play"`), Go deeper opened for printing | 3,000 |
-| `v1/stepper.js` | `data-kit="stepper"`: Back, Next, arrow keys, Home, End or a tap walk the items of `[data-kit-steps]`; `[data-kit-at=k]` parts get `is-on`, the readout copies item k | 3,000 |
+| `v1/stepper.js` | `data-kit="stepper"`: Back, Next, arrow keys, Home, End or a tap walk the items of `[data-kit-steps]`; `[data-kit-at=k]` parts get `is-on`, the readout copies item k; with `data-kit-predict`, `[data-kit-answer]` parts wait for the first step | 3,000 |
 | `v1/quiz.js` | `data-kit="quiz"`: Check yourself, one `fieldset` per question; Check shows the page's own words for the chosen option; unlimited retries, nothing kept | 3,000 |
-| `v1/kit.css` | Styles for the above; motion under `.motion`, transform and opacity only | 3,000 |
+| `v1/kit.css` | Styles for the above, and base styles for drawings (`.kd`) and their tables (`.kd-table`); motion under `.motion`, transform and opacity only | 3,000 |
 
 The kit's JS and CSS together stay within 30,000 bytes, and one page loads at
 most 12,000 of them (council record 2026-12-07, C9). The served files carry no
@@ -130,6 +130,28 @@ How the kit works:
   optional `data-kit-count` line ("Stop {k} of {n}."). Before the first press
   nothing is chosen and the picture is whole. When a button turns off at either
   end, focus moves to the other button.
+- Predict mode, for the lesson's "predict, then press Next" moment (council
+  record 2026-12-07, C8): add `data-kit-predict` to the stepper and
+  `data-kit-answer` to each part that gives the answer away. Answers inside the
+  stepper take the bare attribute; an answer elsewhere on the page names the
+  stepper's `id` (`data-kit-answer="<id>"`). The stepper's own script adds the
+  class `kit-hidden` (`visibility: hidden`, so nothing moves) to every answer
+  when it is wired and removes it at the first step, whatever made it (Next, a
+  tapped part, a key). The HTML never hides an answer: no `hidden` attribute,
+  no hiding style and no `kit-hidden` class, so with scripts off, before the
+  script runs, or if it fails, the picture is complete; printing shows the
+  answers too. An answer may be the steps list or part of a drawing, never Next,
+  Back or the readout. The readout's first words pose the question. Tests:
+  `stepper_problems` and `predict_problems` in `tests/test_knowledge_kit.py`.
+- Drawings from `scripts/knowledge_draw.py` carry classes and no colours.
+  `kit.css` gives every `svg.kd` lines and text in the text colour with no fill
+  (both themes), a light fill for unknown (X) values, filled arrowheads and
+  dots, no outline on row and step backgrounds, and gives `table.kd-table`
+  rules, padding and a mono face on the site's tokens. These rules sit inside
+  `:where()`, at zero specificity, so a component's CSS (`gates.css`,
+  `fsm.css`) or a lesson's own style always wins where it sets the same
+  property, whatever the order of the links. Sizing stays with the lesson: an
+  SVG with only a `viewBox` fills its container's width.
 - In a quiz, each `fieldset` is one question: the learner picks a radio, then
   presses Check, and the feedback copies the explanation the page wrote for
   that option (`[data-kit-for="<value>"]` inside the question's
