@@ -161,10 +161,19 @@ How the kit works:
   class, so with scripts off, before the script runs, or if it fails, the
   picture is complete; printing shows the answers too. Nothing animates when
   the answers appear, so reduced motion changes nothing. An answer may be the
-  steps list, a drawn table (wrap it: `<div data-kit-answer>`, since drawings
-  are pasted byte for byte) or part of a drawing, never Next, Back or the
+  steps list, a drawn table or part of a drawing, never Next, Back or the
   readout. Mark only the part that answers the question; hidden answers keep
-  their space. The readout's first words pose the question. Tests:
+  their space. Drawings are pasted byte for byte, so a page does not edit one
+  to mark a part: the drawer marks it (`knowledge-src/README.md`, "Marking
+  the answer of a predict moment"). `wave --answer NAME` marks one signal's
+  row in the SVG (`g.kd-sig`) and its column cells in the table, so the
+  inputs stay in view while the reader predicts the output;
+  `bits --answer read` and `bit-states --answer read` mark only the reading,
+  never the bits; `--answer-for ID` gives the mark for an answer outside
+  player `ID`. `kit-hidden` works the same on an SVG group (its children
+  inherit `visibility`) and on a table cell (the column keeps its width), so
+  `core.js` needs nothing more. To hide a whole drawing, wrap it:
+  `<div data-kit-answer>`. The readout's first words pose the question. Tests:
   `answer_problems` and `predict_problems` in `tests/test_knowledge_kit.py`,
   used by `stepper_problems` there and by `wave_problems` and `fsm_problems`
   in `tests/test_knowledge_kit_wave.py` and `_fsm.py`, which also run the

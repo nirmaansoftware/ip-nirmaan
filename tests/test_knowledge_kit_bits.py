@@ -318,3 +318,52 @@ def test_a_register_drawn_unsigned_and_hex_says_only_those(tmp_path: Path) -> No
     presses = [("[data-kit-bit]", 3 - bit) for bit in flips]
     snaps = kit_dom.run(fixture(5, 4, readings=("unsigned", "hex")), SCRIPTS, presses, tmp_path)
     _check_walk(snaps, "0101", flips, ("unsigned", "hex"))
+
+
+# A stepper in predict mode whose answer is the register's reading line, marked by the drawer
+# (``bits --answer read --answer-for reg``): the bits stay in view while the reader predicts.
+ASK = """<div class="stepper" id="reg" data-kit="stepper" data-kit-predict>
+<ol data-kit-steps>
+<li>The register holds 0101.</li>
+<li>Read as a number, it is 5.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the reading">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Predict what 0101 reads as, then press Next.</p>
+</div>
+</div>
+"""
+
+
+def predicting_register() -> str:
+    svg = _draw(["bits", "--value", "5", "--width", "4", "--id", "b4", "--label", "4 bits holding 5",
+                 "--answer", "read", "--answer-for", "reg"])
+    table = _draw(["bit-states", "--width", "4", "--id", "b4", "--label", "Every pattern of 4 bits"])
+    return ASK + page(svg, table, "0101")
+
+
+def test_a_register_with_a_marked_reading_follows_both_contracts() -> None:
+    html = predicting_register()
+    assert html.count("data-kit-answer") == 1
+    assert bits_problems(html) == [] and kit.predict_problems(kit.parse(html)) == []
+
+
+@pytest.mark.skipif(kit_dom.NODE is None, reason="node is not installed")
+def test_answer_read_hides_only_the_reading_line_until_the_first_step(tmp_path: Path) -> None:
+    scripts = [kit.CURRENT / "core.js", kit.CURRENT / "stepper.js", BITS_JS]
+    presses = [("[data-kit-bit]", 3), ("[data-kit-next]", 0), ("[data-kit-back]", 0)]
+    load, flipped, *steps = kit_dom.run(predicting_register(), scripts, presses, tmp_path)
+
+    def hidden(snap: kit.Node) -> list[kit.Node]:
+        return [n for n in snap.walk() if "kit-hidden" in n.classes()]
+
+    assert [(n.tag, n.attrs.get("class"), n.attrs.get("data-kit-answer")) for n in hidden(load)] == [
+        ("text", "kd-read kit-hidden", "reg")]
+    assert hidden(load)[0].words() == "unsigned 5, signed 5, hex 0x5"
+    # A flip before the first step still updates the hidden line and keeps it hidden.
+    assert [n.words() for n in hidden(flipped)] == ["unsigned 4, signed 4, hex 0x4"]
+    for k, snap in enumerate(steps):
+        assert hidden(snap) == [], k
