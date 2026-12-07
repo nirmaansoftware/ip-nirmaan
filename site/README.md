@@ -17,8 +17,9 @@ Three files, self-hosted fonts and icons; no build step, no dependencies, no tra
 | `assets/fonts/`, `assets/motion/` | The self-hosted fonts (with their OFL licenses) and the page-transition masks, at the same paths as on nirmaan.online. |
 | `knowledge/index.html` | The knowledge overview: the topic tab bar (`.ktabs`, in `styles.css`) and one `product-card` per topic hub, on the same shell as `404.html` (nirmaan.online's nav, menu, page head, footer and dock). |
 | `knowledge/<hub>/index.html` | One page per topic tab (Making chips, Chip IP, ...): the same shell and tab bar, one `product-card` per explainer. |
+| `knowledge/<course>/index.html` | One page per published course, written whole by `scripts/knowledge_nav.py`: outcomes and every lesson with its time and level. |
 | `knowledge/<slug>/` | One illustrated explainer each: `index.html` plus its script, on the same shell as the overview (nirmaan.online's nav, menu and footer, copied in by `scripts/knowledge_nav.py`) and the site's fonts and colours. Each page keeps its pictures' own inline `<style>`. |
-| `knowledge/explainer.css` | What sits inside an explainer's `<main>`, in the site's `pages` layer: the pictures' colour names mapped onto nirmaan.css tokens, the content base (headings, hero, panels, buttons, asides, quiz), the Go deeper, Who makes it and sources components, and the jump list and pager band. IP-only; never a copy of a nirmaan.css component. |
+| `knowledge/explainer.css` | What sits inside an explainer's `<main>`, in the site's `pages` layer: the pictures' colour names mapped onto nirmaan.css tokens, the content base (headings, hero, panels, buttons, asides, quiz), the Go deeper, Who makes it and sources components, the jump list and pager band, and the parts of a lesson built from the template. IP-only; never a copy of a nirmaan.css component. |
 
 ## Knowledge section
 
@@ -29,16 +30,33 @@ Every page meets this site's rules: fonts self-hosted, no third-party
 requests, and no inline script except the theme bootstrap every page shares
 (so the CSP needs no new hash).
 
-Topics are tabs, and each tab is a page of its own (a hub). Explainer URLs stay
-flat, so a page never moves when topics change.
+Tracks, courses and lessons (council record 2026-12-07): the tabs are "Start" (the overview)
+and five tracks (the hubs); the twelve explainers are the course "Chips for everyone"; a published course has a page at
+`/knowledge/<course>/`.
 
-| Tab (hub) | Explainers, in reading order |
-|---|---|
-| How chips work (`/knowledge/how-chips-work/`) | Part 1 `/knowledge/inside-a-chip/`, Part 2 `/knowledge/kinds-of-chips/` |
-| Making chips (`/knowledge/making-chips/`) | Part 1 `/knowledge/sand-to-wafer/` (the founder's artifact "Sand to Silicon Wafer"), Part 2 `/knowledge/india-sand-to-chips/` (the founder's artifact "India Sand to Chips"), Part 3 `/knowledge/how-chips-get-printed/`, Part 4 `/knowledge/wafer-to-chip/` |
-| Chip IP (`/knowledge/chip-ip/`) | Part 1 `/knowledge/what-is-chip-ip/`, Part 2 `/knowledge/how-chips-talk/` |
-| Chip design (`/knowledge/designing-chips/`) | Part 1 `/knowledge/idea-to-tape-out/`, Part 2 `/knowledge/checking-a-chip/` |
-| Who makes what (`/knowledge/who-makes-what/`) | Part 1 `/knowledge/chip-business-map/`, Part 2 `/knowledge/india-chip-companies/` |
+`scripts/knowledge_catalog/` is the source of truth: `tracks.toml` places the courses (in suggested-route
+order) and each `<course>.toml` lists every planned lesson. `python3 scripts/knowledge_nav.py` writes all
+navigation, the cards, the course pages and `sitemap.xml` from it (`--check` fails when out of step).
+A lesson pull request adds only `knowledge/<slug>/`, `docs/knowledge-factcheck/<slug>.md` and
+`knowledge-src/<slug>/` (`knowledge_nav.py guard` checks the paths); until its course is published the
+page is an unlinked, `noindex` draft. One pull request publishes a course by setting its lessons `live`.
+
+A new lesson starts from the template: `python3 scripts/knowledge_nav.py new <course> <slug>` (a `planned`
+lesson of that course) writes `knowledge/<slug>/index.html` from `scripts/knowledge_templates/lesson.html`,
+its fact-check file and its `knowledge-src/<slug>/README.md`, then runs the generator, which also writes
+the lesson's kit tags (from the catalog's `kit`), its "Before this" line and its "Words in this lesson"
+list. Every `{{fill: ...}}` and `<!-- example: ... -->` is replaced or deleted before the lesson merges;
+`tests/test_knowledge_lesson_anatomy.py` checks the council's lesson order (C8) and the budgets (C9): 45,000
+bytes of the page's own HTML and script, which is everything in its folder but the site shell the generator
+copies into every page alike (header, menu, tabs, footer; `knowledge_nav.own_bytes`). It also checks that
+every drawing `knowledge-src/<slug>/run.toml` lists is in the page byte for byte. A lesson may carry one
+small inline `<style>` for layout only, in the template's slot: no animation, transition or `@keyframes`
+and no colour but the site's tokens (the test checks both); it counts in the 45,000 bytes. The fact-check
+file's "Check pass" stays "pending" until an agent that did not build the lesson does it.
+
+Before the lesson's commit: `git add` its files first, then run `python3 scripts/check_dashes.py` (it reads
+tracked files only, so it does not see a new file before `git add`), `python3 scripts/knowledge_nav.py
+--check` and the knowledge tests.
 
 Facts on these pages follow the knowledge evidence rules: every number has a
 free source read on the date shown in the page's "Sources and dates" list;
@@ -47,23 +65,8 @@ shares appear only as a named firm's dated estimate, with a link; no prices or
 currency amounts. Each page's claims and sources are listed in
 `docs/knowledge-factcheck/`.
 
-To add an explainer: put it in `knowledge/<slug>/index.html` with its script
-beside it (start from an existing page: its head loads `nirmaan.css`, `styles.css`,
-`explainer.css` and `site.js`, its body is `<body class="page page--knowledge explainer" id="top">`,
-and `<main id="main" tabindex="-1">` holds the hero, the stops and the sources), add its card to its hub, a URL to `sitemap.xml`, and a
-fact-check file. Then add it to `PATH` in `scripts/knowledge_nav.py` and run
-`python3 scripts/knowledge_nav.py`: it writes the navigation into every knowledge
-page (the site's skip link, header, menu and footer, copied from the overview, and
-the topic tabs under the header of every knowledge page; each explainer's
-breadcrumb, and the "Jump to a stop" list under its hero, the Previous and Next pager at the end of every
-explainer, hub and the overview, the prefetch of the next page, and the folded
-Sources count). To add a topic: a hub page from an existing one, its tab in the
-tab bar of every hub and the overview (the same markup everywhere), its card on
-the overview, and its entry in `TOPICS`. The tests check that every explainer
-sits in exactly one hub, that the tab bar matches everywhere, that the generated
-navigation is in step with the script (`--check`) and follows the hubs' order,
-the explainer contract (sources, dates), the 45 KB page budget, and that no
-ranking or hype words appear.
+The tests check the catalog, one numbering per screen, drafts, the sitemap, the explainer
+contract (sources, dates), the 45 KB page budget, and that no ranking or hype words appear.
 
 ## Preview
 
@@ -95,20 +98,112 @@ The terminal and the ladder have a Replay button.
 Shared lesson scripts in `knowledge/kit/v1/`, served with an immutable cache
 header, so a changed file gets a new version folder, never an edit in place. A
 page loads `core.js` first, then only the components it uses, all `defer`, and
-opts in with `data-kit="<name>"`. The kit reads every word from the page and
-only moves between states the HTML already holds; with scripts off the page is
-complete. No fetch, no storage, no randomness, no timers that repeat
-(`tests/test_knowledge_kit.py`).
+opts in with `data-kit="<name>"`. A component with styles of its own has a
+`<name>.css` beside its script, linked after `kit.css` only by pages that use
+it. The kit reads every word from the page and only moves between states the
+HTML already holds; with scripts off the page is complete. No fetch, no
+storage, no randomness, no timers that repeat (`tests/test_knowledge_kit.py`).
 
 | File | What it does | Ceiling (bytes) |
 |---|---|---|
 | `v1/core.js` | `NKit`: motion gate, aria-live readout, arrow keys, play once in view with Replay (`data-kit="play"`), Go deeper opened for printing | 3,000 |
-| `v1/stepper.js` | `data-kit="stepper"`: Back, Next, arrow keys, Home, End or a tap walk the items of `[data-kit-steps]`; `[data-kit-at=k]` parts get `is-on`, the readout copies item k | 3,000 |
+| `v1/stepper.js` | `data-kit="stepper"`: Back, Next, arrow keys, Home, End or a tap walk the items of `[data-kit-steps]`; `[data-kit-at=k]` parts get `is-on`, the readout copies item k; with `data-kit-predict`, `[data-kit-answer]` parts wait for the first step | 3,000 |
 | `v1/quiz.js` | `data-kit="quiz"`: Check yourself, one `fieldset` per question; Check shows the page's own words for the chosen option; unlimited retries, nothing kept | 3,000 |
-| `v1/kit.css` | Styles for the above; motion under `.motion`, transform and opacity only | 3,000 |
+| `v1/gates.js` | `data-kit="gates"`: gates and truth table player; native toggle buttons `[data-kit-input]` (`aria-pressed`) pick the stored row `tr[data-in]` of a table drawn by `knowledge_draw.py`, which gets `is-on` and `aria-current`; the picture's `[data-kit-in]` and `[data-kit-out]` slots show its bits, the readout its `data-say`; a circuit's row fills each `[data-kit-net]` slot from its `data-nets` and marks `[data-kit-wire]` wires at 1 `is-on`; rows with `data-from` are the states of a circuit with a loop, and a press moves only to a row whose `data-from` names the row shown; nothing evaluated | 3,000 |
+| `v1/kit.css` | Styles for the above, and base styles for drawings (`.kd`) and their tables (`.kd-table`); motion under `.motion`, transform and opacity only | 3,000 |
+| `v1/gates.css` | Styles for `gates.js`: the drawing in the text colour, the row in use and a circuit's wires at 1 marked; a page using the gates player links it | 3,000 |
+| `v1/bits.js` | `data-kit="bits"`: bit register; native toggle buttons `[data-kit-bit]` (`aria-pressed`, top bit first) pick the stored row of a `knowledge_draw.py bit-states` table (its `th scope=row` holds the pattern), which gets `is-on` and `aria-current`; the picture's `[data-kit-v]` slots show the pattern, `[data-kit-read]` and the readout the row's unsigned, signed and hex readings; nothing converted | 3,000 |
+| `v1/bits.css` | Styles for `bits.js`: the drawing in the text colour, the row in use marked; a page using the bit register links it | 3,000 |
+| `v1/wave.js` | `data-kit="wave"`: a cursor over a waveform drawn by `knowledge_draw.py wave`; Previous, Next, arrow keys, Home, End or a tap move it across the stored time points (`g.kd-cycle`); that point and its `tr[data-cycle]` row get `is-on`, the readout fills `data-kit-say` (`{t}` time, `{v}` values) | 3,000 |
+| `v1/wave.css` | Styles for `wave.js` and the `kd-wave` drawing; a page using the cursor links it after `kit.css`; the cursor glides only under `.motion` | 3,000 |
+| `v1/fsm.js` | `data-kit="fsm"`: a state machine player over a diagram and table drawn by `knowledge_draw.py fsm`; Back, Next, arrow keys, Home or End show one stored clock (`tr[data-step]`); its row, state (`g.kd-state`) and taken transition (`g.kd-arc`) get `is-on`, the readout fills `data-kit-say` (`{k}` clock, `{s}` state, `{i}` input, `{o}` output, `{n}` next state) | 3,000 |
+| `v1/fsm.css` | Styles for `fsm.js` and the `kd-fsm` drawing; a page using the player links it after `kit.css`; no motion | 3,000 |
 
 The kit's JS and CSS together stay within 30,000 bytes, and one page loads at
-most 12,000 of them (council record 2026-12-07, C9).
+most 12,000 of them (council record 2026-12-07, C9). The served files carry no
+comments, because every learner downloads them; how they work is written here.
+
+How the kit works:
+
+- `NKit.say` writes into an `aria-live` readout. It empties the readout first,
+  so a repeated sentence is announced again, and a newer or empty call cancels
+  a write still waiting.
+- `NKit.keys` maps the arrow keys, Home and End inside an element to a step
+  back, a step forward or a jump to either end.
+- `NKit.once` runs a function the first time an element comes into view, and
+  only with `html.motion` on; `NKit.play` restarts a picture's animation (rules
+  under `.motion ... .is-playing`). `data-kit="play"` plays once in view, and a
+  `[data-kit-replay]` button inside plays it again.
+- `NKit.wire` calls a component once for each element that names it, after the
+  page has parsed. Before printing, every Go deeper is opened, then put back.
+- The stepper's steps are the items of the list marked `data-kit-steps`. Every
+  `[data-kit-at="k"]` gets `is-on` at step k and `is-past` before it, the
+  stepper gets `data-kit-step="k"`, and the readout copies item k after the
+  optional `data-kit-count` line ("Stop {k} of {n}."). Before the first press
+  nothing is chosen and the picture is whole. When a button turns off at either
+  end, focus moves to the other button.
+- Predict mode, for the lesson's "predict, then press Next" moment (council
+  record 2026-12-07, C8): add `data-kit-predict` to the stepper and
+  `data-kit-answer` to each part that gives the answer away. Answers inside the
+  stepper take the bare attribute; an answer elsewhere on the page names the
+  stepper's `id` (`data-kit-answer="<id>"`). The stepper's own script adds the
+  class `kit-hidden` (`visibility: hidden`, so nothing moves) to every answer
+  when it is wired and removes it at the first step, whatever made it (Next, a
+  tapped part, a key). The HTML never hides an answer: no `hidden` attribute,
+  no hiding style and no `kit-hidden` class, so with scripts off, before the
+  script runs, or if it fails, the picture is complete; printing shows the
+  answers too. An answer may be the steps list or part of a drawing, never Next,
+  Back or the readout. Mark only the part that answers the question; hidden
+  answers keep their space. The readout's first words pose the question. Tests:
+  `stepper_problems` and `predict_problems` in `tests/test_knowledge_kit.py`.
+- Drawings from `scripts/knowledge_draw.py` carry classes and no colours.
+  `kit.css` gives every `svg.kd` lines and text in the text colour with no fill
+  (both themes), a light fill for unknown (X) values, filled arrowheads and
+  dots, no outline on row and step backgrounds, and gives `table.kd-table`
+  rules, padding and a mono face on the site's tokens. These rules sit inside
+  `:where()`, at zero specificity, so a component's CSS (`gates.css`,
+  `bits.css`, `wave.css`, `fsm.css`) or a lesson's own style always wins
+  where it sets the same property, whatever the order of the links. Sizing
+  stays with the lesson: an SVG with only a `viewBox` fills its container's
+  width.
+- In a quiz, each `fieldset` is one question: the learner picks a radio, then
+  presses Check, and the feedback copies the explanation the page wrote for
+  that option (`[data-kit-for="<value>"]` inside the question's
+  `details.kit-reveal`, the scripts-off fallback, which `kit.css` hides once
+  the quiz is wired). Retries are unlimited; nothing is counted or kept.
+- The bit register (`bits.js`, `bits.css`) reads a table drawn by
+  `knowledge_draw.py bit-states`, one row per pattern, its `th scope=row`
+  holding the bits. Each native toggle button `[data-kit-bit]` is one bit, top
+  bit first, its state in `aria-pressed`. A press flips it and looks up the row
+  whose header holds the pressed pattern: that row gets `is-on` and
+  `aria-current`, every `[data-kit-v="i"]` slot shows bit i, every
+  `[data-kit-read]` shows the row's readings named by the column headers
+  ("unsigned 5, signed 5, hex 0x5"), the register gets `data-kit-bits`, and
+  the readout says the pattern and the readings. When wired it marks the row
+  of the pattern the picture already shows, without a word. Nothing is
+  converted in the page.
+- The waveform cursor (`wave.js`, `wave.css`) reads a picture and table drawn
+  by `knowledge_draw.py wave`: one `g.kd-cycle` per time point (`data-x0`,
+  `data-time`, `data-values` as `a=0;b=1`) and one `tr[data-cycle]` per point.
+  Previous and Next (`data-kit-back`, `data-kit-next`), the arrow keys, Home,
+  End or a tap on a point move the `.kd-cursor` to that point's `data-x0`; the
+  point and its row get `is-on` and `aria-current="time"`, and the readout
+  fills the page's `data-kit-say` (`{t}` the time, `{v}` the values, comma
+  separated). Before the first press nothing is chosen and the cursor is
+  hidden; `wave.css` shows it once the player has `data-kit-step`, and the
+  cursor glides only under `.motion`, never under reduced motion. Focus moves
+  to the other button when one turns off at either end, as in the stepper.
+- The state machine player (`fsm.js`, `fsm.css`) reads a diagram and table
+  drawn by `knowledge_draw.py fsm`: `g.kd-state[data-state]` per state,
+  `g.kd-arc[data-t]` per transition and one `tr[data-step]` per clock with
+  `data-clock`, `data-state`, `data-in`, `data-out`, `data-t` and `data-next`,
+  all worked out at build time. Back and Next, the arrow keys, Home and End
+  show one stored clock: its row, its state and the transition it takes get
+  `is-on` and `aria-current="step"`, and the readout fills the page's
+  `data-kit-say` (`{k}` clock, `{s}` state, `{i}` input, `{o}` output, `{n}`
+  next state). Before the first press nothing is chosen. `fsm.css` gives the
+  diagram's text a halo in the page colour so labels read over lines, marks
+  the clock shown in blue, and moves nothing.
 
 ## Rules (enforced by `tests/test_landing_site.py`)
 
@@ -182,7 +277,7 @@ was checked locally, in a browser against `python3 -m http.server`, and what was
 - **10 Alt text:** no `<img>`; the drawings are `aria-hidden` or carry `role="img"` and a label.
 - **11 Compression:** the two added fonts are 33 KB and 39 KB.
 - **Facts:** every claim in the two main lines and the part 2 map has a source row in
-  `docs/knowledge-factcheck/2026-12-06-parts-1-2-main-lines.md`; two of the founder's lines have none and are flagged there.
+  `docs/knowledge-factcheck/sand-to-wafer.md` and `docs/knowledge-factcheck/india-sand-to-chips.md`; two of the founder's lines have none and are flagged there.
 - **14 Mobile:** not measured: looked at by eye at 390 px in a local browser, with no recorded run committed.
 - **16 Links:** every local script, stylesheet and font a knowledge page loads exists (a test checks this); live links not yet checked.
 - **12, 13 Speed and contrast:** not measured (no Lighthouse run). One contrast fix made against the source artifact: the numbers on the dark coal and chip pins in part 2's legend were drawn in the grey text colour.
@@ -238,7 +333,7 @@ items 3 to 5, 17 and 18 are unchanged. What was and was not checked:
 - **16 Links:** every local script and stylesheet the pages load exists, and every pager and tab
   link reaches a page in `site/` (tests check both); the Sources links were opened on 2026-12-06
   by the fact-check seat, and live links on the deployed site are not yet checked.
-- **Facts:** every claim on the explainer has a row in `docs/knowledge-factcheck/2026-12-06-inside-a-chip.md`.
+- **Facts:** every claim on the explainer has a row in `docs/knowledge-factcheck/inside-a-chip.md`.
 
 Who makes chips in India?, added 2026-12-06 (`/knowledge/india-chip-companies/` with `river.js`, part 2
 of Who makes what). No forms, cookies, keys or third-party loads, so items 3 to 5, 17 and 18 are
@@ -256,7 +351,7 @@ unchanged. What was and was not checked:
   differ by shape and word, not by colour alone.
 - **16 Links:** every pager and tab link reaches a page in `site/` (a test checks this); the 31 Sources
   links were opened on 2026-12-06 by the builder and again by the check pass; live links not yet checked.
-- **Facts:** every claim has a row in `docs/knowledge-factcheck/2026-12-06-india-chip-companies.md`.
+- **Facts:** every claim has a row in `docs/knowledge-factcheck/india-chip-companies.md`.
 
 From wafer to finished chip, added 2026-12-06 (`/knowledge/wafer-to-chip/` with `trip.js`, part 4 of
 Making chips). No forms, cookies, keys or third-party loads, so items 3 to 5, 17 and 18 are unchanged.
@@ -273,7 +368,7 @@ What was and was not checked:
   (light), no sideways scroll and no console errors, with no recorded run committed.
 - **16 Links:** every pager and tab link reaches a page in `site/` (a test checks this); the Sources links
   were opened on 2026-12-06 by the builder and again by the check pass; live links not yet checked.
-- **Facts:** every claim has a row in `docs/knowledge-factcheck/2026-12-06-wafer-to-chip.md`.
+- **Facts:** every claim has a row in `docs/knowledge-factcheck/wafer-to-chip.md`.
 
 Many kinds of chips, added 2026-12-07 (`/knowledge/kinds-of-chips/` with `chips.js`, part 2 of How chips
 work). No forms, cookies, keys or third-party loads, so items 3 to 5, 17 and 18 are unchanged. What was and
@@ -290,7 +385,7 @@ was not checked:
   (light), no sideways scroll and no console errors, with no recorded run committed.
 - **16 Links:** every pager and tab link reaches a page in `site/` (a test checks this); the Sources links
   were opened by the builder and again by the check pass; live links not yet checked.
-- **Facts:** every claim has a row in `docs/knowledge-factcheck/2026-12-06-kinds-of-chips.md`.
+- **Facts:** every claim has a row in `docs/knowledge-factcheck/kinds-of-chips.md`.
 
 How chips talk to each other, added 2026-12-07 (`/knowledge/how-chips-talk/` with `talk.js`, part 2 of
 Chip IP). No forms, cookies, keys or third-party loads, so items 3 to 5, 17 and 18 are unchanged. What was
@@ -307,7 +402,7 @@ and was not checked:
   (light), no sideways scroll and no console errors, with no recorded run committed.
 - **16 Links:** every pager and tab link reaches a page in `site/` (a test checks this); the Sources links
   were opened by the builder and again by the check pass; live links not yet checked.
-- **Facts:** every claim has a row in `docs/knowledge-factcheck/2026-12-07-how-chips-talk.md`.
+- **Facts:** every claim has a row in `docs/knowledge-factcheck/how-chips-talk.md`.
 
 ## Deploying
 

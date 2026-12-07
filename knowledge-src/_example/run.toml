@@ -21,6 +21,48 @@ argv = ["wave", "--vcd", "half_adder.vcd", "--signals", "half_adder_tb.a=a,half_
         "--id", "ha-wave", "--format", "html",
         "--label", "The half adder run, step by step"]
 
+# A state machine needs no simulator: knowledge_draw.py works out every step from the data file.
+[[picture]]
+out = "detector-fsm.svg"
+argv = ["fsm", "--spec", "detector.toml", "--id", "det",
+        "--label", "State diagram of a Moore machine that finds 1, 0, 1 on input x: four states A, B, C and D in a ring; D, reached after 1, 0, 1, sets output y to 1; A is the reset state."]
+
+[[picture]]
+out = "detector-fsm.html"
+argv = ["fsm", "--spec", "detector.toml", "--id", "det", "--format", "html",
+        "--label", "The detector, clock by clock"]
+
+# Circuits of gates from small netlists (knowledge_draw.py circuit); no simulator needed.
+[[picture]]
+out = "mux2-circuit.svg"
+argv = ["circuit", "--netlist", "mux2.toml", "--id", "mux2",
+        "--label", "A 2-to-1 multiplexer built from gates: s goes through a NOT gate; one AND gate passes i0 when s is 0, the other passes i1 when s is 1; an OR gate joins them into y."]
+
+[[picture]]
+out = "mux2-circuit.html"
+argv = ["circuit", "--netlist", "mux2.toml", "--id", "mux2", "--format", "html",
+        "--label", "Every input row of the 2-to-1 multiplexer"]
+
+[[picture]]
+out = "full_adder-circuit.svg"
+argv = ["circuit", "--netlist", "full_adder.toml", "--id", "fa",
+        "--label", "A full adder from gates: p = a XOR b, s = p XOR cin; g = a AND b, t = p AND cin; cout = t OR g."]
+
+[[picture]]
+out = "full_adder-circuit.html"
+argv = ["circuit", "--netlist", "full_adder.toml", "--id", "fa", "--format", "html",
+        "--label", "Every input row of the full adder"]
+
+[[picture]]
+out = "sr_latch-circuit.svg"
+argv = ["circuit", "--netlist", "sr_latch.toml", "--id", "sr",
+        "--label", "An S-R latch: two NOR gates, each output fed back into the other gate. q = NOR(r, qn) and qn = NOR(s, q)."]
+
+[[picture]]
+out = "sr_latch-circuit.html"
+argv = ["circuit", "--netlist", "sr_latch.toml", "--id", "sr", "--format", "html",
+        "--label", "Every state of the S-R latch a reader can reach by pressing s and r"]
+
 # Drawn without a run: dl-02's 4-bit number wheel with the step 6 + 3.
 [[picture]]
 out = "wheel-dl02.svg"

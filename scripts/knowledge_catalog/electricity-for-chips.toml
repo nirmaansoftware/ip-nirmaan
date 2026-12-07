@@ -1,0 +1,12 @@
+title = "Electricity for chips"
+level = "A/S"
+
+lessons = [
+  {id = "ec-01", title = "Charge, voltage and current"},
+  {id = "ec-02", title = "Resistance and Ohm's law"},
+  {id = "ec-03", title = "Capacitors store charge"},
+  {id = "ec-04", title = "RC charging: why every wire is slow"},
+  {id = "ec-05", title = "Power and energy: where the heat comes from"},
+  {id = "ec-06", title = "A signal is a voltage: analog and digital"},
+  {id = "ec-07", title = "Noise, and why digital uses margins"},
+]

@@ -1,10 +1,15 @@
-"""Knowledge drawings: truth tables, bit rows, number wheels and waveforms, drawn at build time (C10, C17).
+"""Knowledge drawings: truth tables, gates, bit rows, number wheels, waveforms and state machines,
+drawn at build time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
 
     python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \\
         --expect sum=0110 --id ha-tt --label "Truth table of a half adder"
+    python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --id g1 --label "..."
+    python3 scripts/knowledge_draw.py circuit --netlist mux.toml --id mux --label "..."
     python3 scripts/knowledge_draw.py bits --value -56 --width 8 --signed --id b8 --label "..."
+    python3 scripts/knowledge_draw.py bit-states --width 4 --id b4 --label "..."
     python3 scripts/knowledge_draw.py wheel --width 4 --from 6 --add 3 --id wh4 --label "..."
     python3 scripts/knowledge_draw.py wave --vcd run.vcd --signals clk,d,q=Q --clock clk --id w1 --label "..."
+    python3 scripts/knowledge_draw.py fsm --spec machine.toml --id m1 --label "..."
     python3 scripts/knowledge_draw.py folder knowledge-src/<slug> [--check]
 
 Every command writes SVG (``--format svg``, the default) or the same data as a plain HTML table
@@ -17,7 +22,16 @@ Rules the output keeps, so lessons and the kit can rely on them:
 - ``role="img"``, the ``aria-label`` passed in, sizing by ``viewBox`` only, ids built from ``--id``;
 - the same input gives the same bytes (no dates, no paths, no randomness);
 - every state a reader can reach is in the markup: a waveform has one ``g.kd-cycle`` per step with
-  ``data-x0``, ``data-x1`` and ``data-values``, so a page script moves a cursor without computing.
+  ``data-x0``, ``data-x1``, ``data-time`` and ``data-values``, so a page script moves a cursor
+  without computing (``site/knowledge/kit/v1/wave.js``);
+  a truth table's HTML rows carry ``data-in``, ``data-out`` and ``data-say``, and a gate symbol's
+  value slots carry ``data-kit-in`` and ``data-kit-out``, so the gates player only looks rows up;
+  a bit row's value slots carry ``data-kit-v`` and its reading ``data-kit-read``, and ``bit-states``
+  stores every pattern, so the kit's bit register only looks rows up. A state machine's table has
+  one ``tr[data-step]`` per clock with the state, input, output, taken transition and next state,
+  all worked out here; a page script only shows the next stored row.
+  A circuit's rows also carry ``data-nets`` (and, with a loop, ``data-from``) and its picture has a
+  ``data-kit-net`` slot and a ``data-kit-wire`` wire for every net.
 
 Standard library only. Nothing here imports the product packages.
 """
@@ -26,6 +40,7 @@ from __future__ import annotations
 import argparse
 import ast
 import html
+import keyword
 import math
 import re
 import sys
@@ -160,14 +175,657 @@ def truth_table_svg(inputs: Sequence[str], outputs: Sequence[str], rows: Sequenc
     return "".join(parts) + "\n"
 
 
+def row_words(inputs: Sequence[str], outputs: Sequence[str], ins: str, outs: str) -> str:
+    """One row as words for a screen reader: ``a = 1, b = 0, so y = 0``."""
+    def said(names: Sequence[str], bits: str) -> str:
+        return ", ".join(f"{n} = {b}" for n, b in zip(names, bits))
+    return f"{said(inputs, ins)}, so {said(outputs, outs)}"
+
+
 def truth_table_html(inputs: Sequence[str], outputs: Sequence[str], rows: Sequence[tuple[str, str]],
                      ident: str, label: str) -> str:
+    """The table; each row carries ``data-in``, ``data-out`` and ``data-say`` for the kit's gates player."""
     head = "".join(f'<th scope="col" class="kd-in">{_esc(n)}</th>' for n in inputs)
     head += "".join(f'<th scope="col" class="kd-out">{_esc(n)}</th>' for n in outputs)
-    body = "".join(f'<tr data-row="{r}">' + "".join(f"<td>{b}</td>" for b in ins + outs) + "</tr>"
+    body = "".join(f'<tr data-row="{r}" data-in="{ins}" data-out="{outs}" '
+                   f'data-say="{_esc(row_words(inputs, outputs, ins, outs))}">'
+                   + "".join(f"<td>{b}</td>" for b in ins + outs) + "</tr>"
                    for r, (ins, outs) in enumerate(rows))
     return (f'<table class="kd-table kd-tt-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
+
+
+# --- gate symbols -----------------------------------------------------------------------------------
+
+GATE_BASE = {"and": "and", "nand": "and", "or": "or", "nor": "or", "xor": "xor", "xnor": "xor", "not": "not"}
+GATE_OP = {"and": "&", "or": "|", "xor": "^"}
+INVERTING = {"nand", "nor", "xnor", "not"}
+MAX_GATE_INPUTS = 4
+
+
+def gate_expression(kind: str, inputs: Sequence[str]) -> str:
+    """The Boolean expression a gate symbol stands for, which truth_rows evaluates."""
+    if kind not in GATE_BASE:
+        raise ValueError(f"gate type must be one of {', '.join(GATE_BASE)}")
+    if kind == "not":
+        if len(inputs) != 1:
+            raise ValueError("a not gate has one input")
+        return f"~{inputs[0]}"
+    if not 2 <= len(inputs) <= MAX_GATE_INPUTS:
+        raise ValueError(f"a {kind} gate has 2 to {MAX_GATE_INPUTS} inputs")
+    joined = f" {GATE_OP[GATE_BASE[kind]]} ".join(inputs)
+    return f"~({joined})" if kind in INVERTING else joined
+
+
+def _gate_shape(kind: str, n: int, back: float, top: float, span: float, flat: float, curve: float,
+                gap: float, not_len: float, r: float
+                ) -> tuple[list[str], list[tuple[float, float]], tuple[float, float]]:
+    """One gate symbol with its back edge at x = ``back`` and its top at y = ``top``.
+
+    Returns the SVG parts, the (x, y) point where each input wire ends, and the point the output
+    wire starts from. ``flat`` is the straight part of an AND body, ``curve`` how far the back of
+    an OR bulges (twice the control offset), ``gap`` the XOR's second curve, ``r`` the bubble.
+    """
+    base = GATE_BASE[kind]
+    bottom, mid = top + span, top + span / 2
+    if base == "not":
+        tip = back + not_len
+        body = f"M{_num(back)} {_num(top)}L{_num(tip)} {_num(mid)}L{_num(back)} {_num(bottom)}Z"
+    elif base == "and":
+        tip = back + flat + span / 2
+        body = (f"M{_num(back)} {_num(top)}H{_num(back + flat)}A{_num(span / 2)} {_num(span / 2)} 0 0 1 "
+                f"{_num(back + flat)} {_num(bottom)}H{_num(back)}Z")
+    else:
+        x0 = back + (gap if base == "xor" else 0)
+        tip = back + flat + span / 2
+        c = x0 + (tip - x0) * 0.6
+        body = (f"M{_num(x0)} {_num(top)}Q{_num(x0 + curve)} {_num(mid)} {_num(x0)} {_num(bottom)}"
+                f"Q{_num(c)} {_num(bottom)} {_num(tip)} {_num(mid)}Q{_num(c)} {_num(top)} {_num(x0)} {_num(top)}Z")
+    parts = [f'<path class="kd-gate-body" d="{body}"/>']
+    if base == "xor":
+        parts.append(f'<path class="kd-gate-back" d="M{_num(back)} {_num(top)}Q{_num(back + curve)} {_num(mid)} '
+                     f'{_num(back)} {_num(bottom)}"/>')
+    end = tip
+    if kind in INVERTING:
+        parts.append(f'<circle class="kd-bubble" cx="{_num(tip + r)}" cy="{_num(mid)}" r="{_num(r)}"/>')
+        end = tip + 2 * r
+    pins = []
+    for i in range(n):
+        y = mid if n == 1 else top + span * (i + 1) / (n + 1)
+        t = (y - top) / span
+        pins.append((back + 2 * curve * t * (1 - t) if base in ("or", "xor") else back, y))
+    return parts, pins, (end, mid)
+
+
+def gate_svg(kind: str, inputs: Sequence[str], output: str, ident: str, label: str) -> str:
+    """A gate symbol with its wires, names and value slots, showing row 0 (every input 0).
+
+    The value slots carry ``data-kit-in="i"`` (input i) and ``data-kit-out="0"``; the kit's gates
+    player copies the current row of the truth table into them.
+    """
+    ins, outs = truth_rows(inputs, {output: gate_expression(kind, inputs)})[0]
+    n = len(inputs)
+    height = max(120, 40 * n + 40)
+    top, bottom = 20, height - 20
+    mid = height / 2
+    left = 14 + 10 * max(len(name) for name in inputs)
+    back = left + 52
+    shape, pins, (end, _) = _gate_shape(kind, n, back, top, bottom - top, 40, 20, 10, 60, 6)
+    width = end + 58 + 10 * len(output)
+    parts = [_svg_open("gate", ident, label, width, height), *shape]
+    wires = []
+    for i, (name, (reach, y)) in enumerate(zip(inputs, pins)):
+        wires.append(f"M{left} {_num(y)}H{_num(reach)}")
+        parts.append(_text(left - 6, y + 5, "kd-name", name, anchor="end"))
+        parts.append(f'<text class="kd-v" x="{_num((left + back) / 2)}" y="{_num(y - 8)}" text-anchor="middle" '
+                     f'data-kit-in="{i}">{ins[i]}</text>')
+    wires.append(f"M{_num(end)} {_num(mid)}H{_num(end + 48)}")
+    parts.append(f'<path class="kd-wire" d="{"".join(wires)}"/>')
+    parts.append(_text(end + 54, mid + 5, "kd-name", output, anchor="start"))
+    parts.append(f'<text class="kd-v" x="{_num(end + 24)}" y="{_num(mid - 8)}" text-anchor="middle" '
+                 f'data-kit-out="0">{outs}</text>')
+    parts.append("</svg>")
+    return "".join(parts) + "\n"
+
+
+# --- circuits of gates ------------------------------------------------------------------------------
+
+MAX_GATES = 12
+_TOP_KEYS = {"inputs", "outputs", "gate", "state", "expect"}
+_GATE_KEYS, _STATE_KEYS = {"id", "type", "in", "col"}, {"in", "out"}
+
+
+class Gate:
+    def __init__(self, ident: str, kind: str, ins: list[str], col: int | None):
+        self.id, self.kind, self.ins, self.col = ident, kind, ins, col
+        self.func = boolean_function(gate_expression(kind, ins))
+
+
+class Row:
+    """One stored state: input bits, output bits, every net's value, and (in a circuit with a loop)
+    the rows from which flipping one input leads here."""
+    def __init__(self, ins: str, outs: str, nets: dict[str, int], came_from: list[int] | None):
+        self.ins, self.outs, self.nets, self.came_from = ins, outs, nets, came_from
+
+
+class Circuit:
+    def __init__(self, inputs: list[str], outputs: list[str], gates: list[Gate], cols: dict[str, int],
+                 rows: list[Row], looped: bool):
+        self.inputs, self.outputs, self.gates, self.cols, self.rows, self.looped = (
+            inputs, outputs, gates, cols, rows, looped)
+
+
+def _names(value: object, what: str, most: int) -> list[str]:
+    if not isinstance(value, list) or not 1 <= len(value) <= most or not all(isinstance(v, str) for v in value):
+        raise ValueError(f"{what} must list 1 to {most} names")
+    if len(set(value)) != len(value):
+        raise ValueError(f"{what} names a net twice")
+    return value
+
+
+def _loop(gates: list[Gate]) -> list[str]:
+    """The gates of one loop through gate outputs, or [] when there is none."""
+    by_id = {g.id: g for g in gates}
+    state: dict[str, int] = {}
+    path: list[str] = []
+
+    def visit(gid: str) -> list[str]:
+        state[gid] = 1
+        path.append(gid)
+        for g in gates:
+            if gid in g.ins:
+                if state.get(g.id) == 1:
+                    return path[path.index(g.id):]
+                if g.id not in state and (found := visit(g.id)):
+                    return found
+        state[gid] = 2
+        path.pop()
+        return []
+
+    for gid in by_id:
+        if gid not in state and (found := visit(gid)):
+            return found
+    return []
+
+
+def _columns(gates: list[Gate]) -> dict[str, int]:
+    """Each gate's column: its ``col`` if given, else one right of the gates driving it."""
+    by_id = {g.id: g for g in gates}
+    cols: dict[str, int] = {}
+    busy: set[str] = set()
+
+    def place(gid: str) -> int:
+        g = by_id[gid]
+        if gid not in cols:
+            if g.col is not None:
+                cols[gid] = g.col
+            else:
+                if gid in busy:
+                    raise ValueError(f"gate {gid} is in a loop: give the gates of a loop a col")
+                busy.add(gid)
+                cols[gid] = 1 + max((place(n) for n in g.ins if n in by_id), default=-1)
+        return cols[gid]
+
+    for gid in by_id:
+        place(gid)
+    empty = sorted(set(range(max(cols.values()) + 1)) - set(cols.values()))
+    if empty:
+        raise ValueError(f"column {empty[0]} has no gates")
+    return cols
+
+
+def _settle(gates: list[Gate], values: dict[str, int]) -> dict[str, int]:
+    """Every gate at once, again and again, until nothing changes; a bounded number of times."""
+    for _ in range(2 * len(gates) + 2):
+        new = {**values, **{g.id: g.func(**values) for g in gates}}
+        if new == values:
+            return values
+        values = new
+    raise ValueError("the circuit does not settle: " + ", ".join(f"{k} = {v}" for k, v in values.items()))
+
+
+def _state(entry: object, inputs: list[str], outputs: list[str]) -> tuple[str, str]:
+    if not isinstance(entry, dict) or set(entry) != _STATE_KEYS:
+        raise ValueError("each [[state]] has exactly in = {...} and out = {...}")
+    bits = []
+    for key, names in (("in", inputs), ("out", outputs)):
+        table = entry[key]
+        if not isinstance(table, dict) or set(table) != set(names) or any(v not in (0, 1) or isinstance(v, bool)
+                                                                          for v in table.values()):
+            raise ValueError(f"a state's {key} gives 0 or 1 for each of {', '.join(names)}")
+        bits.append("".join(str(table[n]) for n in names))
+    return bits[0], bits[1]
+
+
+def _state_rows(inputs: list[str], outputs: list[str], gates: list[Gate], states: object) -> list[Row]:
+    """Check the listed states of a circuit with a loop: the first holds with every input 0, and the
+    states reached by flipping one input at a time, from the first on, are exactly the listed ones."""
+    if not isinstance(states, list) or not 1 <= len(states) <= 2 ** MAX_INPUTS:
+        raise ValueError("a circuit with a loop lists its states as [[state]] entries")
+    listed = [_state(s, inputs, outputs) for s in states]
+    if len(set(listed)) != len(listed):
+        raise ValueError("a state is listed twice")
+    index = {key: i for i, key in enumerate(listed)}
+    ins0, outs0 = listed[0]
+    if set(ins0) != {"0"}:
+        raise ValueError("the first state has every input 0")
+
+    def bits(names: list[str], values: dict[str, int]) -> str:
+        return "".join(str(values[n]) for n in names)
+
+    start = {n: 0 for n in inputs} | {g.id: 0 for g in gates} | dict(zip(outputs, map(int, outs0)))
+    start = _settle(gates, start)
+    if bits(outputs, start) != outs0:
+        raise ValueError("the first state does not hold: " + row_words(inputs, outputs, ins0, bits(outputs, start)))
+    seen, came = {0: start}, {i: [] for i in range(len(listed))}
+    queue = [0]
+    while queue:
+        i = queue.pop(0)
+        for name in inputs:
+            values = _settle(gates, {**seen[i], name: 1 - seen[i][name]})
+            key = (bits(inputs, values), bits(outputs, values))
+            if key not in index:
+                raise ValueError(f"flipping {name} from state {i} reaches a state not listed: "
+                                 + row_words(inputs, outputs, *key))
+            j = index[key]
+            if j in seen and seen[j] != values:
+                raise ValueError(f"state {j} is reached with different values inside the circuit")
+            if i not in came[j]:
+                came[j].append(i)
+            if j not in seen:
+                seen[j] = values
+                queue.append(j)
+    lost = [i for i in range(len(listed)) if i not in seen]
+    if lost:
+        raise ValueError(f"state {lost[0]} is listed but cannot be reached from the first")
+    nets = [*inputs, *(g.id for g in gates)]
+    return [Row(ins, outs, {n: seen[i][n] for n in nets}, sorted(came[i])) for i, (ins, outs) in enumerate(listed)]
+
+
+def parse_circuit(data: Mapping) -> Circuit:
+    """A netlist read from TOML, checked, with every row a reader can reach evaluated and stored."""
+    if set(data) - _TOP_KEYS:
+        raise ValueError(f"unknown netlist key {sorted(set(data) - _TOP_KEYS)[0]!r}")
+    inputs = _names(data.get("inputs"), "inputs", MAX_INPUTS)
+    outputs = _names(data.get("outputs"), "outputs", MAX_INPUTS)
+    raw = data.get("gate")
+    if not isinstance(raw, list) or not 1 <= len(raw) <= MAX_GATES:
+        raise ValueError(f"a circuit has 1 to {MAX_GATES} [[gate]] entries")
+    def plain(name: object) -> None:
+        if not isinstance(name, str) or not NAME.match(name) or keyword.iskeyword(name):
+            raise ValueError(f"not a plain net name: {name!r}")
+
+    gates: list[Gate] = []
+    nets = list(inputs)
+    for name in [*inputs, *outputs]:
+        plain(name)
+    for entry in raw:
+        if not isinstance(entry, dict) or set(entry) - _GATE_KEYS or not {"id", "type", "in"} <= set(entry):
+            raise ValueError("each [[gate]] has id, type and in, and may have col")
+        if entry["type"] not in GATE_BASE:
+            raise ValueError(f"unknown gate type {entry['type']!r}: use one of {', '.join(GATE_BASE)}")
+        col = entry.get("col")
+        if col is not None and (not isinstance(col, int) or isinstance(col, bool) or not 0 <= col < MAX_GATES):
+            raise ValueError(f"col of gate {entry['id']!r} must be a whole number from 0 to {MAX_GATES - 1}")
+        ins = _names(entry["in"], f"the inputs of gate {entry['id']!r}", MAX_GATE_INPUTS)
+        for name in [entry["id"], *ins]:
+            plain(name)
+        nets.append(entry["id"])
+        gates.append(Gate(entry["id"], entry["type"], ins, col))
+    if len(set(nets)) != len(nets):
+        raise ValueError("every input and gate id must be a different name")
+    for g in gates:
+        for n in g.ins:
+            if n not in nets:
+                raise ValueError(f"net {n!r} into gate {g.id!r} is driven by nothing")
+    for o in outputs:
+        if o not in nets[len(inputs):]:
+            raise ValueError(f"output {o!r} is not driven by a gate")
+    used = {n for g in gates for n in g.ins} | set(outputs)
+    for n in nets:
+        if n not in used:
+            raise ValueError(f"net {n!r} goes nowhere")
+    loop = _loop(gates)
+    if loop and "state" not in data:
+        raise ValueError(f"combinational loop through {', '.join(loop)}: "
+                         "a circuit with a loop lists its [[state]] entries")
+    if not loop and "state" in data:
+        raise ValueError("[[state]] entries are only for a circuit with a loop")
+    if loop and "expect" in data:
+        raise ValueError("expect is for a circuit without a loop; its [[state]] entries already say what to expect")
+    cols = _columns(gates)
+    if loop:
+        return Circuit(inputs, outputs, gates, cols, _state_rows(inputs, outputs, gates, data["state"]), True)
+    order: list[Gate] = []
+    while len(order) < len(gates):
+        order += [g for g in gates if g not in order and all(n in inputs or n in {h.id for h in order} for n in g.ins)]
+
+    def evaluate(env: Mapping[str, int]) -> dict[str, int]:
+        values = dict(env)
+        for g in order:
+            values[g.id] = g.func(**values)
+        return {n: values[n] for n in nets}
+
+    expect = data.get("expect", {})
+    if not isinstance(expect, dict) or not all(isinstance(v, str) for v in expect.values()):
+        raise ValueError("expect maps an output to its column of bits, row 0 first")
+    table = truth_rows(inputs, {o: (lambda o: lambda **env: evaluate(env)[o])(o) for o in outputs}, expect)
+    rows = [Row(ins, outs, evaluate({n: int(b) for n, b in zip(inputs, ins)}), None) for ins, outs in table]
+    return Circuit(inputs, outputs, gates, cols, rows, False)
+
+
+def circuit_from_toml(text: str) -> Circuit:
+    import tomllib
+
+    return parse_circuit(tomllib.loads(text))
+
+
+# Layout, in SVG units: pin pitch, gap between stacked gates, wire track pitch, room before a column,
+# lane pitch and distance from the gates, width of a character, room kept around gates and wires.
+_PITCH, _GAP, _TRACK, _TAIL, _LANE, _LANE_GAP, _CH, _MARGIN, _NEAR = 24, 24, 12, 14, 14, 20, 9, 8, 8
+_SHAPE = (20, 10, 6, 40, 5)  # flat part of an AND, bulge of an OR, XOR gap, NOT length, bubble radius
+
+
+class Layout:
+    """Where everything goes. ``wires`` maps a net to its horizontal (y, x1, x2) and vertical
+    (x, y1, y2) segments, merged; ``dots`` to the points where it branches."""
+    def __init__(self) -> None:
+        self.width = self.height = 0.0
+        self.shapes: list[str] = []
+        self.boxes: dict[str, tuple[float, float, float, float]] = {}
+        self.pins: dict[tuple[str, int], tuple[float, float]] = {}
+        self.outs: dict[str, tuple[float, float]] = {}
+        self.wires: dict[str, tuple[list[tuple[float, float, float]], list[tuple[float, float, float]]]] = {}
+        self.dots: dict[str, list[tuple[float, float]]] = {}
+        self.texts: list[tuple[str, float, float, str, str]] = []
+        self.slots: dict[str, tuple[float, float, str]] = {}
+
+
+def _merge(segments: list[tuple[float, float, float]]) -> list[tuple[float, float, float]]:
+    """Collinear pieces of one net that touch or overlap become one segment."""
+    out: list[tuple[float, float, float]] = []
+    for at, a, b in sorted((at, min(a, b), max(a, b)) for at, a, b in segments if a != b):
+        if out and out[-1][0] == at and a <= out[-1][2]:
+            out[-1] = (at, out[-1][1], max(b, out[-1][2]))
+        else:
+            out.append((at, a, b))
+    return out
+
+
+def _branch_points(hs: list[tuple[float, float, float]],
+                   vs: list[tuple[float, float, float]]) -> list[tuple[float, float]]:
+    """Points where three or more wire ends meet (a wire passing through counts twice)."""
+    points = {(x1, y) for y, x1, _ in hs} | {(x2, y) for y, _, x2 in hs}
+    points |= {(x, y1) for x, y1, _ in vs} | {(x, y2) for x, _, y2 in vs}
+    points |= {(x, y) for y, x1, x2 in hs for x, y1, y2 in vs if x1 <= x <= x2 and y1 <= y <= y2}
+
+    def degree(px: float, py: float) -> int:
+        d = 0
+        for at, a, b, x, y in [(y, x1, x2, px, py) for y, x1, x2 in hs] + [(x, y1, y2, py, px) for x, y1, y2 in vs]:
+            if at == y and a <= x <= b:
+                d += 1 if x in (a, b) else 2
+        return d
+
+    return sorted(p for p in points if degree(*p) >= 3)
+
+
+def circuit_layout(c: Circuit) -> Layout:
+    """Gates in columns, left to right; wires as horizontal and vertical lines.
+
+    A net leaves its source (an input at the left edge, or a gate's output) and reaches each pin
+    through a vertical track in the channel before the pin's column. When the pin is further right,
+    the net crosses the columns between on a free horizontal line; when no line is free, or the pin
+    is not to the right (a loop), it runs in a lane above or below every gate.
+    """
+    ncol = max(c.cols.values()) + 1
+    columns = [[g for g in c.gates if c.cols[g.id] == k] for k in range(ncol)]
+    by_id = {g.id: g for g in c.gates}
+    # Every span is a multiple of the pitch, so pins and outputs sit on a grid of half a pitch: two
+    # heights are either equal or far enough apart to tell two wires apart.
+    span = {g.id: _PITCH * max(2, len(g.ins) + 1) for g in c.gates}
+    stacks = [sum(span[g.id] for g in col) + _GAP * (len(col) - 1) for col in columns]
+    area = max(stacks)
+    top: dict[str, float] = {}
+    for k, col in enumerate(columns):
+        y = (area - stacks[k]) / 2
+        for g in col:
+            top[g.id] = y
+            y += span[g.id] + _GAP
+
+    def pin_y(g: Gate, i: int) -> float:
+        n = len(g.ins)
+        return top[g.id] + span[g.id] / 2 if n == 1 else top[g.id] + span[g.id] * (i + 1) / (n + 1)
+
+    order = [*c.inputs, *by_id]
+    sinks: dict[str, list[tuple[int, float, tuple]]] = {n: [] for n in order}
+    for g in c.gates:
+        for i, n in enumerate(g.ins):
+            sinks[n].append((c.cols[g.id], pin_y(g, i), ("pin", g.id, i)))
+    for o in c.outputs:
+        sinks[o].append((ncol, -1.0, ("right",)))
+    src_col = {n: -1 for n in c.inputs} | {g.id: c.cols[g.id] for g in c.gates}
+    src_y = {g.id: top[g.id] + span[g.id] / 2 for g in c.gates}
+    for n in c.inputs:
+        first = next((y for col, y, _ in sinks[n] if col == 0), None)
+        if first is not None:
+            src_y[n] = first
+    stubs: dict[int, list[tuple[float, str]]] = {k: [] for k in range(ncol + 1)}
+    taps: dict[int, list[tuple[float, str]]] = {k: [] for k in range(ncol + 1)}
+    for g in c.gates:
+        stubs[c.cols[g.id] + 1].append((src_y[g.id], g.id))
+        taps[c.cols[g.id]] += [(pin_y(g, i), n) for i, n in enumerate(g.ins)]
+    stubs[0] += [(src_y[n], n) for n in c.inputs if n in src_y]
+    feeds: list[tuple[float, int, int, str]] = []
+
+    def free(y: float, a: int, b: int, net: str) -> bool:
+        """Can ``net`` run level at y from channel a to channel b without touching anything?"""
+        for k in range(max(a, 0), min(b, ncol)):
+            if any(top[g.id] - _MARGIN < y < top[g.id] + span[g.id] + _MARGIN for g in columns[k]):
+                return False
+        for ch in range(a, b + 1):
+            if any(n != net and sy - 20 < y < sy + _NEAR for sy, n in stubs[ch]):
+                return False
+            if any(n != net and abs(ty - y) < _NEAR for ty, n in taps[ch]):
+                return False
+        return not any(n != net and fa <= b and a <= fb and abs(fy - y) < _NEAR for fy, fa, fb, n in feeds)
+
+    lanes = {"top": 0, "bottom": 0}
+
+    def lane(ys: list[float]) -> float:
+        band = "top" if sum(ys) / len(ys) < area / 2 else "bottom"
+        i = lanes[band]
+        lanes[band] += 1
+        return -(_LANE_GAP + i * _LANE) if band == "top" else area + _LANE_GAP + i * _LANE
+
+    tracks: dict[int, dict[str, set[float]]] = {k: {} for k in range(ncol + 1)}
+    entry: dict[tuple[int, str], float] = {}
+    pieces: list[tuple[str, float, tuple, tuple]] = []
+    lefts: dict[int, list[tuple[float, str]]] = {k: [] for k in range(ncol + 1)}
+    rights: dict[int, list[tuple[float, str]]] = {k: [] for k in range(ncol + 1)}
+    out_y: dict[str, float] = {}
+
+    def track(ch: int, net: str, ys: set[float], enter: float) -> None:
+        tracks[ch].setdefault(net, set()).update(ys)
+        entry.setdefault((ch, net), enter)
+
+    def tap(net: str, ch: int, y: float, target: tuple) -> None:
+        pieces.append((net, y, ("track", ch), target))
+        rights[ch].append((y, net))
+
+    for net in order:
+        cs, todo = src_col[net], list(sinks[net])
+        if net not in src_y:
+            col, y, target = todo[0]
+            if free(y, 0, col, net):
+                src_y[net] = y
+                feeds.append((y, 0, col, net))
+                pieces.append((net, y, ("src",), target))
+                todo = todo[1:]
+            else:
+                src_y[net] = ly = lane([y for _, y, _ in todo])
+                for col, y, target in todo:
+                    track(col, net, {ly, y}, ly)
+                    pieces.append((net, ly, ("src",), ("track", col)))
+                    tap(net, col, y, target)
+                continue
+        sy = src_y[net]
+        here: set[float] = set()
+        band = []
+        for col, y, target in todo:
+            if target[0] == "right":
+                if col == cs + 1 or free(sy, cs + 1, col, net):
+                    if col != cs + 1:
+                        feeds.append((sy, cs + 1, col, net))
+                    pieces.append((net, sy, ("src",), target))
+                    out_y[net] = sy
+                else:
+                    band.append((col, y, target))
+            elif col == cs + 1 and y == sy:
+                pieces.append((net, sy, ("src",), target))
+            elif col == cs + 1:
+                here |= {sy, y}
+                tap(net, cs + 1, y, target)
+            elif col > cs + 1 and free(y, cs + 1, col, net):
+                feeds.append((y, cs + 1, col, net))
+                if y != sy:
+                    here |= {sy, y}
+                pieces.append((net, y, ("track", cs + 1) if y != sy else ("src",), target))
+            elif col > cs + 1 and free(sy, cs + 1, col, net):
+                feeds.append((sy, cs + 1, col, net))
+                pieces.append((net, sy, ("src",), ("track", col)))
+                track(col, net, {sy, y}, sy)
+                tap(net, col, y, target)
+            else:
+                band.append((col, y, target))
+        if band:
+            ly = lane([sy, *(y for _, y, t in band if t[0] != "right")])
+            here |= {sy, ly}
+            for col, y, target in band:
+                if target[0] == "right":
+                    pieces.append((net, ly, ("track", cs + 1), target))
+                    out_y[net] = ly
+                else:
+                    pieces.append((net, ly, ("track", cs + 1), ("track", col)))
+                    track(col, net, {ly, y}, ly)
+                    tap(net, col, y, target)
+        if here:
+            track(cs + 1, net, here, sy)
+            pieces.append((net, sy, ("src",), ("track", cs + 1)))
+            lefts[cs + 1].append((sy, net))
+
+    # Order the tracks of each channel: a wire ending at its track from the left must not run into
+    # another net's wire leaving its track to the right at the same height.
+    rank = {n: i for i, n in enumerate(order)}
+    placed: dict[int, list[str]] = {}
+    for ch, nets in tracks.items():
+        waiting = sorted(nets, key=lambda n: (entry[(ch, n)], rank[n]))
+        after = {n: {a for yl, a in lefts[ch] for yr, b in rights[ch]
+                     if b == n and a != n and a in nets and abs(yl - yr) < _NEAR} for n in nets}
+        placed[ch] = []
+        while waiting:
+            nxt = next((n for n in waiting if after[n] <= set(placed[ch])), None)
+            if nxt is None:
+                raise ValueError("this circuit cannot be drawn without wires running into each other: "
+                                 "change the order of the gates or give col hints")
+            placed[ch].append(nxt)
+            waiting.remove(nxt)
+
+    lay = Layout()
+    dy = 26 + (_LANE_GAP + (lanes["top"] - 1) * _LANE if lanes["top"] else 0)
+    x_in = 8 + _CH * max(len(n) for n in c.inputs) + 6
+    probe = {g.id: _gate_shape(g.kind, len(g.ins), 0, 0, span[g.id], *_SHAPE)[2][0] for g in c.gates}
+    track_x: dict[tuple[int, str], float] = {}
+    left, backs = x_in, []
+    for ch in range(ncol + 1):
+        lead = 22 if ch == 0 else max([16] + [_CH * len(g.id) + 21 for g in columns[ch - 1] if g.id not in c.outputs])
+        start = left + lead
+        for i, n in enumerate(placed[ch]):
+            track_x[(ch, n)] = start + i * _TRACK
+        right = start + max(len(placed[ch]) - 1, 0) * _TRACK + (_TAIL if ch < ncol else 24)
+        if ch < ncol:
+            backs.append(right)
+            left = right + max(probe[g.id] for g in columns[ch])
+    x_right = right
+    for k, col in enumerate(columns):
+        for g in col:
+            shape, pins, out = _gate_shape(g.kind, len(g.ins), backs[k], top[g.id] + dy, span[g.id], *_SHAPE)
+            lay.shapes.append(f'<g class="kd-g" data-gate="{g.id}">{"".join(shape)}</g>')
+            lay.boxes[g.id] = (backs[k], top[g.id] + dy, out[0], top[g.id] + span[g.id] + dy)
+            lay.outs[g.id] = out
+            for i, p in enumerate(pins):
+                lay.pins[(g.id, i)] = p
+
+    def x_of(net: str, spec: tuple) -> float:
+        if spec[0] == "src":
+            return x_in if net in c.inputs else lay.outs[net][0]
+        if spec[0] == "track":
+            return track_x[(spec[1], net)]
+        if spec[0] == "pin":
+            return lay.pins[(spec[1], spec[2])][0]
+        return x_right
+
+    for net in order:
+        hs = [(y + dy, x_of(net, a), x_of(net, b)) for n, y, a, b in pieces if n == net]
+        vs = [(track_x[(ch, net)], min(ys) + dy, max(ys) + dy)
+              for ch in tracks for n, ys in tracks[ch].items() if n == net]
+        hs, vs = _merge(hs), _merge(vs)
+        lay.wires[net] = (hs, vs)
+        lay.dots[net] = _branch_points(hs, vs)
+    for n in c.inputs:
+        y = src_y[n] + dy
+        lay.texts.append(("kd-name", x_in - 6, y + 5, "end", n))
+        lay.slots[n] = (x_in + 10, y - 6, "middle")
+    for g in c.gates:
+        x, y = lay.outs[g.id]
+        if g.id in c.outputs:
+            y = out_y[g.id] + dy
+            lay.texts.append(("kd-name", x_right + 6, y + 5, "start", g.id))
+            lay.slots[g.id] = (x_right - 12, y - 6, "middle")
+        else:
+            lay.texts.append(("kd-net", x + 4, y - 6, "start", g.id))
+            lay.slots[g.id] = (x + 8 + _CH * len(g.id), y - 6, "start")
+    lay.width = x_right + 6 + _CH * max(len(o) for o in c.outputs) + 8
+    bottom = area + (_LANE_GAP + (lanes["bottom"] - 1) * _LANE if lanes["bottom"] else 0)
+    lay.height = bottom + dy + 14
+    return lay
+
+
+def circuit_svg(c: Circuit, ident: str, label: str) -> str:
+    """The circuit showing its first row. Every net's value slot carries ``data-kit-net``, and its
+    wire and branch dots ``data-kit-wire`` (with ``is-on`` while it carries 1), for the gates player."""
+    lay = circuit_layout(c)
+    first = c.rows[0].nets
+    parts = [_svg_open("circuit", ident, label, lay.width, lay.height), *lay.shapes]
+    for net, (hs, vs) in lay.wires.items():
+        on = " is-on" if first[net] else ""
+        d = "".join(f"M{_num(a)} {_num(y)}H{_num(b)}" for y, a, b in hs)
+        d += "".join(f"M{_num(x)} {_num(a)}V{_num(b)}" for x, a, b in vs)
+        parts.append(f'<path class="kd-wire{on}" data-kit-wire="{net}" d="{d}"/>')
+        parts += [f'<circle class="kd-dot{on}" data-kit-wire="{net}" cx="{_num(x)}" cy="{_num(y)}" r="3"/>'
+                  for x, y in lay.dots[net]]
+    parts += [_text(x, y, cls, body, anchor) for cls, x, y, anchor, body in lay.texts]
+    for net, (x, y, anchor) in lay.slots.items():
+        parts.append(f'<text class="kd-v" x="{_num(x)}" y="{_num(y)}" text-anchor="{anchor}" '
+                     f'data-kit-net="{net}">{first[net]}</text>')
+    parts.append("</svg>")
+    return "".join(parts) + "\n"
+
+
+def circuit_html(c: Circuit, ident: str, label: str) -> str:
+    """The truth table (or, with a loop, the table of states), each row with the player's hooks and
+    ``data-nets``, every net's value; a state's ``data-from`` names the rows one press away."""
+    head = "".join(f'<th scope="col" class="kd-in">{_esc(n)}</th>' for n in c.inputs)
+    head += "".join(f'<th scope="col" class="kd-out">{_esc(n)}</th>' for n in c.outputs)
+    body = []
+    for r, row in enumerate(c.rows):
+        came = "" if row.came_from is None else f' data-from="{" ".join(map(str, row.came_from))}"'
+        nets = " ".join(f"{n}={v}" for n, v in row.nets.items())
+        body.append(f'<tr data-row="{r}" data-in="{row.ins}" data-out="{row.outs}"{came} data-nets="{nets}" '
+                    f'data-say="{_esc(row_words(c.inputs, c.outputs, row.ins, row.outs))}">'
+                    + "".join(f"<td>{b}</td>" for b in row.ins + row.outs) + "</tr>")
+    kind = "kd-state-table" if c.looped else "kd-tt-table"
+    return (f'<table class="kd-table {kind}" id="{ident}-table"><caption>{_esc(label)}</caption>'
+            f"<thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table>\n")
 
 
 # --- bit rows ---------------------------------------------------------------------------------------
@@ -214,11 +872,13 @@ def bits_svg(value: int, width: int, signed: bool, ident: str, label: str) -> st
         parts.append(f'<g class="{cls}" id="{ident}-b{k}" data-bit="{k}" data-v="{bit}" data-w="{weight}">'
                      + _text(x + box / 2, 18, "kd-idx", f"bit {k}")
                      + f'<rect class="kd-bit-box" x="{x}" y="28" width="{box}" height="{box}" rx="6"/>'
-                     + _text(x + box / 2, 63, "kd-bit-v", bit)
+                     + f'<text class="kd-bit-v" x="{_num(x + box / 2)}" y="63" text-anchor="middle" '
+                     f'data-kit-v="{i}">{bit}</text>'
                      + _text(x + box / 2, 100, "kd-w", str(weight)) + "</g>")
     parts.append("</g>")
     line = f"unsigned {read['unsigned']}, signed {read['signed']}, hex {read['hex']}"
-    parts.append(_text(left, 136, "kd-read", line, anchor="start"))
+    parts.append(f'<text class="kd-read" x="{left}" y="136" text-anchor="start" data-kit-read="">'
+                 f"{_esc(line)}</text>")
     parts.append("</svg>")
     return "".join(parts) + "\n"
 
@@ -236,6 +896,24 @@ def bits_html(value: int, width: int, signed: bool, ident: str, label: str) -> s
             f'<p class="kd-read">unsigned {read["unsigned"]}, signed {read["signed"]}, hex {read["hex"]}</p>\n')
 
 
+MAX_STATE_BITS = 8
+
+
+def bit_states_html(width: int, ident: str, label: str) -> str:
+    """Every pattern of ``width`` bits, in counting order, read unsigned, signed and hex: the stored
+    states of the kit's bit register (``data-kit="bits"``). A row header holds the pattern; the
+    column headers are the words the register reads aloud. 4 bits take about 1 KB, 8 bits about 17 KB.
+    """
+    if not 1 <= width <= MAX_STATE_BITS:
+        raise ValueError(f"a table of every state takes a width of 1 to {MAX_STATE_BITS} bits")
+    head = "".join(f'<th scope="col">{name}</th>' for name in ("bits", "unsigned", "signed", "hex"))
+    body = []
+    for pattern in range(2 ** width):
+        read = bits_readout(format(pattern, f"0{width}b"))
+        body.append(f'<tr><th scope="row">{read["bits"]}</th><td>{read["unsigned"]}</td><td>{read["signed"]}</td>'
+                    f'<td>{read["hex"]}</td></tr>')
+    return (f'<table class="kd-table kd-states-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
+            f'<thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table>\n')
 # --- number wheels ----------------------------------------------------------------------------------
 
 # Radii of the signed, unsigned and bits rings, and whether labels run along the spokes (32 places
@@ -566,7 +1244,8 @@ def wave_svg(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock
         x0, x1 = left + k * slot, left + (k + 1) * slot
         readout = ";".join(f"{n}={v}" for n, v in zip(labels, values[k]))
         parts.append(f'<g class="kd-cycle" id="{ident}-c{k}" data-cycle="{k}" data-t0="{marks[k]}" '
-                     f'data-t1="{marks[k + 1]}" data-x0="{x0}" data-x1="{x1}" data-values="{_esc(readout)}">'
+                     f'data-t1="{marks[k + 1]}" data-x0="{x0}" data-x1="{x1}" '
+                     f'data-time="{_esc(_time_text(marks[k], vcd.timescale))}" data-values="{_esc(readout)}">'
                      f'<rect class="kd-slot" x="{x0}" y="{top}" width="{slot}" height="{bottom - top}"/></g>')
     for n, (sig, name) in enumerate(zip(sigs, labels)):
         y0 = top + row * n
@@ -606,7 +1285,8 @@ def wave_svg(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock
     parts.append(f'<path class="kd-tick" d="{ticks}"/>')
     for t in marks:
         parts.append(_text(x_at(t), bottom + 24, "kd-time", _time_text(t, vcd.timescale)))
-    parts.append(f'<path class="kd-cursor" id="{ident}-cursor" d="M{left} {top}V{bottom}"/>')
+    # Drawn at x = 0: the wave kit moves it to a point's data-x0 (hidden until then).
+    parts.append(f'<path class="kd-cursor" id="{ident}-cursor" d="M0 {top}V{bottom}"/>')
     parts.append("</svg>")
     return "".join(parts) + "\n"
 
@@ -620,6 +1300,194 @@ def wave_html(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, cloc
                    "</td>" + "".join(f"<td>{_esc(v)}</td>" for v in row) + "</tr>"
                    for k, row in enumerate(values))
     return (f'<table class="kd-table kd-wave-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
+            f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
+
+
+# --- state machines ---------------------------------------------------------------------------------
+
+MAX_STATES = 8
+PATTERN = re.compile(r"[01-]+\Z")
+
+
+class Fsm:
+    """A checked state machine: every state has exactly one way out for every input value."""
+
+    def __init__(self, kind: str, inputs: list[str], outputs: list[str], reset: str, sequence: list[str],
+                 states: list[tuple[str, str]], transitions: list[tuple[str, str, list[str], str]]):
+        self.kind, self.inputs, self.outputs, self.reset = kind, inputs, outputs, reset
+        self.sequence, self.states, self.transitions = sequence, states, transitions
+        self.moore_out = dict(states)
+
+    def take(self, state: str, bits: str) -> int:
+        """The index of the one transition out of ``state`` whose pattern matches ``bits``."""
+        hits = [j for j, (src, _, pats, _) in enumerate(self.transitions)
+                if src == state and any(all(p in ("-", b) for p, b in zip(pat, bits)) for pat in pats)]
+        if len(hits) != 1:
+            raise ValueError(f"state {state} on input {bits} has {len(hits)} transitions; it needs exactly one")
+        return hits[0]
+
+
+def _bitstr(value: object, width: int, what: str) -> str:
+    text = str(value)
+    if len(text) != width or set(text) - {"0", "1"}:
+        raise ValueError(f"{what} needs {width} bits of 0 and 1, got {text!r}")
+    return text
+
+
+def load_fsm(spec: Mapping) -> Fsm:
+    """Check a machine given as data (see knowledge-src/README.md) and return it.
+
+    The check is exhaustive: every state, for every input value, has exactly one transition.
+    """
+    kind = spec.get("kind")
+    if kind not in ("moore", "mealy"):
+        raise ValueError("kind is 'moore' or 'mealy'")
+    inputs, outputs = list(spec.get("inputs", [])), list(spec.get("outputs", []))
+    if not 1 <= len(inputs) <= MAX_INPUTS or not outputs:
+        raise ValueError(f"give 1 to {MAX_INPUTS} inputs and at least one output")
+    names = [s.get("name", "") for s in spec.get("states", [])]
+    for name in [*inputs, *outputs, *names]:
+        if not NAME.match(name):
+            raise ValueError(f"not a plain name: {name!r}")
+    if not 1 <= len(names) <= MAX_STATES or len(set(names)) != len(names):
+        raise ValueError(f"give 1 to {MAX_STATES} distinct states")
+    if len(set(inputs + outputs)) != len(inputs) + len(outputs):
+        raise ValueError("input and output names must differ")
+    moore = kind == "moore"
+    states = []
+    for s in spec["states"]:
+        if moore != ("out" in s):
+            raise ValueError(f"state {s['name']}: a Moore state has out, a Mealy state has none")
+        states.append((s["name"], _bitstr(s["out"], len(outputs), f"state {s['name']} out") if moore else ""))
+    transitions, seen = [], set()
+    for t in spec.get("transitions", []):
+        src, dst = t.get("from"), t.get("to")
+        if src not in names or dst not in names:
+            raise ValueError(f"transition {src}->{dst} names an unknown state")
+        if (src, dst) in seen:
+            raise ValueError(f"one transition per pair: put every pattern of {src}->{dst} in its 'on' list")
+        seen.add((src, dst))
+        pats = [t["on"]] if isinstance(t.get("on"), str) else list(t.get("on", []))
+        if not pats or any(len(p) != len(inputs) or not PATTERN.match(p) for p in pats):
+            raise ValueError(f"transition {src}->{dst}: each 'on' pattern has {len(inputs)} of 0, 1 or -")
+        if moore != ("out" not in t):
+            raise ValueError(f"transition {src}->{dst}: a Mealy transition has out, a Moore one has none")
+        out = "" if moore else _bitstr(t["out"], len(outputs), f"transition {src}->{dst} out")
+        transitions.append((src, dst, pats, out))
+    reset = spec.get("reset")
+    if reset not in names:
+        raise ValueError("reset names one of the states")
+    sequence = [_bitstr(v, len(inputs), "each sequence entry") for v in spec.get("sequence", [])]
+    if not sequence:
+        raise ValueError("give an input sequence, one entry per clock")
+    fsm = Fsm(kind, inputs, outputs, reset, sequence, states, transitions)
+    for name in names:
+        for index in range(2 ** len(inputs)):
+            fsm.take(name, format(index, f"0{len(inputs)}b"))
+    return fsm
+
+
+def _assign(names: Sequence[str], bits: str) -> str:
+    return ", ".join(f"{n}={b}" for n, b in zip(names, bits))
+
+
+def fsm_steps(fsm: Fsm) -> list[dict[str, object]]:
+    """One record per clock of the sequence: the state during the clock, its input and output, the
+    transition taken at the clock edge and the state after it. A Moore output comes from the state, a
+    Mealy output from the transition (the state and the input together)."""
+    state, steps = fsm.reset, []
+    for clock, bits in enumerate(fsm.sequence, start=1):
+        j = fsm.take(state, bits)
+        src, dst, _, mealy = fsm.transitions[j]
+        out = fsm.moore_out[state] if fsm.kind == "moore" else mealy
+        steps.append({"clock": clock, "state": state, "in": bits, "t": j, "out": out, "next": dst})
+        state = dst
+    return steps
+
+
+def _unit(dx: float, dy: float) -> tuple[float, float]:
+    length = (dx * dx + dy * dy) ** 0.5 or 1.0
+    return dx / length, dy / length
+
+
+def _head(tip: tuple[float, float], ux: float, uy: float) -> str:
+    """An arrowhead with its tip at ``tip`` pointing along (ux, uy)."""
+    bx, by = tip[0] - ux * 10, tip[1] - uy * 10
+    pts = [tip, (bx - uy * 5, by + ux * 5), (bx + uy * 5, by - ux * 5)]
+    return '<polygon class="kd-head" points="' + " ".join(f"{_num(x)},{_num(y)}" for x, y in pts) + '"/>'
+
+
+def fsm_svg(fsm: Fsm, ident: str, label: str) -> str:
+    r, margin = 28, 92
+    n = len(fsm.states)
+    radius = 0 if n == 1 else max(90.0, (r + 40) / math.sin(math.pi / n))
+    size = math.ceil(2 * (radius + margin))
+    cx = cy = size / 2
+    angle = {name: math.pi + 2 * math.pi * i / n for i, (name, _) in enumerate(fsm.states)}
+    pos = {name: (cx + radius * math.cos(a), cy + radius * math.sin(a)) for name, a in angle.items()}
+    pairs = {(src, dst) for src, dst, _, _ in fsm.transitions}
+    parts = [_svg_open("fsm", ident, label, size, size)]
+    for j, (src, dst, pats, out) in enumerate(fsm.transitions):
+        text = ",".join(pats) + (f"/{out}" if fsm.kind == "mealy" else "")
+        (px, py), (qx, qy) = pos[src], pos[dst]
+        if src == dst:
+            ux, uy = _unit(px - cx, py - cy) if n > 1 else (0.0, -1.0)
+            a = math.atan2(uy, ux)
+            s = (px + r * math.cos(a - 0.5), py + r * math.sin(a - 0.5))
+            e = (px + r * math.cos(a + 0.5), py + r * math.sin(a + 0.5))
+            c1 = (px + 2.9 * r * math.cos(a - 0.6), py + 2.9 * r * math.sin(a - 0.6))
+            c2 = (px + 2.9 * r * math.cos(a + 0.6), py + 2.9 * r * math.sin(a + 0.6))
+            d = (f"M{_num(s[0])} {_num(s[1])}C{_num(c1[0])} {_num(c1[1])} {_num(c2[0])} {_num(c2[1])} "
+                 f"{_num(e[0])} {_num(e[1])}")
+            hx, hy = _unit(e[0] - c2[0], e[1] - c2[1])
+            lx, ly = px + ux * (2.4 * r + 12), py + uy * (2.4 * r + 12) + 5
+        else:
+            dx, dy = _unit(qx - px, qy - py)
+            nx, ny = dy, -dx  # to the left of travel
+            bend = 26 if (dst, src) in pairs else 0
+            mx, my = (px + qx) / 2 + nx * bend * 2, (py + qy) / 2 + ny * bend * 2
+            sx, sy = _unit(mx - px, my - py)
+            ex, ey = _unit(mx - qx, my - qy)
+            s, e = (px + sx * r, py + sy * r), (qx + ex * r, qy + ey * r)
+            # The condition sits on its own arrow (the text's halo masks the line): at the middle of a
+            # curve, a third of the way along a straight arrow, so arrows crossing at the centre
+            # keep their labels apart.
+            if bend:
+                d = f"M{_num(s[0])} {_num(s[1])}Q{_num(mx)} {_num(my)} {_num(e[0])} {_num(e[1])}"
+                lx, ly = (s[0] + e[0]) / 4 + mx / 2, (s[1] + e[1]) / 4 + my / 2 + 5
+            else:
+                d = f"M{_num(s[0])} {_num(s[1])}L{_num(e[0])} {_num(e[1])}"
+                lx, ly = s[0] + (e[0] - s[0]) * 0.3, s[1] + (e[1] - s[1]) * 0.3 + 5
+            hx, hy = -ex, -ey
+        parts.append(f'<g class="kd-arc" id="{ident}-t{j}" data-t="{j}" data-from="{src}" data-to="{dst}">'
+                     f'<path class="kd-edge" d="{d}"/>{_head(e, hx, hy)}{_text(lx, ly, "kd-cond", text)}</g>')
+    rx, ry = pos[fsm.reset]
+    ra = angle[fsm.reset] - 1.2 if n > 1 else math.pi
+    tip = (rx + r * math.cos(ra), ry + r * math.sin(ra))
+    tail = (rx + (r + 30) * math.cos(ra), ry + (r + 30) * math.sin(ra))
+    parts.append(f'<g class="kd-init"><path class="kd-edge" d="M{_num(tail[0])} {_num(tail[1])}'
+                 f'L{_num(tip[0])} {_num(tip[1])}"/>{_head(tip, -math.cos(ra), -math.sin(ra))}</g>')
+    for name, out in fsm.states:
+        x, y = pos[name]
+        body = (_text(x, y - 2, "kd-sname", name) + _text(x, y + 16, "kd-sout", out) if out
+                else _text(x, y + 5, "kd-sname", name))
+        parts.append(f'<g class="kd-state" id="{ident}-s-{name}" data-state="{name}">'
+                     f'<circle class="kd-node" cx="{_num(x)}" cy="{_num(y)}" r="{r}"/>{body}</g>')
+    parts.append("</svg>")
+    return "".join(parts) + "\n"
+
+
+def fsm_html(fsm: Fsm, ident: str, label: str) -> str:
+    head = '<th scope="col">Clock</th><th scope="col">State</th>' + "".join(
+        f'<th scope="col">{n}</th>' for n in [*fsm.inputs, *fsm.outputs]) + '<th scope="col">Next state</th>'
+    body = ""
+    for k, s in enumerate(fsm_steps(fsm)):
+        cells = "".join(f"<td>{b}</td>" for b in str(s["in"]) + str(s["out"]))
+        body += (f'<tr data-step="{k}" data-clock="{s["clock"]}" data-state="{s["state"]}" data-t="{s["t"]}" '
+                 f'data-in="{_assign(fsm.inputs, str(s["in"]))}" data-out="{_assign(fsm.outputs, str(s["out"]))}" '
+                 f'data-next="{s["next"]}"><th scope="row">{s["clock"]}</th><td>{s["state"]}</td>{cells}'
+                 f'<td>{s["next"]}</td></tr>')
+    return (f'<table class="kd-table kd-fsm-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
 
 
@@ -654,11 +1522,25 @@ def parser() -> argparse.ArgumentParser:
     tt.add_argument("--out", action="append", required=True, help="NAME=EXPRESSION, for example 'y=a & ~b'")
     tt.add_argument("--expect", action="append", default=[], help="NAME=BITS: the column you expect, row 0 first")
     common(tt)
+    gate = sub.add_parser("gate", help="a gate symbol (svg) or its truth table (html), for the kit's gates player")
+    gate.add_argument("--type", dest="kind", required=True, choices=sorted(GATE_BASE))
+    gate.add_argument("--in", dest="inputs", required=True, help="inputs, comma separated, first is the top bit")
+    gate.add_argument("--out", dest="out_name", default="y", help="the output's name (default y)")
+    gate.add_argument("--expect", action="append", default=[], help="NAME=BITS: the column you expect, row 0 first")
+    common(gate)
+    circuit = sub.add_parser("circuit", help="a small circuit of gates (svg) or its table of rows (html)")
+    circuit.add_argument("--netlist", required=True, help="a TOML netlist; see knowledge-src/README.md")
+    common(circuit)
     bits = sub.add_parser("bits", help="a row of bits with weights, read unsigned, signed and hex")
     bits.add_argument("--value", type=_int, required=True, help="decimal, 0b or 0x; negative for two's complement")
     bits.add_argument("--width", type=int, required=True)
     bits.add_argument("--signed", action="store_true", help="label the top bit with its negative weight")
     common(bits)
+    states = sub.add_parser("bit-states", help="a table of every pattern of WIDTH bits (HTML only), for the kit")
+    states.add_argument("--width", type=int, required=True, help=f"1 to {MAX_STATE_BITS}")
+    states.add_argument("--id", required=True, help="id of the table is ID-table")
+    states.add_argument("--label", required=True, help="the table's caption")
+    states.add_argument("-o", "--output", help="write here instead of stdout")
     wheel = sub.add_parser("wheel", help="every pattern of WIDTH bits round a circle, unsigned and signed")
     wheel.add_argument("--width", type=int, required=True, help="3, 4 or 5 bits")
     wheel.add_argument("--highlight", default="", help="values to mark, comma separated (decimal, 0b or 0x)")
@@ -673,6 +1555,10 @@ def parser() -> argparse.ArgumentParser:
     wave.add_argument("--to", dest="stop", type=int, help="last time drawn (VCD units)")
     wave.add_argument("--radix", choices=("hex", "dec", "bin"), default="hex")
     common(wave)
+    fsm = sub.add_parser("fsm", help="a state machine diagram and its run over an input sequence")
+    fsm.add_argument("--spec", required=True, help="TOML file: kind, inputs, outputs, states, transitions, "
+                     "reset, sequence (knowledge-src/README.md)")
+    common(fsm)
     folder = sub.add_parser("folder", help="regenerate every [[picture]] in FOLDER/run.toml")
     folder.add_argument("folder")
     folder.add_argument("--check", action="store_true", help="write nothing; exit 1 if a picture differs")
@@ -686,6 +1572,18 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
         rows = truth_rows(inputs, outputs, _pairs(args.expect, "--expect"))
         draw = truth_table_svg if args.format == "svg" else truth_table_html
         return draw(inputs, list(outputs), rows, args.id, args.label)
+    if args.command == "gate":
+        inputs = [s.strip() for s in args.inputs.split(",") if s.strip()]
+        rows = truth_rows(inputs, {args.out_name: gate_expression(args.kind, inputs)},
+                          _pairs(args.expect, "--expect"))  # checked for the svg too
+        if args.format == "svg":
+            return gate_svg(args.kind, inputs, args.out_name, args.id, args.label)
+        return truth_table_html(inputs, [args.out_name], rows, args.id, args.label)
+    if args.command == "bit-states":
+        return bit_states_html(args.width, args.id, args.label)
+    if args.command == "circuit":
+        c = circuit_from_toml((base / args.netlist).read_text(encoding="utf-8"))
+        return (circuit_svg if args.format == "svg" else circuit_html)(c, args.id, args.label)
     if args.command == "bits":
         draw = bits_svg if args.format == "svg" else bits_html
         return draw(args.value, args.width, args.signed, args.id, args.label)
@@ -693,6 +1591,12 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
         highlight = [_int(v.strip()) for v in args.highlight.split(",") if v.strip()]
         wh = Wheel(args.width, highlight, args.start, args.add)
         return (wheel_svg if args.format == "svg" else wheel_html)(wh, args.id, args.label)
+    if args.command == "fsm":
+        import tomllib
+
+        machine = load_fsm(tomllib.loads((base / args.spec).read_text(encoding="utf-8")))
+        draw = fsm_svg if args.format == "svg" else fsm_html
+        return draw(machine, args.id, args.label)
     vcd = parse_vcd((base / args.vcd).read_text(encoding="utf-8"))
     names = [s.strip() for s in args.signals.split(",") if s.strip()]
     draw = wave_svg if args.format == "svg" else wave_html

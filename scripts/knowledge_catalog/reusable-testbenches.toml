@@ -1,0 +1,14 @@
+title = "Reusable testbenches (UVM)"
+level = "E"
+start_with = "checking-a-chip"
+
+lessons = [
+  {id = "uvm-01", title = "Why a methodology: the layered testbench"},
+  {id = "uvm-02", title = "Sequences, sequencer and driver"},
+  {id = "uvm-03", title = "Monitors, analysis ports and scoreboards"},
+  {id = "uvm-04", title = "Phases and objections"},
+  {id = "uvm-05", title = "Factory and configuration database"},
+  {id = "uvm-06", title = "Register models"},
+  {id = "uvm-07", title = "Verification IP"},
+  {id = "uvm-08", title = "Reading a UVM log"},
+]

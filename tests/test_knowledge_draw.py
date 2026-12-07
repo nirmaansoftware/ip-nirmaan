@@ -1,4 +1,4 @@
-"""Knowledge drawing and run-record tools (council 2026-12-07, C10 and C17; Wave 0 item W0-5).
+"""Knowledge drawing and run-record tools (council/records/2026-12-07-knowledge-courses.md: C10, C17, Wave 0 item W0-5).
 
 ``scripts/knowledge_draw.py`` draws truth tables, bit rows and waveforms at build time;
 ``scripts/knowledge_record.py`` runs a lesson's example for real and records it. These tests check
@@ -144,7 +144,7 @@ def test_truth_table_svg_and_table_hold_every_row():
     groups = [g for g in root.iter(f"{SVG}g") if "kd-tt-row" in (g.get("class") or "")]
     assert [(g.get("data-in"), g.get("data-out")) for g in groups] == rows
     table = kd.truth_table_html(["a", "b"], ["sum", "carry"], rows, "ha-tt", "Half adder truth table")
-    cells = re.findall(r"<tr data-row=\"\d\">(.*?)</tr>", table)
+    cells = re.findall(r"<tr data-row=\"\d\"[^>]*>(.*?)</tr>", table)
     assert ["".join(re.findall(r"<td>(.)</td>", c)) for c in cells] == ["0000", "0110", "1010", "1101"]
 
 
