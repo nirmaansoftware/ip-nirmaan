@@ -23,16 +23,13 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/knowledge/explainer.css">
 <style>
-/* Layout only, no motion: the waveform scrolls sideways on narrow screens, and Y waits for the predict question until the cursor first moves (screens only; with scripts off nothing waits). */
+/* Layout only, no motion: the waveform scrolls sideways on narrow screens. */
 @layer pages {
   .kwave .kscroll { overflow-x: auto; }
   .kwave svg { display: block; width: 100%; min-width: 30rem; max-width: 40rem; height: auto; }
   .kwave .kd-table { margin-top: var(--s2); }
   .kwave .kd-table caption { font-size: var(--fs-small); }
   .kwave .kd-table :is(th, td) { text-align: center; }
-  @media screen {
-    .kwave:has([data-kit-back]:disabled):not([data-kit-step]) :is([data-signal="Y"], .kd-wave-table :is(th, td):nth-child(5)) { visibility: hidden; }
-  }
 }
 </style>
   <script>
@@ -174,9 +171,9 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>One clock cycle, from a recorded run</h2>
-<p>Flip-flop A feeds some logic, and the logic's output Y feeds flip-flop B. Both flip-flops get the same clock, CLK. The rows show CLK, A's output, Y and B's output.</p>
-<figure class="kwave" data-kit="wave" data-kit-say="At {t}: {v}.">
-<div class="kscroll">
+<p>Flip-flop A feeds some logic, and the logic's output Y feeds flip-flop B. Both flip-flops get the same clock, CLK, which rises at 10 ns. A's output changes 1 ns after a rising edge, and the logic takes 4 ns to respond. The rows show CLK, A's output, Y and B's output.</p>
+<figure class="kwave" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
+<div class="kscroll" data-kit-answer>
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="clk-wave" viewBox="0 0 572 220" role="img" aria-label="Waveform of the recorded run from 8 ns to 25 ns: CLK, a 10 ns clock rising at 10 ns and 20 ns; A, flip-flop A&#x27;s output; Y, the output of the logic between the flip-flops; B, flip-flop B&#x27;s output. The table below lists every value."><g class="kd-cycle" id="clk-wave-c0" data-cycle="0" data-t0="8" data-t1="10" data-x0="96" data-x1="160" data-time="8 ns" data-values="CLK=0;A=0;Y=1;B=1"><rect class="kd-slot" x="96" y="8" width="64" height="176"/></g><g class="kd-cycle" id="clk-wave-c1" data-cycle="1" data-t0="10" data-t1="11" data-x0="160" data-x1="224" data-time="10 ns" data-values="CLK=1;A=0;Y=1;B=1"><rect class="kd-slot" x="160" y="8" width="64" height="176"/></g><g class="kd-cycle" id="clk-wave-c2" data-cycle="2" data-t0="11" data-t1="15" data-x0="224" data-x1="288" data-time="11 ns" data-values="CLK=1;A=1;Y=1;B=1"><rect class="kd-slot" x="224" y="8" width="64" height="176"/></g><g class="kd-cycle" id="clk-wave-c3" data-cycle="3" data-t0="15" data-t1="16" data-x0="288" data-x1="352" data-time="15 ns" data-values="CLK=1;A=1;Y=0;B=1"><rect class="kd-slot" x="288" y="8" width="64" height="176"/></g><g class="kd-cycle" id="clk-wave-c4" data-cycle="4" data-t0="16" data-t1="20" data-x0="352" data-x1="416" data-time="16 ns" data-values="CLK=0;A=1;Y=0;B=1"><rect class="kd-slot" x="352" y="8" width="64" height="176"/></g><g class="kd-cycle" id="clk-wave-c5" data-cycle="5" data-t0="20" data-t1="21" data-x0="416" data-x1="480" data-time="20 ns" data-values="CLK=1;A=1;Y=0;B=1"><rect class="kd-slot" x="416" y="8" width="64" height="176"/></g><g class="kd-cycle" id="clk-wave-c6" data-cycle="6" data-t0="21" data-t1="25" data-x0="480" data-x1="544" data-time="21 ns" data-values="CLK=1;A=1;Y=0;B=0"><rect class="kd-slot" x="480" y="8" width="64" height="176"/></g><g class="kd-sig kd-sig-bit" data-signal="CLK"><text class="kd-name" x="84" y="35" text-anchor="end">CLK</text><path class="kd-line" d="M96 44H160"/><path class="kd-line" d="M160 16H352"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M352 44H416"/><path class="kd-line kd-edge" d="M352 16V44"/><path class="kd-line" d="M416 16H544"/><path class="kd-line kd-edge" d="M416 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="A"><text class="kd-name" x="84" y="79" text-anchor="end">A</text><path class="kd-line" d="M96 88H224"/><path class="kd-line" d="M224 60H544"/><path class="kd-line kd-edge" d="M224 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="Y"><text class="kd-name" x="84" y="123" text-anchor="end">Y</text><path class="kd-line" d="M96 104H288"/><path class="kd-line" d="M288 132H544"/><path class="kd-line kd-edge" d="M288 104V132"/></g><g class="kd-sig kd-sig-bit" data-signal="B"><text class="kd-name" x="84" y="167" text-anchor="end">B</text><path class="kd-line" d="M96 148H480"/><path class="kd-line" d="M480 176H544"/><path class="kd-line kd-edge" d="M480 148V176"/></g><path class="kd-tick" d="M96 184v6M160 184v6M224 184v6M288 184v6M352 184v6M416 184v6M480 184v6M544 184v6"/><text class="kd-time" x="96" y="208" text-anchor="middle">8 ns</text><text class="kd-time" x="160" y="208" text-anchor="middle">10 ns</text><text class="kd-time" x="224" y="208" text-anchor="middle">11 ns</text><text class="kd-time" x="288" y="208" text-anchor="middle">15 ns</text><text class="kd-time" x="352" y="208" text-anchor="middle">16 ns</text><text class="kd-time" x="416" y="208" text-anchor="middle">20 ns</text><text class="kd-time" x="480" y="208" text-anchor="middle">21 ns</text><text class="kd-time" x="544" y="208" text-anchor="middle">25 ns</text><path class="kd-cursor" id="clk-wave-cursor" d="M0 8V184"/></svg>
 </div>
 <div class="kit-ctl">
@@ -184,9 +181,11 @@
 <button type="button" data-kit-back>Previous</button>
 <button type="button" data-kit-next>Next</button>
 </div>
-<p data-kit-readout aria-live="polite">Predict: 3 ns after the rising edge at 10 ns, has Y, the logic output, reached its new value? Then press Next and move the cursor along.</p>
+<p data-kit-readout aria-live="polite">3 ns after the rising edge at 10 ns, has Y, the logic output, reached its new value? Predict, then press Next.</p>
 </div>
+<div data-kit-answer>
 <table class="kd-table kd-wave-table" id="clk-wave-table"><caption>The recorded run, one change at a time</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">CLK</th><th scope="col">A</th><th scope="col">Y</th><th scope="col">B</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>8 ns</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr data-cycle="1"><th scope="row">1</th><td>10 ns</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr data-cycle="2"><th scope="row">2</th><td>11 ns</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-cycle="3"><th scope="row">3</th><td>15 ns</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr data-cycle="4"><th scope="row">4</th><td>16 ns</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr data-cycle="5"><th scope="row">5</th><td>20 ns</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr data-cycle="6"><th scope="row">6</th><td>21 ns</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table>
+</div>
 </figure>
 <p class="cap">A recorded run of this lesson's own small example in a digital simulator. Time points are spaced evenly, not to scale: read the times under the ticks. The delays, 1 ns from a clock edge to a flip-flop's output and 4 ns through the logic, are a teaching model, not a real process. Simplified model: fixed delays and a perfect clock edge; real clocks also wobble from cycle to cycle.</p>
 </div>
