@@ -17,9 +17,10 @@ Drawings only. `run.toml` lists four pictures, each pasted into the page byte fo
 - `wheel.svg`: the central 4-bit number wheel (`wheel --width 4 --highlight 6`), every pattern with its
   unsigned and signed value and both wraps marked, 0110 marked as where 6 + 3 starts; no step, so the
   wheel stays in view during the predict moment.
-- `sum.svg`: the sum row, 1001, with the top bit weighing -8 (`bits --signed --readings unsigned,signed`),
-  with the `data-kit-v` slots and `data-kit-read` line the kit's bit row (`data-kit="bits"`) writes into; its
-  reading line is the answer of the predict stepper `six-three` (`--answer read --answer-for six-three`).
+- `sum.svg`: the sum row, drawn at the first number, 0110, with the top bit weighing -8
+  (`bits --value 0b0110 --signed --readings unsigned,signed`), with the `data-kit-v` slots and `data-kit-read`
+  line the kit's bit row (`data-kit="bits"`) writes into. It starts at 0110 so that nothing in view during
+  the predict moment gives the signed result of 6 + 3; the reader sets it to the sum afterwards.
 - `sum-states.html`: every pattern of 4 bits read unsigned and signed (`bit-states --width 4`, same
   readings): the stored states of the sum row, in a fold under it.
 - `minus-two-minus-three.svg`: the wheel with one step, (-2) + (-3) (`--from -2 --add -3`), for stop 5:
