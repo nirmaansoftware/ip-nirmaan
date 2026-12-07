@@ -77,7 +77,7 @@ the output hash into the lesson's fact-check file.
 
 ## Drawing without a run
 
-Truth tables and bit rows need no simulator:
+Truth tables, bit rows and number wheels need no simulator:
 
 ```
 python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \
@@ -89,13 +89,40 @@ The truth table is evaluated for every input row; `--expect` fails the command
 when a column you wrote down disagrees. Add `--format html` to any command for
 the same data as a table, the text equivalent of the picture.
 
+### Number wheels
+
+```
+python3 scripts/knowledge_draw.py wheel --width 4 --from 6 --add 3 --highlight 1 \
+    --id wh4 --label "A 4-bit number wheel"
+```
+
+`wheel` draws every pattern of `--width` bits (3, 4 or 5) round a circle,
+0000 at the top and counting up clockwise, each labelled with its bits, its
+unsigned value and its two's complement value (outer, middle and inner ring;
+5-bit labels run along the spokes). Two cuts mark the wraps: unsigned between
+all ones and all zeros, signed between the largest positive and the most
+negative value. `--highlight` marks values (decimal, `0b` or `0x`; either
+reading of a pattern names it). `--from V --add K` draws one step: an arrow K
+places round (clockwise when K is positive) and three lines under the wheel,
+the sum in bits, then the unsigned and the signed reading with carry out and
+overflow. Each place carries `data-bits`, `data-unsigned` and `data-signed`;
+the step carries `data-from`, `data-add`, `data-to`, `data-carry` and
+`data-overflow`. The spacing assumes monospace text of at most 12 px; the
+drawing is at most 390 units wide. With `--format html` the wheel is a table
+in the same order, with a note on each marked place and each wrap.
+
 ## Classes the drawings use
 
 The drawings carry no colours. The kit stylesheet colours them with the site's
-custom properties. Classes: `kd` on every drawing, then `kd-tt`, `kd-bits` or
-`kd-wave`; truth tables `kd-tt-row` (with `data-in`, `data-out`), `kd-tt-bg`,
+custom properties. Classes: `kd` on every drawing, then `kd-tt`, `kd-bits`,
+`kd-wheel` or `kd-wave`; truth tables `kd-tt-row` (with `data-in`, `data-out`), `kd-tt-bg`,
 `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; bit rows `kd-bitrow`,
 `kd-bit`, `kd-sign`, `kd-bit-box`, `kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`;
+number wheels `kd-wh-ring` (a circle: give it no fill), `kd-wh-pos` (plus
+`kd-wh-on`, `kd-wh-from`, `kd-wh-to`), `kd-wh-dot`, `kd-wh-b`, `kd-wh-u`,
+`kd-wh-s`, `kd-wh-key`, `kd-wh-wrap` (plus `kd-wh-wrap-signed` or
+`kd-wh-wrap-unsigned`), `kd-wh-cut`, `kd-wh-note`, `kd-wh-step`, `kd-wh-arc`
+(no fill), `kd-wh-head`;
 waveforms `kd-cycle` (with `data-cycle`, `data-t0`, `data-t1`, `data-x0`,
 `data-x1`, `data-values`), `kd-slot`, `kd-sig`, `kd-clk`, `kd-sig-bit`,
 `kd-sig-bus`, `kd-name`, `kd-line`, `kd-edge`, `kd-x`, `kd-z`, `kd-bus`,

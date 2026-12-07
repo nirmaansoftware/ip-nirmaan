@@ -1,8 +1,9 @@
-"""Knowledge drawings: truth tables, bit rows and waveforms, drawn at build time (council C10, C17).
+"""Knowledge drawings: truth tables, bit rows, number wheels and waveforms, drawn at build time (C10, C17).
 
     python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \\
         --expect sum=0110 --id ha-tt --label "Truth table of a half adder"
     python3 scripts/knowledge_draw.py bits --value -56 --width 8 --signed --id b8 --label "..."
+    python3 scripts/knowledge_draw.py wheel --width 4 --from 6 --add 3 --id wh4 --label "..."
     python3 scripts/knowledge_draw.py wave --vcd run.vcd --signals clk,d,q=Q --clock clk --id w1 --label "..."
     python3 scripts/knowledge_draw.py folder knowledge-src/<slug> [--check]
 
@@ -25,6 +26,7 @@ from __future__ import annotations
 import argparse
 import ast
 import html
+import math
 import re
 import sys
 from pathlib import Path
@@ -232,6 +234,142 @@ def bits_html(value: int, width: int, signed: bool, ident: str, label: str) -> s
             f'<thead><tr><td></td>{idx}</tr></thead><tbody><tr><th scope="row">Value</th>{vals}</tr>'
             f'<tr><th scope="row">Weight</th>{wts}</tr></tbody></table>'
             f'<p class="kd-read">unsigned {read["unsigned"]}, signed {read["signed"]}, hex {read["hex"]}</p>\n')
+
+
+# --- number wheels ----------------------------------------------------------------------------------
+
+# Radii of the signed, unsigned and bits rings, and whether labels run along the spokes (32 places
+# leave no room for level labels). The spacing assumes monospace text no larger than 12 px
+# (0.6 em a character); the stylesheet must keep wheel text at or below that size.
+WHEEL_RINGS = {3: (50, 76, 104, False), 4: (60, 88, 120, False), 5: (80, 110, 150, True)}
+CHAR_W = 7.2
+
+
+class Wheel:
+    """The 2**width bit patterns of a number wheel, 0 at the top and counting up clockwise, each
+    read unsigned and as two's complement. ``start`` and ``add`` make one step: adding ``add`` moves
+    that many places (clockwise when positive), and the step records carry out and overflow."""
+
+    def __init__(self, width: int, highlight: Sequence[int] = (), start: int | None = None,
+                 add: int | None = None):
+        if width not in WHEEL_RINGS:
+            raise ValueError(f"a wheel is {min(WHEEL_RINGS)} to {max(WHEEL_RINGS)} bits wide")
+        if (start is None) != (add is None):
+            raise ValueError("a step needs both --from and --add")
+        self.width, self.size = width, 2 ** width
+        self.places = [bits_readout(format(p, f"0{width}b")) for p in range(self.size)]
+        self.on = {int(to_bits(v, width), 2) for v in highlight}
+        self.step = None
+        if start is not None:
+            a, b = to_bits(start, width), to_bits(add, width)
+            ua, ub = int(a, 2), int(b, 2)
+            total = (ua + ub) % self.size
+            sa, sb, sr = from_bits(a, True), from_bits(b, True), from_bits(self.places[total]["bits"], True)
+            self.step = {"from": ua, "add": add, "to": total, "a": a, "b": b,
+                         "carry": int(ua + ub >= self.size), "overflow": int(sa + sb != sr),
+                         "unsigned": (ua, ub, total), "signed": (sa, sb, sr)}
+
+    def notes(self) -> list[str]:
+        top = self.size // 2 - 1
+        return [f"unsigned wrap: {self.size - 1} to 0", f"signed wrap: {top} to {-top - 1}"]
+
+    def readout(self) -> list[str]:
+        if self.step is None:
+            return []
+        s = self.step
+        (ua, ub, ur), (sa, sb, sr) = s["unsigned"], s["signed"]
+        return [f"{s['a']} + {s['b']} = {self.places[s['to']]['bits']}",
+                f"unsigned {ua} + {ub} gives {ur}: " + ("carry out, wrapped" if s["carry"] else "no carry out"),
+                f"signed {sa} + {sb} gives {sr}: " + ("overflow, wrapped" if s["overflow"] else "no overflow")]
+
+
+def wheel_svg(wh: Wheel, ident: str, label: str) -> str:
+    r_signed, r_unsigned, r_bits, radial = WHEEL_RINGS[wh.width]
+    ring = r_bits + wh.width * CHAR_W / 2 + 6
+    arc = ring + 10
+    lines = wh.readout()
+    width = max(2 * (arc + 6), 16 + CHAR_W * max((len(t) for t in [*lines, *wh.notes()]), default=0))
+    cx, cy = width / 2, 30 + arc
+    step = 2 * math.pi / wh.size
+
+    def at(r: float, p: float) -> tuple[float, float]:
+        return cx + r * math.sin(p * step), cy - r * math.cos(p * step)
+
+    parts = [_svg_open("wheel", ident, label, width, cy + arc + 34 + 20 * len(lines))]
+    parts.append(f'<circle class="kd-wh-ring" cx="{_num(cx)}" cy="{_num(cy)}" r="{_num(ring)}"/>')
+    for p, read in enumerate(wh.places):
+        cls = "kd-wh-pos" + (" kd-wh-on" if p in wh.on else "")
+        if wh.step and p == wh.step["from"]:
+            cls += " kd-wh-from"
+        if wh.step and p == wh.step["to"]:
+            cls += " kd-wh-to"
+        dx, dy = at(ring, p)
+        parts.append(f'<g class="{cls}" id="{ident}-p{p}" data-bits="{read["bits"]}" '
+                     f'data-unsigned="{read["unsigned"]}" data-signed="{read["signed"]}">'
+                     f'<circle class="kd-wh-dot" cx="{_num(dx)}" cy="{_num(dy)}" r="{5 if p in wh.on else 3}"/>')
+        for r, key in ((r_bits, "bits"), (r_unsigned, "unsigned"), (r_signed, "signed")):
+            x, y = at(r, p)
+            text = _text(x, y + 4, f"kd-wh-{key[0]}", read[key])
+            if radial:  # along the spoke, turned so that it never reads upside down
+                turn = 360 * p / wh.size
+                turn = turn - 90 if turn <= 180 else turn - 270
+                text = text.replace("<text ", f'<text transform="rotate({_num(turn)} {_num(x)} {_num(y)})" ', 1)
+            parts.append(text)
+        parts.append("</g>")
+    for k, (p, note, ty) in enumerate(((wh.size - 0.5, wh.notes()[0], 20),
+                                       (wh.size / 2 - 0.5, wh.notes()[1], cy + arc + 26))):
+        (x0, y0), (x1, y1) = at(r_signed - 16, p), at(ring + 8, p)
+        kind = ("kd-wh-wrap-unsigned", "kd-wh-wrap-signed")[k]
+        parts.append(f'<g class="kd-wh-wrap {kind}"><path class="kd-wh-cut" '
+                     f'd="M{_num(x0)} {_num(y0)}L{_num(x1)} {_num(y1)}"/>{_text(cx, ty, "kd-wh-note", note)}</g>')
+    for k, key in enumerate(("bits", "unsigned", "signed")):
+        parts.append(_text(cx, cy - 10 + 16 * k, f"kd-wh-{key[0]} kd-wh-key", key))
+    if wh.step:
+        s = wh.step
+        parts.append(f'<g class="kd-wh-step" data-from="{s["a"]}" data-add="{s["b"]}" '
+                     f'data-to="{wh.places[s["to"]]["bits"]}" data-carry="{s["carry"]}" '
+                     f'data-overflow="{s["overflow"]}">')
+        moves = s["add"]
+        if moves:
+            end = s["from"] + moves
+            (x0, y0), (x1, y1) = at(arc, s["from"]), at(arc, end)
+            sweep, large = int(moves > 0), int(abs(moves) * 2 > wh.size)
+            parts.append(f'<path class="kd-wh-arc" d="M{_num(x0)} {_num(y0)}A{_num(arc)} {_num(arc)} 0 '
+                         f'{large} {sweep} {_num(x1)} {_num(y1)}"/>')
+            turn, way = end * step, 1 if moves > 0 else -1
+            tx, ty = way * math.cos(turn), way * math.sin(turn)  # the direction of travel at the end
+            nx, ny = math.sin(turn), -math.cos(turn)
+            bx, by = x1 - 9 * tx, y1 - 9 * ty
+            parts.append(f'<polygon class="kd-wh-head" points="{_num(x1)},{_num(y1)} '
+                         f'{_num(bx + 4 * nx)},{_num(by + 4 * ny)} {_num(bx - 4 * nx)},{_num(by - 4 * ny)}"/>')
+        for k, line in enumerate(lines):
+            parts.append(_text(cx, cy + arc + 50 + 20 * k, "kd-read", line))
+        parts.append("</g>")
+    parts.append("</svg>")
+    return "".join(parts) + "\n"
+
+
+def wheel_html(wh: Wheel, ident: str, label: str) -> str:
+    top = wh.size // 2 - 1
+    rows = []
+    for p, read in enumerate(wh.places):
+        notes = ["marked"] if p in wh.on else []
+        if wh.step and p == wh.step["from"]:
+            notes.append("step starts here")
+        if wh.step and p == wh.step["to"]:
+            notes.append("step ends here")
+        if p == top:
+            notes.append(f"signed wrap: next is {-top - 1}")
+        if p == wh.size - 1:
+            notes.append("unsigned wrap: next is 0")
+        cls = ' class="kd-wh-on"' if p in wh.on else ""
+        rows.append(f'<tr{cls} data-bits="{read["bits"]}"><th scope="row">{read["bits"]}</th>'
+                    f'<td>{read["unsigned"]}</td><td>{read["signed"]}</td><td>{"; ".join(notes)}</td></tr>')
+    out = (f'<table class="kd-table kd-wh-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
+           '<thead><tr><th scope="col">Bits</th><th scope="col">Unsigned</th><th scope="col">Signed</th>'
+           f'<th scope="col">Note</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
+    out += "".join(f'<p class="kd-read">{_esc(line)}</p>' for line in wh.readout())
+    return out + "\n"
 
 
 # --- VCD --------------------------------------------------------------------------------------------
@@ -521,6 +659,12 @@ def parser() -> argparse.ArgumentParser:
     bits.add_argument("--width", type=int, required=True)
     bits.add_argument("--signed", action="store_true", help="label the top bit with its negative weight")
     common(bits)
+    wheel = sub.add_parser("wheel", help="every pattern of WIDTH bits round a circle, unsigned and signed")
+    wheel.add_argument("--width", type=int, required=True, help="3, 4 or 5 bits")
+    wheel.add_argument("--highlight", default="", help="values to mark, comma separated (decimal, 0b or 0x)")
+    wheel.add_argument("--from", dest="start", type=_int, help="where a step starts")
+    wheel.add_argument("--add", type=_int, help="the step: add this, moving that many places")
+    common(wheel)
     wave = sub.add_parser("wave", help="a waveform from a VCD file")
     wave.add_argument("--vcd", required=True)
     wave.add_argument("--signals", required=True, help="NAME or NAME=LABEL, comma separated, top row first")
@@ -545,6 +689,10 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
     if args.command == "bits":
         draw = bits_svg if args.format == "svg" else bits_html
         return draw(args.value, args.width, args.signed, args.id, args.label)
+    if args.command == "wheel":
+        highlight = [_int(v.strip()) for v in args.highlight.split(",") if v.strip()]
+        wh = Wheel(args.width, highlight, args.start, args.add)
+        return (wheel_svg if args.format == "svg" else wheel_html)(wh, args.id, args.label)
     vcd = parse_vcd((base / args.vcd).read_text(encoding="utf-8"))
     names = [s.strip() for s in args.signals.split(",") if s.strip()]
     draw = wave_svg if args.format == "svg" else wave_html
