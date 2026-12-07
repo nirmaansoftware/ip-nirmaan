@@ -20,10 +20,10 @@
       "command": "verilator --lint-only -Wall -j 1 d_latch.sv",
       "exit_code": 0,
       "log_lines": 3,
-      "log_sha256": "a87c2ca8b1224d670997539a4c819368242785f9b6f268496936fdf06c6e9e90",
+      "log_sha256": "7d6631253ae4d9277fa0f10b05ad3b2a7b4de89e5ce6bdf7436952fb77837aec",
       "output": [
-        "- V e r i l a t i o n   R e p o r t: Verilator 5.052 <date> rev vUNKNOWN-built20260905",
-        "- Verilator: Built from 0.033 MB sources in 2 modules, into 0.013 MB in 3 C++ files needing 0.000 MB",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.013 MB in 3 C++ files needing 0.000 MB",
         "- Verilator: Walltime <stripped>"
       ]
     },
@@ -31,10 +31,10 @@
       "command": "verilator --lint-only -Wall -j 1 --timing d_latch_tb.sv d_latch.sv",
       "exit_code": 0,
       "log_lines": 3,
-      "log_sha256": "58a653efd559cd4c03550857ab33ae88e886539f17dc121add9554d8321534c9",
+      "log_sha256": "e6c8e0a5013a73b892bc9f4329844ca2f0b18a9907687b4dfd8c0ea70824c859",
       "output": [
-        "- V e r i l a t i o n   R e p o r t: Verilator 5.052 <date> rev vUNKNOWN-built20260905",
-        "- Verilator: Built from 0.050 MB sources in 3 modules, into 0.025 MB in 3 C++ files needing 0.000 MB",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.048 MB sources in 4 modules, into 0.025 MB in 3 C++ files needing 0.000 MB",
         "- Verilator: Walltime <stripped>"
       ]
     },
@@ -42,10 +42,10 @@
       "command": "verilator --lint-only -Wall -j 1 --timing d_latch_pulse_tb.sv d_latch.sv",
       "exit_code": 0,
       "log_lines": 3,
-      "log_sha256": "6353cf960dffc62ca225d3030a1e7b8f387d4546564999ad712c943e221e1f94",
+      "log_sha256": "8250742c341c62bd2cf618b2e784c76c2b2a30ef366e84778126ee7564d6cfe0",
       "output": [
-        "- V e r i l a t i o n   R e p o r t: Verilator 5.052 <date> rev vUNKNOWN-built20260905",
-        "- Verilator: Built from 0.050 MB sources in 3 modules, into 0.033 MB in 3 C++ files needing 0.000 MB",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.048 MB sources in 4 modules, into 0.032 MB in 3 C++ files needing 0.000 MB",
         "- Verilator: Walltime <stripped>"
       ]
     },
@@ -88,16 +88,16 @@
   ],
   "tools": {
     "iverilog": {
-      "from": "PATH",
-      "version": "Icarus Verilog version 13.0 (stable) (v13_0)"
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
     },
     "verilator": {
-      "from": "PATH",
-      "version": "Verilator 5.052 2026-09-05 rev vUNKNOWN-built20260905"
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
     },
     "vvp": {
-      "from": "PATH",
-      "version": "Icarus Verilog runtime version 13.0 (stable) (v13_0)"
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
     }
   }
 }

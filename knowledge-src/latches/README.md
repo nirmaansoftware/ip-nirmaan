@@ -35,6 +35,7 @@ course's pages); the files here are what its waveforms are drawn from.
 - `dlatch-table.html`: the D latch as a gated S-R latch (S = EN AND D, R = EN AND NOT D, and Q), drawn by
   `truth-table --expect` for the page's gates player; no simulator needed.
 
-Every bench uses `` `timescale 1ns / 1ns `` so the drawings' time labels read in ns. Re-record with
-`python3 scripts/knowledge_record.py knowledge-src/latches`, then
-`python3 scripts/knowledge_draw.py folder knowledge-src/latches`.
+Every bench uses `` `timescale 1ns / 1ns `` so the drawings' time labels read in ns. The record was made
+with the OSS CAD Suite of 2026-09-28 that CI pins. Re-record with
+`python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/latches` (the script also finds
+`~/oss-cad-suite` on its own), then `python3 scripts/knowledge_draw.py folder knowledge-src/latches`.

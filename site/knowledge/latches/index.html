@@ -226,7 +226,7 @@
 <h2>Transparent while enabled, holding while not</h2>
 <p>While EN = 1, Q follows D the whole time: every change on D shows up on Q. The latch is then <dfn id="term-transparent">transparent</dfn>: while it is enabled, D passes through to Q as if the latch were not there, like a window you look straight through. When EN goes to 0 the latch closes, and Q keeps the value D had at that moment, whatever D does next.</p>
 <p>What matters is the level of EN, 1 or 0, for as long as it lasts, not the moment it changes. That makes a latch <dfn id="term-level-sensitive">level-sensitive</dfn>: its output can change at any time while its enable is at the active level, and at no time while it is not.</p>
-<p>So a latch is not the same thing as a flip-flop. The flip-flop of the next lesson copies D only at the instant its clock changes, called an edge, and ignores D the rest of the time. A latch copies D for the whole time EN is 1.</p>
+<p>So a latch is not the same thing as a flip-flop. The flip-flop of the next lesson has a clock input, a signal that switches between 0 and 1 again and again, and copies D only at the instant that input rises from 0 to 1, called an edge, ignoring D the rest of the time. A latch copies D for the whole time EN is 1.</p>
 </div>
 </section>
 <section class="band" id="stop-4">
@@ -249,7 +249,7 @@
 <p>This is fine when the job is to pass a value along and then hold it. It needs care when the latch's output feeds back, through other logic, into its own D: if EN stays 1 too long, the new value runs round the loop and changes Q again before the latch closes.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: latches used on purpose, and the loop problem</summary>
-<p>D latches are often used in the input and output ports of chips, where a value is passed through and then held. To store state in a loop without the timing worry above, one design puts two latches back to back with their enables opposite, so one is always closed and there is never an open path from the input to the output. That register, and why it changes only at a clock edge, is the next lesson. With a single latch in a loop, EN must stay 1 long enough for D to reach Q but drop before the new value gets round the loop, a narrow window that is hard to hit every time.</p>
+<p>D latches are often used in the input and output ports of chips, where a value is passed through and then held. To store state in a loop without the timing worry above, one design puts two latches back to back with their enables opposite, so one is always closed and there is never an open path from the input to the output. That pair, a flip-flop, and why it changes only at a clock edge, is the next lesson. With a single latch in a loop, EN must stay 1 long enough for D to reach Q but drop before the new value gets round the loop, a narrow window that is hard to hit every time.</p>
 </details>
 </div>
 </section>
@@ -297,14 +297,14 @@
 <legend>EN is 1 and D goes from 0 to 1 at 4 ns. What is Q at 5 ns?</legend>
 <label><input type="radio" name="q1" value="a"> 1</label>
 <label><input type="radio" name="q1" value="b"> 0, because Q waits for EN to change</label>
-<label><input type="radio" name="q1" value="c"> It cannot be known without a clock</label>
+<label><input type="radio" name="q1" value="c"> It cannot be known without a clock input</label>
 <div class="kit-ctl"><button type="button" data-kit-check>Check</button>
 <p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes. While EN is 1 the latch is open and Q follows D, so Q is 1 from 4 ns.</li>
 <li data-kit-for="b">Not quite: a latch does not wait for EN to change. While EN is 1, Q follows D at once.</li>
-<li data-kit-for="c">Not quite: a D latch has no clock. EN = 1 is enough to know that Q equals D.</li>
+<li data-kit-for="c">Not quite: a D latch has no clock input. EN = 1 is enough to know that Q equals D.</li>
 </ul>
 </details>
 </fieldset>
