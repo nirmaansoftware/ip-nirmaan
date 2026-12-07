@@ -58,6 +58,20 @@ abstract and patents); polysilicon capacity figures; the OCI and Tokuyama joint 
 seen in search snippets (not from a free analyst release); the OCI newsroom item (undated year) and the
 Gunsan plant claim; SK siltron's "made in Gumi"; Shin-Etsu Handotai as "subsidiary".
 
+
+## 2026-12-07: the atom pictures and the chip wafer drawn in the HTML (W0-6c, extend)
+
+No claim changed. The two atom pictures in step 4 ("Melted: atoms jumbled", "Crystal: perfect rows")
+and the chip-covered wafer in the closing band were drawn by wafer.js; they are now static SVG in the
+page, with the same shapes and the same fixed-seed jumble, and wafer.js (1,817 bytes) is deleted. The
+page leaves the script-drawn list in tests/test_landing_site.py.
+
+Browser check: 2026-12-07, Playwright (Chromium) against a local static server on the worktree's
+`site/`, with the page from commit 347552c1 served beside it: the three pictures are pixel-identical to
+the old script-drawn ones at 390 px and 1280 px. 390 px and 1280 px, light and dark, reduced motion,
+scripts on and off: every picture drawn. No console errors, no failed or off-site requests, no sideways scroll. (The belt's endless
+animation is fixed on its own branch, W0-6a.)
+
 ---
 
 Moved here unchanged from `2026-12-06-parts-1-2-main-lines.md` on 2026-12-07, when fact-check files were renamed by slug.
