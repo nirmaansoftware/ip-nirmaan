@@ -7,9 +7,13 @@ or 3 objectives starting with an observable verb; "Before this"), a warm-up from
 picture as a stepper with a "predict, then press Next" readout, 3 to 6 stops, a worked example, "Try it",
 "Check yourself" (4 to 6 questions, each with its scripts-off reveal), "In one minute" (three ideas),
 "Words in this lesson" (its <dfn> terms), the sources fold, then the generated notes lines and pager. Its
-kit tags are the catalog's components; it keeps within 45,000 bytes of HTML and script and 4,000 of its
-own script; nothing of the template's placeholders is left. Until a real lesson exists the check runs on
-lessons scaffolded into a temporary copy of the site.
+kit tags are the catalog's components; it keeps within 45,000 bytes of its own HTML and script (C9; "own"
+is knowledge_nav.own_bytes: the page folder's .html and .js less the site shell the generator copies into
+every page alike, its header, menu, tabs and footer) and 4,000 of its own script; an inline <style>, if
+any, is layout only (no animation, transition or @keyframes, no colour but the site's tokens); every
+drawing its knowledge-src/<slug>/run.toml lists is in the page byte for byte (C10); nothing of the
+template's placeholders is left. The checks also run on a lesson of a test course scaffolded into a
+temporary copy of the site, so they hold whichever real lessons exist.
 """
 from __future__ import annotations
 
@@ -17,10 +21,11 @@ import html
 import re
 import shutil
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
-from test_knowledge_catalog import NAV
+from test_knowledge_catalog import NAV, TEST_COURSE, TEST_LESSONS, TEST_TITLE, add_test_course
 from test_knowledge_kit import quiz_problems, stepper_problems
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,6 +34,11 @@ VERBS = {"trace", "predict", "compute", "explain"}  # docs/knowledge-blueprints/
 PAGE_BUDGET, OWN_SCRIPT = 45_000, 4_000  # C9
 SCRIPT_ALLOWLIST: dict[str, str] = {}  # slug: why its own script needs more than 4,000 bytes (C9)
 TAIL = ["example", "try-it", "check", "in-one-minute", "words", "sources"]
+# A literal colour in a page's own style: hex, a colour function, or a basic named colour (only the site's
+# tokens, var(--...), and currentColor or transparent may colour a lesson).
+COLOUR = re.compile(r"(?i)#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(|\b(?:black|white|red|"
+                    r"green|blue|yellow|orange|purple|pink|brown|gr[ae]y|silver|gold|navy|teal|maroon|olive|lime|"
+                    r"aqua|cyan|magenta|fuchsia)\b")
 
 
 def _text(markup: str) -> str:
@@ -124,13 +134,46 @@ def anatomy_problems(page: str, lesson, cat, folder: Path) -> list[str]:
     if (_region(page, "kit") or "").strip() != NAV.kit_tags(lesson):
         problems.append("kit tags differ from the catalog's components (run knowledge_nav.py)")
     script = sum(p.stat().st_size for p in folder.glob("*.js"))
-    if len(page.encode()) + script > PAGE_BUDGET:
-        problems.append(f"page and own script are {len(page.encode()) + script} bytes, over {PAGE_BUDGET}")
+    weight = NAV.own_bytes(folder)
+    if weight > PAGE_BUDGET:
+        problems.append(f"own HTML and script are {weight} bytes, over {PAGE_BUDGET}")
     if script > OWN_SCRIPT and lesson.slug not in SCRIPT_ALLOWLIST:
         problems.append(f"own script is {script} bytes, over {OWN_SCRIPT}")
+    problems += style_problems(page)
     left = len(NAV.PLACEHOLDER.findall(page))
     if left:
         problems.append(f"placeholder text left: {left}")
+    return problems
+
+
+def style_problems(page: str) -> list[str]:
+    """A lesson's own inline <style> is layout only, and counts in its budget: no animation, transition
+    or @keyframes, and no colour but the site's tokens."""
+    css = "\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", re.sub(r"<!--.*?-->", "", page, flags=re.S), re.S))
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    problems = []
+    if re.search(r"(?i)@(?:-\w+-)?keyframes\b|(?<![\w-])(?:-\w+-)?(?:animation|transition)(?:-[\w-]+)?\s*:", css):
+        problems.append("page style: animation, transition or @keyframes; a lesson's own style is layout only")
+    values = [d.split(":", 1)[1] for body in re.findall(r"\{([^{}]*)\}", css) for d in body.split(";") if ":" in d]
+    found = sorted({m.group(0) for v in values for m in COLOUR.finditer(v)})
+    if found:
+        problems.append(f"page style: literal colours {found}; use the site's tokens, var(--...)")
+    return problems
+
+
+def drawing_problems(page: str, slug: str, root: Path) -> list[str]:
+    """C10: every picture or table knowledge-src/<slug>/run.toml lists ([[picture]] out) is in the page
+    byte for byte (less the file's last newline), so the page cannot drift from its drawings."""
+    recipe = root / "knowledge-src" / slug / "run.toml"
+    if not recipe.is_file():
+        return []
+    problems = []
+    for picture in tomllib.loads(recipe.read_text(encoding="utf-8")).get("picture", []):
+        drawn = recipe.parent / picture["out"]
+        if not drawn.is_file():
+            problems.append(f"drawing {picture['out']}: listed in run.toml, not in knowledge-src/{slug}/")
+        elif drawn.read_text(encoding="utf-8").removesuffix("\n") not in page:
+            problems.append(f"drawing {picture['out']}: not in the page byte for byte (paste it again)")
     return problems
 
 
@@ -153,12 +196,15 @@ def test_every_new_lesson_follows_the_anatomy() -> None:
             continue
         folder = NAV.KNOWLEDGE / lesson.slug
         page = (folder / "index.html").read_text(encoding="utf-8")
-        assert anatomy_problems(page, lesson, cat, folder) + own_file_problems(lesson.slug, ROOT) == [], lesson.slug
+        assert anatomy_problems(page, lesson, cat, folder) + own_file_problems(lesson.slug, ROOT) \
+            + drawing_problems(page, lesson.slug, ROOT) == [], lesson.slug
 
 
 # ---- On lessons scaffolded into a temporary copy ---------------------------------------------
 
-PREREQS = '["cfe-01", "dl-01"]'  # one live lesson, one planned
+SLUG = TEST_LESSONS[2]  # lesson 3 of the test course, so it has a warm-up
+TITLE = "Test lesson 3"
+PREREQS = '["cfe-01", "tc-01"]'  # one live lesson, one planned
 
 
 def _set_row(toml: Path, lesson_id: str, row: str) -> None:
@@ -172,13 +218,13 @@ def _set_row(toml: Path, lesson_id: str, row: str) -> None:
 
 @pytest.fixture
 def site(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """A copy of site/knowledge and the catalog; lesson 3 of Digital logic gets its catalog row."""
+    """A copy of site/knowledge and the catalog with the test course; its lesson 3 gets a full catalog row."""
     shutil.copytree(NAV.KNOWLEDGE, tmp_path / "site" / "knowledge")
     shutil.copy(NAV.SITE / "sitemap.xml", tmp_path / "site" / "sitemap.xml")
     shutil.copytree(NAV.CATALOG, tmp_path / "catalog")
-    _set_row(tmp_path / "catalog" / "digital-logic.toml", "dl-03", (
-        '{id = "dl-03", slug = "gates-and-truth-tables", title = "Gates and truth tables",'
-        ' tagline = "AND, OR and NOT, and the table that lists every answer."'
+    add_test_course(tmp_path / "catalog")
+    _set_row(tmp_path / "catalog" / f"{TEST_COURSE}.toml", "tc-03", (
+        f'{{id = "tc-03", slug = "{SLUG}", title = "{TITLE}", tagline = "A lesson only the tests start."'
         f', prerequisites = {PREREQS}, kit = ["stepper", "quiz"]}},'))
     monkeypatch.setattr(NAV, "SITE", tmp_path / "site")
     monkeypatch.setattr(NAV, "KNOWLEDGE", tmp_path / "site" / "knowledge")
@@ -201,9 +247,6 @@ def _fill(text: str) -> str:
     return re.sub(r"\{\{fill: (.*?)\}\}", lambda m: m.group(1), text, flags=re.S)
 
 
-SLUG = "gates-and-truth-tables"
-
-
 def _lesson():
     cat = NAV.load_catalog()
     return next(x for x in cat.lessons if x.slug == SLUG), cat
@@ -212,44 +255,47 @@ def _lesson():
 def _problems(root: Path) -> list[str]:
     lesson, cat = _lesson()
     folder = NAV.KNOWLEDGE / SLUG
-    return anatomy_problems((folder / "index.html").read_text(encoding="utf-8"), lesson, cat, folder) \
-        + own_file_problems(SLUG, root)
+    page = (folder / "index.html").read_text(encoding="utf-8")
+    return anatomy_problems(page, lesson, cat, folder) + own_file_problems(SLUG, root) \
+        + drawing_problems(page, SLUG, root)
 
 
 def test_new_writes_the_three_files_runs_the_generator_and_leaves_the_catalog_alone(site, monkeypatch, capsys) -> None:
     before = _snapshot(site)
-    assert _new(monkeypatch, "digital-logic", SLUG) == 0
+    assert _new(monkeypatch, TEST_COURSE, SLUG) == 0
     after = _snapshot(site)
     assert sorted(set(after) - set(before)) == [f"docs/knowledge-factcheck/{SLUG}.md", f"knowledge-src/{SLUG}/README.md",
                                                  f"site/knowledge/{SLUG}/index.html"]
     assert {k for k in before if before[k] != after[k]} == set()  # catalog, sitemap and every other page
     assert NAV.main_check() == []  # the generator ran: the page has its generated regions
     page = after[f"site/knowledge/{SLUG}/index.html"].decode()
-    assert "Lesson 3 of 8 in Digital logic" in page and '<meta name="robots" content="noindex" />' in page
-    assert "<title>Gates and truth tables · IP Nirmaan Knowledge</title>" in page
-    assert '<meta name="description" content="AND, OR and NOT, and the table that lists every answer.">' in page
-    assert ('<p><b>Before this:</b> <a href="/knowledge/inside-a-chip/">What is inside a chip?</a> and Bits, binary'
-            ' and hex.</p>') in page  # only the live prerequisite is linked
+    assert f"Lesson 3 of 4 in {TEST_TITLE}" in page and '<meta name="robots" content="noindex" />' in page
+    assert f"<title>{TITLE} · IP Nirmaan Knowledge</title>" in page
+    assert '<meta name="description" content="A lesson only the tests start.">' in page
+    assert ('<p><b>Before this:</b> <a href="/knowledge/inside-a-chip/">What is inside a chip?</a> and Test lesson'
+            ' 1.</p>') in page  # only the live prerequisite is linked
     assert _region(page, "kit").strip() == "\n".join([
         '<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">',
         '<script src="/knowledge/kit/v1/core.js" defer></script>',
         '<script src="/knowledge/kit/v1/stepper.js" defer></script>',
         '<script src="/knowledge/kit/v1/quiz.js" defer></script>'])
-    assert 'id="warm-up"' in page and "<!-- example:" not in page  # lesson 3; no kit component past the core
+    assert 'id="warm-up"' in page  # lesson 3
+    assert page.count("<!-- example:") == 1 and "<!-- example: page style" in page  # no kit component past the core
     factcheck = after[f"docs/knowledge-factcheck/{SLUG}.md"].decode()
-    assert factcheck.startswith(f"# Fact check: Gates and truth tables (/knowledge/{SLUG}/)\n")
+    assert factcheck.startswith(f"# Fact check: {TITLE} (/knowledge/{SLUG}/)\n")
+    assert "\nCheck pass: pending (independent agent check, never the builder).\n" in factcheck
     assert "created: site/knowledge" in capsys.readouterr().out
 
 
 def test_the_scaffold_fails_only_on_its_placeholders(site, monkeypatch) -> None:
-    _new(monkeypatch, "digital-logic", SLUG)
+    _new(monkeypatch, TEST_COURSE, SLUG)
     problems = _problems(site)
     assert problems and all(p.startswith("placeholder text left") for p in problems), problems
     assert len(problems) == 3  # the page, the fact-check file and the sources README
 
 
 def _filled(site: Path, monkeypatch) -> Path:
-    _new(monkeypatch, "digital-logic", SLUG)
+    _new(monkeypatch, TEST_COURSE, SLUG)
     for path in NAV.lesson_files(SLUG):
         path.write_text(_fill(path.read_text(encoding="utf-8")), encoding="utf-8")
     NAV.write_all()
@@ -273,14 +319,64 @@ def test_a_filled_scaffold_passes_the_anatomy(site, monkeypatch) -> None:
     (lambda p: p.replace("<li>key idea 3</li>\n", ""), "three key ideas"),
     (lambda p: p.replace("example term</dfn>", "example term</dfn> and <dfn>gate</dfn>"), "<dfn>"),
     (lambda p: p.replace('<script src="/knowledge/kit/v1/quiz.js" defer></script>\n', ""), "kit tags differ"),
-    (lambda p: p.replace("</main>", "<p>" + "x" * 30_000 + "</p></main>"), "over 45000"),
+    (lambda p: p.replace("</main>", "<p>" + "x" * 40_000 + "</p></main>"), "over 45000"),
     (lambda p: p.replace("Try it</h2>", "Try it</h2><p>{{fill: more}}</p>"), "placeholder text left: 1"),
     (lambda p: p.replace('id="warm-up"', 'id="warm"'), "sections out of C8 order"),
+    (lambda p: p.replace("</head>", "<style>.k { transition: opacity 0.2s; }</style>\n</head>"), "layout only"),
+    (lambda p: p.replace("</head>", "<style>@keyframes k { to { opacity: 0; } }</style>\n</head>"), "layout only"),
+    (lambda p: p.replace("</head>", "<style>.k { animation-name: k; }</style>\n</head>"), "layout only"),
+    (lambda p: p.replace("</head>", "<style>.k { color: #c00; }</style>\n</head>"), "literal colours ['#c00']"),
+    (lambda p: p.replace("</head>", "<style>.k { border: 1px solid rgb(0 0 0); }</style>\n</head>"), "literal colours"),
+    (lambda p: p.replace("</head>", "<style>@layer pages { .k { background: white; } }</style>\n</head>"),
+     "literal colours ['white']"),
 ])
 def test_the_anatomy_check_catches_a_broken_lesson(site, monkeypatch, change, problem) -> None:
     path = _filled(site, monkeypatch)
     path.write_text(change(path.read_text(encoding="utf-8")), encoding="utf-8")
     assert any(problem in p for p in _problems(site)), _problems(site)
+
+
+LAYOUT = """<style>
+/* Layout only: the players in a grid (no colour named here, transition or animation in this comment are fine). */
+@layer pages {
+  .kgrid { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  .kgrid :is(th, td) { border-bottom: 1px solid var(--line-2); color: var(--ink-2); background: transparent; }
+}
+</style>
+"""
+
+
+def test_a_layout_only_page_style_passes_and_counts_in_the_budget(site, monkeypatch) -> None:
+    path = _filled(site, monkeypatch)
+    before = NAV.own_bytes(path.parent)
+    path.write_text(path.read_text(encoding="utf-8").replace("</head>", LAYOUT + "</head>"), encoding="utf-8")
+    assert _problems(site) == []
+    assert NAV.own_bytes(path.parent) == before + len(LAYOUT.encode())
+
+
+def test_the_budget_leaves_out_only_the_site_shell(site, monkeypatch) -> None:
+    path = _filled(site, monkeypatch)
+    page = path.read_text(encoding="utf-8")
+    shell = sum(len(m.group(0).encode()) for m in NAV.SHELL.finditer(page))
+    assert shell > 5_000 and NAV.own_bytes(path.parent) == len(page.encode()) - shell
+    for kept in ("knav:crumbs", "knav:end", "knav:kit", "knav:words"):  # generated, but the lesson's own
+        assert kept in NAV.SHELL.sub("", page), kept
+
+
+def test_a_page_carries_its_drawings_byte_for_byte(site, monkeypatch) -> None:
+    path = _filled(site, monkeypatch)
+    src = site / "knowledge-src" / SLUG
+    table = '<table class="kd-table"><caption>T</caption><tr><th>A</th><th>Y</th></tr></table>\n'
+    (src / "t.html").write_text(table, encoding="utf-8")
+    (src / "run.toml").write_text('[[picture]]\nout = "t.html"\nargv = ["truth-table"]\n', encoding="utf-8")
+    assert any("drawing t.html: not in the page" in p for p in _problems(site))
+    path.write_text(path.read_text(encoding="utf-8").replace("<h2>Try it</h2>\n", "<h2>Try it</h2>\n" + table),
+                    encoding="utf-8")
+    assert _problems(site) == []
+    path.write_text(path.read_text(encoding="utf-8").replace("<th>Y</th>", "<th>Z</th>"), encoding="utf-8")
+    assert any("drawing t.html: not in the page" in p for p in _problems(site))
+    (src / "run.toml").write_text('[[picture]]\nout = "u.svg"\nargv = ["gate"]\n', encoding="utf-8")
+    assert any("drawing u.svg: listed in run.toml" in p for p in _problems(site))
 
 
 def test_a_lessons_own_script_counts_against_its_budget(site, monkeypatch) -> None:
@@ -290,19 +386,18 @@ def test_a_lessons_own_script_counts_against_its_budget(site, monkeypatch) -> No
 
 
 def test_lesson_one_has_no_warm_up_and_keeps_only_its_kit_examples(site) -> None:
-    _set_row(NAV.CATALOG / "digital-logic.toml", "dl-01", (
-        '{id = "dl-01", slug = "bits-binary-and-hex", title = "Bits, binary and hex",'
-        ' kit = ["stepper", "quiz", "bits"]},'))
-    page = NAV.scaffold("digital-logic", "bits-binary-and-hex", "2026-12-07")[0].read_text(encoding="utf-8")
+    _set_row(NAV.CATALOG / f"{TEST_COURSE}.toml", "tc-01", (
+        f'{{id = "tc-01", slug = "{TEST_LESSONS[0]}", title = "Test lesson 1", kit = ["stepper", "quiz", "bits"]}},'))
+    page = NAV.scaffold(TEST_COURSE, TEST_LESSONS[0], "2026-12-07")[0].read_text(encoding="utf-8")
     assert 'id="warm-up"' not in page and "<!--[" not in page
-    assert page.count("<!-- example:") == 1 and "<!-- example: bit register" in page
+    assert page.count("<!-- example:") == 2 and "<!-- example: bit register" in page  # and the page style
     assert '<meta name="description" content="{{fill: a tagline, set in the catalog}}">' in page
 
 
 @pytest.mark.parametrize(("course", "slug", "says"), [
     ("no-such-course", SLUG, "no course"),
-    ("digital-logic", "no-such-lesson", "no lesson"),
-    ("clocks-flip-flops-and-timing", SLUG, "no lesson"),  # a lesson of another course
+    (TEST_COURSE, "no-such-lesson", "no lesson"),
+    ("digital-logic", SLUG, "no lesson"),  # a lesson of another course
     ("chips-for-everyone", "inside-a-chip", "is live"),
 ])
 def test_new_refuses_and_writes_nothing(site, monkeypatch, course, slug, says) -> None:
@@ -320,7 +415,7 @@ def test_new_refuses_a_lesson_already_started(site, monkeypatch, started) -> Non
     path.write_text("started", encoding="utf-8")
     before = _snapshot(site)
     with pytest.raises(SystemExit, match="already started"):
-        _new(monkeypatch, "digital-logic", SLUG)
+        _new(monkeypatch, TEST_COURSE, SLUG)
     assert _snapshot(site) == before
 
 

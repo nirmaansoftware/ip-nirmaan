@@ -1,6 +1,6 @@
 # Fact check: [[title]] (/knowledge/[[slug]]/)
 
-Date: [[date]]. Written by the builder (agent). Check pass by {{fill: role}} (agent check), {{fill: YYYY-MM-DD}}.
+Date: [[date]]. Written by the builder (agent).
 
 Misconception: {{fill: the one wrong idea this lesson exists to fix, from the blueprint row}}
 Figures and code: original. Drawn from the concept; nothing traced or copied.
@@ -21,7 +21,7 @@ Figures and code: original. Drawn from the concept; nothing traced or copied.
 | 5 | Check yourself Q4: {{fill: question: correct answer}} | S2 | {{fill: the quoted words}} | {{fill: holds}} |
 
 Runs: {{fill: command, tool and version, exit code, output hash for every recorded run; or none}}.
-Check pass: {{fill: role}} (agent), {{fill: YYYY-MM-DD}}, every source reopened; {{fill: what changed}}.
+Check pass: pending (independent agent check, never the builder).
 Domain pass: {{fill: role (agent), YYYY-MM-DD; or not needed (timing, metastability, device and clock domain crossing lessons need one)}}.
 Browser check: {{fill: 390 px and 1280 px, light and dark, reduced motion, scripts off, console, requests: what ran}}.
 Review by: {{fill: YYYY-MM-DD for dated facts; or none, textbook only}}.

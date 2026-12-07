@@ -46,7 +46,17 @@ lesson of that course) writes `knowledge/<slug>/index.html` from `scripts/knowle
 its fact-check file and its `knowledge-src/<slug>/README.md`, then runs the generator, which also writes
 the lesson's kit tags (from the catalog's `kit`), its "Before this" line and its "Words in this lesson"
 list. Every `{{fill: ...}}` and `<!-- example: ... -->` is replaced or deleted before the lesson merges;
-`tests/test_knowledge_lesson_anatomy.py` checks the council's lesson order (C8) and the budgets (C9).
+`tests/test_knowledge_lesson_anatomy.py` checks the council's lesson order (C8) and the budgets (C9): 45,000
+bytes of the page's own HTML and script, which is everything in its folder but the site shell the generator
+copies into every page alike (header, menu, tabs, footer; `knowledge_nav.own_bytes`). It also checks that
+every drawing `knowledge-src/<slug>/run.toml` lists is in the page byte for byte. A lesson may carry one
+small inline `<style>` for layout only, in the template's slot: no animation, transition or `@keyframes`
+and no colour but the site's tokens (the test checks both); it counts in the 45,000 bytes. The fact-check
+file's "Check pass" stays "pending" until an agent that did not build the lesson does it.
+
+Before the lesson's commit: `git add` its files first, then run `python3 scripts/check_dashes.py` (it reads
+tracked files only, so it does not see a new file before `git add`), `python3 scripts/knowledge_nav.py
+--check` and the knowledge tests.
 
 Facts on these pages follow the knowledge evidence rules: every number has a
 free source read on the date shown in the page's "Sources and dates" list;
