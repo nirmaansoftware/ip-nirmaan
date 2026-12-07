@@ -1,7 +1,12 @@
 /* Knowledge kit v1, gates and truth table player (gates.js; site/README.md, "Knowledge kit"). The
-   drawing in the text colour, so it reads in both themes; the stored row in use is marked. No motion. */
+   drawing in the text colour, so it reads in both themes; the stored row in use is marked, and wires
+   at 1. No motion. */
 @layer pages {
   [data-kit~="gates"] .kd { fill: none; stroke: currentColor; stroke-width: 2; }
   [data-kit~="gates"] .kd text { fill: currentColor; stroke: none; }
   [data-kit~="gates"] tr[aria-current] { background: var(--blue-wash); font-weight: 700; }
+  [data-kit~="gates"] .kd-dot { fill: currentColor; stroke: none; }
+  [data-kit~="gates"] .kd-wire.is-on { stroke: var(--blue); stroke-width: 3; }
+  [data-kit~="gates"] .kd-dot.is-on { fill: var(--blue); }
+  [data-kit~="gates"] .kd-net { font-size: 14px; }
 }
