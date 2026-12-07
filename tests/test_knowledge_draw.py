@@ -333,6 +333,14 @@ def test_verify_passes_then_detects_a_changed_input_hash(lab, monkeypatch, capsy
     assert "drift: input top.v" in capsys.readouterr().out
 
 
+def test_a_failed_step_is_recorded_and_exits_4(lab, monkeypatch, capsys):
+    monkeypatch.setenv("STAND_IN_EXIT", "1")
+    assert kr.main([str(lab)]) == 4
+    (step,) = json.loads((lab / "run-record.json").read_text(encoding="utf-8"))["steps"]
+    assert step["exit_code"] == 1
+    assert "exited non-zero" in capsys.readouterr().err
+
+
 def test_verify_detects_changed_exit_code_and_output(lab, monkeypatch, capsys):
     assert kr.main([str(lab)]) == 0
     monkeypatch.setenv("STAND_IN_EXIT", "1")

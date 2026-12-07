@@ -18,7 +18,8 @@ tool stops the script with exit 3 and writes nothing: a record is never made wit
 
 ``--verify`` checks the inputs and kept outputs against the record first (no tools needed), then
 re-runs and compares tool versions, commands, exit codes and outputs. It writes nothing.
-Exit codes: 0 done, 1 drift, 2 bad folder or recipe, 3 tool not installed.
+Exit codes: 0 done, 1 drift, 2 bad folder or recipe, 3 tool not installed, 4 a step exited
+non-zero (the record is still written, and it shows the failure).
 """
 from __future__ import annotations
 
@@ -187,6 +188,7 @@ def run(folder: Path, recipe: dict, tools: dict[str, tuple[str, str]]) -> dict:
 
 def write(folder: Path, record: dict) -> None:
     for name, data in record.pop("kept_outputs").items():
+        (folder / name).parent.mkdir(parents=True, exist_ok=True)
         (folder / name).write_bytes(data)
     (folder / RECORD).write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -256,6 +258,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         for k, step in enumerate(record["steps"], start=1):
             print(f"step {k}: exit {step['exit_code']}: {step['command']}")
         print(f"wrote {folder / RECORD}")
+        if any(step["exit_code"] != 0 for step in record["steps"]):
+            print("knowledge_record: a step exited non-zero; the record shows the failure", file=sys.stderr)
+            return 4
         return 0
     except RecordError as exc:
         print(f"knowledge_record: {exc}", file=sys.stderr)

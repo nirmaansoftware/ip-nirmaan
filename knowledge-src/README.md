@@ -54,7 +54,8 @@ excerpt; `log_sha256` always covers the full stripped log. Tools come from the
 OSS CAD Suite when one is found (`--suite DIR`, `$OSS_CAD_SUITE`,
 `/opt/oss-cad-suite`, `~/oss-cad-suite`, `$RUNNER_TEMP/oss-cad-suite`),
 otherwise from PATH. When a tool is missing the script says so, exits 3 and
-writes nothing.
+writes nothing. When a step exits non-zero the later steps do not run; the
+record is written and shows the failure, and the script exits 4.
 
 The second command regenerates every `[[picture]]` from the kept outputs.
 
