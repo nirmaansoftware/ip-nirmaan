@@ -141,7 +141,8 @@ How the kit works:
   no hiding style and no `kit-hidden` class, so with scripts off, before the
   script runs, or if it fails, the picture is complete; printing shows the
   answers too. An answer may be the steps list or part of a drawing, never Next,
-  Back or the readout. The readout's first words pose the question. Tests:
+  Back or the readout. Mark only the part that answers the question; hidden
+  answers keep their space. The readout's first words pose the question. Tests:
   `stepper_problems` and `predict_problems` in `tests/test_knowledge_kit.py`.
 - Drawings from `scripts/knowledge_draw.py` carry classes and no colours.
   `kit.css` gives every `svg.kd` lines and text in the text colour with no fill
