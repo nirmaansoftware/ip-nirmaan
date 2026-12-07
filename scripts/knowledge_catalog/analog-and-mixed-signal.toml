@@ -1,0 +1,11 @@
+title = "Analog and mixed signal"
+level = "E"
+
+lessons = [
+  {id = "ams-01", title = "Amplifiers and biasing"},
+  {id = "ams-02", title = "Current mirrors"},
+  {id = "ams-03", title = "Differential pairs"},
+  {id = "ams-04", title = "Op-amps"},
+  {id = "ams-05", title = "ADCs and DACs"},
+  {id = "ams-06", title = "PLLs and clocks"},
+]

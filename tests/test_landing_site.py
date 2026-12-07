@@ -394,7 +394,7 @@ def test_knowledge_tab_bar_is_the_same_on_every_shell_page() -> None:
         # A course page marks its track (or Start) as "true"; the home and track pages are the tab itself.
         assert len(current) == 1 and (url in COURSES or current == [(url, "page")]), url
         assert re.findall(r'class="ktabs__link" href="([^"]+)"', bar) == ["/knowledge/", *hubs], url
-        assert re.findall(r'class="ktabs__link" href="/knowledge/"[^>]*>([^<]+)<', bar) == ["Overview"], url
+        assert re.findall(r'class="ktabs__link" href="/knowledge/"[^>]*>([^<]+)<', bar) == ["Start"], url
         plain = re.sub(r' aria-current="(page|true)"', "", bar)
         first = first or plain
         assert plain == first, url

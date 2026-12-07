@@ -1,0 +1,13 @@
+title = "How a processor works"
+level = "S"
+
+lessons = [
+  {id = "cpu-01", title = "Instructions and the instruction set (RISC-V as the example)"},
+  {id = "cpu-02", title = "The datapath"},
+  {id = "cpu-03", title = "The control unit"},
+  {id = "cpu-04", title = "Single-cycle execution"},
+  {id = "cpu-05", title = "Pipelining"},
+  {id = "cpu-06", title = "Hazards and forwarding"},
+  {id = "cpu-07", title = "Caches and the memory hierarchy"},
+  {id = "cpu-08", title = "Interrupts and buses"},
+]

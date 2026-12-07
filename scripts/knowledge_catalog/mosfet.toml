@@ -1,0 +1,13 @@
+title = "The MOSFET"
+level = "S"
+
+lessons = [
+  {id = "mos-01", title = "The MOS capacitor"},
+  {id = "mos-02", title = "Threshold voltage and inversion"},
+  {id = "mos-03", title = "The transistor as a switch"},
+  {id = "mos-04", title = "Linear region and saturation"},
+  {id = "mos-05", title = "The I-V curves"},
+  {id = "mos-06", title = "PMOS, the mirror twin"},
+  {id = "mos-07", title = "Shrinking transistors: short channels and leakage"},
+  {id = "mos-08", title = "Beyond flat transistors: FinFET and gate-all-around"},
+]

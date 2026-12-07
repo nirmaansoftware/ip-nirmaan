@@ -1,0 +1,9 @@
+title = "Open PDKs and the open flow"
+level = "S/E"
+start_with = "idea-to-tape-out"
+
+lessons = [
+  {id = "pdk-01", title = "What is in a PDK"},
+  {id = "pdk-02", title = "Three open PDKs side by side"},
+  {id = "pdk-03", title = "The open RTL-to-GDS flow"},
+]
