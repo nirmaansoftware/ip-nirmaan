@@ -38,18 +38,6 @@ FACTCHECK = ROOT / "docs" / "knowledge-factcheck"
 # (check, target): the fix. A target is a page folder's name ("index" for
 # /knowledge/ itself) or a shared file's path under site/knowledge/.
 ALLOWLIST: dict[tuple[str, str], str] = {
-    # Found by these tests, not named in the council's defect list (C27); the
-    # same kind of fix as W0-6a.
-    ("no-infinite", "chip-business-map"): "W0-6a (extend): the .flow dashes run forever",
-    ("no-infinite", "india-chip-companies"): "W0-6a (extend): the .flow dashes run forever",
-    ("motion-scope", "india-sand-to-chips"): "W0-6a (extend): .legend span transition, not under html.motion",
-    ("motion-scope", "explainer.css"): "W0-6a (extend): the button colour transition, not under html.motion",
-    ("pointer-only", "kinds-of-chips"): "W0-6b: the chips in the picture take a click but no keyboard",
-    ("pointer-only", "wafer-to-chip"): "W0-6b (extend): the stations take a click but no keyboard",
-    ("drawn-svg", "how-chips-get-printed"): "W0-6c: four pictures are drawn by printing.js",
-    ("no-infinite", "how-chips-get-printed"): "W0-6c: the .beam dashes run forever",
-    ("js-api", "how-chips-get-printed"): "W0-6c: printing.js prints the fields on a setInterval timer",
-    ("drawn-svg", "india-sand-to-chips"): "W0-6c (extend): the map and cross-section are drawn by chips.js",
     ("product", "checking-a-chip"): "W0-6d: the VeriTriage line after the triage stop is removed",
 }
 

@@ -1,0 +1,9 @@
+title = "Fabrication and packaging"
+level = "S"
+
+lessons = [
+  {id = "fab-01", title = "Front end and back end of line"},
+  {id = "fab-02", title = "Lithography in numbers"},
+  {id = "fab-03", title = "Packaging: wire bond and flip chip"},
+  {id = "fab-04", title = "2.5D, 3D and chiplets"},
+]

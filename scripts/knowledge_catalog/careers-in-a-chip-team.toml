@@ -1,0 +1,11 @@
+title = "Careers in a chip team"
+level = "A/S"
+
+lessons = [
+  {id = "car-01", title = "Roles in a chip team"},
+  {id = "car-02", title = "What a design engineer does"},
+  {id = "car-03", title = "What a verification engineer does"},
+  {id = "car-04", title = "What a physical design engineer does"},
+  {id = "car-05", title = "What DFT and post-silicon validation engineers do"},
+  {id = "car-06", title = "Free tools you can install"},
+]

@@ -15,7 +15,8 @@ A folder holds:
 - the kept outputs (for example a VCD file, with its `$date` emptied) and the
   pictures drawn from them by `scripts/knowledge_draw.py`.
 
-`_example/` is a worked example: a half adder with a self-checking testbench.
+`_example/` is a worked example: a half adder with a self-checking testbench,
+and a state machine drawn from data (`detector.toml`).
 The leading underscore keeps it out of the lesson namespace.
 
 ## run.toml
@@ -90,6 +91,7 @@ python3 scripts/knowledge_draw.py bits --value -56 --width 8 --signed --id b8 --
 python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --expect y=1110 --id nand --label "A NAND gate"
 python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --expect y=1110 --id nand \
     --label "NAND truth table" --format html
+python3 scripts/knowledge_draw.py bit-states --width 4 --id b4 --label "Every pattern of four bits"
 ```
 
 The truth table is evaluated for every input row; `--expect` fails the command
@@ -109,18 +111,133 @@ too: its `run.toml` holds only `[[picture]]` entries, and `knowledge_draw.py
 folder <dir> --check` checks them. Such a folder is never passed to
 `knowledge_record.py`, which needs inputs and steps.
 
+`bit-states` writes a table of every pattern of 1 to 8 bits, in counting
+order, read unsigned, signed and hex: the stored states of the kit's bit
+register (`data-kit="bits"`, `site/README.md`). It costs about 1 KB at 4 bits,
+5 KB at 6 and 19 KB at 8, so keep a lesson's register small. A bit row's value
+slots carry `data-kit-v` (0 is the top bit) and its reading line
+`data-kit-read`, the hooks the register writes the stored row into.
+
+## State machines
+
+A state diagram needs no simulator either. Write the machine as a small TOML
+file and list it as a `[[picture]]` (`_example/detector.toml` is a Moore
+machine that finds 1, 0, 1):
+
+```toml
+kind = "moore"                  # or "mealy"
+inputs = ["x"]                  # at most 6
+outputs = ["y"]
+reset = "A"
+sequence = ["1", "0", "1"]      # the input bits of each clock, in input order
+states = [{ name = "A", out = "0" }, ...]          # Moore: out on each state
+transitions = [{ from = "A", to = "B", on = "1" }, ...]
+# Mealy: no out on states; each transition has out. "on" is a pattern of
+# 0, 1 and - (any), or a list of them; one transition per pair of states.
+```
+
+```
+python3 scripts/knowledge_draw.py fsm --spec detector.toml --id det --label "..."
+python3 scripts/knowledge_draw.py fsm --spec detector.toml --id det --label "..." --format html
+```
+
+The data is checked for every state and every input value: exactly one
+transition must match, or the command fails. The SVG puts up to 8 states on a
+circle with straight arrows (curved when two states point at each other); the
+table has one row per clock of the sequence, with the state during the clock,
+the input, the output (a Moore output from the state, a Mealy output from the
+transition) and the state after the clock edge. The kit's `data-kit="fsm"`
+player (`site/README.md`, "Knowledge kit") steps through those rows; a page
+using it links `fsm.css` after `kit.css` and `fsm.js` after `core.js`.
+
+## Circuits of gates
+
+`circuit` draws a small circuit from a TOML netlist, and with `--format html`
+writes its table of rows:
+
+```
+python3 scripts/knowledge_draw.py circuit --netlist mux2.toml --id mux2 --label "A 2-to-1 multiplexer ..."
+python3 scripts/knowledge_draw.py circuit --netlist mux2.toml --id mux2 --label "Every row" --format html
+```
+
+```toml
+inputs = ["s", "i0", "i1"]       # 1 to 6 input nets, top bit first in the table
+outputs = ["y"]                  # 1 to 6 nets driven by gates, drawn at the right edge
+expect = { y = "00110101" }      # optional: an output's column, row 0 first; any difference fails
+
+[[gate]]                         # 1 to 12 gates
+id = "ns"                        # the gate's name is the name of the net it drives
+type = "not"                     # and, or, xor, nand, nor, xnor (2 to 4 inputs) or not (1)
+in = ["s"]                       # its input nets, top pin first
+col = 0                          # optional: its column, counted from 0 at the left
+```
+
+Net names are plain names (letters, digits, `_`), not Python words such as
+`or` or `in`. Every net must be driven (an input or a gate) and go somewhere (a
+gate input or an output). A gate without `col` sits one column right of the
+gates driving it, so give `col` to line gates up (both AND gates of a
+multiplexer in one column) and to every gate of a loop. Within a column, gates
+stack top to bottom in the order they are listed: reorder them to untangle
+wires. When no layout keeps two nets' wires apart, the command says so and
+draws nothing.
+
+A circuit without a loop is evaluated for every input row. A circuit with a
+loop (an S-R latch) is refused unless it lists its states:
+
+```toml
+[[state]]                        # the first state: every input 0
+in = { s = 0, r = 0 }
+out = { q = 0, qn = 1 }
+
+[[state]]
+in = { s = 1, r = 0 }
+out = { q = 1, qn = 0 }
+```
+
+The first state's outputs are the starting values. From there the command
+flips one input at a time, from every state it reaches, and steps the circuit
+(every gate at once) until nothing changes; a circuit still changing after
+twice its number of gates, plus two, steps fails. The states reached
+must be exactly the states listed: a press that reaches one not listed, or a
+listed one never reached, fails. So the table holds every state a reader can
+reach by pressing the inputs, and only those.
+
+The picture shows the first row. Each net has one value slot,
+`data-kit-net="name"` (beside the input's name, at a gate's output, or beside
+the output's name), and its wire and branch dots carry `data-kit-wire="name"`,
+with `is-on` while the net is 1. Each table row carries `data-in`, `data-out`,
+`data-say` and `data-nets` (every net, inputs first, then gates in the order
+listed: `data-nets="s=0 i0=1 i1=0 ns=1 a0=1 a1=0 y=1"`); a state also carries
+`data-from`, the rows one press away from it. In a gates player
+(`data-kit="gates"`) the buttons pick the stored row, which fills the slots
+and lights the wires; with `data-from`, a press moves only to a row whose
+`data-from` names the row shown. Examples: `_example/mux2.toml`,
+`_example/full_adder.toml`, `_example/sr_latch.toml`.
+
 ## Classes the drawings use
 
 The drawings carry no colours. The kit's stylesheets colour them with the
 site's custom properties (in a player, lines and text in the text colour,
-shapes unfilled).
-Classes: `kd` on every drawing, then `kd-tt`, `kd-gate`, `kd-bits` or
-`kd-wave`; truth tables `kd-tt-row` (with `data-in`, `data-out`), `kd-tt-bg`,
-`kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; gates `kd-gate-body`,
+shapes unfilled; `kd-wave` in `site/knowledge/kit/v1/wave.css`, `kd-fsm` in
+`fsm.css`).
+Classes: `kd` on every drawing, then `kd-tt`, `kd-gate`, `kd-circuit`,
+`kd-bits`, `kd-wave` or `kd-fsm`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
+`kd-tt-bg`, `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; gates `kd-gate-body`,
 `kd-gate-back` (the extra curve of xor and xnor), `kd-bubble`, `kd-wire`,
-`kd-name`, `kd-v`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
+`kd-name`, `kd-v`; circuits also `kd-g` (one gate, with `data-gate`), `kd-dot`
+(a branch), `kd-net` (an inner net's name), `kd-state-table`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
 `kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`; waveforms `kd-cycle` (with
-`data-cycle`, `data-t0`, `data-t1`, `data-x0`, `data-x1`, `data-values`),
-`kd-slot`, `kd-sig`, `kd-clk`, `kd-sig-bit`, `kd-sig-bus`, `kd-name`,
-`kd-line`, `kd-edge`, `kd-x`, `kd-z`, `kd-bus`, `kd-val`, `kd-tick`,
-`kd-time`, `kd-cursor`; tables `kd-table`.
+`data-cycle`, `data-t0`, `data-t1`, `data-x0`, `data-x1`, `data-time`,
+`data-values`), `kd-slot`, `kd-sig`, `kd-clk`, `kd-sig-bit`, `kd-sig-bus`,
+`kd-name`, `kd-line`, `kd-edge`, `kd-x`, `kd-z`, `kd-bus`, `kd-val`,
+`kd-tick`, `kd-time`, `kd-cursor` (drawn at x = 0, hidden until the wave kit
+moves it); state machines `kd-state` (with `data-state`), `kd-node`,
+`kd-sname`, `kd-sout`, `kd-arc` (with `data-t`, `data-from`, `data-to`),
+`kd-edge`, `kd-head`, `kd-cond`, `kd-init`, and table rows `tr[data-step]`
+(with `data-clock`, `data-state`, `data-in`, `data-out`, `data-t`,
+`data-next`); tables `kd-table`, with `tr[data-cycle]` rows.
+
+A waveform becomes a cursor with the kit's `data-kit="wave"` (`site/README.md`,
+"Knowledge kit"): put the drawn SVG and its `--format html` table inside one
+element with that attribute, Previous and Next buttons and a readout, and link
+`wave.css` after `kit.css` and `wave.js` after `core.js`.

@@ -1,0 +1,15 @@
+title = "Writing hardware in Verilog and SystemVerilog"
+level = "S"
+
+lessons = [
+  {id = "rtl-01", title = "RTL is hardware, not a program"},
+  {id = "rtl-02", title = "Modules, ports and hierarchy"},
+  {id = "rtl-03", title = "Combinational logic and the accidental latch"},
+  {id = "rtl-04", title = "Sequential logic: blocking and nonblocking"},
+  {id = "rtl-05", title = "Resets"},
+  {id = "rtl-06", title = "Widths, signedness and X"},
+  {id = "rtl-07", title = "Parameters and generate"},
+  {id = "rtl-08", title = "What synthesis ignores"},
+  {id = "rtl-09", title = "Seeing your design: a first testbench and waveform"},
+  {id = "rtl-10", title = "Lint and coding style"},
+]

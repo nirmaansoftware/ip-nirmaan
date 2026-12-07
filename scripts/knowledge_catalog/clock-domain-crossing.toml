@@ -1,0 +1,12 @@
+title = "Clock domain crossing"
+level = "E"
+
+lessons = [
+  {id = "cdc-01", title = "Two clocks, two worlds"},
+  {id = "cdc-02", title = "Metastability and the two-flop synchronizer"},
+  {id = "cdc-03", title = "Crossing one bit"},
+  {id = "cdc-04", title = "Crossing many bits"},
+  {id = "cdc-05", title = "The asynchronous FIFO"},
+  {id = "cdc-06", title = "Reset crossings and the reset synchronizer"},
+  {id = "cdc-07", title = "Why simulation misses crossing bugs"},
+]

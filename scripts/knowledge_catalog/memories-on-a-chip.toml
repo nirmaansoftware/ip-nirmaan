@@ -1,0 +1,10 @@
+title = "Memories on a chip"
+level = "S/E"
+
+lessons = [
+  {id = "mem-01", title = "Register files and SRAM macros"},
+  {id = "mem-02", title = "Synchronous RAM in RTL"},
+  {id = "mem-03", title = "Ports and banks"},
+  {id = "mem-04", title = "The synchronous FIFO"},
+  {id = "mem-05", title = "Memory errors and ECC"},
+]

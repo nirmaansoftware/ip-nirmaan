@@ -1,0 +1,14 @@
+title = "CMOS circuits"
+level = "S"
+
+lessons = [
+  {id = "cmos-01", title = "The CMOS inverter"},
+  {id = "cmos-02", title = "The transfer curve and noise margins"},
+  {id = "cmos-03", title = "NAND, NOR and complex gates"},
+  {id = "cmos-04", title = "Pull-up and pull-down networks"},
+  {id = "cmos-05", title = "Pass transistors: strong and weak levels"},
+  {id = "cmos-06", title = "Sizing: why PMOS is wider"},
+  {id = "cmos-07", title = "Delay: a resistor charging a capacitor"},
+  {id = "cmos-08", title = "Where the power goes: dynamic and leakage"},
+  {id = "cmos-09", title = "Memory cells: SRAM 6T and DRAM 1T1C"},
+]
