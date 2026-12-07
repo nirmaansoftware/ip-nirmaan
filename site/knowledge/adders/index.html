@@ -250,14 +250,14 @@
 <section class="band alt" id="stop-5">
 <div class="wrap">
 <h2>The carry ripples: a wider adder waits longer</h2>
-<p>A stage cannot settle until its carry in has, and that comes from the stage to its right. In the picture, the carry made in stage 0 passes through stages 1, 2 and 3 one after another: it ripples along the chain, which names the adder. The answer does not appear all at once; the low bits are ready first, the top bit last.</p>
-<p>In the worst case the carry passes every stage. In the teaching model, one time unit per stage, a 4-bit adder can need 4 units and a 32-bit adder 32. The worst-case wait grows in step with the width: twice the bits, twice the wait.</p>
+<p>A stage cannot settle until its carry in has, and that comes from the stage to its right. In the picture, the carry made in stage 0 passes through stages 1 and 2 to stage 3 one after another: it ripples along the chain, which names the adder. The answer does not appear all at once; the low bits are ready first, the top bit last.</p>
+<p>In the worst case the carry passes every stage. In the teaching model, one time unit per stage, a 4-bit adder can need 4 units and a 32-bit adder 32. The worst-case wait grows in step with the width: twice the bits, about twice the wait.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: faster adders</summary>
 <p>A real N-bit ripple-carry adder takes, at worst, N &minus; 1 carry delays plus one sum delay. Two cures:</p>
 <ul>
 <li>Carry select: build the top half twice, one copy assuming a carry in of 0 and one of 1; a multiplexer picks one when the low half's carry arrives. That roughly halves the wait for about 50% more circuitry; repeated inside each half, the wait grows with log N.</li>
-<li>Carry lookahead: a AND b (c1 above) is generate, a carry made by the column itself; a XOR b (h above) is propagate, a carry in passed on. Each carry is generate OR (propagate AND the carry below); expanded, every carry comes straight from the inputs and the first carry in. Built as a tree, the wait grows with log N.</li>
+<li>Carry lookahead: a AND b (c1 in the full adder) is generate, a carry made by the column itself; a XOR b (h above) is propagate, a carry in passed on. Each carry is generate OR (propagate AND the carry below); expanded, every carry comes straight from the inputs and the first carry in. Built as a tree, the wait grows with log N.</li>
 </ul>
 </details>
 </div>
@@ -334,7 +334,7 @@
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a">Not quite: every column starts at once, but each waits for the carry from its right, and a carry may pass all 16 stages.</li>
-<li data-kit-for="b">Not quite: the wait grows in step with the width, not faster. Twice the bits, twice the wait.</li>
+<li data-kit-for="b">Not quite: the wait grows in step with the width, not faster. Twice the bits, about twice the wait.</li>
 <li data-kit-for="c" data-kit-right>Yes. In the worst case the carry passes every stage, one time unit each: 16 units.</li>
 </ul>
 </details>
