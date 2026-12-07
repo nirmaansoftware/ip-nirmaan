@@ -288,8 +288,9 @@ and cite.
   then press Next" (0). A second predict runs on the worked example's truth
   table, row ABC = 101; the three-gate circuit itself is not drawn until the
   `circuit` drawer lands (the table carries the lesson).
-- **Drawn by:** `gate` (one gate symbol) and `truth-table` (the gate's table
-  and the worked example's table). The pilot can start now.
+- **Drawn by:** needs drawer: `gate` (one gate symbol), and `truth-table` (the
+  gate's table and the worked example's table; exists). The pilot does not
+  start until the `gate` drawer merges in its own pull request (C9, C10).
 - **Kit:** `gates`, `stepper`, `quiz`.
 - **Stops:**
   1. A gate is a rule from inputs to one output.
@@ -623,19 +624,20 @@ check) and accepted them with required changes, which this version carries.
 ## Gaps and planned drawers
 
 **Drawers.** Every picture is drawn at build time by `scripts/knowledge_draw.py`
-(C10). Three drawers that these courses need do not exist yet. Each lands in its
+(C10). Four drawers that these courses need do not exist yet. Each lands in its
 own pull request (C9, C10), and a lesson whose picture needs one does not start
 until that drawer merges:
 
 | Drawer | What it draws | Lessons that need it |
 |---|---|---|
+| `gate` | one gate symbol | dl-03 (the pilot) |
 | `circuit` | a few gates laid out from a small netlist, evaluated by the same Python reference as the truth tables | eight lessons: dl-03 (later, for the worked example's circuit), dl-04, dl-06, dl-07, dl-08, cft-01, cft-05, cft-06 |
 | `kmap` | a K-map from the same truth table data, with a test that checks every cell against the table | dl-05 |
 | `wheel` | the n-bit number wheel from a width, using `from_bits` for both the unsigned and the signed reading | dl-02 |
 
-The pilot dl-03 does not wait for `circuit`: its gate symbol and truth tables
-use existing drawers, and the worked example's circuit is added once `circuit`
-lands. dl-01 can also start now.
+The pilot dl-03 waits for `gate` (its truth tables use the existing
+`truth-table` drawer), not for `circuit`: the worked example's circuit is added
+once `circuit` lands.
 
 **Floating point.** The GATE EC syllabus lists floating-point numbers; this
 course has no lesson and no Go deeper note on them. R1's scope is fixed at 8

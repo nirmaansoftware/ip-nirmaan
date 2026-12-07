@@ -751,13 +751,15 @@ check) and accepted them with required changes, which this version carries.
 
 | Drawer | What it draws | Lessons that need it |
 |---|---|---|
+| `gate` | one gate symbol | dl-03 (Digital logic) |
+| `fsm` | a state diagram | the lesson drawn by `fsm` (line 644 above) |
 | `circuit` | a few gates laid out from a small netlist, evaluated by the same Python reference as the truth tables | eight lessons across both courses: dl-03 (later, for its worked example's circuit), dl-04, dl-06, dl-07, dl-08, cft-01, cft-05, cft-06 |
 | `kmap` | a K-map from truth table data, every cell checked against the table | dl-05 (Digital logic) |
 | `wheel` | the n-bit number wheel, using `from_bits` for both readings | dl-02 (Digital logic) |
 | window overlay on `wave` | the setup and hold windows over a recorded waveform, labelled as the check | cft-06 |
 
 The lessons of this course whose pictures use only existing drawers (`wave`,
-`bits`, `fsm`, or a stepper over a stored table) are cft-02, cft-03, cft-04,
+`bits`, or a stepper over a stored table) are cft-02, cft-03, cft-04,
 cft-07, cft-08 and cft-09.
 
 ## Proposed catalog file

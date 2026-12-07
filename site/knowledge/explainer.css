@@ -136,4 +136,18 @@
   details.srcs[open] > summary { list-style-type: disclosure-open; margin-bottom: 0.75rem; }
   details.srcs > summary h2 { display: inline; margin: 0; }
   .srcs__count { color: var(--ink-3); font-weight: 600; margin-left: 0.35em; }
+
+  /* 5. The parts of a lesson built from scripts/knowledge_templates/lesson.html (council record 2026-12-07, C8) */
+  .kgoals { margin-bottom: var(--s2); }
+  .kgoals p { margin-bottom: 0.25rem; }
+  :is(.kgoals ul, ul.kmin) { margin: 0; padding-left: 1.2em; max-width: 66ch; }
+  :is(.kgoals, .kmin) li { margin-bottom: 0.35rem; }
+  ul.kmin { font-size: var(--fs-lede); line-height: 1.45; max-width: 46ch; }
+  .kbefore p { margin: 0; font-size: var(--fs-small); color: var(--ink-2); }
+  .quiz.kone { grid-template-columns: minmax(0, 1fr); max-width: 72ch; }
+  .kpic svg { display: block; width: 100%; height: auto; max-width: 640px; margin-bottom: var(--s2); }
+  .kpic [data-kit-steps] { margin: 0; padding-left: 1.4em; max-width: 66ch; }
+  .kwords { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; padding: 0; margin: 0; }
+  .kwords a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  dfn { font-style: normal; font-weight: 700; }
 }
