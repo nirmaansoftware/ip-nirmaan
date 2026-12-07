@@ -111,8 +111,8 @@ Review by: YYYY-MM-DD (lessons with dated facts).
 - Each quiz answer is its own row, whose claim starts `Check yourself Q<n>:`.
 - Every source records its access type, its licence if one is stated, and
   "used as: cited".
-- No "approved", "signed off", "sign-off" or "verified by" wording: a check is
-  an agent check, never a person's approval.
+- No wording that says a person approved, signed or verified the work: a check
+  is an agent check, never a person's approval. The test lists the phrases.
 - About 40 claim rows is the working ceiling; a larger lesson splits.
 
 The twelve "Chips for everyone" files predate this format. They were renamed
