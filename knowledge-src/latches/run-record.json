@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-07",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "d_latch.sv": "48fa9f8bfc366ca7b1a70587c01b0f3307c36d296a12f869cd3e97639d6d3bde",
+    "d_latch_pulse_tb.sv": "cd8018da9005bab906dcfdb14044ecce544a96436e272f22324043a3988723d3",
+    "d_latch_tb.sv": "c65e0250377fd63dfe95a9638ef79b37a13367a6d7728c83afec82154c6448fd"
+  },
+  "outputs": {
+    "latch.vcd": "dfd9f712de0fbacbac5f02a615548ea166c0e49611fabe8610936478a1624789",
+    "pulse.vcd": "aad1e67e5e2adb694c13661904f5bd803842188ef9baaae8bd2c2e00ff1389b0"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 d_latch.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "a87c2ca8b1224d670997539a4c819368242785f9b6f268496936fdf06c6e9e90",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.052 <date> rev vUNKNOWN-built20260905",
+        "- Verilator: Built from 0.033 MB sources in 2 modules, into 0.013 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing d_latch_tb.sv d_latch.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "58a653efd559cd4c03550857ab33ae88e886539f17dc121add9554d8321534c9",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.052 <date> rev vUNKNOWN-built20260905",
+        "- Verilator: Built from 0.050 MB sources in 3 modules, into 0.025 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing d_latch_pulse_tb.sv d_latch.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "6353cf960dffc62ca225d3030a1e7b8f387d4546564999ad712c943e221e1f94",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.052 <date> rev vUNKNOWN-built20260905",
+        "- Verilator: Built from 0.050 MB sources in 3 modules, into 0.033 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o latch.vvp d_latch.sv d_latch_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n latch.vvp",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "58ed2ef3ad00c6cb50068bd6065bd4fdf599ddd6e601c944f163f29439195a55",
+      "output": [
+        "VCD info: dumpfile latch.vcd opened for output.",
+        "PASS: q matched at all 8 checks",
+        "d_latch_tb.sv:41: $finish called at 30 (1ns)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o pulse.vvp d_latch.sv d_latch_pulse_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n pulse.vvp",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "735858647accf62417ad7084b950f8d94fbc82a9f67e8cd85bf757bcc4224756",
+      "output": [
+        "VCD info: dumpfile pulse.vcd opened for output.",
+        "PASS: q rose at 5 ns, fell at 6 ns, and did not move after that",
+        "d_latch_pulse_tb.sv:38: $finish called at 20 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "PATH",
+      "version": "Icarus Verilog version 13.0 (stable) (v13_0)"
+    },
+    "verilator": {
+      "from": "PATH",
+      "version": "Verilator 5.052 2026-09-05 rev vUNKNOWN-built20260905"
+    },
+    "vvp": {
+      "from": "PATH",
+      "version": "Icarus Verilog runtime version 13.0 (stable) (v13_0)"
+    }
+  }
+}

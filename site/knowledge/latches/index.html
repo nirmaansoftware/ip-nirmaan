@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latches · IP Nirmaan Knowledge</title>
+<meta name="description" content="A door that stays open while the enable is high.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/latches/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/latches/">
+<meta property="og:title" content="Latches">
+<meta property="og:description" content="A door that stays open while the enable is high.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion: the waveforms scroll sideways on a narrow screen, and the drawn tables. */
+@layer pages {
+  .kfig { margin: var(--s2) 0 0; }
+  .kscroll { overflow-x: auto; }
+  .kscroll svg { display: block; width: 100%; min-width: 34rem; max-width: 48rem; height: auto; }
+  .kq .kscroll svg { min-width: 0; max-width: 28rem; }
+  .kpred { margin-top: var(--s2); }
+  .kd-table { margin-top: 0.5rem; }
+  .kd-table caption { font-size: var(--fs-small); }
+  .kd-table :is(th, td) { text-align: center; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/gates.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/gates.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Overview</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Clocks, flip-flops and timing</li><li aria-current="page">Latches</li></ol></nav>
+<p class="eyebrow">Lesson 2 of 9 in Clocks, flip-flops and timing · About 13 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Clocks, flip-flops and timing, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Latches</h1>
+<p class="lead" id="in-one-line">A latch is a one-bit memory with a door: while its enable input is 1 the door is open and the output copies the input, and when the enable goes to 0 the door shuts and the output keeps the last value it had.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>trace a D latch's output Q through a waveform, both while its enable is 1 and while it is 0;</li>
+<li>explain why a D latch is called transparent, and why it has no forbidden input;</li>
+<li>predict what a latch passes on when its input changes briefly while it is enabled.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Why circuits need memory.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (11)</summary><ol><li><a href="#picture">A D latch, one change at a time</a></li><li><a href="#stop-1">Adding an enable to the S-R latch</a></li><li><a href="#stop-2">The D latch: one data input, no forbidden pair</a></li><li><a href="#stop-3">Transparent while enabled, holding while not</a></li><li><a href="#stop-4">Reading a latch waveform</a></li><li><a href="#stop-5">What transparency lets through</a></li><li><a href="#example">Worked example: tracing Q through the recorded run</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band" id="picture">
+<div class="wrap">
+<h2>A D latch, one change at a time</h2>
+<p>A D latch has a data input D, an enable input EN and an output Q. The picture shows EN and D from a recorded run. Look at what D does while EN is 1, and while it is 0.</p>
+<figure class="kfig kq">
+<div class="kscroll" tabindex="0" role="group" aria-label="The question picture; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="lq" viewBox="0 0 444 132" role="img" aria-label="Waveform of EN and D from 0 to 14 ns: EN is 1 until 10 ns, then 0. D rises at 3 ns, falls at 7 ns and rises again at 12 ns. Q is not shown: predict it."><g class="kd-cycle" id="lq-c0" data-cycle="0" data-t0="0" data-t1="3" data-x0="96" data-x1="160" data-time="0 ns" data-values="EN=1;D=0"><rect class="kd-slot" x="96" y="8" width="64" height="88"/></g><g class="kd-cycle" id="lq-c1" data-cycle="1" data-t0="3" data-t1="7" data-x0="160" data-x1="224" data-time="3 ns" data-values="EN=1;D=1"><rect class="kd-slot" x="160" y="8" width="64" height="88"/></g><g class="kd-cycle" id="lq-c2" data-cycle="2" data-t0="7" data-t1="10" data-x0="224" data-x1="288" data-time="7 ns" data-values="EN=1;D=0"><rect class="kd-slot" x="224" y="8" width="64" height="88"/></g><g class="kd-cycle" id="lq-c3" data-cycle="3" data-t0="10" data-t1="12" data-x0="288" data-x1="352" data-time="10 ns" data-values="EN=0;D=0"><rect class="kd-slot" x="288" y="8" width="64" height="88"/></g><g class="kd-cycle" id="lq-c4" data-cycle="4" data-t0="12" data-t1="14" data-x0="352" data-x1="416" data-time="12 ns" data-values="EN=0;D=1"><rect class="kd-slot" x="352" y="8" width="64" height="88"/></g><g class="kd-sig kd-sig-bit" data-signal="EN"><text class="kd-name" x="84" y="35" text-anchor="end">EN</text><path class="kd-line" d="M96 16H288"/><path class="kd-line" d="M288 44H416"/><path class="kd-line kd-edge" d="M288 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="D"><text class="kd-name" x="84" y="79" text-anchor="end">D</text><path class="kd-line" d="M96 88H160"/><path class="kd-line" d="M160 60H224"/><path class="kd-line kd-edge" d="M160 60V88"/><path class="kd-line" d="M224 88H352"/><path class="kd-line kd-edge" d="M224 60V88"/><path class="kd-line" d="M352 60H416"/><path class="kd-line kd-edge" d="M352 60V88"/></g><path class="kd-tick" d="M96 96v6M160 96v6M224 96v6M288 96v6M352 96v6M416 96v6"/><text class="kd-time" x="96" y="120" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="120" text-anchor="middle">3 ns</text><text class="kd-time" x="224" y="120" text-anchor="middle">7 ns</text><text class="kd-time" x="288" y="120" text-anchor="middle">10 ns</text><text class="kd-time" x="352" y="120" text-anchor="middle">12 ns</text><text class="kd-time" x="416" y="120" text-anchor="middle">14 ns</text><path class="kd-cursor" id="lq-cursor" d="M0 8V96"/></svg>
+</div>
+<figcaption class="cap">The question: EN and D from 0 to 14 ns. Q is not drawn here.</figcaption>
+</figure>
+<div class="kpred" id="latch-steps" data-kit="stepper" data-kit-predict data-kit-count="Change {k} of {n}.">
+<ol data-kit-steps data-kit-answer>
+<li>7 ns: EN is 1, so the latch is open and Q follows D down to 0.</li>
+<li>12 ns: EN is 0, so the latch is closed and Q holds 0, although D is now 1.</li>
+<li>20 ns: EN goes back to 1 while D is 0, so Q stays 0: it follows a D that is 0.</li>
+<li>24 ns: D rises while EN is 1, so Q rises with it.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the changes">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">7 ns</button>
+<button type="button" data-kit-at="1">12 ns</button>
+<button type="button" data-kit-at="2">20 ns</button>
+<button type="button" data-kit-at="3">24 ns</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">D falls at 7 ns while EN is 1, and rises at 12 ns while EN is 0. Predict Q just after each change, then press Next.</p>
+</div>
+</div>
+<figure class="kfig wave" data-kit="wave" data-kit-say="At {t}: {v}.">
+<div class="kscroll" data-kit-answer="latch-steps" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="lw" viewBox="0 0 636 176" role="img" aria-label="Waveform of the recorded D latch run, 0 to 30 ns. EN is 1 from 0 to 10 ns, 0 from 10 to 20 ns and 1 from 20 to 30 ns. D rises at 3, falls at 7, rises at 12, falls at 15 and rises at 24 ns. Q is 0, then 1 from 3 ns, 0 from 7 ns, stays 0 from 10 to 20 ns while D changes, and is 1 from 24 ns."><g class="kd-cycle" id="lw-c0" data-cycle="0" data-t0="0" data-t1="3" data-x0="96" data-x1="160" data-time="0 ns" data-values="EN=1;D=0;Q=0"><rect class="kd-slot" x="96" y="8" width="64" height="132"/></g><g class="kd-cycle" id="lw-c1" data-cycle="1" data-t0="3" data-t1="7" data-x0="160" data-x1="224" data-time="3 ns" data-values="EN=1;D=1;Q=1"><rect class="kd-slot" x="160" y="8" width="64" height="132"/></g><g class="kd-cycle" id="lw-c2" data-cycle="2" data-t0="7" data-t1="10" data-x0="224" data-x1="288" data-time="7 ns" data-values="EN=1;D=0;Q=0"><rect class="kd-slot" x="224" y="8" width="64" height="132"/></g><g class="kd-cycle" id="lw-c3" data-cycle="3" data-t0="10" data-t1="12" data-x0="288" data-x1="352" data-time="10 ns" data-values="EN=0;D=0;Q=0"><rect class="kd-slot" x="288" y="8" width="64" height="132"/></g><g class="kd-cycle" id="lw-c4" data-cycle="4" data-t0="12" data-t1="15" data-x0="352" data-x1="416" data-time="12 ns" data-values="EN=0;D=1;Q=0"><rect class="kd-slot" x="352" y="8" width="64" height="132"/></g><g class="kd-cycle" id="lw-c5" data-cycle="5" data-t0="15" data-t1="20" data-x0="416" data-x1="480" data-time="15 ns" data-values="EN=0;D=0;Q=0"><rect class="kd-slot" x="416" y="8" width="64" height="132"/></g><g class="kd-cycle" id="lw-c6" data-cycle="6" data-t0="20" data-t1="24" data-x0="480" data-x1="544" data-time="20 ns" data-values="EN=1;D=0;Q=0"><rect class="kd-slot" x="480" y="8" width="64" height="132"/></g><g class="kd-cycle" id="lw-c7" data-cycle="7" data-t0="24" data-t1="30" data-x0="544" data-x1="608" data-time="24 ns" data-values="EN=1;D=1;Q=1"><rect class="kd-slot" x="544" y="8" width="64" height="132"/></g><g class="kd-sig kd-sig-bit" data-signal="EN"><text class="kd-name" x="84" y="35" text-anchor="end">EN</text><path class="kd-line" d="M96 16H288"/><path class="kd-line" d="M288 44H480"/><path class="kd-line kd-edge" d="M288 16V44"/><path class="kd-line" d="M480 16H608"/><path class="kd-line kd-edge" d="M480 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="D"><text class="kd-name" x="84" y="79" text-anchor="end">D</text><path class="kd-line" d="M96 88H160"/><path class="kd-line" d="M160 60H224"/><path class="kd-line kd-edge" d="M160 60V88"/><path class="kd-line" d="M224 88H352"/><path class="kd-line kd-edge" d="M224 60V88"/><path class="kd-line" d="M352 60H416"/><path class="kd-line kd-edge" d="M352 60V88"/><path class="kd-line" d="M416 88H544"/><path class="kd-line kd-edge" d="M416 60V88"/><path class="kd-line" d="M544 60H608"/><path class="kd-line kd-edge" d="M544 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="Q"><text class="kd-name" x="84" y="123" text-anchor="end">Q</text><path class="kd-line" d="M96 132H160"/><path class="kd-line" d="M160 104H224"/><path class="kd-line kd-edge" d="M160 104V132"/><path class="kd-line" d="M224 132H544"/><path class="kd-line kd-edge" d="M224 104V132"/><path class="kd-line" d="M544 104H608"/><path class="kd-line kd-edge" d="M544 104V132"/></g><path class="kd-tick" d="M96 140v6M160 140v6M224 140v6M288 140v6M352 140v6M416 140v6M480 140v6M544 140v6M608 140v6"/><text class="kd-time" x="96" y="164" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="164" text-anchor="middle">3 ns</text><text class="kd-time" x="224" y="164" text-anchor="middle">7 ns</text><text class="kd-time" x="288" y="164" text-anchor="middle">10 ns</text><text class="kd-time" x="352" y="164" text-anchor="middle">12 ns</text><text class="kd-time" x="416" y="164" text-anchor="middle">15 ns</text><text class="kd-time" x="480" y="164" text-anchor="middle">20 ns</text><text class="kd-time" x="544" y="164" text-anchor="middle">24 ns</text><text class="kd-time" x="608" y="164" text-anchor="middle">30 ns</text><path class="kd-cursor" id="lw-cursor" d="M0 8V140"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the run">
+<button type="button" data-kit-back>Previous change</button>
+<button type="button" data-kit-next>Next change</button>
+</div>
+<p data-kit-readout aria-live="polite">Press Next change to put the cursor on the first change of the run.</p>
+</div>
+<div data-kit-answer="latch-steps">
+<table class="kd-table kd-wave-table" id="lw-table"><caption>The D latch run, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">EN</th><th scope="col">D</th><th scope="col">Q</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>3 ns</td><td>1</td><td>1</td><td>1</td></tr><tr data-cycle="2"><th scope="row">2</th><td>7 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>10 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>12 ns</td><td>0</td><td>1</td><td>0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>15 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="6"><th scope="row">6</th><td>20 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="7"><th scope="row">7</th><td>24 ns</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+</div>
+</figure>
+<p class="cap">Drawn from a recorded run of a small D latch in a Verilog simulator. Each column is one change, so the columns are not to scale: the time under each line says when it happened, and the times are the test's own, not the speed of a real circuit. Simplified model: zero delay. A real latch takes a short time to pass D to Q.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Adding an enable to the S-R latch</h2>
+<p>The S-R latch from the last lesson sets Q to 1 when S = 1, resets it to 0 when R = 1, and holds it while S = R = 0. It answers its inputs at once, whenever they change. Often a circuit needs to say when a latch may change, and to make it ignore its inputs the rest of the time.</p>
+<p>An <dfn id="term-enable">enable</dfn> is an extra input that decides whether a latch listens to its other inputs: while the enable is 1 they act, and while it is 0 they are ignored and the latch holds its value. It is written EN or E; some texts call it the gate, G.</p>
+<p>One way to add it: put an AND gate in front of S and another in front of R, each with EN as its second input. While EN = 0 both AND gates give 0, so the inner latch sees S = R = 0 and holds, whatever S and R do. While EN = 1 each AND gate passes its input through, and the circuit acts as a plain S-R latch. This is the gated S-R latch. It keeps the old problem: with EN = 1, S = R = 1 forces both outputs to 0, so that pair is still avoided.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>The D latch: one data input, no forbidden pair</h2>
+<p>A <dfn id="term-d-latch">D latch</dfn> has one data input, D, and an enable: while EN = 1, Q copies D, and while EN = 0, Q keeps the last value. D stands for data. It is a gated S-R latch with D wired to S and NOT D, through an inverter, wired to R. S and R are then always opposite, so S = R = 1 can never happen: the D latch has no forbidden input, and Q and its opposite output Q' always disagree.</p>
+<p>Below, S and R are the inputs that reach the inner S-R latch (after the AND gates), and Qold is the value Q held just before. Press EN, D and Qold to choose a row.</p>
+<div class="gates kfig" data-kit="gates">
+<table class="kd-table kd-tt-table" id="dl-table"><caption>D latch built from a gated S-R latch: S = EN AND D, R = EN AND NOT D, and the Q that results</caption><thead><tr><th scope="col" class="kd-in">EN</th><th scope="col" class="kd-in">D</th><th scope="col" class="kd-in">Qold</th><th scope="col" class="kd-out">S</th><th scope="col" class="kd-out">R</th><th scope="col" class="kd-out">Q</th></tr></thead><tbody><tr data-row="0" data-in="000" data-out="000" data-say="EN = 0, D = 0, Qold = 0, so S = 0, R = 0, Q = 0"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="001" data-out="001" data-say="EN = 0, D = 0, Qold = 1, so S = 0, R = 0, Q = 1"><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr data-row="2" data-in="010" data-out="000" data-say="EN = 0, D = 1, Qold = 0, so S = 0, R = 0, Q = 0"><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="3" data-in="011" data-out="001" data-say="EN = 0, D = 1, Qold = 1, so S = 0, R = 0, Q = 1"><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr data-row="4" data-in="100" data-out="010" data-say="EN = 1, D = 0, Qold = 0, so S = 0, R = 1, Q = 0"><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr data-row="5" data-in="101" data-out="010" data-say="EN = 1, D = 0, Qold = 1, so S = 0, R = 1, Q = 0"><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr data-row="6" data-in="110" data-out="101" data-say="EN = 1, D = 1, Qold = 0, so S = 1, R = 0, Q = 1"><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr data-row="7" data-in="111" data-out="101" data-say="EN = 1, D = 1, Qold = 1, so S = 1, R = 0, Q = 1"><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="D latch inputs"><button type="button" data-kit-input aria-pressed="false">EN</button><button type="button" data-kit-input aria-pressed="false">D</button><button type="button" data-kit-input aria-pressed="false">Qold</button></div>
+<p data-kit-readout aria-live="polite">Press EN, D or Qold to flip it.</p></div>
+</div>
+<p>In the four rows with EN = 0, S and R are both 0 and Q equals Qold: the latch holds. In the four rows with EN = 1, exactly one of S and R is 1 and Q equals D. No row has S = R = 1.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: the same latch from a multiplexer</summary>
+<p>A D latch can also be a 2-to-1 multiplexer whose output is wired back to its own 0 input. D goes to the 1 input and EN drives the select line. With select 1 the output is D; with select 0 the output is fed its own value, a loop of positive feedback that holds the bit. The loop is why the circuit is no longer combinational. As gates, the version above is a NOR S-R latch, two AND gates and an inverter.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Transparent while enabled, holding while not</h2>
+<p>While EN = 1, Q follows D the whole time: every change on D shows up on Q. The latch is then <dfn id="term-transparent">transparent</dfn>: while it is enabled, D passes through to Q as if the latch were not there, like a window you look straight through. When EN goes to 0 the latch closes, and Q keeps the value D had at that moment, whatever D does next.</p>
+<p>What matters is the level of EN, 1 or 0, for as long as it lasts, not the moment it changes. That makes a latch <dfn id="term-level-sensitive">level-sensitive</dfn>: its output can change at any time while its enable is at the active level, and at no time while it is not.</p>
+<p>So a latch is not the same thing as a flip-flop. The flip-flop of the next lesson copies D only at the instant its clock changes, called an edge, and ignores D the rest of the time. A latch copies D for the whole time EN is 1.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Reading a latch waveform</h2>
+<p>A <dfn id="term-waveform">waveform</dfn> is a picture of signals over time. Time runs from left to right, each signal has its own row, and a signal is drawn high while it is 1 and low while it is 0. An upright step is a change.</p>
+<p>To trace Q of a D latch from a waveform:</p>
+<ol>
+<li>Find the stretches where EN is 1. In each one, Q is the same as D, change for change.</li>
+<li>Find each moment EN falls to 0. Read D there: Q holds that value until EN is 1 again.</li>
+<li>When EN rises again, Q takes whatever D is at that moment, and follows it from then on.</li>
+</ol>
+<p>In the drawings on this page each column is one change of the run, so short and long stretches get the same width. The cursor marks one column at a time and the readout gives the time and every value there.</p>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>What transparency lets through</h2>
+<p>Because the latch is open for the whole time EN is 1, anything that happens on D in that time reaches Q. A short pulse on D, even one nobody meant to store, such as a brief wrong value while another part of the circuit is still changing, comes out on Q as the same pulse. A pulse while EN is 0 does not get through: the latch is closed.</p>
+<p>This is fine when the job is to pass a value along and then hold it. It needs care when the latch's output feeds back, through other logic, into its own D: if EN stays 1 too long, the new value runs round the loop and changes Q again before the latch closes.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: latches used on purpose, and the loop problem</summary>
+<p>D latches are often used in the input and output ports of chips, where a value is passed through and then held. To store state in a loop without the timing worry above, one design puts two latches back to back with their enables opposite, so one is always closed and there is never an open path from the input to the output. That register, and why it changes only at a clock edge, is the next lesson. With a single latch in a loop, EN must stay 1 long enough for D to reach Q but drop before the new value gets round the loop, a narrow window that is hard to hit every time.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: tracing Q through the recorded run</h2>
+<p>The run in the picture: EN is 1 from 0 to 10 ns, 0 from 10 to 20 ns and 1 from 20 to 30 ns. D rises at 3 ns, falls at 7 ns, rises at 12 ns, falls at 15 ns and rises at 24 ns. Q starts at 0.</p>
+<ul>
+<li>0 to 10 ns, EN = 1, open: Q follows D. Q is 1 from 3 ns and 0 again from 7 ns.</li>
+<li>10 ns, EN falls while D is 0: the latch closes holding 0.</li>
+<li>12 ns and 15 ns, EN = 0, closed: D rises and falls, and Q stays 0.</li>
+<li>20 ns, EN rises while D is 0: open again, and Q stays 0.</li>
+<li>24 ns, EN = 1: D rises and Q rises with it, to 1 until the run ends at 30 ns.</li>
+</ul>
+<p>So Q is 1 from 3 to 7 ns and from 24 ns on, and 0 the rest of the time. D changed five times; Q changed three times, at 3, 7 and 24 ns, each while EN was 1. The table under the picture lists the same values, column by column.</p>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>In the picture, move the cursor with Next change or the arrow keys, and say Q at each change before you read it. Then try this second recorded run of the same latch: D pulses high from 5 to 6 ns while EN is 1, and again from 14 to 15 ns while EN is 0. Predict which pulse reaches Q, then move the cursor.</p>
+<figure class="kfig wave" data-kit="wave" data-kit-say="At {t}: {v}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="The second run's waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="pw" viewBox="0 0 508 176" role="img" aria-label="Waveform of the second recorded run, 0 to 20 ns. EN is 1 until 10 ns, then 0. D pulses high from 5 to 6 ns and again from 14 to 15 ns. Q copies the first pulse, high from 5 to 6 ns, and stays 0 through the second."><g class="kd-cycle" id="pw-c0" data-cycle="0" data-t0="0" data-t1="5" data-x0="96" data-x1="160" data-time="0 ns" data-values="EN=1;D=0;Q=0"><rect class="kd-slot" x="96" y="8" width="64" height="132"/></g><g class="kd-cycle" id="pw-c1" data-cycle="1" data-t0="5" data-t1="6" data-x0="160" data-x1="224" data-time="5 ns" data-values="EN=1;D=1;Q=1"><rect class="kd-slot" x="160" y="8" width="64" height="132"/></g><g class="kd-cycle" id="pw-c2" data-cycle="2" data-t0="6" data-t1="10" data-x0="224" data-x1="288" data-time="6 ns" data-values="EN=1;D=0;Q=0"><rect class="kd-slot" x="224" y="8" width="64" height="132"/></g><g class="kd-cycle" id="pw-c3" data-cycle="3" data-t0="10" data-t1="14" data-x0="288" data-x1="352" data-time="10 ns" data-values="EN=0;D=0;Q=0"><rect class="kd-slot" x="288" y="8" width="64" height="132"/></g><g class="kd-cycle" id="pw-c4" data-cycle="4" data-t0="14" data-t1="15" data-x0="352" data-x1="416" data-time="14 ns" data-values="EN=0;D=1;Q=0"><rect class="kd-slot" x="352" y="8" width="64" height="132"/></g><g class="kd-cycle" id="pw-c5" data-cycle="5" data-t0="15" data-t1="20" data-x0="416" data-x1="480" data-time="15 ns" data-values="EN=0;D=0;Q=0"><rect class="kd-slot" x="416" y="8" width="64" height="132"/></g><g class="kd-sig kd-sig-bit" data-signal="EN"><text class="kd-name" x="84" y="35" text-anchor="end">EN</text><path class="kd-line" d="M96 16H288"/><path class="kd-line" d="M288 44H480"/><path class="kd-line kd-edge" d="M288 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="D"><text class="kd-name" x="84" y="79" text-anchor="end">D</text><path class="kd-line" d="M96 88H160"/><path class="kd-line" d="M160 60H224"/><path class="kd-line kd-edge" d="M160 60V88"/><path class="kd-line" d="M224 88H352"/><path class="kd-line kd-edge" d="M224 60V88"/><path class="kd-line" d="M352 60H416"/><path class="kd-line kd-edge" d="M352 60V88"/><path class="kd-line" d="M416 88H480"/><path class="kd-line kd-edge" d="M416 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="Q"><text class="kd-name" x="84" y="123" text-anchor="end">Q</text><path class="kd-line" d="M96 132H160"/><path class="kd-line" d="M160 104H224"/><path class="kd-line kd-edge" d="M160 104V132"/><path class="kd-line" d="M224 132H480"/><path class="kd-line kd-edge" d="M224 104V132"/></g><path class="kd-tick" d="M96 140v6M160 140v6M224 140v6M288 140v6M352 140v6M416 140v6M480 140v6"/><text class="kd-time" x="96" y="164" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="164" text-anchor="middle">5 ns</text><text class="kd-time" x="224" y="164" text-anchor="middle">6 ns</text><text class="kd-time" x="288" y="164" text-anchor="middle">10 ns</text><text class="kd-time" x="352" y="164" text-anchor="middle">14 ns</text><text class="kd-time" x="416" y="164" text-anchor="middle">15 ns</text><text class="kd-time" x="480" y="164" text-anchor="middle">20 ns</text><path class="kd-cursor" id="pw-cursor" d="M0 8V140"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the second run">
+<button type="button" data-kit-back>Previous change</button>
+<button type="button" data-kit-next>Next change</button>
+</div>
+<p data-kit-readout aria-live="polite">Press Next change to put the cursor on the first change of the second run.</p>
+</div>
+<table class="kd-table kd-wave-table" id="pw-table"><caption>The pulse run, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">EN</th><th scope="col">D</th><th scope="col">Q</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>5 ns</td><td>1</td><td>1</td><td>1</td></tr><tr data-cycle="2"><th scope="row">2</th><td>6 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>10 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>14 ns</td><td>0</td><td>1</td><td>0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>15 ns</td><td>0</td><td>0</td><td>0</td></tr></tbody></table>
+</figure>
+<div class="quiz kone">
+<details><summary>Show what happens</summary><p>The first pulse appears on Q, high from 5 to 6 ns, the same pulse as on D: the latch was open. The second does not: EN was 0, so the latch was closed and Q stayed 0.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>EN is 1 and D goes from 0 to 1 at 4 ns. What is Q at 5 ns?</legend>
+<label><input type="radio" name="q1" value="a"> 1</label>
+<label><input type="radio" name="q1" value="b"> 0, because Q waits for EN to change</label>
+<label><input type="radio" name="q1" value="c"> It cannot be known without a clock</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. While EN is 1 the latch is open and Q follows D, so Q is 1 from 4 ns.</li>
+<li data-kit-for="b">Not quite: a latch does not wait for EN to change. While EN is 1, Q follows D at once.</li>
+<li data-kit-for="c">Not quite: a D latch has no clock. EN = 1 is enough to know that Q equals D.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>EN is 0 and D changes from 1 to 0. What does Q do?</legend>
+<label><input type="radio" name="q2" value="a"> It follows D to 0</label>
+<label><input type="radio" name="q2" value="b"> It holds the value it had</label>
+<label><input type="radio" name="q2" value="c"> It becomes unknown until EN is 1 again</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is what happens while EN is 1. With EN = 0 the latch is closed.</li>
+<li data-kit-for="b" data-kit-right>Yes. With EN = 0 the latch ignores D and Q keeps its last value.</li>
+<li data-kit-for="c">Not quite: holding is what a closed latch is for. Q keeps a definite value.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Is a D latch edge-triggered, like a flip-flop?</legend>
+<label><input type="radio" name="q3" value="a"> Yes: it copies D only when EN rises</label>
+<label><input type="radio" name="q3" value="b"> Yes: it copies D only when EN falls</label>
+<label><input type="radio" name="q3" value="c"> No: it is level-sensitive, and Q follows D for as long as EN is 1</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that describes a flip-flop. A latch keeps following D after EN rises, for as long as EN stays 1.</li>
+<li data-kit-for="b">Not quite: when EN falls the latch closes on the value D has then, but before that Q followed D the whole time EN was 1.</li>
+<li data-kit-for="c" data-kit-right>Yes. A latch responds to the level of EN, not to its edges: it is transparent the whole time EN is 1.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>D has a pulse 1 ns long while EN is 1. What reaches Q?</legend>
+<label><input type="radio" name="q4" value="a"> The same pulse</label>
+<label><input type="radio" name="q4" value="b"> Nothing: a latch ignores pulses that short</label>
+<label><input type="radio" name="q4" value="c"> A 1 that stays until EN falls</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. The latch is transparent while EN is 1, so Q copies D: it rises and falls with the pulse.</li>
+<li data-kit-for="b">Not quite: an open latch passes everything on D. In the second run the 5 to 6 ns pulse came out on Q.</li>
+<li data-kit-for="c">Not quite: Q falls again when D falls, because the latch is still open. It only holds once EN is 0.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From "Comparators and a tiny ALU": is 0111 + 0001 = 1000 right when all three are read as signed 4-bit numbers?</legend>
+<label><input type="radio" name="q5" value="a"> Yes: 7 + 1 = 8</label>
+<label><input type="radio" name="q5" value="b"> No: the sum overflowed, so 1000 reads as -8</label>
+<label><input type="radio" name="q5" value="c"> No: the top bit carried out, so the sum is lost</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 8 does not fit in signed 4 bits, which run from -8 to 7. 1000 is read as -8.</li>
+<li data-kit-for="b" data-kit-right>Yes. 7 + 1 = 8 is outside -8 to 7. The bits 1000 read as -8, so the signed sum overflowed.</li>
+<li data-kit-for="c">Not quite: 0111 + 0001 has no carry out of the top bit. The problem is overflow: the true sum does not fit.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>An enable decides when a latch listens: while EN is 1 its output can change, and while EN is 0 it holds.</li>
+<li>A D latch copies D to Q while enabled and keeps the last value when EN falls. D and NOT D drive the inner S-R latch, so it has no forbidden input.</li>
+<li>A latch is level-sensitive and transparent: everything on D while EN is 1 reaches Q, short pulses too. A flip-flop copies only at an edge.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-enable">enable</a></li>
+<li><a href="#term-d-latch">D latch</a></li>
+<li><a href="#term-transparent">transparent</a></li>
+<li><a href="#term-level-sensitive">level-sensitive</a></li>
+<li><a href="#term-waveform">waveform</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(4)</span></summary>
+<ol>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_10.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 10: Multivibrators</a>, Tony R. Kuphaldt, undated. Read on 7 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/">6.004 Computation Structures, 5.1 Annotated Slides: Sequential Logic</a>, MIT OpenCourseWare, Spring 2017. Read on 7 December 2026.</li>
+<li><a href="https://en.wikibooks.org/wiki/Digital_Circuits/Latches">Digital Circuits: Latches</a>, Wikibooks, last edited 5 February 2024. Read on 7 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_2.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 2: Binary Arithmetic</a>, Tony R. Kuphaldt, undated. Read on 7 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 7 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 2 of 9 in Clocks, flip-flops and timing</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
