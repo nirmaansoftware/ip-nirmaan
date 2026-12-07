@@ -286,6 +286,15 @@ def test_gate_refuses_shapes_it_cannot_draw(argv: list[str], capsys) -> None:
     assert "knowledge_draw:" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("fmt", ["svg", "html"])
+def test_gate_checks_its_expected_column_in_either_format(fmt: str, capsys) -> None:
+    base = ["gate", "--type", "nand", "--in", "a,b", "--out", "y", "--id", "g", "--label", "x", "--format", fmt]
+    assert kd.main([*base, "--expect", "y=1110"]) == 0
+    capsys.readouterr()
+    assert kd.main([*base, "--expect", "y=0001"]) == 2
+    assert "disagrees with its expected column" in capsys.readouterr().err
+
+
 def test_gate_refuses_an_unknown_type() -> None:
     with pytest.raises(SystemExit):
         kd.parser().parse_args(["gate", "--type", "maj", "--in", "a,b,c", "--id", "g", "--label", "x"])

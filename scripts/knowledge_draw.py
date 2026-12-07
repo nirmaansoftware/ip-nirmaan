@@ -607,6 +607,7 @@ def parser() -> argparse.ArgumentParser:
     gate.add_argument("--type", dest="kind", required=True, choices=sorted(GATE_BASE))
     gate.add_argument("--in", dest="inputs", required=True, help="inputs, comma separated, first is the top bit")
     gate.add_argument("--out", dest="out_name", default="y", help="the output's name (default y)")
+    gate.add_argument("--expect", action="append", default=[], help="NAME=BITS: the column you expect, row 0 first")
     common(gate)
     bits = sub.add_parser("bits", help="a row of bits with weights, read unsigned, signed and hex")
     bits.add_argument("--value", type=_int, required=True, help="decimal, 0b or 0x; negative for two's complement")
@@ -636,9 +637,10 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
         return draw(inputs, list(outputs), rows, args.id, args.label)
     if args.command == "gate":
         inputs = [s.strip() for s in args.inputs.split(",") if s.strip()]
+        rows = truth_rows(inputs, {args.out_name: gate_expression(args.kind, inputs)},
+                          _pairs(args.expect, "--expect"))  # checked for the svg too
         if args.format == "svg":
             return gate_svg(args.kind, inputs, args.out_name, args.id, args.label)
-        rows = truth_rows(inputs, {args.out_name: gate_expression(args.kind, inputs)})
         return truth_table_html(inputs, [args.out_name], rows, args.id, args.label)
     if args.command == "bits":
         draw = bits_svg if args.format == "svg" else bits_html
