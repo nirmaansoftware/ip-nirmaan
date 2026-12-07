@@ -1,0 +1,49 @@
+# The pictures of /knowledge/k-maps/, drawn by scripts/knowledge_draw.py (no recorded run).
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/k-maps --check
+# Every function is written as the OR of its minterms, so each map and table is evaluated from the
+# truth table data, and --expect checks the column. kmap refuses a group that is not 1, 2, 4, 8 or 16
+# neighbouring 1s in a rectangle (edges wrapping).
+
+# The central picture: F = sum of minterms 0, 2, 4, 6. The table beside the map, each row lighting
+# with its cell (--steps: row k and cell k at step k, the group at step 8). The predict answer is
+# the group and the sum line (--answer 0).
+[[picture]]
+out = "fold-table.svg"
+argv = ["truth-table", "--in", "A,B,C", "--out", "F=~A & ~B & ~C | ~A & B & ~C | A & ~B & ~C | A & B & ~C",
+        "--expect", "F=10101010", "--steps", "--id", "tt",
+        "--label", "Truth table of F(A, B, C), rows 0 to 7: F is 1, 0, 1, 0, 1, 0, 1, 0."]
+
+[[picture]]
+out = "fold-map.svg"
+argv = ["kmap", "--in", "A,B,C", "--out", "F=~A & ~B & ~C | ~A & B & ~C | A & ~B & ~C | A & B & ~C",
+        "--expect", "F=10101010", "--group", "0,2,4,6", "--answer", "0", "--steps", "--id", "km",
+        "--label", "K-map of F(A, B, C): rows A = 0 and 1, columns BC in Gray order 00, 01, 11, 10. Both rows read 1, 0, 0, 1. One group of four joins columns 00 and 10 across the edges: F = C'."]
+
+# Stop 6: four inputs, the four corners.
+[[picture]]
+out = "corners.svg"
+argv = ["kmap", "--in", "A,B,C,D", "--out", "F=~A & ~B & ~C & ~D | ~A & ~B & C & ~D | A & ~B & ~C & ~D | A & ~B & C & ~D",
+        "--expect", "F=1010000010100000", "--group", "0,2,8,10", "--id", "k4",
+        "--label", "K-map of F(A, B, C, D): rows AB, columns CD, both in Gray order. The 1s of rows 0, 2, 8 and 10 sit in the four corners, one group across both pairs of edges: F = B'D'."]
+
+# Worked example: F = sum of minterms 0, 2, 3, 7, its map, and the check table for the gates player:
+# G is the simplified form, and --expect holds both columns to the same bits.
+[[picture]]
+out = "worked.svg"
+argv = ["kmap", "--in", "A,B,C", "--out", "F=~A & ~B & ~C | ~A & B & ~C | ~A & B & C | A & B & C",
+        "--expect", "F=10110001", "--group", "0,2", "--group", "3,7", "--id", "kw",
+        "--label", "K-map of F(A, B, C), 1 in m0, m2, m3 and m7. Groups: m0 with m2 across the edges, A'C'; m3 with m7, BC. F = A'C' + BC."]
+
+[[picture]]
+out = "check.html"
+argv = ["truth-table", "--in", "A,B,C", "--out", "F=~A & ~B & ~C | ~A & B & ~C | ~A & B & C | A & B & C",
+        "--out", "G=~A & ~C | B & C", "--expect", "F=10110001", "--expect", "G=10110001", "--id", "ck", "--format", "html",
+        "--label", "F, from the table, and G = A'C' + BC, for every row"]
+
+# Try it: the worked example with a third group, m2 with m3, which covers no new 1. Drawn as the
+# map's table form (cells, then each group's cells, then the sum line) to keep within the budget.
+[[picture]]
+out = "try.html"
+argv = ["kmap", "--in", "A,B,C", "--out", "F=~A & ~B & ~C | ~A & B & ~C | ~A & B & C | A & B & C",
+        "--expect", "F=10110001", "--group", "0,2", "--group", "3,7", "--group", "2,3", "--id", "kt", "--format", "html",
+        "--label", "The worked example's map with a third group, m2 with m3"]
