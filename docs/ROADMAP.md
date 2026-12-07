@@ -373,6 +373,7 @@ M33 learning proposals through reviewed tasks. Details and reasons:
 - **Landing page**: live at https://ip.nirmaan.online since 2026-09-28 (Vercel project `ip-nirmaan` in the Nirmaan team, deploys on every merge to `main`; DNS is a CNAME at Hostinger). See `site/README.md`.
 - **Moving the repo out of iCloud** would remove the test hangs entirely. The owner has chosen to keep it in `~/Documents` for now.
 - **The PyPI name** `ip-nirmaan`: publishing an initial release would reserve it. Needs the owner's explicit go-ahead.
+- **Knowledge course portal** (not a milestone): tracks, courses and lessons inside ip.nirmaan.online/knowledge, built in waves under `docs/KNOWLEDGE_RULES.md`; plan, gates and curriculum in `council/records/2026-12-07-knowledge-courses.md`. Success is counted from records: lessons live with every gate met, corrections after merge (target zero), recorded accessibility and budget runs.
 <!-- review:roadmap-scope:end -->
 
 ## Principles that do not change
