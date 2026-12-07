@@ -5,7 +5,7 @@ time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
         --expect sum=0110 --id ha-tt --label "Truth table of a half adder"
     python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --id g1 --label "..."
     python3 scripts/knowledge_draw.py bits --value -56 --width 8 --signed --id b8 --label "..."
-    python3 scripts/knowledge_draw.py bit-states --width 4 --id b4 --label "..."
+    python3 scripts/knowledge_draw.py bit-states --width 4 --readings unsigned,hex --id b4 --label "..."
     python3 scripts/knowledge_draw.py wave --vcd run.vcd --signals clk,d,q=Q --clock clk --id w1 --label "..."
     python3 scripts/knowledge_draw.py fsm --spec machine.toml --id m1 --label "..."
     python3 scripts/knowledge_draw.py folder knowledge-src/<slug> [--check]
@@ -287,19 +287,39 @@ def to_hex(bits: str) -> str:
     return "0x" + format(int(bits, 2), f"0{(len(bits) + 3) // 4}X")
 
 
+READINGS = ("unsigned", "signed", "hex")  # every reading, in the order a drawing shows them
+
+
 def bits_readout(bits: str) -> dict[str, str]:
     return {"bits": bits, "unsigned": str(from_bits(bits, False)), "signed": str(from_bits(bits, True)),
             "hex": to_hex(bits)}
 
 
-def bits_svg(value: int, width: int, signed: bool, ident: str, label: str) -> str:
+def readings_arg(text: str) -> tuple[str, ...]:
+    """``--readings``: a comma list drawn from READINGS, shown in READINGS order. A lesson taught
+    before two's complement asks for ``unsigned,hex``."""
+    names = [n.strip() for n in text.split(",") if n.strip()]
+    bad = [n for n in names if n not in READINGS]
+    if not names or bad or len(set(names)) != len(names):
+        raise argparse.ArgumentTypeError(f"readings are a comma list of {', '.join(READINGS)}, "
+                                         f"each at most once; got {text!r}")
+    return tuple(n for n in READINGS if n in names)
+
+
+def reading_line(read: Mapping[str, str], readings: Sequence[str] = READINGS) -> str:
+    """The words a bit row reads aloud, the same words the kit's register builds from a stored row."""
+    return ", ".join(f"{name} {read[name]}" for name in readings)
+
+
+def bits_svg(value: int, width: int, signed: bool, ident: str, label: str,
+             readings: Sequence[str] = READINGS) -> str:
     bits = to_bits(value, width)
     read = bits_readout(bits)
     box, gap, left = 52, 6, 8
     total = left * 2 + width * box + (width - 1) * gap
     parts = [_svg_open("bits", ident, label, total, 150)]
-    parts.append(f'<g class="kd-bitrow" data-bits="{bits}" data-unsigned="{read["unsigned"]}" '
-                 f'data-signed="{read["signed"]}" data-hex="{read["hex"]}">')
+    data = "".join(f' data-{name}="{read[name]}"' for name in readings)
+    parts.append(f'<g class="kd-bitrow" data-bits="{bits}"{data}>')
     for i, bit in enumerate(bits):
         k = width - 1 - i
         weight = -(2 ** k) if signed and k == width - 1 else 2 ** k
@@ -312,14 +332,14 @@ def bits_svg(value: int, width: int, signed: bool, ident: str, label: str) -> st
                      f'data-kit-v="{i}">{bit}</text>'
                      + _text(x + box / 2, 100, "kd-w", str(weight)) + "</g>")
     parts.append("</g>")
-    line = f"unsigned {read['unsigned']}, signed {read['signed']}, hex {read['hex']}"
     parts.append(f'<text class="kd-read" x="{left}" y="136" text-anchor="start" data-kit-read="">'
-                 f"{_esc(line)}</text>")
+                 f"{_esc(reading_line(read, readings))}</text>")
     parts.append("</svg>")
     return "".join(parts) + "\n"
 
 
-def bits_html(value: int, width: int, signed: bool, ident: str, label: str) -> str:
+def bits_html(value: int, width: int, signed: bool, ident: str, label: str,
+              readings: Sequence[str] = READINGS) -> str:
     bits = to_bits(value, width)
     read = bits_readout(bits)
     weights = [-(2 ** k) if signed and k == width - 1 else 2 ** k for k in range(width - 1, -1, -1)]
@@ -329,25 +349,26 @@ def bits_html(value: int, width: int, signed: bool, ident: str, label: str) -> s
     return (f'<table class="kd-table kd-bits-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f'<thead><tr><td></td>{idx}</tr></thead><tbody><tr><th scope="row">Value</th>{vals}</tr>'
             f'<tr><th scope="row">Weight</th>{wts}</tr></tbody></table>'
-            f'<p class="kd-read">unsigned {read["unsigned"]}, signed {read["signed"]}, hex {read["hex"]}</p>\n')
+            f'<p class="kd-read">{_esc(reading_line(read, readings))}</p>\n')
 
 
 MAX_STATE_BITS = 8
 
 
-def bit_states_html(width: int, ident: str, label: str) -> str:
-    """Every pattern of ``width`` bits, in counting order, read unsigned, signed and hex: the stored
-    states of the kit's bit register (``data-kit="bits"``). A row header holds the pattern; the
-    column headers are the words the register reads aloud. 4 bits take about 1 KB, 8 bits about 17 KB.
+def bit_states_html(width: int, ident: str, label: str, readings: Sequence[str] = READINGS) -> str:
+    """Every pattern of ``width`` bits, in counting order, read unsigned, signed and hex (or only
+    ``readings``): the stored states of the kit's bit register (``data-kit="bits"``). A row header
+    holds the pattern; the column headers are the words the register reads aloud. 4 bits take about
+    1 KB, 8 bits about 19 KB, or about 16 KB read unsigned and hex only.
     """
     if not 1 <= width <= MAX_STATE_BITS:
         raise ValueError(f"a table of every state takes a width of 1 to {MAX_STATE_BITS} bits")
-    head = "".join(f'<th scope="col">{name}</th>' for name in ("bits", "unsigned", "signed", "hex"))
+    head = "".join(f'<th scope="col">{name}</th>' for name in ("bits", *readings))
     body = []
     for pattern in range(2 ** width):
         read = bits_readout(format(pattern, f"0{width}b"))
-        body.append(f'<tr><th scope="row">{read["bits"]}</th><td>{read["unsigned"]}</td><td>{read["signed"]}</td>'
-                    f'<td>{read["hex"]}</td></tr>')
+        cells = "".join(f"<td>{read[name]}</td>" for name in readings)
+        body.append(f'<tr><th scope="row">{read["bits"]}</th>{cells}</tr>')
     return (f'<table class="kd-table kd-states-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f'<thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table>\n')
 
@@ -830,13 +851,16 @@ def parser() -> argparse.ArgumentParser:
     gate.add_argument("--out", dest="out_name", default="y", help="the output's name (default y)")
     gate.add_argument("--expect", action="append", default=[], help="NAME=BITS: the column you expect, row 0 first")
     common(gate)
+    readings_help = f"the readings shown, comma separated, from {','.join(READINGS)} (default all three)"
     bits = sub.add_parser("bits", help="a row of bits with weights, read unsigned, signed and hex")
     bits.add_argument("--value", type=_int, required=True, help="decimal, 0b or 0x; negative for two's complement")
     bits.add_argument("--width", type=int, required=True)
     bits.add_argument("--signed", action="store_true", help="label the top bit with its negative weight")
+    bits.add_argument("--readings", type=readings_arg, default=READINGS, help=readings_help)
     common(bits)
     states = sub.add_parser("bit-states", help="a table of every pattern of WIDTH bits (HTML only), for the kit")
     states.add_argument("--width", type=int, required=True, help=f"1 to {MAX_STATE_BITS}")
+    states.add_argument("--readings", type=readings_arg, default=READINGS, help=readings_help)
     states.add_argument("--id", required=True, help="id of the table is ID-table")
     states.add_argument("--label", required=True, help="the table's caption")
     states.add_argument("-o", "--output", help="write here instead of stdout")
@@ -873,10 +897,10 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
             return gate_svg(args.kind, inputs, args.out_name, args.id, args.label)
         return truth_table_html(inputs, [args.out_name], rows, args.id, args.label)
     if args.command == "bit-states":
-        return bit_states_html(args.width, args.id, args.label)
+        return bit_states_html(args.width, args.id, args.label, args.readings)
     if args.command == "bits":
         draw = bits_svg if args.format == "svg" else bits_html
-        return draw(args.value, args.width, args.signed, args.id, args.label)
+        return draw(args.value, args.width, args.signed, args.id, args.label, args.readings)
     if args.command == "fsm":
         import tomllib
 

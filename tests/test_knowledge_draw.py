@@ -188,6 +188,78 @@ def test_bit_row_shows_weights_and_all_three_readings():
     assert "unsigned 200, signed -56, hex 0xC8" in kd.bits_html(-56, 8, True, "b8", "x")
 
 
+# Today's bytes, from the drawer before --readings existed: the default must never move.
+DEFAULT_SHA256 = {
+    ("bit-states", "--width", "8", "--id", "s", "--label", "All patterns"):
+        "9da0331527c917f98701f363e288b9dd01ab4b3e156c8c85fbc95e4ab3ae759e",
+    ("bits", "--value", "-56", "--width", "8", "--signed", "--id", "b8", "--label", "x"):
+        "7ab32196f78badc2c8eda53101c85fd9b9e6e58eb2d858cd532cccd6849fc445",
+    ("bits", "--value", "-56", "--width", "8", "--signed", "--id", "b8", "--label", "x", "--format", "html"):
+        "b7801344d8dc4cc27a4e603be76b2d81605befe2286d54d174f10a47926b0ed9",
+}
+
+
+def _draw(argv) -> str:
+    return kd.render(kd.parser().parse_args(list(argv)))
+
+
+@pytest.mark.parametrize("argv", list(DEFAULT_SHA256))
+def test_readings_default_is_the_output_from_before_the_option(argv):
+    import hashlib
+
+    text = _draw(argv)
+    assert hashlib.sha256(text.encode()).hexdigest() == DEFAULT_SHA256[argv]
+    assert _draw([*argv, "--readings", "unsigned,signed,hex"]) == text
+
+
+def test_readings_unsigned_and_hex_leave_out_signed_everywhere():
+    svg = _draw(["bits", "--value", "200", "--width", "8", "--id", "b8", "--label", "x",
+                 "--readings", "unsigned,hex"])
+    row = next(g for g in _svg(svg).iter(f"{SVG}g") if g.get("class") == "kd-bitrow")
+    assert {k: v for k, v in row.attrib.items() if k.startswith("data-")} == \
+        {"data-bits": "11001000", "data-unsigned": "200", "data-hex": "0xC8"}
+    assert re.findall(r'data-kit-read="">([^<]+)<', svg) == ["unsigned 200, hex 0xC8"]
+    html_ = _draw(["bits", "--value", "200", "--width", "8", "--id", "b8", "--label", "x",
+                   "--readings", "unsigned,hex", "--format", "html"])
+    assert '<p class="kd-read">unsigned 200, hex 0xC8</p>' in html_
+    table = _draw(["bit-states", "--width", "8", "--id", "s", "--label", "x", "--readings", "hex,unsigned"])
+    assert re.findall(r'<th scope="col">(\w+)</th>', table) == ["bits", "unsigned", "hex"]
+    rows = re.findall(r'<tr><th scope="row">([01]+)</th>((?:<td>[^<]*</td>)*)</tr>', table)
+    assert len(rows) == 256 and not re.search(r"\bsigned", table) and "-" not in "".join(cells for _, cells in rows)
+    for pattern, cells in rows:
+        assert re.findall(r"<td>([^<]*)</td>", cells) == [str(int(pattern, 2)), kd.to_hex(pattern)]
+
+
+@pytest.mark.parametrize("bad", ["bin", "", ",", "decimal", "unsigned,unsigned", "unsigned,octal"])
+@pytest.mark.parametrize("command", [["bits", "--value", "5", "--width", "4"], ["bit-states", "--width", "4"]])
+def test_readings_refuse_a_bad_list(command, bad, capsys):
+    with pytest.raises(SystemExit) as stop:
+        kd.main([*command, "--id", "b", "--label", "x", "--readings", bad])
+    assert stop.value.code == 2 and "readings are a comma list" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("readings", [("unsigned", "hex"), ("signed",), kd.READINGS])
+def test_each_stored_row_reads_as_the_drawn_reading_line(readings):
+    # The kit's register reads a row as "<column head> <cell>" joined by ", " (bits.js); that must be
+    # the reading line the drawer writes for the same pattern.
+    flag = ["--readings", ",".join(readings)]
+    table = _draw(["bit-states", "--width", "4", "--id", "s", "--label", "x", *flag])
+    heads = re.findall(r'<th scope="col">(\w+)</th>', table)[1:]
+    for pattern, cells in re.findall(r'<tr><th scope="row">([01]+)</th>((?:<td>[^<]*</td>)*)</tr>', table):
+        kit = ", ".join(f"{h} {c}" for h, c in zip(heads, re.findall(r"<td>([^<]*)</td>", cells)))
+        svg = _draw(["bits", "--value", str(int(pattern, 2)), "--width", "4", "--id", "b", "--label", "x", *flag])
+        assert re.findall(r'data-kit-read="">([^<]+)<', svg) == [kit], pattern
+
+
+def test_a_picture_entry_passes_readings_in_its_argv(tmp_path):
+    (tmp_path / "run.toml").write_text(
+        '[[picture]]\nout = "reg.html"\nargv = ["bit-states", "--width", "2", "--readings", "unsigned,hex", '
+        '"--id", "r", "--label", "Every pattern of two bits"]\n', encoding="utf-8")
+    assert kd.run_folder(tmp_path, check=False) == 0
+    assert "<td>3</td><td>0x3</td></tr>" in (tmp_path / "reg.html").read_text(encoding="utf-8")
+    assert kd.run_folder(tmp_path, check=True) == 0
+
+
 # --- waveforms --------------------------------------------------------------------------------------
 
 def test_vcd_reader_on_the_fixture():

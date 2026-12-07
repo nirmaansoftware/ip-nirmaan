@@ -269,10 +269,16 @@ def next_course(cat: Catalog, course: Course) -> Course | None:
 
 
 def minutes(lesson: Lesson) -> int:
-    """Reading time from the page's own words: no generated region, picture, script or sources."""
+    """Reading time from the page's own words: no generated region, picture, drawn table (class
+    ``kd-table``, written by knowledge_draw.py), script or sources. A table a person wrote counts."""
     page = (KNOWLEDGE / lesson.slug / "index.html").read_text(encoding="utf-8")
+    return reading_minutes(page[page.index("<main"):page.index("</main>")])
+
+
+def reading_minutes(main: str) -> int:
     main = re.sub(r"<!-- knav:(\w+) -->.*?<!-- /knav:\1 -->|<(svg|script|style)\b.*?</\2>|<section[^>]*"
-                  r'\bid="sources".*?</section>', " ", page[page.index("<main"):page.index("</main>")], flags=re.S)
+                  r'\bid="sources".*?</section>|<table\b[^>]*\bclass="(?:[^"]*\s)?kd-table[\s"].*?</table>',
+                  " ", main, flags=re.S)
     words = len(re.findall(r"\w+(?:['\u2019]\w+)*", html.unescape(re.sub(r"<[^>]+>", " ", main))))
     return max(1, round(words / WORDS_PER_MINUTE))
 
