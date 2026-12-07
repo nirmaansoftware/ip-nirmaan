@@ -134,3 +134,15 @@ switch drawing, text and `aria-pressed` by keyboard (Enter and Space); the slide
 "Close" at 6 and "Lined up!" at 1. The beam animation runs one iteration. No console errors or
 warnings and no failed requests (two runs saw a local server connection reset on a font or script,
 which did not recur on six reruns), no off-site requests, no sideways scroll.
+
+Later the same day: with scripts off, the lamp text ("1 line fits") had sat beside the deep
+ultraviolet drawing (8 lines). Now, with scripts off only, the light section is one column: the
+drawing (at most 660 px wide), a line under it saying "The drawing shows deep ultraviolet. Lamp light
+and extreme ultraviolet are described after it.", then the deep ultraviolet text, then lamp light and
+extreme ultraviolet, each under its own heading and none beside a drawing. Scripts on is unchanged.
+
+Browser check (scripts off, rerun): 2026-12-07, Playwright (Chromium): 390 px and 1280 px, light and
+dark, scripts off: the drawing shows deep ultraviolet, the line under it shows, all three texts sit below
+the drawing with deep ultraviolet first. Scripts on at 390 and 1280 px: the line is hidden and the
+chosen light's text sits beside (1280 px) or under (390 px) its drawing as before. No console errors
+(one local server connection reset on a font in one run), no off-site requests, no sideways scroll.

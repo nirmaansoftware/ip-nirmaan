@@ -53,7 +53,12 @@ html.motion .beam{animation:shine 1.2s ease-out backwards}
 .lbl{font:800 18px var(--body);fill:var(--ink)}
 .f{fill:#3b4aa8;fill-opacity:.14;stroke:#3b4aa8;stroke-opacity:.35}
 .f.p{fill:#ff5a1f;fill-opacity:.85;stroke:#fff}
-.lg:not(.cur),.js .lt:not(.cur),#gsvg:not(.ok) .tip,html:not(.js) .jsonly{display:none}
+.lg:not(.cur),.js .lt:not(.cur),#gsvg:not(.ok) .tip,html:not(.js) .jsonly,.js .nojs{display:none}
+/* Scripts off: the drawing (deep ultraviolet) and its text come first, the other two lights follow below it. */
+html:not(.js) .kstage{grid-template-columns:minmax(0,1fr)}
+html:not(.js) .lfig{max-width:660px}
+html:not(.js) #ltxt{display:flex;flex-direction:column}
+html:not(.js) .lt.cur{order:-1}
 #gsvg.ok circle{stroke:#fff}
 .parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);margin-top:18px}
 .parts .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 17px var(--body);margin-bottom:8px}
@@ -245,6 +250,7 @@ html.motion .beam{animation:shine 1.2s ease-out backwards}
 <g class="lg"><path d="M0 87.5q3.375 -77 6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0t6.75 0" fill="none" stroke="#8b5cf6" stroke-width="3"/><path d="M18.5 182h13v133h-13zM44.5 182h13v133h-13zM70.5 182h13v133h-13zM96.5 182h13v133h-13zM122.5 182h13v133h-13zM148.5 182h13v133h-13zM174.5 182h13v133h-13zM200.5 182h13v133h-13zM226.5 182h13v133h-13zM252.5 182h13v133h-13zM278.5 182h13v133h-13zM304.5 182h13v133h-13zM330.5 182h13v133h-13zM356.5 182h13v133h-13zM382.5 182h13v133h-13zM408.5 182h13v133h-13zM434.5 182h13v133h-13zM460.5 182h13v133h-13zM486.5 182h13v133h-13zM512.5 182h13v133h-13zM538.5 182h13v133h-13zM564.5 182h13v133h-13zM590.5 182h13v133h-13zM616.5 182h13v133h-13zM642.5 182h13v133h-13zM668.5 182h13v133h-13z" fill="#2f5bea"/></g>
 </svg></div>
 <p class="scale">The whole box is 700 nanometres wide, about one hundredth of the width of a hair. Top: one light wave. Bottom: the thinnest lines it can print in one pass.</p>
+<p class="scale nojs">The drawing shows deep ultraviolet. Lamp light and extreme ultraviolet are described after it.</p>
 </div>
 <div>
 <div class="row jsonly" id="lights" role="group" aria-label="Choose a light"><button type="button" id="light-lamp" aria-pressed="false">Lamp light</button><button type="button" id="light-duv" aria-pressed="true">Deep ultraviolet</button><button type="button" id="light-euv" aria-pressed="false">Extreme ultraviolet</button></div>
