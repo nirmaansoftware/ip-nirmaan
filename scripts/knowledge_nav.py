@@ -157,7 +157,7 @@ def schema_problems(cat: Catalog) -> list[str]:
             problems.append(f"{at}: needs a title and a level in {sorted(COURSE_LEVELS)}")
         if course.track and not 3 <= len(course.lessons) <= 10:
             problems.append(f"{at}: a course has 3 to 10 lessons (C1)")
-        if course.start_with and course.start_with not in seen:
+        if course.start_with and course.start_with not in {x.slug for x in cat.lessons}:
             problems.append(f"{at}: start_with {course.start_with} is not a lesson")
         if any(lesson.status == "live" for lesson in course.lessons) and not course.published:
             problems.append(f"{at}: a course goes live with all its lessons or none (C7)")
@@ -541,8 +541,9 @@ def write_home(cat: Catalog) -> tuple[Path, str]:
                 'Suggested route</h2>\n      <p class="section__text">Every published lesson, course by course, in the'
                 ' order we suggest.</p>\n    </div>\n    <ol class="kroute" role="list">\n' + route
                 + "\n    </ol>\n  </div>\n</section>")
-    c = published(cat)[0]
-    return path, fill(page, "end", shell_end(None, (url(c.slug), "Start with the first course", c.title, c.tagline)))
+    c = next(iter(published(cat)), None)
+    first = (url(c.slug), "Start with the first course", c.title, c.tagline) if c else None
+    return path, fill(page, "end", shell_end(None, first))
 
 
 def write_track(cat: Catalog, i: int) -> tuple[Path, str]:
@@ -564,9 +565,9 @@ def write_track(cat: Catalog, i: int) -> tuple[Path, str]:
     p = cat.tracks[i - 1] if i else None
     prev = (url(p.slug), "Previous track", p.label, p.tagline) if p else (HOME[0], "Previous", *HOME[1:])
     n_ = cat.tracks[i + 1] if i + 1 < len(cat.tracks) else None
-    c = published(cat)[0]
+    c = next(iter(published(cat)), None)
     nxt = (url(n_.slug), "Next track", n_.label, n_.tagline) if n_ else (
-        url(c.slug), "Start with the first course", c.title, c.tagline)
+        (url(c.slug), "Start with the first course", c.title, c.tagline) if c else None)
     return path, fill(page, "end", shell_end(prev, nxt))
 
 

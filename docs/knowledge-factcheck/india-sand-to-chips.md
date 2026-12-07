@@ -2,7 +2,7 @@
 Date: 2026-12-06. Written by the builder (agent). Checked by qa-evidence, market-research and claims pass (agent check), 2026-12-06.
 
 Scope: the claims added tonight (three Go deeper layers, two Who makes it tables, one share line). The main
-line, the map pins and the India outline's source are recorded in 2026-12-06-parts-1-2-main-lines.md. All
+line, the map pins and the India outline's source are recorded in the main-lines section at the end of this file. All
 sources opened and read on 6 December 2026.
 
 | # | Claim as on the page | Source (title, publisher, date, URL) | Where in the source | Verdict |
@@ -34,3 +34,44 @@ sources opened and read on 6 December 2026.
 | 25 | UMC and ASE in the tables | umc.com and aseglobal.com pages | Both returned 403 | removed |
 
 Claims pass (2026-12-06): no IP Nirmaan in the body beyond the crumbs and the names line; no banned or hype words; no currency amounts (TrendForce headline amount kept out of link and source titles); no M&A; names line present; no em or en dashes. Every source above re-opened on 6 December 2026. Not re-checked (outside scope): the main line, map and chips.js; the part 3 main line's uniqueness sentence about ASML is checked in that page's file.
+
+---
+
+Moved here unchanged from `2026-12-06-parts-1-2-main-lines.md` on 2026-12-07, when fact-check files were renamed by slug.
+
+# Fact check: main lines of parts 1 and 2 (/knowledge/sand-to-wafer/, /knowledge/india-sand-to-chips/)
+
+Date: 2026-12-06. Written by the integrator (agent) from two fact-check seat passes (agent check), 2026-12-06.
+Never a person's approval. Every source was opened and read on 6 December 2026 (free, no login).
+
+Scope: the founder's main lines, the part 2 map and its pins (chips.js), as published in this pull request. The
+Go deeper layers and Who makes it tables come later and have their own files. pib.gov.in and pmindia.gov.in
+returned 403, so other sources were used.
+
+## Part 2: India to chips
+
+| # | Claim as on the page | Source (title, publisher, date, URL) | Where in the source | Verdict |
+|---|---|---|---|---|
+| 1 | Pin 1, Shankargarh: very pure silica sand, used to make glass | IMYB 2022 Uttar Pradesh review, Indian Bureau of Mines, 2024, https://ibm.gov.in/writereaddata/files/1732535811674466039bcaf27_Uttar_Pradesh_IMYB_2022.pdf | "high quality silica sand, an important source of glass sand, that contains 98% SiO2 ... found at Shankargarh" | reworded (was "bright white ... famous for glassmaking"; colour and fame not in the source) |
+| 2 | Pin 2, Bundi: silica sand and quartz | IMYB 2022 Volume I (State Reviews), Indian Bureau of Mines, https://www.ibm.gov.in/writereaddata/files/1733387072675163402ac2bIMYB_2022_Volume_I.pdf | Rajasthan: "quartz/silica sand in Ajmer, Alwar, Bharatpur, Bhilwara, Bikaner, Bundi..." | kept |
+| 3 | Pin 3, Kachchh: silica sand | same, Gujarat section | "quartz/silica sand in Bharuch, Bhavnagar, Dahod, Kheda, Kachchh..." | kept |
+| 4 | Pin 4, Sindhudurg: silica sand near the coast | same, Maharashtra section; IMYB 2022 Quartz review, https://ibm.gov.in/writereaddata/files/17127561246616959ca1068Quartz.pdf | "silica sand in ... Ratnagiri & Sindhudurg districts"; "beneficiation plant at Phondaghat in Sindhudurg district" | kept |
+| 5 | Pin 5, Cherthala: silica sand along the Kerala coast | Indian Bureau of Mines MCDR inspection report, Chithra Mines and Minerals, 17 March 2014, https://ibm.gov.in/writereaddata/files/07242014155633im_1314_insp_rep_mcdr_Chitra%20mines%20and%20minerals%20of%20PSSuganthapp.pdf | "Chithra Mines & Minerals (silica sand mine)"; "Place: Cherthala" | reworded (was "very pure white"; no free source gave purity or colour) |
+| 6 | Pin 6, Nellore: quartz rock; Andhra mines a lot of quartzite | IMYB 2021 Andhra Pradesh review, Indian Bureau of Mines, https://ibm.gov.in/writereaddata/files/168873023264a7fa789c9d3Andhra_Pradesh.pdf | producer of "quartz, quartzite, silica sand"; "quartz/silica sand in ... Kurnool, Nellore, Prakasam" | kept |
+| 7 | Pin 7, Rajmahal hills: silica sand | IMYB 2022 Jharkhand review, Indian Bureau of Mines, https://ibm.gov.in/writereaddata/files/17325350556744630f5e6aa12_Jharkhand_IMYB_2022.pdf | "quartz/silica sand in Deoghar, Dhanbad ... Sahebganj" (Sahebganj is the Rajmahal hills district) | kept |
+| 8 | Pins 8 to 10, coal at Dhanbad, Korba, Talcher; legend "Carbon that pulls oxygen out of quartz" | IMYB 2022 Coal and Lignite, Indian Bureau of Mines, https://ibm.gov.in/writereaddata/files/172292481766b1bf11ed0f7Coal_and_Lignite.pdf; Silicon, Wikipedia (background only) | resource table lists Korba and Jharia; "Talcher and Ib Valley Coalfields of Odisha"; Wikipedia: "carbothermically reducing quartzite or sand with highly pure coke" | kept |
+| 9 | Pin 11, Nagpur: a big ingot and wafer plant being built | "Waaree begins construction of its 10GW solar ingot and wafer plant in Maharashtra", PV Tech, 16 March 2026, https://www.pv-tech.org/waaree-begins-construction-of-its-10gw-solar-ingot-and-wafer-plant-in-maharashtra/ | "broken ground" at Butibori, Nagpur | kept |
+| 10 | Pin 12, Kurnool: a big ingot and wafer plant is planned here | "Agastya Energy plans 12 GW ingot and wafer manufacturing facility", pv magazine India, 17 August 2026, https://www.pv-magazine-india.com/2026/08/17/agastya-energy-plans-12-gw-ingot-and-wafer-manufacturing-facility-in-andhra-pradesh/ | "The planned facility will have 12 GW each of ingot and wafer manufacturing capacity." | reworded (was "being built"; the source says planned) |
+| 11 | Pin 13, Dholera: Tata's big chip factory, being built | DeshGujarat, 25 November 2026, https://deshgujarat.com/2026/11/25/tata-sons-chairman-chandrasekaran-visits-dholera-to-review-semiconductor-fab-progress/ | "to review the progress of India's first semiconductor fabrication facility (fab)" | kept |
+| 12 | Pin 14, Mohali: SCL, a government lab that makes chips | SCL home page, Semi-Conductor Laboratory, read 6 December 2026, https://www.scl.gov.in/ | "an autonomous body under Ministry of Electronics & Information Technology"; "wafer fabrication line with a 180 nm technology node" | reworded (was "India's older government chip factory"; no founding year on SCL's site) |
+| 13 | Pin 15, Jagiroad: Tata plant that packs chips into cases | "Tata Electronics begins semiconductor pilot in Assam", Autocar Pro, 5 October 2026, https://www.autocarpro.in/news/tata-electronics-begins-semiconductor-pilot-in-assam-automotive-modules-in-focus-135049 | "begun pilot activity at its semiconductor assembly and test facility in Jagiroad" | kept |
+| 14 | Strip: quartz and sand, plenty in the ground, mined for glass and more | IMYB 2022 Quartz review (row 4) | reserves and resources of quartz and silica sand of "3,907.95 million tonnes"; used in "glass, foundry, ferroalloys" | kept |
+| 15 | Strip: India doesn't make super-clean silicon yet; the first plants are being planned | "India's Solar Manufacturing Ecosystem", Centre for Science and Environment, October 2026, https://www.cseindia.org/content/downloadreports/13248 | "As of August 2026, India has ... no polysilicon production." | kept (no report found of an Indian polysilicon plant starting by early December 2026) |
+| 16 | Strip: chip-grade wafers come from abroad; a few big makers in Japan, Taiwan, Korea and Germany make most of the world's | "Top Silicon Wafer Manufacturers", Averroes (industry blog), 22 October 2026, https://averroes.ai/blog/silicon-wafer-manufacturers | names Shin-Etsu and SUMCO (Japan), GlobalWafers (Taiwan), Siltronic (Germany), SK Siltron (Korea): "Together these five hold over 80% of the 300 mm wafer market." | reworded (was "mostly from Japan, Taiwan, Korea and Germany" as India's import origin; no free India trade data by origin for chip-grade wafers, so the line now speaks of world makers) |
+| 17 | Strip: a big chip-making factory is being built in Gujarat; in Assam, a big factory that packs chips is starting up | rows 11 and 13 | Assam plant is assembly and test, in pilot runs | reworded (was "Big new chip factories are being built in Gujarat and Assam"; Assam is not a wafer fab) |
+| 18 | Note: factory status is as of December 2026 | rows 9 to 13 and 15 | sources dated March to November 2026 | reworded (was "late 2026") |
+| 19 | Print step 8: India already has plants that pack chips into cases | "Micron begins semiconductor production from ... Sanand plant", Inc42, 28 February 2026, https://inc42.com/buzz/micron-begins-semiconductor-production-from-2-75-bn-sanand-plant-sets-up/ | "the facility has already commenced commercial production" | kept |
+| 20 | Map: the India outline | Natural Earth, Admin 0 Countries 1:10m, India point of view, ne_10m_admin_0_countries_ind.geojson, nvkelso/natural-earth-vector commit 9380cca (13 May 2022), public domain, https://www.naturalearthdata.com/about/terms-of-use/ | all 593 outline vertices lie within 0.007 degrees of a Natural Earth vertex (coordinates rounded to 0.01 degrees); same four rings (mainland, Andaman, Little Andaman, Great Nicobar) | kept; source recorded in NOTICE and in chips.js |
+
+Likely to change soon: row 12 (Kurnool, planned), row 15 (polysilicon), row 13 (Jagiroad, formal opening
+expected December 2026 or January 2027). Re-check them at the next edit of the page.
