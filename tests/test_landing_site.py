@@ -393,7 +393,7 @@ def test_knowledge_tab_bar_is_the_same_on_every_shell_page() -> None:
         # A course page marks its track (or Start) as "true"; the home and track pages are the tab itself.
         assert len(current) == 1 and (url in COURSES or current == [(url, "page")]), url
         assert re.findall(r'class="ktabs__link" href="([^"]+)"', bar) == ["/knowledge/", *hubs], url
-        assert re.findall(r'class="ktabs__link" href="/knowledge/"[^>]*>([^<]+)<', bar) == ["Overview"], url
+        assert re.findall(r'class="ktabs__link" href="/knowledge/"[^>]*>([^<]+)<', bar) == ["Start"], url
         plain = re.sub(r' aria-current="(page|true)"', "", bar)
         first = first or plain
         assert plain == first, url
@@ -430,9 +430,8 @@ def test_every_shell_page_links_to_knowledge_in_nav_menu_and_footer() -> None:
             assert len(re.findall(r'<a href="/knowledge/"', found[0])) == 1, (name, region)
 
 
-# Parts 1 to 3 predate the rule that a picture's first state is drawn in the HTML: some of their
-# pictures are drawn by their script, so the static-picture check skips them.
-SCRIPT_DRAWN = {"/knowledge/sand-to-wafer/", "/knowledge/india-sand-to-chips/", "/knowledge/how-chips-get-printed/"}
+# Every picture's first state is drawn in the HTML; no page is skipped by the static-picture check.
+SCRIPT_DRAWN: set[str] = set()
 
 
 @pytest.mark.parametrize("url", [lesson.url for lesson in CATALOG.lessons if NAV.state(lesson) != "planned"])

@@ -1,0 +1,12 @@
+title = "SystemVerilog for verification"
+level = "S/E"
+start_with = "checking-a-chip"
+
+lessons = [
+  {id = "svv-01", title = "2-state and 4-state types"},
+  {id = "svv-02", title = "Classes and transaction objects"},
+  {id = "svv-03", title = "Interfaces and virtual interfaces"},
+  {id = "svv-04", title = "Processes: fork, join and mailboxes"},
+  {id = "svv-05", title = "Queues and associative arrays for scoreboards"},
+  {id = "svv-06", title = "Testbenches in Python with cocotb"},
+]

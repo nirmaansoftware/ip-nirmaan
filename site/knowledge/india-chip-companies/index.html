@@ -49,8 +49,9 @@
 @media(max-width:640px){.rv-wide{display:none}.rv-tall{display:block}}
 .water{fill:none;stroke:color-mix(in srgb,var(--cob) 28%,var(--bg));stroke-linecap:round}
 .flow{fill:none;stroke:var(--cob);stroke-width:3;stroke-dasharray:3 19;stroke-linecap:round}
-.motion .flow{animation:flow 1.8s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-22}}
+/* Plays once: the river's dashes fade in. */
+html.motion .flow{animation:flow 1.2s ease-out backwards}
+@keyframes flow{from{opacity:0}}
 .chev{fill:none;stroke:var(--cob);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .stn rect{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
 .stn circle{fill:var(--cob);stroke:var(--card);stroke-width:3}
@@ -71,7 +72,6 @@
 .js .pick{display:block}
 .readout{min-height:3.2em;font-weight:700;margin:12px 0 0;max-width:80ch}
 .stop{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0 0 4px}
-@media(prefers-reduced-motion:reduce){.flow{animation:none}}
 </style>
 <!-- knav:head -->
 <link rel="prefetch" href="/knowledge/chips-for-everyone/" />
@@ -138,7 +138,7 @@
 <nav class="ktabs" aria-label="Knowledge topics">
   <div class="wrap">
     <ul class="ktabs__list" role="list">
-      <li><a class="ktabs__link" href="/knowledge/">Overview</a></li>
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
       <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
       <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
       <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>

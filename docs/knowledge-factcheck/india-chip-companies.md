@@ -63,3 +63,15 @@ Every source in the page's Sources list was opened and read on 6 December 2026, 
 | 52 | DRDO SITAR (CMOS and MEMS fab, Bengaluru) | DRDO lab pages answered "The specified URL is inaccessible at this time" (HTTP 404) on every URL form tried | A PIB release of 16 Dec 2022 (PRID 1884068) lists SITAR among R&D facilities but says nothing current about wafers | removed |
 | 53 | TCS, Infosys, Valtrix, Saankhya Labs, RIR Power | TCS and Infosys pages answered HTTP 403; valtrix.in did not answer; saankhyalabs.com redirects to another company's site (left out under E5); RIR's page gave no readable text | none | removed |
 | 54 | Vyoma Systems (UpTickPro), CG Semi's package list, the October 2026 PIB note on STARC and SSPL (PRID 2330447), India Chip's 2028 start, SiCSem's capacity, L&T's 40-product count, DHRUV64's clock speed | Read on 6 December 2026 and supported, but cut to keep the page within its size budget | n/a | removed |
+
+## 2026-12-07: motion scoped and played once (W0-6a, extend)
+
+No claim changed. The river's dashes (`.flow`) no longer flow forever (a `stroke-dashoffset` animation set to `infinite`): under `html.motion` they fade in once (opacity, 1.2 seconds); otherwise they are drawn still. The reduced-motion rule for `.flow`, now dead, is removed. The shared explainer.css no longer gives buttons a colour transition (it was
+not under `html.motion` and animated colours, not transform or opacity); button colours now change at
+once. Council record 2026-12-07-knowledge-courses, C12.
+
+Browser check: 2026-12-07, Playwright (Chromium) against a local static server on the worktree's
+`site/`: 390 px and 1280 px, light and dark. Reduced motion: no `motion` class, no animation on load,
+and pressing a button starts only the site-wide 0.01 ms resets (nothing visibly moves). Motion on: each
+animation runs one iteration and nothing is running a second after it. No console errors, no failed or
+off-site requests, no sideways scroll.

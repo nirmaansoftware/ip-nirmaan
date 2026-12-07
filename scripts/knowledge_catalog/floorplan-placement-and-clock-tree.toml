@@ -1,0 +1,13 @@
+title = "Floorplan, placement and clock tree"
+level = "E"
+start_with = "idea-to-tape-out"
+
+lessons = [
+  {id = "fp-01", title = "Die, core, rows and utilisation"},
+  {id = "fp-02", title = "Pins and macros"},
+  {id = "fp-03", title = "The power grid"},
+  {id = "fp-04", title = "Global placement"},
+  {id = "fp-05", title = "Legalisation and detailed placement"},
+  {id = "fp-06", title = "Timing and congestion aware placement"},
+  {id = "fp-07", title = "Why the clock needs a tree"},
+]

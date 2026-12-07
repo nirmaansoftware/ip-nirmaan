@@ -1,0 +1,11 @@
+title = "Low power design"
+level = "E"
+start_with = "idea-to-tape-out"
+
+lessons = [
+  {id = "lp-01", title = "Clock gating"},
+  {id = "lp-02", title = "Power gating, isolation and retention"},
+  {id = "lp-03", title = "Multi-threshold cells"},
+  {id = "lp-04", title = "Voltage and frequency scaling"},
+  {id = "lp-05", title = "Power intent files (UPF) in one picture"},
+]

@@ -1,0 +1,14 @@
+title = "Buses on a chip"
+level = "S/E"
+
+lessons = [
+  {id = "bus-01", title = "Managers, subordinates and the address map"},
+  {id = "bus-02", title = "A simple bus (APB as the example)"},
+  {id = "bus-03", title = "Overlapping phases (AHB as the example)"},
+  {id = "bus-04", title = "Five channels (AXI as the example)"},
+  {id = "bus-05", title = "Bursts and the 4 KB rule"},
+  {id = "bus-06", title = "IDs and ordering"},
+  {id = "bus-07", title = "Register blocks on a light bus (AXI4-Lite as the example)"},
+  {id = "bus-08", title = "Streams (AXI-Stream as the example)"},
+  {id = "bus-09", title = "Interconnects and bridges"},
+]

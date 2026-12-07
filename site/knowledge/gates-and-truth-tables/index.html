@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gates and truth tables · IP Nirmaan Knowledge</title>
+<meta name="description" content="Six small rules, every input written down, and one gate that builds the rest.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/gates-and-truth-tables/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/gates-and-truth-tables/">
+<meta property="og:title" content="Gates and truth tables">
+<meta property="og:description" content="Six small rules, every input written down, and one gate that builds the rest.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion: players in a grid, drawn tables, and the gate switch (the stepper's step shows one player). */
+@layer pages {
+  .kgates { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); margin-top: var(--s2); }
+  .gates svg { display: block; width: 100%; max-width: 15rem; height: auto; }
+  .kd-table { margin-top: 0.5rem; }
+  .kd-table caption { font-size: var(--fs-small); }
+  .kd-table :is(th, td) { text-align: center; }
+  .kswitch[data-kit-step] ~ .kgates > .gates { display: none; }
+  .kswitch[data-kit-step="0"] ~ .kgates > .kg0, .kswitch[data-kit-step="1"] ~ .kgates > .kg1,
+  .kswitch[data-kit-step="2"] ~ .kgates > .kg2, .kswitch[data-kit-step="3"] ~ .kgates > .kg3,
+  .kswitch[data-kit-step="4"] ~ .kgates > .kg4 { display: block; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/gates.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/gates.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Digital logic</li><li aria-current="page">Gates and truth tables</li></ol></nav>
+<p class="eyebrow">Lesson 3 of 8 in Digital logic · About 10 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Digital logic, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Gates and truth tables</h1>
+<p class="lead" id="in-one-line">A logic gate is a tiny fixed rule that turns 1s and 0s into one answer, like a lift that moves only when the door is shut and a floor button is pressed, and a truth table writes that rule down for every case.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>trace the output of NOT, AND, OR, NAND, NOR and XOR for any input row;</li>
+<li>compute the number of rows in a truth table (2<sup>n</sup>) and write the full table of a small circuit;</li>
+<li>explain how NAND gates alone build NOT, AND and OR.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Bits, binary and hex.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (12)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Five two-input gates, one at a time</a></li><li><a href="#stop-1">A gate is a rule from inputs to one output</a></li><li><a href="#stop-2">Six gates: NOT, AND, OR, NAND, NOR, XOR</a></li><li><a href="#stop-3">A truth table lists every row: 2^n of them</a></li><li><a href="#stop-4">The truth table of a small circuit</a></li><li><a href="#stop-5">One gate builds the rest: NAND</a></li><li><a href="#example">Worked example: F = (A AND B) OR (NOT C)</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>How many different patterns can 3 bits hold?</summary><p>8: each bit doubles the count, 2 &times; 2 &times; 2 = 8 (000 to 111). It is also the number of rows a 3-input truth table needs.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Five two-input gates, one at a time</h2>
+<div class="kswitch" id="gate-switch" data-kit="stepper" data-kit-predict data-kit-count="Gate {k} of {n}.">
+<ol data-kit-steps data-kit-answer>
+<li>NAND: press A and B so both are 1, and read Y in the lit row.</li>
+<li>AND: Y is 1 only when A and B are both 1: the NAND column flipped.</li>
+<li>OR: Y is 1 when A, B or both are 1. Only A = B = 0 gives 0.</li>
+<li>NOR: Y is 1 only when A and B are both 0: the OR column flipped.</li>
+<li>XOR: Y is 1 when A and B differ. With both at 1, OR gives 1 and XOR gives 0.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Choose a gate">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">NAND</button>
+<button type="button" data-kit-at="1">AND</button>
+<button type="button" data-kit-at="2">OR</button>
+<button type="button" data-kit-at="3">NOR</button>
+<button type="button" data-kit-at="4">XOR</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">The gate is NAND and both inputs are 1: predict the output Y, then press Next.</p>
+</div>
+</div>
+<div class="kgates">
+<div class="gates kg0" data-kit="gates">
+<div data-kit-answer="gate-switch">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-gate" id="g-nand" viewBox="0 0 236 120" role="img" aria-label="NAND gate: inputs A and B, output Y"><path class="kd-gate-body" d="M76 20H116A40 40 0 0 1 116 100H76Z"/><circle class="kd-bubble" cx="162" cy="60" r="6"/><text class="kd-name" x="18" y="51.7" text-anchor="end">A</text><text class="kd-v" x="50" y="38.7" text-anchor="middle" data-kit-in="0">0</text><text class="kd-name" x="18" y="78.3" text-anchor="end">B</text><text class="kd-v" x="50" y="65.3" text-anchor="middle" data-kit-in="1">0</text><path class="kd-wire" d="M24 46.7H76M24 73.3H76M168 60H216"/><text class="kd-name" x="222" y="65" text-anchor="start">Y</text><text class="kd-v" x="192" y="52" text-anchor="middle" data-kit-out="0">1</text></svg>
+<table class="kd-table kd-tt-table" id="g-nand-table"><caption>NAND truth table</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-out">Y</th></tr></thead><tbody><tr data-row="0" data-in="00" data-out="1" data-say="A = 0, B = 0, so Y = 1"><td>0</td><td>0</td><td>1</td></tr><tr data-row="1" data-in="01" data-out="1" data-say="A = 0, B = 1, so Y = 1"><td>0</td><td>1</td><td>1</td></tr><tr data-row="2" data-in="10" data-out="1" data-say="A = 1, B = 0, so Y = 1"><td>1</td><td>0</td><td>1</td></tr><tr data-row="3" data-in="11" data-out="0" data-say="A = 1, B = 1, so Y = 0"><td>1</td><td>1</td><td>0</td></tr></tbody></table>
+</div>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="NAND inputs"><button type="button" data-kit-input aria-pressed="false">A</button><button type="button" data-kit-input aria-pressed="false">B</button></div>
+<p data-kit-readout aria-live="polite">Press A or B to flip it.</p></div>
+</div>
+<div class="gates kg1" data-kit="gates">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-gate" id="g-and" viewBox="0 0 224 120" role="img" aria-label="AND gate: inputs A and B, output Y"><path class="kd-gate-body" d="M76 20H116A40 40 0 0 1 116 100H76Z"/><text class="kd-name" x="18" y="51.7" text-anchor="end">A</text><text class="kd-v" x="50" y="38.7" text-anchor="middle" data-kit-in="0">0</text><text class="kd-name" x="18" y="78.3" text-anchor="end">B</text><text class="kd-v" x="50" y="65.3" text-anchor="middle" data-kit-in="1">0</text><path class="kd-wire" d="M24 46.7H76M24 73.3H76M156 60H204"/><text class="kd-name" x="210" y="65" text-anchor="start">Y</text><text class="kd-v" x="180" y="52" text-anchor="middle" data-kit-out="0">0</text></svg>
+<table class="kd-table kd-tt-table" id="g-and-table"><caption>AND truth table</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-out">Y</th></tr></thead><tbody><tr data-row="0" data-in="00" data-out="0" data-say="A = 0, B = 0, so Y = 0"><td>0</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="01" data-out="0" data-say="A = 0, B = 1, so Y = 0"><td>0</td><td>1</td><td>0</td></tr><tr data-row="2" data-in="10" data-out="0" data-say="A = 1, B = 0, so Y = 0"><td>1</td><td>0</td><td>0</td></tr><tr data-row="3" data-in="11" data-out="1" data-say="A = 1, B = 1, so Y = 1"><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="AND inputs"><button type="button" data-kit-input aria-pressed="false">A</button><button type="button" data-kit-input aria-pressed="false">B</button></div>
+<p data-kit-readout aria-live="polite">Press A or B to flip it.</p></div>
+</div>
+<div class="gates kg2" data-kit="gates">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-gate" id="g-or" viewBox="0 0 224 120" role="img" aria-label="OR gate: inputs A and B, output Y"><path class="kd-gate-body" d="M76 20Q96 60 76 100Q124 100 156 60Q124 20 76 20Z"/><text class="kd-name" x="18" y="51.7" text-anchor="end">A</text><text class="kd-v" x="50" y="38.7" text-anchor="middle" data-kit-in="0">0</text><text class="kd-name" x="18" y="78.3" text-anchor="end">B</text><text class="kd-v" x="50" y="65.3" text-anchor="middle" data-kit-in="1">0</text><path class="kd-wire" d="M24 46.7H84.9M24 73.3H84.9M156 60H204"/><text class="kd-name" x="210" y="65" text-anchor="start">Y</text><text class="kd-v" x="180" y="52" text-anchor="middle" data-kit-out="0">0</text></svg>
+<table class="kd-table kd-tt-table" id="g-or-table"><caption>OR truth table</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-out">Y</th></tr></thead><tbody><tr data-row="0" data-in="00" data-out="0" data-say="A = 0, B = 0, so Y = 0"><td>0</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="01" data-out="1" data-say="A = 0, B = 1, so Y = 1"><td>0</td><td>1</td><td>1</td></tr><tr data-row="2" data-in="10" data-out="1" data-say="A = 1, B = 0, so Y = 1"><td>1</td><td>0</td><td>1</td></tr><tr data-row="3" data-in="11" data-out="1" data-say="A = 1, B = 1, so Y = 1"><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="OR inputs"><button type="button" data-kit-input aria-pressed="false">A</button><button type="button" data-kit-input aria-pressed="false">B</button></div>
+<p data-kit-readout aria-live="polite">Press A or B to flip it.</p></div>
+</div>
+<div class="gates kg3" data-kit="gates">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-gate" id="g-nor" viewBox="0 0 236 120" role="img" aria-label="NOR gate: inputs A and B, output Y"><path class="kd-gate-body" d="M76 20Q96 60 76 100Q124 100 156 60Q124 20 76 20Z"/><circle class="kd-bubble" cx="162" cy="60" r="6"/><text class="kd-name" x="18" y="51.7" text-anchor="end">A</text><text class="kd-v" x="50" y="38.7" text-anchor="middle" data-kit-in="0">0</text><text class="kd-name" x="18" y="78.3" text-anchor="end">B</text><text class="kd-v" x="50" y="65.3" text-anchor="middle" data-kit-in="1">0</text><path class="kd-wire" d="M24 46.7H84.9M24 73.3H84.9M168 60H216"/><text class="kd-name" x="222" y="65" text-anchor="start">Y</text><text class="kd-v" x="192" y="52" text-anchor="middle" data-kit-out="0">1</text></svg>
+<table class="kd-table kd-tt-table" id="g-nor-table"><caption>NOR truth table</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-out">Y</th></tr></thead><tbody><tr data-row="0" data-in="00" data-out="1" data-say="A = 0, B = 0, so Y = 1"><td>0</td><td>0</td><td>1</td></tr><tr data-row="1" data-in="01" data-out="0" data-say="A = 0, B = 1, so Y = 0"><td>0</td><td>1</td><td>0</td></tr><tr data-row="2" data-in="10" data-out="0" data-say="A = 1, B = 0, so Y = 0"><td>1</td><td>0</td><td>0</td></tr><tr data-row="3" data-in="11" data-out="0" data-say="A = 1, B = 1, so Y = 0"><td>1</td><td>1</td><td>0</td></tr></tbody></table>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="NOR inputs"><button type="button" data-kit-input aria-pressed="false">A</button><button type="button" data-kit-input aria-pressed="false">B</button></div>
+<p data-kit-readout aria-live="polite">Press A or B to flip it.</p></div>
+</div>
+<div class="gates kg4" data-kit="gates">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-gate" id="g-xor" viewBox="0 0 224 120" role="img" aria-label="XOR gate: inputs A and B, output Y"><path class="kd-gate-body" d="M86 20Q106 60 86 100Q128 100 156 60Q128 20 86 20Z"/><path class="kd-gate-back" d="M76 20Q96 60 76 100"/><text class="kd-name" x="18" y="51.7" text-anchor="end">A</text><text class="kd-v" x="50" y="38.7" text-anchor="middle" data-kit-in="0">0</text><text class="kd-name" x="18" y="78.3" text-anchor="end">B</text><text class="kd-v" x="50" y="65.3" text-anchor="middle" data-kit-in="1">0</text><path class="kd-wire" d="M24 46.7H84.9M24 73.3H84.9M156 60H204"/><text class="kd-name" x="210" y="65" text-anchor="start">Y</text><text class="kd-v" x="180" y="52" text-anchor="middle" data-kit-out="0">0</text></svg>
+<table class="kd-table kd-tt-table" id="g-xor-table"><caption>XOR truth table</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-out">Y</th></tr></thead><tbody><tr data-row="0" data-in="00" data-out="0" data-say="A = 0, B = 0, so Y = 0"><td>0</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="01" data-out="1" data-say="A = 0, B = 1, so Y = 1"><td>0</td><td>1</td><td>1</td></tr><tr data-row="2" data-in="10" data-out="1" data-say="A = 1, B = 0, so Y = 1"><td>1</td><td>0</td><td>1</td></tr><tr data-row="3" data-in="11" data-out="0" data-say="A = 1, B = 1, so Y = 0"><td>1</td><td>1</td><td>0</td></tr></tbody></table>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="XOR inputs"><button type="button" data-kit-input aria-pressed="false">A</button><button type="button" data-kit-input aria-pressed="false">B</button></div>
+<p data-kit-readout aria-live="polite">Press A or B to flip it.</p></div>
+</div>
+</div>
+<p class="cap">The row for the inputs you set is marked. Simplified model: outputs change the instant an input changes. Real gates take a short time to respond.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>A gate is a rule from inputs to one output</h2>
+<p>A <dfn id="term-logic-gate">logic gate</dfn> takes one or more inputs, each 0 or 1, and gives one output, also 0 or 1. The same inputs always give the same output, so in this course a gate is its rule. Inputs are named A, B, C; the output Y or F. 1 means "high" or "true", 0 "low" or "false".</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Six gates: NOT, AND, OR, NAND, NOR, XOR</h2>
+<p>An <dfn id="term-inverter">inverter</dfn>, or NOT gate, has one input and gives the opposite: 0 becomes 1 and 1 becomes 0.</p>
+<table class="kd-table kd-tt-table" id="g-not-table"><caption>NOT truth table</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-out">Y</th></tr></thead><tbody><tr data-row="0" data-in="0" data-out="1" data-say="A = 0, so Y = 1"><td>0</td><td>1</td></tr><tr data-row="1" data-in="1" data-out="0" data-say="A = 1, so Y = 0"><td>1</td><td>0</td></tr></tbody></table>
+<p>The other five have two inputs here.</p>
+<ul>
+<li>An <dfn id="term-and-gate">AND gate</dfn> gives 1 only when every input is 1.</li>
+<li>An <dfn id="term-or-gate">OR gate</dfn> gives 1 when any input is 1, including when both are; 0 only when all are 0.</li>
+<li>A <dfn id="term-nand-gate">NAND gate</dfn> is AND then NOT: 0 only when every input is 1. The circle on its symbol marks the flip.</li>
+<li>A <dfn id="term-nor-gate">NOR gate</dfn> is OR then NOT: 1 only when every input is 0.</li>
+<li>An <dfn id="term-xor-gate">XOR gate</dfn> (exclusive OR) gives 1 when its two inputs differ.</li>
+</ul>
+<p>If you read "A or B" as one or the other, but not both, you are describing XOR, not OR. The two agree on three rows and differ on one: A = B = 1, where OR gives 1 and XOR gives 0. Check it in the picture: choose OR and set both inputs to 1, then choose XOR and set both inputs to 1 there too.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: XNOR</summary>
+<p>XNOR (exclusive NOR) is XOR with its output flipped: it gives 1 when its inputs are the same, so a two-input XNOR checks whether two bits are equal.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>A truth table lists every row: 2<sup>n</sup> of them</h2>
+<p>A <dfn id="term-truth-table">truth table</dfn> lists every combination of the inputs, one row each, with the output for that row. Nothing is left out, so it describes the gate or circuit in full.</p>
+<p>Each input can be 0 or 1, so each extra input doubles the rows: 1 input gives 2, two give 4, three give 8, and n inputs give 2<sup>n</sup>. Writing rows in counting order (00, 01, 10, 11: binary 0 to 3) means none is missed or repeated.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: wide gates and big tables</summary>
+<p>AND, OR and XOR are associative, so a wide one is built from two-input gates, as a chain or a tree; a tree has fewer gates on its longest path, so it settles sooner. Tables stop being practical as inputs grow: 64 inputs would need 2<sup>64</sup> rows, so larger circuits are written as equations.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>The truth table of a small circuit</h2>
+<p>A circuit joins gates: the output of one becomes an input of the next. To write its truth table, list the input rows in counting order, then add one column per gate output, working from the inputs towards the final output. Each new column uses only columns already filled in.</p>
+<p>The worked example below does this for a circuit with three inputs, so its table has 2<sup>3</sup> = 8 rows.</p>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>One gate builds the rest: NAND</h2>
+<p>A <dfn id="term-universal-gate">universal gate</dfn> is one from which every other gate can be built, given enough copies. NAND is one (NOR is the other).</p>
+<ul>
+<li>NOT: tie both inputs of a NAND to A. It sees only rows 00 and 11, giving 1 and 0: the opposite of A.</li>
+<li>AND: a NAND, then a NAND used as a NOT. Two gates.</li>
+<li>OR: NOT A and NOT B from two NANDs, then a third NAND. Three gates.</li>
+</ul>
+<table class="kd-table kd-tt-table" id="nand-only-table"><caption>NAND gates only: X = NOT A (one NAND), Y = AND (two), Z = OR (three)</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-out">X</th><th scope="col" class="kd-out">Y</th><th scope="col" class="kd-out">Z</th></tr></thead><tbody><tr data-row="0" data-in="00" data-out="100" data-say="A = 0, B = 0, so X = 1, Y = 0, Z = 0"><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="01" data-out="101" data-say="A = 0, B = 1, so X = 1, Y = 0, Z = 1"><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr data-row="2" data-in="10" data-out="001" data-say="A = 1, B = 0, so X = 0, Y = 0, Z = 1"><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr data-row="3" data-in="11" data-out="011" data-say="A = 1, B = 1, so X = 0, Y = 1, Z = 1"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr></tbody></table>
+<p>Column Y matches AND (0001) and Z matches OR (0111) on every row.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: why chips like NAND and NOR</summary>
+<p>In CMOS, a two-input NAND is four transistors: two p-type in parallel from the supply to the output, two n-type in series from the output to ground. The output goes to 0 only when both n-type transistors conduct: both inputs 1. NAND and NOR are each one stage (one pull-up, one pull-down network); an AND is a NAND then an inverter, two stages. CMOS gates are naturally inverting, so designers reach for NAND and NOR first. <a href="/knowledge/inside-a-chip/">What is inside a chip?</a> shows transistors as switches.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: F = (A AND B) OR (NOT C)</h2>
+<p>Three inputs, so 8 rows. Give the two inner gates their own columns: P = A AND B, and Q = NOT C. Then F = P OR Q.</p>
+<div class="quiz kone">
+<details><summary>Predict F for ABC = 101 before you read on, then open this.</summary><p>F = 0. A AND B = 1 AND 0 = 0, and NOT C = NOT 1 = 0, so F = 0 OR 0 = 0.</p></details>
+</div>
+<ul>
+<li>Q is 1 in the four rows with C = 0: ABC = 000, 010, 100, 110.</li>
+<li>P is 1 only where A = B = 1: rows 110 and 111. Row 110 already has Q = 1, so P adds row 111.</li>
+<li>F has five 1s: rows 000, 010, 100, 110 and 111.</li>
+</ul>
+<table class="kd-table kd-tt-table" id="ex-table"><caption>F = (A AND B) OR (NOT C), with P = A AND B and Q = NOT C</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-in">C</th><th scope="col" class="kd-out">P</th><th scope="col" class="kd-out">Q</th><th scope="col" class="kd-out">F</th></tr></thead><tbody><tr data-row="0" data-in="000" data-out="011" data-say="A = 0, B = 0, C = 0, so P = 0, Q = 1, F = 1"><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr data-row="1" data-in="001" data-out="000" data-say="A = 0, B = 0, C = 1, so P = 0, Q = 0, F = 0"><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="2" data-in="010" data-out="011" data-say="A = 0, B = 1, C = 0, so P = 0, Q = 1, F = 1"><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr data-row="3" data-in="011" data-out="000" data-say="A = 0, B = 1, C = 1, so P = 0, Q = 0, F = 0"><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="4" data-in="100" data-out="011" data-say="A = 1, B = 0, C = 0, so P = 0, Q = 1, F = 1"><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr data-row="5" data-in="101" data-out="000" data-say="A = 1, B = 0, C = 1, so P = 0, Q = 0, F = 0"><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="6" data-in="110" data-out="111" data-say="A = 1, B = 1, C = 0, so P = 1, Q = 1, F = 1"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="7" data-in="111" data-out="101" data-say="A = 1, B = 1, C = 1, so P = 1, Q = 0, F = 1"><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>In the picture, choose NAND. Press A and B so they always match, as if wired together: only rows 00 and 11 are reachable, and Y gives 1 then 0. That is a NOT. Now chain a second NAND-as-NOT: for each row, read Y, set both inputs to it, and read Y again. Compare your four answers with the AND column.</p>
+<div class="quiz kone">
+<details><summary>Show what happens</summary><p>The first NAND gives 1, 1, 1, 0 for rows 00, 01, 10, 11; the second flips each: 0, 0, 0, 1. That is the AND column, row for row (column Y in the NAND-only table).</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A = 1 and B = 1. What do OR and XOR output?</legend>
+<label><input type="radio" name="q1" value="a"> OR gives 1, XOR gives 0</label>
+<label><input type="radio" name="q1" value="b"> OR gives 0, XOR gives 1</label>
+<label><input type="radio" name="q1" value="c"> Both give 0, because OR means one or the other but not both</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. OR is 1 when either input or both are 1; XOR is 1 only when the inputs differ.</li>
+<li data-kit-for="b">Not quite: that swaps them. OR gives 1 when both are 1; XOR gives 0.</li>
+<li data-kit-for="c">Not quite: "not both" is XOR. OR gives 1 when both inputs are 1.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A NOR gate has A = 0 and B = 0. What is its output?</legend>
+<label><input type="radio" name="q2" value="a"> 0</label>
+<label><input type="radio" name="q2" value="b"> 1</label>
+<label><input type="radio" name="q2" value="c"> It depends on which input changed last</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is OR. NOR flips OR's 0 to 1.</li>
+<li data-kit-for="b" data-kit-right>Yes. NOR gives 1 only when every input is 0.</li>
+<li data-kit-for="c">Not quite: a gate's output depends only on its inputs now.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>How many rows does the truth table of a circuit with 4 inputs have?</legend>
+<label><input type="radio" name="q3" value="a"> 8</label>
+<label><input type="radio" name="q3" value="b"> 4</label>
+<label><input type="radio" name="q3" value="c"> 16</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 8 rows is for 3 inputs; each extra input doubles it.</li>
+<li data-kit-for="b">Not quite: 4 rows is for 2 inputs.</li>
+<li data-kit-for="c" data-kit-right>Yes. 2<sup>4</sup> = 16: each of the 4 inputs can be 0 or 1.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>In the worked example, F = (A AND B) OR (NOT C). What is F for ABC = 011?</legend>
+<label><input type="radio" name="q4" value="a"> 0</label>
+<label><input type="radio" name="q4" value="b"> 1</label>
+<label><input type="radio" name="q4" value="c"> It cannot be known without drawing the circuit</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. A AND B = 0 AND 1 = 0, and NOT C = NOT 1 = 0, so F = 0 OR 0 = 0.</li>
+<li data-kit-for="b">Not quite: A AND B needs A = 1 too, and C = 1 makes NOT C = 0.</li>
+<li data-kit-for="c">Not quite: the gate rules give every row: F = 0.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>With only NAND gates, how many do you need to make an AND?</legend>
+<label><input type="radio" name="q5" value="a"> One</label>
+<label><input type="radio" name="q5" value="b"> Two</label>
+<label><input type="radio" name="q5" value="c"> Three</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: one NAND gives the opposite of AND.</li>
+<li data-kit-for="b" data-kit-right>Yes. A NAND, then a NAND with its inputs tied (a NOT) flips it back to AND.</li>
+<li data-kit-for="c">Not quite: three make an OR. AND needs two.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From "Bits, binary and hex": how is 13 written in 4-bit binary and in hex?</legend>
+<label><input type="radio" name="q6" value="a"> 1101 and 0xD</label>
+<label><input type="radio" name="q6" value="b"> 1011 and 0xB</label>
+<label><input type="radio" name="q6" value="c"> 1101 and 0x13</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. 13 = 8 + 4 + 1, so 1101; the hex digit for 13 is D.</li>
+<li data-kit-for="b">Not quite: 1011 is 8 + 2 + 1 = 11 (0xB).</li>
+<li data-kit-for="c">Not quite: 0x13 is 16 + 3 = 19. 13 is the hex digit D.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A gate is a fixed rule from 0s and 1s to one output. OR is 1 when either or both inputs are 1; "one but not both" is XOR.</li>
+<li>A truth table lists every input row, 2<sup>n</sup> for n inputs, so nothing is left out.</li>
+<li>NAND is universal: one makes NOT, two make AND, three make OR.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-logic-gate">logic gate</a></li>
+<li><a href="#term-inverter">inverter</a></li>
+<li><a href="#term-and-gate">AND gate</a></li>
+<li><a href="#term-or-gate">OR gate</a></li>
+<li><a href="#term-nand-gate">NAND gate</a></li>
+<li><a href="#term-nor-gate">NOR gate</a></li>
+<li><a href="#term-xor-gate">XOR gate</a></li>
+<li><a href="#term-truth-table">truth table</a></li>
+<li><a href="#term-universal-gate">universal gate</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(3)</span></summary>
+<ol>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_3.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 3: Logic Gates</a>, Tony R. Kuphaldt, undated. Read on 7 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/">6.004 Computation Structures, 4.1 Annotated Slides: Combinational Logic</a>, MIT OpenCourseWare, Spring 2017. Read on 7 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_1.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 1: Numeration Systems</a>, Tony R. Kuphaldt, undated. Read on 7 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 7 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 3 of 8 in Digital logic</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

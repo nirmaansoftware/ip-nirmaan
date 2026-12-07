@@ -1,0 +1,11 @@
+title = "Physical verification and handing off to the factory"
+level = "E"
+start_with = "idea-to-tape-out"
+
+lessons = [
+  {id = "pv-01", title = "Design rules"},
+  {id = "pv-02", title = "DRC"},
+  {id = "pv-03", title = "LVS"},
+  {id = "pv-04", title = "Extraction and final timing with real wires"},
+  {id = "pv-05", title = "The files the factory gets"},
+]

@@ -1,0 +1,12 @@
+title = "Assertions"
+level = "E"
+start_with = "checking-a-chip"
+
+lessons = [
+  {id = "sva-01", title = "Immediate and concurrent assertions"},
+  {id = "sva-02", title = "Sequences, delays and implication"},
+  {id = "sva-03", title = "Vacuous passes"},
+  {id = "sva-04", title = "Sampled values: $rose, $fell, $stable, $past"},
+  {id = "sva-05", title = "Resets and disable iff"},
+  {id = "sva-06", title = "Assert, assume, cover"},
+]

@@ -1,0 +1,9 @@
+title = "Is it done?"
+level = "E"
+start_with = "checking-a-chip"
+
+lessons = [
+  {id = "done-01", title = "The plan as the agreement"},
+  {id = "done-02", title = "Completion criteria and their evidence"},
+  {id = "done-03", title = "Bug curves and what flat means"},
+]
