@@ -1,0 +1,26 @@
+# A 2-to-1 multiplexer from gates: y = s'.i0 + s.i1. Drawn by scripts/knowledge_draw.py circuit.
+inputs = ["s", "i0", "i1"]
+outputs = ["y"]
+expect = { y = "00110101" }
+
+[[gate]]
+id = "ns"
+type = "not"
+in = ["s"]
+
+[[gate]]
+id = "a0"
+type = "and"
+in = ["i0", "ns"]
+col = 1
+
+[[gate]]
+id = "a1"
+type = "and"
+in = ["i1", "s"]
+col = 1
+
+[[gate]]
+id = "y"
+type = "or"
+in = ["a0", "a1"]
