@@ -287,7 +287,7 @@ whether that meets "two independent sources" is an open question below.
   3. (O2, misconception) Is a D latch edge-triggered? Answer: no; it is level-sensitive and follows D for as long as it is enabled.
   4. (O3) A 1 ns pulse on D while EN is high: what reaches Q? Answer: the same pulse.
   5. (two lessons back in the route: dl-08) Is 0111 + 0001 = 1000 right when read as signed 4-bit numbers? Answer: no; 7 + 1 = 8 does not fit in -8 to 7, and 1000 reads as -8: the sum overflowed.
-- **Terms:** enable, D latch, transparent, level-sensitive.
+- **Terms:** enable, D latch, transparent, level-sensitive, waveform.
 - **Recorded run:** yes. A behavioural D latch driven by the stimulus above, and a second run with the 5 to 6 ns pulse, in Icarus Verilog at the version CI pins; VCD turned into the page's SVG by the W0-5 script; sources in `knowledge-src/latches/`.
 - **Simplified model:** "Simplified model: zero delay. A real latch takes a short time to pass D to Q."
 - **Go deeper:** a D latch from a gated S-R latch and an inverter (K10, WB-L); latches used on purpose in some designs, and why most designs avoid them (only with a source read in full).
@@ -665,7 +665,7 @@ whether that meets "two independent sources" is an open question below.
   4. (O2) Why can a Mealy output glitch when its input glitches? Answer: it is computed by logic from the present input, so input changes reach it between edges.
   5. (O1) The Moore detector starts in A and sees 0, 1, 1. Which state is it in, and what is its output? Answer: A, then B, then C; output 1.
   6. (two lessons back: cft-07) Clock-to-q 0.2 ns, critical logic 2.3 ns, setup 0.5 ns. Tmin and fmax? Answer: 3.0 ns, about 333 MHz.
-- **Terms:** state machine, state diagram, next-state logic, Moore machine, Mealy machine, state encoding.
+- **Terms:** state machine, state diagram, next-state logic, Moore machine, Mealy machine, state encoding, binary encoding.
 - **Recorded run:** yes. Both detectors on one clock, driven by 0, 1, 1, 1, 0, 1, 1; Icarus Verilog; `knowledge-src/moore-and-mealy/`. The test checks that the VCD shows the Mealy output high in cycles 2, 3 and 6 and the Moore output in 3, 4 and 7.
 - **Simplified model:** "Simplified model: no delay. The Mealy output is shown for an input held steady through the cycle."
 - **Go deeper:** one-hot encoding (one flip-flop per state); merging equivalent states (M6); registering a Mealy output to remove its path from input to output, which makes it behave like a Moore output one cycle later; the reset state. Coding a state machine in RTL is the course "State machines in RTL".
