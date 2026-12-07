@@ -20,7 +20,7 @@ This folder is drawings only: no Verilog and no run record (the blueprint row as
 - `mux2.toml`: a 2-to-1 multiplexer, with `expect`; drawn as `mux2-circuit.svg` and `mux2-circuit.html`,
   the gates player of stop 2 and its 8 rows.
 - `select-code.svg` and `select-states.html`: the four select lines of a 16-to-1 multiplexer as a bit
-  register (stop 1), read unsigned only.
+  row (stop 1), read unsigned only.
 - `encoder-table.html`: a plain 4-to-2 encoder beside a priority encoder, every row, with `--expect`.
 - `xor-lut.html`: a 4-to-1 multiplexer with data inputs 0, 1, 1, 0 beside A XOR B, with `--expect`.
 - `run.toml`: the commands that draw all of the above.

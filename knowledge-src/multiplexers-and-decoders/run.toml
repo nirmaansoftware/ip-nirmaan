@@ -8,14 +8,14 @@
 [[picture]]
 out = "select-circuit.svg"
 argv = ["circuit", "--netlist", "select.toml", "--id", "sel2",
-        "--label", "The select half of a 4-to-1 multiplexer. S1 and S0 each go through a NOT gate. Four AND gates each take one pattern of the select lines and drive one enable line: E0 for 00, E1 for 01, E2 for 10, E3 for 11. Each enable line opens the AND gate of one data input, I0 to I3. Shown with S1 = S0 = 0, so E0 = 1."]
+        "--label", "The select half of a 4-to-1 multiplexer. S1 and S0 each go through a NOT gate. Four AND gates each take one pattern of the select lines and drive one enable line: E0 for 00, E1 for 01, E2 for 10, E3 for 11. Each enable line opens the AND gate of one data input, I0 to I3 (that half is not drawn). Shown with S1 = S0 = 0, so E0 = 1."]
 
 [[picture]]
 out = "select-circuit.html"
 argv = ["circuit", "--netlist", "select.toml", "--id", "sel2", "--format", "html",
         "--label", "Every select code and the one enable line it sets"]
 
-# Stop 1: the four select lines of a 16-to-1 multiplexer, as a bit register.
+# Stop 1: the four select lines of a 16-to-1 multiplexer, as a bit row.
 [[picture]]
 out = "select-code.svg"
 argv = ["bits", "--value", "0b1101", "--width", "4", "--readings", "unsigned", "--id", "sel",
