@@ -29,7 +29,6 @@
   .kscroll { overflow-x: auto; }
   .kscroll svg { display: block; width: 100%; min-width: 34rem; max-width: 48rem; height: auto; }
   .kq .kscroll svg { min-width: 0; max-width: 28rem; }
-  .kpred { margin-top: var(--s2); }
   .kd-table { margin-top: 0.5rem; }
   .kd-table caption { font-size: var(--fs-small); }
   .kd-table :is(th, td) { text-align: center; }
@@ -173,40 +172,27 @@
 </div>
 <figcaption class="cap">The question: EN and D from 0 to 14 ns. Q is not drawn here.</figcaption>
 </figure>
-<div class="kpred" id="latch-steps" data-kit="stepper" data-kit-predict data-kit-count="Change {k} of {n}.">
-<ol data-kit-steps data-kit-answer>
-<li>7 ns: EN is 1, so the latch is open and Q follows D down to 0.</li>
-<li>12 ns: EN is 0, so the latch is closed and Q holds 0, although D is now 1.</li>
-<li>20 ns: EN goes back to 1 while D is 0, so Q stays 0: it follows a D that is 0.</li>
-<li>24 ns: D rises while EN is 1, so Q rises with it.</li>
-</ol>
-<div class="kit-ctl">
-<div class="kit-btns" role="group" aria-label="Walk through the changes">
-<button type="button" data-kit-back>Back</button>
-<button type="button" data-kit-at="0">7 ns</button>
-<button type="button" data-kit-at="1">12 ns</button>
-<button type="button" data-kit-at="2">20 ns</button>
-<button type="button" data-kit-at="3">24 ns</button>
-<button type="button" class="go" data-kit-next>Next</button>
-</div>
-<p data-kit-readout aria-live="polite">D falls at 7 ns while EN is 1, and rises at 12 ns while EN is 0. Predict Q just after each change, then press Next.</p>
-</div>
-</div>
-<figure class="kfig wave" data-kit="wave" data-kit-say="At {t}: {v}.">
-<div class="kscroll" data-kit-answer="latch-steps" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<figure class="kfig wave" id="lw-player" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
+<div class="kscroll" data-kit-answer tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="lw" viewBox="0 0 636 176" role="img" aria-label="Waveform of the recorded D latch run, 0 to 30 ns. EN is 1 from 0 to 10 ns, 0 from 10 to 20 ns and 1 from 20 to 30 ns. D rises at 3, falls at 7, rises at 12, falls at 15 and rises at 24 ns. Q is 0, then 1 from 3 ns, 0 from 7 ns, stays 0 from 10 to 20 ns while D changes, and is 1 from 24 ns."><g class="kd-cycle" id="lw-c0" data-cycle="0" data-t0="0" data-t1="3" data-x0="96" data-x1="160" data-time="0 ns" data-values="EN=1;D=0;Q=0"><rect class="kd-slot" x="96" y="8" width="64" height="132"/></g><g class="kd-cycle" id="lw-c1" data-cycle="1" data-t0="3" data-t1="7" data-x0="160" data-x1="224" data-time="3 ns" data-values="EN=1;D=1;Q=1"><rect class="kd-slot" x="160" y="8" width="64" height="132"/></g><g class="kd-cycle" id="lw-c2" data-cycle="2" data-t0="7" data-t1="10" data-x0="224" data-x1="288" data-time="7 ns" data-values="EN=1;D=0;Q=0"><rect class="kd-slot" x="224" y="8" width="64" height="132"/></g><g class="kd-cycle" id="lw-c3" data-cycle="3" data-t0="10" data-t1="12" data-x0="288" data-x1="352" data-time="10 ns" data-values="EN=0;D=0;Q=0"><rect class="kd-slot" x="288" y="8" width="64" height="132"/></g><g class="kd-cycle" id="lw-c4" data-cycle="4" data-t0="12" data-t1="15" data-x0="352" data-x1="416" data-time="12 ns" data-values="EN=0;D=1;Q=0"><rect class="kd-slot" x="352" y="8" width="64" height="132"/></g><g class="kd-cycle" id="lw-c5" data-cycle="5" data-t0="15" data-t1="20" data-x0="416" data-x1="480" data-time="15 ns" data-values="EN=0;D=0;Q=0"><rect class="kd-slot" x="416" y="8" width="64" height="132"/></g><g class="kd-cycle" id="lw-c6" data-cycle="6" data-t0="20" data-t1="24" data-x0="480" data-x1="544" data-time="20 ns" data-values="EN=1;D=0;Q=0"><rect class="kd-slot" x="480" y="8" width="64" height="132"/></g><g class="kd-cycle" id="lw-c7" data-cycle="7" data-t0="24" data-t1="30" data-x0="544" data-x1="608" data-time="24 ns" data-values="EN=1;D=1;Q=1"><rect class="kd-slot" x="544" y="8" width="64" height="132"/></g><g class="kd-sig kd-sig-bit" data-signal="EN"><text class="kd-name" x="84" y="35" text-anchor="end">EN</text><path class="kd-line" d="M96 16H288"/><path class="kd-line" d="M288 44H480"/><path class="kd-line kd-edge" d="M288 16V44"/><path class="kd-line" d="M480 16H608"/><path class="kd-line kd-edge" d="M480 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="D"><text class="kd-name" x="84" y="79" text-anchor="end">D</text><path class="kd-line" d="M96 88H160"/><path class="kd-line" d="M160 60H224"/><path class="kd-line kd-edge" d="M160 60V88"/><path class="kd-line" d="M224 88H352"/><path class="kd-line kd-edge" d="M224 60V88"/><path class="kd-line" d="M352 60H416"/><path class="kd-line kd-edge" d="M352 60V88"/><path class="kd-line" d="M416 88H544"/><path class="kd-line kd-edge" d="M416 60V88"/><path class="kd-line" d="M544 60H608"/><path class="kd-line kd-edge" d="M544 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="Q"><text class="kd-name" x="84" y="123" text-anchor="end">Q</text><path class="kd-line" d="M96 132H160"/><path class="kd-line" d="M160 104H224"/><path class="kd-line kd-edge" d="M160 104V132"/><path class="kd-line" d="M224 132H544"/><path class="kd-line kd-edge" d="M224 104V132"/><path class="kd-line" d="M544 104H608"/><path class="kd-line kd-edge" d="M544 104V132"/></g><path class="kd-tick" d="M96 140v6M160 140v6M224 140v6M288 140v6M352 140v6M416 140v6M480 140v6M544 140v6M608 140v6"/><text class="kd-time" x="96" y="164" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="164" text-anchor="middle">3 ns</text><text class="kd-time" x="224" y="164" text-anchor="middle">7 ns</text><text class="kd-time" x="288" y="164" text-anchor="middle">10 ns</text><text class="kd-time" x="352" y="164" text-anchor="middle">12 ns</text><text class="kd-time" x="416" y="164" text-anchor="middle">15 ns</text><text class="kd-time" x="480" y="164" text-anchor="middle">20 ns</text><text class="kd-time" x="544" y="164" text-anchor="middle">24 ns</text><text class="kd-time" x="608" y="164" text-anchor="middle">30 ns</text><path class="kd-cursor" id="lw-cursor" d="M0 8V140"/></svg>
 </div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Move the cursor along the run">
-<button type="button" data-kit-back>Previous change</button>
-<button type="button" data-kit-next>Next change</button>
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
 </div>
-<p data-kit-readout aria-live="polite">Press Next change to put the cursor on the first change of the run.</p>
+<p data-kit-readout aria-live="polite">D falls at 7 ns while EN is 1, and rises at 12 ns while EN is 0. Predict Q just after each change, then press Next.</p>
 </div>
-<div data-kit-answer="latch-steps">
+<div data-kit-answer>
 <table class="kd-table kd-wave-table" id="lw-table"><caption>The D latch run, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">EN</th><th scope="col">D</th><th scope="col">Q</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>3 ns</td><td>1</td><td>1</td><td>1</td></tr><tr data-cycle="2"><th scope="row">2</th><td>7 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>10 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>12 ns</td><td>0</td><td>1</td><td>0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>15 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="6"><th scope="row">6</th><td>20 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="7"><th scope="row">7</th><td>24 ns</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
 </div>
 </figure>
+<ul class="kfig" data-kit-answer="lw-player">
+<li>7 ns: EN is 1, so the latch is open and Q follows D down to 0.</li>
+<li>12 ns: EN is 0, so the latch is closed and Q holds 0, although D is now 1.</li>
+<li>20 ns: EN goes back to 1 while D is 0, so Q stays 0: it follows a D that is 0.</li>
+<li>24 ns: D rises while EN is 1, so Q rises with it.</li>
+</ul>
 <p class="cap">Drawn from a recorded run of a small D latch in a Verilog simulator. Each column is one change, so the columns are not to scale: the time under each line says when it happened, and the times are the test's own, not the speed of a real circuit. Simplified model: zero delay. A real latch takes a short time to pass D to Q.</p>
 </div>
 </section>
@@ -284,17 +270,17 @@
 <section class="band alt" id="try-it">
 <div class="wrap">
 <h2>Try it</h2>
-<p>In the picture, move the cursor with Next change or the arrow keys, and say Q at each change before you read it. Then try this second recorded run of the same latch: D pulses high from 5 to 6 ns while EN is 1, and again from 14 to 15 ns while EN is 0. Predict which pulse reaches Q, then move the cursor.</p>
+<p>In the picture, move the cursor with Next or the arrow keys, and say Q at each change before you read it. Then try this second recorded run of the same latch: D pulses high from 5 to 6 ns while EN is 1, and again from 14 to 15 ns while EN is 0. Predict which pulse reaches Q, then move the cursor.</p>
 <figure class="kfig wave" data-kit="wave" data-kit-say="At {t}: {v}.">
 <div class="kscroll" tabindex="0" role="group" aria-label="The second run's waveform; scrolls sideways on a narrow screen">
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="pw" viewBox="0 0 508 176" role="img" aria-label="Waveform of the second recorded run, 0 to 20 ns. EN is 1 until 10 ns, then 0. D pulses high from 5 to 6 ns and again from 14 to 15 ns. Q copies the first pulse, high from 5 to 6 ns, and stays 0 through the second."><g class="kd-cycle" id="pw-c0" data-cycle="0" data-t0="0" data-t1="5" data-x0="96" data-x1="160" data-time="0 ns" data-values="EN=1;D=0;Q=0"><rect class="kd-slot" x="96" y="8" width="64" height="132"/></g><g class="kd-cycle" id="pw-c1" data-cycle="1" data-t0="5" data-t1="6" data-x0="160" data-x1="224" data-time="5 ns" data-values="EN=1;D=1;Q=1"><rect class="kd-slot" x="160" y="8" width="64" height="132"/></g><g class="kd-cycle" id="pw-c2" data-cycle="2" data-t0="6" data-t1="10" data-x0="224" data-x1="288" data-time="6 ns" data-values="EN=1;D=0;Q=0"><rect class="kd-slot" x="224" y="8" width="64" height="132"/></g><g class="kd-cycle" id="pw-c3" data-cycle="3" data-t0="10" data-t1="14" data-x0="288" data-x1="352" data-time="10 ns" data-values="EN=0;D=0;Q=0"><rect class="kd-slot" x="288" y="8" width="64" height="132"/></g><g class="kd-cycle" id="pw-c4" data-cycle="4" data-t0="14" data-t1="15" data-x0="352" data-x1="416" data-time="14 ns" data-values="EN=0;D=1;Q=0"><rect class="kd-slot" x="352" y="8" width="64" height="132"/></g><g class="kd-cycle" id="pw-c5" data-cycle="5" data-t0="15" data-t1="20" data-x0="416" data-x1="480" data-time="15 ns" data-values="EN=0;D=0;Q=0"><rect class="kd-slot" x="416" y="8" width="64" height="132"/></g><g class="kd-sig kd-sig-bit" data-signal="EN"><text class="kd-name" x="84" y="35" text-anchor="end">EN</text><path class="kd-line" d="M96 16H288"/><path class="kd-line" d="M288 44H480"/><path class="kd-line kd-edge" d="M288 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="D"><text class="kd-name" x="84" y="79" text-anchor="end">D</text><path class="kd-line" d="M96 88H160"/><path class="kd-line" d="M160 60H224"/><path class="kd-line kd-edge" d="M160 60V88"/><path class="kd-line" d="M224 88H352"/><path class="kd-line kd-edge" d="M224 60V88"/><path class="kd-line" d="M352 60H416"/><path class="kd-line kd-edge" d="M352 60V88"/><path class="kd-line" d="M416 88H480"/><path class="kd-line kd-edge" d="M416 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="Q"><text class="kd-name" x="84" y="123" text-anchor="end">Q</text><path class="kd-line" d="M96 132H160"/><path class="kd-line" d="M160 104H224"/><path class="kd-line kd-edge" d="M160 104V132"/><path class="kd-line" d="M224 132H480"/><path class="kd-line kd-edge" d="M224 104V132"/></g><path class="kd-tick" d="M96 140v6M160 140v6M224 140v6M288 140v6M352 140v6M416 140v6M480 140v6"/><text class="kd-time" x="96" y="164" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="164" text-anchor="middle">5 ns</text><text class="kd-time" x="224" y="164" text-anchor="middle">6 ns</text><text class="kd-time" x="288" y="164" text-anchor="middle">10 ns</text><text class="kd-time" x="352" y="164" text-anchor="middle">14 ns</text><text class="kd-time" x="416" y="164" text-anchor="middle">15 ns</text><text class="kd-time" x="480" y="164" text-anchor="middle">20 ns</text><path class="kd-cursor" id="pw-cursor" d="M0 8V140"/></svg>
 </div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Move the cursor along the second run">
-<button type="button" data-kit-back>Previous change</button>
-<button type="button" data-kit-next>Next change</button>
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
 </div>
-<p data-kit-readout aria-live="polite">Press Next change to put the cursor on the first change of the second run.</p>
+<p data-kit-readout aria-live="polite">Press Next to put the cursor on the first change of the second run.</p>
 </div>
 <table class="kd-table kd-wave-table" id="pw-table"><caption>The pulse run, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">EN</th><th scope="col">D</th><th scope="col">Q</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>5 ns</td><td>1</td><td>1</td><td>1</td></tr><tr data-cycle="2"><th scope="row">2</th><td>6 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>10 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>14 ns</td><td>0</td><td>1</td><td>0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>15 ns</td><td>0</td><td>0</td><td>0</td></tr></tbody></table>
 </figure>
