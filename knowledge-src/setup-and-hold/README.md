@@ -99,8 +99,12 @@ for T in (ns(2.0), ns(2.5), ns(4.0)):
 for T, su, h0, h1 in rows:
     print(f"T = {float(T)} ns: setup slack {float(su):+} ns; hold slack {float(h0):+} ns, with buffers {float(h1):+} ns")
 assert [r[1] for r in rows] == [ns(-0.3), ns(0.2), ns(1.7)] and {r[2] for r in rows} == {ns(-0.10)} and {r[3] for r in rows} == {ns(0.05)}
-assert hold_slack(CQ_MIN, 0, SKEW_Q) == hold_slack(CQ_MIN, 0, SKEW_Q)  # no T in the hold check, by construction
-assert all(hold_slack(CQ_MIN, 0, SKEW_Q) == ns(-0.10) for T in (ns(2.5), ns(10)))
+# The hold slack again, from each copy's own VCD times: D4's change against FF4's edge plus the hold time.
+vcd_hold = {T: F(first[("t" + c, "q3")], 100) - (HOLD + F(first[("t" + c, "clk4")], 100)) for T, c in copy.items()}
+vcd_fix = {T: F(first[("t" + c, "q_fix_end")], 100) - (HOLD + F(first[("t" + c, "clk4")], 100)) for T, c in copy.items()}
+assert set(vcd_hold.values()) == {ns(-0.10)} and set(vcd_fix.values()) == {ns(0.05)}, (vcd_hold, vcd_fix)
+print("hold slack from the VCD at T = 2.0, 2.5, 4.0 ns:", [float(v) for v in vcd_hold.values()],
+      "ns; with buffers", [float(v) for v in vcd_fix.values()], "ns")
 print("fix two, logic 1.4 ns at T = 2.0:", float(setup_slack(ns(2.0), 0, CQ_MAX, LOGIC_P_FIX)), "ns; arrival", float(CQ_MAX + LOGIC_P_FIX))
 print("required times:", [float(T - SETUP) for T in (ns(2.0), ns(2.5), ns(4.0))], "ns; hold limit", float(HOLD + SKEW_Q), "ns")
 print("least buffer for hold slack 0:", float(HOLD + SKEW_Q - CQ_MIN), "ns; with no skew, hold slack", float(hold_slack(CQ_MIN, 0, 0)))
