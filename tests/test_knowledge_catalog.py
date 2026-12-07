@@ -37,6 +37,8 @@ def test_catalog_schema_and_every_lesson_folder_is_a_catalog_entry() -> None:
     assert set(NAV.LEVELS.values()) == {"For anyone", "For students", "For engineers"}
     published = {c.slug for c in CAT.courses.values() if c.published}
     for folder in (p.parent.name for p in KNOWLEDGE.glob("*/index.html")):
+        if folder in NAV.LEARNER:  # the glossary and the A to Z (tests/test_knowledge_learner_pages.py)
+            continue
         assert folder in slugs and (folder in published or folder not in CAT.courses), folder
 
 
@@ -118,6 +120,8 @@ def test_sitemap_is_exactly_the_live_pages() -> None:
     for course in CAT.courses.values():
         if course.published:
             live += [f"/knowledge/{course.slug}/", *(lesson.url for lesson in course.lessons)]
+    live += ["/knowledge/a-z/", "/knowledge/glossary/"]
+    live += [f"/knowledge/notes/{c.slug}/" for c in CAT.courses.values() if c.published]
     assert _sitemap_urls() == live
     for url in live[1:]:
         assert (SITE / url.strip("/") / "index.html").is_file(), url
