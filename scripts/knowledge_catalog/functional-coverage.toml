@@ -1,0 +1,11 @@
+title = "Functional coverage"
+level = "E"
+start_with = "checking-a-chip"
+
+lessons = [
+  {id = "cov-01", title = "Code coverage: line, branch, toggle, state"},
+  {id = "cov-02", title = "Covergroups, coverpoints and bins"},
+  {id = "cov-03", title = "Crosses and holes"},
+  {id = "cov-04", title = "When coverage samples"},
+  {id = "cov-05", title = "Coverage closure and waivers"},
+]
