@@ -1,0 +1,69 @@
+# Two full adders in a chain (stop 4 of /knowledge/adders/): a 2-bit ripple-carry adder. Stage 0
+# adds a0, b0 and the carry in c0; its carry out c1 is stage 1's carry in; c2 is the carry out.
+# Each stage is the full adder of full_adder.toml (h, g, s, t, then the carry out); stage 0 sits in
+# drawing columns 0 to 2 and stage 1 in columns 3 to 5, so the carry runs left to right. The circuit
+# drawer takes at most 6 inputs and 12 gates, so a 4-bit chain (9 inputs, 20 gates) cannot be drawn;
+# the page says the 4-bit adder repeats this pattern.
+inputs = ["a0", "b0", "c0", "a1", "b1"]
+outputs = ["s0", "s1", "c2"]
+expect = { s1 = "01100110011010010110100110011001", s0 = "00001111111100001111000000001111", c2 = "00010001000101110001011101110111" }
+
+[[gate]]
+id = "h0"
+type = "xor"
+in = ["a0", "b0"]
+col = 0
+
+[[gate]]
+id = "g0"
+type = "and"
+in = ["a0", "b0"]
+col = 0
+
+[[gate]]
+id = "s0"
+type = "xor"
+in = ["h0", "c0"]
+col = 1
+
+[[gate]]
+id = "t0"
+type = "and"
+in = ["h0", "c0"]
+col = 1
+
+[[gate]]
+id = "c1"
+type = "or"
+in = ["t0", "g0"]
+col = 2
+
+[[gate]]
+id = "h1"
+type = "xor"
+in = ["a1", "b1"]
+col = 3
+
+[[gate]]
+id = "g1"
+type = "and"
+in = ["a1", "b1"]
+col = 3
+
+[[gate]]
+id = "s1"
+type = "xor"
+in = ["h1", "c1"]
+col = 4
+
+[[gate]]
+id = "t1"
+type = "and"
+in = ["h1", "c1"]
+col = 4
+
+[[gate]]
+id = "c2"
+type = "or"
+in = ["t1", "g1"]
+col = 5
