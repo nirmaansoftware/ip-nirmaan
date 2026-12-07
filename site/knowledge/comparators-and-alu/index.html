@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparators and a tiny ALU · IP Nirmaan Knowledge</title>
+<meta name="description" content="Comparing by subtracting, and one block that adds, subtracts, ANDs and ORs.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/comparators-and-alu/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/comparators-and-alu/">
+<meta property="og:title" content="Comparators and a tiny ALU">
+<meta property="og:description" content="Comparing by subtracting, and one block that adds, subtracts, ANDs and ORs.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion. */
+@layer pages {
+  .krow { display: flex; align-items: center; gap: 0 1rem; margin-top: var(--s2); }
+  .krow p { flex: 0 0 1.5rem; margin: 0; font-weight: 700; }
+  .krow svg { width: 11rem; height: auto; margin: 0; }
+  .kfig svg { display: block; width: 100%; height: auto; max-width: 30rem; margin-top: var(--s2); }
+  .kwide { overflow-x: auto; }
+  .kwide svg { min-width: 36rem; max-width: 46rem; }
+  .bits svg { display: block; width: 100%; height: auto; max-width: 15rem; margin-top: var(--s2); }
+  .kscroll, .kstates { overflow-x: auto; margin-top: var(--s2); }
+  .kd-table :is(th, td) { text-align: center; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/bits.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/bits.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Comparators and a tiny ALU","item":"https://ip.nirmaan.online/knowledge/comparators-and-alu/"}]},{"@type":"LearningResource","name":"Comparators and a tiny ALU","description":"Comparing by subtracting, and one block that adds, subtracts, ANDs and ORs.","url":"https://ip.nirmaan.online/knowledge/comparators-and-alu/","educationalLevel":"For students","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Digital logic</li><li aria-current="page">Comparators and a tiny ALU</li></ol></nav>
+<p class="eyebrow">Lesson 8 of 8 in Digital logic · About 12 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Digital logic, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Comparators and a tiny ALU</h1>
+<p class="lead" id="in-one-line">A chip compares two numbers by subtracting one from the other and reading a few one-bit flags, and one small block can add, subtract, AND or OR, choosing by a 2-bit code.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute A &minus; B with an adder (invert B, carry in 1) and read the Z, C, N and V flags;</li>
+<li>predict whether A &lt; B for the same bits read as unsigned and as signed numbers;</li>
+<li>trace a 2-bit operation code through a tiny ALU's multiplexer to its result.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Negative numbers: two's complement, Multiplexers, decoders and encoders and Adders: half, full and ripple carry.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">1000 − 0111 in a tiny ALU</a></li><li><a href="#stop-1">Equal or not: XNOR each pair, then AND</a></li><li><a href="#stop-2">Comparing by subtracting: A + B' + 1</a></li><li><a href="#stop-3">Unsigned: read the carry</a></li><li><a href="#stop-4">Signed: the sign, corrected by overflow</a></li><li><a href="#stop-5">A tiny ALU: four operations and a multiplexer</a></li><li><a href="#stop-6">Flags</a></li><li><a href="#example">Worked example: 0101 − 0011 and 1000 − 0111</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>A 4-to-1 multiplexer has S1S0 = 11. Which input reaches its output?</summary><p>I3: the select code 11 is 3, and a multiplexer passes the data input whose number the code is. In this lesson a multiplexer picks a whole result.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>1000 &minus; 0111 in a tiny ALU</h2>
+<div class="panel kpic" id="alu" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<p>An <dfn id="term-alu">arithmetic logic unit (ALU)</dfn> is one block that can do several operations on two numbers; an <dfn id="term-operation-code">operation code</dfn> (op code), a few bits, chooses which. This tiny ALU takes 4-bit A and B and a 2-bit op code: 00 AND, 01 OR, 10 ADD, 11 SUB. With the result it gives four flags; each <dfn id="term-status-flag">status flag</dfn> is one bit that reports a fact about the result. Here the op code is 11, SUB.</p>
+<div class="krow"><p>A</p><svg xmlns="http://www.w3.org/2000/svg" class="kd kd-bits" id="ra" viewBox="0 0 242 150" role="img" aria-label="A = 1000: read unsigned 8, read signed -8"><g class="kd-bitrow" data-bits="1000" data-unsigned="8" data-signed="-8"><g class="kd-bit" id="ra-b3" data-bit="3" data-v="1" data-w="8"><text class="kd-idx" x="34" y="18" text-anchor="middle">bit 3</text><rect class="kd-bit-box" x="8" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="34" y="63" text-anchor="middle" data-kit-v="0">1</text><text class="kd-w" x="34" y="100" text-anchor="middle">8</text></g><g class="kd-bit" id="ra-b2" data-bit="2" data-v="0" data-w="4"><text class="kd-idx" x="92" y="18" text-anchor="middle">bit 2</text><rect class="kd-bit-box" x="66" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="92" y="63" text-anchor="middle" data-kit-v="1">0</text><text class="kd-w" x="92" y="100" text-anchor="middle">4</text></g><g class="kd-bit" id="ra-b1" data-bit="1" data-v="0" data-w="2"><text class="kd-idx" x="150" y="18" text-anchor="middle">bit 1</text><rect class="kd-bit-box" x="124" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="150" y="63" text-anchor="middle" data-kit-v="2">0</text><text class="kd-w" x="150" y="100" text-anchor="middle">2</text></g><g class="kd-bit" id="ra-b0" data-bit="0" data-v="0" data-w="1"><text class="kd-idx" x="208" y="18" text-anchor="middle">bit 0</text><rect class="kd-bit-box" x="182" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="208" y="63" text-anchor="middle" data-kit-v="3">0</text><text class="kd-w" x="208" y="100" text-anchor="middle">1</text></g></g><text class="kd-read" x="8" y="136" text-anchor="start" data-kit-read="">unsigned 8, signed -8</text></svg></div>
+<div class="krow"><p>B</p><svg xmlns="http://www.w3.org/2000/svg" class="kd kd-bits" id="rb" viewBox="0 0 242 150" role="img" aria-label="B = 0111: read unsigned 7, read signed 7"><g class="kd-bitrow" data-bits="0111" data-unsigned="7" data-signed="7"><g class="kd-bit" id="rb-b3" data-bit="3" data-v="0" data-w="8"><text class="kd-idx" x="34" y="18" text-anchor="middle">bit 3</text><rect class="kd-bit-box" x="8" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="34" y="63" text-anchor="middle" data-kit-v="0">0</text><text class="kd-w" x="34" y="100" text-anchor="middle">8</text></g><g class="kd-bit" id="rb-b2" data-bit="2" data-v="1" data-w="4"><text class="kd-idx" x="92" y="18" text-anchor="middle">bit 2</text><rect class="kd-bit-box" x="66" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="92" y="63" text-anchor="middle" data-kit-v="1">1</text><text class="kd-w" x="92" y="100" text-anchor="middle">4</text></g><g class="kd-bit" id="rb-b1" data-bit="1" data-v="1" data-w="2"><text class="kd-idx" x="150" y="18" text-anchor="middle">bit 1</text><rect class="kd-bit-box" x="124" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="150" y="63" text-anchor="middle" data-kit-v="2">1</text><text class="kd-w" x="150" y="100" text-anchor="middle">2</text></g><g class="kd-bit" id="rb-b0" data-bit="0" data-v="1" data-w="1"><text class="kd-idx" x="208" y="18" text-anchor="middle">bit 0</text><rect class="kd-bit-box" x="182" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="208" y="63" text-anchor="middle" data-kit-v="3">1</text><text class="kd-w" x="208" y="100" text-anchor="middle">1</text></g></g><text class="kd-read" x="8" y="136" text-anchor="start" data-kit-read="">unsigned 7, signed 7</text></svg></div>
+<div class="kscroll"><table class="kd-table kd-tt-table" id="alu-table"><caption>The result y3 y2 y1 y0 for A = 1000, B = 0111 and each op code: 00 AND, 01 OR, 10 ADD, 11 SUB</caption><thead><tr><th scope="col" class="kd-in">op1</th><th scope="col" class="kd-in">op0</th><th scope="col" class="kd-out">y3</th><th scope="col" class="kd-out">y2</th><th scope="col" class="kd-out">y1</th><th scope="col" class="kd-out">y0</th></tr></thead><tbody><tr data-row="0" data-in="00" data-out="0000" data-say="op1 = 0, op0 = 0, so y3 = 0, y2 = 0, y1 = 0, y0 = 0"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="01" data-out="1111" data-say="op1 = 0, op0 = 1, so y3 = 1, y2 = 1, y1 = 1, y0 = 1"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="2" data-in="10" data-out="1111" data-say="op1 = 1, op0 = 0, so y3 = 1, y2 = 1, y1 = 1, y0 = 1"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="3" data-in="11" data-out="0001" data-say="op1 = 1, op0 = 1, so y3 = 0, y2 = 0, y1 = 0, y0 = 1"><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
+<ol data-kit-steps data-kit-answer>
+<li>The op code 11 drives the select lines of each result bit's 4-to-1 multiplexer, so input 3, the SUB result, reaches the output: 0001 (row 11 of the table). The AND, OR and ADD results are worked out too, and not used.</li>
+<li>SUB inverts B, 0111 to 1000, and adds with a carry in of 1: 1000 + 1000 + 1 = 1 0001. The result is 0001. The carry into the top column is 0; the carry out of it is 1.</li>
+<li>The flags: Z = 0, since the result is not 0000; C = 1, the carry out; N = 0, the result's top bit; V = 1, since the carry into the top column (0) differs from the carry out (1).</li>
+<li>Unsigned, C = 1 means no borrow: A &ge; B, and Z = 0, so 8 &gt; 7. Signed, A &lt; B is N XOR V = 0 XOR 1 = 1: yes, -8 &lt; 7, although N = 0. The subtraction overflowed, and that flipped the sign.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the subtraction">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">Step 1</button>
+<button type="button" data-kit-at="1">Step 2</button>
+<button type="button" data-kit-at="2">Step 3</button>
+<button type="button" data-kit-at="3">Step 4</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">A is 1000, B is 0111 and the op code is 11, SUB. Predict: does the signed reading say A &lt; B? Then press Next.</p>
+</div>
+</div>
+<p class="cap">Simplified model: no delay; the result and flags appear at once. The table holds the four results for this A and B, one per op code.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Equal or not: XNOR each pair, then AND</h2>
+<p>A <dfn id="term-comparator">comparator</dfn> is a circuit that tells whether two numbers are equal, or which is larger. Equality is the simpler question. An XNOR gate outputs 1 when its two inputs are the same, so one XNOR per column checks one pair of bits. The numbers are equal only when every pair matches, so an AND gate joins the XNOR outputs.</p>
+<div class="kfig"><svg xmlns="http://www.w3.org/2000/svg" class="kd kd-circuit" id="eq2" viewBox="0 0 327 208" role="img" aria-label="A 2-bit equality comparator: x1 = a1 XNOR b1, x0 = a0 XNOR b0, eq = x1 AND x0. Shown with every input 0, so both pairs match and eq = 1."><g class="kd-g" data-gate="x1"><path class="kd-gate-body" d="M74 26Q84 62 74 98Q104 98 124 62Q104 26 74 26Z"/><path class="kd-gate-back" d="M68 26Q78 62 68 98"/><circle class="kd-bubble" cx="129" cy="62" r="5"/></g><g class="kd-g" data-gate="x0"><path class="kd-gate-body" d="M74 122Q84 158 74 194Q104 194 124 158Q104 122 74 122Z"/><path class="kd-gate-back" d="M68 122Q78 158 68 194"/><circle class="kd-bubble" cx="129" cy="158" r="5"/></g><g class="kd-g" data-gate="eq"><path class="kd-gate-body" d="M199 74H219A36 36 0 0 1 219 146H199Z"/></g><path class="kd-wire" data-kit-wire="a1" d="M32 50H72.4"/><path class="kd-wire" data-kit-wire="a0" d="M32 146H72.4"/><path class="kd-wire" data-kit-wire="b1" d="M32 74H72.4"/><path class="kd-wire" data-kit-wire="b0" d="M32 170H72.4"/><path class="kd-wire is-on" data-kit-wire="x1" d="M134 62H173M173 98H199M173 62V98"/><path class="kd-wire is-on" data-kit-wire="x0" d="M185 122H199M134 158H185M185 122V158"/><path class="kd-wire is-on" data-kit-wire="eq" d="M255 110H295"/><text class="kd-name" x="26" y="55" text-anchor="end">a1</text><text class="kd-name" x="26" y="151" text-anchor="end">a0</text><text class="kd-name" x="26" y="79" text-anchor="end">b1</text><text class="kd-name" x="26" y="175" text-anchor="end">b0</text><text class="kd-net" x="138" y="56" text-anchor="start">x1</text><text class="kd-net" x="138" y="152" text-anchor="start">x0</text><text class="kd-name" x="301" y="115" text-anchor="start">eq</text><text class="kd-v" x="42" y="44" text-anchor="middle" data-kit-net="a1">0</text><text class="kd-v" x="42" y="140" text-anchor="middle" data-kit-net="a0">0</text><text class="kd-v" x="42" y="68" text-anchor="middle" data-kit-net="b1">0</text><text class="kd-v" x="42" y="164" text-anchor="middle" data-kit-net="b0">0</text><text class="kd-v" x="160" y="56" text-anchor="start" data-kit-net="x1">1</text><text class="kd-v" x="160" y="152" text-anchor="start" data-kit-net="x0">1</text><text class="kd-v" x="283" y="104" text-anchor="middle" data-kit-net="eq">1</text></svg></div>
+<p class="cap">A 2-bit equality comparator, every input 0: both pairs match, so eq = 1. Change any one input and its XNOR gives 0, and so does eq.</p>
+<p>For 4 bits it takes four XNOR gates and a 4-input AND. It says equal or not equal, but not which number is larger.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: comparing from the top bit down</summary>
+<p>A magnitude comparator can also work without subtracting. The first column from the top where A and B differ decides: if A has the 1 there, A &gt; B, because that bit's weight is larger than all the lower weights together (8 &gt; 4 + 2 + 1). With x as the XNOR of a column, 4-bit A &gt; B is a3&middot;b3' + x3&middot;a2&middot;b2' + x3&middot;x2&middot;a1&middot;b1' + x3&middot;x2&middot;x1&middot;a0&middot;b0'. That reads the bits unsigned; read signed, the top column works the other way round, since there the 1 marks the negative, smaller number.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Comparing by subtracting: A + B' + 1</h2>
+<p>The adder of the last lesson also subtracts. A &minus; B = A + (&minus;B), and &minus;B in two's complement is B with every bit inverted, plus 1. NOT gates invert B (B'), and the 1 goes in as the carry in of the bottom column, so the adder works out A + B' + 1. For A = 0101 (5) and B = 0011 (3): 0101 + 1100 + 1 = 1 0010, and the 4 bits kept, 0010, are 2.</p>
+<p>The result answers questions about A and B. If A = B, the result is 0000. If not, it never is: the true difference lies between -15 and 15, and 4 bits only lose multiples of 16. A NOR gate over the four result bits gives 1 only when all of them are 0. That output is the zero flag Z, one of the four status flags: Z = 1 means A = B.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Unsigned: read the carry</h2>
+<p>Read unsigned, B and B' add up to 1111, which is 15, so B' = 15 &minus; B. Then A + B' + 1 = A + (15 &minus; B) + 1 = 16 + (A &minus; B). The carry out of the top column is worth 16, so it is 1 exactly when A &minus; B is 0 or more: when A &ge; B.</p>
+<p>The carry flag C here is that carry out. C = 1 means A &ge; B: no borrow was needed. C = 0 means A &lt; B: the subtraction had to borrow. With Z, unsigned A &gt; B is C = 1 and Z = 0. For 0101 &minus; 0011, C = 1 and Z = 0: 5 &gt; 3.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Signed: the sign, corrected by overflow</h2>
+<p>Read signed, the result's top bit is the negative flag N. If the 4 bits hold the true difference, N = 1 means A &minus; B &lt; 0, so A &lt; B. But 4 signed bits hold only -8 to 7, and A &minus; B can reach 7 &minus; (-8) = 15 or -8 &minus; 7 = -15. When the true difference is outside -8 to 7, the subtraction has overflowed, and the bits kept are 16 away from it: a true 9 reads -7, a true -9 reads 7. The sign is then the wrong way round.</p>
+<p>The overflow flag V catches this. As in addition, the result overflowed exactly when the carry into the top column differs from the carry out of it. So signed A &lt; B is N when V = 0 and NOT N when V = 1: N XOR V. N alone gives the wrong answer whenever V = 1.</p>
+<div class="kfig kwide"><svg xmlns="http://www.w3.org/2000/svg" class="kd kd-circuit" id="top" viewBox="0 0 745 256" role="img" aria-label="The top column of A + B&#x27; + 1 and its flags: nb = NOT b3; h = a3 XOR nb and g = a3 AND nb; N = h XOR c3 and p = h AND c3; C = g OR p; V = c3 XOR C; LT = N XOR V. Shown with every input 0."><g class="kd-g" data-gate="nb"><path class="kd-gate-body" d="M68 86L108 110L68 134Z"/><circle class="kd-bubble" cx="113" cy="110" r="5"/></g><g class="kd-g" data-gate="h"><path class="kd-gate-body" d="M177 26Q187 62 177 98Q207 98 227 62Q207 26 177 26Z"/><path class="kd-gate-back" d="M171 26Q181 62 171 98"/></g><g class="kd-g" data-gate="g"><path class="kd-gate-body" d="M171 122H191A36 36 0 0 1 191 194H171Z"/></g><g class="kd-g" data-gate="N"><path class="kd-gate-body" d="M301 26Q311 62 301 98Q331 98 351 62Q331 26 301 26Z"/><path class="kd-gate-back" d="M295 26Q305 62 295 98"/></g><g class="kd-g" data-gate="p"><path class="kd-gate-body" d="M295 122H315A36 36 0 0 1 315 194H295Z"/></g><g class="kd-g" data-gate="C"><path class="kd-gate-body" d="M407 74Q417 110 407 146Q440.6 146 463 110Q440.6 74 407 74Z"/></g><g class="kd-g" data-gate="V"><path class="kd-gate-body" d="M511 74Q521 110 511 146Q541 146 561 110Q541 74 511 74Z"/><path class="kd-gate-back" d="M505 74Q515 110 505 146"/></g><g class="kd-g" data-gate="LT"><path class="kd-gate-body" d="M623 74Q633 110 623 146Q653 146 673 110Q653 74 623 74Z"/><path class="kd-gate-back" d="M617 74Q627 110 617 146"/></g><path class="kd-wire" data-kit-wire="a3" d="M32 50H175.4M54 146H171M54 50V146"/><circle class="kd-dot" data-kit-wire="a3" cx="54" cy="50" r="3"/><path class="kd-wire" data-kit-wire="b3" d="M32 110H68"/><path class="kd-wire" data-kit-wire="c3" d="M281 74H299.4M491 98H509.4M281 170H295M32 214H491M281 74V214M491 98V214"/><circle class="kd-dot" data-kit-wire="c3" cx="281" cy="170" r="3"/><circle class="kd-dot" data-kit-wire="c3" cx="281" cy="214" r="3"/><path class="kd-wire is-on" data-kit-wire="nb" d="M157 74H175.4M118 110H157M157 170H171M157 74V170"/><circle class="kd-dot is-on" data-kit-wire="nb" cx="157" cy="110" r="3"/><path class="kd-wire is-on" data-kit-wire="h" d="M257 50H299.4M227 62H257M257 146H295M257 50V146"/><circle class="kd-dot is-on" data-kit-wire="h" cx="257" cy="62" r="3"/><path class="kd-wire" data-kit-wire="g" d="M393 98H411.4M227 158H269M269 228H393M269 158V228M393 98V228"/><path class="kd-wire is-on" data-kit-wire="N" d="M351 62H713M591 98H621.4M591 62V98"/><circle class="kd-dot is-on" data-kit-wire="N" cx="591" cy="62" r="3"/><path class="kd-wire" data-kit-wire="p" d="M381 122H411.4M351 158H381M381 122V158"/><path class="kd-wire" data-kit-wire="C" d="M463 110H479M479 122H509.4M479 242H713M479 110V242"/><circle class="kd-dot" data-kit-wire="C" cx="479" cy="122" r="3"/><path class="kd-wire" data-kit-wire="V" d="M561 110H603M603 122H621.4M603 110V122"/><path class="kd-wire is-on" data-kit-wire="LT" d="M673 110H713"/><text class="kd-name" x="26" y="55" text-anchor="end">a3</text><text class="kd-name" x="26" y="115" text-anchor="end">b3</text><text class="kd-name" x="26" y="219" text-anchor="end">c3</text><text class="kd-net" x="122" y="104" text-anchor="start">nb</text><text class="kd-net" x="231" y="56" text-anchor="start">h</text><text class="kd-net" x="231" y="152" text-anchor="start">g</text><text class="kd-name" x="719" y="67" text-anchor="start">N</text><text class="kd-net" x="355" y="152" text-anchor="start">p</text><text class="kd-name" x="719" y="247" text-anchor="start">C</text><text class="kd-net" x="565" y="104" text-anchor="start">V</text><text class="kd-name" x="719" y="115" text-anchor="start">LT</text><text class="kd-v" x="42" y="44" text-anchor="middle" data-kit-net="a3">0</text><text class="kd-v" x="42" y="104" text-anchor="middle" data-kit-net="b3">0</text><text class="kd-v" x="42" y="208" text-anchor="middle" data-kit-net="c3">0</text><text class="kd-v" x="144" y="104" text-anchor="start" data-kit-net="nb">1</text><text class="kd-v" x="244" y="56" text-anchor="start" data-kit-net="h">1</text><text class="kd-v" x="244" y="152" text-anchor="start" data-kit-net="g">0</text><text class="kd-v" x="701" y="56" text-anchor="middle" data-kit-net="N">1</text><text class="kd-v" x="368" y="152" text-anchor="start" data-kit-net="p">0</text><text class="kd-v" x="701" y="236" text-anchor="middle" data-kit-net="C">0</text><text class="kd-v" x="578" y="104" text-anchor="start" data-kit-net="V">0</text><text class="kd-v" x="701" y="104" text-anchor="middle" data-kit-net="LT">1</text></svg></div>
+<div class="kscroll"><table class="kd-table kd-tt-table" id="flags-table"><caption>Every row of the top column: a3, b3, the carry in c3, then N, C, V and LT = N XOR V (signed A &lt; B)</caption><thead><tr><th scope="col" class="kd-in">a3</th><th scope="col" class="kd-in">b3</th><th scope="col" class="kd-in">c3</th><th scope="col" class="kd-out">N</th><th scope="col" class="kd-out">C</th><th scope="col" class="kd-out">V</th><th scope="col" class="kd-out">LT</th></tr></thead><tbody><tr data-row="0" data-in="000" data-out="1001" data-say="a3 = 0, b3 = 0, c3 = 0, so N = 1, C = 0, V = 0, LT = 1"><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr data-row="1" data-in="001" data-out="0100" data-say="a3 = 0, b3 = 0, c3 = 1, so N = 0, C = 1, V = 0, LT = 0"><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr data-row="2" data-in="010" data-out="0000" data-say="a3 = 0, b3 = 1, c3 = 0, so N = 0, C = 0, V = 0, LT = 0"><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="3" data-in="011" data-out="1010" data-say="a3 = 0, b3 = 1, c3 = 1, so N = 1, C = 0, V = 1, LT = 0"><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr data-row="4" data-in="100" data-out="0111" data-say="a3 = 1, b3 = 0, c3 = 0, so N = 0, C = 1, V = 1, LT = 1"><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="5" data-in="101" data-out="1101" data-say="a3 = 1, b3 = 0, c3 = 1, so N = 1, C = 1, V = 0, LT = 1"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr data-row="6" data-in="110" data-out="1001" data-say="a3 = 1, b3 = 1, c3 = 0, so N = 1, C = 0, V = 0, LT = 1"><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr data-row="7" data-in="111" data-out="0100" data-say="a3 = 1, b3 = 1, c3 = 1, so N = 0, C = 1, V = 0, LT = 0"><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p class="cap">The top column of the subtractor, b3 inverted, and every row. c3 is the carry into the top column from the three columns below; these three bits alone decide N, C, V and LT, signed A &lt; B. The drawing shows every input 0.</p>
+<p>So the same bits compare differently. 1000 against 0111 is 8 &gt; 7 unsigned and -8 &lt; 7 signed: unsigned comparison reads C, signed comparison reads N XOR V.</p>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>A tiny ALU: four operations and a multiplexer</h2>
+<p>Inside the tiny ALU, four blocks work on A and B at the same time: four AND gates (one per column), four OR gates, an adder and a subtractor. Each result bit then has a 4-to-1 multiplexer whose data inputs are that bit of the four results and whose select lines are the op code: 00 passes the AND result, 01 the OR, 10 the sum and 11 the difference. The other three results are made and dropped.</p>
+<p>A design can share one adder between ADD and SUB: one control bit chooses B or B' for its input and also gives its carry in, 0 to add and 1 to subtract. In this op code, op0 could be that bit.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: modules, and the energy of unused ones</summary>
+<p>A processor's ALU is often built the same way, from separate modules for arithmetic, Boolean operations, shifts and comparisons, with control bits picking one result. A module whose answer is dropped still switches when its inputs change, and switching costs energy. One cure holds the inputs of the unused modules still, so nothing inside them changes.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>Flags</h2>
+<p>The tiny ALU gives four status flags with every result:</p>
+<ul>
+<li>Z, zero: 1 when the result is 0000.</li>
+<li>C, carry: the carry out of the top column; after SUB, 1 means no borrow.</li>
+<li>N, negative: the result's top bit, its sign when read signed.</li>
+<li>V, overflow: 1 when the carry into the top column differs from the carry out, so the signed result is wrong.</li>
+</ul>
+<p>After SUB they compare A and B: A = B is Z = 1, unsigned A &lt; B is C = 0, and signed A &lt; B is N XOR V = 1. A comparator built this way is the subtractor with its result ignored and its flags read. Z and N describe any result, an AND or OR result too; C and V mean something only after ADD or SUB.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: more flags</summary>
+<p>Some ALUs give more flags, for example a parity flag, which tells whether the result has an even or an odd number of 1s.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: 0101 &minus; 0011 and 1000 &minus; 0111</h2>
+<p>0101 &minus; 0011: B' = 1100, and 0101 + 1100 + 1 = 1 0010. The result 0010 is 2 = 5 &minus; 3. C = 1, so unsigned A &ge; B, and Z = 0, so A &gt; B. N = 0, and V = 0 (carry into the top column 1, carry out 1), so signed A &gt; B too: both readings agree, 5 &gt; 3.</p>
+<p>1000 &minus; 0111: B' = 1000, and 1000 + 1000 + 1 = 1 0001. Result 0001, C = 1, so unsigned 8 &ge; 7, and with Z = 0, 8 &gt; 7. N = 0, but the carry into the top column is 0 and the carry out is 1, so V = 1: the sign is wrong, and signed A &lt; B, -8 &lt; 7.</p>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>With SUB, work out the result and the flags for A = 0011, B = 0101, then for A = 1110, B = 0010. The bit row reads a pattern both ways; it starts at 1110.</p>
+<div class="bits" data-kit="bits">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-bits" id="reg" viewBox="0 0 242 150" role="img" aria-label="A 4-bit row holding 1110: bits 3 to 0, place weights 8, 4, 2 and 1, read unsigned 14 and signed -2"><g class="kd-bitrow" data-bits="1110" data-unsigned="14" data-signed="-2"><g class="kd-bit" id="reg-b3" data-bit="3" data-v="1" data-w="8"><text class="kd-idx" x="34" y="18" text-anchor="middle">bit 3</text><rect class="kd-bit-box" x="8" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="34" y="63" text-anchor="middle" data-kit-v="0">1</text><text class="kd-w" x="34" y="100" text-anchor="middle">8</text></g><g class="kd-bit" id="reg-b2" data-bit="2" data-v="1" data-w="4"><text class="kd-idx" x="92" y="18" text-anchor="middle">bit 2</text><rect class="kd-bit-box" x="66" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="92" y="63" text-anchor="middle" data-kit-v="1">1</text><text class="kd-w" x="92" y="100" text-anchor="middle">4</text></g><g class="kd-bit" id="reg-b1" data-bit="1" data-v="1" data-w="2"><text class="kd-idx" x="150" y="18" text-anchor="middle">bit 1</text><rect class="kd-bit-box" x="124" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="150" y="63" text-anchor="middle" data-kit-v="2">1</text><text class="kd-w" x="150" y="100" text-anchor="middle">2</text></g><g class="kd-bit" id="reg-b0" data-bit="0" data-v="0" data-w="1"><text class="kd-idx" x="208" y="18" text-anchor="middle">bit 0</text><rect class="kd-bit-box" x="182" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="208" y="63" text-anchor="middle" data-kit-v="3">0</text><text class="kd-w" x="208" y="100" text-anchor="middle">1</text></g></g><text class="kd-read" x="8" y="136" text-anchor="start" data-kit-read="">unsigned 14, signed -2</text></svg>
+<details class="kstates"><summary>Every pattern of 4 bits: 16 rows</summary>
+<table class="kd-table kd-states-table" id="reg-table"><caption>Every pattern of 4 bits, read unsigned and signed</caption><thead><tr><th scope="col">bits</th><th scope="col">unsigned</th><th scope="col">signed</th></tr></thead><tbody><tr><th scope="row">0000</th><td>0</td><td>0</td></tr><tr><th scope="row">0001</th><td>1</td><td>1</td></tr><tr><th scope="row">0010</th><td>2</td><td>2</td></tr><tr><th scope="row">0011</th><td>3</td><td>3</td></tr><tr><th scope="row">0100</th><td>4</td><td>4</td></tr><tr><th scope="row">0101</th><td>5</td><td>5</td></tr><tr><th scope="row">0110</th><td>6</td><td>6</td></tr><tr><th scope="row">0111</th><td>7</td><td>7</td></tr><tr><th scope="row">1000</th><td>8</td><td>-8</td></tr><tr><th scope="row">1001</th><td>9</td><td>-7</td></tr><tr><th scope="row">1010</th><td>10</td><td>-6</td></tr><tr><th scope="row">1011</th><td>11</td><td>-5</td></tr><tr><th scope="row">1100</th><td>12</td><td>-4</td></tr><tr><th scope="row">1101</th><td>13</td><td>-3</td></tr><tr><th scope="row">1110</th><td>14</td><td>-2</td></tr><tr><th scope="row">1111</th><td>15</td><td>-1</td></tr></tbody></table>
+</details>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="Flip a bit"><button type="button" data-kit-bit aria-pressed="true">bit 3</button><button type="button" data-kit-bit aria-pressed="true">bit 2</button><button type="button" data-kit-bit aria-pressed="true">bit 1</button><button type="button" data-kit-bit aria-pressed="false">bit 0</button></div>
+<p data-kit-readout aria-live="polite">Press a bit to flip it.</p></div>
+</div>
+<div class="quiz kone">
+<details><summary>Show what happens</summary><p>0011 &minus; 0101: 0011 + 1010 + 1 = 1110, no carry out. C = 0: unsigned 3 &lt; 5. N = 1 and V = 0 (no carry into or out of the top column): signed 3 &lt; 5. Both readings agree.</p><p>1110 &minus; 0010: 1110 + 1101 + 1 = 1 1100. C = 1 and Z = 0: unsigned 14 &gt; 2. N = 1 and V = 0 (carry into the top column 1, carry out 1), so N XOR V = 1: signed -2 &lt; 2. The same bits, opposite answers; the result 1100 is 12 = 14 &minus; 2 unsigned and -4 = -2 &minus; 2 signed.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<fieldset class="kit-q">
+<legend>With the adder, what does 0110 &minus; 0010 give?</legend>
+<label><input type="radio" name="q1" value="a"> Result 0100; Z = 0, C = 1, N = 0, V = 0</label>
+<label><input type="radio" name="q1" value="b"> Result 0100; Z = 0, C = 0, N = 0, V = 0</label>
+<label><input type="radio" name="q1" value="c"> Result 0100; Z = 0, C = 1, N = 0, V = 1</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. B' = 1101, and 0110 + 1101 + 1 = 1 0100: the result 0100 (4 = 6 &minus; 2) is not zero, the carry out is 1, the top bit is 0, and the carries into and out of the top column are both 1.</li>
+<li data-kit-for="b">Not quite: 0110 + 1101 + 1 = 1 0100 carries out of the top column, so C = 1: no borrow, since 6 &ge; 2.</li>
+<li data-kit-for="c">Not quite: the carry into the top column is 1 (110 + 101 + 1 = 1100), the same as the carry out, so V = 0.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Compare A = 1011 and B = 0100, read unsigned and then signed.</legend>
+<label><input type="radio" name="q2" value="a"> Both readings say A &gt; B</label>
+<label><input type="radio" name="q2" value="b"> Unsigned A &gt; B; signed A &lt; B</label>
+<label><input type="radio" name="q2" value="c"> Both readings say A &lt; B</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: signed, 1011 is -8 + 2 + 1 = -5, and -5 &lt; 4.</li>
+<li data-kit-for="b" data-kit-right>Yes: 11 &gt; 4 unsigned, -5 &lt; 4 signed. With the subtractor, 1011 + 1011 + 1 = 1 0111: C = 1 (unsigned A &ge; B), N = 0 and V = 1, so N XOR V = 1 (signed A &lt; B).</li>
+<li data-kit-for="c">Not quite: unsigned, 1011 is 8 + 2 + 1 = 11, larger than 4.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>The tiny ALU gets op code 01 (OR), A = 1100 and B = 1010. What is the result?</legend>
+<label><input type="radio" name="q3" value="a"> 1000</label>
+<label><input type="radio" name="q3" value="b"> 0110</label>
+<label><input type="radio" name="q3" value="c"> 1110</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is AND, op code 00: 1 only where both bits are 1.</li>
+<li data-kit-for="b">Not quite: that is ADD, op code 10: 1100 + 1010 = 1 0110.</li>
+<li data-kit-for="c" data-kit-right>Yes. Op code 01 makes each bit's multiplexer pass the OR result: a column is 1 when either bit is 1.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Why does subtraction set the adder's carry in to 1?</legend>
+<label><input type="radio" name="q4" value="a"> Inverting B and adding one makes &minus;B in two's complement; the carry in adds the one</label>
+<label><input type="radio" name="q4" value="b"> It tells the flags that the operation is a subtraction</label>
+<label><input type="radio" name="q4" value="c"> It cancels the carry out of the top column</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. A &minus; B = A + (&minus;B), and &minus;B is B' + 1, so the adder works out A + B' + 1.</li>
+<li data-kit-for="b">Not quite: the flags come from the result and the carries; the 1 is part of the sum A + B' + 1.</li>
+<li data-kit-for="c">Not quite: the carry out still appears; after SUB it is the C flag, 1 when no borrow is needed.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Why does the sign of the result alone give the wrong signed answer for 1000 &minus; 0111?</legend>
+<label><input type="radio" name="q5" value="a"> The subtraction overflows, which flips the sign</label>
+<label><input type="radio" name="q5" value="b"> The carry out is 1, which flips the sign</label>
+<label><input type="radio" name="q5" value="c"> N is the sign of B, not of the result</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. The true difference, -8 &minus; 7 = -15, is outside -8 to 7, so the 4 bits kept, 0001, read 1, which is -15 + 16. V = 1 says so, and N XOR V = 1 gives A &lt; B.</li>
+<li data-kit-for="b">Not quite: C = 1 is the unsigned reading, 8 &ge; 7. The signed check is V, from the carries into and out of the top column.</li>
+<li data-kit-for="c">Not quite: N is the result's top bit; that bit is wrong here because the subtraction overflowed.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From Multiplexers, decoders and encoders: which output of a 3-to-8 decoder is 1 for the input 011?</legend>
+<label><input type="radio" name="q6" value="a"> Y3</label>
+<label><input type="radio" name="q6" value="b"> Y6</label>
+<label><input type="radio" name="q6" value="c"> Y1 and Y0</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. 011 is 2 + 1 = 3, and a decoder sets to 1 only the output with that number.</li>
+<li data-kit-for="b">Not quite: that reads the bits the wrong way round (110 is 6).</li>
+<li data-kit-for="c">Not quite: that copies the bits; a decoder's outputs are one-hot, exactly one of them 1.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>Equality is an XNOR per column, then an AND. For less than, subtract, A + B' + 1, and read the flags; Z = 1 means A = B.</li>
+<li>The same bits compare differently: unsigned A &lt; B is C = 0, a borrow; signed A &lt; B is N XOR V, because overflow flips the sign.</li>
+<li>A tiny ALU works out AND, OR, ADD and SUB at once, and a 4-to-1 multiplexer per bit, steered by the op code, passes one; the flags Z, C, N and V come with the result.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-alu">arithmetic logic unit (ALU)</a></li>
+<li><a href="#term-operation-code">operation code</a></li>
+<li><a href="#term-status-flag">status flag</a></li>
+<li><a href="#term-comparator">comparator</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(7)</span></summary>
+<ol>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_2.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 2: Binary Arithmetic</a>, Tony R. Kuphaldt, undated. Read on 8 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_3.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 3: Logic Gates</a>, Tony R. Kuphaldt, undated. Read on 8 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/resources/l8_9_arithmetic/">6.111 Introductory Digital Systems Laboratory, lecture L8/9: Arithmetic Structures</a>, MIT OpenCourseWare, Spring 2006. Read on 8 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/">6.004 Computation Structures, 8.1 Annotated Slides: Design Tradeoffs</a>, MIT OpenCourseWare, Spring 2017. Read on 8 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c1/c1s1/">6.004 Computation Structures, 1.1 Annotated Slides: Basics of Information</a>, MIT OpenCourseWare, Spring 2017. Read on 8 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Digital_comparator">Digital comparator</a>, Wikipedia, last edited 9 July 2026 (background only). Read on 8 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Arithmetic_logic_unit">Arithmetic logic unit</a>, Wikipedia, last edited 26 October 2026 (background only). Read on 8 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 8 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 8 of 8 in Digital logic</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

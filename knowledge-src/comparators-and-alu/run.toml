@@ -1,0 +1,58 @@
+# The pictures of /knowledge/comparators-and-alu/, drawn by scripts/knowledge_draw.py (no recorded run).
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/comparators-and-alu --check
+# Bit rows read unsigned and signed: the lesson compares the same bits both ways (no hex needed).
+
+# The central picture (a predict stepper): A and B as bit rows, and the tiny ALU's result for each
+# operation code. The circuit drawer takes at most 6 inputs and 12 gates, so the 4-bit ALU (10 inputs)
+# is drawn as its table: each result bit is a 4-to-1 multiplexer whose select lines are op1 and op0 and
+# whose data inputs are that bit of the AND, OR, ADD and SUB results for A = 1000, B = 0111
+# (AND 0000, OR 1111, ADD 1111, SUB 0001; recomputed in the fact-check file, Runs).
+[[picture]]
+out = "a-row.svg"
+argv = ["bits", "--value", "0b1000", "--width", "4", "--readings", "unsigned,signed", "--id", "ra", "--label", "A = 1000: read unsigned 8, read signed -8"]
+
+[[picture]]
+out = "b-row.svg"
+argv = ["bits", "--value", "0b0111", "--width", "4", "--readings", "unsigned,signed", "--id", "rb", "--label", "B = 0111: read unsigned 7, read signed 7"]
+
+[[picture]]
+out = "alu-table.html"
+argv = ["truth-table", "--in", "op1,op0",
+        "--out", "y3=(~op1 & ~op0 & 0) | (~op1 & op0 & 1) | (op1 & ~op0 & 1) | (op1 & op0 & 0)",
+        "--out", "y2=(~op1 & ~op0 & 0) | (~op1 & op0 & 1) | (op1 & ~op0 & 1) | (op1 & op0 & 0)",
+        "--out", "y1=(~op1 & ~op0 & 0) | (~op1 & op0 & 1) | (op1 & ~op0 & 1) | (op1 & op0 & 0)",
+        "--out", "y0=(~op1 & ~op0 & 0) | (~op1 & op0 & 1) | (op1 & ~op0 & 1) | (op1 & op0 & 1)",
+        "--expect", "y3=0110", "--expect", "y2=0110", "--expect", "y1=0110", "--expect", "y0=0111",
+        "--id", "alu", "--format", "html",
+        "--label", "The result y3 y2 y1 y0 for A = 1000, B = 0111 and each op code: 00 AND, 01 OR, 10 ADD, 11 SUB"]
+
+# Stop 1: a 2-bit equality comparator (a 4-bit one needs 8 inputs; the drawer takes 6). Drawing only,
+# outside any player, so it shows its first row (every input 0, so eq = 1).
+[[picture]]
+out = "equal2.svg"
+argv = ["circuit", "--netlist", "equal2.toml", "--id", "eq2", "--label", "A 2-bit equality comparator: x1 = a1 XNOR b1, x0 = a0 XNOR b0, eq = x1 AND x0. Shown with every input 0, so both pairs match and eq = 1."]
+
+# Stop 4: the top column of the subtractor and its flags, as a drawing and a table of all 8 rows.
+[[picture]]
+out = "top.svg"
+argv = ["circuit", "--netlist", "top.toml", "--id", "top", "--label", "The top column of A + B' + 1 and its flags: nb = NOT b3; h = a3 XOR nb and g = a3 AND nb; N = h XOR c3 and p = h AND c3; C = g OR p; V = c3 XOR C; LT = N XOR V. Shown with every input 0."]
+
+[[picture]]
+out = "flags-table.html"
+argv = ["truth-table", "--in", "a3,b3,c3",
+        "--out", "N=a3 ^ ~b3 ^ c3",
+        "--out", "C=(a3 & ~b3) | (c3 & (a3 ^ ~b3))",
+        "--out", "V=c3 ^ ((a3 & ~b3) | (c3 & (a3 ^ ~b3)))",
+        "--out", "LT=(a3 ^ ~b3 ^ c3) ^ c3 ^ ((a3 & ~b3) | (c3 & (a3 ^ ~b3)))",
+        "--expect", "N=10010110", "--expect", "C=01001101", "--expect", "V=00011000", "--expect", "LT=10001110",
+        "--id", "flags", "--format", "html",
+        "--label", "Every row of the top column: a3, b3, the carry in c3, then N, C, V and LT = N XOR V (signed A < B)"]
+
+# Try it: a bit row for reading a pattern both ways (the kit's bit register, data-kit="bits").
+[[picture]]
+out = "reg.svg"
+argv = ["bits", "--value", "0b1110", "--width", "4", "--readings", "unsigned,signed", "--id", "reg", "--label", "A 4-bit row holding 1110: bits 3 to 0, place weights 8, 4, 2 and 1, read unsigned 14 and signed -2"]
+
+[[picture]]
+out = "reg-states.html"
+argv = ["bit-states", "--width", "4", "--readings", "unsigned,signed", "--id", "reg", "--label", "Every pattern of 4 bits, read unsigned and signed"]
