@@ -122,13 +122,34 @@ def test_planned_lessons_appear_nowhere() -> None:
     assert "coming soon" not in text.lower()
 
 
+# A course that exists only in a copied catalog, so the tests that draft or start a lesson hold whichever
+# real lessons have been built: four planned lessons, ids tc-01 to tc-04, placed first in the first track.
+TEST_COURSE, TEST_TITLE = "test-course", "Test course"
+TEST_LESSONS = ("test-lesson-one", "test-lesson-two", "test-lesson-three", "test-lesson-four")
+
+
+def add_test_course(catalog: Path) -> None:
+    rows = "\n".join(f'  {{id = "tc-0{n}", slug = "{slug}", title = "Test lesson {n}"}},'
+                     for n, slug in enumerate(TEST_LESSONS, 1))
+    (catalog / f"{TEST_COURSE}.toml").write_text(f'title = "{TEST_TITLE}"\nlevel = "S"\nlessons = [\n{rows}\n]\n',
+                                                 encoding="utf-8")
+    tracks = catalog / "tracks.toml"
+    text = tracks.read_text(encoding="utf-8")
+    assert "\ncourses = [" in text
+    tracks.write_text(text.replace("\ncourses = [", f'\ncourses = ["{TEST_COURSE}", ', 1), encoding="utf-8")
+
+
 @pytest.fixture
 def draft_site(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    """A copy of site/knowledge with one new lesson folder, as a lesson pull request would add it."""
+    """A copy of site/knowledge with one new lesson folder, as a lesson pull request would add it, for
+    lesson 3 of the test course (so it holds whichever real lessons exist)."""
     site = tmp_path / "site"
     shutil.copytree(KNOWLEDGE, site / "knowledge")
     shutil.copy(SITE / "sitemap.xml", site / "sitemap.xml")
-    draft = next(lesson for lesson in CAT.lessons if lesson.slug == "gates-and-truth-tables")
+    shutil.copytree(NAV.CATALOG, tmp_path / "catalog")
+    add_test_course(tmp_path / "catalog")
+    monkeypatch.setattr(NAV, "CATALOG", tmp_path / "catalog")
+    draft = next(lesson for lesson in NAV.load_catalog().lessons if lesson.slug == TEST_LESSONS[2])
     (site / "knowledge" / draft.slug).mkdir()
     shutil.copy(KNOWLEDGE / "inside-a-chip" / "index.html", site / "knowledge" / draft.slug / "index.html")
     monkeypatch.setattr(NAV, "SITE", site)
@@ -143,9 +164,9 @@ def test_a_draft_is_noindex_unlinked_and_changes_no_other_file(draft_site) -> No
     page = written[site / "knowledge" / draft.slug / "index.html"]
     head = re.search(r"<!-- knav:head -->(.*?)<!-- /knav:head -->", page, re.S).group(1)
     assert '<meta name="robots" content="noindex" />' in head and "prefetch" not in head
-    assert "Lesson 3 of 8 in Digital logic" in page
-    assert "Draft: this lesson belongs to Digital logic, a course that is not yet published." in page
-    assert 'href="/knowledge/digital-logic/"' not in page  # the course page does not exist yet
+    assert f"Lesson 3 of 4 in {TEST_TITLE}" in page
+    assert f"Draft: this lesson belongs to {TEST_TITLE}, a course that is not yet published." in page
+    assert f'href="/knowledge/{TEST_COURSE}/"' not in page  # the course page does not exist yet
     pager = re.search(r'<nav class="pager".*?</nav>', page, re.S).group(0)
     assert re.findall(r'href="([^"]+)" rel="(?:prev|next)"', pager) == ["/knowledge/"]
     for path, other in written.items():
@@ -169,3 +190,9 @@ def test_lesson_pr_path_guard() -> None:
     assert any("most is two" in p for p in NAV.lesson_pr_problems(three, CAT))
     mixed = ok + ["site/knowledge/latches/index.html"]
     assert any("more than one course" in p for p in NAV.lesson_pr_problems(mixed, CAT))
+
+
+def test_headings_keep_powers_and_indexes_as_plain_text() -> None:
+    assert NAV.plain("A truth table lists every row: 2<sup>n</sup> of them") == (
+        "A truth table lists every row: 2^n of them")
+    assert NAV.plain("2<sup>10</sup> and t<sub>PD</sub> &amp; more") == "2^(10) and t_(PD) & more"
