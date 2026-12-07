@@ -430,6 +430,82 @@ def test_later_lessons_record_the_c16_items() -> None:
         assert re.search(r"used as: cited", text), slug
 
 
+# Section 6, quoting (council record 2026-12-07, addendum on quoting, A2). The 80, 800 and 60 word
+# limits wait until rows tag which source each quote comes from; reviewers check them until then.
+CARVE_OUT = ("Quoted words belong to their authors and stay under the licence named for their source; "
+             "this repository's LICENSE does not cover them.")
+SOURCE_LINE = re.compile(r"^- (S\d+): (.*)$", re.M)
+USED_AS = re.compile(r"used as: cited, (not )?quoted\b")
+NOT_OPEN = re.compile(r"(?i:noncommercial|noderivatives|not stated|all rights reserved)|\b(?:NC|ND)\b")
+QUOTED = re.compile(r'"([^"]*)"|“([^”]*)”')
+
+
+def _quoting_problems(text: str) -> list[str]:
+    problems, closed = [], set()
+    for sid, line in SOURCE_LINE.findall(text):
+        used = USED_AS.search(line)
+        if not used:
+            problems.append(f"{sid}: no 'used as: cited, quoted' or 'used as: cited, not quoted'")
+            continue
+        licence = line.split("Licence:", 1)[1].split("used as:", 1)[0] if "Licence:" in line else "not stated"
+        if NOT_OPEN.search(licence):
+            closed.add(sid)
+            if not used.group(1):
+                problems.append(f"{sid}: a source not open for reuse says 'cited, quoted'")
+    if CARVE_OUT not in text:
+        problems.append("the carve-out line is missing")
+    for row in _claim_rows(text):
+        sources = set(re.findall(r"\bS\d+\b", row[2])) if len(row) > 3 else set()
+        if sources and sources <= closed:
+            for quote in QUOTED.findall(row[3]):
+                words = "".join(quote).split()
+                if len(words) > 6:
+                    problems.append(f"row {row[0]}: a quoted run of {len(words)} words from a source not open for reuse")
+    return problems
+
+
+def test_later_lessons_follow_the_quoting_rule() -> None:
+    # A loop, as above: every lesson after the first course, however many there are.
+    for slug in [s for s in _lessons() if s not in FIRST_COURSE]:
+        assert _quoting_problems(_read(FACTCHECK / f"{slug}.md")) == [], slug
+
+
+SEEDED = f"""## Sources
+
+- S1: Lessons in Electric Circuits, Tony R. Kuphaldt, https://example.org/a. Licence: CC BY https://creativecommons.org/licenses/by/4.0/; used as: cited, quoted.
+- S2: Computation Structures, MIT OpenCourseWare, https://example.org/b. Licence: CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/; used as: cited, not quoted.
+
+{CARVE_OUT}
+
+## Claims
+
+| # | Claim as on the page | Source | Where in the source | Verdict |
+|---|---|---|---|---|
+| 1 | A truth table lists every row | S1, S2 | S1 "Digital signals and gates": "listing all the possible input logic level combinations with their respective output logic levels." S2 #1 "Functional Specifications", paragraph 2: a table of every output for each set of inputs. | holds |
+| 2 | Rows in counting order miss none | S2 | S2 #1 "Functional Specifications", paragraph 2: listing the combinations in order guards against leaving one out. | holds |
+"""
+FULL_QUOTE = ('"It\'s straightforward to systematically enumerate the 8 combinations, which makes it easy to ensure '
+              'that no combination is omitted when building the specification."')
+
+
+def test_the_quoting_check_passes_a_seeded_good_file() -> None:
+    assert _quoting_problems(SEEDED) == []
+
+
+@pytest.mark.parametrize(("change", "problem"), [
+    (lambda t: t.replace("paragraph 2: listing the combinations in order guards against leaving one out.",
+                         "paragraph 2: " + FULL_QUOTE), "row 2: a quoted run"),
+    (lambda t: t.replace("by-nc-sa/4.0/; used as: cited, not quoted.", "by-nc-sa/4.0/; used as: cited, quoted."),
+     "S2: a source not open for reuse"),
+    (lambda t: t.replace("CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/; used as: cited, not",
+                         "not stated; used as: cited,"), "S2: a source not open for reuse"),
+    (lambda t: t.replace("; used as: cited, quoted.", "; used as: cited."), "S1: no 'used as"),
+    (lambda t: t.replace(CARVE_OUT, ""), "carve-out line is missing"),
+], ids=["full-quote-from-a-closed-source", "nc-quoted", "not-stated-quoted", "bare-used-as", "no-carve-out"])
+def test_the_quoting_check_fails_a_full_quote_from_a_closed_source(change, problem) -> None:
+    assert any(problem in p for p in _quoting_problems(change(SEEDED))), _quoting_problems(change(SEEDED))
+
+
 def test_fact_check_files_are_named_by_slug() -> None:
     names = {p.stem for p in FACTCHECK.glob("*.md") if p.name != "README.md"}
     assert names <= set(_lessons()), sorted(names - set(_lessons()))
