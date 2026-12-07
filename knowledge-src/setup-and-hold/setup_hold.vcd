@@ -1,0 +1,161 @@
+$date <stripped> $end
+$version
+	Icarus Verilog
+$end
+$timescale
+	10ps
+$end
+$scope module setup_hold_tb $end
+$var wire 1 ! qf_40 $end
+$var wire 1 " qf_25 $end
+$var wire 1 # qf_20 $end
+$var wire 1 $ q3_40 $end
+$var wire 1 % q3_25 $end
+$var wire 1 & q3_20 $end
+$var wire 1 ' q1_40 $end
+$var wire 1 ( q1_25 $end
+$var wire 1 ) q1_20 $end
+$var wire 1 * pf_40 $end
+$var wire 1 + pf_25 $end
+$var wire 1 , pf_20 $end
+$var wire 1 - p_40 $end
+$var wire 1 . p_25 $end
+$var wire 1 / p_20 $end
+$var wire 1 0 c4_40 $end
+$var wire 1 1 c4_25 $end
+$var wire 1 2 c4_20 $end
+$var reg 1 3 clk20 $end
+$var reg 1 4 clk25 $end
+$var reg 1 5 clk40 $end
+$var integer 32 6 checked [31:0] $end
+$var integer 32 7 errors [31:0] $end
+$scope function now10 $end
+$upscope $end
+$scope module t20 $end
+$var wire 1 3 clk $end
+$var reg 1 2 clk4 $end
+$var reg 1 / p_end $end
+$var reg 1 , p_fix_end $end
+$var reg 1 ) q1 $end
+$var reg 1 & q3 $end
+$var reg 1 # q_fix_end $end
+$upscope $end
+$scope module t25 $end
+$var wire 1 4 clk $end
+$var reg 1 1 clk4 $end
+$var reg 1 . p_end $end
+$var reg 1 + p_fix_end $end
+$var reg 1 ( q1 $end
+$var reg 1 % q3 $end
+$var reg 1 " q_fix_end $end
+$upscope $end
+$scope module t40 $end
+$var wire 1 5 clk $end
+$var reg 1 0 clk4 $end
+$var reg 1 - p_end $end
+$var reg 1 * p_fix_end $end
+$var reg 1 ' q1 $end
+$var reg 1 $ q3 $end
+$var reg 1 ! q_fix_end $end
+$upscope $end
+$scope task rose $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 7
+b0 6
+15
+14
+13
+02
+01
+00
+0/
+0.
+0-
+0,
+0+
+0*
+0)
+0(
+0'
+0&
+0%
+0$
+0#
+0"
+0!
+$end
+#10
+b11 6
+1$
+1%
+1&
+#15
+b110 6
+10
+11
+12
+#25
+b1001 6
+1!
+1"
+1#
+#30
+b1100 6
+1'
+1(
+1)
+#100
+03
+#115
+02
+#125
+04
+#140
+01
+#170
+b1111 6
+1*
+1+
+1,
+#200
+b10000 6
+13
+05
+#210
+b10011 6
+1-
+1.
+1/
+#215
+12
+00
+#250
+b10100 6
+14
+#265
+11
+#300
+03
+#315
+02
+#375
+04
+#390
+01
+#400
+b10101 6
+13
+15
+#415
+12
+10
+#500
+03
+14
