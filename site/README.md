@@ -108,8 +108,33 @@ complete. No fetch, no storage, no randomness, no timers that repeat
 | `v1/kit.css` | Styles for the above; motion under `.motion`, transform and opacity only | 3,000 |
 
 The kit's JS and CSS together stay within 30,000 bytes, and one page loads at
-most 12,000 of them. These ceilings are new rules this pull request proposes; no
-council record sets them yet.
+most 12,000 of them (council record 2026-12-07, C9). The served files carry no
+comments, because every learner downloads them; how they work is written here.
+
+How the kit works:
+
+- `NKit.say` writes into an `aria-live` readout. It empties the readout first,
+  so a repeated sentence is announced again, and a newer or empty call cancels
+  a write still waiting.
+- `NKit.keys` maps the arrow keys, Home and End inside an element to a step
+  back, a step forward or a jump to either end.
+- `NKit.once` runs a function the first time an element comes into view, and
+  only with `html.motion` on; `NKit.play` restarts a picture's animation (rules
+  under `.motion ... .is-playing`). `data-kit="play"` plays once in view, and a
+  `[data-kit-replay]` button inside plays it again.
+- `NKit.wire` calls a component once for each element that names it, after the
+  page has parsed. Before printing, every Go deeper is opened, then put back.
+- The stepper's steps are the items of the list marked `data-kit-steps`. Every
+  `[data-kit-at="k"]` gets `is-on` at step k and `is-past` before it, the
+  stepper gets `data-kit-step="k"`, and the readout copies item k after the
+  optional `data-kit-count` line ("Stop {k} of {n}."). Before the first press
+  nothing is chosen and the picture is whole. When a button turns off at either
+  end, focus moves to the other button.
+- In a quiz, each `fieldset` is one question: the learner picks a radio, then
+  presses Check, and the feedback copies the explanation the page wrote for
+  that option (`[data-kit-for="<value>"]` inside the question's
+  `details.kit-reveal`, the scripts-off fallback, which `kit.css` hides once
+  the quiz is wired). Retries are unlimited; nothing is counted or kept.
 
 ## Rules (enforced by `tests/test_landing_site.py`)
 

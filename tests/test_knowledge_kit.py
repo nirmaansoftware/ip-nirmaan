@@ -1,5 +1,5 @@
-"""The knowledge kit: shared lesson scripts in site/knowledge/kit/. The rules below are new
-rules this pull request proposes; no council record sets them yet.
+"""The knowledge kit: shared lesson scripts in site/knowledge/kit/ (council record
+council/records/2026-12-07-knowledge-courses.md, C9 to C12).
 
 * Every kit file has its own byte ceiling (3,000 per file, applied to core.js and kit.css
   too), the kit stays
@@ -11,9 +11,9 @@ rules this pull request proposes; no council record sets them yet.
 * The markup a lesson writes for a stepper or a quiz is checked here against small HTML
   fixtures (not deployed): the stepper contract, and the quiz's scripts-off fallback.
 
-Not expressible here, checked in a browser instead (recorded in a lesson's fact-check file):
-that the readout is announced, that focus stays on a button at either end, and that nothing
-animates under reduced motion.
+Not expressible here, and not measured yet: that the readout is announced, that focus stays
+on a button at either end, and that nothing animates under reduced motion. No page uses the
+kit yet; the first lesson that does records these browser checks in its fact-check file.
 """
 
 from __future__ import annotations
