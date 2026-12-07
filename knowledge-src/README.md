@@ -100,8 +100,9 @@ hooks the kit's gates player (`data-kit="gates"`, `site/README.md`) reads.
 
 ## Classes the drawings use
 
-The drawings carry no colours. The kit stylesheet colours them with the site's
-custom properties (lines and text in the text colour, shapes unfilled).
+The drawings carry no colours. The kit's stylesheets colour them with the
+site's custom properties (in a player, lines and text in the text colour,
+shapes unfilled).
 Classes: `kd` on every drawing, then `kd-tt`, `kd-gate`, `kd-bits` or
 `kd-wave`; truth tables `kd-tt-row` (with `data-in`, `data-out`), `kd-tt-bg`,
 `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; gates `kd-gate-body`,

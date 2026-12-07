@@ -28,6 +28,7 @@ import test_knowledge_kit as kit
 
 ROOT = Path(__file__).resolve().parent.parent
 GATES_JS = kit.CURRENT / "gates.js"
+GATES_CSS = kit.CURRENT / "gates.css"
 SCRIPTS = [kit.CURRENT / "core.js", GATES_JS]
 
 
@@ -79,10 +80,23 @@ def fixture(kind: str = "and", n: int = 2) -> str:
 # ---- The script ------------------------------------------------------------------------------
 
 
-def test_gates_script_stays_within_its_ceiling_and_is_registered() -> None:
-    assert GATES_JS.stat().st_size <= kit.CEILINGS["gates.js"] == 3_000
-    load = sum((kit.CURRENT / n).stat().st_size for n in ("core.js", "gates.js", "quiz.js", "kit.css"))
+def test_gates_files_stay_within_their_ceilings_and_a_page_within_its_budget() -> None:
+    for name in ("gates.js", "gates.css"):
+        assert (kit.CURRENT / name).stat().st_size <= kit.CEILINGS[name] == 3_000, name
+    # A lesson with the stepper, the quiz and the gates player, each with its own CSS.
+    load = sum((kit.CURRENT / n).stat().st_size
+               for n in ("core.js", "stepper.js", "quiz.js", "kit.css", "gates.js", "gates.css"))
     assert load <= kit.PAGE_KIT, load
+
+
+@pytest.mark.parametrize("path", sorted(p.relative_to(kit.SITE).as_posix() for p in kit.KNOWLEDGE.rglob("*.html")))
+def test_a_page_with_a_gates_player_links_its_script_and_stylesheet(path: str) -> None:
+    # So the page budget test counts both.
+    text = (kit.SITE / path).read_text(encoding="utf-8")
+    if not re.search(r'data-kit="(?:[\w-]+ )*gates(?: [\w-]+)*"', text):
+        return
+    names = [n for _, n in kit._kit_load(text)]
+    assert "gates.js" in names and "gates.css" in names, path
 
 
 def test_gates_script_uses_no_banned_api_and_runs_nothing_forever() -> None:
@@ -203,10 +217,18 @@ def test_with_scripts_off_the_table_holds_every_state_and_the_picture_one() -> N
     rows = tree.find(lambda n: n.tag == "tr" and n.has("data-in"))
     assert [r.words().replace(" ", "") for r in rows] == ["001", "011", "101", "110"]
     assert ".kit-ctl { display: none; }" in kit.KIT_CSS
-    # The drawings are readable in both themes: lines and text take the text colour.
-    assert ".kd { fill: none; stroke: currentColor; stroke-width: 2; }" in kit.KIT_CSS
-    assert ".kd text { fill: currentColor; stroke: none; }" in kit.KIT_CSS
-    assert "[data-kit] tr[aria-current] {" in kit.KIT_CSS
+
+
+def test_gates_css_is_still_and_uses_the_site_tokens() -> None:
+    css = re.sub(r"/\*.*?\*/", " ", GATES_CSS.read_text(encoding="utf-8"), flags=re.S)
+    assert not re.search(r"\b(?:animation|transition|infinite)\b|@keyframes", css)
+    assert not re.search(r"#[0-9a-fA-F]{3,8}\b|\brgb|cursor", css)
+    rules = dict((sel.strip(), body) for sel, body in kit.INNER_RULE.findall(css))
+    assert all(sel.startswith('[data-kit~="gates"] ') for sel in rules), rules
+    # The drawing reads in both themes: lines and text take the text colour.
+    assert "fill: currentColor" in rules['[data-kit~="gates"] .kd text']
+    assert "stroke: currentColor" in rules['[data-kit~="gates"] .kd']
+    assert '[data-kit~="gates"] tr[aria-current]' in rules
 
 
 # ---- Stored states against an independent reference ----------------------------------------------
