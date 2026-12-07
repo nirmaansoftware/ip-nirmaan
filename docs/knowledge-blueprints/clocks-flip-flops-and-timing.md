@@ -170,6 +170,7 @@ values; ours differ).
 | K10 | Tony R. Kuphaldt, Lessons in Electric Circuits, Volume IV (Digital), chapter 10 "Multivibrators" (feedback, S-R latch, gated latches, D latch, edge-triggered flip-flops, asynchronous inputs), https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_10.html | free, no login | CC BY |
 | K11 | Same book, chapter 11 "Sequential Circuits" (asynchronous and synchronous counters, finite state machines; marked incomplete by the book, its counter sections are complete), https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_11.html | free, no login | CC BY |
 | K12 | Same book, chapter 12 "Shift Registers" (serial-in serial-out, parallel-in serial-out, serial-in parallel-out, ring and Johnson counters), https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_12.html | free, no login | CC BY |
+| KAC1 | Same author, Lessons in Electric Circuits, Volume II (AC), chapter 1 "Basic AC Theory", section "AC waveforms" (period, frequency, frequency as the reciprocal of the period), https://www.ibiblio.org/kuphaldt/electricCircuits/AC/AC_1.html | free, no login | CC BY 4.0 |
 | M4 | MIT OpenCourseWare, 6.004 Computation Structures (Spring 2017), 4.1 Annotated Slides, "Combinational Logic" (glitches and how covering all prime implicants prevents them), https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/ | free, no login | CC BY-NC-SA 4.0 |
 | M5 | Same course, 5.1 Annotated Slides, "Sequential Logic" (digital state; D latch; D register as two latches; propagation and contamination delay; the clock-period constraint with propagation delays; the hold constraint with contamination delays, which does not involve the clock period; filler gates to fix hold; single-clock discipline; clock skew), https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/ | free, no login | CC BY-NC-SA 4.0 |
 | M6 | Same course, 6.1 Annotated Slides, "Finite State Machines" (state transition diagrams; Moore and Mealy; equivalent states; synchronizers and metastability), https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/ | free, no login | CC BY-NC-SA 4.0 |
@@ -182,6 +183,7 @@ values; ours differ).
 | W-STA | Wikipedia, "Static timing analysis" (critical path, arrival and required time, slack; setup as a max-time and hold as a min-time violation), https://en.wikipedia.org/wiki/Static_timing_analysis | background only | CC BY-SA 4.0 |
 | W-HZ | Wikipedia, "Hazard (logic)" (static and dynamic hazards; the consensus term), https://en.wikipedia.org/wiki/Hazard_(logic) | background only | CC BY-SA 4.0 |
 | W-CLK | Wikipedia, "Clock signal" (square wave, edges, distribution, arrival differences), https://en.wikipedia.org/wiki/Clock_signal | background only | CC BY-SA 4.0 |
+| W-DUTY | Wikipedia, "Duty cycle" (duty cycle as high time over the period), https://en.wikipedia.org/w/index.php?title=Duty_cycle&oldid=1388711749 | free, no login | CC BY-SA 4.0 |
 | G1 | GATE 2026 EC syllabus, https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/EC_2026_Syllabus.pdf | free, no login; text read with pdftotext | coverage check only, never cited on a page |
 | G2 | GATE 2026 EE syllabus, https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/EE_2026_Syllabus.pdf | free, no login; text read with pdftotext | coverage check only, never cited on a page |
 
@@ -287,7 +289,7 @@ whether that meets "two independent sources" is an open question below.
   3. (O2, misconception) Is a D latch edge-triggered? Answer: no; it is level-sensitive and follows D for as long as it is enabled.
   4. (O3) A 1 ns pulse on D while EN is high: what reaches Q? Answer: the same pulse.
   5. (two lessons back in the route: dl-08) Is 0111 + 0001 = 1000 right when read as signed 4-bit numbers? Answer: no; 7 + 1 = 8 does not fit in -8 to 7, and 1000 reads as -8: the sum overflowed.
-- **Terms:** enable, D latch, transparent, level-sensitive.
+- **Terms:** enable, D latch, transparent, level-sensitive, waveform.
 - **Recorded run:** yes. A behavioural D latch driven by the stimulus above, and a second run with the 5 to 6 ns pulse, in Icarus Verilog at the version CI pins; VCD turned into the page's SVG by the W0-5 script; sources in `knowledge-src/latches/`.
 - **Simplified model:** "Simplified model: zero delay. A real latch takes a short time to pass D to Q."
 - **Go deeper:** a D latch from a gated S-R latch and an inverter (K10, WB-L); latches used on purpose in some designs, and why most designs avoid them (only with a source read in full).
@@ -388,9 +390,9 @@ whether that meets "two independent sources" is an open question below.
   5. (two lessons back: cft-02) Is a latch edge-triggered or level-sensitive? Answer: level-sensitive.
 - **Terms:** clock, clock period, clock frequency, duty cycle, synchronous circuit, clock skew.
 - **Recorded run:** yes. Register, 4 ns logic delay, register, at 100 MHz with 1 ns clock-to-q; Icarus Verilog; `knowledge-src/clock-signal/`.
-- **Simplified model:** "Simplified model: fixed delays and a perfect clock edge; real clocks also wobble from cycle to cycle."
+- **Simplified model:** "Simplified model: fixed delays, one perfect clock edge that reaches both flip-flops at the same instant, and flip-flops with no setup or hold time; real clocks also wobble from cycle to cycle and reach different flip-flops at slightly different times."
 - **Go deeper:** how a clock is spread across a chip (a tree or a grid) and why arrival times differ (W-CLK, background, and M5 on skew); clock jitter named, with no number.
-- **Sources:** M5 (single-clock synchronous discipline; registers capture at the rising edge; the period must exceed every register-to-register path; clock skew), K11 (a synchronous counter's flip-flops share one clock), W-CLK for background (square wave, 50% duty cycle, edges, distribution).
+- **Sources:** M5 (single-clock synchronous discipline; registers capture at the rising edge; the period must exceed every register-to-register path; clock skew), K11 (a synchronous counter's flip-flops share one clock), T4 (setup and hold), KAC1 (period and frequency as reciprocals), W-DUTY (duty cycle), W-CLK for background (square wave, 50% duty cycle, edges, distribution).
 - **Passes:** check pass and a separate domain pass (timing).
 
 ### cft-05: Delay and glitches
@@ -665,7 +667,7 @@ whether that meets "two independent sources" is an open question below.
   4. (O2) Why can a Mealy output glitch when its input glitches? Answer: it is computed by logic from the present input, so input changes reach it between edges.
   5. (O1) The Moore detector starts in A and sees 0, 1, 1. Which state is it in, and what is its output? Answer: A, then B, then C; output 1.
   6. (two lessons back: cft-07) Clock-to-q 0.2 ns, critical logic 2.3 ns, setup 0.5 ns. Tmin and fmax? Answer: 3.0 ns, about 333 MHz.
-- **Terms:** state machine, state diagram, next-state logic, Moore machine, Mealy machine, state encoding.
+- **Terms:** state machine, state diagram, next-state logic, Moore machine, Mealy machine, state encoding, binary encoding.
 - **Recorded run:** yes. Both detectors on one clock, driven by 0, 1, 1, 1, 0, 1, 1; Icarus Verilog; `knowledge-src/moore-and-mealy/`. The test checks that the VCD shows the Mealy output high in cycles 2, 3 and 6 and the Moore output in 3, 4 and 7.
 - **Simplified model:** "Simplified model: no delay. The Mealy output is shown for an input held steady through the cycle."
 - **Go deeper:** one-hot encoding (one flip-flop per state); merging equivalent states (M6); registering a Mealy output to remove its path from input to output, which makes it behave like a Moore output one cycle later; the reset state. Coding a state machine in RTL is the course "State machines in RTL".
