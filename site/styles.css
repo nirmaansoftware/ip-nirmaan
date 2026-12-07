@@ -260,6 +260,20 @@
   .kpager__name { font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; }
   .kpager__teaser { color: var(--ink-2); font-size: var(--fs-small); }
   @media (max-width: 40rem) { .kpager { grid-template-columns: 1fr; } .kpager__next { grid-column: auto; text-align: left; } }
+  .kend { padding-bottom: var(--s5); }
+  /* Lesson lists (the Suggested route, course pages) and the two notes lines, written by scripts/knowledge_nav.py.
+     Visited lessons are marked by the browser's own history; nothing is stored (council record 2026-12-07, C13). */
+  .kroute { display: grid; gap: var(--s4); margin: var(--s4) 0 0; }
+  .kroute__course { font-family: var(--display); font-weight: 800; font-size: var(--fs-h3); margin: 0; }
+  .kroute__meta { color: var(--ink-2); margin: 0.25rem 0 var(--s2); }
+  .kroute__lessons { margin: 0; padding-left: 1.6em; display: grid; gap: 0.6rem; }
+  .kroute a { color: var(--ink); text-underline-offset: 0.18em; }
+  .kroute a:hover { color: var(--blue); }
+  .kroute a:visited { color: var(--ink-3); }
+  .kroute__time { color: var(--ink-3); font-size: var(--fs-small); white-space: nowrap; }
+  .kroute__tag { display: block; color: var(--ink-2); font-size: var(--fs-small); }
+  .knotice { border-top: 1px solid var(--line); padding-block: var(--s3); color: var(--ink-2); font-size: var(--fs-small); }
+  .knotice p { margin: 0; max-width: 66ch; }
 
 }
 

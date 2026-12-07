@@ -1,4 +1,5 @@
-"""Knowledge drawings: truth tables, bit rows and waveforms, drawn at build time (council C10, C17).
+"""Knowledge drawings: truth tables, bit rows and waveforms, drawn at build time
+(council/records/2026-12-07-knowledge-courses.md, C10).
 
     python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \\
         --expect sum=0110 --id ha-tt --label "Truth table of a half adder"
@@ -1170,6 +1171,7 @@ def parser() -> argparse.ArgumentParser:
     gate.add_argument("--type", dest="kind", required=True, choices=sorted(GATE_BASE))
     gate.add_argument("--in", dest="inputs", required=True, help="inputs, comma separated, first is the top bit")
     gate.add_argument("--out", dest="out_name", default="y", help="the output's name (default y)")
+    gate.add_argument("--expect", action="append", default=[], help="NAME=BITS: the column you expect, row 0 first")
     common(gate)
     circuit = sub.add_parser("circuit", help="a small circuit of gates (svg) or its table of rows (html)")
     circuit.add_argument("--netlist", required=True, help="a TOML netlist; see knowledge-src/README.md")
@@ -1202,9 +1204,10 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
         return draw(inputs, list(outputs), rows, args.id, args.label)
     if args.command == "gate":
         inputs = [s.strip() for s in args.inputs.split(",") if s.strip()]
+        rows = truth_rows(inputs, {args.out_name: gate_expression(args.kind, inputs)},
+                          _pairs(args.expect, "--expect"))  # checked for the svg too
         if args.format == "svg":
             return gate_svg(args.kind, inputs, args.out_name, args.id, args.label)
-        rows = truth_rows(inputs, {args.out_name: gate_expression(args.kind, inputs)})
         return truth_table_html(inputs, [args.out_name], rows, args.id, args.label)
     if args.command == "circuit":
         c = circuit_from_toml((base / args.netlist).read_text(encoding="utf-8"))

@@ -1,4 +1,4 @@
-"""Knowledge drawing and run-record tools (council 2026-12-07, C10 and C17; Wave 0 item W0-5).
+"""Knowledge drawing and run-record tools (council/records/2026-12-07-knowledge-courses.md: C10, C17, Wave 0 item W0-5).
 
 ``scripts/knowledge_draw.py`` draws truth tables, bit rows and waveforms at build time;
 ``scripts/knowledge_record.py`` runs a lesson's example for real and records it. These tests check

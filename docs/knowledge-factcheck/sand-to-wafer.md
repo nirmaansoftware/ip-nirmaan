@@ -57,3 +57,51 @@ Removed or not used: arc-furnace inner-zone chemistry through SiC and SiO (only 
 abstract and patents); polysilicon capacity figures; the OCI and Tokuyama joint venture (E5); market shares
 seen in search snippets (not from a free analyst release); the OCI newsroom item (undated year) and the
 Gunsan plant claim; SK siltron's "made in Gumi"; Shin-Etsu Handotai as "subsidiary".
+
+---
+
+Moved here unchanged from `2026-12-06-parts-1-2-main-lines.md` on 2026-12-07, when fact-check files were renamed by slug.
+
+# Fact check: main lines of parts 1 and 2 (/knowledge/sand-to-wafer/, /knowledge/india-sand-to-chips/)
+
+Date: 2026-12-06. Written by the integrator (agent) from two fact-check seat passes (agent check), 2026-12-06.
+Never a person's approval. Every source was opened and read on 6 December 2026 (free, no login).
+
+Scope: the founder's main lines, the part 2 map and its pins (chips.js), as published in this pull request. The
+Go deeper layers and Who makes it tables come later and have their own files. pib.gov.in and pmindia.gov.in
+returned 403, so other sources were used.
+
+## Part 1: sand to wafer
+
+| # | Claim as on the page | Source (title, publisher, date, URL) | Where in the source | Verdict |
+|---|---|---|---|---|
+| 1 | Main line: after oxygen, silicon is the most common element in the ground | Silicon, Wikipedia, undated, https://en.wikipedia.org/wiki/Silicon | Lead: "the second most abundant element in the Earth's crust (about 28% by mass), after oxygen" | kept |
+| 2 | Main line and belt: furnace at about 2,000 °C | From quartz to silicon to silicones, Elkem Magazine, 20 Dec 2023, https://magazine.elkem.com/material-science-insights/from-quartz-to-silicon-to-silicones/ | "heating it to about 1500 to 2000 °C in a submerged electric arc furnace" (source uses a dash) | kept (upper end of the stated range) |
+| 3 | Main line: silicon after the furnace is about 99% pure | Silicon, Wikipedia; The Polysilicon division, Wacker Chemie, undated, https://www.wacker.com/cms/en-us/about-wacker/profile-and-organization/wacker-polysilicon.html | Wikipedia Production: "Silicon of 96 to 99% purity" (dash in source); Wacker: metallurgical-grade silicon "at a purity level of roughly 98 to 99%" | kept |
+| 4 | Main line: a liquid that boils very easily; distillation leaves dirt behind | Trichlorosilane, Wikipedia, undated, https://en.wikipedia.org/wiki/Trichlorosilane | Infobox boiling point 31.8 °C; Production: "The distillation of TCS purifies it substantially" | kept |
+| 5 | Main line: about 99.999999999% pure; one stranger in 100 billion atoms | High-purity Polycrystalline Silicon, Tokuyama, undated, https://www.tokuyama.co.jp/eng/products/electronic_materials/polysilicon.html/ | Product description: "99.999999999% (eleven nines)". 11 nines = 1 part in 10^11 = 1 in 100 billion | kept (a maker's own stated purity) |
+| 6 | Main line: melted at about 1,420 °C; boron or phosphorus added; seed dipped, pulled up while spinning; quartz bowl | Manufacturing process, SUMCO, undated, https://www.sumcosi.com/english/products/process/ ; Czochralski method, Wikipedia, https://en.wikipedia.org/wiki/Czochralski_method | SUMCO: melted in a quartz crucible with boron and phosphorus "at around 1420 °C"; Wikipedia: 1,425 °C, quartz crucible, seed "slowly pulled upwards and rotated" | kept |
+| 7 | Main line: growing one crystal takes a day or more | none found tonight | not stated in Wikipedia Czochralski, SUMCO process page | kept (founder's main line, not sourced tonight; left unchanged and flagged) |
+| 8 | Main line: a big ingot about 2 metres long, heavier than three grown-ups | Czochralski method, Wikipedia | "can be up to 2 metres in length, weighing several hundred kilograms" | kept |
+| 9 | Main line: 300 mm wafer, less than 1 mm thick (about 8 sheets of paper) | Wafer (electronics), Wikipedia, undated, https://en.wikipedia.org/wiki/Wafer_(electronics) | Infobox: thickness "775 µm (for 300 mm)" | kept |
+| 10 | Main line: diamond wire saw cuts many slices | Wafer (electronics), Wikipedia | Infobox: "Diamond wire sawing (DWS)"; "sliced with a wafer saw (a type of wire saw)" | kept |
+| 11 | Main line: edges rounded, ground flat, chemical bath, polishing pad | Manufacturing process, SUMCO | Slicing, lapping, etching, mechano-chemical polishing with colloidal silica | kept |
+| 12 | Main line: football-field flatness analogy; dust speck bigger than chip wires | none found tonight | none | kept (founder's main line, qualitative analogies with no number of their own, not sourced tonight; left unchanged and flagged) |
+
+Rows 7 and 12 have no source found; they are the founder's lines, left unchanged and flagged for the founder.
+
+
+---
+
+## 2026-12-07: the belt plays once (W0-6a)
+
+No claim changed. The belt picture's stripes no longer scroll forever (council record
+2026-12-07-knowledge-courses, C12 and C27): every animation is scoped under `html.motion`, the belt
+rolls out once from stop 1 to stop 8 (`transform` only) and each machine fades in as its belt arrives
+(`opacity` and `transform`), about 2.3 seconds in all. With reduced motion or scripts off the belt is
+drawn still, as before.
+
+Browser check: 2026-12-07, Playwright (Chromium) against `python3 -m http.server` on the worktree's
+`site/`: 390 px and 1280 px, light and dark; reduced motion (no `motion` class, no animations); scripts
+off (belt and machines drawn); every animation runs one iteration and none is running 3 seconds after
+load; no console errors or warnings, no failed or off-site requests, no sideways scroll.
