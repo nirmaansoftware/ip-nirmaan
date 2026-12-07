@@ -10,10 +10,11 @@
 * Motion is opt-in and switched off under prefers-reduced-motion.
 * The launch list (Nirmaan's docs/engineering/list.md) is met: 404 page,
   robots and sitemap, social preview image, icons, and legal links.
-* The knowledge section (site/knowledge/): every explainer sits in exactly one
-  topic hub, the tab bar is the same on every hub, every page is in the
-  sitemap with its own canonical URL and the legal links, and explainers keep
-  their contract (sources, dates, no ranking words).
+* The knowledge section (site/knowledge/), generated from the catalog: every
+  live lesson sits on one track page, the tab bar is the same everywhere, every
+  page is in the sitemap with its canonical URL and the legal links, one
+  numbering per screen, and explainers keep their contract (sources, dates, no
+  ranking words).
 * The Content-Security-Policy in site/vercel.json allows inline scripts by
   hash only, and has the hash of every inline script on every page.
 """
@@ -25,6 +26,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -320,11 +322,24 @@ def test_csp_is_strict_where_this_site_allows() -> None:
     assert csp["form-action"] == ["'self'"]
 
 
-# The knowledge section: an overview, one hub page per topic (the tabs), and
-# the illustrated explainers each hub lists.
+# The knowledge section: home, track pages (the tabs), course pages and lessons (scripts/knowledge_nav.py).
 KNOWLEDGE = SITE / "knowledge"
 CARD_LINK = re.compile(r'<h2 class="product-card__name display">\s*<a href="(/knowledge/[^"]+/)">')
 KNOWLEDGE_DIRS = sorted(f"/knowledge/{p.parent.name}/" for p in KNOWLEDGE.glob("*/index.html"))
+
+
+def _knav():
+    spec = importlib.util.spec_from_file_location("knowledge_nav", ROOT / "scripts" / "knowledge_nav.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod  # dataclasses look their module up here
+    spec.loader.exec_module(mod)
+    return mod
+
+
+NAV = _knav()
+CATALOG = NAV.load_catalog()
+LIVE = [lesson for lesson in CATALOG.lessons if lesson.status == "live"]
+COURSES = [f"/knowledge/{c.slug}/" for c in CATALOG.courses.values() if c.published]
 
 
 def _read(url: str) -> str:
@@ -332,6 +347,7 @@ def _read(url: str) -> str:
 
 
 def _hubs() -> list[str]:
+    """The track pages, as the Knowledge home's cards list them."""
     return CARD_LINK.findall(_read("/knowledge/"))
 
 
@@ -340,20 +356,27 @@ def _hub_parts() -> dict[str, list[str]]:
 
 
 def _explainers() -> list[str]:
-    return [part for parts in _hub_parts().values() for part in parts]
+    """Every live lesson, in the suggested route's order."""
+    return [lesson.url for lesson in LIVE]
 
 
 def _hub_of(url: str) -> str:
-    return next(hub for hub, parts in _hub_parts().items() if url in parts)
+    lesson = next(lesson for lesson in LIVE if lesson.url == url)
+    return f"/knowledge/{NAV.track_of(CATALOG, lesson).slug}/"
 
 
-def test_knowledge_hubs_list_every_explainer_exactly_once() -> None:
+def test_track_pages_list_every_live_lesson_and_course_once() -> None:
     parts = _hub_parts()
-    explainers = _explainers()
-    assert parts and all(parts.values()), "no hub may be empty"
-    assert len(explainers) == len(set(explainers))
-    assert not set(parts) & set(explainers)
-    assert sorted([*parts, *explainers]) == KNOWLEDGE_DIRS
+    listed = [part for found in parts.values() for part in found]
+    assert _hubs() == [f"/knowledge/{t.slug}/" for t in CATALOG.tracks]
+    assert parts and all(parts.values()), "no track page may be empty"
+    assert len(listed) == len(set(listed))
+    starts = {f"/knowledge/{c}/" for c in CATALOG.start}
+    assert sorted(listed) == sorted({*_explainers(), *COURSES} - starts)
+    for hub, found in parts.items():
+        assert all(_hub_of(u) == hub for u in found if u in _explainers()), hub
+    drafts = [lesson.url for lesson in CATALOG.lessons if NAV.state(lesson) == "draft"]
+    assert KNOWLEDGE_DIRS == sorted([*parts, *COURSES, *_explainers(), *drafts])
 
 
 KTABS = re.compile(r'<nav class="ktabs" aria-label="Knowledge topics">.*?</nav>', re.S)
@@ -362,20 +385,23 @@ KTABS = re.compile(r'<nav class="ktabs" aria-label="Knowledge topics">.*?</nav>'
 def test_knowledge_tab_bar_is_the_same_on_every_shell_page() -> None:
     hubs = _hubs()
     first = None
-    for url in ["/knowledge/", *hubs]:
+    for url in ["/knowledge/", *hubs, *COURSES]:
         bars = KTABS.findall(_read(url))
         assert len(bars) == 1, url
         bar = bars[0]
-        assert re.findall(r'href="([^"]+)" aria-current="page"', bar) == [url], url
+        current = re.findall(r'href="([^"]+)" aria-current="(page|true)"', bar)
+        # A course page marks its track (or Start) as "true"; the home and track pages are the tab itself.
+        assert len(current) == 1 and (url in COURSES or current == [(url, "page")]), url
         assert re.findall(r'class="ktabs__link" href="([^"]+)"', bar) == ["/knowledge/", *hubs], url
-        plain = bar.replace(' aria-current="page"', "")
+        assert re.findall(r'class="ktabs__link" href="/knowledge/"[^>]*>([^<]+)<', bar) == ["Overview"], url
+        plain = re.sub(r' aria-current="(page|true)"', "", bar)
         first = first or plain
         assert plain == first, url
 
 
 def test_knowledge_pages_are_findable_and_carry_the_legal_links() -> None:
     sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
-    for url in ["/knowledge/", *_hubs(), *_explainers()]:
+    for url in ["/knowledge/", *_hubs(), *COURSES, *_explainers()]:
         page = _read(url)
         assert f"<loc>https://ip.nirmaan.online{url}</loc>" in sitemap, url
         assert f'rel="canonical" href="https://ip.nirmaan.online{url}"' in page, url
@@ -395,7 +421,7 @@ SHELL_REGIONS = {
 
 
 def test_every_shell_page_links_to_knowledge_in_nav_menu_and_footer() -> None:
-    shell = [*SHELL_PAGES, *(hub.strip("/") + "/index.html" for hub in _hubs())]
+    shell = [*SHELL_PAGES, *(url.strip("/") + "/index.html" for url in [*_hubs(), *COURSES])]
     for name in shell:
         page = (SITE / name).read_text(encoding="utf-8")
         for region, pattern in SHELL_REGIONS.items():
@@ -409,11 +435,9 @@ def test_every_shell_page_links_to_knowledge_in_nav_menu_and_footer() -> None:
 SCRIPT_DRAWN = {"/knowledge/sand-to-wafer/", "/knowledge/india-sand-to-chips/", "/knowledge/how-chips-get-printed/"}
 
 
-@pytest.mark.parametrize("url", [u for u in KNOWLEDGE_DIRS if u not in CARD_LINK.findall(
-    (KNOWLEDGE / "index.html").read_text(encoding="utf-8"))])
+@pytest.mark.parametrize("url", [lesson.url for lesson in CATALOG.lessons if NAV.state(lesson) != "planned"])
 def test_explainer_contract(url: str) -> None:
     page = _read(url)
-    assert url in _explainers(), url
     assert page.count("<h1") == 1, url
     assert re.search(r"<title>[^<]+</title>", page), url
     assert re.search(r'<meta name="description" content="[^"]+"', page), url
@@ -421,7 +445,8 @@ def test_explainer_contract(url: str) -> None:
     assert crumbs and 'href="/knowledge/"' in crumbs.group(0), url
     for svg in re.findall(r"<svg[^>]*\brole=\"img\"[^>]*>", page):
         assert re.search(r'aria-label="[^"]+"', svg), (url, svg)
-    assert f'href="{_hub_of(url)}"' in crumbs.group(0), url
+    course = CATALOG.courses[next(lesson.course for lesson in CATALOG.lessons if lesson.url == url)]
+    assert (f'href="/knowledge/{course.slug}/"' in crumbs.group(0)) == course.published, url
     sources = re.search(r'<section[^>]*id="sources".*?</section>', page, re.S)
     assert sources and 'href="https://' in sources.group(0) and "Last checked:" in sources.group(0), url
     if '<table class="who"' in page:
@@ -435,29 +460,44 @@ def test_explainer_contract(url: str) -> None:
     assert not re.search(r"\son[a-z]+\s*=", page), url
 
 
-def _knav():
-    spec = importlib.util.spec_from_file_location("knowledge_nav", ROOT / "scripts" / "knowledge_nav.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-def test_knowledge_navigation_is_generated_from_one_reading_path() -> None:
-    nav = _knav()
-    assert nav.main_check() == [], "run python3 scripts/knowledge_nav.py"
-    # The reading path is the hubs' order, with the hub cards' names and taglines.
-    assert [f"/knowledge/{s}/" for s, *_ in nav.PATH] == _explainers()
-    assert [f"/knowledge/{s}/" for s, *_ in nav.TOPICS] == _hubs()
+def test_knowledge_navigation_is_generated_from_the_catalog() -> None:
+    assert NAV.main_check() == [], "run python3 scripts/knowledge_nav.py"
+    # The cards repeat the catalog's names and taglines.
     cards = {}
     for page_url in ["/knowledge/", *_hubs()]:
         for href, name, tag in re.findall(r'<a href="(/knowledge/[^"]+/)">([^<]+)</a>\s*</h2>\s*'
                                           r'<p class="product-card__tagline">([^<]+)</p>', _read(page_url)):
             cards[href] = (name, tag)
-    for slug, topic, name, tag in nav.PATH:
-        assert cards[f"/knowledge/{slug}/"] == (name, tag), slug
-        assert f"/knowledge/{slug}/" in CARD_LINK.findall(_read(f"/knowledge/{topic}/")), slug
-    for slug, label, tag in nav.TOPICS:
-        assert cards[f"/knowledge/{slug}/"] == (label, tag), slug
+    for lesson in LIVE:
+        if lesson.course in CATALOG.start:
+            assert cards[lesson.url] == (lesson.title, lesson.tagline), lesson.slug
+    for track in CATALOG.tracks:
+        assert cards[f"/knowledge/{track.slug}/"] == (track.label, track.tagline), track.slug
+
+
+def test_knowledge_home_has_the_portal_line_and_the_suggested_route() -> None:
+    home = _read("/knowledge/")
+    # C28's line less "Free to read, ": the notes line says "Free" once (C29).
+    assert ('<p class="lede">Learn how chips work, are made and are designed, one picture at a time.'
+            ' No sign-up.</p>') in home
+    route = re.search(r'<section class="section" aria-labelledby="route-title">.*?</section>', home, re.S).group(0)
+    assert "Suggested route" in route
+    assert re.findall(r'<a href="(/knowledge/[^"]+/)">', route) == [
+        u for c in CATALOG.courses.values() if c.published
+        for u in [f"/knowledge/{c.slug}/", *(lesson.url for lesson in c.lessons)]]
+
+
+NOTES = ("Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.",
+         "Company, product, protocol and tool names are trademarks of their owners.")
+
+
+def test_every_knowledge_page_carries_the_two_generated_notes_lines() -> None:
+    for path in sorted(KNOWLEDGE.glob("**/index.html")):
+        page = path.read_text(encoding="utf-8")
+        end = re.search(r"<!-- knav:end -->(.*?)<!-- /knav:end -->", page, re.S)
+        assert end, path.parent.name
+        for line in NOTES:
+            assert page.count(line) == 1 and line in end.group(1), (path.parent.name, line)
 
 
 PAGER = re.compile(r'<nav class="k?pager".*?</nav>', re.S)
@@ -470,24 +510,50 @@ def _pager_links(page: str) -> dict[str, str]:
 
 
 def test_every_knowledge_page_ends_with_previous_and_next() -> None:
-    path = _explainers()
-    for i, url in enumerate(path):
-        page = _read(url)
-        links = _pager_links(page)
-        assert links == {"prev": path[i - 1] if i else "/knowledge/",
-                         "next": path[i + 1] if i + 1 < len(path) else "/knowledge/"}, url
-        assert f"Part {i + 1} of {len(path)}" in page, url
-        assert f'<link rel="prefetch" href="{links["next"]}" />' in page, url
-        # The pager comes after the story and before the folded sources.
-        assert page.index('<nav class="pager"') < page.index('id="sources"'), url
-    hubs = _hubs()
-    shell = ["/knowledge/", *hubs]
+    # Previous and Next stay inside a course; the first lesson goes back to the course page, the
+    # last one on to the next published course (or back to its own course page).
+    for course in CATALOG.courses.values():
+        if not course.published:
+            continue
+        home = f"/knowledge/{course.slug}/"
+        later = NAV.next_course(CATALOG, course)
+        lessons = [lesson.url for lesson in course.lessons]
+        for i, url in enumerate(lessons):
+            page = _read(url)
+            links = _pager_links(page)
+            last = f"/knowledge/{later.slug}/" if later else home
+            assert links == {"prev": lessons[i - 1] if i else home,
+                             "next": lessons[i + 1] if i + 1 < len(lessons) else last}, url
+            assert f'<link rel="prefetch" href="{links["next"]}" />' in page, url
+            assert f'Lesson {i + 1} of {len(lessons)} in <a href="{home}">' in PAGER.findall(page)[0], url
+            assert page.index(NOTES[0]) < page.index('<nav class="pager"'), url
+        assert _pager_links(_read(home))["next"] == lessons[0], home
+    shell = ["/knowledge/", *_hubs()]
     for i, url in enumerate(shell):
-        links = _pager_links(_read(url))
-        want = {"next": shell[i + 1] if i + 1 < len(shell) else path[0]}
+        want = {"next": shell[i + 1] if 0 < i < len(shell) - 1 else COURSES[0]}
         if i:
             want["prev"] = shell[i - 1]
-        assert links == want, url
+        assert _pager_links(_read(url)) == want, url
+
+
+def test_one_numbering_per_screen() -> None:
+    # A lesson shows only "Lesson k of N in <course>", N being the course's planned count, and its
+    # breadcrumb ends with its own title; no generated region writes the old "Part k".
+    generated = re.compile(r"<!-- knav:(\w+) -->(.*?)<!-- /knav:\1 -->", re.S)
+    for lesson in CATALOG.lessons:
+        if NAV.state(lesson) == "planned":
+            continue
+        page = _read(lesson.url)
+        course = CATALOG.courses[lesson.course]
+        numbers = re.findall(r"Lesson (\d+) of (\d+)", page)
+        assert numbers and set(numbers) == {(str(lesson.number), str(len(course.lessons)))}, lesson.slug
+        crumbs = re.search(r'<nav aria-label="Breadcrumb" class="crumbs mono">.*?</nav>', page, re.S).group(0)
+        assert crumbs.endswith(f'<li aria-current="page">{lesson.title}</li></ol></nav>'), lesson.slug
+    for path in sorted(KNOWLEDGE.glob("**/index.html")):
+        page = path.read_text(encoding="utf-8")
+        regions = "".join(body for _, body in generated.findall(page))
+        assert not re.search(r"(?i)\bpart \d+\b", regions), path.parent.name
+        assert not re.search(r"Part \d+ of \d+", page), path.parent.name
 
 
 def test_explainers_carry_topic_tabs_and_jump_list() -> None:
