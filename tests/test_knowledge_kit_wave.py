@@ -4,8 +4,11 @@ C9 to C12 and C17; Wave 0 item W0-8).
 * Budget and APIs: the file stays within its 3,000 bytes, a page with the cursor stays within the
   12,000 kit bytes it may load, and the script calls no banned API.
 * Markup contract: a lesson's cursor is the drawn SVG and table of ``knowledge_draw.py wave`` inside
-  one ``data-kit="wave"`` element with Previous and Next and a readout. Checked on the committed
-  half adder example (knowledge-src/_example), with broken copies that the check must catch.
+  one ``data-kit="wave"`` element with Previous and Next and a readout, and optionally predict mode
+  (``data-kit-predict``, ``data-kit-answer``, as for the stepper). Checked on the committed half
+  adder example (knowledge-src/_example), with broken copies that the check must catch.
+* Predict mode, run under node (tests/kit_dom.py): the answers are hidden once the cursor is set up,
+  shown at its first move and never hidden again; without the setup nothing is hidden.
 * Stored states: every time point and every value the cursor can show is in the HTML. They are
   compared here with the example's recorded VCD, read by a parser written for this test, not by
   the draw script's own reader.
@@ -21,9 +24,11 @@ import re
 import tomllib
 from pathlib import Path
 
+import kit_dom
 import pytest
 
-from test_knowledge_kit import BANNED_JS, CEILINGS, CURRENT, PAGE_KIT, Node, _is_button, _kit, _kit_load, parse
+from test_knowledge_kit import (BANNED_JS, CEILINGS, CURRENT, PAGE_KIT, Node, _is_button, _kit, _kit_load,
+                                answer_problems, parse, predict_problems)
 
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE = ROOT / "knowledge-src" / "_example"
@@ -114,7 +119,8 @@ def _cells(row: Node) -> list[str]:
 def wave_problems(html: str) -> list[str]:
     """What a page's waveform cursor markup breaks; [] when it follows the contract."""
     problems = []
-    roots = parse(html).find(lambda n: _kit(n, "wave"))
+    doc = parse(html)
+    roots = doc.find(lambda n: _kit(n, "wave"))
     if not roots:
         return ["no data-kit=wave"]
     for root in roots:
@@ -167,11 +173,50 @@ def wave_problems(html: str) -> list[str]:
             problems.append("one data-kit-readout, aria-live=polite, with its first words")
         if any(k.startswith("on") for n in root.walk() for k in n.attrs):
             problems.append("no on* attributes")
-    return problems
+        problems += answer_problems(root, doc)
+    return problems + predict_problems(doc)
+
+
+READOUT_PREDICT = "Predict the carry when a and b are both 1, then press Next."
+
+
+def predict_lesson() -> str:
+    """The cursor in predict mode: the table waits inside the player, a sentence after it names it."""
+    table = _read(EXAMPLE / "half_adder-wave.html")
+    return lesson(table=f"<div data-kit-answer>\n{table}</div>\n").replace(
+        '<figure class="wave" data-kit="wave"', '<figure class="wave" id="ha" data-kit="wave" data-kit-predict').replace(
+        READOUT_FIRST, READOUT_PREDICT) + '<p data-kit-answer="ha">The carry is 1 only when both inputs are 1.</p>\n'
 
 
 def test_the_example_follows_the_contract() -> None:
     assert wave_problems(lesson()) == []
+
+
+def test_the_example_in_predict_mode_follows_the_contract() -> None:
+    page = predict_lesson()
+    assert page.count("data-kit-answer") == 2 and "data-kit-predict" in page
+    assert wave_problems(page) == []
+
+
+@pytest.mark.parametrize(("change", "problem"), [
+    ((" data-kit-predict", ""), "a bare data-kit-answer sits inside a player with data-kit-predict"),
+    (('data-kit-answer="ha"', 'data-kit-answer="hb"'), "every data-kit-answer=<id> names a player with data-kit-predict"),
+    (('<p data-kit-readout', '<p data-kit-answer data-kit-readout'), "an answer never holds Next, Back or the readout"),
+    (('<div data-kit-answer>', '<div data-kit-answer hidden>'),
+     "the HTML hides no answer: the script hides it, so scripts off shows it"),
+    (('<div data-kit-answer>', '<div data-kit-answer class="kit-hidden">'),
+     "kit-hidden is set only by the script, never in the HTML"),
+])
+def test_the_predict_contract_catches_a_broken_page(change: tuple[str, str], problem: str) -> None:
+    page = predict_lesson()
+    broken = page.replace(*change)
+    assert broken != page
+    assert problem in wave_problems(broken)
+
+
+def test_a_predicting_cursor_needs_an_answer() -> None:
+    bare = predict_lesson().replace("<div data-kit-answer>", "<div>").replace('<p data-kit-answer="ha">', "<p>")
+    assert "data-kit-predict hides at least one data-kit-answer" in wave_problems(bare)
 
 
 @pytest.mark.parametrize(("change", "problem"), [
@@ -280,3 +325,84 @@ def test_the_cursor_points_land_on_the_drawn_time_ticks() -> None:
     xs = [int(x) for x in re.findall(r' data-x0="(\d+)"', svg)]
     assert xs == ticks[:-1]
     assert re.search(r'<path class="kd-cursor" id="ha-wave-cursor" d="M0 \d+V\d+"/>', svg)
+
+
+# ---- Predict mode, run under node ------------------------------------------------------------------
+
+SCRIPTS = [CURRENT / "core.js", WAVE_JS]
+
+
+def _hidden(snap: Node) -> list[Node]:
+    return [n for n in snap.walk() if "kit-hidden" in n.classes()]
+
+
+def _readout(snap: Node) -> str:
+    return snap.find(lambda n: n.has("data-kit-readout"))[0].words()
+
+
+@pytest.mark.skipif(kit_dom.NODE is None, reason="node is not installed")
+def test_predict_mode_hides_the_answers_until_the_first_step_and_never_again(tmp_path: Path) -> None:
+    presses = [("[data-kit-next]", 0), ("[data-kit-next]", 0), ("[data-kit-back]", 0)]
+    load, *steps = kit_dom.run(predict_lesson(), SCRIPTS, presses, tmp_path)
+    hidden = _hidden(load)
+    assert [(n.tag, n.attrs.get("data-kit-answer")) for n in hidden] == [("div", None), ("p", "ha")]
+    assert _readout(load) == READOUT_PREDICT and "data-kit-step" not in load.find(lambda n: _kit(n, "wave"))[0].attrs
+    for k, snap in enumerate(steps):
+        assert _hidden(snap) == [], k
+    assert _readout(steps[0]).startswith("At 0 ns:") and _readout(steps[-1]).startswith("At 0 ns:")
+
+
+@pytest.mark.skipif(kit_dom.NODE is None, reason="node is not installed")
+def test_a_tap_on_a_time_point_shows_the_answers_too(tmp_path: Path) -> None:
+    load, tapped = kit_dom.run(predict_lesson(), SCRIPTS, [("g.kd-cycle", 2)], tmp_path)
+    assert len(_hidden(load)) == 2 and _hidden(tapped) == []
+    assert tapped.find(lambda n: _kit(n, "wave"))[0].attrs["data-kit-step"] == "2"
+
+
+@pytest.mark.skipif(kit_dom.NODE is None, reason="node is not installed")
+@pytest.mark.parametrize(("page", "scripts"), [
+    (predict_lesson(), [CURRENT / "core.js"]),  # wave.js missing or failed to load
+    (predict_lesson(), []),  # scripts off
+    (lesson(), SCRIPTS),  # no predict mode
+], ids=["no-wave-js", "scripts-off", "not-predicting"])
+def test_without_the_setup_nothing_is_hidden(page: str, scripts: list[Path], tmp_path: Path) -> None:
+    assert _hidden(kit_dom.run(page, scripts, [], tmp_path)[0]) == []
+
+
+def _marked_lesson(signal: str) -> str:
+    """The cursor in predict mode with one signal marked by the drawer itself (``--answer``), not
+    wrapped: the picture and the table are pasted as drawn."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("knowledge_draw", ROOT / "scripts" / "knowledge_draw.py")
+    kd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(kd)
+    recipe = tomllib.loads(_read(EXAMPLE / "run.toml"))
+    drawn = {p["out"]: kd.render(kd.parse([*p["argv"], "--answer", signal]), base=EXAMPLE)
+             for p in recipe["picture"] if p["out"].startswith("half_adder-wave")}
+    return lesson(drawn["half_adder-wave.svg"], drawn["half_adder-wave.html"]).replace(
+        '<figure class="wave" data-kit="wave"', '<figure class="wave" data-kit="wave" data-kit-predict').replace(
+        READOUT_FIRST, READOUT_PREDICT)
+
+
+def test_a_drawn_answer_mark_follows_the_contract() -> None:
+    page = _marked_lesson("carry")
+    assert page.count("data-kit-answer") == 1 + 1 + 4 and wave_problems(page) == []
+
+
+@pytest.mark.skipif(kit_dom.NODE is None, reason="node is not installed")
+def test_a_marked_signal_hides_only_its_row_and_column_until_the_first_step(tmp_path: Path) -> None:
+    presses = [("[data-kit-next]", 0), ("[data-kit-back]", 0)]
+    load, *steps = kit_dom.run(_marked_lesson("carry"), SCRIPTS, presses, tmp_path)
+    hidden = _hidden(load)
+    assert [(n.tag, n.attrs.get("data-signal"), n.words()) for n in hidden] == [
+        ("g", "carry", "carry"), ("th", None, "carry"), ("td", None, "0"), ("td", None, "0"), ("td", None, "0"),
+        ("td", None, "1")]
+    head = load.find(lambda n: n.tag == "thead")[0]
+    assert [c.words() for c in head.find(lambda n: n.tag == "th") if c not in hidden] == [
+        "Step", "Time", "a", "b", "sum", "total"]
+    for row in load.find(lambda n: n.tag == "tr" and n.has("data-cycle")):
+        cells = [c for c in row.children if c.tag in {"th", "td"}]
+        assert [cells.index(c) for c in cells if c in hidden] == [5]
+    for k, snap in enumerate(steps):
+        assert _hidden(snap) == [], k
