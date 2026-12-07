@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-07",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "glitch_pair.v": "f3fa10fbf388ff3cdbbae1e4a0f2ce1bb0fd8b26378f986ba48439f1370e11dd",
+    "glitch_tb.v": "8a15da5dafbf5a21ec1547ab9fc63c7cb410eb56adcadd50df66c49a7f6bedea"
+  },
+  "outputs": {
+    "glitch.vcd": "0faed8a96737d3139e208ea113cf0e73a31a873a8d1f6bda261ede4d494dd3e6"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 glitch_pair.v",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "04bc205703751b296feb8b37d34de20404c602368a231022d29e5b7aab422716",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.060 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing glitch_tb.v glitch_pair.v",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "5a9a994a01f22b22347f8fe4c6706f3fc1f80d45ab1a1c6a15e687e203675e13",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.052 MB sources in 4 modules, into 0.078 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o glitch.vvp glitch_pair.v glitch_tb.v",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n glitch.vvp",
+      "exit_code": 0,
+      "log_lines": 19,
+      "log_sha256": "1d4369e0668b86e07f494290e3c839ce8d67fa9b4a1d164ca5d360c6e7fee0dc",
+      "output": [
+        "VCD info: dumpfile glitch.vcd opened for output.",
+        "1 ns: A' changes to 0",
+        "1 ns: AB changes to 1",
+        "1 ns: BC changes to 1",
+        "2 ns: A'C changes to 0",
+        "2 ns: G changes to 1",
+        "2 ns: F changes to 1",
+        "10 ns: A changes to 0",
+        "11 ns: AB changes to 0",
+        "11 ns: A' changes to 1",
+        "12 ns: F changes to 0",
+        "12 ns: A'C changes to 1",
+        "13 ns: F changes to 1",
+        "20 ns: A changes to 1",
+        "21 ns: AB changes to 1",
+        "21 ns: A' changes to 0",
+        "22 ns: A'C changes to 0",
+        "PASS: F is 0 from 12 to 13 ns and 1 at every other time from 5 ns; G stays 1",
+        "glitch_tb.v:69: $finish called at 30 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}
