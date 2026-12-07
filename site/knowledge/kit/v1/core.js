@@ -6,10 +6,13 @@
   const motion = () => root.classList.contains('motion');
 
   // Write into an aria-live readout; emptied first so repeated words are announced again.
+  // A newer call, or an empty one, cancels a write still waiting.
+  const timers = new WeakMap();
   const say = (el, ...parts) => {
     const text = parts.join(' ').replace(/\s+/g, ' ').trim();
+    clearTimeout(timers.get(el));
     el.textContent = '';
-    setTimeout(() => { el.textContent = text; }, 40);
+    if (text) timers.set(el, setTimeout(() => { el.textContent = text; }, 40));
   };
 
   // Arrow keys, Home and End inside el call step(-1), step(1) or a jump to either end.

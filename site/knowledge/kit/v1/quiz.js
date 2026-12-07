@@ -9,7 +9,7 @@ NKit.wire('quiz', el => el.querySelectorAll('fieldset').forEach(fs => {
 
   const clear = () => {
     out.classList.remove('is-right', 'is-wrong');
-    out.textContent = '';
+    NKit.say(out);
   };
 
   fs.querySelector('[data-kit-check]').addEventListener('click', () => {
