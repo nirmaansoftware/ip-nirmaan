@@ -35,6 +35,29 @@ sources opened and read on 6 December 2026.
 
 Claims pass (2026-12-06): no IP Nirmaan in the body beyond the crumbs and the names line; no banned or hype words; no currency amounts (TrendForce headline amount kept out of link and source titles); no M&A; names line present; no em or en dashes. Every source above re-opened on 6 December 2026. Not re-checked (outside scope): the main line, map and chips.js; the part 3 main line's uniqueness sentence about ASML is checked in that page's file.
 
+
+## 2026-12-07: the map and the cross-section drawn in the HTML (W0-6c, extend)
+
+No claim changed. The map, its pins and pin list, and all eight steps of the printing stepper were
+drawn by chips.js (19,856 bytes); they are now in the page, and chips.js (1,328 bytes) only shows one
+stored step at a time.
+
+- Map: the same Natural Earth outline (row 20 of the main-lines section), projected as before into a
+  fixed 440 by 458 box and stored as one path rounded to 0.1 units (under 0.004 degrees); NOTICE now
+  points at index.html. The pins are the pin-list badges placed over the map, so they keep their size at
+  every width.
+- Cross-section: every layer is drawn once and shows in the steps its class names; the legend, the step
+  buttons and all eight step texts are in the HTML, step 4 shown first as before.
+- Scripts off: the picture shows step 4, a line under it says so, and all eight steps follow in one
+  column; the step buttons and Back and Next are hidden.
+
+Browser check: 2026-12-07, Playwright (Chromium) against a local static server on the worktree's
+`site/`, with the page from commit 347552c1 served beside it: at 1280 px every cross-section step is
+pixel-identical to the old one; the map outline and pins match by eye (the outline is a little smaller
+on wide screens). 390 px and 1280 px, light and dark, reduced motion, scripts on and off: all 15 pins
+and the step 4 layers drawn; by keyboard, the step buttons, the arrow keys and Back and Next move through
+all eight steps with the legend and `aria-current` following. No console errors, no failed or off-site requests, no sideways scroll.
+
 ---
 
 Moved here unchanged from `2026-12-06-parts-1-2-main-lines.md` on 2026-12-07, when fact-check files were renamed by slug.
