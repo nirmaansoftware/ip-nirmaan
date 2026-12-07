@@ -180,16 +180,14 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>One job, two machines</h2>
-<p>Both circuits below do one job: output y is 1 when the last two inputs were 1. Each is a <dfn id="term-state-machine">state machine</dfn>: a circuit that keeps a state in flip-flops, moves to a new state only at a rising edge of the clock, and chooses that new state from its state and its input. Each is drawn as a <dfn id="term-state-diagram">state diagram</dfn>: a circle for each state, and an arrow for each move, labelled with the input that makes it. The Moore detector writes its output inside each state, under the name. The Mealy detector writes it on each arrow, after a slash: 1/1 means "input 1, output 1".</p>
+<p>Both circuits below do one job: output y is 1 when the last two inputs were 1. Each is a <dfn id="term-state-machine">state machine</dfn>: a circuit that keeps a state in flip-flops, moves to a new state only at a rising edge of the clock, and chooses that new state from its state and its input. Each is drawn as a <dfn id="term-state-diagram">state diagram</dfn>: a circle for each state, and an arrow for each move, labelled with the input that makes it. The Moore detector writes its output inside each state, under the name. The Mealy detector writes it on each arrow, after a slash: 1/1 means input 1, output 1.</p>
 <div class="kpair">
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-fsm" id="mm-moore" viewBox="0 0 364 364" role="img" aria-label="State diagram of the Moore detector: states A, output 0; B, output 0; C, output 1; A is first. From every state, input 0 leads to A. Input 1 leads from A to B, from B to C, and from C to C."><g class="kd-arc" id="mm-moore-t0" data-t="0" data-from="A" data-to="A"><path class="kd-edge" d="M67.4 195.4C25 227.8 25 136.2 67.4 168.6"/><polygon class="kd-head" points="67.4,168.6 56.4,166.5 62.5,158.5"/><text class="kd-cond" x="12.8" y="187" text-anchor="middle">0</text></g><g class="kd-arc" id="mm-moore-t1" data-t="1" data-from="A" data-to="B"><path class="kd-edge" d="M104.4 156.9Q133.5 98 199.1 102.2"/><polygon class="kd-head" points="199.1,102.2 188.8,106.6 189.4,96.6"/><text class="kd-cond" x="142.6" y="118.8" text-anchor="middle">1</text></g><g class="kd-arc" id="mm-moore-t2" data-t="2" data-from="B" data-to="A"><path class="kd-edge" d="M214.6 129.2Q185.5 188.1 119.9 183.8"/><polygon class="kd-head" points="119.9,183.8 130.2,179.5 129.6,189.4"/><text class="kd-cond" x="176.4" y="177.3" text-anchor="middle">0</text></g><g class="kd-arc" id="mm-moore-t3" data-t="3" data-from="B" data-to="C"><path class="kd-edge" d="M227 132.1L227 231.9"/><polygon class="kd-head" points="227,231.9 222,221.9 232,221.9"/><text class="kd-cond" x="227" y="167" text-anchor="middle">1</text></g><g class="kd-arc" id="mm-moore-t4" data-t="4" data-from="C" data-to="A"><path class="kd-edge" d="M202.8 245.9L116.2 196"/><polygon class="kd-head" points="116.2,196 127.4,196.7 122.4,205.3"/><text class="kd-cond" x="176.8" y="236" text-anchor="middle">0</text></g><g class="kd-arc" id="mm-moore-t5" data-t="5" data-from="C" data-to="C"><path class="kd-edge" d="M250.9 274.5C300.2 295.1 220.8 340.9 227.7 287.9"/><polygon class="kd-head" points="227.7,287.9 231.3,298.5 221.4,297.2"/><text class="kd-cond" x="266.6" y="333.5" text-anchor="middle">1</text></g><g class="kd-init"><path class="kd-edge" d="M71 236.1L81.9 208.1"/><polygon class="kd-head" points="81.9,208.1 82.9,219.2 73.6,215.6"/></g><g class="kd-state" id="mm-moore-s-A" data-state="A"><circle class="kd-node" cx="92" cy="182" r="28"/><text class="kd-sname" x="92" y="180" text-anchor="middle">A</text><text class="kd-sout" x="92" y="198" text-anchor="middle">0</text></g><g class="kd-state" id="mm-moore-s-B" data-state="B"><circle class="kd-node" cx="227" cy="104.1" r="28"/><text class="kd-sname" x="227" y="102.1" text-anchor="middle">B</text><text class="kd-sout" x="227" y="120.1" text-anchor="middle">0</text></g><g class="kd-state" id="mm-moore-s-C" data-state="C"><circle class="kd-node" cx="227" cy="259.9" r="28"/><text class="kd-sname" x="227" y="257.9" text-anchor="middle">C</text><text class="kd-sout" x="227" y="275.9" text-anchor="middle">1</text></g></svg>
 <figcaption class="cap">The Moore detector</figcaption>
 </figure>
 <figure>
-<div class="kclip">
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-fsm" id="mm-mealy" viewBox="0 0 364 364" role="img" aria-label="State diagram of the Mealy detector: states S0 and S1; S0 is first. Arrows are labelled input/output. From S0: 0/0 to S0, 1/0 to S1. From S1: 0/0 to S0, 1/1 to S1."><g class="kd-arc" id="mm-mealy-t0" data-t="0" data-from="S0" data-to="S0"><path class="kd-edge" d="M67.4 195.4C25 227.8 25 136.2 67.4 168.6"/><polygon class="kd-head" points="67.4,168.6 56.4,166.5 62.5,158.5"/><text class="kd-cond" x="12.8" y="187" text-anchor="middle">0/0</text></g><g class="kd-arc" id="mm-mealy-t1" data-t="1" data-from="S0" data-to="S1"><path class="kd-edge" d="M116.2 168Q182 130 247.8 168"/><polygon class="kd-head" points="247.8,168 236.6,167.3 241.6,158.7"/><text class="kd-cond" x="182" y="154" text-anchor="middle">1/0</text></g><g class="kd-arc" id="mm-mealy-t2" data-t="2" data-from="S1" data-to="S0"><path class="kd-edge" d="M247.8 196Q182 234 116.2 196"/><polygon class="kd-head" points="116.2,196 127.4,196.7 122.4,205.3"/><text class="kd-cond" x="182" y="220" text-anchor="middle">0/0</text></g><g class="kd-arc" id="mm-mealy-t3" data-t="3" data-from="S1" data-to="S1"><path class="kd-edge" d="M296.6 168.6C339 136.2 339 227.8 296.6 195.4"/><polygon class="kd-head" points="296.6,195.4 307.6,197.5 301.5,205.5"/><text class="kd-cond" x="351.2" y="187" text-anchor="middle">1/1</text></g><g class="kd-init"><path class="kd-edge" d="M71 236.1L81.9 208.1"/><polygon class="kd-head" points="81.9,208.1 82.9,219.2 73.6,215.6"/></g><g class="kd-state" id="mm-mealy-s-S0" data-state="S0"><circle class="kd-node" cx="92" cy="182" r="28"/><text class="kd-sname" x="92" y="187" text-anchor="middle">S0</text></g><g class="kd-state" id="mm-mealy-s-S1" data-state="S1"><circle class="kd-node" cx="272" cy="182" r="28"/><text class="kd-sname" x="272" y="187" text-anchor="middle">S1</text></g></svg>
-</div>
 <figcaption class="cap">The Mealy detector</figcaption>
 </figure>
 </div>
@@ -220,7 +218,7 @@
 <div class="wrap">
 <h2>Three parts: a register and two blocks of logic</h2>
 <p>A state machine has three parts. A register, the state register, holds the present state; its flip-flops all copy at the same rising edge. The <dfn id="term-next-state-logic">next-state logic</dfn> is combinational logic that works out the next state from the present state and the inputs. The output logic, also combinational, works out the outputs. During a cycle the logic settles; at the rising edge the register copies the next state, and the new cycle begins.</p>
-<p>A synchronous counter is a state machine of this kind with no input but the clock: its next-state logic adds one to the present state.</p>
+<p>A plain synchronous counter is a state machine of this kind with no input but the clock: its next-state logic adds one to the present state.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: the reset state</summary>
 <p>At power-up the state register can hold any pattern, so real designs have a reset input that loads the first state's pattern; the run here starts its flip-flops in the first state. A pattern no state uses (11 in the Moore detector) should lead back to the first state, so the machine cannot get lost in it.</p>
@@ -239,7 +237,7 @@
 <div class="wrap">
 <h2>Moore: the output is written in the state</h2>
 <p>A <dfn id="term-moore-machine">Moore machine</dfn> is a state machine whose outputs depend on the present state only. Its output logic reads the state register and nothing else, so an output can change only when the state changes, just after a rising edge. In the run, y(Moore) turns 1 when the detector enters C at the edge at 30 ns.</p>
-<p>As its output cannot look at the present input, the Moore detector needs a state meaning "two 1s in a row", C: three states in all.</p>
+<p>As its output cannot look at the present input, the Moore detector needs a state for two 1s in a row, C: three states in all.</p>
 </div>
 </section>
 <section class="band" id="stop-4">
@@ -250,14 +248,14 @@
 <p>That path has a cost. A glitch on the input, a short false pulse between edges, can pass through the output logic onto a Mealy output. A Moore output never sees the input directly.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: registering a Mealy output</summary>
-<p>A flip-flop on a Mealy output removes the path from input to output: the registered output changes only just after an edge, so input glitches cannot reach it. The price is one cycle: it behaves like a Moore output. Outputs that must not glitch, or that feed another machine, are often registered.</p>
+<p>A flip-flop on a Mealy output removes the path from input to output: the registered output changes only just after an edge, so input glitches cannot reach it. The price is one cycle: it behaves like a Moore output. Outputs that must not glitch are often registered.</p>
 </details>
 </div>
 </section>
 <section class="band alt" id="stop-5">
 <div class="wrap">
 <h2>One job, built both ways</h2>
-<p>The Mealy detector's S1 means only "the last input was 1"; together with the present input, that is enough to know the last two inputs. So it needs two states, where the Moore detector needs three. A Mealy machine often needs fewer states than a Moore machine for the same job.</p>
+<p>The Mealy detector's S1 means only that the last input was 1; together with the present input, that is enough to know the last two inputs. So it needs two states, where the Moore detector needs three. A Mealy machine can need fewer states than a Moore machine for the same job.</p>
 <p>For these two detectors, the Moore output is the Mealy output one cycle later: in the run, high in cycles 3, 4 and 7 against 2, 3 and 6. The Mealy output answers sooner; the Moore output cannot be disturbed by the input during the cycle.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: merging equivalent states</summary>
@@ -296,11 +294,9 @@
 <section class="band" id="try-it">
 <div class="wrap">
 <h2>Try it</h2>
-<p>New inputs, clocks 1 to 8: 1, 0, 1, 1, 1, 0, 0, 1. Trace the Moore detector on its diagram above, writing down its output in each clock. Then step the Mealy detector below, saying its state, output and next state before each Next.</p>
+<p>New inputs, cycles 1 to 8: 1, 0, 1, 1, 1, 0, 0, 1. Trace the Moore detector on its diagram above, writing down its output in each cycle. Then step the Mealy detector below, saying its state, output and next state.</p>
 <figure class="kfig ktry" data-kit="fsm" data-kit-predict data-kit-say="Clock {k}: state {s}, input {i}, so output {o}; at the next rising edge it moves to {n}.">
-<div class="kclip">
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-fsm" id="me-try" viewBox="0 0 364 364" role="img" aria-label="The Mealy detector again: from S0, 0/0 to S0, 1/0 to S1; from S1, 0/0 to S0, 1/1 to S1."><g class="kd-arc" id="me-try-t0" data-t="0" data-from="S0" data-to="S0"><path class="kd-edge" d="M67.4 195.4C25 227.8 25 136.2 67.4 168.6"/><polygon class="kd-head" points="67.4,168.6 56.4,166.5 62.5,158.5"/><text class="kd-cond" x="12.8" y="187" text-anchor="middle">0/0</text></g><g class="kd-arc" id="me-try-t1" data-t="1" data-from="S0" data-to="S1"><path class="kd-edge" d="M116.2 168Q182 130 247.8 168"/><polygon class="kd-head" points="247.8,168 236.6,167.3 241.6,158.7"/><text class="kd-cond" x="182" y="154" text-anchor="middle">1/0</text></g><g class="kd-arc" id="me-try-t2" data-t="2" data-from="S1" data-to="S0"><path class="kd-edge" d="M247.8 196Q182 234 116.2 196"/><polygon class="kd-head" points="116.2,196 127.4,196.7 122.4,205.3"/><text class="kd-cond" x="182" y="220" text-anchor="middle">0/0</text></g><g class="kd-arc" id="me-try-t3" data-t="3" data-from="S1" data-to="S1"><path class="kd-edge" d="M296.6 168.6C339 136.2 339 227.8 296.6 195.4"/><polygon class="kd-head" points="296.6,195.4 307.6,197.5 301.5,205.5"/><text class="kd-cond" x="351.2" y="187" text-anchor="middle">1/1</text></g><g class="kd-init"><path class="kd-edge" d="M71 236.1L81.9 208.1"/><polygon class="kd-head" points="81.9,208.1 82.9,219.2 73.6,215.6"/></g><g class="kd-state" id="me-try-s-S0" data-state="S0"><circle class="kd-node" cx="92" cy="182" r="28"/><text class="kd-sname" x="92" y="187" text-anchor="middle">S0</text></g><g class="kd-state" id="me-try-s-S1" data-state="S1"><circle class="kd-node" cx="272" cy="182" r="28"/><text class="kd-sname" x="272" y="187" text-anchor="middle">S1</text></g></svg>
-</div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Step the Mealy detector through the clocks">
 <button type="button" data-kit-back>Back</button>
