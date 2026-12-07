@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bits, binary and hex · IP Nirmaan Knowledge</title>
+<meta name="description" content="Eight switches, 256 patterns, and a shorter way to write them.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/bits-binary-and-hex/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/bits-binary-and-hex/">
+<meta property="og:title" content="Bits, binary and hex">
+<meta property="og:description" content="Eight switches, 256 patterns, and a shorter way to write them.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion. */
+@layer pages {
+  .bits svg { display: block; width: 100%; max-width: 30rem; height: auto; margin-top: var(--s2); }
+  .kstates { margin-top: var(--s2); }
+  .kd-table { margin-top: 0.5rem; }
+  .kd-table caption { font-size: var(--fs-small); }
+  .kd-table :is(th, td) { text-align: center; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/bits.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/bits.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Overview</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Digital logic</li><li aria-current="page">Bits, binary and hex</li></ol></nav>
+<p class="eyebrow">Lesson 1 of 8 in Digital logic · About 14 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Digital logic, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Bits, binary and hex</h1>
+<p class="lead" id="in-one-line">A bit is one tiny switch that is either 0 or 1; eight of them in a row can count from 0 to 255, and hex is a shorter way to write the same switches, four at a time.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute the decimal value of an 8-bit binary number from its place weights;</li>
+<li>compute the hex form of a binary number by grouping bits in fours, and the binary form of a hex number;</li>
+<li>predict how many patterns n bits can hold (2<sup>n</sup>) and the largest unsigned value (2<sup>n</sup> &minus; 1).</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> nothing; this lesson starts from the beginning.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (11)</summary><ol><li><a href="#picture">An 8-bit register, read in decimal and hex</a></li><li><a href="#stop-1">A bit is one of two values</a></li><li><a href="#stop-2">Place weights: counting in binary</a></li><li><a href="#stop-3">n bits make 2^n patterns</a></li><li><a href="#stop-4">Hex: four bits to a digit</a></li><li><a href="#stop-5">Bytes, and writing 0x in front</a></li><li><a href="#example">Worked example: 1011 0110 in decimal and in hex</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band" id="picture">
+<div class="wrap">
+<h2>An 8-bit register, read in decimal and hex</h2>
+<div class="kread" id="read-b6" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<ol data-kit-steps data-kit-answer>
+<li>Split the eight bits into two groups of four, starting from the right: 1011 and 0110.</li>
+<li>Left group, 1011: its weights are 8, 4, 2 and 1, so 8 + 2 + 1 = 11, the hex digit B.</li>
+<li>Right group, 0110: 4 + 2 = 6, the hex digit 6. The register holds 0xB6.</li>
+<li>Decimal: add the weight of every bit that is 1: 128 + 32 + 16 + 4 + 2 = 182. Check: 11 &times; 16 + 6 = 182.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the reading">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">Group</button>
+<button type="button" data-kit-at="1">1011</button>
+<button type="button" data-kit-at="2">0110</button>
+<button type="button" data-kit-at="3">Decimal</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">The register below holds 1011 0110. Predict its hex and write it down, then press Next.</p>
+</div>
+</div>
+<div class="bits" data-kit="bits">
+<div data-kit-answer="read-b6">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-bits" id="reg" viewBox="0 0 474 150" role="img" aria-label="An 8-bit register: bits 7 to 0, each with its place weight below it, from 128 down to 1, and the pattern&#x27;s readings"><g class="kd-bitrow" data-bits="10110110" data-unsigned="182" data-signed="-74" data-hex="0xB6"><g class="kd-bit" id="reg-b7" data-bit="7" data-v="1" data-w="128"><text class="kd-idx" x="34" y="18" text-anchor="middle">bit 7</text><rect class="kd-bit-box" x="8" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="34" y="63" text-anchor="middle" data-kit-v="0">1</text><text class="kd-w" x="34" y="100" text-anchor="middle">128</text></g><g class="kd-bit" id="reg-b6" data-bit="6" data-v="0" data-w="64"><text class="kd-idx" x="92" y="18" text-anchor="middle">bit 6</text><rect class="kd-bit-box" x="66" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="92" y="63" text-anchor="middle" data-kit-v="1">0</text><text class="kd-w" x="92" y="100" text-anchor="middle">64</text></g><g class="kd-bit" id="reg-b5" data-bit="5" data-v="1" data-w="32"><text class="kd-idx" x="150" y="18" text-anchor="middle">bit 5</text><rect class="kd-bit-box" x="124" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="150" y="63" text-anchor="middle" data-kit-v="2">1</text><text class="kd-w" x="150" y="100" text-anchor="middle">32</text></g><g class="kd-bit" id="reg-b4" data-bit="4" data-v="1" data-w="16"><text class="kd-idx" x="208" y="18" text-anchor="middle">bit 4</text><rect class="kd-bit-box" x="182" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="208" y="63" text-anchor="middle" data-kit-v="3">1</text><text class="kd-w" x="208" y="100" text-anchor="middle">16</text></g><g class="kd-bit" id="reg-b3" data-bit="3" data-v="0" data-w="8"><text class="kd-idx" x="266" y="18" text-anchor="middle">bit 3</text><rect class="kd-bit-box" x="240" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="266" y="63" text-anchor="middle" data-kit-v="4">0</text><text class="kd-w" x="266" y="100" text-anchor="middle">8</text></g><g class="kd-bit" id="reg-b2" data-bit="2" data-v="1" data-w="4"><text class="kd-idx" x="324" y="18" text-anchor="middle">bit 2</text><rect class="kd-bit-box" x="298" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="324" y="63" text-anchor="middle" data-kit-v="5">1</text><text class="kd-w" x="324" y="100" text-anchor="middle">4</text></g><g class="kd-bit" id="reg-b1" data-bit="1" data-v="1" data-w="2"><text class="kd-idx" x="382" y="18" text-anchor="middle">bit 1</text><rect class="kd-bit-box" x="356" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="382" y="63" text-anchor="middle" data-kit-v="6">1</text><text class="kd-w" x="382" y="100" text-anchor="middle">2</text></g><g class="kd-bit" id="reg-b0" data-bit="0" data-v="0" data-w="1"><text class="kd-idx" x="440" y="18" text-anchor="middle">bit 0</text><rect class="kd-bit-box" x="414" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="440" y="63" text-anchor="middle" data-kit-v="7">0</text><text class="kd-w" x="440" y="100" text-anchor="middle">1</text></g></g><text class="kd-read" x="8" y="136" text-anchor="start" data-kit-read="">unsigned 182, signed -74, hex 0xB6</text></svg>
+</div>
+<details class="kstates" data-kit-answer="read-b6"><summary>Every pattern of 8 bits: 256 rows</summary>
+<table class="kd-table kd-states-table" id="reg-table"><caption>Every pattern of 8 bits, in counting order, with its readings</caption><thead><tr><th scope="col">bits</th><th scope="col">unsigned</th><th scope="col">signed</th><th scope="col">hex</th></tr></thead><tbody><tr><th scope="row">00000000</th><td>0</td><td>0</td><td>0x00</td></tr><tr><th scope="row">00000001</th><td>1</td><td>1</td><td>0x01</td></tr><tr><th scope="row">00000010</th><td>2</td><td>2</td><td>0x02</td></tr><tr><th scope="row">00000011</th><td>3</td><td>3</td><td>0x03</td></tr><tr><th scope="row">00000100</th><td>4</td><td>4</td><td>0x04</td></tr><tr><th scope="row">00000101</th><td>5</td><td>5</td><td>0x05</td></tr><tr><th scope="row">00000110</th><td>6</td><td>6</td><td>0x06</td></tr><tr><th scope="row">00000111</th><td>7</td><td>7</td><td>0x07</td></tr><tr><th scope="row">00001000</th><td>8</td><td>8</td><td>0x08</td></tr><tr><th scope="row">00001001</th><td>9</td><td>9</td><td>0x09</td></tr><tr><th scope="row">00001010</th><td>10</td><td>10</td><td>0x0A</td></tr><tr><th scope="row">00001011</th><td>11</td><td>11</td><td>0x0B</td></tr><tr><th scope="row">00001100</th><td>12</td><td>12</td><td>0x0C</td></tr><tr><th scope="row">00001101</th><td>13</td><td>13</td><td>0x0D</td></tr><tr><th scope="row">00001110</th><td>14</td><td>14</td><td>0x0E</td></tr><tr><th scope="row">00001111</th><td>15</td><td>15</td><td>0x0F</td></tr><tr><th scope="row">00010000</th><td>16</td><td>16</td><td>0x10</td></tr><tr><th scope="row">00010001</th><td>17</td><td>17</td><td>0x11</td></tr><tr><th scope="row">00010010</th><td>18</td><td>18</td><td>0x12</td></tr><tr><th scope="row">00010011</th><td>19</td><td>19</td><td>0x13</td></tr><tr><th scope="row">00010100</th><td>20</td><td>20</td><td>0x14</td></tr><tr><th scope="row">00010101</th><td>21</td><td>21</td><td>0x15</td></tr><tr><th scope="row">00010110</th><td>22</td><td>22</td><td>0x16</td></tr><tr><th scope="row">00010111</th><td>23</td><td>23</td><td>0x17</td></tr><tr><th scope="row">00011000</th><td>24</td><td>24</td><td>0x18</td></tr><tr><th scope="row">00011001</th><td>25</td><td>25</td><td>0x19</td></tr><tr><th scope="row">00011010</th><td>26</td><td>26</td><td>0x1A</td></tr><tr><th scope="row">00011011</th><td>27</td><td>27</td><td>0x1B</td></tr><tr><th scope="row">00011100</th><td>28</td><td>28</td><td>0x1C</td></tr><tr><th scope="row">00011101</th><td>29</td><td>29</td><td>0x1D</td></tr><tr><th scope="row">00011110</th><td>30</td><td>30</td><td>0x1E</td></tr><tr><th scope="row">00011111</th><td>31</td><td>31</td><td>0x1F</td></tr><tr><th scope="row">00100000</th><td>32</td><td>32</td><td>0x20</td></tr><tr><th scope="row">00100001</th><td>33</td><td>33</td><td>0x21</td></tr><tr><th scope="row">00100010</th><td>34</td><td>34</td><td>0x22</td></tr><tr><th scope="row">00100011</th><td>35</td><td>35</td><td>0x23</td></tr><tr><th scope="row">00100100</th><td>36</td><td>36</td><td>0x24</td></tr><tr><th scope="row">00100101</th><td>37</td><td>37</td><td>0x25</td></tr><tr><th scope="row">00100110</th><td>38</td><td>38</td><td>0x26</td></tr><tr><th scope="row">00100111</th><td>39</td><td>39</td><td>0x27</td></tr><tr><th scope="row">00101000</th><td>40</td><td>40</td><td>0x28</td></tr><tr><th scope="row">00101001</th><td>41</td><td>41</td><td>0x29</td></tr><tr><th scope="row">00101010</th><td>42</td><td>42</td><td>0x2A</td></tr><tr><th scope="row">00101011</th><td>43</td><td>43</td><td>0x2B</td></tr><tr><th scope="row">00101100</th><td>44</td><td>44</td><td>0x2C</td></tr><tr><th scope="row">00101101</th><td>45</td><td>45</td><td>0x2D</td></tr><tr><th scope="row">00101110</th><td>46</td><td>46</td><td>0x2E</td></tr><tr><th scope="row">00101111</th><td>47</td><td>47</td><td>0x2F</td></tr><tr><th scope="row">00110000</th><td>48</td><td>48</td><td>0x30</td></tr><tr><th scope="row">00110001</th><td>49</td><td>49</td><td>0x31</td></tr><tr><th scope="row">00110010</th><td>50</td><td>50</td><td>0x32</td></tr><tr><th scope="row">00110011</th><td>51</td><td>51</td><td>0x33</td></tr><tr><th scope="row">00110100</th><td>52</td><td>52</td><td>0x34</td></tr><tr><th scope="row">00110101</th><td>53</td><td>53</td><td>0x35</td></tr><tr><th scope="row">00110110</th><td>54</td><td>54</td><td>0x36</td></tr><tr><th scope="row">00110111</th><td>55</td><td>55</td><td>0x37</td></tr><tr><th scope="row">00111000</th><td>56</td><td>56</td><td>0x38</td></tr><tr><th scope="row">00111001</th><td>57</td><td>57</td><td>0x39</td></tr><tr><th scope="row">00111010</th><td>58</td><td>58</td><td>0x3A</td></tr><tr><th scope="row">00111011</th><td>59</td><td>59</td><td>0x3B</td></tr><tr><th scope="row">00111100</th><td>60</td><td>60</td><td>0x3C</td></tr><tr><th scope="row">00111101</th><td>61</td><td>61</td><td>0x3D</td></tr><tr><th scope="row">00111110</th><td>62</td><td>62</td><td>0x3E</td></tr><tr><th scope="row">00111111</th><td>63</td><td>63</td><td>0x3F</td></tr><tr><th scope="row">01000000</th><td>64</td><td>64</td><td>0x40</td></tr><tr><th scope="row">01000001</th><td>65</td><td>65</td><td>0x41</td></tr><tr><th scope="row">01000010</th><td>66</td><td>66</td><td>0x42</td></tr><tr><th scope="row">01000011</th><td>67</td><td>67</td><td>0x43</td></tr><tr><th scope="row">01000100</th><td>68</td><td>68</td><td>0x44</td></tr><tr><th scope="row">01000101</th><td>69</td><td>69</td><td>0x45</td></tr><tr><th scope="row">01000110</th><td>70</td><td>70</td><td>0x46</td></tr><tr><th scope="row">01000111</th><td>71</td><td>71</td><td>0x47</td></tr><tr><th scope="row">01001000</th><td>72</td><td>72</td><td>0x48</td></tr><tr><th scope="row">01001001</th><td>73</td><td>73</td><td>0x49</td></tr><tr><th scope="row">01001010</th><td>74</td><td>74</td><td>0x4A</td></tr><tr><th scope="row">01001011</th><td>75</td><td>75</td><td>0x4B</td></tr><tr><th scope="row">01001100</th><td>76</td><td>76</td><td>0x4C</td></tr><tr><th scope="row">01001101</th><td>77</td><td>77</td><td>0x4D</td></tr><tr><th scope="row">01001110</th><td>78</td><td>78</td><td>0x4E</td></tr><tr><th scope="row">01001111</th><td>79</td><td>79</td><td>0x4F</td></tr><tr><th scope="row">01010000</th><td>80</td><td>80</td><td>0x50</td></tr><tr><th scope="row">01010001</th><td>81</td><td>81</td><td>0x51</td></tr><tr><th scope="row">01010010</th><td>82</td><td>82</td><td>0x52</td></tr><tr><th scope="row">01010011</th><td>83</td><td>83</td><td>0x53</td></tr><tr><th scope="row">01010100</th><td>84</td><td>84</td><td>0x54</td></tr><tr><th scope="row">01010101</th><td>85</td><td>85</td><td>0x55</td></tr><tr><th scope="row">01010110</th><td>86</td><td>86</td><td>0x56</td></tr><tr><th scope="row">01010111</th><td>87</td><td>87</td><td>0x57</td></tr><tr><th scope="row">01011000</th><td>88</td><td>88</td><td>0x58</td></tr><tr><th scope="row">01011001</th><td>89</td><td>89</td><td>0x59</td></tr><tr><th scope="row">01011010</th><td>90</td><td>90</td><td>0x5A</td></tr><tr><th scope="row">01011011</th><td>91</td><td>91</td><td>0x5B</td></tr><tr><th scope="row">01011100</th><td>92</td><td>92</td><td>0x5C</td></tr><tr><th scope="row">01011101</th><td>93</td><td>93</td><td>0x5D</td></tr><tr><th scope="row">01011110</th><td>94</td><td>94</td><td>0x5E</td></tr><tr><th scope="row">01011111</th><td>95</td><td>95</td><td>0x5F</td></tr><tr><th scope="row">01100000</th><td>96</td><td>96</td><td>0x60</td></tr><tr><th scope="row">01100001</th><td>97</td><td>97</td><td>0x61</td></tr><tr><th scope="row">01100010</th><td>98</td><td>98</td><td>0x62</td></tr><tr><th scope="row">01100011</th><td>99</td><td>99</td><td>0x63</td></tr><tr><th scope="row">01100100</th><td>100</td><td>100</td><td>0x64</td></tr><tr><th scope="row">01100101</th><td>101</td><td>101</td><td>0x65</td></tr><tr><th scope="row">01100110</th><td>102</td><td>102</td><td>0x66</td></tr><tr><th scope="row">01100111</th><td>103</td><td>103</td><td>0x67</td></tr><tr><th scope="row">01101000</th><td>104</td><td>104</td><td>0x68</td></tr><tr><th scope="row">01101001</th><td>105</td><td>105</td><td>0x69</td></tr><tr><th scope="row">01101010</th><td>106</td><td>106</td><td>0x6A</td></tr><tr><th scope="row">01101011</th><td>107</td><td>107</td><td>0x6B</td></tr><tr><th scope="row">01101100</th><td>108</td><td>108</td><td>0x6C</td></tr><tr><th scope="row">01101101</th><td>109</td><td>109</td><td>0x6D</td></tr><tr><th scope="row">01101110</th><td>110</td><td>110</td><td>0x6E</td></tr><tr><th scope="row">01101111</th><td>111</td><td>111</td><td>0x6F</td></tr><tr><th scope="row">01110000</th><td>112</td><td>112</td><td>0x70</td></tr><tr><th scope="row">01110001</th><td>113</td><td>113</td><td>0x71</td></tr><tr><th scope="row">01110010</th><td>114</td><td>114</td><td>0x72</td></tr><tr><th scope="row">01110011</th><td>115</td><td>115</td><td>0x73</td></tr><tr><th scope="row">01110100</th><td>116</td><td>116</td><td>0x74</td></tr><tr><th scope="row">01110101</th><td>117</td><td>117</td><td>0x75</td></tr><tr><th scope="row">01110110</th><td>118</td><td>118</td><td>0x76</td></tr><tr><th scope="row">01110111</th><td>119</td><td>119</td><td>0x77</td></tr><tr><th scope="row">01111000</th><td>120</td><td>120</td><td>0x78</td></tr><tr><th scope="row">01111001</th><td>121</td><td>121</td><td>0x79</td></tr><tr><th scope="row">01111010</th><td>122</td><td>122</td><td>0x7A</td></tr><tr><th scope="row">01111011</th><td>123</td><td>123</td><td>0x7B</td></tr><tr><th scope="row">01111100</th><td>124</td><td>124</td><td>0x7C</td></tr><tr><th scope="row">01111101</th><td>125</td><td>125</td><td>0x7D</td></tr><tr><th scope="row">01111110</th><td>126</td><td>126</td><td>0x7E</td></tr><tr><th scope="row">01111111</th><td>127</td><td>127</td><td>0x7F</td></tr><tr><th scope="row">10000000</th><td>128</td><td>-128</td><td>0x80</td></tr><tr><th scope="row">10000001</th><td>129</td><td>-127</td><td>0x81</td></tr><tr><th scope="row">10000010</th><td>130</td><td>-126</td><td>0x82</td></tr><tr><th scope="row">10000011</th><td>131</td><td>-125</td><td>0x83</td></tr><tr><th scope="row">10000100</th><td>132</td><td>-124</td><td>0x84</td></tr><tr><th scope="row">10000101</th><td>133</td><td>-123</td><td>0x85</td></tr><tr><th scope="row">10000110</th><td>134</td><td>-122</td><td>0x86</td></tr><tr><th scope="row">10000111</th><td>135</td><td>-121</td><td>0x87</td></tr><tr><th scope="row">10001000</th><td>136</td><td>-120</td><td>0x88</td></tr><tr><th scope="row">10001001</th><td>137</td><td>-119</td><td>0x89</td></tr><tr><th scope="row">10001010</th><td>138</td><td>-118</td><td>0x8A</td></tr><tr><th scope="row">10001011</th><td>139</td><td>-117</td><td>0x8B</td></tr><tr><th scope="row">10001100</th><td>140</td><td>-116</td><td>0x8C</td></tr><tr><th scope="row">10001101</th><td>141</td><td>-115</td><td>0x8D</td></tr><tr><th scope="row">10001110</th><td>142</td><td>-114</td><td>0x8E</td></tr><tr><th scope="row">10001111</th><td>143</td><td>-113</td><td>0x8F</td></tr><tr><th scope="row">10010000</th><td>144</td><td>-112</td><td>0x90</td></tr><tr><th scope="row">10010001</th><td>145</td><td>-111</td><td>0x91</td></tr><tr><th scope="row">10010010</th><td>146</td><td>-110</td><td>0x92</td></tr><tr><th scope="row">10010011</th><td>147</td><td>-109</td><td>0x93</td></tr><tr><th scope="row">10010100</th><td>148</td><td>-108</td><td>0x94</td></tr><tr><th scope="row">10010101</th><td>149</td><td>-107</td><td>0x95</td></tr><tr><th scope="row">10010110</th><td>150</td><td>-106</td><td>0x96</td></tr><tr><th scope="row">10010111</th><td>151</td><td>-105</td><td>0x97</td></tr><tr><th scope="row">10011000</th><td>152</td><td>-104</td><td>0x98</td></tr><tr><th scope="row">10011001</th><td>153</td><td>-103</td><td>0x99</td></tr><tr><th scope="row">10011010</th><td>154</td><td>-102</td><td>0x9A</td></tr><tr><th scope="row">10011011</th><td>155</td><td>-101</td><td>0x9B</td></tr><tr><th scope="row">10011100</th><td>156</td><td>-100</td><td>0x9C</td></tr><tr><th scope="row">10011101</th><td>157</td><td>-99</td><td>0x9D</td></tr><tr><th scope="row">10011110</th><td>158</td><td>-98</td><td>0x9E</td></tr><tr><th scope="row">10011111</th><td>159</td><td>-97</td><td>0x9F</td></tr><tr><th scope="row">10100000</th><td>160</td><td>-96</td><td>0xA0</td></tr><tr><th scope="row">10100001</th><td>161</td><td>-95</td><td>0xA1</td></tr><tr><th scope="row">10100010</th><td>162</td><td>-94</td><td>0xA2</td></tr><tr><th scope="row">10100011</th><td>163</td><td>-93</td><td>0xA3</td></tr><tr><th scope="row">10100100</th><td>164</td><td>-92</td><td>0xA4</td></tr><tr><th scope="row">10100101</th><td>165</td><td>-91</td><td>0xA5</td></tr><tr><th scope="row">10100110</th><td>166</td><td>-90</td><td>0xA6</td></tr><tr><th scope="row">10100111</th><td>167</td><td>-89</td><td>0xA7</td></tr><tr><th scope="row">10101000</th><td>168</td><td>-88</td><td>0xA8</td></tr><tr><th scope="row">10101001</th><td>169</td><td>-87</td><td>0xA9</td></tr><tr><th scope="row">10101010</th><td>170</td><td>-86</td><td>0xAA</td></tr><tr><th scope="row">10101011</th><td>171</td><td>-85</td><td>0xAB</td></tr><tr><th scope="row">10101100</th><td>172</td><td>-84</td><td>0xAC</td></tr><tr><th scope="row">10101101</th><td>173</td><td>-83</td><td>0xAD</td></tr><tr><th scope="row">10101110</th><td>174</td><td>-82</td><td>0xAE</td></tr><tr><th scope="row">10101111</th><td>175</td><td>-81</td><td>0xAF</td></tr><tr><th scope="row">10110000</th><td>176</td><td>-80</td><td>0xB0</td></tr><tr><th scope="row">10110001</th><td>177</td><td>-79</td><td>0xB1</td></tr><tr><th scope="row">10110010</th><td>178</td><td>-78</td><td>0xB2</td></tr><tr><th scope="row">10110011</th><td>179</td><td>-77</td><td>0xB3</td></tr><tr><th scope="row">10110100</th><td>180</td><td>-76</td><td>0xB4</td></tr><tr><th scope="row">10110101</th><td>181</td><td>-75</td><td>0xB5</td></tr><tr><th scope="row">10110110</th><td>182</td><td>-74</td><td>0xB6</td></tr><tr><th scope="row">10110111</th><td>183</td><td>-73</td><td>0xB7</td></tr><tr><th scope="row">10111000</th><td>184</td><td>-72</td><td>0xB8</td></tr><tr><th scope="row">10111001</th><td>185</td><td>-71</td><td>0xB9</td></tr><tr><th scope="row">10111010</th><td>186</td><td>-70</td><td>0xBA</td></tr><tr><th scope="row">10111011</th><td>187</td><td>-69</td><td>0xBB</td></tr><tr><th scope="row">10111100</th><td>188</td><td>-68</td><td>0xBC</td></tr><tr><th scope="row">10111101</th><td>189</td><td>-67</td><td>0xBD</td></tr><tr><th scope="row">10111110</th><td>190</td><td>-66</td><td>0xBE</td></tr><tr><th scope="row">10111111</th><td>191</td><td>-65</td><td>0xBF</td></tr><tr><th scope="row">11000000</th><td>192</td><td>-64</td><td>0xC0</td></tr><tr><th scope="row">11000001</th><td>193</td><td>-63</td><td>0xC1</td></tr><tr><th scope="row">11000010</th><td>194</td><td>-62</td><td>0xC2</td></tr><tr><th scope="row">11000011</th><td>195</td><td>-61</td><td>0xC3</td></tr><tr><th scope="row">11000100</th><td>196</td><td>-60</td><td>0xC4</td></tr><tr><th scope="row">11000101</th><td>197</td><td>-59</td><td>0xC5</td></tr><tr><th scope="row">11000110</th><td>198</td><td>-58</td><td>0xC6</td></tr><tr><th scope="row">11000111</th><td>199</td><td>-57</td><td>0xC7</td></tr><tr><th scope="row">11001000</th><td>200</td><td>-56</td><td>0xC8</td></tr><tr><th scope="row">11001001</th><td>201</td><td>-55</td><td>0xC9</td></tr><tr><th scope="row">11001010</th><td>202</td><td>-54</td><td>0xCA</td></tr><tr><th scope="row">11001011</th><td>203</td><td>-53</td><td>0xCB</td></tr><tr><th scope="row">11001100</th><td>204</td><td>-52</td><td>0xCC</td></tr><tr><th scope="row">11001101</th><td>205</td><td>-51</td><td>0xCD</td></tr><tr><th scope="row">11001110</th><td>206</td><td>-50</td><td>0xCE</td></tr><tr><th scope="row">11001111</th><td>207</td><td>-49</td><td>0xCF</td></tr><tr><th scope="row">11010000</th><td>208</td><td>-48</td><td>0xD0</td></tr><tr><th scope="row">11010001</th><td>209</td><td>-47</td><td>0xD1</td></tr><tr><th scope="row">11010010</th><td>210</td><td>-46</td><td>0xD2</td></tr><tr><th scope="row">11010011</th><td>211</td><td>-45</td><td>0xD3</td></tr><tr><th scope="row">11010100</th><td>212</td><td>-44</td><td>0xD4</td></tr><tr><th scope="row">11010101</th><td>213</td><td>-43</td><td>0xD5</td></tr><tr><th scope="row">11010110</th><td>214</td><td>-42</td><td>0xD6</td></tr><tr><th scope="row">11010111</th><td>215</td><td>-41</td><td>0xD7</td></tr><tr><th scope="row">11011000</th><td>216</td><td>-40</td><td>0xD8</td></tr><tr><th scope="row">11011001</th><td>217</td><td>-39</td><td>0xD9</td></tr><tr><th scope="row">11011010</th><td>218</td><td>-38</td><td>0xDA</td></tr><tr><th scope="row">11011011</th><td>219</td><td>-37</td><td>0xDB</td></tr><tr><th scope="row">11011100</th><td>220</td><td>-36</td><td>0xDC</td></tr><tr><th scope="row">11011101</th><td>221</td><td>-35</td><td>0xDD</td></tr><tr><th scope="row">11011110</th><td>222</td><td>-34</td><td>0xDE</td></tr><tr><th scope="row">11011111</th><td>223</td><td>-33</td><td>0xDF</td></tr><tr><th scope="row">11100000</th><td>224</td><td>-32</td><td>0xE0</td></tr><tr><th scope="row">11100001</th><td>225</td><td>-31</td><td>0xE1</td></tr><tr><th scope="row">11100010</th><td>226</td><td>-30</td><td>0xE2</td></tr><tr><th scope="row">11100011</th><td>227</td><td>-29</td><td>0xE3</td></tr><tr><th scope="row">11100100</th><td>228</td><td>-28</td><td>0xE4</td></tr><tr><th scope="row">11100101</th><td>229</td><td>-27</td><td>0xE5</td></tr><tr><th scope="row">11100110</th><td>230</td><td>-26</td><td>0xE6</td></tr><tr><th scope="row">11100111</th><td>231</td><td>-25</td><td>0xE7</td></tr><tr><th scope="row">11101000</th><td>232</td><td>-24</td><td>0xE8</td></tr><tr><th scope="row">11101001</th><td>233</td><td>-23</td><td>0xE9</td></tr><tr><th scope="row">11101010</th><td>234</td><td>-22</td><td>0xEA</td></tr><tr><th scope="row">11101011</th><td>235</td><td>-21</td><td>0xEB</td></tr><tr><th scope="row">11101100</th><td>236</td><td>-20</td><td>0xEC</td></tr><tr><th scope="row">11101101</th><td>237</td><td>-19</td><td>0xED</td></tr><tr><th scope="row">11101110</th><td>238</td><td>-18</td><td>0xEE</td></tr><tr><th scope="row">11101111</th><td>239</td><td>-17</td><td>0xEF</td></tr><tr><th scope="row">11110000</th><td>240</td><td>-16</td><td>0xF0</td></tr><tr><th scope="row">11110001</th><td>241</td><td>-15</td><td>0xF1</td></tr><tr><th scope="row">11110010</th><td>242</td><td>-14</td><td>0xF2</td></tr><tr><th scope="row">11110011</th><td>243</td><td>-13</td><td>0xF3</td></tr><tr><th scope="row">11110100</th><td>244</td><td>-12</td><td>0xF4</td></tr><tr><th scope="row">11110101</th><td>245</td><td>-11</td><td>0xF5</td></tr><tr><th scope="row">11110110</th><td>246</td><td>-10</td><td>0xF6</td></tr><tr><th scope="row">11110111</th><td>247</td><td>-9</td><td>0xF7</td></tr><tr><th scope="row">11111000</th><td>248</td><td>-8</td><td>0xF8</td></tr><tr><th scope="row">11111001</th><td>249</td><td>-7</td><td>0xF9</td></tr><tr><th scope="row">11111010</th><td>250</td><td>-6</td><td>0xFA</td></tr><tr><th scope="row">11111011</th><td>251</td><td>-5</td><td>0xFB</td></tr><tr><th scope="row">11111100</th><td>252</td><td>-4</td><td>0xFC</td></tr><tr><th scope="row">11111101</th><td>253</td><td>-3</td><td>0xFD</td></tr><tr><th scope="row">11111110</th><td>254</td><td>-2</td><td>0xFE</td></tr><tr><th scope="row">11111111</th><td>255</td><td>-1</td><td>0xFF</td></tr></tbody></table>
+</details>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Flip a bit"><button type="button" data-kit-bit aria-pressed="true">bit 7</button><button type="button" data-kit-bit aria-pressed="false">bit 6</button><button type="button" data-kit-bit aria-pressed="true">bit 5</button><button type="button" data-kit-bit aria-pressed="true">bit 4</button><button type="button" data-kit-bit aria-pressed="false">bit 3</button><button type="button" data-kit-bit aria-pressed="true">bit 2</button><button type="button" data-kit-bit aria-pressed="true">bit 1</button><button type="button" data-kit-bit aria-pressed="false">bit 0</button></div>
+<p data-kit-readout aria-live="polite">Press a bit to flip it.</p>
+</div>
+</div>
+<p class="cap">Each button flips one bit; the register shows the new pattern's stored readings. Unsigned is a plain count from 0, every weight positive. Signed is how the same bits can hold negative numbers, the next lesson; here, read unsigned and hex.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>A bit is one of two values</h2>
+<p>A <dfn id="term-bit">bit</dfn> is one binary digit: it is either 0 or 1, never anything in between. Writing numbers with only those two symbols is <dfn id="term-binary">binary</dfn>, or base two.</p>
+<p>Chips use binary because two states are simple to make: each bit is held by a circuit that is either on or off. More bits need more circuits, so a designer decides first how many bits a number gets. In this course, a row of bits kept together, like the eight above, is called a register.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Place weights: counting in binary</h2>
+<p>In decimal, 4037 means 4 thousands, 0 hundreds, 3 tens and 7 ones: each place is worth ten times the place to its right. That worth is the <dfn id="term-place-value">place value</dfn>, or weight, of the place.</p>
+<p>Binary uses the same idea with a factor of two. From the right, the weights are 1, 2, 4, 8, 16, 32, 64 and 128 for eight bits. A bit of 1 adds its weight to the total; a bit of 0 adds nothing. So 1101 is 8 + 4 + 1 = 13, and counting goes 0, 1, 10, 11, 100, 101 and on.</p>
+<p>The rightmost bit, weight 1, is the <dfn id="term-least-significant-bit">least significant bit</dfn> (LSB). The leftmost, with the highest weight (128 in eight bits), is the <dfn id="term-most-significant-bit">most significant bit</dfn> (MSB). The register numbers its bits from the LSB: bit 0 has weight 1 and bit 7 has weight 128, so bit k weighs 2<sup>k</sup>.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>n bits make 2<sup>n</sup> patterns</h2>
+<p>One bit has 2 patterns: 0 and 1. Each extra bit doubles the count, because every old pattern can now end in 0 or in 1: two bits make 4 (00, 01, 10, 11), three make 8, and n bits make 2<sup>n</sup>. Eight bits make 2<sup>8</sup> = 256 patterns.</p>
+<p>Read as a plain count, the smallest value is 0 (every bit 0) and the largest is 2<sup>n</sup> &minus; 1 (every bit 1): one less than the number of patterns, because 0 takes one of them. Eight bits count from 0 to 255.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Hex: four bits to a digit</h2>
+<p>Base sixteen is <dfn id="term-hexadecimal">hexadecimal</dfn>, or hex. It needs sixteen digits: 0 to 9, then A, B, C, D, E and F for ten to fifteen. Four bits make 2<sup>4</sup> = 16 patterns, so each hex digit stands for exactly one group of four bits, and every group of four is exactly one hex digit.</p>
+<table class="kd-table kd-states-table" id="nib-table"><caption>Every pattern of 4 bits and its hex digit</caption><thead><tr><th scope="col">bits</th><th scope="col">unsigned</th><th scope="col">signed</th><th scope="col">hex</th></tr></thead><tbody><tr><th scope="row">0000</th><td>0</td><td>0</td><td>0x0</td></tr><tr><th scope="row">0001</th><td>1</td><td>1</td><td>0x1</td></tr><tr><th scope="row">0010</th><td>2</td><td>2</td><td>0x2</td></tr><tr><th scope="row">0011</th><td>3</td><td>3</td><td>0x3</td></tr><tr><th scope="row">0100</th><td>4</td><td>4</td><td>0x4</td></tr><tr><th scope="row">0101</th><td>5</td><td>5</td><td>0x5</td></tr><tr><th scope="row">0110</th><td>6</td><td>6</td><td>0x6</td></tr><tr><th scope="row">0111</th><td>7</td><td>7</td><td>0x7</td></tr><tr><th scope="row">1000</th><td>8</td><td>-8</td><td>0x8</td></tr><tr><th scope="row">1001</th><td>9</td><td>-7</td><td>0x9</td></tr><tr><th scope="row">1010</th><td>10</td><td>-6</td><td>0xA</td></tr><tr><th scope="row">1011</th><td>11</td><td>-5</td><td>0xB</td></tr><tr><th scope="row">1100</th><td>12</td><td>-4</td><td>0xC</td></tr><tr><th scope="row">1101</th><td>13</td><td>-3</td><td>0xD</td></tr><tr><th scope="row">1110</th><td>14</td><td>-2</td><td>0xE</td></tr><tr><th scope="row">1111</th><td>15</td><td>-1</td><td>0xF</td></tr></tbody></table>
+<p>Binary to hex: group the bits in fours, starting from the LSB on the right, and add zeros on the left to fill the last group; then write each group's digit. Hex to binary: write each hex digit as its four bits. Each group converts on its own, which is why hex and binary convert so directly.</p>
+<p>Hex is not a different kind of number, and the chip does not store it differently. The chip holds bits; hex is a shorter way for people to write those bits down, because long rows of 1s and 0s are tedious to copy and prone to mistakes. 1011 0110, 0xB6 and 182 are three ways of writing one pattern.</p>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Bytes, and writing 0x in front</h2>
+<p>Eight bits grouped as one value make a <dfn id="term-byte">byte</dfn>, so a byte is two hex digits, from 0x00 to 0xFF. Four bits, one hex digit, are sometimes called a nibble.</p>
+<p>A written number does not say its base: 10 could be ten, two or sixteen. So hex gets 0x in front, as in 0xB6. In this course a bit pattern is written in groups of four, as in 1011 0110, and called bits; any other plain number, such as 182, is decimal.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: octal, words, and why hex won</summary>
+<p>Octal, base eight, groups bits in threes (2<sup>3</sup> = 8), so 1011 0110 is 010 110 110, octal 266. Hex is the more common shorthand because bit groups in digital equipment are commonly multiples of eight (8, 16, 32, 64), which split evenly into groups of four but not of three. A word is the standard width of one system, for example 16, 32 or 64 bits, so its size depends on the system: a 32-bit word is eight hex digits.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: 1011 0110 in decimal and in hex</h2>
+<ul>
+<li>Decimal: the bits 1 0 1 1 0 1 1 0 sit under the weights 128, 64, 32, 16, 8, 4, 2, 1. The 1s are at 128, 32, 16, 4 and 2: 182.</li>
+<li>Hex: 1011 is 8 + 2 + 1 = 11, the digit B; 0110 is 4 + 2 = 6. So 1011 0110 is 0xB6.</li>
+<li>Check: the left hex digit weighs 16, so 0xB6 = 11 &times; 16 + 6 = 182, the same value.</li>
+<li>Back again: B is 1011 and 6 is 0110, so 0xB6 is 1011 0110.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>In the register, flip bits until it holds 100 in decimal. Read both readouts. Then make 0xFF and read them again.</p>
+<div class="quiz kone">
+<details><summary>Show what happens</summary><p>100 = 64 + 32 + 4, so bits 6, 5 and 2 are 1: 0110 0100, which the readout gives as unsigned 100 and hex 0x64 (0110 is 6, 0100 is 4). 0xFF is every bit 1: 1111 1111, unsigned 255, the largest 8-bit value (2<sup>8</sup> &minus; 1). Its signed reading, &minus;1, comes in the next lesson.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>What is 0010 1101 in decimal?</legend>
+<label><input type="radio" name="q1" value="a"> 45</label>
+<label><input type="radio" name="q1" value="b"> 180</label>
+<label><input type="radio" name="q1" value="c"> 0x2D</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. The 1s sit at weights 32, 8, 4 and 1: 32 + 8 + 4 + 1 = 45.</li>
+<li data-kit-for="b">Not quite: that reads the weights from the wrong end. The rightmost bit weighs 1, not 128.</li>
+<li data-kit-for="c">Not quite: 0x2D is the same pattern written in hex, not in decimal. In decimal it is 45.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Write 0x9C in binary.</legend>
+<label><input type="radio" name="q2" value="a"> 1001 1100</label>
+<label><input type="radio" name="q2" value="b"> 1001 1011</label>
+<label><input type="radio" name="q2" value="c"> 1001 0012</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. 9 is 1001 and C (twelve) is 1100; each hex digit becomes four bits.</li>
+<li data-kit-for="b">Not quite: 1011 is eleven, the digit B. C is twelve: 1100.</li>
+<li data-kit-for="c">Not quite: binary has only 0 and 1. C is twelve, 8 + 4: 1100.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>How many values can 10 bits hold, and what is the largest unsigned one?</legend>
+<label><input type="radio" name="q3" value="a"> 1000 values; the largest is 999</label>
+<label><input type="radio" name="q3" value="b"> 1024 values; the largest is 1023</label>
+<label><input type="radio" name="q3" value="c"> 1024 values; the largest is 1024</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is three decimal digits. Each bit doubles the count: 2<sup>10</sup> = 1024.</li>
+<li data-kit-for="b" data-kit-right>Yes. 2<sup>10</sup> = 1024 patterns; counting starts at 0, so the largest is 1023, every bit 1.</li>
+<li data-kit-for="c">Not quite: 0 takes one of the 1024 patterns, so the largest is 1024 &minus; 1 = 1023.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>One tool shows a register as 0x2F and another shows it as 0010 1111. Do they hold different contents?</legend>
+<label><input type="radio" name="q4" value="a"> Yes: one stores hex and the other stores binary</label>
+<label><input type="radio" name="q4" value="b"> Yes: 0x2F is a larger number</label>
+<label><input type="radio" name="q4" value="c"> No: the same eight bits, written two ways</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: a chip stores only bits. Hex is a way of writing them, four bits to a digit.</li>
+<li data-kit-for="b">Not quite: 2 is 0010 and F is 1111, so 0x2F is 0010 1111, the same value, 47.</li>
+<li data-kit-for="c" data-kit-right>Yes. 2 is 0010 and F is 1111: one pattern of eight bits, shown in two notations.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Why does one hex digit stand for exactly four bits?</legend>
+<label><input type="radio" name="q5" value="a"> Four bits make 2<sup>4</sup> = 16 patterns, and hex has 16 digits</label>
+<label><input type="radio" name="q5" value="b"> A byte has four bits</label>
+<label><input type="radio" name="q5" value="c"> Hex digits are stored in four circuits each, unlike binary</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. Sixteen patterns and sixteen digits match one to one, with none left over.</li>
+<li data-kit-for="b">Not quite: a byte is eight bits, two hex digits. The reason is 2<sup>4</sup> = 16.</li>
+<li data-kit-for="c">Not quite: the chip stores bits either way. Hex only changes how they are written.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A bit is 0 or 1. In binary each place weighs twice the one to its right, so a value is the sum of the weights under its 1s.</li>
+<li>n bits make 2<sup>n</sup> patterns: as a count, 0 to 2<sup>n</sup> &minus; 1. Eight bits, a byte, count 0 to 255.</li>
+<li>Hex writes four bits as one digit, 0 to F, marked with 0x. It changes the writing, never the bits.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-bit">bit</a></li>
+<li><a href="#term-binary">binary</a></li>
+<li><a href="#term-place-value">place value</a></li>
+<li><a href="#term-least-significant-bit">least significant bit</a></li>
+<li><a href="#term-most-significant-bit">most significant bit</a></li>
+<li><a href="#term-hexadecimal">hexadecimal</a></li>
+<li><a href="#term-byte">byte</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(3)</span></summary>
+<ol>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_1.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 1: Numeration Systems</a>, Tony R. Kuphaldt, undated. Read on 7 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c1/c1s1/">6.004 Computation Structures, 1.1 Annotated Slides: Basics of Information</a>, MIT OpenCourseWare, Spring 2017. Read on 7 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_2.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 2: Binary Arithmetic</a>, Tony R. Kuphaldt, undated. Read on 7 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 7 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 1 of 8 in Digital logic</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
