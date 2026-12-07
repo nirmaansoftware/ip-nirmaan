@@ -22,6 +22,10 @@
 <link rel="stylesheet" href="/nirmaan.css">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/knowledge/explainer.css">
+<!-- example: page style (delete this comment, or replace it with the page's own style element). Layout only,
+in the site's pages layer, for example @layer pages { .kgrid { display: grid; gap: var(--s2); } }. No animation,
+transition or @keyframes, and no colour but the site's tokens, var(--ink-2), var(--line-2) and the like; it
+counts in the page's 45,000 bytes (C9), and the anatomy test checks it. -->
   <script>
     (function () {
       var root = document.documentElement;
@@ -97,8 +101,9 @@
 <p class="cap">{{fill: a caption; for a computing picture the "Simplified model" line, for a drawn waveform "Drawn to explain; not a simulation run"}}</p>
 </div>
 </section>
-<!--[kit:gates]--><!-- example: gates player (delete this comment). Draw with
-python3 scripts/knowledge_draw.py gate --type and --in a,b --id and2 --label "..." (then again with --format html), and wrap:
+<!--[kit:gates]--><!-- example: gates player (delete this comment). Draw the symbol with
+python3 scripts/knowledge_draw.py gate --type and --in a,b --id and2 --label "...", and its table with
+truth-table --in a,b --out "y=a & b" --expect y=0001 --id and2 --label "..." --format html (--expect fails on a wrong column), and wrap:
 <div class="gates" data-kit="gates">[svg][table]<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="Inputs">
 <button type="button" data-kit-input aria-pressed="false">a</button> ...</div>
 <p data-kit-readout aria-live="polite">Press an input to flip it.</p></div></div> --><!--[/kit:gates]-->
