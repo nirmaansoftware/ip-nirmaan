@@ -3,6 +3,7 @@
 
     python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \\
         --expect sum=0110 --id ha-tt --label "Truth table of a half adder"
+    python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --id g1 --label "..."
     python3 scripts/knowledge_draw.py bits --value -56 --width 8 --signed --id b8 --label "..."
     python3 scripts/knowledge_draw.py wave --vcd run.vcd --signals clk,d,q=Q --clock clk --id w1 --label "..."
     python3 scripts/knowledge_draw.py folder knowledge-src/<slug> [--check]
@@ -17,7 +18,9 @@ Rules the output keeps, so lessons and the kit can rely on them:
 - ``role="img"``, the ``aria-label`` passed in, sizing by ``viewBox`` only, ids built from ``--id``;
 - the same input gives the same bytes (no dates, no paths, no randomness);
 - every state a reader can reach is in the markup: a waveform has one ``g.kd-cycle`` per step with
-  ``data-x0``, ``data-x1`` and ``data-values``, so a page script moves a cursor without computing.
+  ``data-x0``, ``data-x1`` and ``data-values``, so a page script moves a cursor without computing;
+  a truth table's HTML rows carry ``data-in``, ``data-out`` and ``data-say``, and a gate symbol's
+  value slots carry ``data-kit-in`` and ``data-kit-out``, so the gates player only looks rows up.
 
 Standard library only. Nothing here imports the product packages.
 """
@@ -159,14 +162,98 @@ def truth_table_svg(inputs: Sequence[str], outputs: Sequence[str], rows: Sequenc
     return "".join(parts) + "\n"
 
 
+def row_words(inputs: Sequence[str], outputs: Sequence[str], ins: str, outs: str) -> str:
+    """One row as words for a screen reader: ``a = 1, b = 0, so y = 0``."""
+    def said(names: Sequence[str], bits: str) -> str:
+        return ", ".join(f"{n} = {b}" for n, b in zip(names, bits))
+    return f"{said(inputs, ins)}, so {said(outputs, outs)}"
+
+
 def truth_table_html(inputs: Sequence[str], outputs: Sequence[str], rows: Sequence[tuple[str, str]],
                      ident: str, label: str) -> str:
+    """The table; each row carries ``data-in``, ``data-out`` and ``data-say`` for the kit's gates player."""
     head = "".join(f'<th scope="col" class="kd-in">{_esc(n)}</th>' for n in inputs)
     head += "".join(f'<th scope="col" class="kd-out">{_esc(n)}</th>' for n in outputs)
-    body = "".join(f'<tr data-row="{r}">' + "".join(f"<td>{b}</td>" for b in ins + outs) + "</tr>"
+    body = "".join(f'<tr data-row="{r}" data-in="{ins}" data-out="{outs}" '
+                   f'data-say="{_esc(row_words(inputs, outputs, ins, outs))}">'
+                   + "".join(f"<td>{b}</td>" for b in ins + outs) + "</tr>"
                    for r, (ins, outs) in enumerate(rows))
     return (f'<table class="kd-table kd-tt-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
+
+
+# --- gate symbols -----------------------------------------------------------------------------------
+
+GATE_BASE = {"and": "and", "nand": "and", "or": "or", "nor": "or", "xor": "xor", "xnor": "xor", "not": "not"}
+GATE_OP = {"and": "&", "or": "|", "xor": "^"}
+INVERTING = {"nand", "nor", "xnor", "not"}
+MAX_GATE_INPUTS = 4
+
+
+def gate_expression(kind: str, inputs: Sequence[str]) -> str:
+    """The Boolean expression a gate symbol stands for, which truth_rows evaluates."""
+    if kind not in GATE_BASE:
+        raise ValueError(f"gate type must be one of {', '.join(GATE_BASE)}")
+    if kind == "not":
+        if len(inputs) != 1:
+            raise ValueError("a not gate has one input")
+        return f"~{inputs[0]}"
+    if not 2 <= len(inputs) <= MAX_GATE_INPUTS:
+        raise ValueError(f"a {kind} gate has 2 to {MAX_GATE_INPUTS} inputs")
+    joined = f" {GATE_OP[GATE_BASE[kind]]} ".join(inputs)
+    return f"~({joined})" if kind in INVERTING else joined
+
+
+def gate_svg(kind: str, inputs: Sequence[str], output: str, ident: str, label: str) -> str:
+    """A gate symbol with its wires, names and value slots, showing row 0 (every input 0).
+
+    The value slots carry ``data-kit-in="i"`` (input i) and ``data-kit-out="0"``; the kit's gates
+    player copies the current row of the truth table into them.
+    """
+    ins, outs = truth_rows(inputs, {output: gate_expression(kind, inputs)})[0]
+    base = GATE_BASE[kind]
+    n = len(inputs)
+    height = max(120, 40 * n + 40)
+    top, bottom = 20, height - 20
+    span, mid = bottom - top, height / 2
+    left = 14 + 10 * max(len(name) for name in inputs)
+    back = left + 52
+    if base == "not":
+        tip = back + 60
+        body = f"M{back} {top}L{tip} {_num(mid)}L{back} {bottom}Z"
+    elif base == "and":
+        tip = back + 40 + span / 2
+        body = f"M{back} {top}H{back + 40}A{_num(span / 2)} {_num(span / 2)} 0 0 1 {back + 40} {bottom}H{back}Z"
+    else:
+        x0 = back + (10 if base == "xor" else 0)
+        tip = back + 40 + span / 2
+        c = x0 + (tip - x0) * 0.6
+        body = (f"M{x0} {top}Q{x0 + 20} {_num(mid)} {x0} {bottom}Q{_num(c)} {bottom} {_num(tip)} {_num(mid)}"
+                f"Q{_num(c)} {top} {x0} {top}Z")
+    end = tip + 12 if kind in INVERTING else tip
+    width = end + 58 + 10 * len(output)
+    parts = [_svg_open("gate", ident, label, width, height)]
+    parts.append(f'<path class="kd-gate-body" d="{body}"/>')
+    if base == "xor":
+        parts.append(f'<path class="kd-gate-back" d="M{back} {top}Q{back + 20} {_num(mid)} {back} {bottom}"/>')
+    if kind in INVERTING:
+        parts.append(f'<circle class="kd-bubble" cx="{_num(tip + 6)}" cy="{_num(mid)}" r="6"/>')
+    wires = []
+    for i, name in enumerate(inputs):
+        y = mid if n == 1 else top + span * (i + 1) / (n + 1)
+        t = (y - top) / span
+        reach = back + 40 * t * (1 - t) if base in ("or", "xor") else back
+        wires.append(f"M{left} {_num(y)}H{_num(reach)}")
+        parts.append(_text(left - 6, y + 5, "kd-name", name, anchor="end"))
+        parts.append(f'<text class="kd-v" x="{_num((left + back) / 2)}" y="{_num(y - 8)}" text-anchor="middle" '
+                     f'data-kit-in="{i}">{ins[i]}</text>')
+    wires.append(f"M{_num(end)} {_num(mid)}H{_num(end + 48)}")
+    parts.append(f'<path class="kd-wire" d="{"".join(wires)}"/>')
+    parts.append(_text(end + 54, mid + 5, "kd-name", output, anchor="start"))
+    parts.append(f'<text class="kd-v" x="{_num(end + 24)}" y="{_num(mid - 8)}" text-anchor="middle" '
+                 f'data-kit-out="0">{outs}</text>')
+    parts.append("</svg>")
+    return "".join(parts) + "\n"
 
 
 # --- bit rows ---------------------------------------------------------------------------------------
@@ -517,6 +604,12 @@ def parser() -> argparse.ArgumentParser:
     tt.add_argument("--out", action="append", required=True, help="NAME=EXPRESSION, for example 'y=a & ~b'")
     tt.add_argument("--expect", action="append", default=[], help="NAME=BITS: the column you expect, row 0 first")
     common(tt)
+    gate = sub.add_parser("gate", help="a gate symbol (svg) or its truth table (html), for the kit's gates player")
+    gate.add_argument("--type", dest="kind", required=True, choices=sorted(GATE_BASE))
+    gate.add_argument("--in", dest="inputs", required=True, help="inputs, comma separated, first is the top bit")
+    gate.add_argument("--out", dest="out_name", default="y", help="the output's name (default y)")
+    gate.add_argument("--expect", action="append", default=[], help="NAME=BITS: the column you expect, row 0 first")
+    common(gate)
     bits = sub.add_parser("bits", help="a row of bits with weights, read unsigned, signed and hex")
     bits.add_argument("--value", type=_int, required=True, help="decimal, 0b or 0x; negative for two's complement")
     bits.add_argument("--width", type=int, required=True)
@@ -543,6 +636,13 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
         rows = truth_rows(inputs, outputs, _pairs(args.expect, "--expect"))
         draw = truth_table_svg if args.format == "svg" else truth_table_html
         return draw(inputs, list(outputs), rows, args.id, args.label)
+    if args.command == "gate":
+        inputs = [s.strip() for s in args.inputs.split(",") if s.strip()]
+        rows = truth_rows(inputs, {args.out_name: gate_expression(args.kind, inputs)},
+                          _pairs(args.expect, "--expect"))  # checked for the svg too
+        if args.format == "svg":
+            return gate_svg(args.kind, inputs, args.out_name, args.id, args.label)
+        return truth_table_html(inputs, [args.out_name], rows, args.id, args.label)
     if args.command == "bits":
         draw = bits_svg if args.format == "svg" else bits_html
         return draw(args.value, args.width, args.signed, args.id, args.label)
