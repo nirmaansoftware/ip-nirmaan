@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-07",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "d_flip_flop.sv": "4c0b840ad5895f847812475bc497afd8b5e0c2527d7b800243956e6160436a5a",
+    "d_latch.sv": "1ac4f019be4bebf3dde040ae39ffbbc0736eaf7d7a29854449a332c012244a69",
+    "flip_flop_tb.sv": "b5dc1b1e551a6d96c0dd0d1fd18296c7b1bdef7441861478b771bd62f36df25a",
+    "master_slave.sv": "9ab2ae8091d2f670aaa0267deda34d59f7e240443978869dcd483418d7605569",
+    "pulse_tb.sv": "c3db069936d97f9ac993cf6d29159259e2fa61b317925b5cf45a081b38fd7d8c"
+  },
+  "outputs": {
+    "flip_flop.vcd": "df86cbfe1e48cbde35eb2661799aeb02fdaaf05f3140d776e6386414b875eb1a",
+    "pulse.vcd": "029c5280785e4ae68b80c3240021893db33bb8f291fb2c1458084a7c0d2ca28d"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing flip_flop_tb.sv d_latch.sv d_flip_flop.sv master_slave.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "78efdb8db918738b8cb2b9ef0e0efbff9e35539ef831684f0daaa23d335d9288",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.088 MB sources in 6 modules, into 0.070 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing pulse_tb.sv d_latch.sv d_flip_flop.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "cfcb74ec10ea2a0bb1e59d97ccb18a4d24b4ec0ebfa0e0462c94b4d62ce989a5",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.065 MB sources in 5 modules, into 0.040 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o flip_flop.vvp d_latch.sv d_flip_flop.sv master_slave.sv flip_flop_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n flip_flop.vvp",
+      "exit_code": 0,
+      "log_lines": 17,
+      "log_sha256": "4f979566a69bcd20bce6c1211167bcf48c614c850b6edc61b46a9a37e816b74b",
+      "output": [
+        "VCD info: dumpfile flip_flop.vcd opened for output.",
+        "0 ns: the flip-flop's Q changes to 0",
+        "0 ns: the latch's Q changes to 0",
+        "5 ns: the master's output M changes to 0",
+        "10 ns: the two-latch flip-flop's Q changes to 0",
+        "13 ns: D changes to 1",
+        "13 ns: the latch's Q changes to 1",
+        "15 ns: the master's output M changes to 1",
+        "20 ns: the two-latch flip-flop's Q changes to 1",
+        "21 ns: the flip-flop's Q changes to 1",
+        "24 ns: D changes to 0",
+        "24 ns: the latch's Q changes to 0",
+        "25 ns: the master's output M changes to 0",
+        "30 ns: the two-latch flip-flop's Q changes to 0",
+        "31 ns: the flip-flop's Q changes to 0",
+        "PASS: latch Q 13 to 24 ns, flip-flop Q 21 to 31 ns, all 7 value checks",
+        "flip_flop_tb.sv:83: $finish called at 38 (1ns)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o pulse.vvp d_latch.sv d_flip_flop.sv pulse_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n pulse.vvp",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "f6e4baab35278978acd6966b3211e91fb73fc638363f664e93988775af78a7f5",
+      "output": [
+        "VCD info: dumpfile pulse.vcd opened for output.",
+        "PASS: the latch's Q was 1 from 12 to 14 ns only; the flip-flop's Q stayed 0",
+        "pulse_tb.sv:50: $finish called at 24 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}

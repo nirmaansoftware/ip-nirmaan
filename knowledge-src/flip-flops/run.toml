@@ -1,0 +1,41 @@
+# The recorded runs behind /knowledge/flip-flops/ and the pictures drawn from them (council record
+# 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/flip-flops
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/flip-flops --check
+
+inputs = ["d_latch.sv", "d_flip_flop.sv", "master_slave.sv", "flip_flop_tb.sv", "pulse_tb.sv"]
+outputs = ["flip_flop.vcd", "pulse.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "flip_flop_tb.sv", "d_latch.sv", "d_flip_flop.sv", "master_slave.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "pulse_tb.sv", "d_latch.sv", "d_flip_flop.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "flip_flop.vvp", "d_latch.sv", "d_flip_flop.sv", "master_slave.sv", "flip_flop_tb.sv"],
+  ["vvp", "-n", "flip_flop.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "pulse.vvp", "d_latch.sv", "d_flip_flop.sv", "pulse_tb.sv"],
+  ["vvp", "-n", "pulse.vvp"],
+]
+
+# The central picture: the whole first run. The flip-flop's Q is the predict answer, marked by the drawer.
+[[picture]]
+out = "flip-flop-wave.svg"
+argv = ["wave", "--vcd", "flip_flop.vcd", "--signals", "flip_flop_tb.clk=CLK,flip_flop_tb.d=D,flip_flop_tb.q_latch=Q(latch),flip_flop_tb.q_ff=Q(FF)",
+        "--id", "ffw", "--answer", "Q(FF)",
+        "--label", "Waveform of the recorded run, 0 to 38 ns. CLK is 1 from 0 to 5 ns and rises at 10, 20 and 30 ns, 1 for 5 ns each time. D rises at 13 ns and falls at 24 ns. Q(latch), the Q of a latch enabled by CLK, rises at 13 ns and falls at 24 ns. Q(FF), the Q of a rising-edge flip-flop, rises at 21 ns and falls at 31 ns."]
+
+[[picture]]
+out = "flip-flop-wave.html"
+argv = ["wave", "--vcd", "flip_flop.vcd", "--signals", "flip_flop_tb.clk=CLK,flip_flop_tb.d=D,flip_flop_tb.q_latch=Q(latch),flip_flop_tb.q_ff=Q(FF)",
+        "--id", "ffw", "--answer", "Q(FF)", "--format", "html",
+        "--label", "The run, change by change"]
+
+# Try it: the second run, a short pulse on D while CLK is 1 and another while CLK is 0, both between edges.
+[[picture]]
+out = "pulse-wave.svg"
+argv = ["wave", "--vcd", "pulse.vcd", "--signals", "pulse_tb.clk=CLK,pulse_tb.d=D,pulse_tb.q_latch=Q(latch),pulse_tb.q_ff=Q(FF)",
+        "--id", "pw",
+        "--label", "Waveform of the second recorded run, 0 to 24 ns. CLK is 1 from 0 to 5 ns and rises at 10 and 20 ns. D pulses high from 12 to 14 ns, while CLK is 1, and from 16 to 18 ns, while CLK is 0. Q(latch) copies the first pulse only. Q(FF) stays 0."]
+
+[[picture]]
+out = "pulse-wave.html"
+argv = ["wave", "--vcd", "pulse.vcd", "--signals", "pulse_tb.clk=CLK,pulse_tb.d=D,pulse_tb.q_latch=Q(latch),pulse_tb.q_ff=Q(FF)",
+        "--id", "pw", "--format", "html",
+        "--label", "The second run, change by change"]
