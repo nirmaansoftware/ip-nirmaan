@@ -9,8 +9,11 @@ scripts/knowledge_draw.py (council record 2026-12-07, C9 to C12; Wave 0 item W0-
   clocks) and a traffic light.
 * The data is checked: a state with no way out, or two, for some input value is refused.
 * Markup contract: a lesson's player is the drawn SVG and table of ``knowledge_draw.py fsm`` inside
-  one ``data-kit="fsm"`` element with Back, Next and a readout. Checked on the committed example
+  one ``data-kit="fsm"`` element with Back, Next and a readout, and optionally predict mode
+  (``data-kit-predict``, ``data-kit-answer``, as for the stepper). Checked on the committed example
   (knowledge-src/_example/detector.toml), with broken copies that the check must catch.
+* Predict mode, run under node (tests/kit_dom.py): the answers are hidden once the player is set up,
+  shown at its first step and never hidden again; without the setup nothing is hidden.
 
 Checked in a browser instead (recorded in a lesson's fact-check file): that the readout is
 announced, that focus stays on a button at either end, and that the diagram reads at 390 px.
@@ -23,10 +26,12 @@ import re
 import tomllib
 from pathlib import Path
 
+import kit_dom
 import pytest
 
 from test_knowledge_draw import _assert_accessible, kd
-from test_knowledge_kit import BANNED_JS, CEILINGS, CURRENT, PAGE_KIT, Node, _is_button, _kit, _kit_load, parse
+from test_knowledge_kit import (BANNED_JS, CEILINGS, CURRENT, PAGE_KIT, Node, _is_button, _kit, _kit_load,
+                                answer_problems, parse, predict_problems)
 
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE = ROOT / "knowledge-src" / "_example"
@@ -258,7 +263,8 @@ def _cells(row: Node) -> list[str]:
 def fsm_problems(html: str) -> list[str]:
     """What a page's state machine player markup breaks; [] when it follows the contract."""
     problems = []
-    roots = parse(html).find(lambda n: _kit(n, "fsm"))
+    doc = parse(html)
+    roots = doc.find(lambda n: _kit(n, "fsm"))
     if not roots:
         return ["no data-kit=fsm"]
     for root in roots:
@@ -305,11 +311,50 @@ def fsm_problems(html: str) -> list[str]:
             problems.append("one data-kit-readout, aria-live=polite, with its first words")
         if any(k.startswith("on") for n in root.walk() for k in n.attrs):
             problems.append("no on* attributes")
-    return problems
+        problems += answer_problems(root, doc)
+    return problems + predict_problems(doc)
+
+
+READOUT_PREDICT = "Predict the clock at which y first turns 1, then press Next."
+
+
+def predict_lesson() -> str:
+    """The player in predict mode: the table waits inside the player, a sentence after it names it."""
+    table = _read(EXAMPLE / "detector-fsm.html")
+    return lesson(table=f"<div data-kit-answer>\n{table}</div>\n").replace(
+        '<figure class="fsm" data-kit="fsm"', '<figure class="fsm" id="dp" data-kit="fsm" data-kit-predict').replace(
+        READOUT_FIRST, READOUT_PREDICT) + '<p data-kit-answer="dp">y turns 1 one clock after the inputs end in 1, 0, 1.</p>\n'
 
 
 def test_the_example_follows_the_contract() -> None:
     assert fsm_problems(lesson()) == []
+
+
+def test_the_example_in_predict_mode_follows_the_contract() -> None:
+    page = predict_lesson()
+    assert page.count("data-kit-answer") == 2 and "data-kit-predict" in page
+    assert fsm_problems(page) == []
+
+
+@pytest.mark.parametrize(("change", "problem"), [
+    ((" data-kit-predict", ""), "a bare data-kit-answer sits inside a player with data-kit-predict"),
+    (('data-kit-answer="dp"', 'data-kit-answer="dq"'), "every data-kit-answer=<id> names a player with data-kit-predict"),
+    (('<div class="kit-btns"', '<div data-kit-answer class="kit-btns"'), "an answer never holds Next, Back or the readout"),
+    (('<p data-kit-answer="dp">', '<p data-kit-answer="dp" style="display:none">'),
+     "the HTML hides no answer: the script hides it, so scripts off shows it"),
+    (('<div data-kit-answer>', '<div data-kit-answer class="kit-hidden">'),
+     "kit-hidden is set only by the script, never in the HTML"),
+])
+def test_the_predict_contract_catches_a_broken_page(change: tuple[str, str], problem: str) -> None:
+    page = predict_lesson()
+    broken = page.replace(*change)
+    assert broken != page
+    assert problem in fsm_problems(broken)
+
+
+def test_a_predicting_player_needs_an_answer() -> None:
+    bare = predict_lesson().replace("<div data-kit-answer>", "<div>").replace('<p data-kit-answer="dp">', "<p>")
+    assert "data-kit-predict hides at least one data-kit-answer" in fsm_problems(bare)
 
 
 @pytest.mark.parametrize(("change", "problem"), [
@@ -350,3 +395,37 @@ def test_the_committed_example_is_the_reference_detector() -> None:
         assert r.attrs["data-state"] == _seen(seq[:k]) and r.attrs["data-next"] == _seen(seq[:k + 1])
         assert r.attrs["data-in"] == f"x={seq[k]}"
         assert r.attrs["data-out"] == f"y={1 if ''.join(seq[:k]).endswith('101') else 0}"
+
+
+# ---- Predict mode, run under node ------------------------------------------------------------------
+
+SCRIPTS = [CURRENT / "core.js", FSM_JS]
+
+
+def _hidden(snap: Node) -> list[Node]:
+    return [n for n in snap.walk() if "kit-hidden" in n.classes()]
+
+
+def _readout(snap: Node) -> str:
+    return snap.find(lambda n: n.has("data-kit-readout"))[0].words()
+
+
+@pytest.mark.skipif(kit_dom.NODE is None, reason="node is not installed")
+def test_predict_mode_hides_the_answers_until_the_first_step_and_never_again(tmp_path: Path) -> None:
+    presses = [("[data-kit-next]", 0), ("[data-kit-next]", 0), ("[data-kit-back]", 0)]
+    load, *steps = kit_dom.run(predict_lesson(), SCRIPTS, presses, tmp_path)
+    assert [(n.tag, n.attrs.get("data-kit-answer")) for n in _hidden(load)] == [("div", None), ("p", "dp")]
+    assert _readout(load) == READOUT_PREDICT and "data-kit-step" not in load.find(lambda n: _kit(n, "fsm"))[0].attrs
+    for k, snap in enumerate(steps):
+        assert _hidden(snap) == [], k
+    assert _readout(steps[0]).startswith("Clock 1:") and _readout(steps[-1]).startswith("Clock 1:")
+
+
+@pytest.mark.skipif(kit_dom.NODE is None, reason="node is not installed")
+@pytest.mark.parametrize(("page", "scripts"), [
+    (predict_lesson(), [CURRENT / "core.js"]),  # fsm.js missing or failed to load
+    (predict_lesson(), []),  # scripts off
+    (lesson(), SCRIPTS),  # no predict mode
+], ids=["no-fsm-js", "scripts-off", "not-predicting"])
+def test_without_the_setup_nothing_is_hidden(page: str, scripts: list[Path], tmp_path: Path) -> None:
+    assert _hidden(kit_dom.run(page, scripts, [], tmp_path)[0]) == []

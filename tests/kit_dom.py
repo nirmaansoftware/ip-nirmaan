@@ -1,10 +1,11 @@
 """A tiny DOM stand-in that runs knowledge kit scripts under node, for tests (no browser, no npm).
 
 It knows only what the kit scripts use: querySelectorAll with one compound selector (a tag, then
-[attr], [attr="v"] or [attr~="v"]), dataset, classList, attributes, textContent, click listeners
-and setTimeout, whose callbacks run when the stand-in settles after each step. ``run`` loads the
-page's markup and the scripts, then presses buttons one by one and returns the whole tree after
-loading and after every press, as ``test_knowledge_kit.Node`` trees. Tests skip without node.
+.class, then [attr], [attr="v"] or [attr~="v"]), id, children, dataset, classList, style,
+attributes, textContent, click listeners, CSS.escape and setTimeout, whose callbacks run when the
+stand-in settles after each step. ``run`` loads the page's markup and the scripts, then presses
+buttons one by one and returns the whole tree after loading and after every press, as
+``test_knowledge_kit.Node`` trees. Tests skip without node.
 """
 
 from __future__ import annotations
@@ -27,7 +28,7 @@ const dashed = k => 'data-' + k.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
 class El {
   constructor(n, parent) {
     this.tag = n.tag; this.tagName = n.tag.toUpperCase(); this.attrs = n.attrs; this.parentNode = parent;
-    this.own = n.text; this.listeners = {};
+    this.own = n.text; this.listeners = {}; this.style = {};
     this.kids = n.children.map(c => new El(c, this));
     const el = this;
     this.dataset = new Proxy({}, {
@@ -46,6 +47,8 @@ class El {
       },
     };
   }
+  get id() { return this.attrs.id || ''; }
+  get children() { return this.kids; }
   getAttribute(k) { return k in this.attrs ? (this.attrs[k] ?? '') : null; }
   hasAttribute(k) { return k in this.attrs; }
   setAttribute(k, v) { this.attrs[k] = String(v); }
@@ -66,10 +69,11 @@ class El {
   querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
 }
 function matches(el, sel) {
-  const m = /^([a-z0-9]*)((?:\[[^\]]+\])*)$/.exec(sel.trim());
+  const m = /^([a-z0-9]*)((?:\.[\w-]+)*)((?:\[[^\]]+\])*)$/.exec(sel.trim());
   if (!m) throw new Error('the stand-in cannot read the selector ' + sel);
   if (m[1] && el.tag !== m[1]) return false;
-  for (const [, name, op, val] of m[2].matchAll(/\[([\w-]+)(?:(~?=)"([^"]*)")?\]/g)) {
+  if (m[2].split('.').slice(1).some(c => !el.classList.contains(c))) return false;
+  for (const [, name, op, val] of m[3].matchAll(/\[([\w-]+)(?:(~?=)"([^"]*)")?\]/g)) {
     const a = el.getAttribute(name);
     if (a === null) return false;
     if (op === '=' && a !== val) return false;
@@ -86,6 +90,7 @@ globalThis.document = {
   addEventListener() {},
 };
 globalThis.addEventListener = () => {};
+globalThis.CSS = { escape: s => s };
 globalThis.setTimeout = fn => { timers.set(nextTimer, fn); return nextTimer++; };
 globalThis.clearTimeout = id => { timers.delete(id); };
 const settle = () => { while (timers.size) { const [id, fn] = timers.entries().next().value; timers.delete(id); fn(); } };

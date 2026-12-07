@@ -38,7 +38,13 @@ el.dataset.kitReady = done.concat(name).join(' ');
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
 else go();
 };
-window.NKit = Object.freeze({ motion, say, keys, once, play, wire });
+const hold = el => {
+const held = el.hasAttribute('data-kit-predict') ? [...el.querySelectorAll('[data-kit-answer]'),
+...(el.id ? document.querySelectorAll(`[data-kit-answer="${CSS.escape(el.id)}"]`) : [])] : [];
+held.forEach(a => a.classList.add('kit-hidden'));
+return () => held.splice(0).forEach(a => a.classList.remove('kit-hidden'));
+};
+window.NKit = Object.freeze({ motion, say, keys, once, play, wire, hold });
 wire('play', el => {
 once(el, () => play(el));
 el.querySelectorAll('[data-kit-replay]').forEach(b => b.addEventListener('click', () => play(el)));

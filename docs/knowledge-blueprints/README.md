@@ -65,7 +65,7 @@ these fields, in this order:
 | Objectives | 2 or 3, numbered O1 to O3, each starting with one of the observable verbs trace, predict, compute or explain (not "convert", "read" or "understand"). |
 | Misconception | The one wrong idea the lesson exists to fix. It goes into the lesson's fact-check file (C16). |
 | Warm-up | One retrieval question, from lesson 3 of the course on. It retrieves from a direct or transitive prerequisite of the lesson, never from a lesson the learner may not have taken. |
-| Central picture | What the picture shows, and its "predict, then press Next" moment. |
+| Central picture | What the picture shows, the player that shows it (`stepper`, `wave` or `fsm`; a `wave` or `fsm` picture is in predict mode, site/README.md "Knowledge kit"), and its "predict, then press Next" moment. |
 | Drawn by | The `knowledge_draw.py` subcommand that draws the central picture (existing: `truth-table`, `bits`, `wave`, `folder`; `gate` and `fsm` do not exist yet and are "needs drawer"), or "needs drawer: <name>" when the drawer does not exist yet. A lesson whose picture needs a missing drawer does not start until that drawer merges in its own pull request (C9, C10). |
 | Kit | Components used, only from those that exist: `stepper`, `quiz`, `gates`, `bits`, `wave`, `fsm` (C11, Wave 0). |
 | Stops | 3 to 6, one heading each, and one worked example with numbers. |
