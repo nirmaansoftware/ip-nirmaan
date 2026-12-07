@@ -111,7 +111,6 @@ whose text was read from the same URL with `pdftotext`. Cited, never copied.
 | SM | Sutherland and Mills, "Synthesizing SystemVerilog", SNUG Silicon Valley 2013, 2.6.1 enumerated types (base type `int`), 5.4.2 unique case, https://sutherland-hdl.com/papers/2013-SNUG-SV_Synthesizable-SystemVerilog_paper.pdf | free; pdftotext; link and cite only, for language semantics only (its tool statements are 2012 tools) | not stated |
 | CR | Cornell ECE 5745, "Verilog Usage Rules", rev. 2021-03-04 (enum with an explicit `logic [$clog2(N)-1:0]` base type), https://www.csl.cornell.edu/courses/ece5745/handouts/ece5745-verilog-rules.pdf | free; pdftotext | not stated |
 | Y1 | Yosys documentation, "FSM handling" (fsm_detect conditions, recode to one-hot, `fsm_encoding = "none"`), https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/synthesis/fsm.html | free | not stated |
-| TI | Texas Instruments, KeyStone UART User Guide, SPRUGP1, 2010 (16x, sampled in the 8th cycle; frame, D0 first after START, Figures 2-2 and 2-3; framing error, then wait for RX high), https://www.ti.com/lit/ug/sprugp1/sprugp1.pdf | free; pdftotext | copyright TI |
 | B373 | Prabal Dutta, EECS 373 notes "Serial Busses", 2015 (no shared clock; mid-bit sampling; oversampling; drift), https://people.eecs.berkeley.edu/~prabal/teaching/eecs373/notes/Serial-Notes.pdf | free; pdftotext | not stated |
 | W-UART | Wikipedia, "Universal asynchronous receiver-transmitter", https://en.wikipedia.org/w/index.php?title=Universal_asynchronous_receiver-transmitter&oldid=1387643915 | background only | CC BY-SA 4.0 |
 | W-GRAY | Wikipedia, "Gray code", https://en.wikipedia.org/w/index.php?title=Gray_code&oldid=1390039053 | background only | CC BY-SA 4.0 |
@@ -121,7 +120,10 @@ Opened, now not cited: Yosys fsm command reference (Y1 covers it) and Wikipedia
 "One-hot" (revision 1385907485). Not cited: Cummings SNUG 2003 FSM paper (redirects to a login library, C18);
 UW CSE 370 encoding slides (login); Analog Devices UART article (no answer);
 Cornell ECE 2300 FSM handout and Microchip SAMA5D29 receiver page (opened, not
-useful).
+useful). Opened and dropped: Texas Instruments, KeyStone UART User Guide
+(SPRUGP1); ti.com's Terms of Use (effective 2025-03-27, section 4) forbid data
+mining, robots and similar scraping or extraction methods, so it is not cited
+(quoting rule, KNOWLEDGE_RULES.md section 6).
 
 ## Lesson rows
 
@@ -294,8 +296,8 @@ useful).
 - **Stops:**
   1. The frame: idle high, start 0, eight data bits least significant first,
      stop 1 (simplified for learning; both ends agree on it). Page wording:
-     "this frame sends the least significant bit first, as the UART in TI's
-     guide does; both ends must agree on it (B373)".
+     "this frame sends the least significant bit first; both ends must agree
+     on how a frame is built (B373)".
   2. No shared clock: an agreed bit period, counted in the receiver's clocks.
   3. The middle: check the start half a bit in, then every bit period.
   4. The machine and its helpers: two counters and a shift register.
@@ -319,7 +321,7 @@ useful).
 - **Simplified model:** "Simplified model: 4 clocks per bit (often 16); matched clocks; rx already in step with this clock; no parity bit."
 - **Go deeper:** two flip-flops on rx, which is not timed to this clock (B373, T6; metastability is cft-06); mismatched clocks drift, and the last sample must stay within half a bit (B373); a majority of three samples (B373); this is how the serial port most chips have receives, named in plain words once, with no `<dfn>`; the full source in a fold.
 - **Note for the builder:** `done` on the STOP to IDLE arrow loads the `valid` register, so `valid` rises one clock later; say so beside both pictures.
-- **Sources:** TI (16x, sampled in the 8th cycle; frame; D0 first after START; framing error), B373; W-UART background.
+- **Sources:** B373 (no shared clock; mid-bit sampling; oversampling; drift); a second source, to be found and opened before the fact-check, for 16 samples per bit with the bit read at the eighth, least significant bit first, and a framing error followed by waiting for the line to go high; W-UART background.
 - **Passes:** check pass, and a domain pass (clock domain crossing) on the Go deeper synchronizer note and on the Simplified model line "rx already in step with this clock".
 
 ## Words defined in this course
@@ -351,8 +353,10 @@ ctt-04's; fsm-04's main body avoids them.
    and 1100, `fsm_encoding = "none"`) is in fsm-02 Go deeper.
 4. fsm-04 gets a clock domain crossing pass on its synchronizer note and the
    "rx already in step" line.
-5. Least significant bit first cites TI SPRUGP1 Figures 2-2 and 2-3; W-UART
-   stays background.
+5. TI SPRUGP1 dropped under the quoting rule (ti.com Terms of Use forbid
+   robots and scraping). Least significant bit first, 16x sampling and the
+   framing error need a second source before the fact-check; W-UART stays
+   background.
 6. SM may be cited: link and cite only, for language semantics only.
 
 ## Gaps and planned drawers
