@@ -21,6 +21,11 @@ This product includes third-party files under their own licences:
   the page stores them projected into its picture and rounded to 0.1 drawing
   units, which moves each by less than 0.004 degrees more.
 
+Quoted third-party words in docs/knowledge-factcheck/ and
+docs/knowledge-blueprints/: each file names its sources in its Sources list.
+Quoted words belong to their authors and stay under the licence named for
+their source; this repository's LICENSE does not cover them.
+
 This product also includes nirmaan.online's shared stylesheet and scripts,
 copied unchanged from the nirmaansoftware/Nirmaan repository, which Nirmaan
 also owns (commit bac3965, website/src/static/; tests/test_landing_site.py pins
