@@ -45,3 +45,16 @@ Sources dropped as unreadable: JEDEC's HBM4 press release (HTTP 403 to WebFetch;
 | 35 | Powertech Technology, Taiwan: chip probing, packaging and final test services, including final test of DRAM and flash memory. | Home page and Locations; Powertech Technology; undated; https://www.pti.com.tw/en/ and https://www.pti.com.tw/en/about/location | "turnkey services for chip probing, packaging, and testing"; "final test services for DRAM, NOR Flash, NAND Flash"; HQ "Hsinchu County 303035, Taiwan" | kept (ranking words on the page not used) |
 | 36 | Picture and list (the trip, seven stations) and the side view (wire bond, flip chip, stacked package). | Rows 2, 3, 8 to 11, 15 to 18, 21 to 30 | Each station's line and each side view restates rows above; the drawings are schematic, not to scale. | kept |
 | 37 | Quiz answers 1 to 3. | Rows 3, 16 to 18, 24, 25 | Answerable from the main line. | kept |
+
+## 2026-12-07: a keyboard path to every station (W0-6b, extend)
+
+No claim changed. The stations in the trip picture took a click but no keyboard (council record
+2026-12-07-knowledge-courses, C12). A row of seven native buttons, "1 Probe" to "7 Stacked package",
+now lights the same station and writes the same readout as Back, Next or a tap on the picture, with
+`aria-pressed` on the lit station's button; the stations are no longer styled as clickable. The
+readout's first line now says "pick a station".
+
+Browser check: 2026-12-07, Playwright (Chromium) against a local static server on the worktree's
+`site/`: 390 px and 1280 px, light and dark, reduced motion: keyboard only, Enter and Space on each of
+the seven buttons lights the right station and presses one button, focus outline visible, buttons 44 px
+tall, readout "Stop n of 7"; scripts off: picture and list shown, buttons hidden. No console errors, no failed or off-site requests, no sideways scroll.

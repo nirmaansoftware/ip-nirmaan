@@ -61,7 +61,6 @@
     font: 600 0.975rem/1.2 var(--body); letter-spacing: -0.005em;
     border: 1px solid var(--ink); background: var(--paper); color: var(--ink);
     min-height: 2.75rem; padding: 0 1.1rem; cursor: pointer;
-    transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
   }
   :where(.explainer main) button:hover { background: var(--paper-2); }
   :where(.explainer main) :is(button.go, button[aria-pressed=true]) { background: var(--ink); color: var(--paper); }
