@@ -133,7 +133,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Clocks, flip-flops and timing</li><li aria-current="page">The clock</li></ol></nav>
-<p class="eyebrow">Lesson 4 of 9 in Clocks, flip-flops and timing · About 10 minutes · For students</p>
+<p class="eyebrow">Lesson 4 of 9 in Clocks, flip-flops and timing · About 11 minutes · For students</p>
 <p class="kdraft">Draft: this lesson belongs to Clocks, flip-flops and timing, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
@@ -188,7 +188,7 @@
 <table class="kd-table kd-wave-table" id="clk-wave-table"><caption>The recorded run, one change at a time</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">CLK</th><th scope="col">A</th><th scope="col" data-kit-answer="">Y</th><th scope="col">B</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>8 ns</td><td>0</td><td>0</td><td data-kit-answer="">1</td><td>1</td></tr><tr data-cycle="1"><th scope="row">1</th><td>10 ns</td><td>1</td><td>0</td><td data-kit-answer="">1</td><td>1</td></tr><tr data-cycle="2"><th scope="row">2</th><td>11 ns</td><td>1</td><td>1</td><td data-kit-answer="">1</td><td>1</td></tr><tr data-cycle="3"><th scope="row">3</th><td>15 ns</td><td>1</td><td>1</td><td data-kit-answer="">0</td><td>1</td></tr><tr data-cycle="4"><th scope="row">4</th><td>16 ns</td><td>0</td><td>1</td><td data-kit-answer="">0</td><td>1</td></tr><tr data-cycle="5"><th scope="row">5</th><td>20 ns</td><td>1</td><td>1</td><td data-kit-answer="">0</td><td>1</td></tr><tr data-cycle="6"><th scope="row">6</th><td>21 ns</td><td>1</td><td>1</td><td data-kit-answer="">0</td><td>0</td></tr></tbody></table>
 </div>
 </figure>
-<p class="cap">A recorded run of this lesson's own small example in a digital simulator. Time points are spaced evenly, not to scale: read the times under the ticks. The delays, 1 ns from a clock edge to a flip-flop's output and 4 ns through the logic, are a teaching model, not a real process. Simplified model: fixed delays and a perfect clock edge; real clocks also wobble from cycle to cycle.</p>
+<p class="cap">A recorded run of this lesson's own small example in a digital simulator. Time points are spaced evenly, not to scale: read the times under the ticks. The delays, 1 ns from a clock edge to a flip-flop's output and 4 ns through the logic, are a teaching model, not a real process. Simplified model: fixed delays, one perfect clock edge that reaches both flip-flops at the same instant, and flip-flops with no setup or hold time (no need for the input to be steady just before or just after the edge; stops 4 and 5 say more); real clocks also wobble from cycle to cycle and reach different flip-flops at slightly different times.</p>
 </div>
 </section>
 
@@ -205,7 +205,7 @@
 <div class="wrap">
 <h2>Edges, high time and duty cycle</h2>
 <p>The change from 0 to 1 is the rising edge; the change from 1 to 0 is the falling edge. The flip-flops in this course act on rising edges only. The time the clock spends at 1 in each cycle is its high time, and the rest of the period is its low time.</p>
-<p>The <dfn id="term-duty-cycle">duty cycle</dfn> is the high time as a share of the period: high time = duty cycle &times; T. At a 50% duty cycle the high and low times are equal. A clock does not have to be symmetrical: the run's clock is high for 6 ns of every 10 ns, a 60% duty cycle, so it rises at 10 ns, falls at 16 ns and rises again at 20 ns. Its falling edge at 16 ns changes nothing in the circuit, because both flip-flops act only on rising edges.</p>
+<p>The <dfn id="term-duty-cycle">duty cycle</dfn> is the high time as a share of the period: high time = duty cycle &times; T. At a 50% duty cycle the high and low times are equal. A clock does not have to be symmetrical: the run's clock is high for 6 ns of every 10 ns, a 60% duty cycle, so it rises at 10 ns, falls at 16 ns and rises again at 20 ns. Its falling edge at 16 ns changes nothing in the circuit, because both flip-flops act only on rising edges. With flip-flops that act only on rising edges, the logic always has one whole period, whatever the duty cycle.</p>
 </div>
 </section>
 
@@ -229,7 +229,7 @@
 <li><b>Settle.</b> The logic starts working as soon as A changes, at 11 ns: gates work whenever their inputs change, not only at clock edges. Its output Y follows 4 ns later, so Y keeps its old value until 15 ns and then settles at its new value, 5 ns after the edge. At 13 ns, 3 ns after the edge, Y has not changed yet.</li>
 <li><b>Capture.</b> Nothing else happens until the next rising edge, at 20 ns. There flip-flop B copies the settled Y, and B's output changes one clock-to-q delay later, at 21 ns.</li>
 </ol>
-<p>So the clock does not make the logic work. It only decides when the next flip-flop copies the logic's result. For that copy to be right, the logic must settle before the next edge, with a small margin to spare (the setup time, in "Setup time and hold time"): the period must be longer than the slowest path from one flip-flop, through the logic, to the next, plus that margin. The run's logic is one gate with a fixed delay, so Y changes once; real logic can change several times before it settles, which is the next lesson.</p>
+<p>So the clock does not make the logic work. It only decides when the next flip-flop copies the logic's result. For that copy to be right, Y must be steady for a short time before the next edge: the setup time that flip-flop B needs (in "Setup time and hold time"). So the period must be longer than the clock-to-q delay plus the delay of the slowest logic path plus that setup time; in the run that is 1 + 4 = 5 ns plus the setup time, well inside 10 ns. The run's logic is one gate with a fixed delay, so Y changes once; real logic can change several times before it settles, which is the next lesson.</p>
 </div>
 </section>
 
