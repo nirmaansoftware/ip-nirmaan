@@ -430,7 +430,7 @@ def test_every_lesson_has_its_fact_check_file(slug: str) -> None:
     assert rows, slug
     for row in rows:
         assert row[-1].lower().startswith(VERDICTS), (slug, row[0], row[-1][:40])
-    assert not re.search(r"(?i)\b(?:approved by|signed off|sign-off|verified by)\b", text), slug
+    assert not re.search(r"(?i)\b(?:approved by|signed off|sign[-]off|verified by)\b", text), slug
 
 
 def test_later_lessons_record_the_c16_items() -> None:
