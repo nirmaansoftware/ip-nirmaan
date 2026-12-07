@@ -7,8 +7,8 @@ Figures and code: original. Drawn from the concept; nothing traced or copied.
 
 ## Sources
 
-- S1: {{fill: title}}, {{fill: publisher}}, {{fill: date}}, {{fill: URL}}. Access: free, no login, read on {{fill: YYYY-MM-DD}}. Licence: {{fill: as stated, or not stated}} {{fill: licence URL, for Creative Commons}}. Copyright notice: {{fill: as shown, or none shown}}; used as: {{fill: cited, quoted | cited, not quoted}}.
-- S2: {{fill: title}}, {{fill: publisher}}, {{fill: date}}, {{fill: URL}}. Access: free, no login, read on {{fill: YYYY-MM-DD}}. Licence: {{fill: as stated, or not stated}} {{fill: licence URL, for Creative Commons}}. Copyright notice: {{fill: as shown, or none shown}}; used as: {{fill: cited, quoted | cited, not quoted}}.
+- S1: {{fill: author or authors}}, {{fill: title}}, {{fill: publisher}}, {{fill: date}}, {{fill: URL}}. Access: free, no login, read on {{fill: YYYY-MM-DD}}. Licence: {{fill: as stated, or not stated}} {{fill: licence URL, for Creative Commons}}. Copyright notice: {{fill: as shown, or none shown}}; used as: {{fill: cited, quoted | cited, not quoted}}.
+- S2: {{fill: author or authors}}, {{fill: title}}, {{fill: publisher}}, {{fill: date}}, {{fill: URL}}. Access: free, no login, read on {{fill: YYYY-MM-DD}}. Licence: {{fill: as stated, or not stated}} {{fill: licence URL, for Creative Commons}}. Copyright notice: {{fill: as shown, or none shown}}; used as: {{fill: cited, quoted | cited, not quoted}}.
 
 Quoted words belong to their authors and stay under the licence named for their source; this repository's LICENSE does not cover them.
 

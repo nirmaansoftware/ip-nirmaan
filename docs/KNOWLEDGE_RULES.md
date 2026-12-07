@@ -89,7 +89,7 @@ Figures and code: original. Drawn from the concept; nothing traced or copied.
 
 ## Sources
 
-- S1: {title}, {publisher}, {date}, {URL}. Access: free, no login, read on YYYY-MM-DD. Licence: {as stated, or not stated} {licence URL, for Creative Commons}. Copyright notice: {as shown, or none shown}; used as: {cited, quoted | cited, not quoted}.
+- S1: {author or authors}, {title}, {publisher}, {date}, {URL}. Access: free, no login, read on YYYY-MM-DD. Licence: {as stated, or not stated} {licence URL, for Creative Commons}. Copyright notice: {as shown, or none shown}; used as: {cited, quoted | cited, not quoted}.
 
 Quoted words belong to their authors and stay under the licence named for their source; this repository's LICENSE does not cover them.
 
