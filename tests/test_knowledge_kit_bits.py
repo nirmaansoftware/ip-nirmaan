@@ -69,11 +69,13 @@ def page(svg: str, table: str, start: str) -> str:
             '<p data-kit-readout aria-live="polite">Press a bit to flip it.</p>\n</div>\n</div>\n')
 
 
-def fixture(value: int = 5, width: int = 4, signed: bool = False) -> str:
+def fixture(value: int = 5, width: int = 4, signed: bool = False, readings: tuple[str, ...] = ()) -> str:
     """The register for ``width`` bits starting at ``value``, every part drawn by knowledge_draw.py."""
+    flag = ["--readings", ",".join(readings)] if readings else []
     svg = _draw(["bits", "--value", str(value), "--width", str(width), *(["--signed"] if signed else []),
-                 "--id", f"b{width}", "--label", f"{width} bits holding {value}"])
-    table = _draw(["bit-states", "--width", str(width), "--id", f"b{width}", "--label", f"Every pattern of {width} bits"])
+                 "--id", f"b{width}", "--label", f"{width} bits holding {value}", *flag])
+    table = _draw(["bit-states", "--width", str(width), "--id", f"b{width}", "--label", f"Every pattern of {width} bits",
+                   *flag])
     return page(svg, table, kd.to_bits(value, width))
 
 
@@ -266,7 +268,8 @@ def _gray(n: int) -> list[int]:
     return [(a ^ b).bit_length() - 1 for a, b in zip(codes, codes[1:] + codes[:1])]
 
 
-def _check_walk(snaps: list[kit.Node], start: str, flips: list[int]) -> None:
+def _check_walk(snaps: list[kit.Node], start: str, flips: list[int],
+                readings: tuple[str, ...] = ("unsigned", "signed", "hex")) -> None:
     n = len(start)
     state = list(start)
     for step, snap in enumerate(snaps):
@@ -280,8 +283,8 @@ def _check_walk(snaps: list[kit.Node], start: str, flips: list[int]) -> None:
         current = root.find(lambda node: node.has("aria-current"))
         assert len(current) == 1 and "is-on" in current[0].classes(), step
         assert [c.words() for c in current[0].children if c.tag == "th"] == [key]
-        unsigned, signed, hexa = reference(tuple(int(b) for b in key))
-        reading = f"unsigned {unsigned}, signed {signed}, hex {hexa}"
+        read = dict(zip(("unsigned", "signed", "hex"), reference(tuple(int(b) for b in key))))
+        reading = ", ".join(f"{name} {read[name]}" for name in readings)
         slots = sorted(root.find(lambda node: node.has("data-kit-v")), key=lambda s: int(s.attrs["data-kit-v"]))
         assert "".join(s.words() for s in slots) == key
         assert root.find(lambda node: node.has("data-kit-read"))[0].words() == reading
@@ -306,3 +309,12 @@ def test_the_script_flips_each_bit_of_an_eight_bit_register(tmp_path: Path) -> N
     presses = [("[data-kit-bit]", 7 - bit) for bit in flips]
     snaps = kit_dom.run(fixture(-56, 8, True), SCRIPTS, presses, tmp_path)
     _check_walk(snaps, "11001000", flips)
+
+
+@pytest.mark.skipif(kit_dom.NODE is None, reason="node is not installed")
+def test_a_register_drawn_unsigned_and_hex_says_only_those(tmp_path: Path) -> None:
+    # A lesson before two's complement (dl-01) draws --readings unsigned,hex; bits.js needs no change.
+    flips = _gray(4)
+    presses = [("[data-kit-bit]", 3 - bit) for bit in flips]
+    snaps = kit_dom.run(fixture(5, 4, readings=("unsigned", "hex")), SCRIPTS, presses, tmp_path)
+    _check_walk(snaps, "0101", flips, ("unsigned", "hex"))
