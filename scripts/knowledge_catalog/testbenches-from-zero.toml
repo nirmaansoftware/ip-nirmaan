@@ -1,0 +1,13 @@
+title = "Testbenches from zero"
+level = "S"
+start_with = "checking-a-chip"
+
+lessons = [
+  {id = "tb-01", title = "What a simulator does: time, events and delta cycles"},
+  {id = "tb-02", title = "Your first testbench"},
+  {id = "tb-03", title = "Self-checking tests and reference models"},
+  {id = "tb-04", title = "Driving at the right time: races and clocking blocks"},
+  {id = "tb-05", title = "The verification plan"},
+  {id = "tb-06", title = "Reading waveforms"},
+  {id = "tb-07", title = "X and Z in simulation"},
+]
