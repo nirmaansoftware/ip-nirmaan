@@ -23,7 +23,7 @@ steps = [
 out = "shift-wave.svg"
 argv = ["wave", "--vcd", "shift.vcd", "--signals", "shift_tb.clk=CLK,shift_tb.in_r=IN,shift_tb.q0=Q0,shift_tb.q1=Q1,shift_tb.q2=Q2,shift_tb.q3=Q3",
         "--id", "srw", "--answer", "Q0", "--answer", "Q1", "--answer", "Q2", "--answer", "Q3",
-        "--label", "Waveform of the recorded run, 0 to 48 ns. CLK rises at 10, 20, 30 and 40 ns; IN is 1, 0, 1, 0 at those edges. Stages change 1 ns after an edge: Q0 is 1 from 11 to 21 and 31 to 41 ns, Q1 from 21 to 31 ns and from 41 ns, Q2 from 31 to 41 ns, Q3 from 41 ns."]
+        "--label", "Waveform of the recorded run, 0 to 48 ns. CLK rises at 10, 20, 30 and 40 ns; IN is 1, 0, 1, 0 at those edges. The stages Q0 to Q3 are in the table below."]
 
 [[picture]]
 out = "shift-wave.html"
