@@ -44,3 +44,15 @@ Legal and claims pass on the page and river.js: no IP Nirmaan in the body beyond
 | 34 | Samsung Electronics: South Korea; Galaxy phones, TVs and displays, memory chips. | Samsung Q2 2026 results, 30 Jul 2026 | MX (Galaxy), TV/Display, Memory Business sections | kept |
 | 35 | IPnest 2024 design IP share (lead from the spec). | SemiWiki summary of IPnest 2024 | Both SemiWiki URLs returned HTTP 403; the Design and Reuse copy has no per-company share | removed (no share on the chip IP table) |
 | 36 | Background in Go deeper (EDA flow steps, soft vs hard IP, RISC-V line, fabless/IDM, PDK, front-end equipment and materials list, back-end steps, OEM/EMS) | Textbook background and spec E9 truth lines; no numbers | n/a | kept (no figures) |
+
+## 2026-12-07: motion scoped and played once (W0-6a, extend)
+
+No claim changed. The river's dashes (`.flow`) no longer flow forever (a `stroke-dashoffset` animation set to `infinite`): under `html.motion` they fade in once (opacity, 1.2 seconds); otherwise they are drawn still. The reduced-motion rule for `.flow`, now dead, is removed. The shared explainer.css no longer gives buttons a colour transition (it was
+not under `html.motion` and animated colours, not transform or opacity); button colours now change at
+once. Council record 2026-12-07-knowledge-courses, C12.
+
+Browser check: 2026-12-07, Playwright (Chromium) against a local static server on the worktree's
+`site/`: 390 px and 1280 px, light and dark. Reduced motion: no `motion` class, no animation on load,
+and pressing a button starts only the site-wide 0.01 ms resets (nothing visibly moves). Motion on: each
+animation runs one iteration and nothing is running a second after it. No console errors, no failed or
+off-site requests, no sideways scroll.
