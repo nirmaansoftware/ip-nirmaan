@@ -15,7 +15,8 @@ A folder holds:
 - the kept outputs (for example a VCD file, with its `$date` emptied) and the
   pictures drawn from them by `scripts/knowledge_draw.py`.
 
-`_example/` is a worked example: a half adder with a self-checking testbench.
+`_example/` is a worked example: a half adder with a self-checking testbench,
+and a state machine drawn from data (`detector.toml`).
 The leading underscore keeps it out of the lesson namespace.
 
 ## run.toml
@@ -117,14 +118,45 @@ register (`data-kit="bits"`, `site/README.md`). It costs about 1 KB at 4 bits,
 slots carry `data-kit-v` (0 is the top bit) and its reading line
 `data-kit-read`, the hooks the register writes the stored row into.
 
+## State machines
+
+A state diagram needs no simulator either. Write the machine as a small TOML
+file and list it as a `[[picture]]` (`_example/detector.toml` is a Moore
+machine that finds 1, 0, 1):
+
+```toml
+kind = "moore"                  # or "mealy"
+inputs = ["x"]                  # at most 6
+outputs = ["y"]
+reset = "A"
+sequence = ["1", "0", "1"]      # the input bits of each clock, in input order
+states = [{ name = "A", out = "0" }, ...]          # Moore: out on each state
+transitions = [{ from = "A", to = "B", on = "1" }, ...]
+# Mealy: no out on states; each transition has out. "on" is a pattern of
+# 0, 1 and - (any), or a list of them; one transition per pair of states.
+```
+
+```
+python3 scripts/knowledge_draw.py fsm --spec detector.toml --id det --label "..."
+python3 scripts/knowledge_draw.py fsm --spec detector.toml --id det --label "..." --format html
+```
+
+The data is checked for every state and every input value: exactly one
+transition must match, or the command fails. The SVG puts up to 8 states on a
+circle with straight arrows (curved when two states point at each other); the
+table has one row per clock of the sequence, with the state during the clock,
+the input, the output (a Moore output from the state, a Mealy output from the
+transition) and the state after the clock edge. The kit's `data-kit="fsm"`
+player (`site/README.md`, "Knowledge kit") steps through those rows.
+
 ## Classes the drawings use
 
 The drawings carry no colours. The kit's stylesheets colour them with the
 site's custom properties (in a player, lines and text in the text colour,
 shapes unfilled; `kd-wave` in `site/knowledge/kit/v1/wave.css`).
-Classes: `kd` on every drawing, then `kd-tt`, `kd-gate`, `kd-bits` or
-`kd-wave`; truth tables `kd-tt-row` (with `data-in`, `data-out`), `kd-tt-bg`,
-`kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; gates `kd-gate-body`,
+Classes: `kd` on every drawing, then `kd-tt`, `kd-gate`, `kd-bits`,
+`kd-wave` or `kd-fsm`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
+`kd-tt-bg`, `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; gates `kd-gate-body`,
 `kd-gate-back` (the extra curve of xor and xnor), `kd-bubble`, `kd-wire`,
 `kd-name`, `kd-v`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
 `kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`; waveforms `kd-cycle` (with
@@ -132,7 +164,11 @@ Classes: `kd` on every drawing, then `kd-tt`, `kd-gate`, `kd-bits` or
 `data-values`), `kd-slot`, `kd-sig`, `kd-clk`, `kd-sig-bit`, `kd-sig-bus`,
 `kd-name`, `kd-line`, `kd-edge`, `kd-x`, `kd-z`, `kd-bus`, `kd-val`,
 `kd-tick`, `kd-time`, `kd-cursor` (drawn at x = 0, hidden until the wave kit
-moves it); tables `kd-table`, with `tr[data-cycle]` rows.
+moves it); state machines `kd-state` (with `data-state`), `kd-node`,
+`kd-sname`, `kd-sout`, `kd-arc` (with `data-t`, `data-from`, `data-to`),
+`kd-edge`, `kd-head`, `kd-cond`, `kd-init`, and table rows `tr[data-step]`
+(with `data-clock`, `data-state`, `data-in`, `data-out`, `data-t`,
+`data-next`); tables `kd-table`, with `tr[data-cycle]` rows.
 
 A waveform becomes a cursor with the kit's `data-kit="wave"` (`site/README.md`,
 "Knowledge kit"): put the drawn SVG and its `--format html` table inside one

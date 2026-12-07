@@ -1,5 +1,5 @@
-"""Knowledge drawings: truth tables, bit rows and waveforms, drawn at build time
-(council/records/2026-12-07-knowledge-courses.md, C10).
+"""Knowledge drawings: truth tables, gates, bit rows, waveforms and state machines, drawn at build
+time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
 
     python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \\
         --expect sum=0110 --id ha-tt --label "Truth table of a half adder"
@@ -7,6 +7,7 @@
     python3 scripts/knowledge_draw.py bits --value -56 --width 8 --signed --id b8 --label "..."
     python3 scripts/knowledge_draw.py bit-states --width 4 --id b4 --label "..."
     python3 scripts/knowledge_draw.py wave --vcd run.vcd --signals clk,d,q=Q --clock clk --id w1 --label "..."
+    python3 scripts/knowledge_draw.py fsm --spec machine.toml --id m1 --label "..."
     python3 scripts/knowledge_draw.py folder knowledge-src/<slug> [--check]
 
 Every command writes SVG (``--format svg``, the default) or the same data as a plain HTML table
@@ -24,7 +25,9 @@ Rules the output keeps, so lessons and the kit can rely on them:
   a truth table's HTML rows carry ``data-in``, ``data-out`` and ``data-say``, and a gate symbol's
   value slots carry ``data-kit-in`` and ``data-kit-out``, so the gates player only looks rows up;
   a bit row's value slots carry ``data-kit-v`` and its reading ``data-kit-read``, and ``bit-states``
-  stores every pattern, so the kit's bit register only looks rows up.
+  stores every pattern, so the kit's bit register only looks rows up. A state machine's table has
+  one ``tr[data-step]`` per clock with the state, input, output, taken transition and next state,
+  all worked out here; a page script only shows the next stored row.
 
 Standard library only. Nothing here imports the product packages.
 """
@@ -33,6 +36,7 @@ from __future__ import annotations
 import argparse
 import ast
 import html
+import math
 import re
 import sys
 from pathlib import Path
@@ -601,6 +605,194 @@ def wave_html(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, cloc
             f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
 
 
+# --- state machines ---------------------------------------------------------------------------------
+
+MAX_STATES = 8
+PATTERN = re.compile(r"[01-]+\Z")
+
+
+class Fsm:
+    """A checked state machine: every state has exactly one way out for every input value."""
+
+    def __init__(self, kind: str, inputs: list[str], outputs: list[str], reset: str, sequence: list[str],
+                 states: list[tuple[str, str]], transitions: list[tuple[str, str, list[str], str]]):
+        self.kind, self.inputs, self.outputs, self.reset = kind, inputs, outputs, reset
+        self.sequence, self.states, self.transitions = sequence, states, transitions
+        self.moore_out = dict(states)
+
+    def take(self, state: str, bits: str) -> int:
+        """The index of the one transition out of ``state`` whose pattern matches ``bits``."""
+        hits = [j for j, (src, _, pats, _) in enumerate(self.transitions)
+                if src == state and any(all(p in ("-", b) for p, b in zip(pat, bits)) for pat in pats)]
+        if len(hits) != 1:
+            raise ValueError(f"state {state} on input {bits} has {len(hits)} transitions; it needs exactly one")
+        return hits[0]
+
+
+def _bitstr(value: object, width: int, what: str) -> str:
+    text = str(value)
+    if len(text) != width or set(text) - {"0", "1"}:
+        raise ValueError(f"{what} needs {width} bits of 0 and 1, got {text!r}")
+    return text
+
+
+def load_fsm(spec: Mapping) -> Fsm:
+    """Check a machine given as data (see knowledge-src/README.md) and return it.
+
+    The check is exhaustive: every state, for every input value, has exactly one transition.
+    """
+    kind = spec.get("kind")
+    if kind not in ("moore", "mealy"):
+        raise ValueError("kind is 'moore' or 'mealy'")
+    inputs, outputs = list(spec.get("inputs", [])), list(spec.get("outputs", []))
+    if not 1 <= len(inputs) <= MAX_INPUTS or not outputs:
+        raise ValueError(f"give 1 to {MAX_INPUTS} inputs and at least one output")
+    names = [s.get("name", "") for s in spec.get("states", [])]
+    for name in [*inputs, *outputs, *names]:
+        if not NAME.match(name):
+            raise ValueError(f"not a plain name: {name!r}")
+    if not 1 <= len(names) <= MAX_STATES or len(set(names)) != len(names):
+        raise ValueError(f"give 1 to {MAX_STATES} distinct states")
+    if len(set(inputs + outputs)) != len(inputs) + len(outputs):
+        raise ValueError("input and output names must differ")
+    moore = kind == "moore"
+    states = []
+    for s in spec["states"]:
+        if moore != ("out" in s):
+            raise ValueError(f"state {s['name']}: a Moore state has out, a Mealy state has none")
+        states.append((s["name"], _bitstr(s["out"], len(outputs), f"state {s['name']} out") if moore else ""))
+    transitions, seen = [], set()
+    for t in spec.get("transitions", []):
+        src, dst = t.get("from"), t.get("to")
+        if src not in names or dst not in names:
+            raise ValueError(f"transition {src}->{dst} names an unknown state")
+        if (src, dst) in seen:
+            raise ValueError(f"one transition per pair: put every pattern of {src}->{dst} in its 'on' list")
+        seen.add((src, dst))
+        pats = [t["on"]] if isinstance(t.get("on"), str) else list(t.get("on", []))
+        if not pats or any(len(p) != len(inputs) or not PATTERN.match(p) for p in pats):
+            raise ValueError(f"transition {src}->{dst}: each 'on' pattern has {len(inputs)} of 0, 1 or -")
+        if moore != ("out" not in t):
+            raise ValueError(f"transition {src}->{dst}: a Mealy transition has out, a Moore one has none")
+        out = "" if moore else _bitstr(t["out"], len(outputs), f"transition {src}->{dst} out")
+        transitions.append((src, dst, pats, out))
+    reset = spec.get("reset")
+    if reset not in names:
+        raise ValueError("reset names one of the states")
+    sequence = [_bitstr(v, len(inputs), "each sequence entry") for v in spec.get("sequence", [])]
+    if not sequence:
+        raise ValueError("give an input sequence, one entry per clock")
+    fsm = Fsm(kind, inputs, outputs, reset, sequence, states, transitions)
+    for name in names:
+        for index in range(2 ** len(inputs)):
+            fsm.take(name, format(index, f"0{len(inputs)}b"))
+    return fsm
+
+
+def _assign(names: Sequence[str], bits: str) -> str:
+    return ", ".join(f"{n}={b}" for n, b in zip(names, bits))
+
+
+def fsm_steps(fsm: Fsm) -> list[dict[str, object]]:
+    """One record per clock of the sequence: the state during the clock, its input and output, the
+    transition taken at the clock edge and the state after it. A Moore output comes from the state, a
+    Mealy output from the transition (the state and the input together)."""
+    state, steps = fsm.reset, []
+    for clock, bits in enumerate(fsm.sequence, start=1):
+        j = fsm.take(state, bits)
+        src, dst, _, mealy = fsm.transitions[j]
+        out = fsm.moore_out[state] if fsm.kind == "moore" else mealy
+        steps.append({"clock": clock, "state": state, "in": bits, "t": j, "out": out, "next": dst})
+        state = dst
+    return steps
+
+
+def _unit(dx: float, dy: float) -> tuple[float, float]:
+    length = (dx * dx + dy * dy) ** 0.5 or 1.0
+    return dx / length, dy / length
+
+
+def _head(tip: tuple[float, float], ux: float, uy: float) -> str:
+    """An arrowhead with its tip at ``tip`` pointing along (ux, uy)."""
+    bx, by = tip[0] - ux * 10, tip[1] - uy * 10
+    pts = [tip, (bx - uy * 5, by + ux * 5), (bx + uy * 5, by - ux * 5)]
+    return '<polygon class="kd-head" points="' + " ".join(f"{_num(x)},{_num(y)}" for x, y in pts) + '"/>'
+
+
+def fsm_svg(fsm: Fsm, ident: str, label: str) -> str:
+    r, margin = 28, 92
+    n = len(fsm.states)
+    radius = 0 if n == 1 else max(90.0, (r + 40) / math.sin(math.pi / n))
+    size = math.ceil(2 * (radius + margin))
+    cx = cy = size / 2
+    angle = {name: math.pi + 2 * math.pi * i / n for i, (name, _) in enumerate(fsm.states)}
+    pos = {name: (cx + radius * math.cos(a), cy + radius * math.sin(a)) for name, a in angle.items()}
+    pairs = {(src, dst) for src, dst, _, _ in fsm.transitions}
+    parts = [_svg_open("fsm", ident, label, size, size)]
+    for j, (src, dst, pats, out) in enumerate(fsm.transitions):
+        text = ",".join(pats) + (f"/{out}" if fsm.kind == "mealy" else "")
+        (px, py), (qx, qy) = pos[src], pos[dst]
+        if src == dst:
+            ux, uy = _unit(px - cx, py - cy) if n > 1 else (0.0, -1.0)
+            a = math.atan2(uy, ux)
+            s = (px + r * math.cos(a - 0.5), py + r * math.sin(a - 0.5))
+            e = (px + r * math.cos(a + 0.5), py + r * math.sin(a + 0.5))
+            c1 = (px + 2.9 * r * math.cos(a - 0.6), py + 2.9 * r * math.sin(a - 0.6))
+            c2 = (px + 2.9 * r * math.cos(a + 0.6), py + 2.9 * r * math.sin(a + 0.6))
+            d = (f"M{_num(s[0])} {_num(s[1])}C{_num(c1[0])} {_num(c1[1])} {_num(c2[0])} {_num(c2[1])} "
+                 f"{_num(e[0])} {_num(e[1])}")
+            hx, hy = _unit(e[0] - c2[0], e[1] - c2[1])
+            lx, ly = px + ux * (2.4 * r + 12), py + uy * (2.4 * r + 12) + 5
+        else:
+            dx, dy = _unit(qx - px, qy - py)
+            nx, ny = dy, -dx  # to the left of travel
+            bend = 26 if (dst, src) in pairs else 0
+            mx, my = (px + qx) / 2 + nx * bend * 2, (py + qy) / 2 + ny * bend * 2
+            sx, sy = _unit(mx - px, my - py)
+            ex, ey = _unit(mx - qx, my - qy)
+            s, e = (px + sx * r, py + sy * r), (qx + ex * r, qy + ey * r)
+            # The condition sits on its own arrow (the text's halo masks the line): at the middle of a
+            # curve, a third of the way along a straight arrow, so arrows crossing at the centre
+            # keep their labels apart.
+            if bend:
+                d = f"M{_num(s[0])} {_num(s[1])}Q{_num(mx)} {_num(my)} {_num(e[0])} {_num(e[1])}"
+                lx, ly = (s[0] + e[0]) / 4 + mx / 2, (s[1] + e[1]) / 4 + my / 2 + 5
+            else:
+                d = f"M{_num(s[0])} {_num(s[1])}L{_num(e[0])} {_num(e[1])}"
+                lx, ly = s[0] + (e[0] - s[0]) * 0.3, s[1] + (e[1] - s[1]) * 0.3 + 5
+            hx, hy = -ex, -ey
+        parts.append(f'<g class="kd-arc" id="{ident}-t{j}" data-t="{j}" data-from="{src}" data-to="{dst}">'
+                     f'<path class="kd-edge" d="{d}"/>{_head(e, hx, hy)}{_text(lx, ly, "kd-cond", text)}</g>')
+    rx, ry = pos[fsm.reset]
+    ra = angle[fsm.reset] - 1.2 if n > 1 else math.pi
+    tip = (rx + r * math.cos(ra), ry + r * math.sin(ra))
+    tail = (rx + (r + 30) * math.cos(ra), ry + (r + 30) * math.sin(ra))
+    parts.append(f'<g class="kd-init"><path class="kd-edge" d="M{_num(tail[0])} {_num(tail[1])}'
+                 f'L{_num(tip[0])} {_num(tip[1])}"/>{_head(tip, -math.cos(ra), -math.sin(ra))}</g>')
+    for name, out in fsm.states:
+        x, y = pos[name]
+        body = (_text(x, y - 2, "kd-sname", name) + _text(x, y + 16, "kd-sout", out) if out
+                else _text(x, y + 5, "kd-sname", name))
+        parts.append(f'<g class="kd-state" id="{ident}-s-{name}" data-state="{name}">'
+                     f'<circle class="kd-node" cx="{_num(x)}" cy="{_num(y)}" r="{r}"/>{body}</g>')
+    parts.append("</svg>")
+    return "".join(parts) + "\n"
+
+
+def fsm_html(fsm: Fsm, ident: str, label: str) -> str:
+    head = '<th scope="col">Clock</th><th scope="col">State</th>' + "".join(
+        f'<th scope="col">{n}</th>' for n in [*fsm.inputs, *fsm.outputs]) + '<th scope="col">Next state</th>'
+    body = ""
+    for k, s in enumerate(fsm_steps(fsm)):
+        cells = "".join(f"<td>{b}</td>" for b in str(s["in"]) + str(s["out"]))
+        body += (f'<tr data-step="{k}" data-clock="{s["clock"]}" data-state="{s["state"]}" data-t="{s["t"]}" '
+                 f'data-in="{_assign(fsm.inputs, str(s["in"]))}" data-out="{_assign(fsm.outputs, str(s["out"]))}" '
+                 f'data-next="{s["next"]}"><th scope="row">{s["clock"]}</th><td>{s["state"]}</td>{cells}'
+                 f'<td>{s["next"]}</td></tr>')
+    return (f'<table class="kd-table kd-fsm-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
+            f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
+
+
 # --- command line -----------------------------------------------------------------------------------
 
 def _pairs(items: Sequence[str], what: str) -> dict[str, str]:
@@ -656,6 +848,10 @@ def parser() -> argparse.ArgumentParser:
     wave.add_argument("--to", dest="stop", type=int, help="last time drawn (VCD units)")
     wave.add_argument("--radix", choices=("hex", "dec", "bin"), default="hex")
     common(wave)
+    fsm = sub.add_parser("fsm", help="a state machine diagram and its run over an input sequence")
+    fsm.add_argument("--spec", required=True, help="TOML file: kind, inputs, outputs, states, transitions, "
+                     "reset, sequence (knowledge-src/README.md)")
+    common(fsm)
     folder = sub.add_parser("folder", help="regenerate every [[picture]] in FOLDER/run.toml")
     folder.add_argument("folder")
     folder.add_argument("--check", action="store_true", help="write nothing; exit 1 if a picture differs")
@@ -681,6 +877,12 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
     if args.command == "bits":
         draw = bits_svg if args.format == "svg" else bits_html
         return draw(args.value, args.width, args.signed, args.id, args.label)
+    if args.command == "fsm":
+        import tomllib
+
+        machine = load_fsm(tomllib.loads((base / args.spec).read_text(encoding="utf-8")))
+        draw = fsm_svg if args.format == "svg" else fsm_html
+        return draw(machine, args.id, args.label)
     vcd = parse_vcd((base / args.vcd).read_text(encoding="utf-8"))
     names = [s.strip() for s in args.signals.split(",") if s.strip()]
     draw = wave_svg if args.format == "svg" else wave_html

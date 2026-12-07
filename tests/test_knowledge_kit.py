@@ -40,7 +40,7 @@ CURRENT = KIT / VERSION
 # of its own keeps them in <name>.css, so a page loads only the styles of the components it uses.
 CEILINGS = {"core.js": 3_000, "stepper.js": 3_000, "quiz.js": 3_000, "kit.css": 3_000,
             "gates.js": 3_000, "gates.css": 3_000, "bits.js": 3_000, "bits.css": 3_000,
-            "wave.js": 3_000, "wave.css": 3_000}
+            "wave.js": 3_000, "wave.css": 3_000, "fsm.js": 3_000}
 KIT_TOTAL = 30_000
 PAGE_KIT = 12_000
 KIT_JS = sorted(n for n in CEILINGS if n.endswith(".js"))
