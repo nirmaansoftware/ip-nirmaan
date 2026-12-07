@@ -186,7 +186,7 @@ def test_lesson_pr_path_guard() -> None:
     assert [p.split(":")[0] for p in NAV.lesson_pr_problems(shared, CAT)] == shared[4:]
     assert NAV.lesson_pr_problems(["site/knowledge/digital-logic/index.html"], CAT)  # a course page
     assert NAV.lesson_pr_problems(["site/knowledge/no-such-lesson/index.html"], CAT)
-    three = two + ["docs/knowledge-factcheck/simplifying-with-k-maps.md"]
+    three = two + ["docs/knowledge-factcheck/k-maps.md"]
     assert any("most is two" in p for p in NAV.lesson_pr_problems(three, CAT))
     mixed = ok + ["site/knowledge/latches/index.html"]
     assert any("more than one course" in p for p in NAV.lesson_pr_problems(mixed, CAT))
