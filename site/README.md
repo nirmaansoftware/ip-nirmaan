@@ -19,7 +19,7 @@ Three files, self-hosted fonts and icons; no build step, no dependencies, no tra
 | `knowledge/<hub>/index.html` | One page per topic tab (Making chips, Chip IP, ...): the same shell and tab bar, one `product-card` per explainer. |
 | `knowledge/<course>/index.html` | One page per published course, written whole by `scripts/knowledge_nav.py`: outcomes and every lesson with its time and level. |
 | `knowledge/<slug>/` | One illustrated explainer each: `index.html` plus its script, on the same shell as the overview (nirmaan.online's nav, menu and footer, copied in by `scripts/knowledge_nav.py`) and the site's fonts and colours. Each page keeps its pictures' own inline `<style>`. |
-| `knowledge/explainer.css` | What sits inside an explainer's `<main>`, in the site's `pages` layer: the pictures' colour names mapped onto nirmaan.css tokens, the content base (headings, hero, panels, buttons, asides, quiz), the Go deeper, Who makes it and sources components, and the jump list and pager band. IP-only; never a copy of a nirmaan.css component. |
+| `knowledge/explainer.css` | What sits inside an explainer's `<main>`, in the site's `pages` layer: the pictures' colour names mapped onto nirmaan.css tokens, the content base (headings, hero, panels, buttons, asides, quiz), the Go deeper, Who makes it and sources components, the jump list and pager band, and the parts of a lesson built from the template. IP-only; never a copy of a nirmaan.css component. |
 
 ## Knowledge section
 
@@ -40,6 +40,23 @@ navigation, the cards, the course pages and `sitemap.xml` from it (`--check` fai
 A lesson pull request adds only `knowledge/<slug>/`, `docs/knowledge-factcheck/<slug>.md` and
 `knowledge-src/<slug>/` (`knowledge_nav.py guard` checks the paths); until its course is published the
 page is an unlinked, `noindex` draft. One pull request publishes a course by setting its lessons `live`.
+
+A new lesson starts from the template: `python3 scripts/knowledge_nav.py new <course> <slug>` (a `planned`
+lesson of that course) writes `knowledge/<slug>/index.html` from `scripts/knowledge_templates/lesson.html`,
+its fact-check file and its `knowledge-src/<slug>/README.md`, then runs the generator, which also writes
+the lesson's kit tags (from the catalog's `kit`), its "Before this" line and its "Words in this lesson"
+list. Every `{{fill: ...}}` and `<!-- example: ... -->` is replaced or deleted before the lesson merges;
+`tests/test_knowledge_lesson_anatomy.py` checks the council's lesson order (C8) and the budgets (C9): 45,000
+bytes of the page's own HTML and script, which is everything in its folder but the site shell the generator
+copies into every page alike (header, menu, tabs, footer; `knowledge_nav.own_bytes`). It also checks that
+every drawing `knowledge-src/<slug>/run.toml` lists is in the page byte for byte. A lesson may carry one
+small inline `<style>` for layout only, in the template's slot: no animation, transition or `@keyframes`
+and no colour but the site's tokens (the test checks both); it counts in the 45,000 bytes. The fact-check
+file's "Check pass" stays "pending" until an agent that did not build the lesson does it.
+
+Before the lesson's commit: `git add` its files first, then run `python3 scripts/check_dashes.py` (it reads
+tracked files only, so it does not see a new file before `git add`), `python3 scripts/knowledge_nav.py
+--check` and the knowledge tests.
 
 Facts on these pages follow the knowledge evidence rules: every number has a
 free source read on the date shown in the page's "Sources and dates" list;
@@ -89,13 +106,63 @@ complete. No fetch, no storage, no randomness, no timers that repeat
 | File | What it does | Ceiling (bytes) |
 |---|---|---|
 | `v1/core.js` | `NKit`: motion gate, aria-live readout, arrow keys, play once in view with Replay (`data-kit="play"`), Go deeper opened for printing | 3,000 |
-| `v1/stepper.js` | `data-kit="stepper"`: Back, Next, arrow keys, Home, End or a tap walk the items of `[data-kit-steps]`; `[data-kit-at=k]` parts get `is-on`, the readout copies item k | 3,000 |
+| `v1/stepper.js` | `data-kit="stepper"`: Back, Next, arrow keys, Home, End or a tap walk the items of `[data-kit-steps]`; `[data-kit-at=k]` parts get `is-on`, the readout copies item k; with `data-kit-predict`, `[data-kit-answer]` parts wait for the first step | 3,000 |
 | `v1/quiz.js` | `data-kit="quiz"`: Check yourself, one `fieldset` per question; Check shows the page's own words for the chosen option; unlimited retries, nothing kept | 3,000 |
-| `v1/kit.css` | Styles for the above; motion under `.motion`, transform and opacity only | 3,000 |
+| `v1/gates.js` | `data-kit="gates"`: gates and truth table player; native toggle buttons `[data-kit-input]` (`aria-pressed`) pick the stored row `tr[data-in]` of a table drawn by `knowledge_draw.py`, which gets `is-on` and `aria-current`; the picture's `[data-kit-in]` and `[data-kit-out]` slots show its bits, the readout its `data-say`; nothing evaluated | 3,000 |
+| `v1/kit.css` | Styles for the above, and base styles for drawings (`.kd`) and their tables (`.kd-table`); motion under `.motion`, transform and opacity only | 3,000 |
+| `v1/gates.css` | Styles for `gates.js`: the drawing in the text colour, the row in use marked; a page using the gates player links it | 3,000 |
 
 The kit's JS and CSS together stay within 30,000 bytes, and one page loads at
-most 12,000 of them. These ceilings are new rules this pull request proposes; no
-council record sets them yet.
+most 12,000 of them (council record 2026-12-07, C9). The served files carry no
+comments, because every learner downloads them; how they work is written here.
+
+How the kit works:
+
+- `NKit.say` writes into an `aria-live` readout. It empties the readout first,
+  so a repeated sentence is announced again, and a newer or empty call cancels
+  a write still waiting.
+- `NKit.keys` maps the arrow keys, Home and End inside an element to a step
+  back, a step forward or a jump to either end.
+- `NKit.once` runs a function the first time an element comes into view, and
+  only with `html.motion` on; `NKit.play` restarts a picture's animation (rules
+  under `.motion ... .is-playing`). `data-kit="play"` plays once in view, and a
+  `[data-kit-replay]` button inside plays it again.
+- `NKit.wire` calls a component once for each element that names it, after the
+  page has parsed. Before printing, every Go deeper is opened, then put back.
+- The stepper's steps are the items of the list marked `data-kit-steps`. Every
+  `[data-kit-at="k"]` gets `is-on` at step k and `is-past` before it, the
+  stepper gets `data-kit-step="k"`, and the readout copies item k after the
+  optional `data-kit-count` line ("Stop {k} of {n}."). Before the first press
+  nothing is chosen and the picture is whole. When a button turns off at either
+  end, focus moves to the other button.
+- Predict mode, for the lesson's "predict, then press Next" moment (council
+  record 2026-12-07, C8): add `data-kit-predict` to the stepper and
+  `data-kit-answer` to each part that gives the answer away. Answers inside the
+  stepper take the bare attribute; an answer elsewhere on the page names the
+  stepper's `id` (`data-kit-answer="<id>"`). The stepper's own script adds the
+  class `kit-hidden` (`visibility: hidden`, so nothing moves) to every answer
+  when it is wired and removes it at the first step, whatever made it (Next, a
+  tapped part, a key). The HTML never hides an answer: no `hidden` attribute,
+  no hiding style and no `kit-hidden` class, so with scripts off, before the
+  script runs, or if it fails, the picture is complete; printing shows the
+  answers too. An answer may be the steps list or part of a drawing, never Next,
+  Back or the readout. Mark only the part that answers the question; hidden
+  answers keep their space. The readout's first words pose the question. Tests:
+  `stepper_problems` and `predict_problems` in `tests/test_knowledge_kit.py`.
+- Drawings from `scripts/knowledge_draw.py` carry classes and no colours.
+  `kit.css` gives every `svg.kd` lines and text in the text colour with no fill
+  (both themes), a light fill for unknown (X) values, filled arrowheads and
+  dots, no outline on row and step backgrounds, and gives `table.kd-table`
+  rules, padding and a mono face on the site's tokens. These rules sit inside
+  `:where()`, at zero specificity, so a component's CSS (`gates.css`,
+  `fsm.css`) or a lesson's own style always wins where it sets the same
+  property, whatever the order of the links. Sizing stays with the lesson: an
+  SVG with only a `viewBox` fills its container's width.
+- In a quiz, each `fieldset` is one question: the learner picks a radio, then
+  presses Check, and the feedback copies the explanation the page wrote for
+  that option (`[data-kit-for="<value>"]` inside the question's
+  `details.kit-reveal`, the scripts-off fallback, which `kit.css` hides once
+  the quiz is wired). Retries are unlimited; nothing is counted or kept.
 
 ## Rules (enforced by `tests/test_landing_site.py`)
 

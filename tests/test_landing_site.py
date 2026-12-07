@@ -577,12 +577,11 @@ def test_explainers_carry_topic_tabs_and_jump_list() -> None:
 
 
 def test_knowledge_pages_stay_within_the_weight_budget() -> None:
-    # A page's own HTML and script; the site's shell that knowledge_nav.py copies in (header, menu,
-    # tabs and footer, about 10 KB, the same on every page) is not counted.
-    shell = re.compile(r"<!-- knav:(top|foot) -->.*?<!-- /knav:\1 -->", re.S)
+    # A page's own HTML and script (knowledge_nav.own_bytes, the measure the lesson anatomy test uses too):
+    # the site's shell that knowledge_nav.py copies in (header, menu, tabs and footer, about 10 KB, the same
+    # on every page) is not counted.
     for folder in sorted(p.parent for p in KNOWLEDGE.glob("*/index.html")):
-        weight = sum(len(shell.sub("", f.read_text(encoding="utf-8")).encode()) if f.suffix == ".html"
-                     else f.stat().st_size for f in folder.iterdir() if f.suffix in {".html", ".js"})
+        weight = NAV.own_bytes(folder)
         assert weight <= 45_000, (folder.name, weight)
 
 
