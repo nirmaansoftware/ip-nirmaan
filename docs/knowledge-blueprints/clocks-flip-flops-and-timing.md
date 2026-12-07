@@ -5,7 +5,9 @@ students. Planned lessons: 9. Release: R2 (council record 2026-12-07, C7).
 Owner seat for gate G3: design-architect.
 Written 2026-12-07 by the blueprint writer (agent), from the curriculum map in
 the council record and the positions of the course-developer, design-architect,
-student-voice and learning UX roles. Not yet read by the owner seat.
+student-voice and learning UX roles. Read by the owner seat for gate G3 on
+2026-12-07 (agent check) and accepted with required changes, which are applied
+here.
 
 The course teaches setup and hold as two checks with two different fixes
 (C7): a setup failure is fixed by a longer clock period or a shorter slow
@@ -32,7 +34,9 @@ For students: a first-year engineering student who has finished Digital logic
 or knows the same ground.
 
 Before this: Digital logic, at least "Bits, binary and hex" (dl-01), "Gates
-and truth tables" (dl-03) and "Adders: half, full and ripple carry" (dl-07).
+and truth tables" (dl-03), "Boolean algebra and De Morgan's laws" (dl-04),
+"Multiplexers, decoders and encoders" (dl-06) and "Adders: half, full and
+ripple carry" (dl-07).
 Delays are given as numbers here; why a gate takes time (a resistor charging a
 capacitor) belongs to Electricity for chips and CMOS circuits, which ship
 later, so no lesson depends on them.
@@ -47,17 +51,24 @@ cft-01 Why circuits need memory      <- dl-03
 cft-02 Latches                       <- cft-01
 cft-03 Flip-flops: the edge matters  <- cft-02
 cft-04 The clock                     <- cft-03
-cft-05 Delay and glitches            <- dl-03, cft-04
+cft-05 Delay and glitches            <- dl-03, dl-04, cft-04
 cft-06 Setup time and hold time      <- cft-03, cft-05
 cft-07 The critical path             <- dl-07, cft-06
-cft-08 Registers, counters, shift registers <- dl-01, cft-03
+cft-08 Registers, counters, shift registers <- dl-01, dl-06, dl-07, cft-03
 cft-09 State machines: Moore and Mealy      <- cft-03, cft-08
 ```
 
 The timing spine is cft-03, cft-04, cft-05, cft-06, cft-07. cft-08 and cft-09
-need only flip-flops (cft-03), so a learner who wants state machines first can
-take them right after cft-03; they sit last because cft-08's Go deeper and one
-check question use the hold check from cft-06.
+need only flip-flops (cft-03) and Digital logic, so a learner who wants state
+machines first can take them right after cft-03. They sit last in the route
+because one Check yourself question in cft-08 retrieves the hold check from
+cft-06 (the "two lessons back" question), and its Go deeper links to it.
+
+A warm-up retrieves from a direct or transitive prerequisite of its lesson. The
+"two lessons back" question in Check yourself follows the suggested route
+instead (C8), across the course boundary where needed, and is tied to that
+earlier lesson's objective: a documented exception to "each question tied to
+an objective of this lesson".
 
 ## Total time
 
@@ -70,8 +81,8 @@ computed "About N minutes".
 All delay numbers are a teaching model, not a real process, and the course
 page says so once above the questions.
 
-1. (cft-02, cft-03) A signal is high from 0 to 5 ns and low from 5 to 10 ns,
-   rising again at 10 ns. D goes from 0 to 1 at 2 ns and back to 0 at 4 ns. The
+1. (cft-02, cft-03) A signal rises at 0 ns, is high to 5 ns and low to
+   10 ns, and rises again at 10 ns. D goes from 0 to 1 at 2 ns and back to 0 at 4 ns. The
    signal drives the enable of a D latch and the clock of a rising-edge D
    flip-flop. What does each output do?
    Worked answer: the latch is open while the signal is high, so its Q follows
@@ -79,15 +90,19 @@ page says so once above the questions.
    10 ns, when D is 0 both times, so its Q stays 0.
 2. (cft-04) What is the period of a 400 MHz clock?
    Worked answer: T = 1 / f = 1 / (400 x 10^6) s = 2.5 ns.
-3. (cft-05) A combinational output glitches right after a clock edge and
-   settles 1 ns before the next edge. The capturing flip-flop's setup time is
+3. (cft-05) A combinational output glitches in the middle of the clock cycle
+   and settles 1 ns before the next edge. The capturing flip-flop's setup time is
    0.2 ns. Does the glitch cause a wrong value to be stored?
    Worked answer: no. The flip-flop samples near the next edge; the output has
    been steady for 1 ns, longer than the 0.2 ns setup time.
-4. (cft-06) Clock period 5 ns, clock-to-q 0.4 ns, longest logic delay 4.1 ns,
-   setup time 0.3 ns, no skew. What is the setup slack?
-   Worked answer: data arrives at 0.4 + 4.1 = 4.5 ns; it is required by
-   5 - 0.3 = 4.7 ns; slack = 4.7 - 4.5 = +0.2 ns. The check passes.
+4. (cft-06) Clock period 3 ns, longest clock-to-q 0.25 ns, longest logic
+   delay 2.4 ns, setup time 0.2 ns. The capturing flip-flop's clock arrives
+   0.1 ns before the launching flip-flop's (skew -0.1 ns). What is the setup
+   slack?
+   Worked answer: data arrives at 0.25 + 2.4 = 2.65 ns. The capturing edge
+   comes at 3 - 0.1 = 2.9 ns, so data is required by 2.9 - 0.2 = 2.7 ns;
+   slack = 2.7 - 2.65 = +0.05 ns. The check passes, just: an early capture
+   clock eats into the setup budget.
 5. (cft-06) A path has shortest clock-to-q 0.1 ns and shortest logic delay
    0.05 ns. The capturing flip-flop's hold time is 0.05 ns and its clock arrives
    0.2 ns after the launching flip-flop's clock. Does hold pass? Would halving
@@ -97,26 +112,30 @@ page says so once above the questions.
    -0.10 ns, a failure. The clock period appears nowhere in the hold check, so
    halving the frequency changes nothing. Add at least 0.10 ns of delay to this
    path (or reduce the skew).
-6. (cft-07) Three paths between flip-flops have logic delays of 2.0, 3.5 and
-   1.5 ns. Clock-to-q is 0.25 ns and setup 0.25 ns. What is the highest clock
+6. (cft-07) Three paths between flip-flops have logic delays of 1.6, 0.9 and
+   2.1 ns. Clock-to-q is 0.3 ns and setup 0.1 ns. What is the highest clock
    frequency?
-   Worked answer: the 3.5 ns path is critical: Tmin = 0.25 + 3.5 + 0.25 =
-   4.0 ns, so fmax = 1 / 4.0 ns = 250 MHz.
+   Worked answer: the 2.1 ns path is critical: Tmin = 0.3 + 2.1 + 0.1 =
+   2.5 ns, so fmax = 1 / 2.5 ns = 400 MHz.
 7. (cft-08) A 3-bit synchronous counter starts at 000. What does it hold after
    11 clock edges?
    Worked answer: it counts modulo 8; 11 = 8 + 3, so 011.
 8. (cft-08) A 4-bit shift register shifts left, taking the new bit into bit 0.
-   It starts at 0000 and receives 1, 1, 0, 1 on four edges. What does it hold?
-   Worked answer: 0001, 0011, 0110, 1101. It holds 1101.
-9. (cft-09) A Moore and a Mealy machine both detect two 1s in a row. How many
-   states does each need, and which output rises first for the input 0, 1, 1?
+   It starts at 1001 and receives 0, 1, 1, 0 on four edges. What does it hold?
+   Worked answer: 0010, 0101, 1011, 0110. It holds 0110: every bit it started
+   with has been shifted out of the top.
+9. (cft-09) Take the two detectors of cft-09, a Moore and a Mealy machine
+   that both detect two 1s in a row. How many states does each need, and which
+   output rises first for the input 0, 1, 1?
    Worked answer: Mealy needs 2 states (last input 1 or not), Moore needs 3
    (the "seen two 1s" state carries the output). The Mealy output rises during
    the cycle of the second 1; the Moore output rises one cycle later.
-10. (cft-06, cft-07) Which check uses the longest path and the next clock edge,
-    and which uses the shortest path and the same edge?
-    Worked answer: setup uses the longest path against the next edge; hold
-    uses the shortest path against the same edge.
+10. (cft-06, cft-07) A 2 ns clock has rising edges at 0, 2 and 4 ns. Data is
+    launched by the edge at 0 ns. Against which edge is its setup checked, and
+    against which edge its hold, and which path delay does each check use?
+    Worked answer: setup is checked against the next edge, at 2 ns, using the
+    longest path; hold is checked against the same edge, at 0 ns, using the
+    shortest path.
 
 ## Coverage check against the GATE syllabus (planning only, never on pages)
 
@@ -199,6 +218,9 @@ whether that meets "two independent sources" is an open question below.
 - **Central picture:** two NOR gates drawn crossed (`gates`), S and R buttons,
   Q and Q' readouts, every reachable state stored. Predict: "S goes to 1, then
   back to 0. Predict Q after S returns to 0" (Q stays 1).
+- **Drawn by:** needs drawer: circuit (the cross-coupled NOR gates);
+  `truth-table` for the state table. The lesson does not start until the
+  `circuit` drawer merges.
 - **Kit:** `gates`, `stepper`, `quiz`.
 - **Stops:**
   1. Combinational logic: same inputs, same output, every time.
@@ -243,6 +265,7 @@ whether that meets "two independent sources" is an open question below.
   with a cursor. Predict: "D falls at 7 ns while EN is high: predict Q at 8 ns"
   (0, it follows), then "D rises at 12 ns while EN is low: predict Q at 13 ns"
   (0, it holds).
+- **Drawn by:** `wave`.
 - **Kit:** `gates`, `wave`, `quiz`.
 - **Stops:**
   1. Adding an enable to the S-R latch.
@@ -263,7 +286,7 @@ whether that meets "two independent sources" is an open question below.
   2. (O1) EN is 0 and D changes. What does Q do? Answer: holds its value.
   3. (O2, misconception) Is a D latch edge-triggered? Answer: no; it is level-sensitive and follows D for as long as it is enabled.
   4. (O3) A 1 ns pulse on D while EN is high: what reaches Q? Answer: the same pulse.
-  5. (two lessons back in the route: dl-08) Which flag says that 0111 + 0001 gave a wrong signed answer in 4 bits? Answer: the overflow flag, V.
+  5. (two lessons back in the route: dl-08) Is 0111 + 0001 = 1000 right when read as signed 4-bit numbers? Answer: no; 7 + 1 = 8 does not fit in -8 to 7, and 1000 reads as -8: the sum overflowed.
 - **Terms:** enable, D latch, transparent, level-sensitive.
 - **Recorded run:** yes. A behavioural D latch driven by the stimulus above, and a second run with the 5 to 6 ns pulse, in Icarus Verilog at the version CI pins; VCD turned into the page's SVG by the W0-5 script; sources in `knowledge-src/latches/`.
 - **Simplified model:** "Simplified model: zero delay. A real latch takes a short time to pass D to Q."
@@ -289,6 +312,7 @@ whether that meets "two independent sources" is an open question below.
   flip-flop's Q, all from one recorded run on the same D and clock. Predict:
   "D rises at 13 ns, between rising edges at 10 and 20 ns: predict when the
   flip-flop's Q rises" (21 ns).
+- **Drawn by:** `wave`.
 - **Kit:** `wave`, `stepper`, `quiz`.
 - **Stops:**
   1. One copy per edge.
@@ -314,8 +338,8 @@ whether that meets "two independent sources" is an open question below.
   4. (O1, O2) Which passes a short pulse on D between edges, a latch (while open) or a flip-flop? Answer: the latch.
   5. (two lessons back: cft-01) What makes a circuit sequential rather than combinational? Answer: its output depends on stored state, that is on past inputs, through feedback.
 - **Terms:** flip-flop, D flip-flop, rising edge, edge-triggered, master-slave flip-flop, clock-to-q delay.
-- **Recorded run:** yes. A D latch and a rising-edge D flip-flop on the same D and clock, with a 1 ns clock-to-q teaching delay; a second run with the pulse between edges; Icarus Verilog; `knowledge-src/flip-flops/`.
-- **Simplified model:** "Simplified model: a fixed 1 ns clock-to-q delay and no setup or hold window. Real flip-flops have both."
+- **Recorded run:** yes. A D latch that passes D with no delay and a rising-edge D flip-flop with a 1 ns clock-to-q teaching delay, on the same D and clock; a second run with the pulse between edges; Icarus Verilog; `knowledge-src/flip-flops/`.
+- **Simplified model:** "Simplified model: a fixed 1 ns clock-to-q delay, a latch that passes D with no delay, and no setup or hold window. Real latches and flip-flops have all three."
 - **Go deeper:** falling-edge flip-flops; a flip-flop with an enable is a multiplexer in front of D (dl-06); asynchronous set and clear inputs (K10).
 - **Sources:** K10 (edge-triggered flip-flops respond only at the transition), M5 (the register samples D at the rising edge; two back-to-back latches, no path from D to Q at any time), W-FF for background (clock-to-output delay).
 - **Note for the builder:** the page takes every Q value from the recorded run;
@@ -330,7 +354,7 @@ whether that meets "two independent sources" is an open question below.
 - **Objectives:**
   - O1 Compute a clock's period from its frequency, and its frequency from its period.
   - O2 Explain what happens between two rising edges: the logic settles, then the next edge captures its result.
-  - O3 Read a clock waveform: edges, high time and duty cycle.
+  - O3 Compute a clock's high time from its period and duty cycle, and trace its edges.
 - **Misconception:** "The logic between flip-flops only works at the clock
   edge." Fix: gates respond whenever their inputs change; the clock only
   decides when the next flip-flop copies the result.
@@ -340,6 +364,7 @@ whether that meets "two independent sources" is an open question below.
   register A's output, the logic output, and register B's output. Predict: "3 ns
   after the edge, has the logic output reached its new value?" (no: it settles
   at 5 ns).
+- **Drawn by:** `wave`.
 - **Kit:** `wave`, `quiz`.
 - **Stops:**
   1. A clock is a steady square wave: period and frequency, f = 1 / T.
@@ -372,7 +397,7 @@ whether that meets "two independent sources" is an open question below.
 
 - **Slug:** `delay-and-glitches`
 - **Tagline:** Gates take time, so outputs can wobble before they settle.
-- **Level:** S. **Prerequisites:** dl-03, cft-04.
+- **Level:** S. **Prerequisites:** dl-03, dl-04, cft-04.
 - **Objectives:**
   - O1 Compute a small circuit's propagation delay (its longest path) and contamination delay (its shortest path) from gate delays.
   - O2 Trace, step by step in time, how unequal path delays make a glitch.
@@ -386,6 +411,9 @@ whether that meets "two independent sources" is an open question below.
   waveform (`wave`) of A, A', the two AND outputs and F from a recorded run with
   1 ns per gate. Predict: "A falls at 0 ns. Before and after, F should be 1.
   Does F stay at 1 the whole time?" (no: it drops to 0 from 2 to 3 ns).
+- **Drawn by:** needs drawer: circuit (F = AB + A'C, and the version with BC);
+  `wave` for the recorded run. The lesson does not start until the `circuit`
+  drawer merges.
 - **Kit:** `gates`, `wave`, `quiz`.
 - **Stops:**
   1. Gates take time: propagation delay.
@@ -393,7 +421,9 @@ whether that meets "two independent sources" is an open question below.
   3. Two paths, two arrival times: a glitch.
   4. Why a clocked design usually does not care.
   5. Where a glitch does matter.
-  6. Removing this glitch with one more term (the consensus term BC).
+  6. Removing this glitch with one more term, the consensus term BC, explained
+     in the main body in plain words: BC is 1 whenever B = C = 1, whatever A
+     does, so it holds F at 1 while A changes.
 - **Worked example:** every gate takes 1 ns (teaching model, not a real
   process). A falls at 0 ns. AB falls at 1 ns. A' rises at 1 ns, so A'C rises
   at 2 ns. Between 1 and 2 ns both OR inputs are 0, so F falls at 2 ns and
@@ -407,12 +437,12 @@ whether that meets "two independent sources" is an open question below.
   2. (O1) A circuit's input-to-output paths pass through 2, 3 and 5 gates of 1 ns each. Its propagation delay and contamination delay? Answer: 5 ns and 2 ns.
   3. (O2) In the worked example, if the inverter took 3 ns, how long would the glitch last? Answer: AB falls at 1 ns, A'C rises at 4 ns, so F is low from 2 to 5 ns: 3 ns.
   4. (O3, misconception) F feeds a flip-flop clocked every 10 ns, and A changes just after an edge. Does the glitch get stored? Answer: no; F has settled long before the next edge.
-  5. (O3) Why must a signal used as a clock never come from logic that can glitch? Answer: a glitch is an extra edge, and every flip-flop on that clock would copy its input at it.
+  5. (O3) Why must a signal used as a clock never come from logic that can glitch? Answer: a glitch is an extra edge, and every flip-flop on that clock could copy its input at it.
   6. (two lessons back: cft-03) Which ignores a short pulse on D between clock edges, a latch or a flip-flop? Answer: the flip-flop.
-- **Terms:** propagation delay, contamination delay, glitch, hazard.
-- **Recorded run:** yes. Gate-level circuit with 1 ns delays on each gate, without and with the consensus term; Icarus Verilog (it models gate delays; the run's command and version go in the fact-check file); `knowledge-src/delay-and-glitches/`.
+- **Terms:** propagation delay, contamination delay, glitch, hazard, consensus term.
+- **Recorded run:** yes. Gate-level circuit with 1 ns delays on each gate, without and with the consensus term; Icarus Verilog, not Verilator (it models gate delays; the run's command and version go in the fact-check file); `knowledge-src/delay-and-glitches/`. The glitch is exactly as wide as the OR gate's 1 ns delay: a gate-delay model that rejects pulses no wider than the delay would hide it, and the C17 regenerate-and-compare test catches any drift.
 - **Simplified model:** "Simplified model: every gate takes exactly 1 ns, whatever its input and load, and its shortest and longest delays are equal."
-- **Go deeper:** static and dynamic hazards (W-HZ, background); covering every prime implicant removes static hazards in a two-level circuit (M4); why designers rely on the clock instead of removing every glitch.
+- **Go deeper:** static and dynamic hazards (W-HZ, background); in a two-level sum of products, including every prime implicant removes static-1 glitches caused by one input changing at a time (M4); glitches when several inputs change together are not removed this way; why designers rely on the clock instead of removing every glitch.
 - **Sources:** M4 (glitches when one product term turns off as another turns on; including all prime implicants prevents them), M5 (propagation and contamination delay defined), T4 (worst-case and contamination delay of a logic network), W-HZ for background.
 - **Source note for the builder:** the claim about asynchronous resets and chip
   outputs is reasoned from sourced facts (an asynchronous input acts at once:
@@ -427,7 +457,7 @@ whether that meets "two independent sources" is an open question below.
 - **Tagline:** Two checks around every clock edge, and two different fixes.
 - **Level:** S. **Prerequisites:** cft-03, cft-05.
 - **Objectives:**
-  - O1 Compute the setup slack of a path from the clock period, clock-to-q, the longest logic delay, the setup time and the skew.
+  - O1 Compute the setup slack of a path from the clock period, the longest clock-to-q, the longest logic delay, the setup time and the skew.
   - O2 Compute the hold slack of a path from the shortest clock-to-q, the shortest logic delay, the hold time and the skew.
   - O3 Explain why a setup failure can be fixed by a longer clock period or a shorter path, while a hold failure is fixed only by adding delay to the short path (or reducing skew), never by the clock.
 - **Misconception:** "Slowing the clock fixes a hold violation." Fix: the hold
@@ -440,9 +470,14 @@ whether that meets "two independent sources" is an open question below.
   window before the next edge and the hold window after the same edge, and two
   arrows for the latest and earliest arriving data. Predict: "the clock period
   doubles from 2 ns to 4 ns. Predict which check changes" (only setup). The
-  arrival times come from a recorded run; the windows are an overlay drawn from
-  the stored numbers and are labelled as the check, not as a simulated
-  behaviour.
+  arrival times come from recorded runs at every period shown. The windows are
+  an overlay labelled "The check, drawn from the stored numbers; not simulated
+  behaviour". Any picture of a failing capture or a metastable output is
+  labelled "Drawn to explain; not a simulation run".
+- **Drawn by:** needs drawer: circuit (launch flip-flop, logic, capture
+  flip-flop); `wave` for the arrival times, plus a window overlay that the
+  `wave` drawer does not have yet. The lesson does not start until both
+  merge.
 - **Kit:** `wave`, `stepper`, `quiz`.
 - **Stops:**
   1. A window around every edge: setup time and hold time.
@@ -452,7 +487,7 @@ whether that meets "two independent sources" is an open question below.
   5. Two checks, two fixes.
   6. What happens when a check fails.
 - **Worked example (teaching model, not a real process):**
-  - Setup, path P, no skew: T = 2.0 ns, clock-to-q 0.3 ns, longest logic
+  - Setup, path P, no skew: T = 2.0 ns, longest clock-to-q 0.3 ns, longest logic
     1.8 ns, setup 0.2 ns. Data arrives at 0.3 + 1.8 = 2.1 ns and is required by
     2.0 - 0.2 = 1.8 ns: slack -0.3 ns, a failure. Fix one: T = 2.5 ns, required
     by 2.3 ns, slack +0.2 ns. Fix two: shorten the logic to 1.4 ns, arrival
@@ -461,29 +496,31 @@ whether that meets "two independent sources" is an open question below.
     register): shortest clock-to-q 0.10 ns, no logic, hold 0.05 ns, and the
     capturing flip-flop's clock arrives 0.15 ns late (skew). New data arrives
     at 0.10 ns; it must not arrive before 0.15 + 0.05 = 0.20 ns: slack
-    -0.10 ns, a failure. With T = 2.5 ns or T = 10 ns the slack is still
+    -0.10 ns, a failure. Skew is half the cause; the other half is a path
+    faster than hold time plus skew. With T = 2.5 ns or T = 10 ns the slack is still
     -0.10 ns. Fix: add 0.15 ns of delay to path Q (buffers): arrival 0.25 ns,
     slack +0.05 ns.
   - Formulas, with skew s = capture clock arrival minus launch clock arrival:
-    setup slack = (T + s - setup) - (clock-to-q + longest logic); hold slack =
+    setup slack = (T + s - setup) - (longest clock-to-q + longest logic); hold slack =
     (shortest clock-to-q + shortest logic) - (hold + s).
 - **Try it:** the stepper holds stored states for three periods (2.0, 2.5 and
   4.0 ns) and two choices on path Q (no added delay, 0.15 ns added). The
   readout shows both slacks: setup slack moves with the period, hold slack never
   does. All values are computed at build time by the Python reference.
 - **Check yourself:**
-  1. (O1) T = 5 ns, clock-to-q 0.4 ns, longest logic 4.1 ns, setup 0.3 ns, no skew. Setup slack? Answer: (5 - 0.3) - (0.4 + 4.1) = +0.2 ns.
+  1. (O1) T = 5 ns, longest clock-to-q 0.4 ns, longest logic 4.1 ns, setup 0.3 ns, no skew. Setup slack? Answer: (5 - 0.3) - (0.4 + 4.1) = +0.2 ns.
   2. (O2) Shortest clock-to-q 0.12 ns, shortest logic 0.05 ns, hold 0.07 ns, skew 0.13 ns. Hold slack? Answer: 0.17 - 0.20 = -0.03 ns.
   3. (O3, misconception) For the path in question 2, the clock frequency is halved. Is the hold failure fixed? Answer: no; the period is not in the hold check. Add at least 0.03 ns of delay to the path, or reduce the skew.
   4. (O3) Name two fixes for a setup failure. Answer: a longer clock period (lower frequency); less logic delay on the path (for example a faster structure, or a register splitting the path).
   5. (O1, O2) Which check uses the longest path and which the shortest? Answer: setup the longest, hold the shortest.
   6. (two lessons back: cft-04) A 4 ns clock with a 50% duty cycle is high for how long? Answer: 2 ns.
 - **Terms:** setup time, hold time, slack, setup violation, hold violation, metastability (Go deeper).
-- **Recorded run:** yes, for the arrival times only: path P at T = 2.0 and 2.5 ns, path Q with and without the added delay, with fixed delays in Icarus Verilog; `knowledge-src/setup-and-hold/`. The run does not model setup and hold windows or what a flip-flop does when they are broken, so the page never shows a "violation" waveform as simulated. Any picture of a failing capture is labelled "Drawn to explain; not a simulation run".
-- **Simplified model:** "Simplified model: fixed delays, one skew value and a perfect clock edge. The checks are computed from these numbers, not measured."
+- **Recorded run:** yes, for the arrival times only: path P at T = 2.0, 2.5 and 4.0 ns (every period drawn on the page), path Q with and without the added delay, with fixed delays in Icarus Verilog; `knowledge-src/setup-and-hold/`. The run does not model setup and hold windows or what a flip-flop does when they are broken, so the page never shows a "violation" waveform as simulated. Any picture of a failing capture is labelled "Drawn to explain; not a simulation run".
+- **Simplified model:** "Simplified model: both flip-flops capture on the rising edge of one clock; fixed delays, one skew value and a perfect clock edge. The checks are computed from these numbers, not measured." Within this scope the truth line holds; launch and capture on opposite edges (a half-cycle path) are outside it.
 - **Go deeper:** metastability in words: data that changes inside the window can leave a flip-flop between levels for a time with no fixed upper bound before it settles; extra flip-flops in a row make a failure rarer but never impossible (M6, W-FF for background). Never drawn as a coin flip. Skew that helps one check hurts the other. Timing tools run both checks on every path of a chip without input patterns (W-STA, background).
 - **Sources:** M5 (the clock-period constraint with propagation delays; the hold constraint with contamination delays, which does not involve the period; filler gates to fix hold; skew makes the downstream register's windows look larger), T4 (setup and hold windows; T > Tcq + Tlogic + Tsu; Tcq,cd + Tlogic,cd > Thold), W-FF and W-STA for background.
-- **Passes:** check pass and a separate domain pass (timing and metastability). The check pass reads the page against the truth line "Slowing the clock never fixes a hold violation".
+- **Passes:** check pass and a separate domain pass (timing and metastability). The check pass reads the page against the truth line "Slowing the clock never fixes a hold violation". The skew rows rest on M5 alone (T4 has no skew), with W-STA as background; the domain pass looks for a second free source on skew and hold.
+- **Slug note:** this lesson owns `setup-and-hold`. The Static timing analysis lesson on the same checks takes a clearly different slug (for example `setup-and-hold-on-every-path`), defines no new term for setup time or hold time (C14), and links here.
 
 ### cft-07: How fast can it run? The critical path
 
@@ -503,6 +540,8 @@ whether that meets "two independent sources" is an open question below.
   1.2, 2.6 and 0.8 ns; the stepper adds clock-to-q, logic and setup on each,
   and the longest is marked critical. Predict: "which path sets the clock?"
   (the 2.6 ns path).
+- **Drawn by:** no drawer needed: a stepper over a stored table of the three
+  paths and their sums.
 - **Kit:** `stepper`, `quiz`.
 - **Stops:**
   1. Every path must fit in one period.
@@ -537,7 +576,7 @@ whether that meets "two independent sources" is an open question below.
 
 - **Slug:** `registers-and-counters`
 - **Tagline:** Flip-flops in a row: storing a word, counting, and moving bits along.
-- **Level:** S. **Prerequisites:** dl-01, cft-03.
+- **Level:** S. **Prerequisites:** dl-01, dl-06, dl-07, cft-03.
 - **Objectives:**
   - O1 Trace an n-bit register with a load enable through several clock edges.
   - O2 Predict the next values of a synchronous binary counter, including the wrap from all ones to zero, and the passing false values of a ripple counter.
@@ -546,12 +585,13 @@ whether that meets "two independent sources" is an open question below.
   on one clock edge." Fix: every stage copies its neighbour's old value at the
   edge; the neighbour's new value appears only after clock-to-q, too late for
   that edge, so a bit moves one stage per edge.
-- **Warm-up:** from cft-07: "Clock-to-q 0.3 ns, logic 1.5 ns, setup 0.2 ns:
-  what is the maximum frequency?" (2.0 ns, 500 MHz).
+- **Warm-up:** from cft-03: "In a rising-edge master-slave flip-flop, which
+  latch is open while the clock is high?" (the slave).
 - **Central picture:** a 4-bit shift register as a `bits` row, stepping edge by
   edge as 1, 0, 1, 1 enter, with the waveform (`wave`) of the recorded run
   below. Predict: "after the first edge, which stages hold the new 1?" (only the
   first).
+- **Drawn by:** `bits` and `wave`.
 - **Kit:** `bits`, `wave`, `quiz`.
 - **Stops:**
   1. A register: n flip-flops on one clock, and a load enable (a multiplexer in front of each D).
@@ -575,7 +615,7 @@ whether that meets "two independent sources" is an open question below.
   6. (two lessons back: cft-06) A direct wire joins two flip-flops: shortest clock-to-q 0.2 ns, hold 0.05 ns, skew 0.1 ns. Does hold pass? Answer: yes; 0.2 ns against 0.15 ns, slack +0.05 ns.
 - **Terms:** register, load enable, counter, ripple counter, shift register, serial-in parallel-out.
 - **Recorded run:** yes. A 4-bit shift register, a 4-bit synchronous counter, and a 4-bit ripple counter with 1 ns per stage for the false counts; Icarus Verilog; `knowledge-src/registers-and-counters/`.
-- **Simplified model:** "Simplified model: in the shift register and the synchronous counter, every flip-flop changes at the same instant; delays are shown only in the ripple counter run."
+- **Simplified model:** "Simplified model: in the shift register and the synchronous counter, every flip-flop changes at the same instant, just after the edge; delays are shown only in the ripple counter run."
 - **Go deeper:** the hold check is what keeps a shift register from racing (cft-06); ring and Johnson counters (K12); parallel-in serial-out for sending a word over one wire (K12).
 - **Sources:** K11 (asynchronous and synchronous counters; ripple delays and false counts), K12 (serial-in serial-out; serial-in parallel-out; parallel-in serial-out), WB-R (registers share a common clock; counters), M5 (registers).
 - **Passes:** check pass. No domain pass (the timing claim in Go deeper rests on cft-06's rows).
@@ -601,6 +641,7 @@ whether that meets "two independent sources" is an open question below.
   Both step through the same inputs, with the recorded waveform below. Predict:
   "the third input is the second 1 in a row: which machine's output is 1 during
   this cycle?" (Mealy).
+- **Drawn by:** `fsm` and `wave`.
 - **Kit:** `fsm`, `wave`, `quiz`.
 - **Stops:**
   1. A state machine: a state register, next-state logic and output logic.
@@ -612,14 +653,14 @@ whether that meets "two independent sources" is an open question below.
 - **Worked example:** inputs by cycle, c0 to c6: 0, 1, 1, 1, 0, 1, 1.
   Mealy: states S0, S0, S1, S1, S1, S0, S1; output 0, 0, 1, 1, 0, 0, 1 (high in
   c2, c3, c6). Moore: states A, A, B, C, C, A, B, then C in c7; output 0, 0, 0,
-  1, 1, 0, 0, then 1 in c7 (high in c3, c4, c7). The Moore output is the Mealy
-  output one cycle later. Mealy needs 1 flip-flop (2 states), Moore 2 (3
+  1, 1, 0, 0, then 1 in c7 (high in c3, c4, c7). For these two detectors, the
+  Moore output is the Mealy output one cycle later. Mealy needs 1 flip-flop (2 states), Moore 2 (3
   states).
 - **Try it:** press input 0 or 1 for each cycle and watch both machines; the
   `fsm` component shows the next stored state for the pressed input.
 - **Check yourself:**
   1. (O1) The Mealy detector starts in S0 and sees 1, then 1. Outputs? Answer: 0, then 1.
-  2. (O2, misconception) Same inputs to both machines: whose output goes high first, and by how much? Answer: the Mealy's, one cycle earlier.
+  2. (O2, misconception) Same inputs to these two detectors: whose output goes high first, and by how much? Answer: the Mealy detector's, one cycle earlier.
   3. (O3) How many flip-flops does a 5-state machine need in binary encoding? Answer: 3 (2^2 = 4 is too few).
   4. (O2) Why can a Mealy output glitch when its input glitches? Answer: it is computed by logic from the present input, so input changes reach it between edges.
   5. (O1) The Moore detector starts in A and sees 0, 1, 1. Which state is it in, and what is its output? Answer: A, then B, then C; output 1.
@@ -643,8 +684,8 @@ not redefined.
 | cft-02 | enable, D latch, transparent, level-sensitive |
 | cft-03 | flip-flop, D flip-flop, rising edge, edge-triggered, master-slave flip-flop, clock-to-q delay |
 | cft-04 | clock, clock period, clock frequency, duty cycle, synchronous circuit, clock skew |
-| cft-05 | propagation delay, contamination delay, glitch, hazard |
-| cft-06 | setup time, hold time, slack, setup violation, hold violation, metastability |
+| cft-05 | propagation delay, contamination delay, glitch, hazard, consensus term |
+| cft-06 | setup time, hold time, slack, setup violation, hold violation, metastability (defined in Go deeper; the Clock domain crossing lesson links to it and does not redefine it) |
 | cft-07 | critical path, minimum clock period, maximum clock frequency, pipeline register, latency |
 | cft-08 | register, load enable, counter, ripple counter, shift register, serial-in parallel-out |
 | cft-09 | state machine, state diagram, next-state logic, Moore machine, Mealy machine, state encoding |
@@ -652,38 +693,80 @@ not redefined.
 "Latch" alone is defined by cft-01's "S-R latch" and cft-02's "D latch"; the
 glossary may need one plain "latch" entry, which cft-02 owns.
 
-## Open questions for the owner seat
+## Open questions and decisions
 
-1. Independent sources for timing: setup, hold and glitch rows rest on MIT
-   6.004 and MIT 6.111 (different courses and authors, one publisher), with
-   Wikipedia as background. Is that two independent sources, or should a
-   builder find a third free source (for example a current university course
-   page that opens without a login) before cft-05 and cft-06 merge?
-2. The hold example uses clock skew as the cause, so skew is taught in the main
-   body of cft-04. A version without skew would need a flip-flop whose
-   clock-to-q is shorter than its hold time, which reads as unrealistic to
-   engineers. Confirm skew in the main body.
-3. cft-06's picture overlays the setup and hold windows on a recorded run of
-   arrival times; the simulator does not model the windows or a failing
-   capture. Confirm this meets C17, with any failing-capture picture labelled
-   "Drawn to explain; not a simulation run".
-4. Metastability appears only in cft-06's Go deeper, in words, and the
-   course "Clock domain crossing" teaches it. The earlier topic list placed
-   metastability and resets inside this course; the adopted map does not.
+The owner seat read both blueprints for gate G3 on 2026-12-07 (an agent
+check) and accepted them with required changes, which this version carries.
+
+1. Independent sources for timing: the setup, hold and glitch rows rest on MIT
+   6.004 and MIT 6.111, with Wikipedia as background.
+   Decided 2026-12-07 by the design-architect seat: they are independent (6.004
+   Spring 2017 and 6.111 Spring 2006 have different instructors, and 6.111 L4
+   draws on different textbooks), so no third source is needed before merge.
+   Caveat: T4 does not mention skew, so the skew rows rest on M5 alone, with
+   W-STA as background; the cft-06 domain pass looks for a second free source
+   on skew and hold.
+2. Skew as the cause of the hold failure, taught in the main body of cft-04.
+   Decided 2026-12-07 by the design-architect seat: confirmed. Skew is defined
+   in cft-04 stop 5 and used in cft-06. A hold failure without skew needs a
+   clock-to-q shorter than the hold time, which reads as unrealistic; a short
+   path plus skew is the real case, and "reduce the skew" is the second fix.
+   cft-06 says that skew is half the cause and a path faster than hold time
+   plus skew is the other half.
+3. cft-06's picture against C17.
+   Decided 2026-12-07 by the design-architect seat: accepted, with two labels.
+   The arrival times come from recorded runs at every period shown (2.0, 2.5
+   and 4.0 ns). The windows are labelled "The check, drawn from the stored
+   numbers; not simulated behaviour". Any picture of a failing capture or a
+   metastable output is labelled "Drawn to explain; not a simulation run".
+4. Metastability appears only in cft-06's Go deeper, in words; the course
+   "Clock domain crossing" teaches it in full.
+   Decided 2026-12-07 by the design-architect seat: cft-06 keeps the
+   definition of metastability in Go deeper, because a learner meets it there
+   first and the lesson has the timing domain pass. The Clock domain crossing
+   lesson links to it and does not redefine it (C14).
 5. The slug `setup-and-hold` sits close to the Static timing analysis lesson
-   "Setup and hold, two checks" (default slug `setup-and-hold-two-checks`).
-   That course's blueprint should pick a clearly different slug.
+   "Setup and hold, two checks".
+   Decided 2026-12-07 by the design-architect seat: cft-06 keeps
+   `setup-and-hold`. The Static timing analysis lesson takes a clearly
+   different slug (for example `setup-and-hold-on-every-path`), defines no new
+   term for setup time or hold time (C14) and links to cft-06. The
+   foundational lesson owns the plain name.
 6. "Two lessons back" for cft-01 and cft-02 reaches into Digital logic (dl-07,
-   dl-08), following the suggested route. Confirm that cross-course spacing is
-   wanted, or use questions from cft-01 only.
+   dl-08).
+   Decided 2026-12-07 by the design-architect seat: kept. The question follows
+   the suggested route across the course boundary, where forgetting happens;
+   warm-ups follow the prerequisite rule. cft-02 question 5 now needs only the
+   overflow idea from dl-02, not the flag letter V.
+7. Verilog on these pages.
+   Decided 2026-12-07 by the design-architect seat: no code on either course's
+   pages, in the main body or in Go deeper. Recorded-run sources stay in
+   `knowledge-src/<slug>/`, and each fact-check file names them.
+
+## Gaps and planned drawers
+
+**Drawers.** Every picture is drawn at build time by `scripts/knowledge_draw.py`
+(C10). The drawers below do not exist yet. Each lands in its own pull request
+(C9, C10), and a lesson whose picture needs one does not start until it merges:
+
+| Drawer | What it draws | Lessons that need it |
+|---|---|---|
+| `circuit` | a few gates laid out from a small netlist, evaluated by the same Python reference as the truth tables | eight lessons across both courses: dl-03 (later, for its worked example's circuit), dl-04, dl-06, dl-07, dl-08, cft-01, cft-05, cft-06 |
+| `kmap` | a K-map from truth table data, every cell checked against the table | dl-05 (Digital logic) |
+| `wheel` | the n-bit number wheel, using `from_bits` for both readings | dl-02 (Digital logic) |
+| window overlay on `wave` | the setup and hold windows over a recorded waveform, labelled as the check | cft-06 |
+
+The lessons of this course whose pictures use only existing drawers (`wave`,
+`bits`, `fsm`, or a stepper over a stored table) are cft-02, cft-03, cft-04,
+cft-07, cft-08 and cft-09.
 
 ## Proposed catalog file
 
 To be applied to `scripts/knowledge_catalog/clocks-flip-flops-and-timing.toml`
-after W0-1 merges. Checked on 2026-12-07 with `knowledge_nav.load_catalog` from
-the W0-1 worktree on a copy of its catalog folder: no problems reported, and
-every cross-course prerequisite (dl-01, dl-03, dl-07) comes earlier in the
-suggested route.
+after W0-1 merges. Checked on 2026-12-07, after the G3 changes, with
+`knowledge_nav.load_catalog` from the W0-1 worktree on a copy of its catalog
+folder: no problems reported, and every cross-course prerequisite (dl-01,
+dl-03, dl-04, dl-06, dl-07) comes earlier in the suggested route.
 
 ```toml
 title = "Clocks, flip-flops and timing"
@@ -696,10 +779,10 @@ lessons = [
   {id = "cft-02", slug = "latches", title = "Latches", level = "S", status = "planned", tagline = "A door that stays open while the enable is high.", prerequisites = ["cft-01"], kit = ["gates", "wave", "quiz"]},
   {id = "cft-03", slug = "flip-flops", title = "Flip-flops: the edge matters", level = "S", status = "planned", tagline = "Two latches back to back, and a copy taken only at the edge.", prerequisites = ["cft-02"], kit = ["wave", "stepper", "quiz"]},
   {id = "cft-04", slug = "clock-signal", title = "The clock", level = "S", status = "planned", tagline = "Period, frequency and edges: the beat every flip-flop follows.", prerequisites = ["cft-03"], kit = ["wave", "quiz"]},
-  {id = "cft-05", slug = "delay-and-glitches", title = "Delay and glitches", level = "S", status = "planned", tagline = "Gates take time, so outputs can wobble before they settle.", prerequisites = ["dl-03", "cft-04"], kit = ["gates", "wave", "quiz"]},
+  {id = "cft-05", slug = "delay-and-glitches", title = "Delay and glitches", level = "S", status = "planned", tagline = "Gates take time, so outputs can wobble before they settle.", prerequisites = ["dl-03", "dl-04", "cft-04"], kit = ["gates", "wave", "quiz"]},
   {id = "cft-06", slug = "setup-and-hold", title = "Setup time and hold time", level = "S", status = "planned", tagline = "Two checks around every clock edge, and two different fixes.", prerequisites = ["cft-03", "cft-05"], kit = ["wave", "stepper", "quiz"]},
   {id = "cft-07", slug = "critical-path", title = "How fast can it run? The critical path", level = "S", status = "planned", tagline = "The slowest path between two flip-flops sets the clock.", prerequisites = ["dl-07", "cft-06"], kit = ["stepper", "quiz"]},
-  {id = "cft-08", slug = "registers-and-counters", title = "Registers, counters and shift registers", level = "S", status = "planned", tagline = "Flip-flops in a row: storing a word, counting, and moving bits along.", prerequisites = ["dl-01", "cft-03"], kit = ["bits", "wave", "quiz"]},
+  {id = "cft-08", slug = "registers-and-counters", title = "Registers, counters and shift registers", level = "S", status = "planned", tagline = "Flip-flops in a row: storing a word, counting, and moving bits along.", prerequisites = ["dl-01", "dl-06", "dl-07", "cft-03"], kit = ["bits", "wave", "quiz"]},
   {id = "cft-09", slug = "moore-and-mealy", title = "State machines: Moore and Mealy", level = "S", status = "planned", tagline = "A register, some logic and a diagram: two ways to build one detector.", prerequisites = ["cft-03", "cft-08"], kit = ["fsm", "wave", "quiz"]},
 ]
 ```
