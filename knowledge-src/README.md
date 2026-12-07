@@ -150,17 +150,82 @@ transition) and the state after the clock edge. The kit's `data-kit="fsm"`
 player (`site/README.md`, "Knowledge kit") steps through those rows; a page
 using it links `fsm.css` after `kit.css` and `fsm.js` after `core.js`.
 
+## Circuits of gates
+
+`circuit` draws a small circuit from a TOML netlist, and with `--format html`
+writes its table of rows:
+
+```
+python3 scripts/knowledge_draw.py circuit --netlist mux2.toml --id mux2 --label "A 2-to-1 multiplexer ..."
+python3 scripts/knowledge_draw.py circuit --netlist mux2.toml --id mux2 --label "Every row" --format html
+```
+
+```toml
+inputs = ["s", "i0", "i1"]       # 1 to 6 input nets, top bit first in the table
+outputs = ["y"]                  # 1 to 6 nets driven by gates, drawn at the right edge
+expect = { y = "00110101" }      # optional: an output's column, row 0 first; any difference fails
+
+[[gate]]                         # 1 to 12 gates
+id = "ns"                        # the gate's name is the name of the net it drives
+type = "not"                     # and, or, xor, nand, nor, xnor (2 to 4 inputs) or not (1)
+in = ["s"]                       # its input nets, top pin first
+col = 0                          # optional: its column, counted from 0 at the left
+```
+
+Net names are plain names (letters, digits, `_`), not Python words such as
+`or` or `in`. Every net must be driven (an input or a gate) and go somewhere (a
+gate input or an output). A gate without `col` sits one column right of the
+gates driving it, so give `col` to line gates up (both AND gates of a
+multiplexer in one column) and to every gate of a loop. Within a column, gates
+stack top to bottom in the order they are listed: reorder them to untangle
+wires. When no layout keeps two nets' wires apart, the command says so and
+draws nothing.
+
+A circuit without a loop is evaluated for every input row. A circuit with a
+loop (an S-R latch) is refused unless it lists its states:
+
+```toml
+[[state]]                        # the first state: every input 0
+in = { s = 0, r = 0 }
+out = { q = 0, qn = 1 }
+
+[[state]]
+in = { s = 1, r = 0 }
+out = { q = 1, qn = 0 }
+```
+
+The first state's outputs are the starting values. From there the command
+flips one input at a time, from every state it reaches, and steps the circuit
+(every gate at once) until nothing changes; a circuit still changing after
+twice its number of gates, plus two, steps fails. The states reached
+must be exactly the states listed: a press that reaches one not listed, or a
+listed one never reached, fails. So the table holds every state a reader can
+reach by pressing the inputs, and only those.
+
+The picture shows the first row. Each net has one value slot,
+`data-kit-net="name"` (beside the input's name, at a gate's output, or beside
+the output's name), and its wire and branch dots carry `data-kit-wire="name"`,
+with `is-on` while the net is 1. Each table row carries `data-in`, `data-out`,
+`data-say` and `data-nets` (every net, inputs first, then gates in the order
+listed: `data-nets="s=0 i0=1 i1=0 ns=1 a0=1 a1=0 y=1"`); a state also carries
+`data-from`, the rows one press away from it. In a gates player
+(`data-kit="gates"`) the buttons pick the stored row, which fills the slots
+and lights the wires; with `data-from`, a press moves only to a row whose
+`data-from` names the row shown. Examples: `_example/mux2.toml`,
+`_example/full_adder.toml`, `_example/sr_latch.toml`.
+
 ## Classes the drawings use
 
 The drawings carry no colours. The kit's stylesheets colour them with the
 site's custom properties (in a player, lines and text in the text colour,
 shapes unfilled; `kd-wave` in `site/knowledge/kit/v1/wave.css`, `kd-fsm` in
 `fsm.css`).
-Classes: `kd` on every drawing, then `kd-tt`, `kd-gate`, `kd-bits`,
-`kd-wave` or `kd-fsm`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
+Classes: `kd` on every drawing, then `kd-tt`, `kd-gate`, `kd-circuit`,
+`kd-bits`, `kd-wave` or `kd-fsm`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
 `kd-tt-bg`, `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; gates `kd-gate-body`,
 `kd-gate-back` (the extra curve of xor and xnor), `kd-bubble`, `kd-wire`,
-`kd-name`, `kd-v`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
+`kd-name`, `kd-v`; circuits also `kd-g` (one gate, with `data-gate`), `kd-dot`
+(a branch), `kd-net` (an inner net's name), `kd-state-table`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
 `kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`; waveforms `kd-cycle` (with
 `data-cycle`, `data-t0`, `data-t1`, `data-x0`, `data-x1`, `data-time`,
 `data-values`), `kd-slot`, `kd-sig`, `kd-clk`, `kd-sig-bit`, `kd-sig-bus`,
