@@ -1,6 +1,7 @@
 # The pictures of /knowledge/comparators-and-alu/, drawn by scripts/knowledge_draw.py (no recorded run).
 # Check: python3 scripts/knowledge_draw.py folder knowledge-src/comparators-and-alu --check
 # Bit rows read unsigned and signed: the lesson compares the same bits both ways (no hex needed).
+# A's and B's reading lines are the predict moment's answers (--answer read, held by the stepper alu).
 
 # The central picture (a predict stepper): A and B as bit rows, and the tiny ALU's result for each
 # operation code. The circuit drawer takes at most 6 inputs and 12 gates, so the 4-bit ALU (10 inputs)
@@ -9,11 +10,11 @@
 # (AND 0000, OR 1111, ADD 1111, SUB 0001; recomputed in the fact-check file, Runs).
 [[picture]]
 out = "a-row.svg"
-argv = ["bits", "--value", "0b1000", "--width", "4", "--readings", "unsigned,signed", "--id", "ra", "--label", "A = 1000: read unsigned 8, read signed -8"]
+argv = ["bits", "--value", "0b1000", "--width", "4", "--readings", "unsigned,signed", "--answer", "read", "--answer-for", "alu", "--id", "ra", "--label", "A = 1000"]
 
 [[picture]]
 out = "b-row.svg"
-argv = ["bits", "--value", "0b0111", "--width", "4", "--readings", "unsigned,signed", "--id", "rb", "--label", "B = 0111: read unsigned 7, read signed 7"]
+argv = ["bits", "--value", "0b0111", "--width", "4", "--readings", "unsigned,signed", "--answer", "read", "--answer-for", "alu", "--id", "rb", "--label", "B = 0111"]
 
 [[picture]]
 out = "alu-table.html"
