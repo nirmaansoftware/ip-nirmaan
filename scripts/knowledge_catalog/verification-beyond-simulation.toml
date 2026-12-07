@@ -1,0 +1,10 @@
+title = "Verification beyond simulation"
+level = "E"
+start_with = "checking-a-chip"
+
+lessons = [
+  {id = "vbs-01", title = "Gate-level simulation"},
+  {id = "vbs-02", title = "Low-power verification"},
+  {id = "vbs-03", title = "Clock domain crossing checks"},
+  {id = "vbs-04", title = "Emulation and FPGA prototypes"},
+]

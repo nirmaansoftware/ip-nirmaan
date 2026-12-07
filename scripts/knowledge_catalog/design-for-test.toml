@@ -1,0 +1,14 @@
+title = "Design for test: scan and ATPG"
+level = "S/E"
+start_with = "idea-to-tape-out"
+
+lessons = [
+  {id = "dft-01", title = "Controllability and observability"},
+  {id = "dft-02", title = "The scan flip-flop and the scan chain"},
+  {id = "dft-03", title = "Scan design rules"},
+  {id = "dft-04", title = "Finding a test: ATPG with D and D-bar"},
+  {id = "dft-05", title = "Fault simulation, fault coverage and test coverage"},
+  {id = "dft-06", title = "At-speed test"},
+  {id = "dft-07", title = "Scan across clock domains: lockup latches"},
+  {id = "dft-08", title = "Test compression"},
+]

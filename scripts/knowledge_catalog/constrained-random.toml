@@ -1,0 +1,11 @@
+title = "Constrained random"
+level = "E"
+start_with = "checking-a-chip"
+
+lessons = [
+  {id = "cr-01", title = "Why random"},
+  {id = "cr-02", title = "Constraints and the solver"},
+  {id = "cr-03", title = "Seeds and repeatable runs"},
+  {id = "cr-04", title = "dist, soft and inline constraints"},
+  {id = "cr-05", title = "When randomize fails"},
+]

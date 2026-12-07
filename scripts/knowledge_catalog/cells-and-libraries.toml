@@ -1,0 +1,12 @@
+title = "Cells and libraries"
+level = "S/E"
+start_with = "idea-to-tape-out"
+
+lessons = [
+  {id = "cell-01", title = "What a standard cell is"},
+  {id = "cell-02", title = "One cell, five views"},
+  {id = "cell-03", title = "Characterisation: delay tables"},
+  {id = "cell-04", title = "Corners: process, voltage, temperature"},
+  {id = "cell-05", title = "The special cells"},
+  {id = "cell-06", title = "Memories and other macros"},
+]
