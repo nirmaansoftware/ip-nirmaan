@@ -36,9 +36,11 @@ KIT = KNOWLEDGE / "kit"
 VERSION = "v1"
 CURRENT = KIT / VERSION
 
-# One ceiling per file. A new kit file needs its own line here.
+# One ceiling per file. A new kit file needs its own line here. A component that needs styles
+# of its own keeps them in <name>.css, so a page loads only the styles of the components it uses.
 CEILINGS = {"core.js": 3_000, "stepper.js": 3_000, "quiz.js": 3_000, "kit.css": 3_000,
-            "gates.js": 3_000, "gates.css": 3_000}
+            "gates.js": 3_000, "gates.css": 3_000, "bits.js": 3_000, "bits.css": 3_000,
+            "wave.js": 3_000, "wave.css": 3_000, "fsm.js": 3_000, "fsm.css": 3_000}
 KIT_TOTAL = 30_000
 PAGE_KIT = 12_000
 KIT_JS = sorted(n for n in CEILINGS if n.endswith(".js"))
@@ -198,6 +200,9 @@ def test_core_reads_the_motion_class_set_by_the_shared_bootstrap() -> None:
 # ---- Styles ----------------------------------------------------------------------------
 
 KIT_CSS = re.sub(r"/\*.*?\*/", " ", _read(CURRENT / "kit.css"), flags=re.S)
+# Every kit stylesheet, kit.css first: the motion and colour rules hold for component stylesheets too.
+KIT_STYLES = re.sub(r"/\*.*?\*/", " ", "\n".join(_read(CURRENT / n) for n in sorted(
+    (n for n in CEILINGS if n.endswith(".css")), key=lambda n: n != "kit.css")), flags=re.S)
 KEYFRAMES = re.compile(r"@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*[^{}]*)\}")
 INNER_RULE = re.compile(r"([^{};]+)\{([^{}]*)\}")
 STEP = re.compile(r"^(from|to|[\d.%, ]+)$")
@@ -216,7 +221,7 @@ def test_kit_css_never_animates_forever() -> None:
 
 def test_kit_css_scopes_every_animation_and_transition_under_motion() -> None:
     found = 0
-    for selector, body in INNER_RULE.findall(KIT_CSS):
+    for selector, body in INNER_RULE.findall(KIT_STYLES):
         selector = selector.strip()
         if STEP.match(selector):
             continue
@@ -229,13 +234,13 @@ def test_kit_css_scopes_every_animation_and_transition_under_motion() -> None:
 
 
 def test_kit_css_moves_only_transform_and_opacity() -> None:
-    names = dict(KEYFRAMES.findall(KIT_CSS))
+    names = dict(KEYFRAMES.findall(KIT_STYLES))
     assert names
     for name, body in names.items():
         for _, steps in INNER_RULE.findall(body):
             for prop, _ in _declarations(steps):
                 assert prop in MOVING, (name, prop)
-    for _, body in INNER_RULE.findall(KIT_CSS):
+    for _, body in INNER_RULE.findall(KIT_STYLES):
         for prop, value in _declarations(body):
             if prop in {"transition", "transition-property"} and value != "none":
                 for item in value.split(","):
@@ -260,7 +265,7 @@ def test_kit_targets_are_at_least_44_px(selector: str) -> None:
 
 
 def test_kit_css_uses_the_site_tokens_for_colour() -> None:
-    for prop, value in (d for _, b in INNER_RULE.findall(KIT_CSS) for d in _declarations(b)):
+    for prop, value in (d for _, b in INNER_RULE.findall(KIT_STYLES) for d in _declarations(b)):
         if "color" in prop or prop in {"fill", "stroke"} or prop.startswith(("background", "border")):
             assert not re.search(r"#[0-9a-fA-F]{3,8}\b|\brgb|\bhsl|\b(?:black|white)\b", value), (prop, value)
         if prop in {"fill", "stroke"}:

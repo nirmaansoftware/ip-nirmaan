@@ -1,0 +1,5 @@
+@layer pages {
+[data-kit~="bits"] .kd { fill: none; stroke: currentColor; stroke-width: 2; }
+[data-kit~="bits"] .kd text { fill: currentColor; stroke: none; }
+[data-kit~="bits"] tr[aria-current] { background: var(--blue-wash); font-weight: 700; }
+}
