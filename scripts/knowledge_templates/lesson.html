@@ -113,12 +113,16 @@ python3 scripts/knowledge_draw.py bits --value 5 --width 4 --id b4 --label "..."
 <button type="button" data-kit-bit aria-pressed="false">bit 3</button> ... (top bit first)</div>
 <p data-kit-readout aria-live="polite">Press a bit to flip it.</p></div></div> --><!--[/kit:bits]-->
 <!--[kit:wave]--><!-- example: waveform cursor (delete this comment). Draw from a recorded run
-(knowledge-src/README.md), with knowledge_draw.py wave, and wrap:
+(knowledge-src/README.md), with knowledge_draw.py wave, and wrap as below. As the central picture, in
+place of the stepper, it is in predict mode: give the figure an id and data-kit-predict, wrap what
+gives the answer away (the table, say) in <div data-kit-answer>, and make the readout "Predict ...,
+then press Next." (site/README.md, Knowledge kit):
 <figure class="wave" data-kit="wave" data-kit-say="At {t}: {v}.">[svg]<div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Move the cursor"><button type="button" data-kit-back>Previous</button>
 <button type="button" data-kit-next>Next</button></div>
 <p data-kit-readout aria-live="polite">Press Next to put the cursor on the first time point.</p></div>[table]</figure> --><!--[/kit:wave]-->
-<!--[kit:fsm]--><!-- example: state machine player (delete this comment). Draw with knowledge_draw.py fsm, and wrap:
+<!--[kit:fsm]--><!-- example: state machine player (delete this comment). Draw with knowledge_draw.py fsm, and wrap
+as below; as the central picture it is in predict mode, as the waveform cursor is:
 <figure class="fsm" data-kit="fsm" data-kit-say="Clock {k}: in state {s} with {i}, so {o}; at the clock edge it moves to {n}.">[svg]<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="Step through the clocks">
 <button type="button" data-kit-back>Back</button><button type="button" data-kit-next>Next</button></div>
 <p data-kit-readout aria-live="polite">Press Next to run the first clock.</p></div>[table]</figure> --><!--[/kit:fsm]-->

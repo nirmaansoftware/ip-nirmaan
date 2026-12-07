@@ -723,9 +723,10 @@ def main() -> int:
         for path in scaffold(sys.argv[2], sys.argv[3], datetime.date.today().isoformat()):
             print(f"created: {path.relative_to(SITE.parent)}")
         lesson = next(x for x in load_catalog().lessons if x.slug == sys.argv[3])
-        if not {"stepper", "quiz"} <= set(lesson.kit):
-            print(f"note: the catalog's kit for {lesson.id} is {list(lesson.kit)}; every lesson uses at least"
-                  " stepper and quiz, set in the catalog by its own change, never by a lesson pull request")
+        if "quiz" not in lesson.kit or not {"stepper", "wave", "fsm"} & set(lesson.kit):
+            print(f"note: the catalog's kit for {lesson.id} is {list(lesson.kit)}; every lesson uses quiz and, for"
+                  " its central picture, at least one of stepper, wave and fsm, set in the catalog by its own"
+                  " change, never by a lesson pull request")
         return write_all()
     if sys.argv[1:2] == ["guard"]:
         problems = lesson_pr_problems([line.strip() for line in sys.stdin if line.strip()])
