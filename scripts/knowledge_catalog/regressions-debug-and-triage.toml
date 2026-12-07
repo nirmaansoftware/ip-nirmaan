@@ -1,0 +1,11 @@
+title = "Regressions, debug and triage"
+level = "E"
+start_with = "checking-a-chip"
+
+lessons = [
+  {id = "rdt-01", title = "Building a regression"},
+  {id = "rdt-02", title = "Merging coverage and ranking tests"},
+  {id = "rdt-03", title = "Triage: signatures and buckets"},
+  {id = "rdt-04", title = "Debug to the first cause"},
+  {id = "rdt-05", title = "Flaky and unrepeatable failures"},
+]

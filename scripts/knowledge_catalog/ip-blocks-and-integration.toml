@@ -1,0 +1,13 @@
+title = "IP blocks and integration"
+level = "S/E"
+start_with = "what-is-chip-ip"
+
+lessons = [
+  {id = "ipi-01", title = "Soft, firm and hard IP"},
+  {id = "ipi-02", title = "What is in an IP delivery"},
+  {id = "ipi-03", title = "A peripheral end to end"},
+  {id = "ipi-04", title = "Clocks, resets and the address map at integration"},
+  {id = "ipi-05", title = "Constraints that travel with the IP"},
+  {id = "ipi-06", title = "Power domains in brief"},
+  {id = "ipi-07", title = "Judging IP quality"},
+]

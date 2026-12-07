@@ -30,8 +30,8 @@ Every page meets this site's rules: fonts self-hosted, no third-party
 requests, and no inline script except the theme bootstrap every page shares
 (so the CSP needs no new hash).
 
-Tracks, courses and lessons (council record 2026-12-07): the tabs are the overview and five tracks
-(the hubs); the twelve explainers are the course "Chips for everyone"; a published course has a page at
+Tracks, courses and lessons (council record 2026-12-07): the tabs are "Start" (the overview)
+and five tracks (the hubs); the twelve explainers are the course "Chips for everyone"; a published course has a page at
 `/knowledge/<course>/`.
 
 `scripts/knowledge_catalog/` is the source of truth: `tracks.toml` places the courses (in suggested-route
