@@ -147,13 +147,15 @@ circle with straight arrows (curved when two states point at each other); the
 table has one row per clock of the sequence, with the state during the clock,
 the input, the output (a Moore output from the state, a Mealy output from the
 transition) and the state after the clock edge. The kit's `data-kit="fsm"`
-player (`site/README.md`, "Knowledge kit") steps through those rows.
+player (`site/README.md`, "Knowledge kit") steps through those rows; a page
+using it links `fsm.css` after `kit.css` and `fsm.js` after `core.js`.
 
 ## Classes the drawings use
 
 The drawings carry no colours. The kit's stylesheets colour them with the
 site's custom properties (in a player, lines and text in the text colour,
-shapes unfilled; `kd-wave` in `site/knowledge/kit/v1/wave.css`).
+shapes unfilled; `kd-wave` in `site/knowledge/kit/v1/wave.css`, `kd-fsm` in
+`fsm.css`).
 Classes: `kd` on every drawing, then `kd-tt`, `kd-gate`, `kd-bits`,
 `kd-wave` or `kd-fsm`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
 `kd-tt-bg`, `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; gates `kd-gate-body`,

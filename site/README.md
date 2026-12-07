@@ -117,6 +117,7 @@ storage, no randomness, no timers that repeat (`tests/test_knowledge_kit.py`).
 | `v1/wave.js` | `data-kit="wave"`: a cursor over a waveform drawn by `knowledge_draw.py wave`; Previous, Next, arrow keys, Home, End or a tap move it across the stored time points (`g.kd-cycle`); that point and its `tr[data-cycle]` row get `is-on`, the readout fills `data-kit-say` (`{t}` time, `{v}` values) | 3,000 |
 | `v1/wave.css` | Styles for `wave.js` and the `kd-wave` drawing; a page using the cursor links it after `kit.css`; the cursor glides only under `.motion` | 3,000 |
 | `v1/fsm.js` | `data-kit="fsm"`: a state machine player over a diagram and table drawn by `knowledge_draw.py fsm`; Back, Next, arrow keys, Home or End show one stored clock (`tr[data-step]`); its row, state (`g.kd-state`) and taken transition (`g.kd-arc`) get `is-on`, the readout fills `data-kit-say` (`{k}` clock, `{s}` state, `{i}` input, `{o}` output, `{n}` next state) | 3,000 |
+| `v1/fsm.css` | Styles for `fsm.js` and the `kd-fsm` drawing; a page using the player links it after `kit.css`; no motion | 3,000 |
 
 The kit's JS and CSS together stay within 30,000 bytes, and one page loads at
 most 12,000 of them (council record 2026-12-07, C9). The served files carry no

@@ -26,7 +26,7 @@ from pathlib import Path
 import pytest
 
 from test_knowledge_draw import _assert_accessible, kd
-from test_knowledge_kit import BANNED_JS, CEILINGS, CURRENT, PAGE_KIT, Node, _is_button, _kit, parse
+from test_knowledge_kit import BANNED_JS, CEILINGS, CURRENT, PAGE_KIT, Node, _is_button, _kit, _kit_load, parse
 
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE = ROOT / "knowledge-src" / "_example"
@@ -40,14 +40,30 @@ def _read(path: Path) -> str:
 # ---- Budget and APIs -------------------------------------------------------------------
 
 
-def test_fsm_js_stays_within_its_ceiling() -> None:
-    assert CEILINGS["fsm.js"] == 3_000
-    assert FSM_JS.stat().st_size <= 3_000
+FSM_CSS = CURRENT / "fsm.css"
+# The kit a lesson with the player, a stepper and a quiz links, in order.
+HEAD = "".join(f'<link rel="stylesheet" href="/knowledge/kit/v1/{n}">' for n in ("kit.css", "fsm.css")) + "".join(
+    f'<script src="/knowledge/kit/v1/{n}" defer></script>' for n in ("core.js", "stepper.js", "quiz.js", "fsm.js"))
 
 
-def test_a_page_with_the_player_stepper_and_quiz_stays_within_the_page_kit_budget() -> None:
-    load = sum((CURRENT / n).stat().st_size for n in ("core.js", "fsm.js", "stepper.js", "quiz.js", "kit.css"))
+@pytest.mark.parametrize("path", [FSM_JS, FSM_CSS], ids=lambda p: p.name)
+def test_fsm_files_stay_within_their_ceilings(path: Path) -> None:
+    assert CEILINGS[path.name] == 3_000
+    assert path.stat().st_size <= 3_000
+
+
+def test_the_page_budget_counts_the_component_stylesheet() -> None:
+    # The page budget test reads every kit file a page links, stylesheets included.
+    names = [n for _, n in _kit_load(HEAD)]
+    assert names == ["kit.css", "fsm.css", "core.js", "stepper.js", "quiz.js", "fsm.js"]
+    load = sum((CURRENT / n).stat().st_size for n in names)
     assert load <= PAGE_KIT, load
+
+
+def test_fsm_css_keeps_kit_css_untouched_and_moves_nothing() -> None:
+    css = _read(FSM_CSS)
+    assert "kd-fsm" not in _read(CURRENT / "kit.css")
+    assert not re.search(r"\b(?:transition|animation)\b", css)
 
 
 def test_fsm_js_uses_no_banned_api_and_never_runs_forever() -> None:
