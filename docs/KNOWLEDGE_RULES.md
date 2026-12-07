@@ -89,13 +89,15 @@ Figures and code: original. Drawn from the concept; nothing traced or copied.
 
 ## Sources
 
-- S1: {title}, {publisher}, {date}, {URL}. Access: free, no login, read on YYYY-MM-DD. Licence: {as stated, or "not stated"}. Used as: cited.
+- S1: {author or authors}, {title}, {publisher}, {date}, {URL}. Access: free, no login, read on YYYY-MM-DD. Licence: {as stated, or not stated} {licence URL, for Creative Commons}. Copyright notice: {as shown, or none shown}; used as: {cited, quoted | cited, not quoted}.
+
+Quoted words belong to their authors and stay under the licence named for their source; this repository's LICENSE does not cover them.
 
 ## Claims
 
 | # | Claim as on the page | Source | Where in the source | Verdict |
 |---|---|---|---|---|
-| 1 | ... | S1 | the quoted words | holds |
+| 1 | ... | S1 | {locator; then the quoted words (open source) or our paraphrase (section 6)} | holds |
 | 9 | Check yourself Q1: {question}: {correct answer} | S2 | ... | holds |
 
 Runs: {command}, {tool and version}, exit code, output hash (for every recorded run).
@@ -109,8 +111,10 @@ Review by: YYYY-MM-DD (lessons with dated facts).
   why. Files of the first twelve explainers also use `kept`, their word for
   `holds`.
 - Each quiz answer is its own row, whose claim starts `Check yourself Q<n>:`.
-- Every source records its access type, its licence if one is stated, and
-  "used as: cited".
+- Every source records its access type, its licence as stated (with the
+  licence's URL for a Creative Commons licence), its copyright notice as shown,
+  and one of the two "used as" forms: "used as: cited, quoted" (a source open
+  for reuse) or "used as: cited, not quoted" (section 6).
 - No wording that says a person approved, signed or verified the work: a check
   is an agent check, never a person's approval. The test lists the phrases.
 - About 40 claim rows is the working ceiling; a larger lesson splits.
@@ -194,6 +198,65 @@ files of their pages.
   boundary scan primer.
 - A site that refuses automated reading is not worked around: use another
   source or leave the claim out, and say so in the fact-check file.
+- **Quoting in fact-check files and blueprints.** The bullets above are about
+  lesson pages, which quote no source at all. The bullets from here to the end
+  of this section cover every file under `docs/knowledge-factcheck/` and
+  `docs/knowledge-blueprints/`, where a source's words may appear only as
+  evidence and only as these bullets allow. Each source is in one of two
+  classes, by the licence its own page states on the date it was read:
+  - **Open for reuse:** CC BY, CC BY-SA, CC0 or a public domain notice.
+    Wikipedia is in this class (background only, section 1). An arXiv paper
+    is in it only when its own arXiv page names one of these licences.
+  - **Not open for reuse:** every other source. This covers any NonCommercial
+    or NoDerivatives licence (MIT OpenCourseWare is CC BY-NC-SA 4.0), a
+    licence recorded as "not stated" (university notes, handouts and papers),
+    "all rights reserved" (company and vendor pages, annual reports and
+    filings), an arXiv paper under arXiv's own licence, and standards and
+    specifications. A licence that cannot be read on the date counts as not
+    stated.
+- **From an open source**, a claim row may quote the source's words
+  unchanged: at most 80 words from one source in one row, and at most 800
+  words from one source in one file. Quote only the words that carry the
+  claim.
+- **From a source not open for reuse**, a claim row never quotes a sentence.
+  It gives a locator a reader can follow (section heading, slide number or
+  page number) and says in our own words what the source states there. A
+  locator may include one phrase of at most six consecutive words of the
+  source in quotation marks, only where it is needed to find the passage or
+  to show the source's own term. Each row has at most one such phrase, and
+  each file at most 60 such words from one source. Standards and
+  specifications get the locator only, never their words.
+- Technical terms, names and symbols used in our own sentences are not
+  quotations. A constant or formula stated as a fact (2^n rows, a
+  resistivity) is recorded as the source gives it, with its locator.
+- When an open source supports the same claim, the row quotes the open source
+  and gives the other a locator.
+- **Never copied, from any source, into any file:** figures, diagrams,
+  photographs, tables, slide layouts, code, pseudo-code, waveforms, register
+  maps, exercises, problem sets, worked examples with their numbers, and quiz
+  questions or their answers.
+- **Attribution.** Each Sources line names the author or authors, the title,
+  the publisher, the date or "undated", the copyright notice as shown, the
+  URL, the licence as stated (with the licence's URL for a Creative Commons
+  licence) and either "used as: cited, quoted" (open sources) or "used as:
+  cited, not quoted". Any change made to quoted words (straight apostrophes,
+  typeset maths written as text, a cut marked "...") is listed once under the
+  Sources list.
+- Every fact-check file carries this line under its Sources list: "Quoted
+  words belong to their authors and stay under the licence named for their
+  source; this repository's LICENSE does not cover them." NOTICE carries one
+  standing entry saying the same for `docs/knowledge-factcheck/` and
+  `docs/knowledge-blueprints/`.
+- A source whose terms forbid reading or ingestion by AI or language models
+  without permission is not cited (OpenStax, 2026-12-07). No model is trained
+  on any source.
+- The check pass confirms that every quote is unchanged, comes from an open
+  source and is within the limits, and that every row citing a source not open
+  for reuse paraphrases it with a locator.
+- The twelve "Chips for everyone" files predate these bullets and are brought
+  under them file by file (council record 2026-12-07, addendum on quoting); a
+  change to one of them meanwhile follows them. On a request from a rights
+  holder, the quoted words are removed from the current file at once.
 
 ## 7. Product mentions
 
@@ -289,6 +352,7 @@ company, prices.
 | Section 9 drawn pictures and pointer-only controls | `test_every_svg_img_is_drawn_in_the_html`, `test_nothing_clickable_is_pointer_only` |
 | Section 7 product mentions | `test_lessons_never_mention_the_product`, `test_the_home_page_keeps_its_one_product_line` |
 | Section 3 files, names, verdicts and items | `test_every_lesson_has_its_fact_check_file`, `test_fact_check_files_are_named_by_slug`, `test_later_lessons_record_the_c16_items` |
+| Section 6 quoting, for lessons after the first course: each Sources line has a "used as" form; a NonCommercial, NoDerivatives, "not stated" or "all rights reserved" source is "cited, not quoted"; the carve-out line; no quoted run over six words in a row whose sources are all not open for reuse (the 80, 800 and 60 word limits are checked by reviewers) | `test_later_lessons_follow_the_quoting_rule`, `test_the_quoting_check_passes_a_seeded_good_file`, `test_the_quoting_check_fails_a_full_quote_from_a_closed_source` |
 
 A page is a lesson when it has a `#sources` section. Known defects on the
 pages live today sit in the test's `ALLOWLIST`, each naming the Wave 0 pull
