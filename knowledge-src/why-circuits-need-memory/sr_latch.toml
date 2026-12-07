@@ -1,0 +1,37 @@
+# The S-R latch of /knowledge/why-circuits-need-memory/: two NOR gates, each output wired back to an
+# input of the other. Q = NOR(R, Qn) and Qn = NOR(S, Q); Qn is the page's Q' (n for not). A circuit
+# with a loop lists every state a reader can reach by pressing S and R, starting from the first.
+inputs = ["S", "R"]
+outputs = ["Q", "Qn"]
+
+[[gate]]
+id = "Q"
+type = "nor"
+in = ["R", "Qn"]
+col = 0
+
+[[gate]]
+id = "Qn"
+type = "nor"
+in = ["Q", "S"]
+col = 0
+
+[[state]]  # the start: holding 0 (reset)
+in = { S = 0, R = 0 }
+out = { Q = 0, Qn = 1 }
+
+[[state]]  # S = 1 sets the latch
+in = { S = 1, R = 0 }
+out = { Q = 1, Qn = 0 }
+
+[[state]]  # S back to 0: holding 1 (set)
+in = { S = 0, R = 0 }
+out = { Q = 1, Qn = 0 }
+
+[[state]]  # R = 1 resets the latch
+in = { S = 0, R = 1 }
+out = { Q = 0, Qn = 1 }
+
+[[state]]  # S = R = 1, the pair to avoid: Q and Qn are both 0
+in = { S = 1, R = 1 }
+out = { Q = 0, Qn = 0 }
