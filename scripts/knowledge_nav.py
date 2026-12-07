@@ -9,8 +9,10 @@ From the catalog (scripts/knowledge_catalog/, council record 2026-12-07 C20) thi
 `<!-- knav:NAME -->` markers, every lesson's shell, tabs, breadcrumb, "Lesson k of N in <course>" (N is the
 planned count), jump list, notes lines and in-course pager, and in a lesson built from the template its kit tags,
 "Before this" line and "Words in this lesson" list; the track and home cards, the Suggested route,
-the course pages and site/sitemap.xml. Nothing planned appears. A lesson folder still "planned" in the
-catalog is a draft: noindex, its own navigation only, linked from nowhere (C21).
+the course pages and site/sitemap.xml. A lesson is published when its catalog row says `status = "live"`,
+and a course is live once one of its lessons is (the founder's decision of 2026-12-07, an addendum to the
+council record): its page lists every lesson in order, those not yet live as plain "coming soon" text. A
+lesson folder not "live" in the catalog is a draft: noindex, its own navigation only, linked from nowhere (C21).
 """
 from __future__ import annotations
 
@@ -76,8 +78,12 @@ class Course:
     start_with: str = ""
 
     @property
-    def published(self) -> bool:  # C7: a course goes live whole
-        return bool(self.lessons) and all(lesson.status == "live" for lesson in self.lessons)
+    def published(self) -> bool:  # live once one lesson is (founder's decision 2026-12-07, replacing C7's whole course)
+        return any(lesson.status == "live" for lesson in self.lessons)
+
+    @property
+    def live(self) -> list:
+        return [lesson for lesson in self.lessons if lesson.status == "live"]
 
 
 @dataclass(frozen=True)
@@ -160,8 +166,6 @@ def schema_problems(cat: Catalog) -> list[str]:
             problems.append(f"{at}: a course has 3 to 10 lessons (C1)")
         if course.start_with and course.start_with not in {x.slug for x in cat.lessons}:
             problems.append(f"{at}: start_with {course.start_with} is not a lesson")
-        if any(lesson.status == "live" for lesson in course.lessons) and not course.published:
-            problems.append(f"{at}: a course goes live with all its lessons or none (C7)")
         if course.published and not (course.tagline and course.outcomes):
             problems.append(f"{at}: a published course needs a tagline and outcomes")
         for lesson in course.lessons:
@@ -183,7 +187,7 @@ def schema_problems(cat: Catalog) -> list[str]:
 
 
 def state(lesson: Lesson) -> str:
-    """live; draft (a page, but its course is not published); or planned (no page)."""
+    """live; draft (a page, but the lesson is not yet live); or planned (no page)."""
     if lesson.status == "planned" and (KNOWLEDGE / lesson.slug / "index.html").is_file():
         return "draft"
     return lesson.status
@@ -286,7 +290,7 @@ def about(n: int) -> str:
 
 def course_meta(course: Course) -> str:
     level = " · ".join(LEVELS[code] for code in course.level.split("/"))
-    return f"{len(course.lessons)} lessons · {about(sum(map(minutes, course.lessons)))} · {level}"
+    return f"{len(course.lessons)} lessons · {about(sum(map(minutes, course.live)))} · {level}"
 
 
 def site_shell() -> tuple[str, str]:
@@ -318,6 +322,8 @@ def crumbs(cat: Catalog, lesson: Lesson) -> str:
            f' · {about(minutes(lesson))} · {LEVELS[lesson.level]}</p>')
     if not course.published:  # C21
         out += f'\n<p class="kdraft">Draft: this lesson belongs to {esc(course.title)}, a course that is not yet published.</p>'
+    elif lesson.status != "live":
+        out += '\n<p class="kdraft">Draft: this lesson is not yet published.</p>'
     return out
 
 
@@ -330,12 +336,13 @@ def notes() -> str:
 
 
 def lesson_end(cat: Catalog, lesson: Lesson) -> tuple[str, str | None]:
-    """The notes lines and the in-course pager (C20), and the page to prefetch."""
+    """The notes lines and the in-course pager (C20) over the course's live lessons, and the page to prefetch."""
     course = cat.courses[lesson.course]
     k, n = lesson.number, len(course.lessons)
-    if course.published:
+    if lesson.status == "live":
         here = f'Lesson {k} of {n} in <a href="{url(course.slug)}">{esc(course.title)}</a>'
-        p, q, later = course.lessons[k - 2] if k > 1 else None, course.lessons[k] if k < n else None, next_course(cat, course)
+        p = next((x for x in reversed(course.live) if x.number < k), None)
+        q, later = next((x for x in course.live if x.number > k), None), next_course(cat, course)
         prev = (p.url, "Previous", p.title, p.tagline) if p else (url(course.slug), "Course page", course.title, course.tagline)
         nxt = ((q.url, "Next", q.title, q.tagline) if q
                else (url(later.slug), "Next course", later.title, later.tagline) if later
@@ -344,7 +351,7 @@ def lesson_end(cat: Catalog, lesson: Lesson) -> tuple[str, str | None]:
         here, prev, nxt = f"Lesson {k} of {n} in {esc(course.title)}", None, (HOME[0], "Back to", *HOME[1:])
     pager = (f'<nav class="pager" aria-label="Previous and next lesson">\n<div class="wrap">\n'
              f'<p class="pager__where">{here}</p>\n<div class="kpager">\n{links(prev, nxt)}\n</div>\n</div>\n</nav>')
-    return notes() + "\n" + pager, nxt[0] if course.published else None
+    return notes() + "\n" + pager, nxt[0] if lesson.status == "live" else None
 
 
 def plain(markup: str) -> str:
@@ -535,7 +542,7 @@ def write_home(cat: Catalog) -> tuple[Path, str]:
     for d, track in enumerate(cat.tracks):
         first, groups = in_track(cat, track)
         courses = [c for _, cs in groups for c in cs]
-        count = len(first) + sum(len(c.lessons) for c in courses)
+        count = len(first) + sum(len(c.live) for c in courses)
         text = f"Courses: {and_list([c.title for c in courses])}. " if courses else ""
         if first:
             text += f"Lessons: {and_list([x.title for x in first])}" + "."[:not first[-1].title.endswith("?")]
@@ -582,8 +589,13 @@ def write_track(cat: Catalog, i: int) -> tuple[Path, str]:
 
 
 def lesson_list(lessons, detail: bool, indent: str = "        ") -> str:
-    """Lessons with their reading time; on a course page also their level label and tagline."""
-    items = "\n".join(f'{indent}  <li><a href="{x.url}">{esc(x.title)}</a> <span class="kroute__time">{about(minutes(x))}'
+    """Lessons with their reading time, or "Coming soon" and no link if not yet live; on a course page also
+    their level label and tagline."""
+    def head(x: Lesson) -> str:
+        if x.status != "live":
+            return f'{esc(x.title)} <span class="kroute__time">Coming soon'
+        return f'<a href="{x.url}">{esc(x.title)}</a> <span class="kroute__time">{about(minutes(x))}'
+    items = "\n".join(f"{indent}  <li>{head(x)}"
                       + (f' · {LEVELS[x.level]}</span><span class="kroute__tag">{esc(x.tagline)}</span>' if detail
                          else "</span>") + "</li>" for x in lessons)
     return f'{indent}<ol class="kroute__lessons" start="{lessons[0].number}">\n{items}\n{indent}</ol>'
@@ -601,7 +613,8 @@ def write_course(cat: Catalog, course: Course, home: str) -> tuple[Path, str]:
     trail = "".join(f'          <li><a href="{h}">{esc(t)}</a></li>\n' for h, t in [("/", "Home"), ("/knowledge/", "Knowledge")]
                     + [(url(t.slug), t.label) for t in cat.tracks if t.slug == course.track])
     start = next((f'    <p class="section__text">Start with <a href="{x.url}">{esc(x.title)}</a>, from'
-                  f' {esc(cat.courses[x.course].title)}.</p>\n' for x in cat.lessons if x.slug == course.start_with), "")
+                  f' {esc(cat.courses[x.course].title)}.</p>\n' for x in cat.lessons
+                  if x.slug == course.start_with and x.status == "live"), "")
     modules: list[tuple[str, list[Lesson]]] = []
     for x in course.lessons:
         if not modules or modules[-1][0] != x.module:
@@ -613,7 +626,7 @@ def write_course(cat: Catalog, course: Course, home: str) -> tuple[Path, str]:
     route = published(cat)
     before = route[route.index(course) - 1] if route.index(course) else None
     prev = (url(before.slug), "Previous course", before.title, before.tagline) if before else (HOME[0], "Previous", *HOME[1:])
-    one = course.lessons[0]
+    one = course.live[0]
     main = (f'<main id="main" tabindex="-1">\n<section class="page-head" aria-labelledby="page-title">\n'
             f'  <div class="page-head__grid" aria-hidden="true"></div>\n  <div class="wrap page-head__inner">\n'
             f'    <div class="page-head__copy">\n      <nav aria-label="Breadcrumb" class="crumbs mono">\n'
@@ -626,7 +639,7 @@ def write_course(cat: Catalog, course: Course, home: str) -> tuple[Path, str]:
             f'    <div class="section__head">\n      <h2 class="section__title display" id="lessons-title">The lessons</h2>\n'
             f'      <p class="section__text">You will be able to {esc(course.outcomes)}</p>\n    </div>\n'
             f'{start}  <div class="kroute">\n{lists}\n  </div>\n  </div>\n</section>\n'
-            + block("end", shell_end(prev, (one.url, "Start with lesson 1", one.title, one.tagline))) + "\n</main>")
+            + block("end", shell_end(prev, (one.url, f"Start with lesson {one.number}", one.title, one.tagline))) + "\n</main>")
     page = re.sub(r'<main id="main".*?</main>', lambda _: main, page, count=1, flags=re.S)
     page = re.sub(r'<div class="dock".*?</div>\n\n|  <!--.*?-->\n', "", page, flags=re.S)  # as on the lessons
     return KNOWLEDGE / course.slug / "index.html", page
@@ -634,7 +647,7 @@ def write_course(cat: Catalog, course: Course, home: str) -> tuple[Path, str]:
 
 def write_sitemap(cat: Catalog) -> tuple[Path, str]:
     urls = ["/", "/knowledge/"] + [url(t.slug) for t in cat.tracks]
-    urls += [u for c in published(cat) for u in [url(c.slug), *(x.url for x in c.lessons)]]
+    urls += [u for c in published(cat) for u in [url(c.slug), *(x.url for x in c.live)]]
     urls += learner_urls(cat)
     return SITE / "sitemap.xml", ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/'
                                   'schemas/sitemap/0.9">\n' + "".join(f"  <url>\n    <loc>{SITE_URL}{u}</loc>\n  </url>\n"
@@ -814,9 +827,9 @@ def one_minute(lesson: Lesson) -> str | None:
 
 
 def write_notes(cat: Catalog, home: str, course: Course, terms: list[Term]) -> tuple[Path, str]:
-    """A course's notes: each lesson's "In one minute" and its words, generated from what the lessons hold."""
+    """A course's notes: each live lesson's "In one minute" and its words, generated from what the lessons hold."""
     parts, have_recap, have_words = [], 0, 0
-    for x in course.lessons:
+    for x in course.live:
         recap, words = one_minute(x), [t for t in terms if t.lesson == x]
         have_recap += recap is not None
         have_words += bool(words)
@@ -830,7 +843,7 @@ def write_notes(cat: Catalog, home: str, course: Course, terms: list[Term]) -> t
             + (term_list(sorted(words, key=lambda t: t.key), "kgloss", False) + "\n" if words
                else '      <p class="knotes__missing">This lesson marks no defined words yet.</p>\n')
             + "    </article>")
-    n = len(course.lessons)
+    n = len(course.live)
     text = (f'{have_recap} of {n} lessons have an "In one minute" section and {have_words} of {n} mark their words.'
             " Lessons written before these sections show only their title and link here.")
     lede = f"Every lesson of {course.title} on one page, to read or print."
@@ -880,13 +893,13 @@ def structured_data(cat: Catalog, path: Path, page: str) -> str:
                       "url": SITE_URL + here, "educationalLevel": LEVELS[lesson.level],
                       "timeRequired": f"PT{minutes(lesson)}M", **common,
                       **({"isPartOf": {"@type": "Course", "name": whole.title, "url": SITE_URL + url(whole.slug)}}
-                         if whole.published else {})})
+                         if lesson.status == "live" else {})})
     elif course and course.published:
         graph.append({"@type": "Course", "name": course.title, "description": course.tagline, "url": SITE_URL + here,
                       "educationalLevel": " · ".join(LEVELS[c] for c in course.level.split("/")),
-                      "timeRequired": f"PT{sum(map(minutes, course.lessons))}M", **common,
+                      "timeRequired": f"PT{sum(map(minutes, course.live))}M", **common,
                       "hasPart": [{"@type": "LearningResource", "name": x.title, "url": SITE_URL + x.url}
-                                  for x in course.lessons]})
+                                  for x in course.live]})
     data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
     return f'<script type="application/ld+json">{data.replace("<", chr(92) + "u003c")}</script>'
 
