@@ -121,7 +121,7 @@ slots carry `data-kit-v` (0 is the top bit) and its reading line
 
 The drawings carry no colours. The kit's stylesheets colour them with the
 site's custom properties (in a player, lines and text in the text colour,
-shapes unfilled).
+shapes unfilled; `kd-wave` in `site/knowledge/kit/v1/wave.css`).
 Classes: `kd` on every drawing, then `kd-tt`, `kd-gate`, `kd-bits` or
 `kd-wave`; truth tables `kd-tt-row` (with `data-in`, `data-out`), `kd-tt-bg`,
 `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; gates `kd-gate-body`,
@@ -136,4 +136,5 @@ moves it); tables `kd-table`, with `tr[data-cycle]` rows.
 
 A waveform becomes a cursor with the kit's `data-kit="wave"` (`site/README.md`,
 "Knowledge kit"): put the drawn SVG and its `--format html` table inside one
-element with that attribute, Previous and Next buttons and a readout.
+element with that attribute, Previous and Next buttons and a readout, and link
+`wave.css` after `kit.css` and `wave.js` after `core.js`.

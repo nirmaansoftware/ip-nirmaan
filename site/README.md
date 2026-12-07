@@ -98,10 +98,11 @@ The terminal and the ladder have a Replay button.
 Shared lesson scripts in `knowledge/kit/v1/`, served with an immutable cache
 header, so a changed file gets a new version folder, never an edit in place. A
 page loads `core.js` first, then only the components it uses, all `defer`, and
-opts in with `data-kit="<name>"`. The kit reads every word from the page and
-only moves between states the HTML already holds; with scripts off the page is
-complete. No fetch, no storage, no randomness, no timers that repeat
-(`tests/test_knowledge_kit.py`).
+opts in with `data-kit="<name>"`. A component with styles of its own has a
+`<name>.css` beside its script, linked after `kit.css` only by pages that use
+it. The kit reads every word from the page and only moves between states the
+HTML already holds; with scripts off the page is complete. No fetch, no
+storage, no randomness, no timers that repeat (`tests/test_knowledge_kit.py`).
 
 | File | What it does | Ceiling (bytes) |
 |---|---|---|
@@ -114,6 +115,7 @@ complete. No fetch, no storage, no randomness, no timers that repeat
 | `v1/bits.js` | `data-kit="bits"`: bit register; native toggle buttons `[data-kit-bit]` (`aria-pressed`, top bit first) pick the stored row of a `knowledge_draw.py bit-states` table (its `th scope=row` holds the pattern), which gets `is-on` and `aria-current`; the picture's `[data-kit-v]` slots show the pattern, `[data-kit-read]` and the readout the row's unsigned, signed and hex readings; nothing converted | 3,000 |
 | `v1/bits.css` | Styles for `bits.js`: the drawing in the text colour, the row in use marked; a page using the bit register links it | 3,000 |
 | `v1/wave.js` | `data-kit="wave"`: a cursor over a waveform drawn by `knowledge_draw.py wave`; Previous, Next, arrow keys, Home, End or a tap move it across the stored time points (`g.kd-cycle`); that point and its `tr[data-cycle]` row get `is-on`, the readout fills `data-kit-say` (`{t}` time, `{v}` values) | 3,000 |
+| `v1/wave.css` | Styles for `wave.js` and the `kd-wave` drawing; a page using the cursor links it after `kit.css`; the cursor glides only under `.motion` | 3,000 |
 
 The kit's JS and CSS together stay within 30,000 bytes, and one page loads at
 most 12,000 of them (council record 2026-12-07, C9). The served files carry no

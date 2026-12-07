@@ -23,7 +23,7 @@ from pathlib import Path
 
 import pytest
 
-from test_knowledge_kit import BANNED_JS, CEILINGS, CURRENT, PAGE_KIT, Node, _is_button, _kit, parse
+from test_knowledge_kit import BANNED_JS, CEILINGS, CURRENT, PAGE_KIT, Node, _is_button, _kit, _kit_load, parse
 
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE = ROOT / "knowledge-src" / "_example"
@@ -37,14 +37,31 @@ def _read(path: Path) -> str:
 # ---- Budget and APIs -------------------------------------------------------------------
 
 
-def test_wave_js_stays_within_its_ceiling() -> None:
-    assert CEILINGS["wave.js"] == 3_000
-    assert WAVE_JS.stat().st_size <= 3_000
+WAVE_CSS = CURRENT / "wave.css"
+# The kit a lesson with the cursor, a stepper and a quiz links, in order.
+HEAD = "".join(f'<link rel="stylesheet" href="/knowledge/kit/v1/{n}">' for n in ("kit.css", "wave.css")) + "".join(
+    f'<script src="/knowledge/kit/v1/{n}" defer></script>' for n in ("core.js", "stepper.js", "quiz.js", "wave.js"))
 
 
-def test_a_page_with_the_cursor_stepper_and_quiz_stays_within_the_page_kit_budget() -> None:
-    load = sum((CURRENT / n).stat().st_size for n in ("core.js", "wave.js", "stepper.js", "quiz.js", "kit.css"))
+@pytest.mark.parametrize("path", [WAVE_JS, WAVE_CSS], ids=lambda p: p.name)
+def test_wave_files_stay_within_their_ceilings(path: Path) -> None:
+    assert CEILINGS[path.name] == 3_000
+    assert path.stat().st_size <= 3_000
+
+
+def test_the_page_budget_counts_the_component_stylesheet() -> None:
+    # The page budget test reads every kit file a page links, stylesheets included.
+    names = [n for _, n in _kit_load(HEAD)]
+    assert names == ["kit.css", "wave.css", "core.js", "stepper.js", "quiz.js", "wave.js"]
+    load = sum((CURRENT / n).stat().st_size for n in names)
     assert load <= PAGE_KIT, load
+
+
+def test_wave_css_keeps_kit_css_untouched_and_its_motion_off_when_reduced() -> None:
+    css = _read(WAVE_CSS)
+    assert "kd-wave" not in _read(CURRENT / "kit.css")
+    assert re.search(r"@media \(prefers-reduced-motion: reduce\) \{\s*\.motion \.kd-cursor \{ transition: none; \}", css)
+    assert "infinite" not in css
 
 
 def test_wave_js_uses_no_banned_api_and_never_runs_forever() -> None:
