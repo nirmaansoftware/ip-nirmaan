@@ -70,7 +70,7 @@ these fields, in this order:
 | Kit | Components used, only from those that exist: `stepper`, `quiz`, `gates`, `bits`, `wave`, `fsm` (C11, Wave 0). |
 | Stops | 3 to 6, one heading each, and one worked example with numbers. |
 | Try it | The one thing the learner changes. |
-| Check yourself | 4 to 6 questions with answers, each mapped to an objective; at least one on the misconception, one from two lessons back in the suggested route. The two-lessons-back question follows the route (across a course boundary where needed) and is tied to that earlier lesson's objective: a documented exception to "each question tied to an objective of this lesson" (C8). |
+| Check yourself | 4 to 6 questions with answers, each mapped to an objective; at least one on the misconception, one from two lessons back in the suggested route. The two-lessons-back question follows the route (across a course boundary where needed) and is tied to that earlier lesson's objective: a documented exception to "each question tied to an objective of this lesson" (C8). "Two lessons back" is counted on the suggested route restricted to this course and the courses its "Before this" line names. Where that lands on a lesson with no objectives (a dated facts lesson) or one the learner may not have taken, the row retrieves from a prerequisite lesson instead and says so: a documented exception, read by the owner seat at G3. |
 | Terms | Words the lesson defines with `<dfn>`. A term is defined in one lesson only. |
 | Recorded run | Whether a waveform on the page needs a recorded Icarus Verilog or Verilator run (C17), and of what. Sources of runs live in `knowledge-src/<slug>/`. |
 | Simplified model | The line a computing picture shows about what it leaves out (C17). |
