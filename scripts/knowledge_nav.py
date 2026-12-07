@@ -24,7 +24,7 @@ KNOWLEDGE = SITE / "knowledge"
 
 # (slug, tab label, overview card tagline)
 TOPICS = [
-    ("how-chips-work", "How chips work", "What is inside a chip: billions of tiny switches, and how they compute."),
+    ("how-chips-work", "How chips work", "What is inside a chip, how it computes, and the many kinds of chips."),
     ("making-chips", "Making chips", "From sand to a finished chip: the materials, the machines and the chemistry."),
     ("chip-ip", "Chip IP", "The ready-made blocks most chips are built from, and who sells them."),
     ("designing-chips", "Chip design", "How an idea becomes a chip design, and why most of the work is checking it."),
@@ -34,6 +34,7 @@ TOPICS = [
 # The reading path, in order: (slug, topic slug, card name, card tagline)
 PATH = [
     ("inside-a-chip", "how-chips-work", "What is inside a chip?", "Billions of tiny switches, and how they compute."),
+    ("kinds-of-chips", "how-chips-work", "Many kinds of chips", "Chips that think, remember, sense, talk and handle power."),
     ("sand-to-wafer", "making-chips", "Sand to wafer", "How plain sand becomes a shiny silicon wafer, in 8 stops."),
     ("india-sand-to-chips", "making-chips", "India to chips", "Where India finds the sand, and how chips get printed."),
     ("how-chips-get-printed", "making-chips", "Printing a chip", "Inside the machine that prints chips with light."),
