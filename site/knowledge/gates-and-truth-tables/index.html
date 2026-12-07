@@ -27,9 +27,9 @@
 @layer pages {
   .kgates { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); margin-top: var(--s2); }
   .gates svg { display: block; width: 100%; max-width: 15rem; height: auto; }
-  .kd-table { border-collapse: collapse; font-family: var(--mono); margin-top: 0.5rem; }
-  .kd-table caption { text-align: left; font-size: var(--fs-small); color: var(--ink-2); max-width: 46ch; }
-  .kd-table :is(th, td) { padding: 0.2rem 0.9rem; border-bottom: 1px solid var(--line-2); text-align: center; }
+  .kd-table { margin-top: 0.5rem; }
+  .kd-table caption { font-size: var(--fs-small); }
+  .kd-table :is(th, td) { text-align: center; }
   .kswitch[data-kit-step] ~ .kgates > .gates { display: none; }
   .kswitch[data-kit-step="0"] ~ .kgates > .kg0, .kswitch[data-kit-step="1"] ~ .kgates > .kg1,
   .kswitch[data-kit-step="2"] ~ .kgates > .kg2, .kswitch[data-kit-step="3"] ~ .kgates > .kg3,
@@ -176,9 +176,9 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Five two-input gates, one at a time</h2>
-<div class="kswitch" data-kit="stepper" data-kit-count="Gate {k} of {n}.">
-<ol data-kit-steps>
-<li>NAND: Y is 0 only when A and B are both 1, so the answer is 0. Press A and B to light that row.</li>
+<div class="kswitch" id="gate-switch" data-kit="stepper" data-kit-predict data-kit-count="Gate {k} of {n}.">
+<ol data-kit-steps data-kit-answer>
+<li>NAND: press A and B so both are 1, and read Y in the lit row.</li>
 <li>AND: Y is 1 only when A and B are both 1: the NAND column flipped.</li>
 <li>OR: Y is 1 when A, B or both are 1. Only A = B = 0 gives 0.</li>
 <li>NOR: Y is 1 only when A and B are both 0: the OR column flipped.</li>
@@ -199,32 +199,42 @@
 </div>
 <div class="kgates">
 <div class="gates kg0" data-kit="gates">
+<div data-kit-answer="gate-switch">
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-gate" id="g-nand" viewBox="0 0 236 120" role="img" aria-label="NAND gate: inputs A and B, output Y"><path class="kd-gate-body" d="M76 20H116A40 40 0 0 1 116 100H76Z"/><circle class="kd-bubble" cx="162" cy="60" r="6"/><text class="kd-name" x="18" y="51.7" text-anchor="end">A</text><text class="kd-v" x="50" y="38.7" text-anchor="middle" data-kit-in="0">0</text><text class="kd-name" x="18" y="78.3" text-anchor="end">B</text><text class="kd-v" x="50" y="65.3" text-anchor="middle" data-kit-in="1">0</text><path class="kd-wire" d="M24 46.7H76M24 73.3H76M168 60H216"/><text class="kd-name" x="222" y="65" text-anchor="start">Y</text><text class="kd-v" x="192" y="52" text-anchor="middle" data-kit-out="0">1</text></svg>
 <table class="kd-table kd-tt-table" id="g-nand-table"><caption>NAND truth table</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-out">Y</th></tr></thead><tbody><tr data-row="0" data-in="00" data-out="1" data-say="A = 0, B = 0, so Y = 1"><td>0</td><td>0</td><td>1</td></tr><tr data-row="1" data-in="01" data-out="1" data-say="A = 0, B = 1, so Y = 1"><td>0</td><td>1</td><td>1</td></tr><tr data-row="2" data-in="10" data-out="1" data-say="A = 1, B = 0, so Y = 1"><td>1</td><td>0</td><td>1</td></tr><tr data-row="3" data-in="11" data-out="0" data-say="A = 1, B = 1, so Y = 0"><td>1</td><td>1</td><td>0</td></tr></tbody></table>
+</div>
 <div class="kit-ctl"><div class="kit-btns" role="group" aria-label="NAND inputs"><button type="button" data-kit-input aria-pressed="false">A</button><button type="button" data-kit-input aria-pressed="false">B</button></div>
 <p data-kit-readout aria-live="polite">Press A or B to flip it.</p></div>
 </div>
 <div class="gates kg1" data-kit="gates">
+<div data-kit-answer="gate-switch">
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-gate" id="g-and" viewBox="0 0 224 120" role="img" aria-label="AND gate: inputs A and B, output Y"><path class="kd-gate-body" d="M76 20H116A40 40 0 0 1 116 100H76Z"/><text class="kd-name" x="18" y="51.7" text-anchor="end">A</text><text class="kd-v" x="50" y="38.7" text-anchor="middle" data-kit-in="0">0</text><text class="kd-name" x="18" y="78.3" text-anchor="end">B</text><text class="kd-v" x="50" y="65.3" text-anchor="middle" data-kit-in="1">0</text><path class="kd-wire" d="M24 46.7H76M24 73.3H76M156 60H204"/><text class="kd-name" x="210" y="65" text-anchor="start">Y</text><text class="kd-v" x="180" y="52" text-anchor="middle" data-kit-out="0">0</text></svg>
 <table class="kd-table kd-tt-table" id="g-and-table"><caption>AND truth table</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-out">Y</th></tr></thead><tbody><tr data-row="0" data-in="00" data-out="0" data-say="A = 0, B = 0, so Y = 0"><td>0</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="01" data-out="0" data-say="A = 0, B = 1, so Y = 0"><td>0</td><td>1</td><td>0</td></tr><tr data-row="2" data-in="10" data-out="0" data-say="A = 1, B = 0, so Y = 0"><td>1</td><td>0</td><td>0</td></tr><tr data-row="3" data-in="11" data-out="1" data-say="A = 1, B = 1, so Y = 1"><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+</div>
 <div class="kit-ctl"><div class="kit-btns" role="group" aria-label="AND inputs"><button type="button" data-kit-input aria-pressed="false">A</button><button type="button" data-kit-input aria-pressed="false">B</button></div>
 <p data-kit-readout aria-live="polite">Press A or B to flip it.</p></div>
 </div>
 <div class="gates kg2" data-kit="gates">
+<div data-kit-answer="gate-switch">
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-gate" id="g-or" viewBox="0 0 224 120" role="img" aria-label="OR gate: inputs A and B, output Y"><path class="kd-gate-body" d="M76 20Q96 60 76 100Q124 100 156 60Q124 20 76 20Z"/><text class="kd-name" x="18" y="51.7" text-anchor="end">A</text><text class="kd-v" x="50" y="38.7" text-anchor="middle" data-kit-in="0">0</text><text class="kd-name" x="18" y="78.3" text-anchor="end">B</text><text class="kd-v" x="50" y="65.3" text-anchor="middle" data-kit-in="1">0</text><path class="kd-wire" d="M24 46.7H84.9M24 73.3H84.9M156 60H204"/><text class="kd-name" x="210" y="65" text-anchor="start">Y</text><text class="kd-v" x="180" y="52" text-anchor="middle" data-kit-out="0">0</text></svg>
 <table class="kd-table kd-tt-table" id="g-or-table"><caption>OR truth table</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-out">Y</th></tr></thead><tbody><tr data-row="0" data-in="00" data-out="0" data-say="A = 0, B = 0, so Y = 0"><td>0</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="01" data-out="1" data-say="A = 0, B = 1, so Y = 1"><td>0</td><td>1</td><td>1</td></tr><tr data-row="2" data-in="10" data-out="1" data-say="A = 1, B = 0, so Y = 1"><td>1</td><td>0</td><td>1</td></tr><tr data-row="3" data-in="11" data-out="1" data-say="A = 1, B = 1, so Y = 1"><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+</div>
 <div class="kit-ctl"><div class="kit-btns" role="group" aria-label="OR inputs"><button type="button" data-kit-input aria-pressed="false">A</button><button type="button" data-kit-input aria-pressed="false">B</button></div>
 <p data-kit-readout aria-live="polite">Press A or B to flip it.</p></div>
 </div>
 <div class="gates kg3" data-kit="gates">
+<div data-kit-answer="gate-switch">
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-gate" id="g-nor" viewBox="0 0 236 120" role="img" aria-label="NOR gate: inputs A and B, output Y"><path class="kd-gate-body" d="M76 20Q96 60 76 100Q124 100 156 60Q124 20 76 20Z"/><circle class="kd-bubble" cx="162" cy="60" r="6"/><text class="kd-name" x="18" y="51.7" text-anchor="end">A</text><text class="kd-v" x="50" y="38.7" text-anchor="middle" data-kit-in="0">0</text><text class="kd-name" x="18" y="78.3" text-anchor="end">B</text><text class="kd-v" x="50" y="65.3" text-anchor="middle" data-kit-in="1">0</text><path class="kd-wire" d="M24 46.7H84.9M24 73.3H84.9M168 60H216"/><text class="kd-name" x="222" y="65" text-anchor="start">Y</text><text class="kd-v" x="192" y="52" text-anchor="middle" data-kit-out="0">1</text></svg>
 <table class="kd-table kd-tt-table" id="g-nor-table"><caption>NOR truth table</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-out">Y</th></tr></thead><tbody><tr data-row="0" data-in="00" data-out="1" data-say="A = 0, B = 0, so Y = 1"><td>0</td><td>0</td><td>1</td></tr><tr data-row="1" data-in="01" data-out="0" data-say="A = 0, B = 1, so Y = 0"><td>0</td><td>1</td><td>0</td></tr><tr data-row="2" data-in="10" data-out="0" data-say="A = 1, B = 0, so Y = 0"><td>1</td><td>0</td><td>0</td></tr><tr data-row="3" data-in="11" data-out="0" data-say="A = 1, B = 1, so Y = 0"><td>1</td><td>1</td><td>0</td></tr></tbody></table>
+</div>
 <div class="kit-ctl"><div class="kit-btns" role="group" aria-label="NOR inputs"><button type="button" data-kit-input aria-pressed="false">A</button><button type="button" data-kit-input aria-pressed="false">B</button></div>
 <p data-kit-readout aria-live="polite">Press A or B to flip it.</p></div>
 </div>
 <div class="gates kg4" data-kit="gates">
+<div data-kit-answer="gate-switch">
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-gate" id="g-xor" viewBox="0 0 224 120" role="img" aria-label="XOR gate: inputs A and B, output Y"><path class="kd-gate-body" d="M86 20Q106 60 86 100Q128 100 156 60Q128 20 86 20Z"/><path class="kd-gate-back" d="M76 20Q96 60 76 100"/><text class="kd-name" x="18" y="51.7" text-anchor="end">A</text><text class="kd-v" x="50" y="38.7" text-anchor="middle" data-kit-in="0">0</text><text class="kd-name" x="18" y="78.3" text-anchor="end">B</text><text class="kd-v" x="50" y="65.3" text-anchor="middle" data-kit-in="1">0</text><path class="kd-wire" d="M24 46.7H84.9M24 73.3H84.9M156 60H204"/><text class="kd-name" x="210" y="65" text-anchor="start">Y</text><text class="kd-v" x="180" y="52" text-anchor="middle" data-kit-out="0">0</text></svg>
 <table class="kd-table kd-tt-table" id="g-xor-table"><caption>XOR truth table</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-out">Y</th></tr></thead><tbody><tr data-row="0" data-in="00" data-out="0" data-say="A = 0, B = 0, so Y = 0"><td>0</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="01" data-out="1" data-say="A = 0, B = 1, so Y = 1"><td>0</td><td>1</td><td>1</td></tr><tr data-row="2" data-in="10" data-out="1" data-say="A = 1, B = 0, so Y = 1"><td>1</td><td>0</td><td>1</td></tr><tr data-row="3" data-in="11" data-out="0" data-say="A = 1, B = 1, so Y = 0"><td>1</td><td>1</td><td>0</td></tr></tbody></table>
+</div>
 <div class="kit-ctl"><div class="kit-btns" role="group" aria-label="XOR inputs"><button type="button" data-kit-input aria-pressed="false">A</button><button type="button" data-kit-input aria-pressed="false">B</button></div>
 <p data-kit-readout aria-live="polite">Press A or B to flip it.</p></div>
 </div>
@@ -251,7 +261,7 @@
 <li>A <dfn id="term-nor-gate">NOR gate</dfn> is OR then NOT: 1 only when every input is 0.</li>
 <li>An <dfn id="term-xor-gate">XOR gate</dfn> (exclusive OR) gives 1 when its two inputs differ.</li>
 </ul>
-<p>If you read "A or B" as one or the other, but not both, you are describing XOR, not OR. The two agree on three rows and differ on one: A = B = 1, where OR gives 1 and XOR gives 0. Check it in the picture: choose OR, set both inputs to 1, then choose XOR.</p>
+<p>If you read "A or B" as one or the other, but not both, you are describing XOR, not OR. The two agree on three rows and differ on one: A = B = 1, where OR gives 1 and XOR gives 0. Check it in the picture: choose OR and set both inputs to 1, then choose XOR and set both inputs to 1 there too.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: XNOR</summary>
 <p>XNOR (exclusive NOR) is XOR with its output flipped: it gives 1 when its inputs are the same, so a two-input XNOR checks whether two bits are equal.</p>
