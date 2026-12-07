@@ -18,10 +18,10 @@
       "command": "verilator --lint-only -Wall -j 1 --timing clock_path_tb.v clock_path.v",
       "exit_code": 0,
       "log_lines": 3,
-      "log_sha256": "09c766c79fad9451b3b88f962d8a7891785f8b7b5e46c7d6e2d286ec18162b2d",
+      "log_sha256": "3b3f7c2e240c6bbef87a2242e70ee59551bb08ecd1ef38aec6485cacd6c65b0f",
       "output": [
-        "- V e r i l a t i o n   R e p o r t: Verilator 5.052 <date> rev vUNKNOWN-built20260905",
-        "- Verilator: Built from 0.051 MB sources in 3 modules, into 0.044 MB in 3 C++ files needing 0.000 MB",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.049 MB sources in 4 modules, into 0.044 MB in 3 C++ files needing 0.000 MB",
         "- Verilator: Walltime <stripped>"
       ]
     },
@@ -56,16 +56,16 @@
   ],
   "tools": {
     "iverilog": {
-      "from": "PATH",
-      "version": "Icarus Verilog version 13.0 (stable) (v13_0)"
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
     },
     "verilator": {
-      "from": "PATH",
-      "version": "Verilator 5.052 2026-09-05 rev vUNKNOWN-built20260905"
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
     },
     "vvp": {
-      "from": "PATH",
-      "version": "Icarus Verilog runtime version 13.0 (stable) (v13_0)"
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
     }
   }
 }
