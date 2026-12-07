@@ -26,7 +26,7 @@ KNOWLEDGE = SITE / "knowledge"
 TOPICS = [
     ("how-chips-work", "How chips work", "What is inside a chip, how it computes, and the many kinds of chips."),
     ("making-chips", "Making chips", "From sand to a finished chip: the materials, the machines and the chemistry."),
-    ("chip-ip", "Chip IP", "The ready-made blocks most chips are built from, and who sells them."),
+    ("chip-ip", "Chip IP", "The ready-made blocks most chips are built from, who sells them, and how chips talk."),
     ("designing-chips", "Chip design", "How an idea becomes a chip design, and why most of the work is checking it."),
     ("who-makes-what", "Who makes what", "The chip business link by link, and where India stands."),
 ]
@@ -40,6 +40,7 @@ PATH = [
     ("how-chips-get-printed", "making-chips", "Printing a chip", "Inside the machine that prints chips with light."),
     ("wafer-to-chip", "making-chips", "From wafer to finished chip", "How each chip is tested, cut out, packed and stacked."),
     ("what-is-chip-ip", "chip-ip", "What is chip IP?", "Most chips are built from ready-made blocks."),
+    ("how-chips-talk", "chip-ip", "How chips talk to each other", "Shared rule books, lanes and packets, and checking the rules are kept."),
     ("idea-to-tape-out", "designing-chips", "From idea to the factory", "The chip-design subway, stop by stop."),
     ("checking-a-chip", "designing-chips", "Checking a chip", "Why so much of chip design is checking."),
     ("chip-business-map", "who-makes-what", "The chip business map", "Follow a chip down the river, link by link."),

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How chips talk to each other · IP Nirmaan Knowledge</title>
+<meta name="description" content="How chips talk: shared rule books called standards, lanes, packets with a check code, and how a block is checked against the rules: explained for curious kids, with a deeper layer for engineers.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/how-chips-talk/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/how-chips-talk/">
+<meta property="og:title" content="How chips talk to each other">
+<meta property="og:description" content="Chips understand each other because they all follow the same written rule books, and check every packet that arrives.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<style>
+/* VOICE everyday learning for a curious kid: how chips talk to each other
+   IDEA one primary message: chips understand each other only because they follow the same written rule books (standards)
+   PICTURE "Send a packet": chip A sends packet 7 down one lane to chip B; a bit can be flipped on the way, the check code catches it and B asks again
+   COLOUR shared tokens only: cobalt lane and label, ink outlines, card chips; a damaged bit and the noise turn warm orange
+   TYPE the site's own: Archivo display + Hanken Grotesk text
+   LAYOUT title band, picture under it (wide on big screens, tall on phones); one band per stop; quiz, sources */
+.sendbox{background:var(--card);border-radius:20px;padding:clamp(12px,2vw,22px)}
+.sv{display:block;width:100%;height:auto}
+.sv-tall{display:none;max-width:400px;margin:0 auto}
+@media(max-width:640px){.sv-wide{display:none}.sv-tall{display:block}}
+.sv text{fill:var(--ink);font:800 18px var(--body);text-anchor:middle}
+.sv .s{font:700 15px var(--body)}
+.sv .h{font:700 13px var(--body);fill:var(--soft)}
+.chipb{fill:var(--card);stroke:var(--ink);stroke-width:3}
+.wire{fill:none;stroke:var(--cob);stroke-width:3;stroke-linecap:round}
+.pk rect{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.pk .lb{fill:color-mix(in srgb,var(--cob) 24%,var(--bg))}
+.pk .cc{fill:var(--tint)}
+.motion .pk{transition:transform .6s ease}
+.sv-wide .at-a{transform:translate(-118px,0)}
+.sv-wide .at-b{transform:translate(112px,0)}
+.sv-tall .at-a{transform:translate(0,-170px)}
+.sv-tall .at-b{transform:translate(0,170px)}
+.bit.bad rect{fill:color-mix(in srgb,var(--hot) 30%,var(--bg));stroke:var(--hot);stroke-width:3}
+.noise{fill:none;stroke:var(--hot);stroke-width:4;stroke-linejoin:round}
+.sv .nz{fill:var(--hot)}
+.rp path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.off{visibility:hidden}
+.parts{margin:8px 0 0;padding-left:1.4em;max-width:80ch}
+.parts li{margin:2px 0}
+.pick{display:none}
+.js .pick{display:block}
+.readout{min-height:3.2em;font-weight:700;margin:12px 0 0;max-width:80ch}
+@media(prefers-reduced-motion:reduce){.pk{transition:none}}
+</style>
+<!-- knav:head -->
+<link rel="prefetch" href="/knowledge/idea-to-tape-out/" />
+<!-- /knav:head -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Overview</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/" aria-current="true">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/chip-ip/">Chip IP</a></li><li aria-current="page">Part 2</li></ol></nav>
+<p class="eyebrow">Chip IP · Part 8 of 12 in Knowledge</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>How chips talk to each other</h1>
+<p class="lead">The chips in a gadget talk to each other all the time. They understand each other only because every one of them follows the same written rule books, and checks the messages it receives.</p>
+</div>
+<div class="sendbox">
+<h3>Send a packet</h3>
+<svg class="sv sv-wide" viewBox="0 0 1000 290" role="img" aria-label="Two chips joined by one lane. Chip A on the left has sent packet 7 to chip B on the right. The packet has three parts: a label saying it goes to chip B and is packet 7, the data 1 0 1 1 0 0 1 0, and a check code saying the data holds 4 ones. Chip B counted 4 ones, so they match, and it answers: got it, packet 7.">
+<rect class="chipb" x="16" y="60" width="180" height="170" rx="14"/><text x="106" y="134">Chip A</text><text class="s" x="106" y="160">sender</text>
+<rect class="chipb" x="804" y="60" width="180" height="170" rx="14"/><text x="894" y="118">Chip B</text><text class="s" x="894" y="144">receiver</text><text class="s ck" x="894" y="196">4 ones: match</text>
+<path class="wire" d="M196 146H804M196 154H804M196 172H804M196 180H804"/>
+<text class="h" x="500" y="204">One lane: a pair of wires for each direction</text>
+<g class="noise-g off"><path class="noise" d="M490 6l-14 22 14 4-14 26"/><text class="h nz" x="530" y="24">noise</text></g>
+<g class="pk at-b">
+<rect class="lb" x="322" y="70" width="100" height="64" rx="6"/><text class="h" x="372" y="90">Label</text><text class="s" x="372" y="122">to B, #7</text>
+<rect x="422" y="70" width="192" height="64"/><text class="h" x="518" y="90">Data</text>
+<g class="bit"><rect x="422" y="98" width="24" height="36"/><text x="434" y="123">1</text></g>
+<g class="bit"><rect x="446" y="98" width="24" height="36"/><text x="458" y="123">0</text></g>
+<g class="bit" data-flip="1"><rect x="470" y="98" width="24" height="36"/><text x="482" y="123">1</text></g>
+<g class="bit"><rect x="494" y="98" width="24" height="36"/><text x="506" y="123">1</text></g>
+<g class="bit"><rect x="518" y="98" width="24" height="36"/><text x="530" y="123">0</text></g>
+<g class="bit"><rect x="542" y="98" width="24" height="36"/><text x="554" y="123">0</text></g>
+<g class="bit"><rect x="566" y="98" width="24" height="36"/><text x="578" y="123">1</text></g>
+<g class="bit"><rect x="590" y="98" width="24" height="36"/><text x="602" y="123">0</text></g>
+<rect class="cc" x="614" y="70" width="76" height="64" rx="6"/><text class="h" x="652" y="90">Check</text><text class="s" x="652" y="122">4 ones</text>
+</g>
+<g class="rp"><path d="M790 236H214M228 227l-14 9 14 9"/><text class="s rt" x="500" y="272">Got it, packet 7</text></g>
+</svg>
+<svg class="sv sv-tall" viewBox="0 0 360 700" role="img" aria-label="Two chips joined by one lane. Chip A at the top has sent packet 7 to chip B at the bottom. The packet has three parts: a label saying it goes to chip B and is packet 7, the data 1 0 1 1 0 0 1 0, and a check code saying the data holds 4 ones. Chip B counted 4 ones, so they match, and it answers: got it, packet 7.">
+<rect class="chipb" x="44" y="12" width="300" height="100" rx="14"/><text x="194" y="56">Chip A</text><text class="s" x="194" y="84">sender</text>
+<rect class="chipb" x="44" y="562" width="300" height="120" rx="14"/><text x="194" y="602">Chip B</text><text class="s" x="194" y="628">receiver</text><text class="s ck" x="194" y="660">4 ones: match</text>
+<path class="wire" d="M176 112V562M184 112V562M204 112V562M212 112V562"/>
+<text class="h" x="268" y="230">One lane</text>
+<g class="noise-g off"><path class="noise" d="M178 236l-14 22 14 4-14 26"/><text class="h nz" x="130" y="256">noise</text></g>
+<g class="pk at-b">
+<rect class="lb" x="44" y="300" width="76" height="64" rx="6"/><text class="h" x="82" y="320">Label</text><text class="s" x="82" y="352">to B, #7</text>
+<rect x="120" y="300" width="160" height="64"/><text class="h" x="200" y="320">Data</text>
+<g class="bit"><rect x="120" y="328" width="20" height="36"/><text x="130" y="353">1</text></g>
+<g class="bit"><rect x="140" y="328" width="20" height="36"/><text x="150" y="353">0</text></g>
+<g class="bit" data-flip="1"><rect x="160" y="328" width="20" height="36"/><text x="170" y="353">1</text></g>
+<g class="bit"><rect x="180" y="328" width="20" height="36"/><text x="190" y="353">1</text></g>
+<g class="bit"><rect x="200" y="328" width="20" height="36"/><text x="210" y="353">0</text></g>
+<g class="bit"><rect x="220" y="328" width="20" height="36"/><text x="230" y="353">0</text></g>
+<g class="bit"><rect x="240" y="328" width="20" height="36"/><text x="250" y="353">1</text></g>
+<g class="bit"><rect x="260" y="328" width="20" height="36"/><text x="270" y="353">0</text></g>
+<rect class="cc" x="280" y="300" width="64" height="64" rx="6"/><text class="h" x="312" y="320">Check</text><text class="s" x="312" y="352">4 ones</text>
+</g>
+<g class="rp"><path d="M30 556V118M21 132l9-14 9 14"/><text class="s rt" x="18" y="336" transform="rotate(-90 18 336)">Got it, packet 7</text></g>
+</svg>
+<p class="cap">A made-up packet. Its check code is the simplest kind: how many ones the data holds. Real links use stronger check codes called CRCs, because a simple count misses some damage, such as two bits flipping opposite ways at once.</p>
+<p class="cap">When nothing goes wrong:</p>
+<ol class="parts" id="trip-ok">
+<li>Chip A packs the message into packet 7: a label that says where it goes and which number it is, the data, and a check code that says how many ones the data holds.</li>
+<li>The packet travels down the lane, one bit after another.</li>
+<li>Chip B counts the ones in the data: 4, just as the check code says.</li>
+<li>Chip B answers "Got it, packet 7", and chip A can throw away the copy it kept.</li>
+</ol>
+<p class="cap">When one bit gets flipped on the way:</p>
+<ol class="parts" id="trip-bad">
+<li>Chip A packs packet 7 and keeps a copy, just in case.</li>
+<li>On the way, a crackle of electrical noise flips one bit: a 1 becomes a 0.</li>
+<li>Chip B counts 3 ones, but the check code says 4. The packet was damaged.</li>
+<li>Chip B throws the packet away and answers "Send packet 7 again".</li>
+<li>Chip A still has its copy, so it sends packet 7 again.</li>
+<li>This time the count matches, and chip B answers "Got it, packet 7".</li>
+</ol>
+<div class="pick">
+<div class="row" role="group" aria-label="Send a packet">
+<button type="button" id="flip" aria-pressed="false">Flip one bit on the way</button>
+<button type="button" id="back">Back</button>
+<button type="button" class="go" id="next">Next</button>
+</div>
+<p class="readout" id="readout" aria-live="polite">Press Next to send packet 7 one step at a time. Press "Flip one bit on the way" to see what happens when it gets damaged.</p>
+</div>
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (7)</summary><ol><li><a href="#rules">Two chips can only talk if they follow the same rules</a></li><li><a href="#lanes">Bits travel down lanes, one after another</a></li><li><a href="#packets">Messages travel in packets, with a label and a check code</a></li><li><a href="#layers">The rules come in layers</a></li><li><a href="#links">One gadget, many kinds of link</a></li><li><a href="#checking">Every block is checked against the rule book</a></li><li><a href="#quiz">Quick quiz</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band" id="rules">
+<div class="wrap">
+<h2>Two chips can only talk if they follow the same rules</h2>
+<p>The main chip in a laptop, its memory, its camera and the gadget you plug into it were often made by different companies. They still understand each other, because each one follows the same written rule book, called a <b>standard</b>. A standard says what each wire is for, how fast to send, what a message looks like, and what to do when something goes wrong.</p>
+<p>These rules are not written by one chip maker alone. Groups of companies meet, agree on them, write them down and publish them. A new version of a standard can be written so it still works with the old one: the USB version published in October 2022, for example, still works with older USB gadgets.</p>
+<p class="like"><b>It's like</b> a language. Two people from different towns can chat because they learned the same words and the same grammar.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: who writes the rule books</summary>
+<p>The groups below publish specifications written by their members; some also run programmes that test products against them. How a specification can be read differs: USB-IF said its updated USB specifications were available for product developers to download from usb.org (October 2022); the UCIe Consortium offers its full specification on request; and the IEEE 802.3 working group's page links to where its published standards and drafts can be purchased, and lists machine-readable extracts of them.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: the rule books (standards groups). Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Group</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">IEEE</th><td data-label="Based in">Piscataway, New Jersey, United States (its Standards Association)</td><td data-label="What they make here">Its 802.3 working group writes the Ethernet standards; its 802.11 working group writes the standards for wireless LANs (Wi-Fi).</td></tr>
+<tr><th scope="row">MIPI Alliance</th><td data-label="Based in">Bridgewater, New Jersey, United States</td><td data-label="What they make here">Writes interface specifications for mobile devices, such as CSI-2 for cameras and DSI-2 for displays.</td></tr>
+<tr><th scope="row">UCIe Consortium</th><td data-label="Based in">Beaverton, Oregon, United States</td><td data-label="What they make here">Writes the UCIe specification for links between chiplets in one package; version 4.0 came out on 12 November 2026.</td></tr>
+<tr><th scope="row">USB Implementers Forum (USB-IF)</th><td data-label="Based in">Beaverton, Oregon, United States</td><td data-label="What they make here">Publishes the USB specifications and runs the USB logo and compliance programme.</td></tr>
+</tbody>
+</table>
+<p class="cap">From each group's own pages listed under Sources. Other groups write other rule books, such as PCI Express and the DDR memory standards; this table is a sample.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="lanes">
+<div class="wrap">
+<h2>Bits travel down lanes, one after another</h2>
+<p>Inside a link, every message is just bits: ones and zeros. Older links sent many bits side by side, on many wires at once. Fast links like USB and PCIe send bits one after another, very quickly, down a <b>lane</b>. A lane on a PCIe link has a pair of wires for each direction, so both chips can talk at the same time.</p>
+<p>When one lane is not enough, a link uses more lanes side by side, like adding lanes to a road. And every few years a standard gets a new version that runs faster than the last.</p>
+<p class="wow"><b>Wow:</b> the USB version published in October 2022 can carry about twice as much as the version before it, through the same small plug.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: lanes, link widths and data rates</summary>
+<p>PCI Express is a high-speed serial replacement for the older PCI and PCI-X buses, which used a shared parallel bus. A PCIe lane is made of two differential signalling pairs, one for receiving and one for transmitting, and the standard defines link widths of x1, x2, x4, x8 and x16 lanes.</p>
+<dl class="kfacts">
+<dt>USB4 Version 2.0</dt><dd>Published by USB-IF on 18 October 2022: up to 80 Gbps over the USB Type-C cable and connector, using a new physical layer based on PAM3 signal encoding. It doubles USB's maximum aggregate bandwidth; optionally the link can run asymmetrically, up to 120 Gbps in one direction and 40 Gbps in the other. It is backward compatible with all previous versions of USB.</dd>
+<dt>UCIe 3.0</dt><dd>Released by the UCIe Consortium on 5 August 2025, with 48 GT/s and 64 GT/s data rates, which the consortium says doubles the bandwidth of UCIe 2.0 (32 GT/s). UCIe 4.0 followed on 12 November 2026.</dd>
+</dl>
+<p>Gbps is billions of bits per second; GT/s is billions of transfers per second on each lane.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="packets">
+<div class="wrap">
+<h2>Messages travel in packets, with a label and a check code</h2>
+<p>A long message is cut into small pieces called <b>packets</b>. Each packet starts with a label that says where it is going and, on many links, which number it is. Then comes the data itself, and at the end a <b>check code</b> worked out from the data.</p>
+<p>The receiving chip works out the check code again from what arrived. If the two agree, it answers "got it". If they don't, some bits were damaged on the way, so it throws the packet away. On many links it then asks for the packet again, and the sender keeps a copy of each packet until it hears "got it". That is what the picture at the top shows.</p>
+<p class="like"><b>It's like</b> writing the number of sweets on the outside of a parcel. If the count inside doesn't match the number on the box, you know something went wrong on the way.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: CRCs, acknowledgements and replay</summary>
+<p>A cyclic redundancy check (CRC) is an error-detecting code: a check value computed from the data is sent with it and recomputed by the receiver, and if the two do not match, corrective action can be taken. The parity bit, the simplest error-detection scheme, is a 1-bit CRC and catches any odd number of bit errors; an n-bit CRC detects any single burst of errors no longer than n bits.</p>
+<p>In PCI Express, the data link layer gives each outgoing transaction layer packet (TLP) an incrementing sequence number, inserted into its header, and attaches a 32-bit CRC called the Link CRC (LCRC). The receiver answers with an ACK when a TLP arrives intact, or a NAK carrying the sequence number of a bad TLP. The transmitter's replay buffer keeps a copy of every TLP it sent until it is acknowledged, and TLPs without a positive acknowledgement are sent again.</p>
+<p>An Ethernet frame starts with a header holding the destination and source MAC addresses, and ends with a frame check sequence (FCS), a 32-bit CRC.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="layers">
+<div class="wrap">
+<h2>The rules come in layers</h2>
+<p>The rule book for a fast link is really a stack of rule books. The bottom layer is about electricity: how the signals travel down the wires. The middle layer makes sure each packet arrives whole and in order, with check codes and "got it" answers. The top layer is about meaning: this packet asks to read some memory, and that one carries the answer.</p>
+<p>In a link block, the bottom layer is mostly built into the PHY and the upper layers into the controller: the two halves described in <a href="/knowledge/what-is-chip-ip/#two-halves">What is chip IP?</a></p>
+<p class="like"><b>It's like</b> a phone call. The line carries the sound, the language turns sounds into words, and the words carry what you mean.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: the layers of PCI Express and UCIe</summary>
+<p>PCI Express is a layered protocol with a transaction layer, a data link layer and a physical layer. The transaction layer handles split transactions and credit-based flow control; the data link layer adds sequence numbers, the LCRC and ACK and NAK messages; the physical layer drives the lanes, with 8b/10b encoding in PCIe 1.x and 2.0 and 128b/130b encoding from PCIe 3.0. PCIe 6.0 moved to PAM-4 signalling, carrying data in fixed 256-byte flits protected by forward error correction as well as a CRC.</p>
+<p>The UCIe specification covers the die-to-die I/O physical layer, die-to-die protocols and the software stack. The consortium describes its 1.0 specification as defining the physical layer, protocol stack, software model and compliance testing.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="links">
+<div class="wrap">
+<h2>One gadget, many kinds of link</h2>
+<p>Open up a laptop and you find many links, each with its own rule book. One joins the main chip to its memory chips. A fast one reaches the storage drive or a graphics chip. Others carry pictures from the camera and out to the screen, and USB talks to whatever you plug in. Ethernet carries the internet down a cable, and Wi-Fi carries it by radio.</p>
+<p>Some packages now hold several small chips side by side, called <b>chiplets</b>. They talk across very short links inside the package, and those links have a rule book too. <a href="/knowledge/wafer-to-chip/#stack">From wafer to finished chip</a> shows how such packages are put together.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: which standard carries what</summary>
+<dl class="kfacts">
+<dt>DDR and LPDDR</dt><dd>The memory link from the chip to the DRAM chips beside it (see <a href="/knowledge/what-is-chip-ip/#kinds">part 1</a>).</dd>
+<dt>PCI Express</dt><dd>A fast serial link to other chips, such as a graphics chip or a storage drive, one to sixteen lanes wide.</dd>
+<dt>USB</dt><dd>The link to things you plug in; USB4 Version 2.0 (October 2022) reaches up to 80 Gbps.</dd>
+<dt>MIPI CSI-2</dt><dd>A protocol for sending still and video images from image sensors to application processors; version 4.2 was adopted on 15 December 2025. It usually runs over the MIPI C-PHY or D-PHY physical layers for short reach, or the A-PHY long-reach SerDes for up to 15 m.</dd>
+<dt>MIPI DSI-2</dt><dd>Listed by MIPI Alliance among its display specifications, for the link to the screen.</dd>
+<dt>Ethernet and Wi-Fi</dt><dd>IEEE 802.3 for Ethernet networks and IEEE 802.11 for wireless LANs; IEEE Std 802.11be-2024 is known in the industry as Wi-Fi 7.</dd>
+<dt>UCIe</dt><dd>Universal Chiplet Interconnect Express, which the consortium calls an open industry standard for an interconnect at the package level, so chiplets from different vendors can be mixed and matched. Version 4.0 is the newest, as of December 2026.</dd>
+</dl>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="checking">
+<div class="wrap">
+<h2>Every block is checked against the rule book</h2>
+<p>A link block that breaks a rule may not work with chips and gadgets from other companies. So before anyone trusts a new block, it is checked against the rule book, twice over.</p>
+<p>First, while it is still a design inside a computer, the team tests it in a simulation with a ready-made partner called <b>verification IP</b>. It plays the chip at the other end of the link: it sends packets, watches every answer and points out any answer that breaks a rule. How testbenches and rule checks work is explained in <a href="/knowledge/checking-a-chip/">Checking a chip</a>.</p>
+<p>Later, real chips and gadgets are tested too. Some of the groups that write the rule books hold testing events and name official test labs, and products that pass can be listed as meeting the standard.</p>
+<p class="wow"><b>Wow:</b> verification IP doesn't know what the team wants to test. It reports what was sent and spots broken rules, but the engineers still have to understand the rule book to write good tests.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For grown-ups</span> Go deeper: verification IP and compliance testing</summary>
+<p>A typical verification IP (VIP) includes a monitor, which observes signal activity and converts it into transactions, and a driver, which turns transactions back into signal activity for the design under test; protocol checkers, protocol coverage and a data integrity scoreboard are often included too (Efody, DVCon paper "Wiretap your SoC"). Synopsys describes its VIP as native SystemVerilog and UVM, with built-in verification plans and coverage, and test suites used together with the VIP. A Synopsys technical bulletin adds the limit: the VIP tells you what is being sent and whether it sees errors, but it cannot infer the intent of your test.</p>
+<p>Compliance testing is on real products. USB-IF runs members-only compliance workshops at regular intervals and lists the independent test labs authorised to test for its certification; products that pass are added to its Integrators List and may license the USB-IF logos. The UCIe Consortium lists compliance testing as part of its 1.0 specification.</p>
+<table class="who" data-asof="2026-12">
+<caption>Who makes it: verification IP. Alphabetical. As of December 2026.</caption>
+<thead><tr><th scope="col">Company</th><th scope="col">Based in</th><th scope="col">What they make here</th></tr></thead>
+<tbody>
+<tr><th scope="row">Cadence</th><td data-label="Based in">San Jose, California, United States</td><td data-label="What they make here">Verification IP models for system-level validation, built to work with its Xcelium simulator and Palladium emulation systems.</td></tr>
+<tr><th scope="row">SmartDV Technologies</th><td data-label="Based in">Bengaluru, Karnataka, India</td><td data-label="What they make here">Simulation verification IP: configurable components for industry-standard protocols; it also sells design IP.</td></tr>
+<tr><th scope="row">Synopsys</th><td data-label="Based in">Sunnyvale, California, United States</td><td data-label="What they make here">Verification IP in SystemVerilog and UVM for protocols such as Ethernet, MIPI, PCIe, USB, UCIe and DRAM memory.</td></tr>
+<tr><th scope="row">Truechip Solutions</th><td data-label="Based in">New Delhi, India</td><td data-label="What they make here">Verification IP for interfaces such as PCIe, CXL, USB4 and UCIe.</td></tr>
+</tbody>
+</table>
+<p class="cap">From each company's own page or annual report listed under Sources. Many other firms sell verification IP; this table is a sample, not a ranking. For companies that sell the link blocks themselves, see <a href="/knowledge/what-is-chip-ip/#who">What is chip IP?</a></p>
+</details>
+</div>
+</section>
+
+<section class="band" id="quiz">
+<div class="wrap">
+<h2>Quick quiz</h2>
+<div class="quiz">
+<details><summary>How can chips from different companies understand each other?</summary><p>They all follow the same written rule book, called a standard.</p></details>
+<details><summary>What are the three parts of the packet in the picture?</summary><p>A label that says where it goes and its number, the data, and a check code.</p></details>
+<details><summary>In the picture, what does chip B do when the packet's check code doesn't match?</summary><p>It throws the packet away and asks for packet 7 again. Chip A kept a copy, so it sends it again.</p></details>
+</div>
+</div>
+</section>
+
+<!-- knav:pager -->
+<nav class="pager" aria-label="Previous and next part">
+<div class="wrap">
+<p class="pager__where">Part 8 of 12 in Knowledge · Chip IP</p>
+<div class="kpager">
+<a class="kpager__link kpager__prev" href="/knowledge/what-is-chip-ip/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">What is chip IP?</b><span class="kpager__teaser">Most chips are built from ready-made blocks.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/idea-to-tape-out/" rel="next"><span class="kpager__dir">Next topic: Chip design</span><b class="kpager__name">From idea to the factory</b><span class="kpager__teaser">The chip-design subway, stop by stop.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:pager -->
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(21)</span></summary>
+<ol>
+<li><a href="https://www.usb.org/about">About USB-IF</a>, USB Implementers Forum, undated. Read on 7 December 2026.</li>
+<li><a href="https://www.usb.org/sites/default/files/2022-10/USB-IF%20USB%2080Gbps%20Announcement_FINAL.pdf">USB-IF Announces Publication of New USB4 Specification to Enable USB 80Gbps Performance</a>, USB Implementers Forum, 18 October 2022. Read on 7 December 2026.</li>
+<li><a href="https://www.usb.org/compliance">Compliance</a>, USB Implementers Forum, undated. Read on 7 December 2026.</li>
+<li><a href="https://www.mipi.org/about-us">About us</a> and <a href="https://mipi.org/about-us/contact-us">Contact us</a>, MIPI Alliance, undated. Read on 7 December 2026.</li>
+<li><a href="https://www.mipi.org/specifications/csi-2">MIPI CSI-2</a>, MIPI Alliance, undated (version 4.2 adopted 15 December 2025). Read on 7 December 2026.</li>
+<li><a href="https://www.uciexpress.org/">UCIe (home page)</a>, UCIe Consortium, undated. Read on 7 December 2026.</li>
+<li><a href="https://www.uciexpress.org/specification">Specification</a>, UCIe Consortium, undated. Read on 7 December 2026.</li>
+<li><a href="https://www.uciexpress.org/press-releases">Press releases</a>, UCIe Consortium, latest entry 12 November 2026. Read on 7 December 2026.</li>
+<li><a href="https://www.ieee802.org/3/">IEEE 802.3 Ethernet Working Group</a>, IEEE, undated. Read on 7 December 2026.</li>
+<li><a href="https://www.ieee802.org/11/">IEEE 802.11 Wireless LAN Working Group</a>, IEEE, undated. Read on 7 December 2026.</li>
+<li><a href="https://standards.ieee.org/about/contact/">Contact us</a>, IEEE Standards Association, undated. Read on 7 December 2026.</li>
+<li><a href="https://www.synopsys.com/verification/verification-ip.html">Verification IP</a>, Synopsys, undated. Read on 7 December 2026.</li>
+<li><a href="https://www.synopsys.com/company/contact-synopsys/office-locations.html">Office locations</a>, Synopsys, undated. Read on 7 December 2026.</li>
+<li><a href="https://www.synopsys.com/dw/dwtb.php?a=know_your_protocol">Know Your Protocol: A Verification IP Perspective</a>, Synopsys IP Technical Bulletin, undated. Read on 7 December 2026.</li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/813672/000081367225000024/cdns-20241231.htm">Cadence Design Systems, Form 10-K annual report</a>, Cadence (SEC filing), fiscal year ended 31 December 2024. Read on 7 December 2026.</li>
+<li><a href="https://www.smartdvtech.com/">SmartDV</a> and <a href="https://www.smartdvtech.com/contact-us/">Contact us</a>, SmartDV Technologies, undated. Read on 7 December 2026.</li>
+<li><a href="https://www.truechip.net/">Truechip</a> and <a href="https://www.truechip.net/contact-us">Contact us</a>, Truechip Solutions, undated. Read on 7 December 2026.</li>
+<li><a href="https://dvcon-proceedings.org/wp-content/uploads/wiretap-your-soc.pdf">Wiretap your SoC: why scattering Verification IPs throughout your design is a smart thing to do</a>, Avidan Efody, DVCon proceedings, undated (file dated January 2014). Read on 7 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/PCI_Express">PCI Express</a> (lanes, layers, LCRC, ACK and NAK; background only), Wikipedia, undated. Read on 7 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Cyclic_redundancy_check">Cyclic redundancy check</a> (background only), Wikipedia, undated. Read on 7 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Ethernet_frame">Ethernet frame</a> (background only), Wikipedia, undated. Read on 7 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 7 December 2026. Facts change; each figure says when it was true.</p>
+<p class="names">Company names belong to their owners. IP Nirmaan is not affiliated with any company named here, and naming one is not an endorsement.</p>
+</details>
+</div>
+</section>
+
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+<script src="/knowledge/how-chips-talk/talk.js" defer></script>
+</body>
+</html>
