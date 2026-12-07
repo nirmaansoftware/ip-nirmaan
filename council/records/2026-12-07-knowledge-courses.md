@@ -912,8 +912,7 @@ pull request.
 - The Wave 2 blueprints still in drafting follow A1 before their pull requests
   open, as does every lesson and blueprint begun after this addendum.
 - These lesson pull requests open after the A1 pull request merges, within
-  the cap on pull requests in review (C24, raised to five by the founder on
-  2026-12-07).
+  the cap on pull requests in review (C24).
 - The twelve "Chips for everyone" files quote company pages, filings and
   vendor explainers word for word. They are brought under A1 one file per
   pull request, each a fact-check-only change with a dated check pass
