@@ -97,10 +97,10 @@ Read 2026-12-07: GATE 2026 EC Sections 2 and 4; EE Sections 2, 3, 9 (G1, G2).
 
 Opened 2026-12-07, free, no login: HTML with WebFetch; PDFs (binary to
 WebFetch) downloaded from the same URL and read with `pdftotext`.
-Cited, never copied; no worked example uses a source's numbers except three
+Cited, never copied; no worked example uses a source's numbers except four
 cited constants: copper's resistivity at 20 °C (K12: 1.678 x 10^-8 Ω·m, used
 as 1.68 x 10^-8), the electron's charge (K1: about 1.6 x 10^-19 C) and the
-plate capacitor constant 0.0885 pF per cm (K13, read from the formula image).
+plate capacitor constant 0.0885 pF per cm and air's relative permittivity 1.0006 (K13; the 0.0885 read from the formula image).
 
 | Id | Source | Access | Licence |
 |---|---|---|---|
