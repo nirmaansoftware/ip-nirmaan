@@ -344,6 +344,13 @@ def lesson_end(cat: Catalog, lesson: Lesson) -> tuple[str, str | None]:
     return notes() + "\n" + pager, nxt[0] if course.published else None
 
 
+def plain(markup: str) -> str:
+    """A heading as plain text; a power or an index keeps its meaning ("2<sup>n</sup>" reads "2^n")."""
+    markup = re.sub(r"<sup>(.*?)</sup>", lambda m: "^" + (m[1] if len(m[1]) == 1 else f"({m[1]})"), markup)
+    markup = re.sub(r"<sub>(.*?)</sub>", lambda m: "_" + (m[1] if len(m[1]) == 1 else f"({m[1]})"), markup)
+    return html.unescape(re.sub(r"<[^>]+>", "", markup)).strip()
+
+
 def stops(page: str) -> list[tuple[str, str]]:
     main = page[page.index("<main"):page.index("</main>")]
     found = []
@@ -355,7 +362,7 @@ def stops(page: str) -> list[tuple[str, str]]:
         body = main[opening.end():nxt if nxt != -1 else len(main)]
         h2 = re.search(r"<h2[^>]*>(.*?)</h2>", body, re.S)
         if h2:
-            found.append((sid, html.unescape(re.sub(r"<[^>]+>", "", h2.group(1))).strip()))
+            found.append((sid, plain(h2.group(1))))
     return found
 
 

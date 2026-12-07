@@ -190,3 +190,9 @@ def test_lesson_pr_path_guard() -> None:
     assert any("most is two" in p for p in NAV.lesson_pr_problems(three, CAT))
     mixed = ok + ["site/knowledge/latches/index.html"]
     assert any("more than one course" in p for p in NAV.lesson_pr_problems(mixed, CAT))
+
+
+def test_headings_keep_powers_and_indexes_as_plain_text() -> None:
+    assert NAV.plain("A truth table lists every row: 2<sup>n</sup> of them") == (
+        "A truth table lists every row: 2^n of them")
+    assert NAV.plain("2<sup>10</sup> and t<sub>PD</sub> &amp; more") == "2^(10) and t_(PD) & more"
