@@ -763,10 +763,9 @@ cft-07, cft-08 and cft-09.
 ## Proposed catalog file
 
 To be applied to `scripts/knowledge_catalog/clocks-flip-flops-and-timing.toml`
-after W0-1 merges. Checked on 2026-12-07, after the G3 changes, with
-`knowledge_nav.load_catalog` from the W0-1 worktree on a copy of its catalog
-folder: no problems reported, and every cross-course prerequisite (dl-01,
-dl-03, dl-04, dl-06, dl-07) comes earlier in the suggested route.
+after W0-1 merges. This block has not been validated by any committed check; it
+must be validated when it is applied. The cross-course prerequisites (dl-01,
+dl-03, dl-04, dl-06, dl-07) are intended to come earlier in the suggested route.
 
 ```toml
 title = "Clocks, flip-flops and timing"

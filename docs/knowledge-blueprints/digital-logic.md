@@ -653,9 +653,8 @@ adder run in a simulator. It waits for gate G8 and is not planned here.
 ## Proposed catalog file
 
 To be applied to `scripts/knowledge_catalog/digital-logic.toml` after W0-1
-merges. Checked on 2026-12-07, after the G3 changes, with
-`knowledge_nav.load_catalog` from the W0-1 worktree on a copy of its catalog
-folder: no problems reported.
+merges. This block has not been validated by any committed check; it must be
+validated when it is applied.
 
 ```toml
 title = "Digital logic"
