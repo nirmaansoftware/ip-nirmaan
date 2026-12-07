@@ -13,11 +13,11 @@ steps = [
 [[picture]]
 out = "clock-wave.svg"
 argv = ["wave", "--vcd", "clock_path.vcd", "--signals", "clock_path_tb.clk=CLK,clock_path_tb.a=A,clock_path_tb.y=Y,clock_path_tb.b=B",
-        "--from", "8", "--to", "25", "--id", "clk-wave",
+        "--from", "8", "--to", "25", "--id", "clk-wave", "--answer", "Y",
         "--label", "Waveform of the recorded run from 8 ns to 25 ns: CLK, a 10 ns clock rising at 10 ns and 20 ns; A, flip-flop A's output; Y, the output of the logic between the flip-flops; B, flip-flop B's output. The table below lists every value."]
 
 [[picture]]
 out = "clock-wave.html"
 argv = ["wave", "--vcd", "clock_path.vcd", "--signals", "clock_path_tb.clk=CLK,clock_path_tb.a=A,clock_path_tb.y=Y,clock_path_tb.b=B",
-        "--from", "8", "--to", "25", "--id", "clk-wave", "--format", "html",
+        "--from", "8", "--to", "25", "--id", "clk-wave", "--answer", "Y", "--format", "html",
         "--label", "The recorded run, one change at a time"]
