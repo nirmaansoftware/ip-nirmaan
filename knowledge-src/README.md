@@ -83,8 +83,9 @@ Truth tables and bit rows need no simulator:
 python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \
     --expect sum=0110 --expect carry=0001 --id ha-tt --label "Truth table of a half adder"
 python3 scripts/knowledge_draw.py bits --value -56 --width 8 --signed --id b8 --label "Eight bits holding -56"
-python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --id nand --label "A NAND gate"
-python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --id nand --label "NAND truth table" --format html
+python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --expect y=1110 --id nand --label "A NAND gate"
+python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --expect y=1110 --id nand \
+    --label "NAND truth table" --format html
 ```
 
 The truth table is evaluated for every input row; `--expect` fails the command
@@ -94,9 +95,15 @@ the same data as a table, the text equivalent of the picture.
 `gate` draws one gate symbol (`and`, `or`, `xor`, `nand`, `nor`, `xnor` with 2
 to 4 inputs, `not` with one) showing its first row, every input 0; with
 `--format html` it writes that gate's truth table, from the same expression.
+`--expect` checks the gate's column in either format.
 Truth table rows in HTML carry `data-in`, `data-out` and `data-say` (the row in
 words), and the symbol's value slots `data-kit-in` and `data-kit-out`: the
 hooks the kit's gates player (`data-kit="gates"`, `site/README.md`) reads.
+
+A lesson with drawings and no simulator run keeps them in `knowledge-src/<slug>/`
+too: its `run.toml` holds only `[[picture]]` entries, and `knowledge_draw.py
+folder <dir> --check` checks them. Such a folder is never passed to
+`knowledge_record.py`, which needs inputs and steps.
 
 ## Classes the drawings use
 
