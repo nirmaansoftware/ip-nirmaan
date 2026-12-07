@@ -15,6 +15,10 @@
   [data-kit-dim][data-kit-step] [data-kit-at]:not(.is-on) { opacity: 0.35; }
   button[data-kit-at][aria-current] { background: var(--ink); color: var(--paper); }
 
+  .kd { fill: none; stroke: currentColor; stroke-width: 2; }
+  .kd text { fill: currentColor; stroke: none; }
+  [data-kit] tr[aria-current] { background: var(--blue-wash); font-weight: 700; }
+
   /* Check yourself */
   .kit-q { border: 1px solid var(--line-2); background: var(--paper-2); padding: 0.9rem 1rem; margin: var(--s2) 0 0; max-width: 72ch; }
   .kit-q > legend { float: left; width: 100%; padding: 0; margin-bottom: 0.4rem; font-family: var(--display); font-weight: 700; }

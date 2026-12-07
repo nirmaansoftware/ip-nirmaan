@@ -33,7 +33,7 @@ VERSION = "v1"
 CURRENT = KIT / VERSION
 
 # One ceiling per file (C9). A new kit file needs its own line here.
-CEILINGS = {"core.js": 3_000, "stepper.js": 3_000, "quiz.js": 3_000, "kit.css": 3_000}
+CEILINGS = {"core.js": 3_000, "stepper.js": 3_000, "quiz.js": 3_000, "gates.js": 3_000, "kit.css": 3_000}
 KIT_TOTAL = 30_000
 PAGE_KIT = 12_000
 KIT_JS = sorted(n for n in CEILINGS if n.endswith(".js"))

@@ -144,7 +144,7 @@ def test_truth_table_svg_and_table_hold_every_row():
     groups = [g for g in root.iter(f"{SVG}g") if "kd-tt-row" in (g.get("class") or "")]
     assert [(g.get("data-in"), g.get("data-out")) for g in groups] == rows
     table = kd.truth_table_html(["a", "b"], ["sum", "carry"], rows, "ha-tt", "Half adder truth table")
-    cells = re.findall(r"<tr data-row=\"\d\">(.*?)</tr>", table)
+    cells = re.findall(r"<tr data-row=\"\d\"[^>]*>(.*?)</tr>", table)
     assert ["".join(re.findall(r"<td>(.)</td>", c)) for c in cells] == ["0000", "0110", "1010", "1101"]
 
 
