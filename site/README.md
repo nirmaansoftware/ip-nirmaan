@@ -19,7 +19,7 @@ Three files, self-hosted fonts and icons; no build step, no dependencies, no tra
 | `knowledge/<hub>/index.html` | One page per topic tab (Making chips, Chip IP, ...): the same shell and tab bar, one `product-card` per explainer. |
 | `knowledge/<course>/index.html` | One page per published course, written whole by `scripts/knowledge_nav.py`: outcomes and every lesson with its time and level. |
 | `knowledge/<slug>/` | One illustrated explainer each: `index.html` plus its script, on the same shell as the overview (nirmaan.online's nav, menu and footer, copied in by `scripts/knowledge_nav.py`) and the site's fonts and colours. Each page keeps its pictures' own inline `<style>`. |
-| `knowledge/explainer.css` | What sits inside an explainer's `<main>`, in the site's `pages` layer: the pictures' colour names mapped onto nirmaan.css tokens, the content base (headings, hero, panels, buttons, asides, quiz), the Go deeper, Who makes it and sources components, and the jump list and pager band. IP-only; never a copy of a nirmaan.css component. |
+| `knowledge/explainer.css` | What sits inside an explainer's `<main>`, in the site's `pages` layer: the pictures' colour names mapped onto nirmaan.css tokens, the content base (headings, hero, panels, buttons, asides, quiz), the Go deeper, Who makes it and sources components, the jump list and pager band, and the parts of a lesson built from the template. IP-only; never a copy of a nirmaan.css component. |
 
 ## Knowledge section
 
@@ -40,6 +40,13 @@ navigation, the cards, the course pages and `sitemap.xml` from it (`--check` fai
 A lesson pull request adds only `knowledge/<slug>/`, `docs/knowledge-factcheck/<slug>.md` and
 `knowledge-src/<slug>/` (`knowledge_nav.py guard` checks the paths); until its course is published the
 page is an unlinked, `noindex` draft. One pull request publishes a course by setting its lessons `live`.
+
+A new lesson starts from the template: `python3 scripts/knowledge_nav.py new <course> <slug>` (a `planned`
+lesson of that course) writes `knowledge/<slug>/index.html` from `scripts/knowledge_templates/lesson.html`,
+its fact-check file and its `knowledge-src/<slug>/README.md`, then runs the generator, which also writes
+the lesson's kit tags (from the catalog's `kit`), its "Before this" line and its "Words in this lesson"
+list. Every `{{fill: ...}}` and `<!-- example: ... -->` is replaced or deleted before the lesson merges;
+`tests/test_knowledge_lesson_anatomy.py` checks the council's lesson order (C8) and the budgets (C9).
 
 Facts on these pages follow the knowledge evidence rules: every number has a
 free source read on the date shown in the page's "Sources and dates" list;
