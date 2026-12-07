@@ -61,7 +61,7 @@
 <meta name="robots" content="noindex" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Why circuits need memory","item":"https://ip.nirmaan.online/knowledge/why-circuits-need-memory/"}]},{"@type":"LearningResource","name":"Why circuits need memory","description":"Same input, different answer: the circuit has to remember.","url":"https://ip.nirmaan.online/knowledge/why-circuits-need-memory/","educationalLevel":"For students","timeRequired":"PT11M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Why circuits need memory","item":"https://ip.nirmaan.online/knowledge/why-circuits-need-memory/"}]},{"@type":"LearningResource","name":"Why circuits need memory","description":"Same input, different answer: the circuit has to remember.","url":"https://ip.nirmaan.online/knowledge/why-circuits-need-memory/","educationalLevel":"For students","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -140,7 +140,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Clocks, flip-flops and timing</li><li aria-current="page">Why circuits need memory</li></ol></nav>
-<p class="eyebrow">Lesson 1 of 9 in Clocks, flip-flops and timing · About 11 minutes · For students</p>
+<p class="eyebrow">Lesson 1 of 9 in Clocks, flip-flops and timing · About 12 minutes · For students</p>
 <p class="kdraft">Draft: this lesson belongs to Clocks, flip-flops and timing, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
@@ -179,7 +179,7 @@
 <button type="button" data-kit-at="3">Compare</button>
 <button type="button" class="go" data-kit-next>Next</button>
 </div>
-<p data-kit-readout aria-live="polite">The latch below starts with Q = 0. S goes to 1, then back to 0. Predict Q after S returns to 0, then press Next.</p>
+<p data-kit-readout aria-live="polite">The latch below starts with Q = 0. S goes to 1, then back to 0. Predict Q after S returns to 0, then press Next. Then press S twice on the latch below to see it.</p>
 </div>
 <details data-kit-answer><summary>The four steps in words</summary>
 <ol data-kit-steps>
@@ -198,13 +198,13 @@
 <div class="kit-ctl"><div class="kit-btns" role="group" aria-label="Latch inputs"><button type="button" data-kit-input aria-pressed="false">S</button><button type="button" data-kit-input aria-pressed="false">R</button></div>
 <p data-kit-readout aria-live="polite">Press S or R to flip it.</p></div>
 </div>
-<p class="cap">Each press flips one input, and the table holds every state you can reach that way, worked out when the page was built; nothing is computed in the page. Simplified model: gates switch with no delay, so the race after S = R = 1 is described, not shown.</p>
+<p class="cap">Each press flips one input, and the table holds every state you can reach that way, worked out when the page was built; nothing is computed in the page. Simplified model: gates switch with no delay, so what happens when S and R both return to 0 together is described in the last stop, not shown.</p>
 </div>
 </section>
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>Combinational logic: same inputs, same output</h2>
-<p>Every circuit in Digital logic was <dfn id="term-combinational-logic">combinational logic</dfn>: its outputs depend only on the inputs it has right now. Give a 4-bit adder 0101 and 0011 and it gives 1000, whatever it added before. A truth table describes such a circuit completely: one row for each input pattern, and one output for each row.</p>
+<p>Every circuit in Digital logic was <dfn id="term-combinational-logic">combinational logic</dfn>: its outputs depend only on the inputs it has right now. Give a 4-bit adder 0101 and 0011 and it gives 1000, whatever it added before. A truth table describes such a circuit completely: one row for each input pattern, and one set of outputs for each row.</p>
 <p>The order in which the inputs arrived makes no difference either. Gates wired one after another, with no wire going back, are still combinational, however many there are.</p>
 </div>
 </section>
@@ -218,7 +218,7 @@
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Feedback: two inverters in a loop</h2>
-<p><dfn id="term-feedback">Feedback</dfn> means wiring a circuit's output back to one of its own inputs, directly or through other gates. Take two inverters, A and B, and wire A's output to B's input and B's output to A's input. If A's input is 0, A gives 1, B turns that 1 into 0, and the 0 arrives back at A's input: nothing has a reason to change. Start from 1 and it is just as steady.</p>
+<p>A circuit has <dfn id="term-feedback">feedback</dfn> when its output is wired back to one of its own inputs, directly or through other gates. Take two inverters, A and B, and wire A's output to B's input and B's output to A's input. If A's input is 0, A gives 1, B turns that 1 into 0, and the 0 arrives back at A's input: nothing has a reason to change. Start from 1 and it is just as steady.</p>
 <table class="kloop">
 <caption>The two steady states of two inverters in a loop</caption>
 <thead><tr><th scope="col">A's input</th><th scope="col">A's output, B's input</th><th scope="col">B's output</th></tr></thead>
@@ -254,7 +254,7 @@
 <p>The picture's model has no delay, so it cannot show this race. It lets go of one input at a time: from S = R = 1, letting go of S leaves R = 1 and resets the latch, and letting go of R leaves S = 1 and sets it.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: undecided for a while</summary>
-<p>If the two gates were perfectly matched, a latch let go from S = R = 1 could hang between its two states, neither 0 nor 1, for a time nobody can bound. In real gates one side always ends up a little faster, so it does settle, but at a value nobody can promise in advance. A latch that has just been switched on is in a similar spot: which state it starts in cannot be predicted, so a circuit puts it into a known state before relying on what it holds.</p>
+<p>If the two gates were perfectly matched, a latch let go from S = R = 1 could hang between its two states, neither 0 nor 1, for a time nobody can bound. In real gates small differences and electrical noise tip it to one side, so it settles, almost always quickly, but how long it takes has no fixed limit, and which value it lands on cannot be promised in advance. A latch that has just been switched on is in a similar spot: which state it starts in cannot be predicted, so a circuit puts it into a known state before relying on what it holds.</p>
 </details>
 </div>
 </section>
@@ -276,7 +276,7 @@
 <h2>Try it</h2>
 <p>Go back to <a href="#picture">the latch in the picture</a> and press S and R in different orders. Each time both are back at 0, say Q before you read it. Then press both, so S = R = 1, and let go of one: say which one decides Q.</p>
 <div class="quiz kone">
-<details><summary>Show what happens</summary><p>At every S = R = 0 step, Q is what the last input you pressed made it: 1 after S, 0 after R. From S = R = 1, the input you are still holding decides: R still held gives Q = 0, S still held gives Q = 1. The picture can only let go of one input at a time; letting go of both at once is the race of the last stop.</p></details>
+<details><summary>Show what happens</summary><p>At every S = R = 0 step, Q is what the last input you let go of made it: 1 after S, 0 after R. From S = R = 1, the input you are still holding decides: R still held gives Q = 0, S still held gives Q = 1. The picture can only let go of one input at a time; letting go of both at once is the race of the last stop.</p></details>
 </div>
 </div>
 </section>
@@ -310,7 +310,7 @@
 <ul>
 <li data-kit-for="a">Not quite: the latch holds only while S = R = 0. R = 1 is a reset.</li>
 <li data-kit-for="b" data-kit-right>Yes. R = 1 forces Q = NOR(1, Q') to 0, and then Q' = NOR(0, 0) = 1.</li>
-<li data-kit-for="c">Not quite: only letting go of S = R = 1 together is unpredictable. A reset gives Q = 0 every time.</li>
+<li data-kit-for="c">Not quite: letting go of S = R = 1 together is what is unpredictable. A reset gives Q = 0 every time.</li>
 </ul>
 </details>
 </fieldset>
@@ -379,7 +379,7 @@
 <li><a href="#term-combinational-logic">combinational logic</a></li>
 <li><a href="#term-state">state</a></li>
 <li><a href="#term-sequential-logic">sequential logic</a></li>
-<li><a href="#term-feedback">Feedback</a></li>
+<li><a href="#term-feedback">feedback</a></li>
 <li><a href="#term-s-r-latch">S-R latch</a></li>
 </ul>
 <!-- /knav:words -->
