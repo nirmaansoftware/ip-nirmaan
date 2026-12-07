@@ -154,6 +154,44 @@ In a `[[picture]]` the options go in `argv`, and `folder --check` compares the
 marked bytes like any others. Mark the picture and its `--format html` table
 the same way, or the table gives the answer away.
 
+## Windows and marked times over a waveform
+
+A timing check (setup and hold) lays windows over a recorded run. The windows
+are not simulated: they come from stored numbers, so the drawing carries the
+lesson's own caption line saying so.
+
+```
+python3 scripts/knowledge_draw.py wave --vcd run.vcd --signals clk,d,q --clock clk \
+    --window 18:20:setup --window 20:21:hold --mark "21:latest d" --mark "20:earliest d" \
+    --note "The check, drawn from the stored numbers; not simulated behaviour" --id cft --label "..."
+```
+
+- `--window START:END:LABEL` (repeatable, at most 4): shades START to END
+  over the signal rows (`rect.kd-win`), with a bracket over that span
+  (`path.kd-dim`) and the label (`text.kd-ann`) in its own row above the
+  signals.
+- `--mark TIME:LABEL` (repeatable, at most 4): an arrow (`path.kd-mark`)
+  from its own row down to the time axis at TIME, with its label.
+- `--note TEXT` (1 to 120 characters): required with either, refused without
+  them. It is drawn as visible text under the time axis (`text.kd-note`,
+  wrapped to the drawing's width).
+
+Times are whole numbers in the VCD's own units (the `#` times, as for `--from`
+and `--to`); START must be before END, and every time must lie inside the
+drawn time range, ends included, or the command says which option is outside
+and exits 2. A label is 1 to 24 characters. The label, not a colour, says
+which window is which; the kit shades a window with the text colour at low
+opacity (`wave.css`), so it reads in light and dark themes.
+
+The text alternative carries the overlay in words: the SVG's `aria-label`
+(and, with `--format html`, the table's caption) is the `--label` followed by
+the note, then "Shaded windows: setup from 18 ns to 20 ns; hold from 20 ns to
+21 ns." and "Marked times: latest d at 21 ns; earliest d at 20 ns." Rows,
+steps and the cursor's points do not change, so the wave kit works as before.
+In a `[[picture]]` the options go in `argv` like any other (one list item per
+word: `"--window", "18:20:setup"`). Without them every drawing keeps the same
+bytes as before the options.
+
 ## State machines
 
 A state diagram needs no simulator either. Write the machine as a small TOML
@@ -267,7 +305,7 @@ Classes: `kd` on every drawing, then `kd-tt`, `kd-gate`, `kd-circuit`,
 `data-values`), `kd-slot`, `kd-sig`, `kd-clk`, `kd-sig-bit`, `kd-sig-bus`,
 `kd-name`, `kd-line`, `kd-edge`, `kd-x`, `kd-z`, `kd-bus`, `kd-val`,
 `kd-tick`, `kd-time`, `kd-cursor` (drawn at x = 0, hidden until the wave kit
-moves it); state machines `kd-state` (with `data-state`), `kd-node`,
+moves it), and with an overlay `kd-win`, `kd-dim`, `kd-mark`, `kd-ann`, `kd-note`; state machines `kd-state` (with `data-state`), `kd-node`,
 `kd-sname`, `kd-sout`, `kd-arc` (with `data-t`, `data-from`, `data-to`),
 `kd-edge`, `kd-head`, `kd-cond`, `kd-init`, and table rows `tr[data-step]`
 (with `data-clock`, `data-state`, `data-in`, `data-out`, `data-t`,

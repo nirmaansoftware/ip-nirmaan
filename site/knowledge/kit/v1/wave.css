@@ -4,7 +4,8 @@
 .kd-wave .kd-slot { stroke: none; }
 .kd-wave .kd-x { fill: var(--line-2); }
 .kd-wave .kd-z { stroke-dasharray: 4 3; }
-.kd-wave .kd-tick { stroke-width: 1; }
+.kd-wave :is(.kd-tick, .kd-dim, .kd-mark) { stroke-width: 1; }
+.kd-wave .kd-win { fill: currentColor; fill-opacity: 0.12; stroke: none; }
 .kd-cursor { stroke: var(--blue); stroke-width: 3; visibility: hidden; }
 [data-kit-step] .kd-cursor { visibility: visible; }
 .kd-cycle.is-on .kd-slot { fill: var(--blue-wash); }
