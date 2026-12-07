@@ -113,6 +113,7 @@ complete. No fetch, no storage, no randomness, no timers that repeat
 | `v1/gates.css` | Styles for `gates.js`: the drawing in the text colour, the row in use marked; a page using the gates player links it | 3,000 |
 | `v1/bits.js` | `data-kit="bits"`: bit register; native toggle buttons `[data-kit-bit]` (`aria-pressed`, top bit first) pick the stored row of a `knowledge_draw.py bit-states` table (its `th scope=row` holds the pattern), which gets `is-on` and `aria-current`; the picture's `[data-kit-v]` slots show the pattern, `[data-kit-read]` and the readout the row's unsigned, signed and hex readings; nothing converted | 3,000 |
 | `v1/bits.css` | Styles for `bits.js`: the drawing in the text colour, the row in use marked; a page using the bit register links it | 3,000 |
+| `v1/wave.js` | `data-kit="wave"`: a cursor over a waveform drawn by `knowledge_draw.py wave`; Previous, Next, arrow keys, Home, End or a tap move it across the stored time points (`g.kd-cycle`); that point and its `tr[data-cycle]` row get `is-on`, the readout fills `data-kit-say` (`{t}` time, `{v}` values) | 3,000 |
 
 The kit's JS and CSS together stay within 30,000 bytes, and one page loads at
 most 12,000 of them (council record 2026-12-07, C9). The served files carry no

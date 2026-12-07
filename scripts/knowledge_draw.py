@@ -19,7 +19,8 @@ Rules the output keeps, so lessons and the kit can rely on them:
 - ``role="img"``, the ``aria-label`` passed in, sizing by ``viewBox`` only, ids built from ``--id``;
 - the same input gives the same bytes (no dates, no paths, no randomness);
 - every state a reader can reach is in the markup: a waveform has one ``g.kd-cycle`` per step with
-  ``data-x0``, ``data-x1`` and ``data-values``, so a page script moves a cursor without computing;
+  ``data-x0``, ``data-x1``, ``data-time`` and ``data-values``, so a page script moves a cursor
+  without computing (``site/knowledge/kit/v1/wave.js``);
   a truth table's HTML rows carry ``data-in``, ``data-out`` and ``data-say``, and a gate symbol's
   value slots carry ``data-kit-in`` and ``data-kit-out``, so the gates player only looks rows up;
   a bit row's value slots carry ``data-kit-v`` and its reading ``data-kit-read``, and ``bit-states``
@@ -541,7 +542,8 @@ def wave_svg(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock
         x0, x1 = left + k * slot, left + (k + 1) * slot
         readout = ";".join(f"{n}={v}" for n, v in zip(labels, values[k]))
         parts.append(f'<g class="kd-cycle" id="{ident}-c{k}" data-cycle="{k}" data-t0="{marks[k]}" '
-                     f'data-t1="{marks[k + 1]}" data-x0="{x0}" data-x1="{x1}" data-values="{_esc(readout)}">'
+                     f'data-t1="{marks[k + 1]}" data-x0="{x0}" data-x1="{x1}" '
+                     f'data-time="{_esc(_time_text(marks[k], vcd.timescale))}" data-values="{_esc(readout)}">'
                      f'<rect class="kd-slot" x="{x0}" y="{top}" width="{slot}" height="{bottom - top}"/></g>')
     for n, (sig, name) in enumerate(zip(sigs, labels)):
         y0 = top + row * n
@@ -581,7 +583,8 @@ def wave_svg(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock
     parts.append(f'<path class="kd-tick" d="{ticks}"/>')
     for t in marks:
         parts.append(_text(x_at(t), bottom + 24, "kd-time", _time_text(t, vcd.timescale)))
-    parts.append(f'<path class="kd-cursor" id="{ident}-cursor" d="M{left} {top}V{bottom}"/>')
+    # Drawn at x = 0: the wave kit moves it to a point's data-x0 (hidden until then).
+    parts.append(f'<path class="kd-cursor" id="{ident}-cursor" d="M0 {top}V{bottom}"/>')
     parts.append("</svg>")
     return "".join(parts) + "\n"
 

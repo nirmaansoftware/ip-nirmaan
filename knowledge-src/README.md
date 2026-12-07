@@ -128,7 +128,12 @@ Classes: `kd` on every drawing, then `kd-tt`, `kd-gate`, `kd-bits` or
 `kd-gate-back` (the extra curve of xor and xnor), `kd-bubble`, `kd-wire`,
 `kd-name`, `kd-v`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
 `kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`; waveforms `kd-cycle` (with
-`data-cycle`, `data-t0`, `data-t1`, `data-x0`, `data-x1`, `data-values`),
-`kd-slot`, `kd-sig`, `kd-clk`, `kd-sig-bit`, `kd-sig-bus`, `kd-name`,
-`kd-line`, `kd-edge`, `kd-x`, `kd-z`, `kd-bus`, `kd-val`, `kd-tick`,
-`kd-time`, `kd-cursor`; tables `kd-table`.
+`data-cycle`, `data-t0`, `data-t1`, `data-x0`, `data-x1`, `data-time`,
+`data-values`), `kd-slot`, `kd-sig`, `kd-clk`, `kd-sig-bit`, `kd-sig-bus`,
+`kd-name`, `kd-line`, `kd-edge`, `kd-x`, `kd-z`, `kd-bus`, `kd-val`,
+`kd-tick`, `kd-time`, `kd-cursor` (drawn at x = 0, hidden until the wave kit
+moves it); tables `kd-table`, with `tr[data-cycle]` rows.
+
+A waveform becomes a cursor with the kit's `data-kit="wave"` (`site/README.md`,
+"Knowledge kit"): put the drawn SVG and its `--format html` table inside one
+element with that attribute, Previous and Next buttons and a readout.
