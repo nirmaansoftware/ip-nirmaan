@@ -253,7 +253,7 @@ def test_the_learner_pages_are_findable_and_linked_from_the_knowledge_home() -> 
         assert f"<loc>{SITE_URL}{url}</loc>" in sitemap, url
         assert f'rel="canonical" href="{SITE_URL}{url}"' in page and "noindex" not in page, url
         assert page.count("<h1") == 1 and re.search(r'<meta name="description" content="[^"]+"', page), url
-        assert re.search(r'<a class="ktabs__link" href="/knowledge/" aria-current="true">Overview</a>', page), url
+        assert re.search(r'<a class="ktabs__link" href="/knowledge/" aria-current="true">Start</a>', page), url
 
 
 def test_print_hides_navigation_opens_folds_and_shows_source_addresses() -> None:
