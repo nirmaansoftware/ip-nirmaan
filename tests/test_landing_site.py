@@ -404,9 +404,9 @@ def test_every_shell_page_links_to_knowledge_in_nav_menu_and_footer() -> None:
             assert len(re.findall(r'<a href="/knowledge/"', found[0])) == 1, (name, region)
 
 
-# Parts 1 to 3 predate the rule that a picture's first state is drawn in the HTML: some of their
+# Parts 1 and 2 predate the rule that a picture's first state is drawn in the HTML: some of their
 # pictures are drawn by their script, so the static-picture check skips them.
-SCRIPT_DRAWN = {"/knowledge/sand-to-wafer/", "/knowledge/india-sand-to-chips/", "/knowledge/how-chips-get-printed/"}
+SCRIPT_DRAWN = {"/knowledge/sand-to-wafer/", "/knowledge/india-sand-to-chips/"}
 
 
 @pytest.mark.parametrize("url", [u for u in KNOWLEDGE_DIRS if u not in CARD_LINK.findall(
