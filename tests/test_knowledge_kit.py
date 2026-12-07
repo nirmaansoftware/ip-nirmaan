@@ -1,8 +1,8 @@
-"""The knowledge kit: shared lesson scripts in site/knowledge/kit/ (council record 2026-12-07,
-C9 to C12).
+"""The knowledge kit: shared lesson scripts in site/knowledge/kit/. The rules below are new
+rules this pull request proposes; no council record sets them yet.
 
-* Every kit file has its own byte ceiling (C9: 3,000 per file; the record names no other
-  number for core.js or kit.css, so the per-file rule applies to them too), the kit stays
+* Every kit file has its own byte ceiling (3,000 per file, applied to core.js and kit.css
+  too), the kit stays
   within 30,000 bytes and one page loads at most 12,000 of them.
 * The path is versioned and served with an immutable cache rule (site/vercel.json).
 * Kit scripts call no network, storage, clock or random API, carry no lesson text, and only
@@ -32,13 +32,13 @@ KIT = KNOWLEDGE / "kit"
 VERSION = "v1"
 CURRENT = KIT / VERSION
 
-# One ceiling per file (C9). A new kit file needs its own line here.
+# One ceiling per file. A new kit file needs its own line here.
 CEILINGS = {"core.js": 3_000, "stepper.js": 3_000, "quiz.js": 3_000, "kit.css": 3_000}
 KIT_TOTAL = 30_000
 PAGE_KIT = 12_000
 KIT_JS = sorted(n for n in CEILINGS if n.endswith(".js"))
 
-# C12: banned in knowledge JS. Matched anywhere in the file, comments included.
+# Banned in knowledge JS. Matched anywhere in the file, comments included.
 BANNED_JS = {
     "fetch": r"\bfetch\b",
     "XMLHttpRequest": r"\bXMLHttpRequest\b",

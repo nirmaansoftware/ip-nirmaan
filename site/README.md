@@ -108,7 +108,8 @@ complete. No fetch, no storage, no randomness, no timers that repeat
 | `v1/kit.css` | Styles for the above; motion under `.motion`, transform and opacity only | 3,000 |
 
 The kit's JS and CSS together stay within 30,000 bytes, and one page loads at
-most 12,000 of them (council record 2026-12-07, C9).
+most 12,000 of them. These ceilings are new rules this pull request proposes; no
+council record sets them yet.
 
 ## Rules (enforced by `tests/test_landing_site.py`)
 
