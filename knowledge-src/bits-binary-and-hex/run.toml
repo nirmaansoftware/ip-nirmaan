@@ -1,16 +1,17 @@
 # The pictures of /knowledge/bits-binary-and-hex/, drawn by scripts/knowledge_draw.py (no recorded run).
 # Check: python3 scripts/knowledge_draw.py folder knowledge-src/bits-binary-and-hex --check
+# Drawn with --readings unsigned,hex: two's complement is the next lesson, so no signed reading here.
 # bits and bit-states take no --expect; the worked numbers are recomputed by an independent script
 # (docs/knowledge-factcheck/bits-binary-and-hex.md, Runs).
 
 [[picture]]
 out = "register.svg"
-argv = ["bits", "--value", "0b10110110", "--width", "8", "--id", "reg", "--label", "An 8-bit register: bits 7 to 0, each with its place weight below it, from 128 down to 1, and the pattern's readings"]
+argv = ["bits", "--value", "0b10110110", "--width", "8", "--readings", "unsigned,hex", "--id", "reg", "--label", "An 8-bit register: bits 7 to 0, each with its place weight below it, from 128 down to 1, and the pattern's readings"]
 
 [[picture]]
 out = "register-states.html"
-argv = ["bit-states", "--width", "8", "--id", "reg", "--label", "Every pattern of 8 bits, in counting order, with its readings"]
+argv = ["bit-states", "--width", "8", "--readings", "unsigned,hex", "--id", "reg", "--label", "Every pattern of 8 bits, in counting order, with its readings"]
 
 [[picture]]
 out = "nibble-states.html"
-argv = ["bit-states", "--width", "4", "--id", "nib", "--label", "Every pattern of 4 bits and its hex digit"]
+argv = ["bit-states", "--width", "4", "--readings", "unsigned,hex", "--id", "nib", "--label", "Every pattern of 4 bits and its hex digit"]

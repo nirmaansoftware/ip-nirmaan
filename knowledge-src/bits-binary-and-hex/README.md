@@ -12,12 +12,13 @@ C10 and C17; `knowledge-src/README.md` has the commands). A lesson's folder is o
 Either way every drawn file is pasted into the page byte for byte (tests/test_knowledge_lesson_anatomy.py
 checks it).
 
-Drawings only. `run.toml` lists three pictures, each pasted into the page byte for byte:
+Drawings only. `run.toml` lists three pictures, each drawn with `--readings unsigned,hex` (no signed reading
+before the two's complement lesson) and pasted into the page byte for byte:
 
 - `register.svg`: the 8-bit register of the central picture, starting at 1011 0110 (`bits`), with the
   `data-kit-v` slots and the `data-kit-read` line the kit's bit register (`data-kit="bits"`) writes into.
 - `register-states.html`: every pattern of 8 bits with its readings (`bit-states --width 8`, 256 rows,
-  about 19 KB): the stored states of that register, in a fold under the picture.
+  about 16 KB): the stored states of that register, in a fold under the picture.
 - `nibble-states.html`: every pattern of 4 bits with its hex digit (`bit-states --width 4`), in stop 4.
 
 `bits` and `bit-states` take no `--expect`; the worked numbers on the page are recomputed by an
