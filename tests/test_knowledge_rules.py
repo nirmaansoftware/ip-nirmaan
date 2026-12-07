@@ -40,7 +40,6 @@ FACTCHECK = ROOT / "docs" / "knowledge-factcheck"
 ALLOWLIST: dict[tuple[str, str], str] = {
     # Found by these tests, not named in the council's defect list (C27); the
     # same kind of fix as W0-6a.
-    ("pointer-only", "kinds-of-chips"): "W0-6b: the chips in the picture take a click but no keyboard",
     ("pointer-only", "wafer-to-chip"): "W0-6b (extend): the stations take a click but no keyboard",
     ("drawn-svg", "how-chips-get-printed"): "W0-6c: four pictures are drawn by printing.js",
     ("no-infinite", "how-chips-get-printed"): "W0-6c: the .beam dashes run forever",
