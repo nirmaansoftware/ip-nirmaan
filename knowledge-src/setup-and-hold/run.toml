@@ -1,0 +1,55 @@
+# What scripts/knowledge_record.py runs for this folder, and what scripts/knowledge_draw.py draws
+# from the kept output. Paths are relative to this folder. See knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/setup-and-hold
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/setup-and-hold --check
+# Times in the VCD are in units of 10 ps (`timescale 1ns / 10ps): 210 is 2100 ps, 2.1 ns.
+
+inputs = ["two_paths.v", "setup_hold_tb.v"]
+outputs = ["setup_hold.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "two_paths.v"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "setup_hold_tb.v", "two_paths.v"],
+  ["iverilog", "-g2012", "-Wall", "-o", "setup_hold.vvp", "two_paths.v", "setup_hold_tb.v"],
+  ["vvp", "-n", "setup_hold.vvp"],
+]
+
+# The central picture, step 1: a clock period of 2.0 ns.
+[[picture]]
+out = "period-2.svg"
+argv = ["wave", "--vcd", "setup_hold.vcd",
+        "--signals", "setup_hold_tb.clk20=CLK,setup_hold_tb.t20.p_end=D2,setup_hold_tb.t20.clk4=CLK4,setup_hold_tb.t20.q3=D4",
+        "--from", "0", "--to", "220", "--id", "sh-t2",
+        "--window", "180:200:setup, FF2", "--window", "15:20:hold, FF4",
+        "--mark", "210:latest data, D2", "--mark", "10:earliest data, D4",
+        "--note", "The check, drawn from the stored numbers; not simulated behaviour",
+        "--label", "Recorded run, clock period 2.0 ns, 0 to 2200 ps. CLK rises at 0 ps, falls at 1000 ps and rises at 2000 ps; CLK4 does the same 150 ps later. D2 rises at 2100 ps and D4 at 100 ps."]
+
+# The central picture, step 2: the period doubled to 4.0 ns. The predict answer: the page wraps it in data-kit-answer.
+[[picture]]
+out = "period-4.svg"
+argv = ["wave", "--vcd", "setup_hold.vcd",
+        "--signals", "setup_hold_tb.clk40=CLK,setup_hold_tb.t40.p_end=D2,setup_hold_tb.t40.clk4=CLK4,setup_hold_tb.t40.q3=D4",
+        "--from", "0", "--to", "420", "--id", "sh-t4",
+        "--window", "380:400:setup, FF2", "--window", "15:20:hold, FF4",
+        "--mark", "210:latest data, D2", "--mark", "10:earliest data, D4",
+        "--note", "The check, drawn from the stored numbers; not simulated behaviour",
+        "--label", "Recorded run, clock period 4.0 ns, 0 to 4200 ps. CLK rises at 0 ps, falls at 2000 ps and rises at 4000 ps; CLK4 does the same 150 ps later. D2 rises at 2100 ps and D4 at 100 ps."]
+
+# Stop 5's waveform cursor: the hold fix, 0.15 ns of buffers between FF3 and FF4 (the copy with a 2.0 ns clock).
+[[picture]]
+out = "hold-fix.svg"
+argv = ["wave", "--vcd", "setup_hold.vcd",
+        "--signals", "setup_hold_tb.clk20=CLK,setup_hold_tb.t20.clk4=CLK4,setup_hold_tb.t20.q3=Q3,setup_hold_tb.t20.q_fix_end=D4",
+        "--from", "0", "--to", "30", "--id", "sh-fix",
+        "--window", "15:20:hold, FF4", "--mark", "25:earliest data, D4",
+        "--note", "The check, drawn from the stored numbers; not simulated behaviour",
+        "--label", "Recorded run, path Q with 0.15 ns of buffers between FF3 and FF4, 0 to 300 ps. CLK rises at 0 ps and CLK4 at 150 ps. Q3, FF3's output, rises at 100 ps; D4, after the buffers, at 250 ps."]
+
+[[picture]]
+out = "hold-fix.html"
+argv = ["wave", "--vcd", "setup_hold.vcd",
+        "--signals", "setup_hold_tb.clk20=CLK,setup_hold_tb.t20.clk4=CLK4,setup_hold_tb.t20.q3=Q3,setup_hold_tb.t20.q_fix_end=D4",
+        "--from", "0", "--to", "30", "--id", "sh-fix", "--format", "html",
+        "--window", "15:20:hold, FF4", "--mark", "25:earliest data, D4",
+        "--note", "The check, drawn from the stored numbers; not simulated behaviour",
+        "--label", "The run with buffers, change by change."]
