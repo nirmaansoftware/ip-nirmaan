@@ -953,9 +953,15 @@ SHELL = re.compile(r"<!-- knav:(top|foot) -->.*?<!-- /knav:\1 -->", re.S)
 def own_bytes(folder: Path) -> int:
     """C9's "own HTML and script" of a page folder: its .html and .js files, less the site shell this script
     copies into every page alike (knav:top, the skip link, header, menu and tabs; knav:foot, the footer).
-    Everything else counts: the head, any inline <style>, the drawings, and the generated crumbs, jump list,
-    Words list, notes lines and pager. The kit is budgeted on its own (C9)."""
-    return sum(len(SHELL.sub("", f.read_text(encoding="utf-8")).encode()) if f.suffix == ".html"
+    The learner pages (glossary, A to Z) are built on the Knowledge home without those markers, so the same
+    header and footer (site_shell) are left out there too. Everything else counts: the head, any inline
+    <style>, the drawings, and the generated crumbs, jump list, Words list, notes lines and pager. The kit
+    is budgeted on its own (C9)."""
+    top, foot = site_shell()
+
+    def html(text: str) -> int:
+        return len(SHELL.sub("", text).replace(top, "", 1).replace(foot, "", 1).encode())
+    return sum(html(f.read_text(encoding="utf-8")) if f.suffix == ".html"
                else f.stat().st_size for f in folder.iterdir() if f.suffix in {".html", ".js"})
 
 
