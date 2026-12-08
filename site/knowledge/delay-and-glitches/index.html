@@ -165,7 +165,6 @@
 <!-- knav:jump -->
 <nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">One input change, from a recorded run</a></li><li><a href="#stop-1">Gates take time: propagation delay</a></li><li><a href="#stop-2">The longest and the shortest path</a></li><li><a href="#stop-3">Two paths, two arrival times: a glitch</a></li><li><a href="#stop-4">Why a clocked design usually does not care</a></li><li><a href="#stop-5">Where a glitch does matter</a></li><li><a href="#stop-6">Removing this glitch: the consensus term BC</a></li><li><a href="#example">Worked example: the delays and the glitch</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
 <!-- /knav:jump -->
-
 <section class="band alt" id="warm-up">
 <div class="wrap">
 <h2>Warm-up</h2>
@@ -174,7 +173,6 @@
 </div>
 </div>
 </section>
-
 <section class="band" id="picture">
 <div class="wrap">
 <h2>One input change, from a recorded run</h2>
@@ -194,7 +192,6 @@
 <p class="cap">A recorded run of this lesson's own circuit in a digital simulator. Each column is one change, not to scale: read the time under it. Simplified model: every gate takes exactly 1 ns, whatever its input and load, and its shortest and longest delays are equal.</p>
 </div>
 </section>
-
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>Gates take time: propagation delay</h2>
@@ -215,7 +212,6 @@
 </details>
 </div>
 </section>
-
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>The longest and the shortest path</h2>
@@ -231,7 +227,6 @@
 </details>
 </div>
 </section>
-
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Two paths, two arrival times: a glitch</h2>
@@ -250,7 +245,6 @@
 </details>
 </div>
 </section>
-
 <section class="band" id="stop-4">
 <div class="wrap">
 <h2>Why a clocked design usually does not care</h2>
@@ -258,7 +252,6 @@
 <p>What the logic does between edges, glitches included, does not matter, as long as every output has settled a little before the next edge (how long before, and one more condition just after the edge, are the next lesson). So designers of clocked logic do not remove every glitch: they make sure the slowest path settles in time. A glitch between flip-flops is normal, not a sign of a broken circuit.</p>
 </div>
 </section>
-
 <section class="band alt" id="stop-5">
 <div class="wrap">
 <h2>Where a glitch does matter</h2>
@@ -271,7 +264,6 @@
 <p>For the reset and the output, one cure is to drive the signal from a flip-flop's output, which changes once, just after a clock edge.</p>
 </div>
 </section>
-
 <section class="band" id="stop-6">
 <div class="wrap">
 <h2>Removing this glitch: the consensus term BC</h2>
@@ -283,7 +275,6 @@
 </details>
 </div>
 </section>
-
 <section class="band alt" id="example">
 <div class="wrap">
 <h2>Worked example: the delays and the glitch</h2>
@@ -297,7 +288,6 @@
 </ol>
 </div>
 </section>
-
 <section class="band" id="try-it">
 <div class="wrap">
 <h2>Try it</h2>
@@ -318,7 +308,6 @@
 </div>
 </div>
 </section>
-
 <section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
 <div class="wrap">
 <h2 id="check-title">Check yourself</h2>
@@ -403,7 +392,6 @@
 </fieldset>
 </div>
 </section>
-
 <section class="band" id="in-one-minute">
 <div class="wrap">
 <h2>In one minute</h2>
@@ -414,7 +402,6 @@
 </ul>
 </div>
 </section>
-
 <section class="band alt" id="words">
 <div class="wrap">
 <h2>Words in this lesson</h2>
