@@ -201,7 +201,7 @@
 <div class="wrap">
 <h2>Time unit and time precision</h2>
 <p>A delay is a bare number. The directive <code>`timescale 1ns/1ps</code> on a file's first line says what it counts. The first value is the <dfn id="term-time-unit">time unit</dfn>: what a delay of 1 means in that file, here 1 ns, so <code>#12</code> waits 12 ns. The second is the <dfn id="term-time-precision">time precision</dfn>: the smallest step of time the simulator keeps for that file, here 1 ps. A delay is rounded to a whole number of precision steps before it is waited.</p>
-<p>Under 1ns/1ps, <code>#2.5</code> is 2,500 steps and is kept. Under 1ns/1ns it must become a whole number of nanoseconds, and the run made it 3. A third recorded bench, not shown, waited 1 ns for <code>#1.4</code> under 1ns/1ns: a delay goes to the nearest whole step. The two benches of the picture:</p>
+<p>Under 1ns/1ps, <code>#2.5</code> is 2,500 steps and is kept. Under 1ns/1ns it must become a whole number of nanoseconds, and the run made it 3. A third recorded bench, not shown, waited 1 ns for <code>#1.4</code> under 1ns/1ns: a delay goes to the nearest whole step, and the half step of 2.5 went up. The two benches of the picture:</p>
 <div class="kcodes">
 <div><p><code>clk_ps.sv</code></p>
 <pre class="kcode" tabindex="0" role="group" aria-label="clk_ps.sv; scrolls sideways on a narrow screen">`timescale 1ns/1ps
@@ -235,7 +235,7 @@ endmodule
 <p>The block under <code>always @(posedge clk)</code> waits for each rising edge of clk and prints <code>$realtime</code>, the time now; the runs printed it with its fraction, 2.5 under 1ns/1ps.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: rounding adds up, and times in precision steps</summary>
-<p>Rounding happens on every delay, so the error can grow over a long run: under <code>`timescale 1ns/100ps</code> a delay of 10/3 ns is waited as 3.3 ns each time, about 0.033 ns short, and a clock built from it falls further behind with every change. Icarus Verilog reports times in precision steps: the 1ns/1ps run reported its end as <code>$finish called at 20000 (1ps)</code>, 20,000 steps of 1 ps, which is 20 ns.</p>
+<p>Rounding happens on every delay, so the error can grow over a long run: under <code>`timescale 1ns/100ps</code> a delay of 10/3 ns is waited as 3.3 ns each time, about 0.033 ns short, and a clock built from it falls further behind with every change. Icarus Verilog's message at the end of a run counts time in precision steps: the 1ns/1ps run reported its end as <code>$finish called at 20000 (1ps)</code>, 20,000 steps of 1 ps, which is 20 ns.</p>
 </details>
 </div>
 </section>
@@ -250,8 +250,8 @@ endmodule
 <div class="wrap">
 <h2>Reset first, then inputs, between edges</h2>
 <p>The design here is a <a href="/knowledge/registers-and-counters/#term-counter">counter</a> that counts from 0 to 9 and back to 0. Besides the clock it has a reset, rst, and an enable, en. At each rising edge it goes to 0 while rst is 1, adds one while en is 1, and otherwise holds its value. Its reset is synchronous: it acts only at a rising edge, like the other inputs.</p>
-<p>Until the first edge with rst at 1, count shows x: the simulator has no value for it yet. So the bench sets rst to 1 at time 0, keeps it there across the edge at 5 ns, where count becomes 0, and lets it go at 12 ns. Only after that does en rise, at 22 ns.</p>
-<p>Every input changes at 12, 22 or 52 ns, never at 5, 15, 25 ns or another rising edge. When the bench changes an input at the very instant the design reads it, the outcome depends on which of the two blocks the simulator runs first, and that order is not fixed. A later lesson of this course, Driving at the right time, shows why and the clean ways to drive at an edge. Between edges, nothing in this design is reading.</p>
+<p>Until the first edge with rst at 1, count shows x in this run: the simulator has no value for it yet. So the bench sets rst to 1 at time 0, keeps it there across the edge at 5 ns, where count becomes 0, and lets it go at 12 ns. Only after that does en rise, at 22 ns.</p>
+<p>After time 0, rst and en change only at 12, 22 and 52 ns, never at 5, 15, 25 ns or another rising edge. When a bench like this one, which sets inputs with <code>=</code>, changes an input at the very instant the design reads it, the outcome depends on which of the two blocks the simulator runs first, and that order is not fixed. A later lesson of this course, Driving at the right time, shows why and the clean ways to drive at an edge. Between edges, nothing in this design is reading.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: inputs from a file and from the command line</summary>
 <p>A long list of inputs, each with the outputs expected for it, can sit in a text file that the bench reads as it runs: into an array with <code>$readmemh</code>, or line by line with <code>$fopen</code> and <code>$fscanf</code>. Icarus Verilog's runner also passes arguments that start with + to the bench, which reads them with <code>$value$plusargs</code> or <code>$test$plusargs</code>, so one compiled bench can run with different values without being compiled again.</p>
@@ -273,7 +273,7 @@ endmodule
 <div class="wrap">
 <h2>Worked example: rounding, then the counter bench</h2>
 <p>Rounding. Under 1ns/1ns, <code>#2.5</code> rounds to 3 ns. The period is 2 &times; 3 = 6 ns and the frequency 1 / 6 ns = 166.7 MHz, to one decimal place. The rises come at 3, 3 + 6 = 9 and 9 + 6 = 15 ns, as the run printed.</p>
-<p>The counter bench has four blocks after the design: the clock generator, one <code>initial</code> block for reset, one for the input en, and one that records every change to a file, takes one look and ends the run.</p>
+<p>The counter bench has five blocks after the design: the two of the clock generator, one <code>initial</code> block for reset, one for the input en, and one that records every change to a file, takes one look and ends the run.</p>
 <div class="kcodes">
 <div><p><code>counter_tb.sv</code>, the bench</p>
 <pre class="kcode" tabindex="0" role="group" aria-label="counter_tb.sv; scrolls sideways on a narrow screen">`timescale 1ns/1ns
