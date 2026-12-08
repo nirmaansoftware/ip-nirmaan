@@ -78,7 +78,7 @@ Difficulty ramp overall: gentle through cft-01 to cft-03. It steps up at cft-04 
 ### Status of the findings
 
 - Course-wide order condition: met by merging the Digital logic publish change (#639) first and rebuilding this branch on it before it merges.
-- cft-08 Check yourself question 6 (should fix soon): fix in pull request #641, open on 2026-12-08.
+- cft-08 Check yourself question 6 (should fix soon): fixed in pull request #641, merged 2026-12-08.
 - The nits are recorded for a later pass; none blocks publishing.
 
 ## Accessibility run

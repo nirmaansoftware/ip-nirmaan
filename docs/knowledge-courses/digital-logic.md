@@ -36,7 +36,7 @@ Difficulty ramp: steady and in order. dl-02 is a clear step up from dl-01 but te
 
 ### Status of the findings
 
-- dl-08 overflow rule and dl-07 label c1 (both should fix soon): fix in pull request #642, open on 2026-12-08.
+- dl-08 overflow rule and dl-07 label c1 (both should fix soon): fixed in pull request #642, merged 2026-12-08.
 - The nits are recorded for a later pass; none blocks publishing.
 
 ## Accessibility run
