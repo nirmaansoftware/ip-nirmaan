@@ -33,7 +33,9 @@ Rules the output keeps, so lessons and the kit can rely on them:
   one ``tr[data-step]`` per clock with the state, input, output, taken transition and next state,
   all worked out here; a page script only shows the next stored row.
   A circuit's rows also carry ``data-nets`` (and, with a loop, ``data-from``) and its picture has a
-  ``data-kit-net`` slot and a ``data-kit-wire`` wire for every net.
+  ``data-kit-net`` slot and a ``data-kit-wire`` wire for every net. Its part types (gates, ``mux2``,
+  ``dff``, ``block``) are the ``SYMBOLS`` table; a flip-flop's or a block's values come from the
+  netlist's ``[[row]]`` entries, never worked out here.
 - ``--answer`` marks the part of a drawing that answers a predict question with ``data-kit-answer``
   (``data-kit-answer="ID"`` with ``--answer-for ID``), the kit's predict mode (``NKit.hold`` in
   ``site/knowledge/kit/v1/core.js``): ``wave --answer NAME`` marks a signal's row and its table
@@ -497,14 +499,42 @@ def gate_svg(kind: str, inputs: Sequence[str], output: str, ident: str, label: s
 # --- circuits of gates ------------------------------------------------------------------------------
 
 MAX_GATES = 12
-_TOP_KEYS = {"inputs", "outputs", "gate", "state", "expect"}
-_GATE_KEYS, _STATE_KEYS = {"id", "type", "in", "col"}, {"in", "out"}
+MAX_ROW_INPUTS = 10  # a circuit with [[row]] entries stores only the rows listed, not 2 ** inputs
+MAX_ROWS = 2 ** MAX_INPUTS
+MAX_PART_LABEL = 24
+_TOP_KEYS = {"inputs", "outputs", "gate", "state", "row", "expect"}
+_GATE_KEYS, _STATE_KEYS, _ROW_KEYS = {"id", "type", "in", "col"}, {"in", "out"}, {"in", "given"}
 
 
 class Gate:
-    def __init__(self, ident: str, kind: str, ins: list[str], col: int | None):
+    """One part of a circuit: its id, kind, input nets (top pin first) and column hint; the nets it
+    drives (a gate drives the net named by its id; a block, the nets of its ``out``), and for a
+    block its pin names (inputs, outputs) and label. ``func`` is None when every row gives the
+    values the part drives."""
+    def __init__(self, ident: str, kind: str, ins: list[str], col: int | None, outs: list[str] | None = None,
+                 pins: tuple[list[str], list[str]] | None = None, label: str | None = None):
         self.id, self.kind, self.ins, self.col = ident, kind, ins, col
-        self.func = boolean_function(gate_expression(kind, ins))
+        self.outs = outs or [ident]
+        self.pins, self.label = pins, label
+        self.func = SYMBOLS[kind].func(self) if SYMBOLS[kind].func else None
+
+
+class Symbol:
+    """One kind of part a circuit may hold. ``SYMBOLS`` maps the [[gate]] type to it, so a new kind
+    is one new entry and no change to the code that reads, evaluates or lays out a circuit.
+
+    ``read(entry)`` checks a [[gate]] entry's own keys and returns the Gate. ``pitches(gate)`` is its
+    height in pin pitches. ``draw(gate, back, top, span)`` returns its SVG parts, the point where
+    each input wire ends, the point each driven net leaves from, and its right edge. ``func(gate)``
+    returns its one output as a function of the nets, or ``func`` is None: each [[row]] gives the
+    values it drives (a flip-flop's stored bit, a block's outputs). ``keys`` are the [[gate]] keys
+    it takes beyond id, type, in and col.
+    """
+    def __init__(self, read: Callable[[dict], Gate], pitches: Callable[[Gate], int],
+                 draw: Callable[[Gate, float, float, float],
+                                tuple[list[str], list[tuple[float, float]], list[tuple[float, float]], float]],
+                 func: Callable[[Gate], Callable[..., int]] | None = None, keys: frozenset[str] = frozenset()):
+        self.read, self.pitches, self.draw, self.func, self.keys = read, pitches, draw, func, keys
 
 
 class Row:
@@ -516,9 +546,9 @@ class Row:
 
 class Circuit:
     def __init__(self, inputs: list[str], outputs: list[str], gates: list[Gate], cols: dict[str, int],
-                 rows: list[Row], looped: bool):
-        self.inputs, self.outputs, self.gates, self.cols, self.rows, self.looped = (
-            inputs, outputs, gates, cols, rows, looped)
+                 rows: list[Row], looped: bool, listed: bool = False):
+        self.inputs, self.outputs, self.gates, self.cols, self.rows, self.looped, self.listed = (
+            inputs, outputs, gates, cols, rows, looped, listed)
 
 
 def _names(value: object, what: str, most: int) -> list[str]:
@@ -530,33 +560,34 @@ def _names(value: object, what: str, most: int) -> list[str]:
 
 
 def _loop(gates: list[Gate]) -> list[str]:
-    """The gates of one loop through gate outputs, or [] when there is none."""
-    by_id = {g.id: g for g in gates}
+    """The parts of one loop through outputs worked out from inputs, or [] when there is none. A part
+    whose values each row gives (a flip-flop) breaks a loop."""
     state: dict[str, int] = {}
     path: list[str] = []
 
-    def visit(gid: str) -> list[str]:
-        state[gid] = 1
-        path.append(gid)
+    def visit(p: Gate) -> list[str]:
+        state[p.id] = 1
+        path.append(p.id)
         for g in gates:
-            if gid in g.ins:
+            if p.func is not None and any(n in g.ins for n in p.outs):
                 if state.get(g.id) == 1:
                     return path[path.index(g.id):]
-                if g.id not in state and (found := visit(g.id)):
+                if g.id not in state and (found := visit(g)):
                     return found
-        state[gid] = 2
+        state[p.id] = 2
         path.pop()
         return []
 
-    for gid in by_id:
-        if gid not in state and (found := visit(gid)):
+    for g in gates:
+        if g.id not in state and (found := visit(g)):
             return found
     return []
 
 
 def _columns(gates: list[Gate]) -> dict[str, int]:
-    """Each gate's column: its ``col`` if given, else one right of the gates driving it."""
+    """Each part's column: its ``col`` if given, else one right of the parts driving it."""
     by_id = {g.id: g for g in gates}
+    driver = {n: g.id for g in gates for n in g.outs}
     cols: dict[str, int] = {}
     busy: set[str] = set()
 
@@ -569,7 +600,7 @@ def _columns(gates: list[Gate]) -> dict[str, int]:
                 if gid in busy:
                     raise ValueError(f"gate {gid} is in a loop: give the gates of a loop a col")
                 busy.add(gid)
-                cols[gid] = 1 + max((place(n) for n in g.ins if n in by_id), default=-1)
+                cols[gid] = 1 + max((place(driver[n]) for n in g.ins if n in driver), default=-1)
         return cols[gid]
 
     for gid in by_id:
@@ -648,38 +679,106 @@ def _state_rows(inputs: list[str], outputs: list[str], gates: list[Gate], states
     return [Row(ins, outs, {n: seen[i][n] for n in nets}, sorted(came[i])) for i, (ins, outs) in enumerate(listed)]
 
 
+def _evaluator(inputs: list[str], gates: list[Gate], nets: list[str]) -> Callable[[Mapping[str, int]], dict[str, int]]:
+    """Every net from the inputs (and the values each row gives), the worked-out parts in an order
+    where each part's inputs are known first."""
+    known = set(inputs) | {n for g in gates if g.func is None for n in g.outs}
+    order: list[Gate] = []
+    todo = [g for g in gates if g.func is not None]
+    while len(order) < len(todo):
+        order += [g for g in todo if g not in order and all(n in known or n in {h.id for h in order} for n in g.ins)]
+
+    def evaluate(env: Mapping[str, int]) -> dict[str, int]:
+        values = dict(env)
+        for g in order:
+            values[g.id] = g.func(**values)
+        return {n: values[n] for n in nets}
+
+    return evaluate
+
+
+def _listed_rows(inputs: list[str], outputs: list[str], gates: list[Gate], nets: list[str], rows: object,
+                 expect: object) -> list[Row]:
+    """The [[row]] entries of a circuit with a flip-flop or a block: each gives every input and every
+    net such a part drives; the rest of the circuit is worked out from them, row by row."""
+    if not isinstance(rows, list) or not 1 <= len(rows) <= MAX_ROWS:
+        raise ValueError(f"a circuit with a dff or a block lists 1 to {MAX_ROWS} [[row]] entries")
+    given = {n: g for g in gates if g.func is None for n in g.outs}
+    evaluate = _evaluator(inputs, gates, nets)
+    out: list[Row] = []
+    for k, entry in enumerate(rows):
+        if not isinstance(entry, dict) or set(entry) != _ROW_KEYS:
+            raise ValueError("each [[row]] has exactly in = {...} and given = {...}")
+        env: dict[str, int] = {}
+        for key, names in (("in", inputs), ("given", list(given))):
+            table = entry[key]
+            if not isinstance(table, dict):
+                raise ValueError(f"row {k}: {key} maps names to 0 or 1")
+            for n in names:
+                if n not in table:
+                    raise ValueError(f"row {k} does not give input {n!r}" if key == "in" else
+                                     f"row {k} does not give {n!r}, driven by {given[n].kind} {given[n].id!r}")
+            for n, v in table.items():
+                if n not in names:
+                    raise ValueError(f"row {k} gives {n!r}, which is not "
+                                     + ("an input" if key == "in" else "driven by a dff or a block"))
+                if v not in (0, 1) or isinstance(v, bool):
+                    raise ValueError(f"row {k} gives 0 or 1 for each net, not {v!r} for {n}")
+                env[n] = v
+        values = evaluate(env)
+        out.append(Row("".join(str(values[n]) for n in inputs), "".join(str(values[n]) for n in outputs), values, None))
+    if not isinstance(expect, dict) or not all(isinstance(v, str) for v in expect.values()):
+        raise ValueError("expect maps an output to its column of bits, row 0 first")
+    for name, want in expect.items():
+        if name not in outputs:
+            raise ValueError(f"expect names an unknown output {name!r}")
+        if len(want) != len(out) or set(want) - {"0", "1"}:
+            raise ValueError(f"expected column for {name} needs {len(out)} bits of 0 and 1")
+        bad = [str(k) for k, r in enumerate(out) if str(r.nets[name]) != want[k]]
+        if bad:
+            raise ValueError(f"{name} disagrees with its expected column on rows {', '.join(bad)}")
+    return out
+
+
+def _plain(name: object, what: str = "net") -> None:
+    if not isinstance(name, str) or not NAME.match(name) or keyword.iskeyword(name):
+        raise ValueError(f"not a plain {what} name: {name!r}")
+
+
 def parse_circuit(data: Mapping) -> Circuit:
     """A netlist read from TOML, checked, with every row a reader can reach evaluated and stored."""
     if set(data) - _TOP_KEYS:
         raise ValueError(f"unknown netlist key {sorted(set(data) - _TOP_KEYS)[0]!r}")
-    inputs = _names(data.get("inputs"), "inputs", MAX_INPUTS)
+    inputs = _names(data.get("inputs"), "inputs", MAX_ROW_INPUTS if "row" in data else MAX_INPUTS)
     outputs = _names(data.get("outputs"), "outputs", MAX_INPUTS)
     raw = data.get("gate")
     if not isinstance(raw, list) or not 1 <= len(raw) <= MAX_GATES:
         raise ValueError(f"a circuit has 1 to {MAX_GATES} [[gate]] entries")
-    def plain(name: object) -> None:
-        if not isinstance(name, str) or not NAME.match(name) or keyword.iskeyword(name):
-            raise ValueError(f"not a plain net name: {name!r}")
-
     gates: list[Gate] = []
     nets = list(inputs)
     for name in [*inputs, *outputs]:
-        plain(name)
+        _plain(name)
     for entry in raw:
-        if not isinstance(entry, dict) or set(entry) - _GATE_KEYS or not {"id", "type", "in"} <= set(entry):
+        if not isinstance(entry, dict) or not {"id", "type", "in"} <= set(entry):
             raise ValueError("each [[gate]] has id, type and in, and may have col")
-        if entry["type"] not in GATE_BASE:
-            raise ValueError(f"unknown gate type {entry['type']!r}: use one of {', '.join(GATE_BASE)}")
+        symbol = SYMBOLS.get(entry["type"]) if isinstance(entry["type"], str) else None
+        if symbol is None:
+            raise ValueError(f"unknown gate type {entry['type']!r}: use one of {', '.join(SYMBOLS)}")
+        if set(entry) - _GATE_KEYS - symbol.keys:
+            also = f"; a {entry['type']} also takes {', '.join(sorted(symbol.keys))}" if symbol.keys else ""
+            raise ValueError(f"each [[gate]] has id, type and in, and may have col{also}")
         col = entry.get("col")
         if col is not None and (not isinstance(col, int) or isinstance(col, bool) or not 0 <= col < MAX_GATES):
             raise ValueError(f"col of gate {entry['id']!r} must be a whole number from 0 to {MAX_GATES - 1}")
-        ins = _names(entry["in"], f"the inputs of gate {entry['id']!r}", MAX_GATE_INPUTS)
-        for name in [entry["id"], *ins]:
-            plain(name)
-        nets.append(entry["id"])
-        gates.append(Gate(entry["id"], entry["type"], ins, col))
+        g = symbol.read(entry)
+        for name in [g.id, *g.ins, *g.outs]:
+            _plain(name)
+        if g.id in {h.id for h in gates}:
+            raise ValueError(f"two parts have the id {g.id!r}")
+        nets += g.outs
+        gates.append(g)
     if len(set(nets)) != len(nets):
-        raise ValueError("every input and gate id must be a different name")
+        raise ValueError("every input and gate id must be a different name (a block's output nets too)")
     for g in gates:
         for n in g.ins:
             if n not in nets:
@@ -692,6 +791,10 @@ def parse_circuit(data: Mapping) -> Circuit:
         if n not in used:
             raise ValueError(f"net {n!r} goes nowhere")
     loop = _loop(gates)
+    held = any(g.func is None for g in gates)
+    if held and loop:
+        raise ValueError(f"combinational loop through {', '.join(loop)}: a loop in a circuit with a dff or a "
+                         "block passes through a dff")
     if loop and "state" not in data:
         raise ValueError(f"combinational loop through {', '.join(loop)}: "
                          "a circuit with a loop lists its [[state]] entries")
@@ -699,19 +802,18 @@ def parse_circuit(data: Mapping) -> Circuit:
         raise ValueError("[[state]] entries are only for a circuit with a loop")
     if loop and "expect" in data:
         raise ValueError("expect is for a circuit without a loop; its [[state]] entries already say what to expect")
+    if held and "row" not in data:
+        raise ValueError("a circuit with a dff or a block lists its [[row]] entries: the value of each input and "
+                         "of each net a dff or a block drives")
+    if not held and "row" in data:
+        raise ValueError("[[row]] entries are for a circuit with a dff or a block")
     cols = _columns(gates)
     if loop:
         return Circuit(inputs, outputs, gates, cols, _state_rows(inputs, outputs, gates, data["state"]), True)
-    order: list[Gate] = []
-    while len(order) < len(gates):
-        order += [g for g in gates if g not in order and all(n in inputs or n in {h.id for h in order} for n in g.ins)]
-
-    def evaluate(env: Mapping[str, int]) -> dict[str, int]:
-        values = dict(env)
-        for g in order:
-            values[g.id] = g.func(**values)
-        return {n: values[n] for n in nets}
-
+    if held:
+        rows = _listed_rows(inputs, outputs, gates, nets, data["row"], data.get("expect", {}))
+        return Circuit(inputs, outputs, gates, cols, rows, False, True)
+    evaluate = _evaluator(inputs, gates, nets)
     expect = data.get("expect", {})
     if not isinstance(expect, dict) or not all(isinstance(v, str) for v in expect.values()):
         raise ValueError("expect maps an output to its column of bits, row 0 first")
@@ -730,6 +832,112 @@ def circuit_from_toml(text: str) -> Circuit:
 # lane pitch and distance from the gates, width of a character, room kept around gates and wires.
 _PITCH, _GAP, _TRACK, _TAIL, _LANE, _LANE_GAP, _CH, _MARGIN, _NEAR = 24, 24, 12, 14, 14, 20, 9, 8, 8
 _SHAPE = (20, 10, 6, 40, 5)  # flat part of an AND, bulge of an OR, XOR gap, NOT length, bubble radius
+_MUX, _FF = (40, 12), 40  # width and corner cut of a multiplexer; width of a flip-flop
+
+
+def _read_gate(entry: dict) -> Gate:
+    ins = _names(entry["in"], f"the inputs of gate {entry['id']!r}", MAX_GATE_INPUTS)
+    gate_expression(entry["type"], ins)  # checks the number of inputs
+    return Gate(entry["id"], entry["type"], ins, entry.get("col"))
+
+
+def _gate_symbol(kind: str) -> Symbol:
+    def draw(g: Gate, back: float, top: float, span: float):
+        parts, pins, out = _gate_shape(kind, len(g.ins), back, top, span, *_SHAPE)
+        return parts, pins, [out], out[0]
+
+    return Symbol(_read_gate, lambda g: max(2, len(g.ins) + 1), draw,
+                  lambda g: boolean_function(gate_expression(kind, g.ins)))
+
+
+def _read_fixed(kind: str, count: int, words: str) -> Callable[[dict], Gate]:
+    def read(entry: dict) -> Gate:
+        ins = _names(entry["in"], f"the inputs of {kind} {entry['id']!r}", count)
+        if len(ins) != count:
+            raise ValueError(f"a {kind} has {words}")
+        return Gate(entry["id"], kind, ins, entry.get("col"))
+    return read
+
+
+def _box(x0: float, y0: float, x1: float, y1: float) -> str:
+    return f'<path class="kd-gate-body" d="M{_num(x0)} {_num(y0)}H{_num(x1)}V{_num(y1)}H{_num(x0)}Z"/>'
+
+
+def _mux2_draw(g: Gate, back: float, top: float, span: float):
+    """A 2-to-1 multiplexer: a trapezoid, the input chosen when the select is 0 at the top, the one
+    chosen at 1 below it, then the select, each marked inside (0, 1, sel); the output at the middle."""
+    w, cut = _MUX
+    right, bottom = back + w, top + span
+    body = (f'<path class="kd-gate-body" d="M{_num(back)} {_num(top)}L{_num(right)} {_num(top + cut)}'
+            f'V{_num(bottom - cut)}L{_num(back)} {_num(bottom)}Z"/>')
+    pins = [(back, top + _PITCH * (i + 1)) for i in range(3)]
+    marks = [_text(back + 5, y + 5, "kd-pin", word, "start") for (_, y), word in zip(pins, ("0", "1", "sel"))]
+    return [body, *marks], pins, [(right, top + span / 2)], right
+
+
+def _dff_draw(g: Gate, back: float, top: float, span: float):
+    """A D flip-flop: a box, D at the top pin and the clock below it marked with a triangle; Q leaves
+    the right edge level with D."""
+    right = back + _FF
+    d, clk = top + _PITCH, top + 2 * _PITCH
+    parts = [_box(back, top, right, top + span),
+             f'<path class="kd-clock" d="M{_num(back)} {_num(clk - 7)}L{_num(back + 9)} {_num(clk)}'
+             f'L{_num(back)} {_num(clk + 7)}"/>',
+             _text(back + 5, d + 5, "kd-pin", "D", "start"), _text(right - 5, d + 5, "kd-pin", "Q", "end")]
+    return parts, [(back, d), (back, clk)], [(right, d)], right
+
+
+def _read_block(entry: dict) -> Gate:
+    gid = entry["id"]
+    tables = []
+    for key in ("in", "out"):
+        table = entry.get(key)
+        if (not isinstance(table, dict) or not 1 <= len(table) <= MAX_INPUTS
+                or not all(isinstance(v, str) for v in table.values())):
+            raise ValueError(f"block {gid!r}: {key} maps each pin name to a net, 1 to {MAX_INPUTS} pins")
+        tables.append(table)
+    seen: set[str] = set()
+    for pin in [*tables[0], *tables[1]]:
+        _plain(pin, "pin")
+        if pin in seen:
+            raise ValueError(f"block {gid!r} names pin {pin!r} twice")
+        seen.add(pin)
+    label = entry.get("label", gid)
+    if (not isinstance(label, str) or not 1 <= len(label) <= MAX_PART_LABEL or label != label.strip()
+            or not label.isprintable()):
+        raise ValueError(f"block {gid!r}: a label of 1 to {MAX_PART_LABEL} characters, no outer spaces")
+    ins = _names(list(tables[0].values()), f"the inputs of block {gid!r}", MAX_INPUTS)
+    outs = _names(list(tables[1].values()), f"the outputs of block {gid!r}", MAX_INPUTS)
+    return Gate(gid, "block", ins, entry.get("col"), outs, (list(tables[0]), list(tables[1])), label)
+
+
+def _block_draw(g: Gate, back: float, top: float, span: float):
+    """A labelled box: the label on its top line, then the input pins down the left edge and the
+    output pins down the right, each named inside, both sides centred under the label."""
+    ins, outs = g.pins
+    k = max(len(ins), len(outs))
+    w = max(_CH * len(g.label) + 16, _CH * (max(map(len, ins)) + max(map(len, outs))) + 24, 48)
+    right = back + w
+
+    def ys(n: int) -> list[float]:
+        return [top + _PITCH * (i + 2) + _PITCH * (k - n) / 2 for i in range(n)]
+
+    pins = [(back, y) for y in ys(len(ins))]
+    outs_at = [(right, y) for y in ys(len(outs))]
+    parts = [_box(back, top, right, top + span), _text(back + w / 2, top + 18, "kd-part-name", g.label)]
+    parts += [_text(back + 5, y + 5, "kd-pin", name, "start") for name, (_, y) in zip(ins, pins)]
+    parts += [_text(right - 5, y + 5, "kd-pin", name, "end") for name, (_, y) in zip(outs, outs_at)]
+    return parts, pins, outs_at, right
+
+
+SYMBOLS: dict[str, Symbol] = {kind: _gate_symbol(kind) for kind in GATE_BASE} | {
+    "mux2": Symbol(_read_fixed("mux2", 3, "three inputs: the net chosen when the select is 0, the net chosen "
+                               "when it is 1, then the select"),
+                   lambda g: 4, _mux2_draw, lambda g: (lambda i0, i1, s: lambda **v: v[i1] if v[s] else v[i0])(*g.ins)),
+    "dff": Symbol(_read_fixed("dff", 2, "two inputs: d, then clk"), lambda g: 3, _dff_draw),
+    "block": Symbol(_read_block, lambda g: max(len(g.pins[0]), len(g.pins[1])) + 2, _block_draw,
+                    keys=frozenset({"out", "label"})),
+}
 
 
 class Layout:
@@ -785,10 +993,11 @@ def circuit_layout(c: Circuit) -> Layout:
     """
     ncol = max(c.cols.values()) + 1
     columns = [[g for g in c.gates if c.cols[g.id] == k] for k in range(ncol)]
-    by_id = {g.id: g for g in c.gates}
     # Every span is a multiple of the pitch, so pins and outputs sit on a grid of half a pitch: two
     # heights are either equal or far enough apart to tell two wires apart.
-    span = {g.id: _PITCH * max(2, len(g.ins) + 1) for g in c.gates}
+    span = {g.id: _PITCH * SYMBOLS[g.kind].pitches(g) for g in c.gates}
+    # Each part drawn once at the origin: where its pins and outputs sit, and its width.
+    probe = {g.id: SYMBOLS[g.kind].draw(g, 0, 0, span[g.id]) for g in c.gates}
     stacks = [sum(span[g.id] for g in col) + _GAP * (len(col) - 1) for col in columns]
     area = max(stacks)
     top: dict[str, float] = {}
@@ -799,18 +1008,17 @@ def circuit_layout(c: Circuit) -> Layout:
             y += span[g.id] + _GAP
 
     def pin_y(g: Gate, i: int) -> float:
-        n = len(g.ins)
-        return top[g.id] + span[g.id] / 2 if n == 1 else top[g.id] + span[g.id] * (i + 1) / (n + 1)
+        return top[g.id] + probe[g.id][1][i][1]
 
-    order = [*c.inputs, *by_id]
+    order = [*c.inputs, *(n for g in c.gates for n in g.outs)]
     sinks: dict[str, list[tuple[int, float, tuple]]] = {n: [] for n in order}
     for g in c.gates:
         for i, n in enumerate(g.ins):
             sinks[n].append((c.cols[g.id], pin_y(g, i), ("pin", g.id, i)))
     for o in c.outputs:
         sinks[o].append((ncol, -1.0, ("right",)))
-    src_col = {n: -1 for n in c.inputs} | {g.id: c.cols[g.id] for g in c.gates}
-    src_y = {g.id: top[g.id] + span[g.id] / 2 for g in c.gates}
+    src_col = {n: -1 for n in c.inputs} | {n: c.cols[g.id] for g in c.gates for n in g.outs}
+    src_y = {n: top[g.id] + y for g in c.gates for n, (_, y) in zip(g.outs, probe[g.id][2])}
     for n in c.inputs:
         first = next((y for col, y, _ in sinks[n] if col == 0), None)
         if first is not None:
@@ -818,7 +1026,7 @@ def circuit_layout(c: Circuit) -> Layout:
     stubs: dict[int, list[tuple[float, str]]] = {k: [] for k in range(ncol + 1)}
     taps: dict[int, list[tuple[float, str]]] = {k: [] for k in range(ncol + 1)}
     for g in c.gates:
-        stubs[c.cols[g.id] + 1].append((src_y[g.id], g.id))
+        stubs[c.cols[g.id] + 1] += [(src_y[n], n) for n in g.outs]
         taps[c.cols[g.id]] += [(pin_y(g, i), n) for i, n in enumerate(g.ins)]
     stubs[0] += [(src_y[n], n) for n in c.inputs if n in src_y]
     feeds: list[tuple[float, int, int, str]] = []
@@ -939,25 +1147,25 @@ def circuit_layout(c: Circuit) -> Layout:
     lay = Layout()
     dy = 26 + (_LANE_GAP + (lanes["top"] - 1) * _LANE if lanes["top"] else 0)
     x_in = 8 + _CH * max(len(n) for n in c.inputs) + 6
-    probe = {g.id: _gate_shape(g.kind, len(g.ins), 0, 0, span[g.id], *_SHAPE)[2][0] for g in c.gates}
     track_x: dict[tuple[int, str], float] = {}
     left, backs = x_in, []
     for ch in range(ncol + 1):
-        lead = 22 if ch == 0 else max([16] + [_CH * len(g.id) + 21 for g in columns[ch - 1] if g.id not in c.outputs])
+        lead = 22 if ch == 0 else max([16] + [_CH * len(n) + 21 for g in columns[ch - 1] for n in g.outs
+                                              if n not in c.outputs])
         start = left + lead
         for i, n in enumerate(placed[ch]):
             track_x[(ch, n)] = start + i * _TRACK
         right = start + max(len(placed[ch]) - 1, 0) * _TRACK + (_TAIL if ch < ncol else 24)
         if ch < ncol:
             backs.append(right)
-            left = right + max(probe[g.id] for g in columns[ch])
+            left = right + max(probe[g.id][3] for g in columns[ch])
     x_right = right
     for k, col in enumerate(columns):
         for g in col:
-            shape, pins, out = _gate_shape(g.kind, len(g.ins), backs[k], top[g.id] + dy, span[g.id], *_SHAPE)
+            shape, pins, outs, edge = SYMBOLS[g.kind].draw(g, backs[k], top[g.id] + dy, span[g.id])
             lay.shapes.append(f'<g class="kd-g" data-gate="{g.id}">{"".join(shape)}</g>')
-            lay.boxes[g.id] = (backs[k], top[g.id] + dy, out[0], top[g.id] + span[g.id] + dy)
-            lay.outs[g.id] = out
+            lay.boxes[g.id] = (backs[k], top[g.id] + dy, edge, top[g.id] + span[g.id] + dy)
+            lay.outs.update(zip(g.outs, outs))
             for i, p in enumerate(pins):
                 lay.pins[(g.id, i)] = p
 
@@ -981,15 +1189,15 @@ def circuit_layout(c: Circuit) -> Layout:
         y = src_y[n] + dy
         lay.texts.append(("kd-name", x_in - 6, y + 5, "end", n))
         lay.slots[n] = (x_in + 10, y - 6, "middle")
-    for g in c.gates:
-        x, y = lay.outs[g.id]
-        if g.id in c.outputs:
-            y = out_y[g.id] + dy
-            lay.texts.append(("kd-name", x_right + 6, y + 5, "start", g.id))
-            lay.slots[g.id] = (x_right - 12, y - 6, "middle")
+    for net in order[len(c.inputs):]:
+        x, y = lay.outs[net]
+        if net in c.outputs:
+            y = out_y[net] + dy
+            lay.texts.append(("kd-name", x_right + 6, y + 5, "start", net))
+            lay.slots[net] = (x_right - 12, y - 6, "middle")
         else:
-            lay.texts.append(("kd-net", x + 4, y - 6, "start", g.id))
-            lay.slots[g.id] = (x + 8 + _CH * len(g.id), y - 6, "start")
+            lay.texts.append(("kd-net", x + 4, y - 6, "start", net))
+            lay.slots[net] = (x + 8 + _CH * len(net), y - 6, "start")
     lay.width = x_right + 6 + _CH * max(len(o) for o in c.outputs) + 8
     bottom = area + (_LANE_GAP + (lanes["bottom"] - 1) * _LANE if lanes["bottom"] else 0)
     lay.height = bottom + dy + 14
@@ -1029,7 +1237,7 @@ def circuit_html(c: Circuit, ident: str, label: str) -> str:
         body.append(f'<tr data-row="{r}" data-in="{row.ins}" data-out="{row.outs}"{came} data-nets="{nets}" '
                     f'data-say="{_esc(row_words(c.inputs, c.outputs, row.ins, row.outs))}">'
                     + "".join(f"<td>{b}</td>" for b in row.ins + row.outs) + "</tr>")
-    kind = "kd-state-table" if c.looped else "kd-tt-table"
+    kind = "kd-state-table" if c.looped else "kd-row-table" if c.listed else "kd-tt-table"
     return (f'<table class="kd-table {kind}" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f"<thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table>\n")
 
