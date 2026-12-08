@@ -54,10 +54,10 @@
 <script src="/knowledge/kit/v1/quiz.js" defer></script>
 <!-- /knav:kit -->
 <!-- knav:head -->
-<meta name="robots" content="noindex" />
+<link rel="prefetch" href="/knowledge/delay-and-glitches/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"The clock","item":"https://ip.nirmaan.online/knowledge/clock-signal/"}]},{"@type":"LearningResource","name":"The clock","description":"Period, frequency and edges: the beat every flip-flop follows.","url":"https://ip.nirmaan.online/knowledge/clock-signal/","educationalLevel":"For students","timeRequired":"PT11M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Clocks, flip-flops and timing","item":"https://ip.nirmaan.online/knowledge/clocks-flip-flops-and-timing/"},{"@type":"ListItem","position":5,"name":"The clock","item":"https://ip.nirmaan.online/knowledge/clock-signal/"}]},{"@type":"LearningResource","name":"The clock","description":"Period, frequency and edges: the beat every flip-flop follows.","url":"https://ip.nirmaan.online/knowledge/clock-signal/","educationalLevel":"For students","timeRequired":"PT11M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Clocks, flip-flops and timing","url":"https://ip.nirmaan.online/knowledge/clocks-flip-flops-and-timing/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -135,9 +135,8 @@
 <header class="band hero">
 <div class="wrap">
 <!-- knav:crumbs -->
-<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Clocks, flip-flops and timing</li><li aria-current="page">The clock</li></ol></nav>
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li><a href="/knowledge/clocks-flip-flops-and-timing/">Clocks, flip-flops and timing</a></li><li aria-current="page">The clock</li></ol></nav>
 <p class="eyebrow">Lesson 4 of 9 in Clocks, flip-flops and timing · About 11 minutes · For students</p>
-<p class="kdraft">Draft: this lesson belongs to Clocks, flip-flops and timing, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>The clock</h1>
@@ -153,7 +152,7 @@
 </div>
 <div class="kbefore" id="before">
 <!-- knav:before -->
-<p><b>Before this:</b> Flip-flops: the edge matters.</p>
+<p><b>Before this:</b> <a href="/knowledge/flip-flops/">Flip-flops: the edge matters</a>.</p>
 <!-- /knav:before -->
 </div>
 </div>
@@ -176,7 +175,7 @@
 <h2>One clock cycle, from a recorded run</h2>
 <p>Flip-flop A feeds some logic, and the logic's output Y feeds flip-flop B. Both flip-flops get the same clock, CLK, which rises at 10 ns. A's output changes 1 ns after a rising edge, and the logic takes 4 ns to respond. The rows show CLK, A's output, Y and B's output.</p>
 <figure class="kwave" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
-<div class="kscroll">
+<div class="kscroll" tabindex="0" role="group" aria-label="Clock run">
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="clk-wave" viewBox="0 0 572 220" role="img" aria-label="Waveform of the recorded run from 8 ns to 25 ns: CLK, a 10 ns clock rising at 10 ns and 20 ns; A, flip-flop A&#x27;s output; Y, the output of the logic between the flip-flops; B, flip-flop B&#x27;s output. The table below lists every value."><g class="kd-cycle" id="clk-wave-c0" data-cycle="0" data-t0="8" data-t1="10" data-x0="96" data-x1="160" data-time="8 ns" data-values="CLK=0;A=0;Y=1;B=1"><rect class="kd-slot" x="96" y="8" width="64" height="176"/></g><g class="kd-cycle" id="clk-wave-c1" data-cycle="1" data-t0="10" data-t1="11" data-x0="160" data-x1="224" data-time="10 ns" data-values="CLK=1;A=0;Y=1;B=1"><rect class="kd-slot" x="160" y="8" width="64" height="176"/></g><g class="kd-cycle" id="clk-wave-c2" data-cycle="2" data-t0="11" data-t1="15" data-x0="224" data-x1="288" data-time="11 ns" data-values="CLK=1;A=1;Y=1;B=1"><rect class="kd-slot" x="224" y="8" width="64" height="176"/></g><g class="kd-cycle" id="clk-wave-c3" data-cycle="3" data-t0="15" data-t1="16" data-x0="288" data-x1="352" data-time="15 ns" data-values="CLK=1;A=1;Y=0;B=1"><rect class="kd-slot" x="288" y="8" width="64" height="176"/></g><g class="kd-cycle" id="clk-wave-c4" data-cycle="4" data-t0="16" data-t1="20" data-x0="352" data-x1="416" data-time="16 ns" data-values="CLK=0;A=1;Y=0;B=1"><rect class="kd-slot" x="352" y="8" width="64" height="176"/></g><g class="kd-cycle" id="clk-wave-c5" data-cycle="5" data-t0="20" data-t1="21" data-x0="416" data-x1="480" data-time="20 ns" data-values="CLK=1;A=1;Y=0;B=1"><rect class="kd-slot" x="416" y="8" width="64" height="176"/></g><g class="kd-cycle" id="clk-wave-c6" data-cycle="6" data-t0="21" data-t1="25" data-x0="480" data-x1="544" data-time="21 ns" data-values="CLK=1;A=1;Y=0;B=0"><rect class="kd-slot" x="480" y="8" width="64" height="176"/></g><g class="kd-sig kd-sig-bit" data-signal="CLK"><text class="kd-name" x="84" y="35" text-anchor="end">CLK</text><path class="kd-line" d="M96 44H160"/><path class="kd-line" d="M160 16H352"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M352 44H416"/><path class="kd-line kd-edge" d="M352 16V44"/><path class="kd-line" d="M416 16H544"/><path class="kd-line kd-edge" d="M416 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="A"><text class="kd-name" x="84" y="79" text-anchor="end">A</text><path class="kd-line" d="M96 88H224"/><path class="kd-line" d="M224 60H544"/><path class="kd-line kd-edge" d="M224 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="Y" data-kit-answer=""><text class="kd-name" x="84" y="123" text-anchor="end">Y</text><path class="kd-line" d="M96 104H288"/><path class="kd-line" d="M288 132H544"/><path class="kd-line kd-edge" d="M288 104V132"/></g><g class="kd-sig kd-sig-bit" data-signal="B"><text class="kd-name" x="84" y="167" text-anchor="end">B</text><path class="kd-line" d="M96 148H480"/><path class="kd-line" d="M480 176H544"/><path class="kd-line kd-edge" d="M480 148V176"/></g><path class="kd-tick" d="M96 184v6M160 184v6M224 184v6M288 184v6M352 184v6M416 184v6M480 184v6M544 184v6"/><text class="kd-time" x="96" y="208" text-anchor="middle">8 ns</text><text class="kd-time" x="160" y="208" text-anchor="middle">10 ns</text><text class="kd-time" x="224" y="208" text-anchor="middle">11 ns</text><text class="kd-time" x="288" y="208" text-anchor="middle">15 ns</text><text class="kd-time" x="352" y="208" text-anchor="middle">16 ns</text><text class="kd-time" x="416" y="208" text-anchor="middle">20 ns</text><text class="kd-time" x="480" y="208" text-anchor="middle">21 ns</text><text class="kd-time" x="544" y="208" text-anchor="middle">25 ns</text><path class="kd-cursor" id="clk-wave-cursor" d="M0 8V184"/></svg>
 </div>
 <div class="kit-ctl">
@@ -409,9 +408,10 @@
 </div>
 <nav class="pager" aria-label="Previous and next lesson">
 <div class="wrap">
-<p class="pager__where">Lesson 4 of 9 in Clocks, flip-flops and timing</p>
+<p class="pager__where">Lesson 4 of 9 in <a href="/knowledge/clocks-flip-flops-and-timing/">Clocks, flip-flops and timing</a></p>
 <div class="kpager">
-<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+<a class="kpager__link kpager__prev" href="/knowledge/flip-flops/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">Flip-flops: the edge matters</b><span class="kpager__teaser">Two latches back to back, and a copy taken only at the edge.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/delay-and-glitches/" rel="next"><span class="kpager__dir">Next</span><b class="kpager__name">Delay and glitches</b><span class="kpager__teaser">Gates take time, so outputs can wobble before they settle.</span></a>
 </div>
 </div>
 </nav>
