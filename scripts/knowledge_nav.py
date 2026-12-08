@@ -296,7 +296,9 @@ def about(n: int) -> str:
 
 def course_meta(course: Course) -> str:
     level = " · ".join(LEVELS[code] for code in course.level.split("/"))
-    return f"{len(course.lessons)} lessons · {about(sum(map(minutes, course.live)))} · {level}"
+    live, total = len(course.live), len(course.lessons)
+    count = f"{total} lessons" if live == total else f"{live} of {total} lessons live"
+    return f"{count} · {about(sum(map(minutes, course.live)))} · {level}"  # minutes of live lessons only
 
 
 def site_shell() -> tuple[str, str]:

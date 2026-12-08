@@ -234,6 +234,8 @@ def test_one_live_lesson_publishes_its_course_and_only_itself(tmp_path: Path, mo
         "Test lesson 1 Coming soon", f"Test lesson 2 {NAV.about(NAV.minutes(lessons[2]))}", "Test lesson 3 Coming soon"]
     assert re.findall(r'href="(/knowledge/test-[^"]+)"', course) == [two, two]  # the list and "Start with lesson 2"
     assert "Start with lesson 2" in course
+    # Its count and minutes cover the same lessons: the live one.
+    assert f"1 of 3 lessons live · {NAV.about(NAV.minutes(lessons[2]))} · " in course
     assert f"knowledge/notes/{TEST_COURSE}/index.html" in written
     # The live lesson: indexable, no draft line, and its pager steps over the drafts on both sides.
     page = written[f"knowledge/{TEST_LESSONS[1]}/index.html"]
