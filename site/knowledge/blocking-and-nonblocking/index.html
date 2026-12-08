@@ -33,6 +33,7 @@
 .kcodes { display: grid; gap: 0 var(--s2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-top: var(--s2); }
 .kcodes p { margin: 0; font-size: var(--fs-small); }
 .kcode { margin: var(--s1) 0 var(--s2); padding: var(--s1) 0.75rem; overflow-x: auto; background: var(--paper-2); border: 1px solid var(--line-2); font: 0.875rem/1.45 var(--mono); max-width: 40rem; }
+.kcode, main code { font-variant-ligatures: none; }
 }
 </style>
   <script>
@@ -235,7 +236,7 @@ endmodule
 <div class="wrap">
 <h2>The always_ff block and its sensitivity list</h2>
 <p>An <dfn id="term-always-ff-block">always_ff block</dfn> is a procedural block that describes flip-flops: every variable it assigns holds its value between the times the block runs. It starts <code>always_ff @(posedge clk)</code>. The part in <code>@( )</code> is its <dfn id="term-sensitivity-list">sensitivity list</dfn>: the events that start the block. <code>posedge clk</code> is a rising edge of <code>clk</code>, so the block runs once per rising edge and at no other time. In the run, <code>d</code> rises at 12 ns, but neither register moves until the edge at 15 ns.</p>
-<p>An <code>always_comb</code> block (Combinational logic and the accidental latch) takes no list: it describes logic, not flip-flops.</p>
+<p>An <code>always_comb</code> block (Combinational logic and the accidental latch) takes no list: it describes combinational logic, not flip-flops.</p>
 </div>
 </section>
 <section class="band" id="stop-2">
@@ -281,7 +282,7 @@ module swap_nonblocking (
     end
 endmodule
 </pre>
-<p>In the run it loads at 5 ns; after the edge at 15 ns a is 5 and b is 3, and after 25 ns a is 3 and b is 5 again. Two flip-flops trade values at one edge.</p>
+<p>In the run it loads at 5 ns; after the edge at 15 ns a is 5 and b is 3, and after 25 ns a is 3 and b is 5 again. Two registers trade values at one edge.</p>
 <p>The same module written with <code>=</code> runs <code>a = b;</code> first, so a becomes 5; then <code>b = a;</code> reads the new a, and b becomes 5 too. From 15 ns both hold 5, and the 3 is lost for good.</p>
 </div>
 </section>
@@ -387,7 +388,7 @@ endmodule
 <ul>
 <li data-kit-for="a" data-kit-right>Yes. Both lines read the old values, 2 and 9, then both update: a swap.</li>
 <li data-kit-for="b">Not quite: that is <code>a = b; b = a;</code>, where the second line reads the new a.</li>
-<li data-kit-for="c">Not quite: a takes b's old value, 9; nothing copies a's 2 into a again.</li>
+<li data-kit-for="c">Not quite: a takes b's old value, 9, so a cannot stay 2.</li>
 </ul>
 </details>
 </fieldset>
@@ -402,7 +403,7 @@ endmodule
 <ul>
 <li data-kit-for="a">Not quite: in <code>always_comb</code> a later line needs an earlier line's result, which only <code>=</code> gives.</li>
 <li data-kit-for="b" data-kit-right>Yes. <code>&lt;=</code> matches flip-flops that all copy at one edge; <code>=</code> matches logic worked out line by line.</li>
-<li data-kit-for="c">Not quite: never mixing is half the rule. An <code>always_ff</code> block written only with <code>=</code> still loses stages.</li>
+<li data-kit-for="c">Not quite: never mixing is half the rule. An <code>always_ff</code> block written only with <code>=</code> can still lose a stage, as the shift register written with <code>=</code> does.</li>
 </ul>
 </details>
 </fieldset>
