@@ -7,13 +7,13 @@
   },
   "format": 1,
   "inputs": {
-    "delta_ff.v": "da876a80b9d01d286f219ea26b3db4e9989618390e948aa79f6f5e0e1cffc571",
-    "delta_tb.v": "fef38ad8372f44c040c7a1afbc8bbe6668747397efede579e5b82eb5a5302486",
+    "delta_ff.v": "6c045a4c64d0c6fb79c2d558510d09fb4fa48345d6cb9a146910b9822a452fc7",
+    "delta_tb.v": "7cb072197d93869251060e50bdff99e5286de1a408b75d22740d36fcc18949f3",
     "half_adder.v": "20f6e40e541029d654f741fb2c00866f167f24e56e1e5c29945381ca6aa6ee8b",
     "half_adder_tb.v": "e506ebe547e3c25f95208ef9b4a2b3785bef8fef091d2a7ef9e600d8b18f5af5"
   },
   "outputs": {
-    "delta.log": "64f9c0162daf220743454a1901f6fb3aab3f5a36ff1a66f2eb8cf9763d7a3c16",
+    "delta.log": "3f81e6434a867e873d109aeb43057e8790398b36dabf7121ac81b80cd92daa66",
     "half_adder.vcd": "16baae92b1cf54b95b364c393f0e5c437eb34ed13112e2462cbd02e1468b84cf"
   },
   "steps": [
@@ -68,15 +68,15 @@
       "command": "vvp -n -l delta.log delta.vvp",
       "exit_code": 0,
       "log_lines": 7,
-      "log_sha256": "5245f3975e678534fceae2aa95e344ab58eafd1848cb788d371617e03d76b298",
+      "log_sha256": "7217f7c7379438332a20a20f32e1988d898202b8496dd1b1991e0355d6ac95df",
       "output": [
-        "0 ns q changed: q=0",
-        "0 ns y changed: y=1",
+        "5 ns q changed: q=0",
+        "5 ns y changed: y=1",
         "10 ns block runs: q=0",
         "10 ns q changed: q=1",
         "10 ns y changed: y=0",
         "10 ns end of step: q=1 y=0",
-        "delta_tb.v:12: $finish called at 11 (1ns)"
+        "delta_tb.v:17: $finish called at 11 (1ns)"
       ]
     }
   ],
