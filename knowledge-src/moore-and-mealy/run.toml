@@ -31,7 +31,7 @@ out = "detectors-wave.svg"
 argv = ["wave", "--vcd", "detectors.vcd", "--clock", "detectors_tb.clk", "--radix", "bin",
         "--signals", "detectors_tb.x=x,detectors_tb.s_mealy=s(Mealy),detectors_tb.y_mealy=y(Mealy),detectors_tb.s_moore=s(Moore),detectors_tb.y_moore=y(Moore)",
         "--id", "mm-wave", "--answer", "s(Mealy)", "--answer", "y(Mealy)", "--answer", "s(Moore)", "--answer", "y(Moore)",
-        "--label", "Waveform of the recorded run, 0 to 80 ns, one column per clock cycle (cycles 0 to 7, each starting at a rising edge of the clock, 10 ns apart). The input x is 0, 1, 1, 1, 0, 1, 1, 0. Each machine's state and output are in the table below."]
+        "--label", "Waveform of the recorded run, 0 to 80 ns, one column per clock cycle (cycles 0 to 7, each starting at a rising edge, 10 ns apart). Input x: 0, 1, 1, 1, 0, 1, 1, 0. The states and outputs are in the table below."]
 
 [[picture]]
 out = "detectors-wave.html"

@@ -23,20 +23,19 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/knowledge/explainer.css">
 <style>
-/* Layout only, no motion: the two diagrams side by side when they fit; the waveform and tables scroll sideways on a narrow screen. */
-@layer pages {
-  .kfig, .kread { margin: var(--s2) 0 0; }
-  .kpair { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
-  .kpair figure { margin: 0; }
-  .kpair svg, .ktry svg { display: block; width: 100%; max-width: 21rem; height: auto; }
-  .kscroll { overflow-x: auto; }
-  .kscroll svg { display: block; width: 100%; min-width: 36rem; max-width: 46rem; height: auto; }
-  .kd-table { margin-top: 0.5rem; }
-  .kd-table caption { font-size: var(--fs-small); }
-  .kd-table :is(th, td) { text-align: center; white-space: nowrap; padding-inline: 0.3rem; }
+@layer pages{
+.kfig{margin:var(--s2) 0 0}
+.kpair{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+.kpair figure{margin:0}
+.kpair svg,.ktry svg{display:block;width:100%;max-width:21rem;height:auto}
+.kscroll{overflow-x:auto}
+.kscroll svg{display:block;width:100%;min-width:36rem;max-width:46rem;height:auto}
+.kd-table{margin-top:.5rem}
+.kd-table caption{font-size:var(--fs-small)}
+.kd-table :is(th,td){text-align:center;white-space:nowrap;padding-inline:.3rem}
 }
 </style>
-  <script>
+<script>
     (function () {
       var root = document.documentElement;
       try {
@@ -49,7 +48,7 @@
       }
     })();
   </script>
-  <script src="/site.js" defer></script>
+<script src="/site.js" defer></script>
 <!-- knav:kit -->
 <link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
 <link rel="stylesheet" href="/knowledge/kit/v1/fsm.css">
@@ -147,13 +146,13 @@
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>State machines: Moore and Mealy</h1>
-<p class="lead" id="in-one-line">A state machine is a circuit that remembers which step of a job it has reached and moves to its next step at each tick of the clock, chosen by its input; its output can depend on that step alone (Moore) or on the step and the input together (Mealy).</p>
+<p class="lead" id="in-one-line">A state machine is a circuit that remembers which step of a job it has reached and moves to the next at each clock tick, chosen by its input; its output depends on that step alone (Moore) or on the step and the input (Mealy).</p>
 </div>
 <div class="kgoals" id="goals">
 <p><b>You will be able to</b></p>
 <ul>
 <li>trace a state machine through an input sequence, cycle by cycle, using its state diagram;</li>
-<li>explain how a Moore output (from the state only) differs from a Mealy output (from the state and the present input), and predict which one responds first;</li>
+<li>explain how a Moore output (from the state only) differs from a Mealy output (state and present input), and predict which responds first;</li>
 <li>compute how many flip-flops a machine with N states needs in binary encoding.</li>
 </ul>
 </div>
@@ -176,11 +175,10 @@
 </div>
 </div>
 </section>
-
 <section class="band" id="picture">
 <div class="wrap">
 <h2>One job, two machines</h2>
-<p>Both circuits below do one job: output y is 1 when the last two inputs were 1. Each is a <dfn id="term-state-machine">state machine</dfn>: a circuit that keeps a state in flip-flops, moves to a new state only at a rising edge of the clock, and chooses that new state from its state and its input. Each is drawn as a <dfn id="term-state-diagram">state diagram</dfn>: a circle for each state, and an arrow for each move, labelled with the input that makes it. The Moore detector writes its output inside each state, under the name. The Mealy detector writes it on each arrow, after a slash: 1/1 means input 1, output 1.</p>
+<p>Both circuits below do one job: output y is 1 when the last two inputs were 1. Each is a <dfn id="term-state-machine">state machine</dfn>: a circuit that keeps a state in flip-flops, moves to a new state only at a rising edge of the clock, and chooses that new state from its state and its input. Each is drawn as a <dfn id="term-state-diagram">state diagram</dfn>: a circle for each state, and an arrow for each move, labelled with the input that makes it. The Moore detector writes its output in each state, under the name; the Mealy detector on each arrow, after a slash: 1/1 means input 1, output 1.</p>
 <div class="kpair">
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-fsm" id="mm-moore" viewBox="0 0 364 364" role="img" aria-label="State diagram of the Moore detector: states A, output 0; B, output 0; C, output 1; A is first. From every state, input 0 leads to A. Input 1 leads from A to B, from B to C, and from C to C."><g class="kd-arc" id="mm-moore-t0" data-t="0" data-from="A" data-to="A"><path class="kd-edge" d="M67.4 195.4C25 227.8 25 136.2 67.4 168.6"/><polygon class="kd-head" points="67.4,168.6 56.4,166.5 62.5,158.5"/><text class="kd-cond" x="12.8" y="187" text-anchor="middle">0</text></g><g class="kd-arc" id="mm-moore-t1" data-t="1" data-from="A" data-to="B"><path class="kd-edge" d="M104.4 156.9Q133.5 98 199.1 102.2"/><polygon class="kd-head" points="199.1,102.2 188.8,106.6 189.4,96.6"/><text class="kd-cond" x="142.6" y="118.8" text-anchor="middle">1</text></g><g class="kd-arc" id="mm-moore-t2" data-t="2" data-from="B" data-to="A"><path class="kd-edge" d="M214.6 129.2Q185.5 188.1 119.9 183.8"/><polygon class="kd-head" points="119.9,183.8 130.2,179.5 129.6,189.4"/><text class="kd-cond" x="176.4" y="177.3" text-anchor="middle">0</text></g><g class="kd-arc" id="mm-moore-t3" data-t="3" data-from="B" data-to="C"><path class="kd-edge" d="M227 132.1L227 231.9"/><polygon class="kd-head" points="227,231.9 222,221.9 232,221.9"/><text class="kd-cond" x="227" y="167" text-anchor="middle">1</text></g><g class="kd-arc" id="mm-moore-t4" data-t="4" data-from="C" data-to="A"><path class="kd-edge" d="M202.8 245.9L116.2 196"/><polygon class="kd-head" points="116.2,196 127.4,196.7 122.4,205.3"/><text class="kd-cond" x="176.8" y="236" text-anchor="middle">0</text></g><g class="kd-arc" id="mm-moore-t5" data-t="5" data-from="C" data-to="C"><path class="kd-edge" d="M250.9 274.5C300.2 295.1 220.8 340.9 227.7 287.9"/><polygon class="kd-head" points="227.7,287.9 231.3,298.5 221.4,297.2"/><text class="kd-cond" x="266.6" y="333.5" text-anchor="middle">1</text></g><g class="kd-init"><path class="kd-edge" d="M71 236.1L81.9 208.1"/><polygon class="kd-head" points="81.9,208.1 82.9,219.2 73.6,215.6"/></g><g class="kd-state" id="mm-moore-s-A" data-state="A"><circle class="kd-node" cx="92" cy="182" r="28"/><text class="kd-sname" x="92" y="180" text-anchor="middle">A</text><text class="kd-sout" x="92" y="198" text-anchor="middle">0</text></g><g class="kd-state" id="mm-moore-s-B" data-state="B"><circle class="kd-node" cx="227" cy="104.1" r="28"/><text class="kd-sname" x="227" y="102.1" text-anchor="middle">B</text><text class="kd-sout" x="227" y="120.1" text-anchor="middle">0</text></g><g class="kd-state" id="mm-moore-s-C" data-state="C"><circle class="kd-node" cx="227" cy="259.9" r="28"/><text class="kd-sname" x="227" y="257.9" text-anchor="middle">C</text><text class="kd-sout" x="227" y="275.9" text-anchor="middle">1</text></g></svg>
@@ -191,10 +189,10 @@
 <figcaption class="cap">The Mealy detector</figcaption>
 </figure>
 </div>
-<p>One recorded run drives both with the same input x, one value per clock cycle: 0, 1, 1, 1, 0, 1, 1, 0 in cycles 0 to 7.</p>
+<p>One recorded run drives both with the same input x, a value per clock cycle: 0, 1, 1, 1, 0, 1, 1, 0 in cycles 0 to 7.</p>
 <figure class="kfig" id="mm-wave-player" data-kit="wave" data-kit-predict data-kit-say="The cycle starting at {t}: {v}.">
 <div class="kscroll" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
-<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="mm-wave" viewBox="0 0 636 264" role="img" aria-label="Waveform of the recorded run, 0 to 80 ns, one column per clock cycle (cycles 0 to 7, each starting at a rising edge of the clock, 10 ns apart). The input x is 0, 1, 1, 1, 0, 1, 1, 0. Each machine&#x27;s state and output are in the table below."><g class="kd-cycle" id="mm-wave-c0" data-cycle="0" data-t0="0" data-t1="10" data-x0="96" data-x1="160" data-time="0 ns" data-values="x=0;s(Mealy)=0;y(Mealy)=0;s(Moore)=00;y(Moore)=0"><rect class="kd-slot" x="96" y="8" width="64" height="220"/></g><g class="kd-cycle" id="mm-wave-c1" data-cycle="1" data-t0="10" data-t1="20" data-x0="160" data-x1="224" data-time="10 ns" data-values="x=1;s(Mealy)=0;y(Mealy)=0;s(Moore)=00;y(Moore)=0"><rect class="kd-slot" x="160" y="8" width="64" height="220"/></g><g class="kd-cycle" id="mm-wave-c2" data-cycle="2" data-t0="20" data-t1="30" data-x0="224" data-x1="288" data-time="20 ns" data-values="x=1;s(Mealy)=1;y(Mealy)=1;s(Moore)=01;y(Moore)=0"><rect class="kd-slot" x="224" y="8" width="64" height="220"/></g><g class="kd-cycle" id="mm-wave-c3" data-cycle="3" data-t0="30" data-t1="40" data-x0="288" data-x1="352" data-time="30 ns" data-values="x=1;s(Mealy)=1;y(Mealy)=1;s(Moore)=10;y(Moore)=1"><rect class="kd-slot" x="288" y="8" width="64" height="220"/></g><g class="kd-cycle" id="mm-wave-c4" data-cycle="4" data-t0="40" data-t1="50" data-x0="352" data-x1="416" data-time="40 ns" data-values="x=0;s(Mealy)=1;y(Mealy)=0;s(Moore)=10;y(Moore)=1"><rect class="kd-slot" x="352" y="8" width="64" height="220"/></g><g class="kd-cycle" id="mm-wave-c5" data-cycle="5" data-t0="50" data-t1="60" data-x0="416" data-x1="480" data-time="50 ns" data-values="x=1;s(Mealy)=0;y(Mealy)=0;s(Moore)=00;y(Moore)=0"><rect class="kd-slot" x="416" y="8" width="64" height="220"/></g><g class="kd-cycle" id="mm-wave-c6" data-cycle="6" data-t0="60" data-t1="70" data-x0="480" data-x1="544" data-time="60 ns" data-values="x=1;s(Mealy)=1;y(Mealy)=1;s(Moore)=01;y(Moore)=0"><rect class="kd-slot" x="480" y="8" width="64" height="220"/></g><g class="kd-cycle" id="mm-wave-c7" data-cycle="7" data-t0="70" data-t1="80" data-x0="544" data-x1="608" data-time="70 ns" data-values="x=0;s(Mealy)=1;y(Mealy)=0;s(Moore)=10;y(Moore)=1"><rect class="kd-slot" x="544" y="8" width="64" height="220"/></g><g class="kd-sig kd-sig-bit" data-signal="x"><text class="kd-name" x="84" y="35" text-anchor="end">x</text><path class="kd-line" d="M96 44H160"/><path class="kd-line" d="M160 16H352"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M352 44H416"/><path class="kd-line kd-edge" d="M352 16V44"/><path class="kd-line" d="M416 16H544"/><path class="kd-line kd-edge" d="M416 16V44"/><path class="kd-line" d="M544 44H608"/><path class="kd-line kd-edge" d="M544 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="s(Mealy)" data-kit-answer=""><text class="kd-name" x="84" y="79" text-anchor="end">s(Mealy)</text><path class="kd-line" d="M96 88H224"/><path class="kd-line" d="M224 60H416"/><path class="kd-line kd-edge" d="M224 60V88"/><path class="kd-line" d="M416 88H480"/><path class="kd-line kd-edge" d="M416 60V88"/><path class="kd-line" d="M480 60H608"/><path class="kd-line kd-edge" d="M480 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="y(Mealy)" data-kit-answer=""><text class="kd-name" x="84" y="123" text-anchor="end">y(Mealy)</text><path class="kd-line" d="M96 132H224"/><path class="kd-line" d="M224 104H352"/><path class="kd-line kd-edge" d="M224 104V132"/><path class="kd-line" d="M352 132H480"/><path class="kd-line kd-edge" d="M352 104V132"/><path class="kd-line" d="M480 104H544"/><path class="kd-line kd-edge" d="M480 104V132"/><path class="kd-line" d="M544 132H608"/><path class="kd-line kd-edge" d="M544 104V132"/></g><g class="kd-sig kd-sig-bus" data-signal="s(Moore)" data-kit-answer=""><text class="kd-name" x="84" y="167" text-anchor="end">s(Moore)</text><polygon class="kd-bus" points="96,162 100,148 220,148 224,162 220,176 100,176"/><text class="kd-val" x="160" y="167" text-anchor="middle">00</text><polygon class="kd-bus" points="224,162 228,148 284,148 288,162 284,176 228,176"/><text class="kd-val" x="256" y="167" text-anchor="middle">01</text><polygon class="kd-bus" points="288,162 292,148 412,148 416,162 412,176 292,176"/><text class="kd-val" x="352" y="167" text-anchor="middle">10</text><polygon class="kd-bus" points="416,162 420,148 476,148 480,162 476,176 420,176"/><text class="kd-val" x="448" y="167" text-anchor="middle">00</text><polygon class="kd-bus" points="480,162 484,148 540,148 544,162 540,176 484,176"/><text class="kd-val" x="512" y="167" text-anchor="middle">01</text><polygon class="kd-bus" points="544,162 548,148 604,148 608,162 604,176 548,176"/><text class="kd-val" x="576" y="167" text-anchor="middle">10</text></g><g class="kd-sig kd-sig-bit" data-signal="y(Moore)" data-kit-answer=""><text class="kd-name" x="84" y="211" text-anchor="end">y(Moore)</text><path class="kd-line" d="M96 220H288"/><path class="kd-line" d="M288 192H416"/><path class="kd-line kd-edge" d="M288 192V220"/><path class="kd-line" d="M416 220H544"/><path class="kd-line kd-edge" d="M416 192V220"/><path class="kd-line" d="M544 192H608"/><path class="kd-line kd-edge" d="M544 192V220"/></g><path class="kd-tick" d="M96 228v6M160 228v6M224 228v6M288 228v6M352 228v6M416 228v6M480 228v6M544 228v6M608 228v6"/><text class="kd-time" x="96" y="252" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="252" text-anchor="middle">10 ns</text><text class="kd-time" x="224" y="252" text-anchor="middle">20 ns</text><text class="kd-time" x="288" y="252" text-anchor="middle">30 ns</text><text class="kd-time" x="352" y="252" text-anchor="middle">40 ns</text><text class="kd-time" x="416" y="252" text-anchor="middle">50 ns</text><text class="kd-time" x="480" y="252" text-anchor="middle">60 ns</text><text class="kd-time" x="544" y="252" text-anchor="middle">70 ns</text><text class="kd-time" x="608" y="252" text-anchor="middle">80 ns</text><path class="kd-cursor" id="mm-wave-cursor" d="M0 8V228"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="mm-wave" viewBox="0 0 636 264" role="img" aria-label="Waveform of the recorded run, 0 to 80 ns, one column per clock cycle (cycles 0 to 7, each starting at a rising edge, 10 ns apart). Input x: 0, 1, 1, 1, 0, 1, 1, 0. The states and outputs are in the table below."><g class="kd-cycle" id="mm-wave-c0" data-cycle="0" data-t0="0" data-t1="10" data-x0="96" data-x1="160" data-time="0 ns" data-values="x=0;s(Mealy)=0;y(Mealy)=0;s(Moore)=00;y(Moore)=0"><rect class="kd-slot" x="96" y="8" width="64" height="220"/></g><g class="kd-cycle" id="mm-wave-c1" data-cycle="1" data-t0="10" data-t1="20" data-x0="160" data-x1="224" data-time="10 ns" data-values="x=1;s(Mealy)=0;y(Mealy)=0;s(Moore)=00;y(Moore)=0"><rect class="kd-slot" x="160" y="8" width="64" height="220"/></g><g class="kd-cycle" id="mm-wave-c2" data-cycle="2" data-t0="20" data-t1="30" data-x0="224" data-x1="288" data-time="20 ns" data-values="x=1;s(Mealy)=1;y(Mealy)=1;s(Moore)=01;y(Moore)=0"><rect class="kd-slot" x="224" y="8" width="64" height="220"/></g><g class="kd-cycle" id="mm-wave-c3" data-cycle="3" data-t0="30" data-t1="40" data-x0="288" data-x1="352" data-time="30 ns" data-values="x=1;s(Mealy)=1;y(Mealy)=1;s(Moore)=10;y(Moore)=1"><rect class="kd-slot" x="288" y="8" width="64" height="220"/></g><g class="kd-cycle" id="mm-wave-c4" data-cycle="4" data-t0="40" data-t1="50" data-x0="352" data-x1="416" data-time="40 ns" data-values="x=0;s(Mealy)=1;y(Mealy)=0;s(Moore)=10;y(Moore)=1"><rect class="kd-slot" x="352" y="8" width="64" height="220"/></g><g class="kd-cycle" id="mm-wave-c5" data-cycle="5" data-t0="50" data-t1="60" data-x0="416" data-x1="480" data-time="50 ns" data-values="x=1;s(Mealy)=0;y(Mealy)=0;s(Moore)=00;y(Moore)=0"><rect class="kd-slot" x="416" y="8" width="64" height="220"/></g><g class="kd-cycle" id="mm-wave-c6" data-cycle="6" data-t0="60" data-t1="70" data-x0="480" data-x1="544" data-time="60 ns" data-values="x=1;s(Mealy)=1;y(Mealy)=1;s(Moore)=01;y(Moore)=0"><rect class="kd-slot" x="480" y="8" width="64" height="220"/></g><g class="kd-cycle" id="mm-wave-c7" data-cycle="7" data-t0="70" data-t1="80" data-x0="544" data-x1="608" data-time="70 ns" data-values="x=0;s(Mealy)=1;y(Mealy)=0;s(Moore)=10;y(Moore)=1"><rect class="kd-slot" x="544" y="8" width="64" height="220"/></g><g class="kd-sig kd-sig-bit" data-signal="x"><text class="kd-name" x="84" y="35" text-anchor="end">x</text><path class="kd-line" d="M96 44H160"/><path class="kd-line" d="M160 16H352"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M352 44H416"/><path class="kd-line kd-edge" d="M352 16V44"/><path class="kd-line" d="M416 16H544"/><path class="kd-line kd-edge" d="M416 16V44"/><path class="kd-line" d="M544 44H608"/><path class="kd-line kd-edge" d="M544 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="s(Mealy)" data-kit-answer=""><text class="kd-name" x="84" y="79" text-anchor="end">s(Mealy)</text><path class="kd-line" d="M96 88H224"/><path class="kd-line" d="M224 60H416"/><path class="kd-line kd-edge" d="M224 60V88"/><path class="kd-line" d="M416 88H480"/><path class="kd-line kd-edge" d="M416 60V88"/><path class="kd-line" d="M480 60H608"/><path class="kd-line kd-edge" d="M480 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="y(Mealy)" data-kit-answer=""><text class="kd-name" x="84" y="123" text-anchor="end">y(Mealy)</text><path class="kd-line" d="M96 132H224"/><path class="kd-line" d="M224 104H352"/><path class="kd-line kd-edge" d="M224 104V132"/><path class="kd-line" d="M352 132H480"/><path class="kd-line kd-edge" d="M352 104V132"/><path class="kd-line" d="M480 104H544"/><path class="kd-line kd-edge" d="M480 104V132"/><path class="kd-line" d="M544 132H608"/><path class="kd-line kd-edge" d="M544 104V132"/></g><g class="kd-sig kd-sig-bus" data-signal="s(Moore)" data-kit-answer=""><text class="kd-name" x="84" y="167" text-anchor="end">s(Moore)</text><polygon class="kd-bus" points="96,162 100,148 220,148 224,162 220,176 100,176"/><text class="kd-val" x="160" y="167" text-anchor="middle">00</text><polygon class="kd-bus" points="224,162 228,148 284,148 288,162 284,176 228,176"/><text class="kd-val" x="256" y="167" text-anchor="middle">01</text><polygon class="kd-bus" points="288,162 292,148 412,148 416,162 412,176 292,176"/><text class="kd-val" x="352" y="167" text-anchor="middle">10</text><polygon class="kd-bus" points="416,162 420,148 476,148 480,162 476,176 420,176"/><text class="kd-val" x="448" y="167" text-anchor="middle">00</text><polygon class="kd-bus" points="480,162 484,148 540,148 544,162 540,176 484,176"/><text class="kd-val" x="512" y="167" text-anchor="middle">01</text><polygon class="kd-bus" points="544,162 548,148 604,148 608,162 604,176 548,176"/><text class="kd-val" x="576" y="167" text-anchor="middle">10</text></g><g class="kd-sig kd-sig-bit" data-signal="y(Moore)" data-kit-answer=""><text class="kd-name" x="84" y="211" text-anchor="end">y(Moore)</text><path class="kd-line" d="M96 220H288"/><path class="kd-line" d="M288 192H416"/><path class="kd-line kd-edge" d="M288 192V220"/><path class="kd-line" d="M416 220H544"/><path class="kd-line kd-edge" d="M416 192V220"/><path class="kd-line" d="M544 192H608"/><path class="kd-line kd-edge" d="M544 192V220"/></g><path class="kd-tick" d="M96 228v6M160 228v6M224 228v6M288 228v6M352 228v6M416 228v6M480 228v6M544 228v6M608 228v6"/><text class="kd-time" x="96" y="252" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="252" text-anchor="middle">10 ns</text><text class="kd-time" x="224" y="252" text-anchor="middle">20 ns</text><text class="kd-time" x="288" y="252" text-anchor="middle">30 ns</text><text class="kd-time" x="352" y="252" text-anchor="middle">40 ns</text><text class="kd-time" x="416" y="252" text-anchor="middle">50 ns</text><text class="kd-time" x="480" y="252" text-anchor="middle">60 ns</text><text class="kd-time" x="544" y="252" text-anchor="middle">70 ns</text><text class="kd-time" x="608" y="252" text-anchor="middle">80 ns</text><path class="kd-cursor" id="mm-wave-cursor" d="M0 8V228"/></svg>
 </div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Move the cursor from cycle to cycle">
@@ -211,41 +209,41 @@
 <li>Cycle 2: the Mealy detector is in S1 with x = 1, on the arrow 1/1: y(Mealy) is already 1. The Moore detector is in B, output 0.</li>
 <li>Cycle 3: the Moore detector reached C at the edge at 30 ns, so y(Moore) is 1, one cycle later.</li>
 </ul>
-<p class="cap">Drawn from a recorded run of the two detectors in a Verilog simulator. Each column is one clock cycle, from one rising edge to the next; the time under it is when it starts. s(Mealy) is the Mealy detector's stored state (0 for S0, 1 for S1), s(Moore) the Moore detector's (00 for A, 01 for B, 10 for C); both start in their first state. Simplified model: no delay. The Mealy output is shown for an input held steady through the cycle.</p>
+<p class="cap">Drawn from a recorded run of the two detectors in a Verilog simulator. Each column is one clock cycle; the time under it is when it starts. s(Mealy) is the Mealy state (0 for S0, 1 for S1), s(Moore) the Moore state (00 for A, 01 for B, 10 for C); both start in their first state. Simplified model: no delay; the Mealy output is shown for an input held steady through the cycle.</p>
 </div>
 </section>
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>Three parts: a register and two blocks of logic</h2>
-<p>A state machine has three parts. A register, the state register, holds the present state; its flip-flops all copy at the same rising edge. The <dfn id="term-next-state-logic">next-state logic</dfn> is combinational logic that works out the next state from the present state and the inputs. The output logic, also combinational, works out the outputs. During a cycle the logic settles; at the rising edge the register copies the next state, and the new cycle begins.</p>
-<p>A plain synchronous counter is a state machine of this kind with no input but the clock: its next-state logic adds one to the present state.</p>
+<p>A state machine has three parts. The state register holds the present state; its flip-flops all copy at the same rising edge. The <dfn id="term-next-state-logic">next-state logic</dfn> is combinational logic that works out the next state from the present state and the inputs. The output logic, also combinational, works out the outputs. During a cycle the logic settles; at the rising edge the register copies the next state, and the new cycle begins.</p>
+<p>A plain synchronous counter is such a machine with no input but the clock: its next-state logic adds one to the present state.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: the reset state</summary>
-<p>At power-up the state register can hold any pattern, so real designs have a reset input that loads the first state's pattern; the run here starts its flip-flops in the first state. A pattern no state uses (11 in the Moore detector) should lead back to the first state, so the machine cannot get lost in it.</p>
+<p>At power-up the state register can hold any pattern, so real designs have a reset input that loads the first state's pattern; the run here starts in the first state. A pattern no state uses (11 in the Moore detector) should lead back to the first state, so the machine cannot get lost in it.</p>
 </details>
 </div>
 </section>
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Drawing one: states, arrows and labels</h2>
-<p>A state is named for what it remembers: the Moore detector's A means no 1 yet, B one 1, C two or more 1s in a row. The Mealy detector's S1 means the last input was 1. A short arrow from nowhere marks the first state.</p>
+<p>A state is named for what it remembers: the Moore detector's A means no 1 yet, B one 1, C two or more 1s in a row. A short arrow from nowhere marks the first state.</p>
 <p>Each arrow is the move made at a rising edge when the input has the value written on it; staying put is an arrow too, a loop. From every state there is exactly one arrow for each input value, so the next state is never in doubt.</p>
-<p>To trace a machine, start in the first state. In each cycle, read the input, follow the arrow from the present state with that input, and read the output; at the edge that ends the cycle, the machine is at the arrow's head.</p>
+<p>To trace a machine, start in the first state. Each cycle, read the input, follow the arrow for it from the present state, and read the output; at the edge that ends the cycle, the machine is at the arrow's head.</p>
 </div>
 </section>
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Moore: the output is written in the state</h2>
-<p>A <dfn id="term-moore-machine">Moore machine</dfn> is a state machine whose outputs depend on the present state only. Its output logic reads the state register and nothing else, so an output can change only when the state changes, just after a rising edge. In the run, y(Moore) turns 1 when the detector enters C at the edge at 30 ns.</p>
-<p>As its output cannot look at the present input, the Moore detector needs a state for two 1s in a row, C: three states in all.</p>
+<p>A <dfn id="term-moore-machine">Moore machine</dfn> is a state machine whose outputs depend on the present state only. Its output logic reads only the state register, so an output can change only when the state changes, just after a rising edge. In the run, y(Moore) turns 1 when the detector enters C at the edge at 30 ns.</p>
+<p>Its output cannot look at the present input, so the Moore detector needs a state for two 1s in a row, C: three in all.</p>
 </div>
 </section>
 <section class="band" id="stop-4">
 <div class="wrap">
 <h2>Mealy: the output is written on the arrow</h2>
-<p>A <dfn id="term-mealy-machine">Mealy machine</dfn> is a state machine whose outputs depend on the present state and the present inputs. Its diagram writes each output on an arrow, after the input and a slash. Its output logic has a path from the input to the output through logic alone, with no flip-flop on the way.</p>
-<p>So a Mealy output can change in the same cycle as its input, between edges, without waiting for the state to change. In the run, the second 1 in a row arrives in cycle 2, and y(Mealy) is 1 in that cycle. The Moore output waits for its state to change at the next edge: it is 1 from cycle 3. Same job, but not the same timing.</p>
-<p>That path has a cost. A glitch on the input, a short false pulse between edges, can pass through the output logic onto a Mealy output. A Moore output never sees the input directly.</p>
+<p>A <dfn id="term-mealy-machine">Mealy machine</dfn> is a state machine whose outputs depend on the present state and the present inputs. Its output logic has a path from input to output through logic alone, with no flip-flop on the way.</p>
+<p>So a Mealy output can change in the same cycle as its input, between edges, without waiting for the state to change. In the run, the second 1 in a row arrives in cycle 2, and y(Mealy) is 1 in that cycle; y(Moore) waits for the state to change at the next edge, and is 1 from cycle 3. Same job, not the same timing.</p>
+<p>That path has a cost: a glitch on the input, a short false pulse between edges, can pass through the output logic onto a Mealy output. A Moore output never sees the input directly.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: registering a Mealy output</summary>
 <p>A flip-flop on a Mealy output removes the path from input to output: the registered output changes only just after an edge, so input glitches cannot reach it. The price is one cycle: it behaves like a Moore output. Outputs that must not glitch are often registered.</p>
@@ -255,7 +253,7 @@
 <section class="band alt" id="stop-5">
 <div class="wrap">
 <h2>One job, built both ways</h2>
-<p>The Mealy detector's S1 means only that the last input was 1; together with the present input, that is enough to know the last two inputs. So it needs two states, where the Moore detector needs three. A Mealy machine can need fewer states than a Moore machine for the same job.</p>
+<p>The Mealy detector's S1 means only that the last input was 1; with the present input, that gives the last two inputs. So it needs two states to the Moore detector's three: a Mealy machine can need fewer states than a Moore machine for the same job.</p>
 <p>For these two detectors, the Moore output is the Mealy output one cycle later: in the run, high in cycles 3, 4 and 7 against 2, 3 and 6. The Mealy output answers sooner; the Moore output cannot be disturbed by the input during the cycle.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: merging equivalent states</summary>
@@ -266,35 +264,35 @@
 <section class="band" id="stop-6">
 <div class="wrap">
 <h2>How many flip-flops?</h2>
-<p>The state register stores each state as a pattern of bits. Choosing a pattern for each state is the <dfn id="term-state-encoding">state encoding</dfn>. In <dfn id="term-binary-encoding">binary encoding</dfn> the states are numbered 0, 1, 2 and so on, and the register holds the number in binary.</p>
-<p>k flip-flops hold 2<sup>k</sup> different patterns, so a machine with N states needs the smallest k for which 2<sup>k</sup> is at least N. The Mealy detector's two states fit in one flip-flop (S0 = 0, S1 = 1). The Moore detector's three need two (A = 00, B = 01, C = 10; 11 is unused), as one gives only two patterns. Six states need three, as two give only four.</p>
+<p>The state register stores each state as a pattern of bits; choosing the patterns is the <dfn id="term-state-encoding">state encoding</dfn>. In <dfn id="term-binary-encoding">binary encoding</dfn> the states are numbered 0, 1, 2 and so on, and the register holds the number in binary.</p>
+<p>k flip-flops hold 2<sup>k</sup> patterns, so a machine with N states needs the smallest k for which 2<sup>k</sup> is at least N. The Mealy detector's two states fit in one flip-flop (S0 = 0, S1 = 1). The Moore detector's three need two (A = 00, B = 01, C = 10; 11 is unused), as one gives only two patterns. Six states need three, as two give only four.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: one-hot encoding</summary>
-<p>In one-hot encoding the machine has one flip-flop per state, and exactly one of them is 1: the one for the present state. It uses more flip-flops than binary encoding, but its next-state and output logic is often simpler, which suits programmable chips (FPGAs) that have flip-flops to spare.</p>
+<p>In one-hot encoding the machine has one flip-flop per state, and exactly one is 1: the present state's. It uses more flip-flops than binary encoding, but its next-state and output logic is often simpler, which suits programmable chips (FPGAs) that have flip-flops to spare.</p>
 </details>
 </div>
 </section>
 <section class="band alt" id="example">
 <div class="wrap">
 <h2>Worked example: both detectors, cycle by cycle</h2>
-<p>Inputs in cycles 0 to 7: 0, 1, 1, 1, 0, 1, 1, 0; Mealy starts in S0, Moore in A. Each line is one cycle: the input, then each machine's state, output and next state.</p>
+<p>Inputs in cycles 0 to 7: 0, 1, 1, 1, 0, 1, 1, 0; Mealy starts in S0, Moore in A. Each line is one cycle: input, then each machine's state, output and next state.</p>
 <ol start="0">
-<li>x 0. Mealy S0, arrow 0/0: y 0, next S0. Moore A: y 0, next A.</li>
-<li>x 1. Mealy S0, arrow 1/0: y 0, next S1. Moore A: y 0, next B.</li>
-<li>x 1. Mealy S1, arrow 1/1: y 1, next S1. Moore B: y 0, next C.</li>
+<li>x 0. Mealy S0, 0/0: y 0, next S0. Moore A: y 0, next A.</li>
+<li>x 1. Mealy S0, 1/0: y 0, next S1. Moore A: y 0, next B.</li>
+<li>x 1. Mealy S1, 1/1: y 1, next S1. Moore B: y 0, next C.</li>
 <li>x 1. Mealy S1, 1/1: y 1, next S1. Moore C: y 1, next C.</li>
 <li>x 0. Mealy S1, 0/0: y 0, next S0. Moore C: y 1, next A.</li>
 <li>x 1. Mealy S0, 1/0: y 0, next S1. Moore A: y 0, next B.</li>
 <li>x 1. Mealy S1, 1/1: y 1, next S1. Moore B: y 0, next C.</li>
 <li>x 0. Mealy S1, 0/0: y 0. Moore C: y 1.</li>
 </ol>
-<p>So y(Mealy) is 1 in cycles 2, 3 and 6, and y(Moore) in 3, 4 and 7: for these two detectors, the Moore output is the Mealy output one cycle later. The Mealy detector needs 1 flip-flop for its 2 states, the Moore detector 2 for its 3.</p>
+<p>So y(Mealy) is 1 in cycles 2, 3 and 6, and y(Moore) in 3, 4 and 7, one cycle later. The Mealy detector needs 1 flip-flop for its 2 states, the Moore detector 2 for its 3.</p>
 </div>
 </section>
 <section class="band" id="try-it">
 <div class="wrap">
 <h2>Try it</h2>
-<p>New inputs, cycles 1 to 8: 1, 0, 1, 1, 1, 0, 0, 1. Trace the Moore detector on its diagram above, writing down its output in each cycle. Then step the Mealy detector below, saying its state, output and next state.</p>
+<p>New inputs, cycles 1 to 8: 1, 0, 1, 1, 1, 0, 0, 1. Trace the Moore detector on its diagram above, noting its output each cycle, then step the Mealy detector below, saying its state, output and next state.</p>
 <figure class="kfig ktry" data-kit="fsm" data-kit-predict data-kit-say="Clock {k}: state {s}, input {i}, so output {o}; at the next rising edge it moves to {n}.">
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-fsm" id="me-try" viewBox="0 0 364 364" role="img" aria-label="The Mealy detector again: from S0, 0/0 to S0, 1/0 to S1; from S1, 0/0 to S0, 1/1 to S1."><g class="kd-arc" id="me-try-t0" data-t="0" data-from="S0" data-to="S0"><path class="kd-edge" d="M67.4 195.4C25 227.8 25 136.2 67.4 168.6"/><polygon class="kd-head" points="67.4,168.6 56.4,166.5 62.5,158.5"/><text class="kd-cond" x="12.8" y="187" text-anchor="middle">0/0</text></g><g class="kd-arc" id="me-try-t1" data-t="1" data-from="S0" data-to="S1"><path class="kd-edge" d="M116.2 168Q182 130 247.8 168"/><polygon class="kd-head" points="247.8,168 236.6,167.3 241.6,158.7"/><text class="kd-cond" x="182" y="154" text-anchor="middle">1/0</text></g><g class="kd-arc" id="me-try-t2" data-t="2" data-from="S1" data-to="S0"><path class="kd-edge" d="M247.8 196Q182 234 116.2 196"/><polygon class="kd-head" points="116.2,196 127.4,196.7 122.4,205.3"/><text class="kd-cond" x="182" y="220" text-anchor="middle">0/0</text></g><g class="kd-arc" id="me-try-t3" data-t="3" data-from="S1" data-to="S1"><path class="kd-edge" d="M296.6 168.6C339 136.2 339 227.8 296.6 195.4"/><polygon class="kd-head" points="296.6,195.4 307.6,197.5 301.5,205.5"/><text class="kd-cond" x="351.2" y="187" text-anchor="middle">1/1</text></g><g class="kd-init"><path class="kd-edge" d="M71 236.1L81.9 208.1"/><polygon class="kd-head" points="81.9,208.1 82.9,219.2 73.6,215.6"/></g><g class="kd-state" id="me-try-s-S0" data-state="S0"><circle class="kd-node" cx="92" cy="182" r="28"/><text class="kd-sname" x="92" y="187" text-anchor="middle">S0</text></g><g class="kd-state" id="me-try-s-S1" data-state="S1"><circle class="kd-node" cx="272" cy="182" r="28"/><text class="kd-sname" x="272" y="187" text-anchor="middle">S1</text></g></svg>
 <div class="kit-ctl">
@@ -309,7 +307,7 @@
 </div>
 </figure>
 <div class="quiz kone">
-<details><summary>Show the Moore detector's trace</summary><p>States A, B, A, B, C, C, A, A in clocks 1 to 8, so y is 1 in clocks 5 and 6, while it is in C. The Mealy detector's y is 1 in clocks 4 and 5, when it is in S1 and the input is 1: one clock earlier each time.</p></details>
+<details><summary>Show the Moore detector's trace</summary><p>States A, B, A, B, C, C, A, A in clocks 1 to 8, so y is 1 in clocks 5 and 6, in C. The Mealy detector's y is 1 in clocks 4 and 5 (S1, input 1): one clock earlier each time.</p></details>
 </div>
 </div>
 </section>
@@ -342,7 +340,7 @@
 <ul>
 <li data-kit-for="a">Not quite: the Mealy output uses the present input, so it rises in the cycle the second 1 arrives. The Moore output waits for state C, one edge later.</li>
 <li data-kit-for="b" data-kit-right>Yes. In the run, y(Mealy) is 1 in cycles 2, 3 and 6 and y(Moore) in 3, 4 and 7.</li>
-<li data-kit-for="c">Not quite: the Moore output depends on the state only, which changes only at an edge, so it is the later one.</li>
+<li data-kit-for="c">Not quite: the Moore output depends on the state only, which changes at an edge, so it is the later one.</li>
 </ul>
 </details>
 </fieldset>
@@ -355,8 +353,8 @@
 <p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
-<li data-kit-for="a">Not quite: two flip-flops hold only 2<sup>2</sup> = 4 patterns, too few for 6 states.</li>
-<li data-kit-for="b" data-kit-right>Yes. Three flip-flops hold 2<sup>3</sup> = 8 patterns, enough for 6; two would hold only 4.</li>
+<li data-kit-for="a">Not quite: two flip-flops hold only 2<sup>2</sup> = 4 patterns, too few for 6.</li>
+<li data-kit-for="b" data-kit-right>Yes. Three flip-flops hold 2<sup>3</sup> = 8 patterns, enough for 6.</li>
 <li data-kit-for="c">Not quite: that is one flip-flop per state. Binary encoding numbers the states, so 3 bits are enough.</li>
 </ul>
 </details>
@@ -372,7 +370,7 @@
 <ul>
 <li data-kit-for="a">Not quite: the register copies only at a rising edge. The glitch goes straight through the output logic.</li>
 <li data-kit-for="b">Not quite: that holds for a Moore output. A Mealy output has a path from the input through logic alone.</li>
-<li data-kit-for="c" data-kit-right>Yes. No flip-flop sits between the input and a Mealy output, so a short false pulse on the input can appear on the output.</li>
+<li data-kit-for="c" data-kit-right>Yes. No flip-flop sits between the input and a Mealy output, so a glitch on the input can reach the output.</li>
 </ul>
 </details>
 </fieldset>
@@ -412,13 +410,12 @@
 <div class="wrap">
 <h2>In one minute</h2>
 <ul class="kmin">
-<li>A state machine keeps its state in a register, and next-state logic picks the next state, which the register takes at each rising edge. Its state diagram has a circle per state and an arrow per move.</li>
-<li>A Moore output depends on the state only, so it changes just after an edge; a Mealy output also depends on the present input, so it can change in the same cycle as the input. Here the Mealy output came one cycle earlier.</li>
+<li>A state machine keeps its state in a register; next-state logic picks the next state, taken at each rising edge. Its diagram has a circle per state and an arrow per move.</li>
+<li>A Moore output depends on the state only, so it changes just after an edge; a Mealy output also depends on the present input, so it can change in the same cycle. Here it came one cycle earlier.</li>
 <li>In binary encoding, N states need the smallest k flip-flops with 2<sup>k</sup> at least N: 2 states need 1, 3 need 2, 6 need 3.</li>
 </ul>
 </div>
 </section>
-
 <section class="band alt" id="words">
 <div class="wrap">
 <h2>Words in this lesson</h2>
