@@ -177,12 +177,12 @@ def test_notes_pages_exist_only_for_published_courses() -> None:
         page = _read(f"/knowledge/notes/{course.slug}/")
         main = _main(page)
         assert re.findall(r'<h2 class="kroute__course" id="n-[^"]+">\d+\. <a href="([^"]+)">', main) == [
-            x.url for x in course.lessons]
-        recaps = sum(bool(re.search(r'<section[^>]*\bid="in-one-minute"', _read(x.url))) for x in course.lessons)
+            x.url for x in course.live]
+        recaps = sum(bool(re.search(r'<section[^>]*\bid="in-one-minute"', _read(x.url))) for x in course.live)
         missing = main.count('This lesson has no "In one minute" section yet.')
-        assert missing == len(course.lessons) - recaps
-        assert f'{recaps} of {len(course.lessons)} lessons have an "In one minute" section' in main
-        terms = [e for e in _glossary() if any(e[2].startswith(x.url) for x in course.lessons)]
+        assert missing == len(course.live) - recaps
+        assert f'{recaps} of {len(course.live)} lessons have an "In one minute" section' in main
+        terms = [e for e in _glossary() if any(e[2].startswith(x.url) for x in course.live)]
         assert main.count('<div class="kgloss__item"><dt>') == len(terms)
         assert f'<a href="/knowledge/notes/{course.slug}/">Course notes</a>' in _read(f"/knowledge/{course.slug}/")
 
@@ -236,9 +236,11 @@ def test_structured_data_parses_and_never_claims_a_credential_rating_or_price(ur
     for kind in kinds - {"BreadcrumbList"}:
         assert graph[kind]["isAccessibleForFree"] is True and graph[kind]["url"] == SITE_URL + url
     if course:
-        assert [p["url"] for p in graph["Course"]["hasPart"]] == [SITE_URL + x.url for x in course.lessons]
-    if lesson and CAT.courses[lesson.course].published:
+        assert [p["url"] for p in graph["Course"]["hasPart"]] == [SITE_URL + x.url for x in course.live]
+    if lesson and lesson.status == "live":
         assert graph["LearningResource"]["isPartOf"]["url"] == f"{SITE_URL}/knowledge/{lesson.course}/"
+    elif lesson:  # a draft names no course it is part of
+        assert "isPartOf" not in graph["LearningResource"], url
     fields = [str(f).casefold() for f in _fields(data, [])]
     assert not [f for f in fields if any(b in f for b in BANNED_FIELDS)], url
 
