@@ -1,0 +1,35 @@
+# The central picture of /knowledge/boolean-algebra/: three circuits fed by A and B.
+# X = NOT(A.B), a NAND; Y = A' + B'; Z = A'.B', the wrong move. De Morgan: X = Y in every row, X != Z in rows 01 and 10.
+inputs = ["A", "B"]
+outputs = ["X", "Y", "Z"]
+expect = { X = "1110", Y = "1110", Z = "1000" }
+
+[[gate]]
+id = "X"
+type = "nand"
+in = ["A", "B"]
+col = 1
+
+[[gate]]
+id = "notA"
+type = "not"
+in = ["A"]
+col = 0
+
+[[gate]]
+id = "notB"
+type = "not"
+in = ["B"]
+col = 0
+
+[[gate]]
+id = "Y"
+type = "or"
+in = ["notA", "notB"]
+col = 1
+
+[[gate]]
+id = "Z"
+type = "and"
+in = ["notA", "notB"]
+col = 1
