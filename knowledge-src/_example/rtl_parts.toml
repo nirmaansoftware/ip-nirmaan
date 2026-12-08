@@ -1,0 +1,36 @@
+# rtl-01's central picture: what three lines of RTL build. Drawn by scripts/knowledge_draw.py circuit.
+#   assign s = a ^ b;                 an XOR gate
+#   assign y = sel ? s : c;           a 2-to-1 multiplexer (mux2: in = [chosen at 0, chosen at 1, select])
+#   always_ff @(posedge clk) q <= y;  a D flip-flop (dff: in = [d, clk])
+# A dff's q is never worked out from d: each [[row]] gives it. These rows are written by hand to
+# show the format (the worked example: a falls, s and y follow at once, q only at the next edge); a
+# lesson copies its rows from its recorded run.
+inputs = ["a", "b", "c", "sel", "clk"]
+outputs = ["y", "q"]
+
+[[gate]]
+id = "s"
+type = "xor"
+in = ["a", "b"]
+
+[[gate]]
+id = "y"
+type = "mux2"
+in = ["c", "s", "sel"]
+
+[[gate]]
+id = "q"
+type = "dff"
+in = ["y", "clk"]
+
+[[row]]
+in = { a = 1, b = 1, c = 0, sel = 1, clk = 1 }
+given = { q = 0 }
+
+[[row]]
+in = { a = 0, b = 1, c = 0, sel = 1, clk = 0 }
+given = { q = 0 }
+
+[[row]]
+in = { a = 0, b = 1, c = 0, sel = 1, clk = 1 }
+given = { q = 1 }
