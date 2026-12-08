@@ -2704,7 +2704,7 @@ def _events(spec: Mapping) -> list[tuple[str, int, str, str | None]]:
             raise ValueError(f"event {k}: text of 1 to {MAX_EVENT_TEXT} characters")
         if log is not None and (not isinstance(log, str) or not log.strip()):
             raise ValueError(f"event {k}: log is one line the bench printed")
-        events.append((e["region"], p, text.strip(), log))
+        events.append((e["region"], p, text.strip(), log.rstrip() if log is not None else None))
     for k, (region, p, _, _) in enumerate(events, start=1):
         if k == 1:
             if p != 1:

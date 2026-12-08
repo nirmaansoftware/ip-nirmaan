@@ -282,3 +282,9 @@ def test_a_new_region_needs_no_change_to_the_drawer(monkeypatch) -> None:
     assert len(states(svg_of(steps(events)))) == len(events) + 1
     wrong = [EVENTS[0], EVENTS[1], {"region": "inactive", "pass": 1, "text": "a zero-delay wait ends"}, *EVENTS[2:]]
     assert "inactive comes before nba within a pass" in refused(steps(wrong))
+
+
+def test_a_log_line_with_trailing_space_is_still_found() -> None:
+    """The log's lines are compared without trailing spaces, so a steps file's are too."""
+    eq = kd.load_event_queue(with_event(0, log="10 ns block runs: q=0  "), FIXTURE_LOG)
+    assert eq.events[0].line == 0
