@@ -141,7 +141,7 @@
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>RTL is hardware, not a program</h1>
-<p class="lead" id="in-one-line">Code that describes hardware is a drawing of a circuit in words: each line becomes a part, all the parts work at the same time, and so the order of the lines does not change what is built.</p>
+<p class="lead" id="in-one-line">Code that describes hardware is a drawing of a circuit in words: its lines describe parts that all work at the same time, so listing the parts in another order does not change what is built.</p>
 </div>
 <div class="kgoals" id="goals">
 <p><b>You will be able to</b></p>
@@ -159,12 +159,12 @@
 </div>
 </header>
 <!-- knav:jump -->
-<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (11)</summary><ol><li><a href="#picture">Three lines, three parts</a></li><li><a href="#stop-1">A circuit, not a list of steps</a></li><li><a href="#stop-2">Register-transfer level</a></li><li><a href="#stop-3">One assign, one piece of logic</a></li><li><a href="#stop-4">Order does not matter: everything works at once</a></li><li><a href="#stop-5">One description, two uses</a></li><li><a href="#example">Worked example: a falls, q waits for the edge</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (11)</summary><ol><li><a href="#picture">Three lines, three parts</a></li><li><a href="#stop-1">A circuit, not a list of steps</a></li><li><a href="#stop-2">Register-transfer level</a></li><li><a href="#stop-3">One assign, one piece of logic</a></li><li><a href="#stop-4">Any order of the parts: everything works at once</a></li><li><a href="#stop-5">One description, two uses</a></li><li><a href="#example">Worked example: a falls, q waits for the edge</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
 <!-- /knav:jump -->
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Three lines, three parts</h2>
-<p>The file below is written in SystemVerilog. It describes one module, a named piece of circuit: its inputs and outputs are listed at the top, each one bit wide (<code>logic</code> with no width), and <code>logic s;</code> names one inner wire. The first line, <code>`timescale 1ns/1ns</code>, only tells a simulator to count time in nanoseconds; it builds nothing. The three lines after <code>logic s;</code> describe the three parts drawn under the file.</p>
+<p>The file below is written in SystemVerilog, a language for describing hardware (stop 1). It describes one module, a named piece of circuit: its inputs and outputs are listed at the top, each one bit wide (<code>logic</code> with no width), and <code>logic s;</code> names one inner wire. The first line, <code>`timescale 1ns/1ns</code>, only tells a simulator, a program that works out the circuit's values on a computer (stop 5), to count time in nanoseconds; it builds nothing. The three lines after <code>logic s;</code> describe the three parts drawn under the file.</p>
 <p><code>rtl_parts.sv</code></p>
 <pre class="kcode" tabindex="0" role="group" aria-label="rtl_parts.sv; scrolls sideways on a narrow screen">`timescale 1ns/1ns
 module rtl_parts (
@@ -190,7 +190,7 @@ endmodule
 <li><code>assign s = a ^ b;</code> is an XOR gate: a and b go in, s comes out, and s is 1 whenever a and b differ.</li>
 <li><code>assign y = sel ? s : c;</code> is a 2-to-1 multiplexer: when sel is 1 it passes s to y, and when sel is 0 it passes c.</li>
 <li><code>always_ff @(posedge clk) q &lt;= y;</code> is a D flip-flop: at each rising edge of clk, q copies y, and it holds that value until the next rising edge.</li>
-<li>Swap the first two lines and the circuit does not change. Each line still names the wires going into its part and the wire it drives, so the same three parts are joined by the same wires. In the recorded run both orders gave the same s, y and q at every check.</li>
+<li>Swap the first two lines and the circuit does not change. Each line still names the wires going into its part and the wire it drives, so the same three parts are joined by the same wires. In a simulator run recorded for this page, both orders gave the same s, y and q at every check.</li>
 </ol>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Match each line with its part">
@@ -230,10 +230,10 @@ endmodule
 </section>
 <section class="band" id="stop-4">
 <div class="wrap">
-<h2>Order does not matter: everything works at once</h2>
+<h2>Any order of the parts: everything works at once</h2>
 <p>In a program, a line that reads a value must come after the line that sets it. Here <code>assign y = sel ? s : c;</code> may come before <code>assign s = a ^ b;</code> and nothing changes. Each line names its part's inputs and its output, and the wires join the parts by name, whatever order the lines are in. All three parts work at the same time, all the time, as the gates on a circuit board do.</p>
-<p>The recorded run checked this. Three files hold the same three lines in three orders: as written, with the first two swapped, and with all three reversed. One simulation fed all three the same inputs, and at every check the three gave the same s, y and q.</p>
-<p>This holds for separate <code>assign</code> lines and separate blocks. Inside one block that holds several lines, order can matter; later lessons in this course take that up.</p>
+<p>A simulator run recorded for this page checked this. Three files hold the same three lines in three orders: as written, with the first two swapped, and with all three reversed. The run fed all three the same inputs, and at every check the three gave the same s, y and q.</p>
+<p>This holds for separate <code>assign</code> lines and for separate <code>always</code> blocks, such as our one-line <code>always_ff</code>. One <code>always</code> block can also hold several lines between <code>begin</code> and <code>end</code>. Those lines are read in turn, so inside one block their order can matter; later lessons in this course take that up.</p>
 </div>
 </section>
 <section class="band alt" id="stop-5">
@@ -241,10 +241,10 @@ endmodule
 <h2>One description, two uses</h2>
 <p>The first use is <dfn id="term-simulation">simulation</dfn>: a computer runs a model of the description. A simulator works out the value on every wire as the inputs change over time, so a design can be checked before any hardware exists. Icarus Verilog, a simulator, worked out every value of s, y and q on this page.</p>
 <p>The second is <dfn id="term-synthesis">synthesis</dfn>: turning the description into a circuit. A synthesis tool reads the file and writes a <dfn id="term-netlist">netlist</dfn>: a list of parts, such as gates and flip-flops, and of the wires that join them. Later steps turn the netlist into a chip. Yosys, a synthesis tool, built the same three parts from each of the three orders: one XOR gate, one multiplexer and one flip-flop.</p>
-<p>Verilog was first made for simulating hardware, so it can also describe things no circuit can do. A designer writes only what synthesis can turn into hardware, and uses simulation to see what that hardware will do.</p>
+<p>Verilog was first made for simulating hardware, so it can also describe things no circuit can do. In the design itself, a designer keeps to what synthesis can turn into hardware, and uses simulation to see what that hardware will do.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: synthesis keeps behaviour, not the drawing</summary>
-<p>A synthesis tool optimises the logic and maps it onto the cells its target offers, such as the gates of a chip library. Its netlist only has to behave the same as the RTL, so in a large design it need not match the RTL line for line: logic can be merged, shared or rebuilt. This example is too small to simplify: Yosys's generic cells for each order were one <code>$_XOR_</code>, one <code>$_MUX_</code> and one <code>$_DFF_P_</code>, a flip-flop that acts on the rising edge. Simulating the RTL has no delays; timing is checked on the netlist later.</p>
+<p>A synthesis tool optimises the logic and maps it onto the cells its target offers, such as the gates of a chip library. Its netlist only has to behave the same as the RTL, so in a large design it need not match the RTL line for line: logic can be merged, shared or rebuilt. Here it still matches one for one. With no target named, Yosys stopped at its own generic single-bit cells, not a chip library's: for each order one <code>$_XOR_</code>, one <code>$_MUX_</code> and one <code>$_DFF_P_</code>, a flip-flop that acts on the rising edge. These files have no delays, so their simulation has none; timing is checked later, on the netlist.</p>
 </details>
 </div>
 </section>
@@ -371,7 +371,7 @@ endmodule
 <div class="wrap">
 <h2>In one minute</h2>
 <ul class="kmin">
-<li>Each line of RTL describes a part: an <code>assign</code> line a piece of logic, an <code>always_ff @(posedge clk)</code> line flip-flops that copy at each rising edge.</li>
+<li>Each <code>assign</code> line describes a piece of logic, and each <code>always_ff @(posedge clk)</code> block flip-flops that copy at each rising edge.</li>
 <li>All the parts work at once, so the order of <code>assign</code> lines changes neither the circuit nor its outputs.</li>
 <li>One description, two uses: simulation runs a model of it to check what it does; synthesis turns it into a netlist of parts and wires.</li>
 </ul>
