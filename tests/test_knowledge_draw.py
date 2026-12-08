@@ -188,6 +188,78 @@ def test_bit_row_shows_weights_and_all_three_readings():
     assert "unsigned 200, signed -56, hex 0xC8" in kd.bits_html(-56, 8, True, "b8", "x")
 
 
+# Today's bytes, from the drawer before --readings existed: the default must never move.
+DEFAULT_SHA256 = {
+    ("bit-states", "--width", "8", "--id", "s", "--label", "All patterns"):
+        "9da0331527c917f98701f363e288b9dd01ab4b3e156c8c85fbc95e4ab3ae759e",
+    ("bits", "--value", "-56", "--width", "8", "--signed", "--id", "b8", "--label", "x"):
+        "7ab32196f78badc2c8eda53101c85fd9b9e6e58eb2d858cd532cccd6849fc445",
+    ("bits", "--value", "-56", "--width", "8", "--signed", "--id", "b8", "--label", "x", "--format", "html"):
+        "b7801344d8dc4cc27a4e603be76b2d81605befe2286d54d174f10a47926b0ed9",
+}
+
+
+def _draw(argv) -> str:
+    return kd.render(kd.parser().parse_args(list(argv)))
+
+
+@pytest.mark.parametrize("argv", list(DEFAULT_SHA256))
+def test_readings_default_is_the_output_from_before_the_option(argv):
+    import hashlib
+
+    text = _draw(argv)
+    assert hashlib.sha256(text.encode()).hexdigest() == DEFAULT_SHA256[argv]
+    assert _draw([*argv, "--readings", "unsigned,signed,hex"]) == text
+
+
+def test_readings_unsigned_and_hex_leave_out_signed_everywhere():
+    svg = _draw(["bits", "--value", "200", "--width", "8", "--id", "b8", "--label", "x",
+                 "--readings", "unsigned,hex"])
+    row = next(g for g in _svg(svg).iter(f"{SVG}g") if g.get("class") == "kd-bitrow")
+    assert {k: v for k, v in row.attrib.items() if k.startswith("data-")} == \
+        {"data-bits": "11001000", "data-unsigned": "200", "data-hex": "0xC8"}
+    assert re.findall(r'data-kit-read="">([^<]+)<', svg) == ["unsigned 200, hex 0xC8"]
+    html_ = _draw(["bits", "--value", "200", "--width", "8", "--id", "b8", "--label", "x",
+                   "--readings", "unsigned,hex", "--format", "html"])
+    assert '<p class="kd-read">unsigned 200, hex 0xC8</p>' in html_
+    table = _draw(["bit-states", "--width", "8", "--id", "s", "--label", "x", "--readings", "hex,unsigned"])
+    assert re.findall(r'<th scope="col">(\w+)</th>', table) == ["bits", "unsigned", "hex"]
+    rows = re.findall(r'<tr><th scope="row">([01]+)</th>((?:<td>[^<]*</td>)*)</tr>', table)
+    assert len(rows) == 256 and not re.search(r"\bsigned", table) and "-" not in "".join(cells for _, cells in rows)
+    for pattern, cells in rows:
+        assert re.findall(r"<td>([^<]*)</td>", cells) == [str(int(pattern, 2)), kd.to_hex(pattern)]
+
+
+@pytest.mark.parametrize("bad", ["bin", "", ",", "decimal", "unsigned,unsigned", "unsigned,octal"])
+@pytest.mark.parametrize("command", [["bits", "--value", "5", "--width", "4"], ["bit-states", "--width", "4"]])
+def test_readings_refuse_a_bad_list(command, bad, capsys):
+    with pytest.raises(SystemExit) as stop:
+        kd.main([*command, "--id", "b", "--label", "x", "--readings", bad])
+    assert stop.value.code == 2 and "readings are a comma list" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("readings", [("unsigned", "hex"), ("signed",), kd.READINGS])
+def test_each_stored_row_reads_as_the_drawn_reading_line(readings):
+    # The kit's register reads a row as "<column head> <cell>" joined by ", " (bits.js); that must be
+    # the reading line the drawer writes for the same pattern.
+    flag = ["--readings", ",".join(readings)]
+    table = _draw(["bit-states", "--width", "4", "--id", "s", "--label", "x", *flag])
+    heads = re.findall(r'<th scope="col">(\w+)</th>', table)[1:]
+    for pattern, cells in re.findall(r'<tr><th scope="row">([01]+)</th>((?:<td>[^<]*</td>)*)</tr>', table):
+        kit = ", ".join(f"{h} {c}" for h, c in zip(heads, re.findall(r"<td>([^<]*)</td>", cells)))
+        svg = _draw(["bits", "--value", str(int(pattern, 2)), "--width", "4", "--id", "b", "--label", "x", *flag])
+        assert re.findall(r'data-kit-read="">([^<]+)<', svg) == [kit], pattern
+
+
+def test_a_picture_entry_passes_readings_in_its_argv(tmp_path):
+    (tmp_path / "run.toml").write_text(
+        '[[picture]]\nout = "reg.html"\nargv = ["bit-states", "--width", "2", "--readings", "unsigned,hex", '
+        '"--id", "r", "--label", "Every pattern of two bits"]\n', encoding="utf-8")
+    assert kd.run_folder(tmp_path, check=False) == 0
+    assert "<td>3</td><td>0x3</td></tr>" in (tmp_path / "reg.html").read_text(encoding="utf-8")
+    assert kd.run_folder(tmp_path, check=True) == 0
+
+
 # --- waveforms --------------------------------------------------------------------------------------
 
 def test_vcd_reader_on_the_fixture():
@@ -264,6 +336,148 @@ def test_committed_example_pictures_regenerate_byte_for_byte():
     values = [g.get("data-values") for g in root.iter(f"{SVG}g") if g.get("class") == "kd-cycle"]
     assert values == [f"a={a};b={b};sum={(a + b) % 2};carry={(a + b) // 2};total={a + b}"
                       for a in (0, 1) for b in (0, 1)]
+
+
+# --- predict marks (--answer) ---------------------------------------------------------------------
+
+HALF_ADDER = ["wave", "--vcd", "knowledge-src/_example/half_adder.vcd", "--signals",
+              "half_adder_tb.a=a,half_adder_tb.b=b,half_adder_tb.sum=sum,half_adder_tb.carry=carry", "--radix", "dec",
+              "--id", "w", "--label", "x"]
+FIXTURE_SIGNALS = ["clk", "d", "bus=data", "en"]
+# Today's bytes, from the drawer before --answer existed: a drawing without --answer never moves.
+UNMARKED_SHA256 = {
+    tuple(HALF_ADDER): "2d1c3e415f785af61a820c704490672485cd941091957eabbe73f22e839988fa",
+    (*HALF_ADDER, "--format", "html"): "161cb9c40e766d2146b6b9aab1345f980452461efe8a0930cae69ee2abe213f3",
+    ("bits", "--value", "5", "--width", "4", "--readings", "unsigned,hex", "--id", "b", "--label", "x"):
+        "92b976af4207cb763231822c6f19095b253f5ebdd661d546d5623b7a5dc03ce5",
+    ("bits", "--value", "5", "--width", "4", "--readings", "unsigned,hex", "--id", "b", "--label", "x",
+     "--format", "html"): "fa5b25b25a7f8a8c7eba4b708a8dbc54d67929158b54e7309608679194e3ef85",
+    ("bit-states", "--width", "3", "--id", "s", "--label", "x"):
+        "2e19968f6d057c3226cc265a45aea0f935d8bc0a67a9d2a2a4445eefb03a61c1",
+}
+FIXTURE_UNMARKED_SHA256 = {
+    "svg": "62df2babdc4394eccba9d4f22c627fae63676716c8ddcfd0b4cb2ce116febfa9",
+    "html": "1be61d6db195eb3f9ec500a859ccac67f92528a1c61340eab1fbff626637a2f4",
+}
+BARE = ' data-kit-answer=""'
+
+
+def _sha(text: str) -> str:
+    import hashlib
+
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def _draw_at_root(argv) -> str:
+    return kd.render(kd.parse(list(argv)), base=ROOT)
+
+
+@pytest.mark.parametrize("argv", list(UNMARKED_SHA256))
+def test_without_answer_the_drawing_is_todays_bytes(argv):
+    assert _sha(_draw_at_root(argv)) == UNMARKED_SHA256[argv]
+
+
+def test_without_answer_the_fixture_waveform_is_todays_bytes():
+    vcd = kd.parse_vcd(FIXTURE_VCD)
+    assert _sha(kd.wave_svg(vcd, FIXTURE_SIGNALS, "fx", "Fixture", "clk")) == FIXTURE_UNMARKED_SHA256["svg"]
+    assert _sha(kd.wave_html(vcd, FIXTURE_SIGNALS, "fx", "Fixture", "clk")) == FIXTURE_UNMARKED_SHA256["html"]
+
+
+def test_wave_answer_marks_only_that_signals_row():
+    vcd = kd.parse_vcd(FIXTURE_VCD)
+    plain = kd.wave_svg(vcd, FIXTURE_SIGNALS, "fx", "Fixture", "clk")
+    svg = kd.wave_svg(vcd, FIXTURE_SIGNALS, "fx", "Fixture", "clk", answers=["data", "d"])
+    marked = [e for e in _svg(svg).iter() if e.get("data-kit-answer") is not None]
+    assert [(e.tag, e.get("class"), e.get("data-signal"), e.get("data-kit-answer")) for e in marked] == [
+        (f"{SVG}g", "kd-sig kd-sig-bit", "d", ""), (f"{SVG}g", "kd-sig kd-sig-bus", "data", "")]
+    assert svg.count("data-kit-answer") == 2 and svg.replace(BARE, "") == plain
+
+
+def test_wave_answer_marks_that_signals_column_cells():
+    vcd = kd.parse_vcd(FIXTURE_VCD)
+    plain = kd.wave_html(vcd, FIXTURE_SIGNALS, "fx", "Fixture", "clk")
+    table = kd.wave_html(vcd, FIXTURE_SIGNALS, "fx", "Fixture", "clk", answers=["data"])
+    assert table.replace(BARE, "") == plain
+    heads = re.findall(r'<th scope="col"( data-kit-answer="")?>([^<]+)</th>', table)
+    assert [name for mark, name in heads if mark] == ["data"]
+    rows = re.findall(r'<tr data-cycle="\d+">(.*?)</tr>', table)
+    assert len(rows) == 4 and table.count("data-kit-answer") == 1 + len(rows)
+    for row, want in zip(rows, ["x", "5", "x", "z"]):
+        cells = re.findall(r"<(t[hd])(?: scope=\"row\")?( data-kit-answer=\"\")?>([^<]*)</t[hd]>", row)
+        assert [(tag, value) for tag, mark, value in cells if mark] == [("td", want)]
+        assert [mark for _, mark, _ in cells].index(BARE) == 2 + FIXTURE_SIGNALS.index("bus=data")
+
+
+def test_answer_for_names_the_player_instead_of_the_bare_mark():
+    svg = _draw_at_root([*HALF_ADDER, "--answer", "carry", "--answer-for", "ha-player"])
+    assert re.findall(r'<g [^>]*data-kit-answer="([^"]*)"', svg) == ["ha-player"]
+    assert '<g class="kd-sig kd-sig-bit" data-signal="carry" data-kit-answer="ha-player">' in svg
+    table = _draw_at_root([*HALF_ADDER, "--format", "html", "--answer", "carry", "--answer-for", "ha-player"])
+    assert table.count('data-kit-answer="ha-player"') == 5 and BARE not in table
+    reg = _draw_at_root(["bits", "--value", "5", "--width", "4", "--id", "b", "--label", "x", "--answer", "read",
+                         "--answer-for", "q"])
+    assert re.findall(r"<(\w+) [^>]*data-kit-answer=\"q\"", reg) == ["text"]
+
+
+@pytest.mark.parametrize("argv", [a for a in UNMARKED_SHA256 if a[0] != "wave"])
+def test_bits_answer_read_marks_only_the_reading(argv):
+    plain, text = _draw_at_root(argv), _draw_at_root([*argv, "--answer", "read"])
+    assert text.replace(BARE, "") == plain
+    if argv[0] == "bits" and "html" not in argv:
+        marked = [e for e in _svg(text).iter() if e.get("data-kit-answer") is not None]
+        assert [(e.get("class"), e.get("data-kit-read")) for e in marked] == [("kd-read", "")]
+    elif argv[0] == "bits":
+        assert re.findall(r"<(\w+)[^>]*data-kit-answer", text) == ["p"]
+        assert '<p class="kd-read" data-kit-answer="">unsigned 5, hex 0x5</p>' in text
+    else:  # bit-states: every reading head and cell, never the pattern
+        assert re.findall(r'<th scope="col"( data-kit-answer="")?>(\w+)</th>', text) == [
+            ("", "bits"), (BARE, "unsigned"), (BARE, "signed"), (BARE, "hex")]
+        assert '<th scope="row" data-kit-answer' not in text
+        assert text.count("<td data-kit-answer") == 8 * 3 and "<td>" not in text
+
+
+@pytest.mark.parametrize(("argv", "says"), [
+    ([*HALF_ADDER, "--answer", "total"], "--answer total: not a drawn signal; drawn: a, b, sum, carry"),
+    ([*HALF_ADDER, "--answer", "half_adder_tb.carry"], "not a drawn signal"),
+    ([*HALF_ADDER, "--answer-for", "ha"], "--answer-for needs --answer"),
+    ([*HALF_ADDER, "--answer", "carry", "--answer-for", "1ha"], "an id starts with a letter"),
+    ([*HALF_ADDER, "--answer", "carry", "--answer-for", 'a"b'], "an id starts with a letter"),
+    (["bits", "--value", "5", "--width", "4", "--id", "b", "--label", "x", "--answer", "bits"], "invalid choice"),
+    (["bit-states", "--width", "3", "--id", "s", "--label", "x", "--answer-for", "q"], "--answer-for needs --answer"),
+])
+def test_bad_answers_are_refused(argv, says, capsys):
+    with pytest.raises(SystemExit) as stop:
+        kd.main(argv)
+    assert stop.value.code == 2 and says in capsys.readouterr().err
+
+
+def test_a_picture_entry_passes_answer_marks_in_its_argv(tmp_path, capsys):
+    (tmp_path / "run.vcd").write_text(FIXTURE_VCD, encoding="utf-8")
+    pictures = [
+        ("wave.svg", ["wave", "--vcd", "run.vcd", "--signals", "clk,d,bus=data", "--clock", "clk",
+                      "--answer", "data", "--id", "w", "--label", "Fixture"]),
+        ("wave.html", ["wave", "--vcd", "run.vcd", "--signals", "clk,d,bus=data", "--clock", "clk",
+                       "--answer", "data", "--answer-for", "w-player", "--format", "html", "--id", "w",
+                       "--label", "Fixture"]),
+        ("reg.svg", ["bits", "--value", "5", "--width", "4", "--answer", "read", "--id", "r", "--label", "x"]),
+    ]
+    (tmp_path / "run.toml").write_text("".join(
+        f"[[picture]]\nout = {json.dumps(out)}\nargv = {json.dumps(argv)}\n" for out, argv in pictures),
+        encoding="utf-8")
+    assert kd.run_folder(tmp_path, check=False) == 0
+    assert kd.main(["folder", str(tmp_path), "--check"]) == 0
+    assert '<g class="kd-sig kd-sig-bus" data-signal="data" data-kit-answer="">' in (tmp_path / "wave.svg").read_text()
+    assert (tmp_path / "wave.html").read_text().count('data-kit-answer="w-player"') == 5
+    assert 'data-kit-read="" data-kit-answer="">' in (tmp_path / "reg.svg").read_text()
+    # The marks are part of the bytes: a picture drawn without them differs.
+    (tmp_path / "wave.svg").write_text((tmp_path / "wave.svg").read_text().replace(BARE, ""), encoding="utf-8")
+    assert kd.main(["folder", str(tmp_path), "--check"]) == 1
+    assert "differs: wave.svg" in capsys.readouterr().out
+    (tmp_path / "run.toml").write_text((tmp_path / "run.toml").read_text().replace('"data", "--id"', '"q", "--id"'),
+                                       encoding="utf-8")
+    with pytest.raises(SystemExit) as stop:
+        kd.main(["folder", str(tmp_path), "--check"])
+    assert stop.value.code == 2 and "--answer q: not a drawn signal" in capsys.readouterr().err
 
 
 # --- run records ------------------------------------------------------------------------------------

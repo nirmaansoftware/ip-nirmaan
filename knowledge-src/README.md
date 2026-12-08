@@ -82,7 +82,7 @@ to CI.
 
 ## Drawing without a run
 
-Truth tables and bit rows need no simulator:
+Truth tables, bit rows and number wheels need no simulator:
 
 ```
 python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \
@@ -117,6 +117,64 @@ register (`data-kit="bits"`, `site/README.md`). It costs about 1 KB at 4 bits,
 5 KB at 6 and 19 KB at 8, so keep a lesson's register small. A bit row's value
 slots carry `data-kit-v` (0 is the top bit) and its reading line
 `data-kit-read`, the hooks the register writes the stored row into.
+
+`bits` and `bit-states` both take `--readings`, a comma list drawn from
+`unsigned`, `signed` and `hex` (shown in that order, each at most once; default
+all three, the same bytes as before the option). A lesson taught before two's
+complement draws its row and its table with `--readings unsigned,hex`, so the
+reading line, the table's columns and what the register reads aloud carry no
+signed value; give both drawings the same list. In a `[[picture]]` the option
+goes in `argv` like any other. Unsigned and hex only saves 3,009 bytes on an
+8-bit table (about 16 KB instead of 19 KB).
+
+## Marking the answer of a predict moment
+
+A page pastes a drawing byte for byte, so the drawer itself marks the part
+that answers a predict question with `data-kit-answer`, the kit's predict
+mode (`site/README.md`, "predict mode"). Without these options every drawing
+keeps the same bytes as before them.
+
+- `wave --answer NAME` (repeatable): NAME is a drawn signal, as its label
+  (the `data-signal` value: `carry` for `half_adder_tb.carry=carry`, `q` for
+  a plain `top.q`). The SVG's `g.kd-sig[data-signal="NAME"]` gets
+  `data-kit-answer=""`, and with `--format html` that signal's column does:
+  its `th` and every `td` under it. Step, time and the other signals stay
+  visible. A name that is not drawn is refused (exit 2).
+- `bits --answer read` marks only the reading line (`text.kd-read`, with
+  `data-kit-read`, in the SVG; `p.kd-read` with `--format html`), so the bits
+  stay visible while the reader predicts. `bit-states --answer read` marks
+  the reading columns (their `th` and every `td`), never the `bits` column of
+  patterns.
+- `--answer-for ID`, with any `--answer`, writes `data-kit-answer="ID"`
+  instead of the bare mark, for a drawing outside the predict player `ID`
+  (for example a bit register beside a predict stepper). ID starts with a
+  letter, then letters, digits, `-` or `_`; `--answer-for` alone is refused.
+
+In a `[[picture]]` the options go in `argv`, and `folder --check` compares the
+marked bytes like any others. Mark the picture and its `--format html` table
+the same way, or the table gives the answer away.
+
+## Number wheels
+
+```
+python3 scripts/knowledge_draw.py wheel --width 4 --from 6 --add 3 --highlight 1 \
+    --id wh4 --label "A 4-bit number wheel"
+```
+
+`wheel` draws every pattern of `--width` bits (3, 4 or 5) round a circle,
+0000 at the top and counting up clockwise, each labelled with its bits, its
+unsigned value and its two's complement value (outer, middle and inner ring;
+5-bit labels run along the spokes). Two cuts mark the wraps: unsigned between
+all ones and all zeros, signed between the largest positive and the most
+negative value. `--highlight` marks values (decimal, `0b` or `0x`; either
+reading of a pattern names it). `--from V --add K` draws one step: an arrow K
+places round (clockwise when K is positive) and three lines under the wheel,
+the sum in bits, then the unsigned and the signed reading with carry out and
+overflow. Each place carries `data-bits`, `data-unsigned` and `data-signed`;
+the step carries `data-from`, `data-add`, `data-to`, `data-carry` and
+`data-overflow`. The spacing assumes monospace text of at most 12 px; the
+drawing is at most 390 units wide. With `--format html` the wheel is a table
+in the same order, with a note on each marked place and each wrap.
 
 ## State machines
 
@@ -221,12 +279,17 @@ site's custom properties (in a player, lines and text in the text colour,
 shapes unfilled; `kd-wave` in `site/knowledge/kit/v1/wave.css`, `kd-fsm` in
 `fsm.css`).
 Classes: `kd` on every drawing, then `kd-tt`, `kd-gate`, `kd-circuit`,
-`kd-bits`, `kd-wave` or `kd-fsm`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
+`kd-bits`, `kd-wheel`, `kd-wave` or `kd-fsm`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
 `kd-tt-bg`, `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; gates `kd-gate-body`,
 `kd-gate-back` (the extra curve of xor and xnor), `kd-bubble`, `kd-wire`,
 `kd-name`, `kd-v`; circuits also `kd-g` (one gate, with `data-gate`), `kd-dot`
 (a branch), `kd-net` (an inner net's name), `kd-state-table`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
-`kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`; waveforms `kd-cycle` (with
+`kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`; number wheels `kd-wh-ring` (a
+circle: give it no fill), `kd-wh-pos` (plus `kd-wh-on`, `kd-wh-from`,
+`kd-wh-to`), `kd-wh-dot`, `kd-wh-b`, `kd-wh-u`, `kd-wh-s`, `kd-wh-key`,
+`kd-wh-wrap` (plus `kd-wh-wrap-signed` or `kd-wh-wrap-unsigned`),
+`kd-wh-cut`, `kd-wh-note`, `kd-wh-step`, `kd-wh-arc` (no fill), `kd-wh-head`;
+waveforms `kd-cycle` (with
 `data-cycle`, `data-t0`, `data-t1`, `data-x0`, `data-x1`, `data-time`,
 `data-values`), `kd-slot`, `kd-sig`, `kd-clk`, `kd-sig-bit`, `kd-sig-bus`,
 `kd-name`, `kd-line`, `kd-edge`, `kd-x`, `kd-z`, `kd-bus`, `kd-val`,

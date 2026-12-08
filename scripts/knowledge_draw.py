@@ -1,12 +1,13 @@
-"""Knowledge drawings: truth tables, gates, bit rows, waveforms and state machines, drawn at build
-time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
+"""Knowledge drawings: truth tables, gates, bit rows, number wheels, waveforms and state machines,
+drawn at build time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
 
     python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \\
         --expect sum=0110 --id ha-tt --label "Truth table of a half adder"
     python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --id g1 --label "..."
     python3 scripts/knowledge_draw.py circuit --netlist mux.toml --id mux --label "..."
     python3 scripts/knowledge_draw.py bits --value -56 --width 8 --signed --id b8 --label "..."
-    python3 scripts/knowledge_draw.py bit-states --width 4 --id b4 --label "..."
+    python3 scripts/knowledge_draw.py bit-states --width 4 --readings unsigned,hex --id b4 --label "..."
+    python3 scripts/knowledge_draw.py wheel --width 4 --from 6 --add 3 --id wh4 --label "..."
     python3 scripts/knowledge_draw.py wave --vcd run.vcd --signals clk,d,q=Q --clock clk --id w1 --label "..."
     python3 scripts/knowledge_draw.py fsm --spec machine.toml --id m1 --label "..."
     python3 scripts/knowledge_draw.py folder knowledge-src/<slug> [--check]
@@ -31,6 +32,10 @@ Rules the output keeps, so lessons and the kit can rely on them:
   all worked out here; a page script only shows the next stored row.
   A circuit's rows also carry ``data-nets`` (and, with a loop, ``data-from``) and its picture has a
   ``data-kit-net`` slot and a ``data-kit-wire`` wire for every net.
+- ``--answer`` marks the part of a drawing that answers a predict question with ``data-kit-answer``
+  (``data-kit-answer="ID"`` with ``--answer-for ID``), the kit's predict mode (``NKit.hold`` in
+  ``site/knowledge/kit/v1/core.js``): ``wave --answer NAME`` marks a signal's row and its table
+  column, ``bits``/``bit-states --answer read`` mark the reading only. Without it nothing changes.
 
 Standard library only. Nothing here imports the product packages.
 """
@@ -69,6 +74,11 @@ def _svg_open(kind: str, ident: str, label: str, width: float, height: float) ->
         raise ValueError("an aria-label is required")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-{kind}" id="{ident}" '
             f'viewBox="0 0 {_num(width)} {_num(height)}" role="img" aria-label="{_esc(label)}">')
+
+
+def answer_attr(answer_for: str | None) -> str:
+    """The predict mark: bare for an answer inside the player, ``="ID"`` for one outside it."""
+    return f' data-kit-answer="{_esc(answer_for or "")}"'
 
 
 def _text(x: float, y: float, cls: str, body: str, anchor: str = "middle") -> str:
@@ -850,19 +860,39 @@ def to_hex(bits: str) -> str:
     return "0x" + format(int(bits, 2), f"0{(len(bits) + 3) // 4}X")
 
 
+READINGS = ("unsigned", "signed", "hex")  # every reading, in the order a drawing shows them
+
+
 def bits_readout(bits: str) -> dict[str, str]:
     return {"bits": bits, "unsigned": str(from_bits(bits, False)), "signed": str(from_bits(bits, True)),
             "hex": to_hex(bits)}
 
 
-def bits_svg(value: int, width: int, signed: bool, ident: str, label: str) -> str:
+def readings_arg(text: str) -> tuple[str, ...]:
+    """``--readings``: a comma list drawn from READINGS, shown in READINGS order. A lesson taught
+    before two's complement asks for ``unsigned,hex``."""
+    names = [n.strip() for n in text.split(",") if n.strip()]
+    bad = [n for n in names if n not in READINGS]
+    if not names or bad or len(set(names)) != len(names):
+        raise argparse.ArgumentTypeError(f"readings are a comma list of {', '.join(READINGS)}, "
+                                         f"each at most once; got {text!r}")
+    return tuple(n for n in READINGS if n in names)
+
+
+def reading_line(read: Mapping[str, str], readings: Sequence[str] = READINGS) -> str:
+    """The words a bit row reads aloud, the same words the kit's register builds from a stored row."""
+    return ", ".join(f"{name} {read[name]}" for name in readings)
+
+
+def bits_svg(value: int, width: int, signed: bool, ident: str, label: str,
+             readings: Sequence[str] = READINGS, answer: str = "") -> str:
     bits = to_bits(value, width)
     read = bits_readout(bits)
     box, gap, left = 52, 6, 8
     total = left * 2 + width * box + (width - 1) * gap
     parts = [_svg_open("bits", ident, label, total, 150)]
-    parts.append(f'<g class="kd-bitrow" data-bits="{bits}" data-unsigned="{read["unsigned"]}" '
-                 f'data-signed="{read["signed"]}" data-hex="{read["hex"]}">')
+    data = "".join(f' data-{name}="{read[name]}"' for name in readings)
+    parts.append(f'<g class="kd-bitrow" data-bits="{bits}"{data}>')
     for i, bit in enumerate(bits):
         k = width - 1 - i
         weight = -(2 ** k) if signed and k == width - 1 else 2 ** k
@@ -875,14 +905,14 @@ def bits_svg(value: int, width: int, signed: bool, ident: str, label: str) -> st
                      f'data-kit-v="{i}">{bit}</text>'
                      + _text(x + box / 2, 100, "kd-w", str(weight)) + "</g>")
     parts.append("</g>")
-    line = f"unsigned {read['unsigned']}, signed {read['signed']}, hex {read['hex']}"
-    parts.append(f'<text class="kd-read" x="{left}" y="136" text-anchor="start" data-kit-read="">'
-                 f"{_esc(line)}</text>")
+    parts.append(f'<text class="kd-read" x="{left}" y="136" text-anchor="start" data-kit-read=""{answer}>'
+                 f"{_esc(reading_line(read, readings))}</text>")
     parts.append("</svg>")
     return "".join(parts) + "\n"
 
 
-def bits_html(value: int, width: int, signed: bool, ident: str, label: str) -> str:
+def bits_html(value: int, width: int, signed: bool, ident: str, label: str,
+              readings: Sequence[str] = READINGS, answer: str = "") -> str:
     bits = to_bits(value, width)
     read = bits_readout(bits)
     weights = [-(2 ** k) if signed and k == width - 1 else 2 ** k for k in range(width - 1, -1, -1)]
@@ -892,27 +922,164 @@ def bits_html(value: int, width: int, signed: bool, ident: str, label: str) -> s
     return (f'<table class="kd-table kd-bits-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f'<thead><tr><td></td>{idx}</tr></thead><tbody><tr><th scope="row">Value</th>{vals}</tr>'
             f'<tr><th scope="row">Weight</th>{wts}</tr></tbody></table>'
-            f'<p class="kd-read">unsigned {read["unsigned"]}, signed {read["signed"]}, hex {read["hex"]}</p>\n')
+            f'<p class="kd-read"{answer}>{_esc(reading_line(read, readings))}</p>\n')
 
 
 MAX_STATE_BITS = 8
 
 
-def bit_states_html(width: int, ident: str, label: str) -> str:
-    """Every pattern of ``width`` bits, in counting order, read unsigned, signed and hex: the stored
-    states of the kit's bit register (``data-kit="bits"``). A row header holds the pattern; the
-    column headers are the words the register reads aloud. 4 bits take about 1 KB, 8 bits about 17 KB.
+def bit_states_html(width: int, ident: str, label: str, readings: Sequence[str] = READINGS,
+                    answer: str = "") -> str:
+    """Every pattern of ``width`` bits, in counting order, read unsigned, signed and hex (or only
+    ``readings``): the stored states of the kit's bit register (``data-kit="bits"``). A row header
+    holds the pattern; the column headers are the words the register reads aloud. 4 bits take about
+    1 KB, 8 bits about 19 KB, or about 16 KB read unsigned and hex only. ``answer`` (a predict mark)
+    goes on the reading columns' heads and cells, never on the pattern.
     """
     if not 1 <= width <= MAX_STATE_BITS:
         raise ValueError(f"a table of every state takes a width of 1 to {MAX_STATE_BITS} bits")
-    head = "".join(f'<th scope="col">{name}</th>' for name in ("bits", "unsigned", "signed", "hex"))
+    head = '<th scope="col">bits</th>' + "".join(f'<th scope="col"{answer}>{name}</th>' for name in readings)
     body = []
     for pattern in range(2 ** width):
         read = bits_readout(format(pattern, f"0{width}b"))
-        body.append(f'<tr><th scope="row">{read["bits"]}</th><td>{read["unsigned"]}</td><td>{read["signed"]}</td>'
-                    f'<td>{read["hex"]}</td></tr>')
+        cells = "".join(f"<td{answer}>{read[name]}</td>" for name in readings)
+        body.append(f'<tr><th scope="row">{read["bits"]}</th>{cells}</tr>')
     return (f'<table class="kd-table kd-states-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f'<thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table>\n')
+# --- number wheels ----------------------------------------------------------------------------------
+
+# Radii of the signed, unsigned and bits rings, and whether labels run along the spokes (32 places
+# leave no room for level labels). The spacing assumes monospace text no larger than 12 px
+# (0.6 em a character); the stylesheet must keep wheel text at or below that size.
+WHEEL_RINGS = {3: (50, 76, 104, False), 4: (60, 88, 120, False), 5: (80, 110, 150, True)}
+CHAR_W = 7.2
+
+
+class Wheel:
+    """The 2**width bit patterns of a number wheel, 0 at the top and counting up clockwise, each
+    read unsigned and as two's complement. ``start`` and ``add`` make one step: adding ``add`` moves
+    that many places (clockwise when positive), and the step records carry out and overflow."""
+
+    def __init__(self, width: int, highlight: Sequence[int] = (), start: int | None = None,
+                 add: int | None = None):
+        if width not in WHEEL_RINGS:
+            raise ValueError(f"a wheel is {min(WHEEL_RINGS)} to {max(WHEEL_RINGS)} bits wide")
+        if (start is None) != (add is None):
+            raise ValueError("a step needs both --from and --add")
+        self.width, self.size = width, 2 ** width
+        self.places = [bits_readout(format(p, f"0{width}b")) for p in range(self.size)]
+        self.on = {int(to_bits(v, width), 2) for v in highlight}
+        self.step = None
+        if start is not None:
+            a, b = to_bits(start, width), to_bits(add, width)
+            ua, ub = int(a, 2), int(b, 2)
+            total = (ua + ub) % self.size
+            sa, sb, sr = from_bits(a, True), from_bits(b, True), from_bits(self.places[total]["bits"], True)
+            self.step = {"from": ua, "add": add, "to": total, "a": a, "b": b,
+                         "carry": int(ua + ub >= self.size), "overflow": int(sa + sb != sr),
+                         "unsigned": (ua, ub, total), "signed": (sa, sb, sr)}
+
+    def notes(self) -> list[str]:
+        top = self.size // 2 - 1
+        return [f"unsigned wrap: {self.size - 1} to 0", f"signed wrap: {top} to {-top - 1}"]
+
+    def readout(self) -> list[str]:
+        if self.step is None:
+            return []
+        s = self.step
+        (ua, ub, ur), (sa, sb, sr) = s["unsigned"], s["signed"]
+        return [f"{s['a']} + {s['b']} = {self.places[s['to']]['bits']}",
+                f"unsigned {ua} + {ub} gives {ur}: " + ("carry out, wrapped" if s["carry"] else "no carry out"),
+                f"signed {sa} + {sb} gives {sr}: " + ("overflow, wrapped" if s["overflow"] else "no overflow")]
+
+
+def wheel_svg(wh: Wheel, ident: str, label: str) -> str:
+    r_signed, r_unsigned, r_bits, radial = WHEEL_RINGS[wh.width]
+    ring = r_bits + wh.width * CHAR_W / 2 + 6
+    arc = ring + 10
+    lines = wh.readout()
+    width = max(2 * (arc + 6), 16 + CHAR_W * max((len(t) for t in [*lines, *wh.notes()]), default=0))
+    cx, cy = width / 2, 30 + arc
+    step = 2 * math.pi / wh.size
+
+    def at(r: float, p: float) -> tuple[float, float]:
+        return cx + r * math.sin(p * step), cy - r * math.cos(p * step)
+
+    parts = [_svg_open("wheel", ident, label, width, cy + arc + 34 + 20 * len(lines))]
+    parts.append(f'<circle class="kd-wh-ring" cx="{_num(cx)}" cy="{_num(cy)}" r="{_num(ring)}"/>')
+    for p, read in enumerate(wh.places):
+        cls = "kd-wh-pos" + (" kd-wh-on" if p in wh.on else "")
+        if wh.step and p == wh.step["from"]:
+            cls += " kd-wh-from"
+        if wh.step and p == wh.step["to"]:
+            cls += " kd-wh-to"
+        dx, dy = at(ring, p)
+        parts.append(f'<g class="{cls}" id="{ident}-p{p}" data-bits="{read["bits"]}" '
+                     f'data-unsigned="{read["unsigned"]}" data-signed="{read["signed"]}">'
+                     f'<circle class="kd-wh-dot" cx="{_num(dx)}" cy="{_num(dy)}" r="{5 if p in wh.on else 3}"/>')
+        for r, key in ((r_bits, "bits"), (r_unsigned, "unsigned"), (r_signed, "signed")):
+            x, y = at(r, p)
+            text = _text(x, y + 4, f"kd-wh-{key[0]}", read[key])
+            if radial:  # along the spoke, turned so that it never reads upside down
+                turn = 360 * p / wh.size
+                turn = turn - 90 if turn <= 180 else turn - 270
+                text = text.replace("<text ", f'<text transform="rotate({_num(turn)} {_num(x)} {_num(y)})" ', 1)
+            parts.append(text)
+        parts.append("</g>")
+    for k, (p, note, ty) in enumerate(((wh.size - 0.5, wh.notes()[0], 20),
+                                       (wh.size / 2 - 0.5, wh.notes()[1], cy + arc + 26))):
+        (x0, y0), (x1, y1) = at(r_signed - 16, p), at(ring + 8, p)
+        kind = ("kd-wh-wrap-unsigned", "kd-wh-wrap-signed")[k]
+        parts.append(f'<g class="kd-wh-wrap {kind}"><path class="kd-wh-cut" '
+                     f'd="M{_num(x0)} {_num(y0)}L{_num(x1)} {_num(y1)}"/>{_text(cx, ty, "kd-wh-note", note)}</g>')
+    for k, key in enumerate(("bits", "unsigned", "signed")):
+        parts.append(_text(cx, cy - 10 + 16 * k, f"kd-wh-{key[0]} kd-wh-key", key))
+    if wh.step:
+        s = wh.step
+        parts.append(f'<g class="kd-wh-step" data-from="{s["a"]}" data-add="{s["b"]}" '
+                     f'data-to="{wh.places[s["to"]]["bits"]}" data-carry="{s["carry"]}" '
+                     f'data-overflow="{s["overflow"]}">')
+        moves = s["add"]
+        if moves:
+            end = s["from"] + moves
+            (x0, y0), (x1, y1) = at(arc, s["from"]), at(arc, end)
+            sweep, large = int(moves > 0), int(abs(moves) * 2 > wh.size)
+            parts.append(f'<path class="kd-wh-arc" d="M{_num(x0)} {_num(y0)}A{_num(arc)} {_num(arc)} 0 '
+                         f'{large} {sweep} {_num(x1)} {_num(y1)}"/>')
+            turn, way = end * step, 1 if moves > 0 else -1
+            tx, ty = way * math.cos(turn), way * math.sin(turn)  # the direction of travel at the end
+            nx, ny = math.sin(turn), -math.cos(turn)
+            bx, by = x1 - 9 * tx, y1 - 9 * ty
+            parts.append(f'<polygon class="kd-wh-head" points="{_num(x1)},{_num(y1)} '
+                         f'{_num(bx + 4 * nx)},{_num(by + 4 * ny)} {_num(bx - 4 * nx)},{_num(by - 4 * ny)}"/>')
+        for k, line in enumerate(lines):
+            parts.append(_text(cx, cy + arc + 50 + 20 * k, "kd-read", line))
+        parts.append("</g>")
+    parts.append("</svg>")
+    return "".join(parts) + "\n"
+
+
+def wheel_html(wh: Wheel, ident: str, label: str) -> str:
+    top = wh.size // 2 - 1
+    rows = []
+    for p, read in enumerate(wh.places):
+        notes = ["marked"] if p in wh.on else []
+        if wh.step and p == wh.step["from"]:
+            notes.append("step starts here")
+        if wh.step and p == wh.step["to"]:
+            notes.append("step ends here")
+        if p == top:
+            notes.append(f"signed wrap: next is {-top - 1}")
+        if p == wh.size - 1:
+            notes.append("unsigned wrap: next is 0")
+        cls = ' class="kd-wh-on"' if p in wh.on else ""
+        rows.append(f'<tr{cls} data-bits="{read["bits"]}"><th scope="row">{read["bits"]}</th>'
+                    f'<td>{read["unsigned"]}</td><td>{read["signed"]}</td><td>{"; ".join(notes)}</td></tr>')
+    out = (f'<table class="kd-table kd-wh-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
+           '<thead><tr><th scope="col">Bits</th><th scope="col">Unsigned</th><th scope="col">Signed</th>'
+           f'<th scope="col">Note</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
+    out += "".join(f'<p class="kd-read">{_esc(line)}</p>' for line in wh.readout())
+    return out + "\n"
 
 
 # --- VCD --------------------------------------------------------------------------------------------
@@ -1078,8 +1245,11 @@ def _parse_signal_args(items: Sequence[str]) -> list[tuple[str, str]]:
 
 
 def _wave_model(vcd: Vcd, signal_args: Sequence[str], clock: str | None, start: int | None,
-                stop: int | None, radix: str):
+                stop: int | None, radix: str, answers: Sequence[str] = ()):
     pairs = _parse_signal_args(signal_args)
+    unknown = [a for a in answers if a not in {label for _, label in pairs}]
+    if unknown:
+        raise ValueError(f"--answer names a drawn signal; not drawn: {', '.join(unknown)}")
     sigs = [vcd.find(name) for name, _ in pairs]
     labels = [label for _, label in pairs]
     clk = vcd.find(clock) if clock else None
@@ -1089,8 +1259,9 @@ def _wave_model(vcd: Vcd, signal_args: Sequence[str], clock: str | None, start: 
 
 
 def wave_svg(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock: str | None = None,
-             start: int | None = None, stop: int | None = None, radix: str = "hex") -> str:
-    sigs, labels, clk, marks, values = _wave_model(vcd, signal_args, clock, start, stop, radix)
+             start: int | None = None, stop: int | None = None, radix: str = "hex",
+             answers: Sequence[str] = (), answer_for: str | None = None) -> str:
+    sigs, labels, clk, marks, values = _wave_model(vcd, signal_args, clock, start, stop, radix, answers)
     left, slot, row, pad = 96, 64, 44, 8
     steps = len(marks) - 1
     width = left + steps * slot + 28
@@ -1116,7 +1287,8 @@ def wave_svg(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock
         y0 = top + row * n
         hi, lo, mid = y0 + 8, y0 + row - 8, y0 + row / 2
         cls = "kd-sig kd-clk" if sig is clk else ("kd-sig kd-sig-bit" if sig.width == 1 else "kd-sig kd-sig-bus")
-        parts.append(f'<g class="{cls}" data-signal="{_esc(name)}">')
+        mark = answer_attr(answer_for) if name in answers else ""
+        parts.append(f'<g class="{cls}" data-signal="{_esc(name)}"{mark}>')
         parts.append(_text(left - 12, mid + 5, "kd-name", name, anchor="end"))
         segs = _segments(sig, marks[0], marks[-1])
         if sig.width == 1:
@@ -1157,12 +1329,14 @@ def wave_svg(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock
 
 
 def wave_html(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock: str | None = None,
-              start: int | None = None, stop: int | None = None, radix: str = "hex") -> str:
-    _sigs, labels, _clk, marks, values = _wave_model(vcd, signal_args, clock, start, stop, radix)
+              start: int | None = None, stop: int | None = None, radix: str = "hex",
+              answers: Sequence[str] = (), answer_for: str | None = None) -> str:
+    _sigs, labels, _clk, marks, values = _wave_model(vcd, signal_args, clock, start, stop, radix, answers)
+    marks_at = [answer_attr(answer_for) if n in answers else "" for n in labels]
     head = '<th scope="col">Step</th><th scope="col">Time</th>' + "".join(
-        f'<th scope="col">{_esc(n)}</th>' for n in labels)
+        f'<th scope="col"{m}>{_esc(n)}</th>' for n, m in zip(labels, marks_at))
     body = "".join(f'<tr data-cycle="{k}"><th scope="row">{k}</th><td>{_esc(_time_text(marks[k], vcd.timescale))}'
-                   "</td>" + "".join(f"<td>{_esc(v)}</td>" for v in row) + "</tr>"
+                   "</td>" + "".join(f"<td{m}>{_esc(v)}</td>" for v, m in zip(row, marks_at)) + "</tr>"
                    for k, row in enumerate(values))
     return (f'<table class="kd-table kd-wave-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
@@ -1372,6 +1546,12 @@ def _int(text: str) -> int:
     return int(text, 0)
 
 
+def _ident(text: str) -> str:
+    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", text):
+        raise argparse.ArgumentTypeError(f"an id starts with a letter, then letters, digits, - or _; got {text!r}")
+    return text
+
+
 def parser() -> argparse.ArgumentParser:
     top = argparse.ArgumentParser(prog="knowledge_draw.py", description=__doc__.split("\n\n")[0])
     sub = top.add_subparsers(dest="command", required=True)
@@ -1393,19 +1573,40 @@ def parser() -> argparse.ArgumentParser:
     gate.add_argument("--out", dest="out_name", default="y", help="the output's name (default y)")
     gate.add_argument("--expect", action="append", default=[], help="NAME=BITS: the column you expect, row 0 first")
     common(gate)
+
+    def answer_for(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--answer-for", type=_ident, metavar="ID",
+                       help='mark data-kit-answer="ID" (an answer outside the predict player ID) instead of bare')
+
+    read_help = "mark the reading line (bit-states: the reading columns) as the predict answer"
+    readings_help = f"the readings shown, comma separated, from {','.join(READINGS)} (default all three)"
+
     circuit = sub.add_parser("circuit", help="a small circuit of gates (svg) or its table of rows (html)")
     circuit.add_argument("--netlist", required=True, help="a TOML netlist; see knowledge-src/README.md")
     common(circuit)
+
     bits = sub.add_parser("bits", help="a row of bits with weights, read unsigned, signed and hex")
     bits.add_argument("--value", type=_int, required=True, help="decimal, 0b or 0x; negative for two's complement")
     bits.add_argument("--width", type=int, required=True)
     bits.add_argument("--signed", action="store_true", help="label the top bit with its negative weight")
+    bits.add_argument("--readings", type=readings_arg, default=READINGS, help=readings_help)
+    bits.add_argument("--answer", choices=("read",), help=read_help)
+    answer_for(bits)
     common(bits)
     states = sub.add_parser("bit-states", help="a table of every pattern of WIDTH bits (HTML only), for the kit")
     states.add_argument("--width", type=int, required=True, help=f"1 to {MAX_STATE_BITS}")
+    states.add_argument("--readings", type=readings_arg, default=READINGS, help=readings_help)
+    states.add_argument("--answer", choices=("read",), help=read_help)
+    answer_for(states)
     states.add_argument("--id", required=True, help="id of the table is ID-table")
     states.add_argument("--label", required=True, help="the table's caption")
     states.add_argument("-o", "--output", help="write here instead of stdout")
+    wheel = sub.add_parser("wheel", help="every pattern of WIDTH bits round a circle, unsigned and signed")
+    wheel.add_argument("--width", type=int, required=True, help="3, 4 or 5 bits")
+    wheel.add_argument("--highlight", default="", help="values to mark, comma separated (decimal, 0b or 0x)")
+    wheel.add_argument("--from", dest="start", type=_int, help="where a step starts")
+    wheel.add_argument("--add", type=_int, help="the step: add this, moving that many places")
+    common(wheel)
     wave = sub.add_parser("wave", help="a waveform from a VCD file")
     wave.add_argument("--vcd", required=True)
     wave.add_argument("--signals", required=True, help="NAME or NAME=LABEL, comma separated, top row first")
@@ -1413,6 +1614,9 @@ def parser() -> argparse.ArgumentParser:
     wave.add_argument("--from", dest="start", type=int, help="first time drawn (VCD units)")
     wave.add_argument("--to", dest="stop", type=int, help="last time drawn (VCD units)")
     wave.add_argument("--radix", choices=("hex", "dec", "bin"), default="hex")
+    wave.add_argument("--answer", action="append", default=[], metavar="NAME",
+                      help="mark this drawn signal (its label) as the predict answer: its row and table column")
+    answer_for(wave)
     common(wave)
     fsm = sub.add_parser("fsm", help="a state machine diagram and its run over an input sequence")
     fsm.add_argument("--spec", required=True, help="TOML file: kind, inputs, outputs, states, transitions, "
@@ -1422,6 +1626,24 @@ def parser() -> argparse.ArgumentParser:
     folder.add_argument("folder")
     folder.add_argument("--check", action="store_true", help="write nothing; exit 1 if a picture differs")
     return top
+
+
+def parse(argv: Sequence[str] | None = None) -> argparse.Namespace:
+    """The command line, with the checks that need more than one option."""
+    top = parser()
+    args = top.parse_args(argv)
+    if getattr(args, "answer_for", None) and not args.answer:
+        top.error("--answer-for needs --answer")
+    if args.command == "wave" and args.answer:
+        names = [s.strip() for s in args.signals.split(",") if s.strip()]
+        try:
+            drawn = [label for _, label in _parse_signal_args(names)]
+        except ValueError:
+            return args  # render reports the bad label
+        unknown = [a for a in args.answer if a not in drawn]
+        if unknown:
+            top.error(f"--answer {', '.join(unknown)}: not a drawn signal; drawn: {', '.join(drawn)}")
+    return args
 
 
 def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
@@ -1439,13 +1661,19 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
             return gate_svg(args.kind, inputs, args.out_name, args.id, args.label)
         return truth_table_html(inputs, [args.out_name], rows, args.id, args.label)
     if args.command == "bit-states":
-        return bit_states_html(args.width, args.id, args.label)
+        return bit_states_html(args.width, args.id, args.label, args.readings,
+                               answer_attr(args.answer_for) if args.answer else "")
     if args.command == "circuit":
         c = circuit_from_toml((base / args.netlist).read_text(encoding="utf-8"))
         return (circuit_svg if args.format == "svg" else circuit_html)(c, args.id, args.label)
     if args.command == "bits":
         draw = bits_svg if args.format == "svg" else bits_html
-        return draw(args.value, args.width, args.signed, args.id, args.label)
+        return draw(args.value, args.width, args.signed, args.id, args.label, args.readings,
+                    answer_attr(args.answer_for) if args.answer else "")
+    if args.command == "wheel":
+        highlight = [_int(v.strip()) for v in args.highlight.split(",") if v.strip()]
+        wh = Wheel(args.width, highlight, args.start, args.add)
+        return (wheel_svg if args.format == "svg" else wheel_html)(wh, args.id, args.label)
     if args.command == "fsm":
         import tomllib
 
@@ -1455,7 +1683,8 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
     vcd = parse_vcd((base / args.vcd).read_text(encoding="utf-8"))
     names = [s.strip() for s in args.signals.split(",") if s.strip()]
     draw = wave_svg if args.format == "svg" else wave_html
-    return draw(vcd, names, args.id, args.label, args.clock, args.start, args.stop, args.radix)
+    return draw(vcd, names, args.id, args.label, args.clock, args.start, args.stop, args.radix,
+                args.answer, args.answer_for)
 
 
 def pictures(folder: Path) -> list[tuple[Path, list[str]]]:
@@ -1474,7 +1703,7 @@ def pictures(folder: Path) -> list[tuple[Path, list[str]]]:
 def run_folder(folder: Path, check: bool) -> int:
     differ = 0
     for target, argv in pictures(folder):
-        args = parser().parse_args(argv)
+        args = parse(argv)
         if args.command == "folder" or args.output:
             raise ValueError("a [[picture]] argv names one drawing and no -o")
         text = render(args, base=folder)
@@ -1488,7 +1717,7 @@ def run_folder(folder: Path, check: bool) -> int:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    args = parser().parse_args(argv)
+    args = parse(argv)
     try:
         if args.command == "folder":
             return run_folder(Path(args.folder), args.check)

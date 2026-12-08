@@ -741,6 +741,252 @@ chain (Design for test).
 A key is an agent review. Nothing in this record is a person's approval, a
 release of a design, or a claim that a design is ready to be made in silicon.
 
+## Addendum (2026-12-07): quoting sources in fact-check files
+
+The fact-check files quote their sources word for word in the "Where in the
+source" column, as the section 3 template asks ("the quoted words"). The
+merged pilot, `docs/knowledge-factcheck/gates-and-truth-tables.md`, quotes S2
+(MIT OpenCourseWare 6.004, licence CC BY-NC-SA 4.0) word for word in 13 rows,
+and three Wave 1 drafts not yet in any pull request (dl-01
+bits-binary-and-hex, cft-02 latches, cft-04 clock-signal) do the same with MIT
+OpenCourseWare sources. This addendum sets a house rule for quoting in the
+files under `docs/knowledge-factcheck/` and `docs/knowledge-blueprints/`, and
+rules on the pilot, the drafts and what stays with the founder.
+
+Ruling, in short:
+
+- **Quote only open sources** (decision A1). In fact-check files and
+  blueprints, words are quoted only from sources whose stated licence allows
+  reuse with attribution (CC BY, CC BY-SA, CC0, public domain). Every other
+  source, MIT OpenCourseWare included, gets a locator and our own paraphrase,
+  with at most one phrase of six words. The rule rests on no exception to
+  copyright and on no reading of "NonCommercial".
+- **The template, NOTICE and a test change with it** (decision A2).
+- **The pilot is reworded, and its check pass gets a dated addendum** (decision
+  A3). Verdicts do not change.
+- **Drafts comply before their first pull request** (decision A4), and the
+  twelve "Chips for everyone" files are brought under the rule file by file.
+- **Counsel and the quotes already in public history stay with the founder**
+  (decision A5). The chair recommends no counsel now and no history rewrite.
+
+### Who decided what
+
+- The council decided A1 to A4 and the recommendations in A5. The founder can
+  overrule any of it.
+- One seat gave a round 1 position: legal-compliance, which read the
+  Creative Commons BY-NC-SA 4.0 legal code, the MIT OpenCourseWare terms of
+  use and what it could open of section 52 of the Indian Copyright Act 1957.
+  The chair read that position, this record, `docs/KNOWLEDGE_RULES.md`, the
+  fact-check template, the test, LICENSE, NOTICE, the pilot file on `main` at
+  4520914d and the three drafts' fact-check files. No other seat was asked.
+  Where the chair went beyond the position, the decision says so.
+- Reserved for the founder and not decided here: engaging legal counsel
+  (spending), and whether quotes already in public git history are accepted
+  (A5).
+- Nothing here is legal advice or a legal clearance. The legal-compliance seat
+  is an agent and its review is an agent review.
+
+### Decisions
+
+**A1. The quoting rule.** Added at the end of `docs/KNOWLEDGE_RULES.md`
+section 6, "Sources", with this text:
+
+```markdown
+- **Quoting in fact-check files and blueprints.** The bullets above are about
+  lesson pages, which quote no source at all. The bullets from here to the end
+  of this section cover every file under `docs/knowledge-factcheck/` and
+  `docs/knowledge-blueprints/`, where a source's words may appear only as
+  evidence and only as these bullets allow. Each source is in one of two
+  classes, by the licence its own page states on the date it was read:
+  - **Open for reuse:** CC BY, CC BY-SA, CC0 or a public domain notice.
+    Wikipedia is in this class (background only, section 1). An arXiv paper
+    is in it only when its own arXiv page names one of these licences.
+  - **Not open for reuse:** every other source. This covers any NonCommercial
+    or NoDerivatives licence (MIT OpenCourseWare is CC BY-NC-SA 4.0), a
+    licence recorded as "not stated" (university notes, handouts and papers),
+    "all rights reserved" (company and vendor pages, annual reports and
+    filings), an arXiv paper under arXiv's own licence, and standards and
+    specifications. A licence that cannot be read on the date counts as not
+    stated.
+- **From an open source**, a claim row may quote the source's words
+  unchanged: at most 80 words from one source in one row, and at most 800
+  words from one source in one file. Quote only the words that carry the
+  claim.
+- **From a source not open for reuse**, a claim row never quotes a sentence.
+  It gives a locator a reader can follow (section heading, slide number or
+  page number) and says in our own words what the source states there. A
+  locator may include one phrase of at most six consecutive words of the
+  source in quotation marks, only where it is needed to find the passage or
+  to show the source's own term. Each row has at most one such phrase, and
+  each file at most 60 such words from one source. Standards and
+  specifications get the locator only, never their words.
+- Technical terms, names and symbols used in our own sentences are not
+  quotations. A constant or formula stated as a fact (2^n rows, a
+  resistivity) is recorded as the source gives it, with its locator.
+- When an open source supports the same claim, the row quotes the open source
+  and gives the other a locator.
+- **Never copied, from any source, into any file:** figures, diagrams,
+  photographs, tables, slide layouts, code, pseudo-code, waveforms, register
+  maps, exercises, problem sets, worked examples with their numbers, and quiz
+  questions or their answers.
+- **Attribution.** Each Sources line names the author or authors, the title,
+  the publisher, the date or "undated", the copyright notice as shown, the
+  URL, the licence as stated (with the licence's URL for a Creative Commons
+  licence) and either "used as: cited, quoted" (open sources) or "used as:
+  cited, not quoted". Any change made to quoted words (straight apostrophes,
+  typeset maths written as text, a cut marked "...") is listed once under the
+  Sources list.
+- Every fact-check file carries this line under its Sources list: "Quoted
+  words belong to their authors and stay under the licence named for their
+  source; this repository's LICENSE does not cover them." NOTICE carries one
+  standing entry saying the same for `docs/knowledge-factcheck/` and
+  `docs/knowledge-blueprints/`.
+- A source whose terms forbid reading or ingestion by AI or language models
+  without permission is not cited (OpenStax, 2026-12-07). No model is trained
+  on any source.
+- The check pass confirms that every quote is unchanged, comes from an open
+  source and is within the limits, and that every row citing a source not open
+  for reuse paraphrases it with a locator.
+- The twelve "Chips for everyone" files predate these bullets and are brought
+  under them file by file (council record 2026-12-07, addendum on quoting); a
+  change to one of them meanwhile follows them. On a request from a rights
+  holder, the quoted words are removed from the current file at once.
+```
+
+The text is the legal-compliance seat's, with four amendments by the chair,
+which no position proposed: the opening sentence that scopes "Cite, never
+copy" and "link and cite only" to lesson pages, so the section reads as one
+rule; company pages and filings named in the "not open" class; the bullet that
+technical terms and stated formulas are not quotations, with "to show the
+source's own term" as a second reason for the six-word phrase; and the last
+bullet on the twelve older files and on a rights holder's request. The
+six-word phrase stays: a check pass reopens every source (C16), so the file
+needs to locate the passage, not reproduce it.
+
+**A2. Matching changes, in the same pull request as A1.**
+- `scripts/knowledge_templates/factcheck.md` and the section 3 template block:
+  each Sources line becomes "Licence: {as stated, or not stated} {licence URL,
+  for Creative Commons}. Copyright notice: {as shown, or none shown}; used as:
+  {cited, quoted | cited, not quoted}." The "Where in the source" cells say
+  "{locator; then the quoted words (open source) or our paraphrase (section
+  6)}" in place of "the quoted words" (chair's amendment: the template must
+  not ask for what the rule forbids). The carve-out line goes under the
+  Sources list. "used as" stays lowercase, so the existing test's search for
+  "used as: cited" holds unchanged.
+- Section 3's bullet on what every source records names the two "used as"
+  forms, the copyright notice and the licence URL.
+- NOTICE: one standing entry for quoted third-party words in the two folders,
+  in the words of A1.
+- `tests/test_knowledge_rules.py`, for every lesson after the first course
+  (chair's amendment: the seat left all tests for later): each Sources line
+  says "used as: cited, quoted" or "used as: cited, not quoted"; a source whose
+  licence reads NonCommercial, NC, NoDerivatives, ND, "not stated" or "all
+  rights reserved" says "cited, not quoted"; the carve-out line is present; and
+  a claim row whose sources are all not open for reuse holds no quoted run
+  longer than six words. Section 10's table gains the row. A test that counts
+  quoted words per source (the 80, 800 and 60 word limits) waits until rows tag
+  which source each quote comes from; reviewers check those limits until then.
+
+**A3. The pilot follow-up.** In
+`docs/knowledge-factcheck/gates-and-truth-tables.md`, the S2 words in rows 1,
+2, 12 to 18, 20, 23, 25 and 36 become a locator plus our paraphrase (row 18 may
+keep one phrase of at most six words). S1 and S3 quotes stay. S2's Sources line
+says "used as: cited, not quoted"; S1's and S3's say "used as: cited, quoted"
+with the CC BY licence URL their footer links to. The carve-out line is added.
+The note on S2's typeset 2^N goes, since no S2 words remain. The check pass
+line and the Date line are not edited; a dated line is added under the check
+pass line: "Check pass addendum (YYYY-MM-DD): rows 1, 2, 12 to 18, 20, 23, 25
+and 36: S2 reworded to locator plus paraphrase under the quoting rule
+(KNOWLEDGE_RULES.md section 6); S2 reopened by an agent that did not reword
+it; verdicts unchanged." It lands in the same pull request as A1 and A2, so the
+new test is strict from its first run on the one lesson it covers today. The
+lesson page quotes nothing and does not change.
+
+**A4. Drafts comply before their first pull request.** Yes, from their first
+pull request.
+- dl-01 bits-binary-and-hex, cft-02 latches and cft-04 clock-signal are
+  reworded before their branches are first pushed, so the quotes never reach
+  GitHub. dl-01's recorded check pass keeps its words and gains a dated
+  addendum line as in A3; latches and clock-signal are reworded before their
+  check passes run, so the check pass covers the final form.
+- The Wave 2 blueprints still in drafting follow A1 before their pull requests
+  open, as does every lesson and blueprint begun after this addendum.
+- These lesson pull requests open after the A1 pull request merges, within
+  the cap on pull requests in review (C24).
+- The twelve "Chips for everyone" files quote company pages, filings and
+  vendor explainers word for word. They are brought under A1 one file per
+  pull request, each a fact-check-only change with a dated check pass
+  addendum and no change to its page, after an inventory of the rows
+  affected. They do not hold up Wave 1 or Wave 2. A fact-check-only change
+  does not split a file from its page (C30): the file stays with its page.
+  This extension is the chair's; the seat's position covered the pilot only.
+
+**A5. What stays with the founder, and the chair's recommendation.**
+1. Engaging legal counsel (spending), needed only for anything looser than
+   A1: word-for-word quotes from NonCommercial, "not stated" or "all rights
+   reserved" sources on the strength of fair dealing in India or fair use in
+   the United States, and which law applies. Recommendation: do not engage
+   counsel for this now. A1 needs no exception to hold, and a six-word phrase
+   is enough for the dated facts in the company files. If counsel is engaged
+   for item 5 of "For the founder", add this question to the same brief.
+   Item 5 gains this line.
+
+   The line added to item 5 of "For the founder": "Also, if counsel is
+   engaged: whether word-for-word quotes from NonCommercial, "not stated" or
+   "all rights reserved" sources in the fact-check files and blueprints may
+   rest on fair dealing in India or fair use in the United States; which law
+   governs quotes in this repository; and whether six-word phrases and source
+   terms from all rights reserved sources need any footing (addendum on
+   quoting, A5)."
+2. Accepting the quotes that remain in public git history: the pilot's S2
+   quotes on `main` before the A3 change and in the pull request #604 diff, and
+   the twelve older files' quotes until each is reworded. Recommendation:
+   accept, and do not rewrite public history. The quotes are short, attributed
+   and factual; a rewrite of `main` would break every open branch and worktree
+   and would not remove the pull request views GitHub keeps. If a rights holder
+   asks, the current file is changed at once (A1) and the founder decides then
+   whether to ask GitHub to purge history.
+3. Unchanged: the licence for lesson code and notes (item 4 of "For the
+   founder") stays with the founder.
+
+None of A5 holds up A1 to A4. The A1 pull request changes NOTICE, so it is in
+the licence and third-party founder class and goes to the Founder Proxy after
+key 2; it involves no spending, contract or sending.
+
+### Gates
+
+| Gate | Condition | Owner |
+|---|---|---|
+| QR1 Rule | A1's text in section 6 word for word; sections 3 and 10 updated; no em or en dash | legal-compliance |
+| QR2 Template | The fact-check template and the section 3 block carry A2's Sources line, "Where in the source" wording and carve-out line | product-lead |
+| QR3 Notice | NOTICE carries the standing entry for the two folders | legal-compliance |
+| QR4 Test | The A2 test runs on every later lesson and fails on a seeded file that quotes a not-open source in full | qa-evidence |
+| QR5 Pilot | A3 done in the A1 pull request; every reworded row checked against S2 by an agent that did not reword it; verdicts unchanged; the dated addendum line present and the old check pass line untouched | qa-evidence |
+| QR6 Drafts | dl-01, cft-02 and cft-04 comply before first push; dl-01 carries its dated addendum; none opens before the A1 pull request merges | product-lead |
+| QR7 Blueprints | Each Wave 2 blueprint checked against A1 before its pull request opens | legal-compliance |
+| QR8 Older files | An inventory of the twelve files' rows that quote a source not open for reuse, then one fact-check-only pull request per file | legal-compliance |
+| QR9 Founder | "For the founder" item 5 gains A5's counsel line; A5 item 2 sent to the founder with the recommendation | chair |
+
+### Dissent and confidence
+
+- No seat dissented; one seat was asked.
+- legal-compliance's own confidence, kept with the rule: high that relying on
+  the NonCommercial grant is unsafe for a company repository; high that
+  ShareAlike does not attach to unchanged quotes; high that A1 needs no
+  exception to hold; medium on how Indian fair dealing would treat the pilot,
+  which is for counsel, because the seat could not open the current official
+  text of section 52. Which law applies is open.
+- The chair's note on that last point: the six-word phrase rests on short
+  phrases and terms carrying no protected expression, a narrower footing than
+  any exception but still a reading, not a clearance. Counsel, if engaged,
+  should be asked about it too.
+- The reading that the MIT OpenCourseWare terms on AI training do not reach
+  builders reading and citing pages is an agent reading of those terms,
+  recorded as a fact about what was read, not as a clearance.
+
+A key is an agent review. Nothing in this addendum is a person's approval or
+legal advice.
+
 ## Addendum (2026-12-07): the founder's deadline decisions
 
 The founder, in session, 2026-12-07, set a deadline: the knowledge courses
