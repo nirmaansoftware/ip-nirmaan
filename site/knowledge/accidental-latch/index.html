@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/nirmaan.css">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/knowledge/explainer.css">
-<style>@layer pages{.kscroll{overflow-x:auto}.kscroll svg{display:block;width:100%;height:auto}.kwave svg{min-width:32rem;max-width:44rem}.kcap{margin:var(--s2) 0 .25rem;font-size:var(--fs-small);font-weight:700}.kfig{margin:var(--s2) 0 0}.kcode{margin:0;width:max-content;min-width:100%;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}main code{font-family:var(--mono)}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center}}</style>
+<style>@layer pages{.kscroll{overflow-x:auto}.kscroll svg{display:block;width:100%;height:auto}.kwave svg{min-width:32rem;max-width:44rem}.kcap{margin:var(--s2) 0 .25rem;font-size:var(--fs-small);font-weight:700}.kfig{margin:var(--s2) 0 0}.kcode{margin:0;width:max-content;min-width:100%;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}main code{font-family:var(--mono);font-variant-ligatures:none}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center}}</style>
   <script>
     (function () {
       var root = document.documentElement;
@@ -282,12 +282,12 @@ endmodule</code></pre>
 <div class="wrap">
 <h2>Fix two: an else and a default everywhere</h2>
 <p>The other fix makes every path assign. Every <code>if</code> gets an <code>else</code>, and every <code>case</code> gets a <code>default</code> item, the one that runs when no other item matches, and each of them assigns every output the block drives.</p>
-<p>unit_fixed uses both. Its first line does the assigning, and its empty item, <code>default: ;</code>, says that op = 11 was thought about. An empty <code>default</code> on its own assigns nothing: in the run, a copy with the empty item and no first line held its old value just as unit_latch did.</p>
+<p>unit_fixed has a default assignment and a <code>default</code> item. Its first line does the assigning, and its empty item, <code>default: ;</code>, says that op = 11 was thought about. An empty <code>default</code> on its own assigns nothing: in the run, a copy with the empty item and no first line held its old value just as unit_latch did.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: latches on purpose, X defaults and priority</summary>
 <p>A latch you want is written with <code>always_latch</code>, which says it is intended: Verilator's LATCH warning suggests it, and Yosys, which stops on a latch in an always_comb block, accepts one in an always_latch block.</p>
 <p>Some texts make the default assignment X, the unknown value from Modules, ports and hierarchy, to tell synthesis the value does not matter. The lowRISC style guide forbids X assignments in RTL, because they can make simulation and synthesis behave differently; this course uses 0.</p>
-<p>A chain of <code>else if</code> tests its conditions in order, and the first true one wins, so synthesis builds priority logic even when the conditions can never be true together. Conditions that exclude each other let it build a simpler circuit.</p>
+<p>A chain of <code>else if</code> tests its conditions in order, and the first true one wins, so the code describes priority logic even if you meant the conditions never to be true together. Conditions written so that they exclude each other let synthesis build a simpler circuit that checks the branches side by side.</p>
 </details>
 </div>
 </section>
