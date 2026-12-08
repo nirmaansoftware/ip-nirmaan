@@ -59,10 +59,10 @@
 <script src="/knowledge/kit/v1/quiz.js" defer></script>
 <!-- /knav:kit -->
 <!-- knav:head -->
-<meta name="robots" content="noindex" />
+<link rel="prefetch" href="/knowledge/adders/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Multiplexers, decoders and encoders","item":"https://ip.nirmaan.online/knowledge/multiplexers-and-decoders/"}]},{"@type":"LearningResource","name":"Multiplexers, decoders and encoders","description":"Choosing one input, lighting one output, and naming the one that is on.","url":"https://ip.nirmaan.online/knowledge/multiplexers-and-decoders/","educationalLevel":"For students","timeRequired":"PT10M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Digital logic","item":"https://ip.nirmaan.online/knowledge/digital-logic/"},{"@type":"ListItem","position":5,"name":"Multiplexers, decoders and encoders","item":"https://ip.nirmaan.online/knowledge/multiplexers-and-decoders/"}]},{"@type":"LearningResource","name":"Multiplexers, decoders and encoders","description":"Choosing one input, lighting one output, and naming the one that is on.","url":"https://ip.nirmaan.online/knowledge/multiplexers-and-decoders/","educationalLevel":"For students","timeRequired":"PT10M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Digital logic","url":"https://ip.nirmaan.online/knowledge/digital-logic/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -140,9 +140,8 @@
 <header class="band hero">
 <div class="wrap">
 <!-- knav:crumbs -->
-<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Digital logic</li><li aria-current="page">Multiplexers, decoders and encoders</li></ol></nav>
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li><a href="/knowledge/digital-logic/">Digital logic</a></li><li aria-current="page">Multiplexers, decoders and encoders</li></ol></nav>
 <p class="eyebrow">Lesson 6 of 8 in Digital logic · About 10 minutes · For students</p>
-<p class="kdraft">Draft: this lesson belongs to Digital logic, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Multiplexers, decoders and encoders</h1>
@@ -158,7 +157,7 @@
 </div>
 <div class="kbefore" id="before">
 <!-- knav:before -->
-<p><b>Before this:</b> Bits, binary and hex, Gates and truth tables and Boolean algebra and De Morgan's laws.</p>
+<p><b>Before this:</b> <a href="/knowledge/bits-binary-and-hex/">Bits, binary and hex</a>, <a href="/knowledge/gates-and-truth-tables/">Gates and truth tables</a> and <a href="/knowledge/boolean-algebra/">Boolean algebra and De Morgan's laws</a>.</p>
 <!-- /knav:before -->
 </div>
 </div>
@@ -262,7 +261,7 @@
 <p>An <dfn id="term-encoder">encoder</dfn> does the reverse of a decoder: it has 2<sup>n</sup> inputs, expects exactly one to be on, and outputs that input's number in n bits. A 4-to-2 encoder gives 10 when I2 is on. From gates, Y1 = I2 + I3 (the inputs whose number has bit 1 set) and Y0 = I1 + I3.</p>
 <p>When two inputs are on, it goes wrong. With I1 and I2 on, Y1 = 1 from I2 and Y0 = 1 from I1: the output 11 names I3, which is off. A <dfn id="term-priority-encoder">priority encoder</dfn> adds a rule: the highest-numbered input that is on wins, so I1 and I2 give 10. Its equations are Y1 = I3 + I2 and Y0 = I3 + I2'·I1. It also has a valid output, V = I3 + I2 + I1 + I0, so that the 00 of I0 differs from no input at all.</p>
 <details class="kstates"><summary>Both encoders, every row: 16</summary>
-<div class="kscroll">
+<div class="kscroll" tabindex="0" role="group" aria-label="Encoder table">
 <table class="kd-table kd-tt-table" id="enc-table"><caption>A plain 4-to-2 encoder (P1 P0) and a priority encoder (Y1 Y0, valid V), for every row of I3 I2 I1 I0</caption><thead><tr><th scope="col" class="kd-in">I3</th><th scope="col" class="kd-in">I2</th><th scope="col" class="kd-in">I1</th><th scope="col" class="kd-in">I0</th><th scope="col" class="kd-out">P1</th><th scope="col" class="kd-out">P0</th><th scope="col" class="kd-out">Y1</th><th scope="col" class="kd-out">Y0</th><th scope="col" class="kd-out">V</th></tr></thead><tbody><tr data-row="0" data-in="0000" data-out="00000" data-say="I3 = 0, I2 = 0, I1 = 0, I0 = 0, so P1 = 0, P0 = 0, Y1 = 0, Y0 = 0, V = 0"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="0001" data-out="00001" data-say="I3 = 0, I2 = 0, I1 = 0, I0 = 1, so P1 = 0, P0 = 0, Y1 = 0, Y0 = 0, V = 1"><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr data-row="2" data-in="0010" data-out="01011" data-say="I3 = 0, I2 = 0, I1 = 1, I0 = 0, so P1 = 0, P0 = 1, Y1 = 0, Y0 = 1, V = 1"><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr data-row="3" data-in="0011" data-out="01011" data-say="I3 = 0, I2 = 0, I1 = 1, I0 = 1, so P1 = 0, P0 = 1, Y1 = 0, Y0 = 1, V = 1"><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr data-row="4" data-in="0100" data-out="10101" data-say="I3 = 0, I2 = 1, I1 = 0, I0 = 0, so P1 = 1, P0 = 0, Y1 = 1, Y0 = 0, V = 1"><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr data-row="5" data-in="0101" data-out="10101" data-say="I3 = 0, I2 = 1, I1 = 0, I0 = 1, so P1 = 1, P0 = 0, Y1 = 1, Y0 = 0, V = 1"><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr data-row="6" data-in="0110" data-out="11101" data-say="I3 = 0, I2 = 1, I1 = 1, I0 = 0, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 0, V = 1"><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr data-row="7" data-in="0111" data-out="11101" data-say="I3 = 0, I2 = 1, I1 = 1, I0 = 1, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 0, V = 1"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr data-row="8" data-in="1000" data-out="11111" data-say="I3 = 1, I2 = 0, I1 = 0, I0 = 0, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="9" data-in="1001" data-out="11111" data-say="I3 = 1, I2 = 0, I1 = 0, I0 = 1, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="10" data-in="1010" data-out="11111" data-say="I3 = 1, I2 = 0, I1 = 1, I0 = 0, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="11" data-in="1011" data-out="11111" data-say="I3 = 1, I2 = 0, I1 = 1, I0 = 1, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="12" data-in="1100" data-out="11111" data-say="I3 = 1, I2 = 1, I1 = 0, I0 = 0, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="13" data-in="1101" data-out="11111" data-say="I3 = 1, I2 = 1, I1 = 0, I0 = 1, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="14" data-in="1110" data-out="11111" data-say="I3 = 1, I2 = 1, I1 = 1, I0 = 0, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="15" data-in="1111" data-out="11111" data-say="I3 = 1, I2 = 1, I1 = 1, I0 = 1, so P1 = 1, P0 = 1, Y1 = 1, Y0 = 1, V = 1"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
 </div>
 </details>
@@ -439,9 +438,10 @@
 </div>
 <nav class="pager" aria-label="Previous and next lesson">
 <div class="wrap">
-<p class="pager__where">Lesson 6 of 8 in Digital logic</p>
+<p class="pager__where">Lesson 6 of 8 in <a href="/knowledge/digital-logic/">Digital logic</a></p>
 <div class="kpager">
-<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+<a class="kpager__link kpager__prev" href="/knowledge/k-maps/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">Simplifying with K-maps</b><span class="kpager__teaser">A truth table folded so that neighbours differ by one input.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/adders/" rel="next"><span class="kpager__dir">Next</span><b class="kpager__name">Adders: half, full and ripple carry</b><span class="kpager__teaser">Adding with gates, and why a wider adder is a slower one.</span></a>
 </div>
 </div>
 </nav>

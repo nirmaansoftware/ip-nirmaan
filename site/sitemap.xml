@@ -61,6 +61,33 @@
     <loc>https://ip.nirmaan.online/knowledge/india-chip-companies/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/digital-logic/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/bits-binary-and-hex/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/twos-complement/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/gates-and-truth-tables/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/boolean-algebra/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/k-maps/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/multiplexers-and-decoders/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/adders/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/comparators-and-alu/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/a-z/</loc>
   </url>
   <url>
@@ -68,5 +95,8 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/chips-for-everyone/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/digital-logic/</loc>
   </url>
 </urlset>
