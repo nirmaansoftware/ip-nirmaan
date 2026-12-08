@@ -438,6 +438,21 @@ and was not checked:
   were opened by the builder and again by the check pass; live links not yet checked.
 - **Facts:** every claim has a row in `docs/knowledge-factcheck/how-chips-talk.md`.
 
+Digital logic, added 2026-12-08 (`/knowledge/digital-logic/` and the notes page
+`/knowledge/notes/digital-logic/`; the `noindex` tag is removed from eight lessons and nine sitemap
+entries are added). No forms, cookies, keys or third-party loads, so items 3 to 5, 17 and 18 are
+unchanged. What was and was not checked:
+
+- **1, 2 Privacy and terms; 9 Sitemap:** the new pages have the site footer, and the nine new URLs are in
+  `sitemap.xml`, each with its own canonical URL (tests check both).
+- **6, 7 Meta and preview:** title, description, canonical and `og:` tags on both pages; they reuse
+  `og-image.png`. The eight lessons that lost `noindex` keep their own meta tags.
+- **10 Alt text:** no `<img>` added.
+- **11, 12 Size and speed:** speed not measured. No new font or image.
+- **13, 14 Contrast and mobile:** not measured: no recorded Lighthouse or 390 px run is committed.
+- **16 Links:** every local link a page loads exists (a test checks this); live links not yet checked.
+- **15, 19, 20:** unchanged by this pull request.
+
 ## Deploying
 
 Deploy on Vercel as its own project with **Root Directory** set to `site`
