@@ -1,0 +1,58 @@
+# The top column of the subtractor A + B' + 1 (4 bits) and its flags. Inputs: a3 and b3, the top bits of
+# A and B, and c3, the carry into the top column from the three columns below. nb = NOT b3; a full
+# adder adds a3, nb and c3: h = a3 XOR nb, N = h XOR c3 (the top bit of the result), g = a3 AND nb,
+# p = h AND c3, C = g OR p (the carry out). V = c3 XOR C (overflow: the carry into the top column differs
+# from the carry out; an inner net, labelled in the drawing). LT = N XOR V (signed A < B). Drawn by
+# scripts/knowledge_draw.py circuit; expect is each output for the 8 rows of a3, b3, c3 (a3 the top bit);
+# V is checked in flags-table.html. Every column is recomputed in the fact-check file (Runs).
+inputs = ["a3", "b3", "c3"]
+outputs = ["N", "C", "LT"]
+expect = { N = "10010110", C = "01001101", LT = "10001110" }
+
+[[gate]]
+id = "nb"
+type = "not"
+in = ["b3"]
+col = 0
+
+[[gate]]
+id = "h"
+type = "xor"
+in = ["a3", "nb"]
+col = 1
+
+[[gate]]
+id = "g"
+type = "and"
+in = ["a3", "nb"]
+col = 1
+
+[[gate]]
+id = "N"
+type = "xor"
+in = ["h", "c3"]
+col = 2
+
+[[gate]]
+id = "p"
+type = "and"
+in = ["h", "c3"]
+col = 2
+
+[[gate]]
+id = "C"
+type = "or"
+in = ["g", "p"]
+col = 3
+
+[[gate]]
+id = "V"
+type = "xor"
+in = ["c3", "C"]
+col = 4
+
+[[gate]]
+id = "LT"
+type = "xor"
+in = ["N", "V"]
+col = 5
