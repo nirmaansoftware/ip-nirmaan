@@ -1,0 +1,43 @@
+# The select half of a 4-to-1 multiplexer, which is also a 2-to-4 decoder: E0 = S1'S0', E1 = S1'S0,
+# E2 = S1S0', E3 = S1S0. Each E line opens the AND gate of one data input (I0 to I3); the page's
+# stop 2 adds those AND gates and the OR gate. Drawn by scripts/knowledge_draw.py circuit; expect is
+# each output for the rows S1S0 = 00, 01, 10, 11.
+inputs = ["S1", "S0"]
+outputs = ["E0", "E1", "E2", "E3"]
+expect = { E0 = "1000", E1 = "0100", E2 = "0010", E3 = "0001" }
+
+[[gate]]
+id = "nS1"
+type = "not"
+in = ["S1"]
+col = 0
+
+[[gate]]
+id = "nS0"
+type = "not"
+in = ["S0"]
+col = 0
+
+[[gate]]
+id = "E0"
+type = "and"
+in = ["nS1", "nS0"]
+col = 1
+
+[[gate]]
+id = "E1"
+type = "and"
+in = ["nS1", "S0"]
+col = 1
+
+[[gate]]
+id = "E2"
+type = "and"
+in = ["S1", "nS0"]
+col = 1
+
+[[gate]]
+id = "E3"
+type = "and"
+in = ["S1", "S0"]
+col = 1
