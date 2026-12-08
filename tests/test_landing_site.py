@@ -622,3 +622,11 @@ def test_knowledge_tabs_style_sits_in_the_pages_layer() -> None:
     motion = css.index("@layer motion {")
     assert css.index("@layer pages {") < css.index(".ktabs {") < motion
     assert ".ktabs" not in css[motion:]
+
+
+def test_vercel_deploys_main_only():
+    """Every push to a branch built a Vercel preview, and the account's daily deployment limit then refused
+    main's own deploys ("retry in 24 hours"). Previews are not a required check, so only main deploys: any
+    true rule wins in Vercel, and `**` (minimatch) also matches branch names with a slash."""
+    config = json.loads((SITE / "vercel.json").read_text(encoding="utf-8"))
+    assert config["git"]["deploymentEnabled"] == {"main": True, "**": False}
