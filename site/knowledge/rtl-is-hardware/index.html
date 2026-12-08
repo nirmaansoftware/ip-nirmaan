@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTL is hardware, not a program · IP Nirmaan Knowledge</title>
+<meta name="description" content="Every line describes a piece of circuit, and all the pieces work at once.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/rtl-is-hardware/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/rtl-is-hardware/">
+<meta property="og:title" content="RTL is hardware, not a program">
+<meta property="og:description" content="Every line describes a piece of circuit, and all the pieces work at once.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+@layer pages {
+.kscroll { overflow-x: auto; }
+.kscroll svg { display: block; width: 100%; min-width: 15rem; max-width: 30rem; height: auto; margin-inline: auto; }
+.kd-table { margin-top: 0.5rem; }
+.kd-table caption { font-size: var(--fs-small); }
+.kd-table :is(th, td) { text-align: center; white-space: nowrap; padding-inline: 0.4rem; }
+.kcode { margin: var(--s1) 0 var(--s2); padding: var(--s1) 0.75rem; overflow-x: auto; background: var(--paper-2); border: 1px solid var(--line-2); font: 0.875rem/1.45 var(--mono); max-width: 40rem; }
+.kcode, main code { font-variant-ligatures: none; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"RTL is hardware, not a program","item":"https://ip.nirmaan.online/knowledge/rtl-is-hardware/"}]},{"@type":"LearningResource","name":"RTL is hardware, not a program","description":"Every line describes a piece of circuit, and all the pieces work at once.","url":"https://ip.nirmaan.online/knowledge/rtl-is-hardware/","educationalLevel":"For students","timeRequired":"PT11M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Writing hardware in Verilog and SystemVerilog</li><li aria-current="page">RTL is hardware, not a program</li></ol></nav>
+<p class="eyebrow">Lesson 1 of 10 in Writing hardware in Verilog and SystemVerilog · About 11 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Writing hardware in Verilog and SystemVerilog, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>RTL is hardware, not a program</h1>
+<p class="lead" id="in-one-line">Code that describes hardware is a drawing of a circuit in words: each line becomes a part, all the parts work at the same time, and so the order of the lines does not change what is built.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>trace two <code>assign</code> lines and one <code>always_ff</code> line to the XOR gate, multiplexer and flip-flop they describe;</li>
+<li>predict that putting the <code>assign</code> lines in another order changes neither the circuit nor its outputs;</li>
+<li>explain the difference between running a model of the description on a computer (simulation) and turning it into a list of parts and wires (synthesis).</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> <a href="/knowledge/multiplexers-and-decoders/">Multiplexers, decoders and encoders</a> and <a href="/knowledge/registers-and-counters/">Registers, counters and shift registers</a>.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (11)</summary><ol><li><a href="#picture">Three lines, three parts</a></li><li><a href="#stop-1">A circuit, not a list of steps</a></li><li><a href="#stop-2">Register-transfer level</a></li><li><a href="#stop-3">One assign, one piece of logic</a></li><li><a href="#stop-4">Order does not matter: everything works at once</a></li><li><a href="#stop-5">One description, two uses</a></li><li><a href="#example">Worked example: a falls, q waits for the edge</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Three lines, three parts</h2>
+<p>The file below is written in SystemVerilog. It describes one module, a named piece of circuit: its inputs and outputs are listed at the top, each one bit wide (<code>logic</code> with no width), and <code>logic s;</code> names one inner wire. The first line, <code>`timescale 1ns/1ns</code>, only tells a simulator to count time in nanoseconds; it builds nothing. The three lines after <code>logic s;</code> describe the three parts drawn under the file.</p>
+<p><code>rtl_parts.sv</code></p>
+<pre class="kcode" tabindex="0" role="group" aria-label="rtl_parts.sv; scrolls sideways on a narrow screen">`timescale 1ns/1ns
+module rtl_parts (
+    input  logic clk,
+    input  logic a,
+    input  logic b,
+    input  logic c,
+    input  logic sel,
+    output logic y,
+    output logic q
+);
+    logic s;
+    assign s = a ^ b;
+    assign y = sel ? s : c;
+    always_ff @(posedge clk) q &lt;= y;
+endmodule
+</pre>
+<div class="panel kpic" id="parts-steps" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="The circuit; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-circuit" id="parts" viewBox="0 0 374 204" role="img" aria-label="The parts the three lines describe. a and b feed an XOR gate whose output is s. s goes to input 1 of a 2-to-1 multiplexer and c to its input 0; sel chooses, and the multiplexer drives y. y goes to the D input of a flip-flop clocked by clk, whose output is q. Shown with a = 1, b = 1, c = 0, sel = 1 and clk = 1: s = 0, y = 0 and q = 0."><g class="kd-g" data-gate="s"><path class="kd-gate-body" d="M83 58Q93 94 83 130Q113 130 133 94Q113 58 83 58Z"/><path class="kd-gate-back" d="M77 58Q87 94 77 130"/></g><g class="kd-g" data-gate="y"><path class="kd-gate-body" d="M189 46L229 58V130L189 142Z"/><text class="kd-pin" x="194" y="75" text-anchor="start">0</text><text class="kd-pin" x="194" y="99" text-anchor="start">1</text><text class="kd-pin" x="194" y="123" text-anchor="start">sel</text></g><g class="kd-g" data-gate="q"><path class="kd-gate-body" d="M271 58H311V130H271Z"/><path class="kd-clock" d="M271 99L280 106L271 113"/><text class="kd-pin" x="276" y="87" text-anchor="start">D</text><text class="kd-pin" x="306" y="87" text-anchor="end">Q</text></g><path class="kd-wire is-on" data-kit-wire="a" d="M41 82H81.4"/><path class="kd-wire is-on" data-kit-wire="b" d="M41 106H81.4"/><path class="kd-wire" data-kit-wire="c" d="M41 26H163M163 70H189M163 26V70"/><path class="kd-wire is-on" data-kit-wire="sel" d="M175 118H189M41 162H175M175 118V162"/><path class="kd-wire is-on" data-kit-wire="clk" d="M257 106H271M41 176H257M257 106V176"/><path class="kd-wire" data-kit-wire="s" d="M133 94H189"/><path class="kd-wire" data-kit-wire="y" d="M245 82H271M229 94H245M245 190H351M245 82V190"/><circle class="kd-dot" data-kit-wire="y" cx="245" cy="94" r="3"/><path class="kd-wire" data-kit-wire="q" d="M311 82H351"/><text class="kd-name" x="35" y="87" text-anchor="end">a</text><text class="kd-name" x="35" y="111" text-anchor="end">b</text><text class="kd-name" x="35" y="31" text-anchor="end">c</text><text class="kd-name" x="35" y="167" text-anchor="end">sel</text><text class="kd-name" x="35" y="181" text-anchor="end">clk</text><text class="kd-net" x="137" y="88" text-anchor="start">s</text><text class="kd-name" x="357" y="195" text-anchor="start">y</text><text class="kd-name" x="357" y="87" text-anchor="start">q</text><text class="kd-v" x="51" y="76" text-anchor="middle" data-kit-net="a">1</text><text class="kd-v" x="51" y="100" text-anchor="middle" data-kit-net="b">1</text><text class="kd-v" x="51" y="20" text-anchor="middle" data-kit-net="c">0</text><text class="kd-v" x="51" y="156" text-anchor="middle" data-kit-net="sel">1</text><text class="kd-v" x="51" y="170" text-anchor="middle" data-kit-net="clk">1</text><text class="kd-v" x="150" y="88" text-anchor="start" data-kit-net="s">0</text><text class="kd-v" x="339" y="184" text-anchor="middle" data-kit-net="y">0</text><text class="kd-v" x="339" y="76" text-anchor="middle" data-kit-net="q">0</text></svg>
+</div>
+<ol data-kit-steps data-kit-answer>
+<li><code>assign s = a ^ b;</code> is an XOR gate: a and b go in, s comes out, and s is 1 whenever a and b differ.</li>
+<li><code>assign y = sel ? s : c;</code> is a 2-to-1 multiplexer: when sel is 1 it passes s to y, and when sel is 0 it passes c.</li>
+<li><code>always_ff @(posedge clk) q &lt;= y;</code> is a D flip-flop: at each rising edge of clk, q copies y, and it holds that value until the next rising edge.</li>
+<li>Swap the first two lines and the circuit does not change. Each line still names the wires going into its part and the wire it drives, so the same three parts are joined by the same wires. In the recorded run both orders gave the same s, y and q at every check.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Match each line with its part">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">XOR</button>
+<button type="button" data-kit-at="1">Multiplexer</button>
+<button type="button" data-kit-at="2">Flip-flop</button>
+<button type="button" data-kit-at="3">Lines swapped</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Predict: if the first two lines swap places, does the circuit change? Then press Next.</p>
+</div>
+</div>
+<p class="cap">The drawing shows the values at 15 ns in the worked example: a = 1, b = 1, c = 0, sel = 1 and clk = 1, so s = 0, y = 0 and q = 0. The multiplexer's inputs are marked 0 and 1 for the value of sel that picks them; the triangle marks the flip-flop's clock input. Simplified model: the circuit drawn is what the lines describe, before synthesis (stop 5) optimises it; no delays.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>A circuit, not a list of steps</h2>
+<p>A program in a language such as C is a list of steps: the computer does the first line, then the next. A <dfn id="term-hardware-description-language">hardware description language</dfn> (HDL) describes a circuit instead: which parts it has and which wires join them. Verilog is one; SystemVerilog, which this course writes, is a newer language that adds to Verilog.</p>
+<p>A file in an HDL is closer to a drawing in words than to a recipe. The circuit it describes has no first line: every part is there, and working, all the time.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Register-transfer level</h2>
+<p>This course writes at the <dfn id="term-register-transfer-level">register-transfer level (RTL)</dfn>: a design is described as <a href="/knowledge/registers-and-counters/">registers</a>, rows of flip-flops on one clock, and the logic between them that works out what each register takes next. At every rising edge of the clock, each register takes in the value the logic in front of it has worked out.</p>
+<p>In the file, <code>always_ff @(posedge clk) q &lt;= y;</code> describes a flip-flop, a one-bit register. <code>always_ff</code> marks lines that describe flip-flops, and <code>@(posedge clk)</code> says they act at each <a href="/knowledge/flip-flops/">rising edge</a> of clk. <code>q &lt;= y</code> says that q takes y's value at that edge; a later lesson, Sequential logic: blocking and nonblocking, explains why it is written with <code>&lt;=</code>. The two <code>assign</code> lines are the logic in front of the flip-flop.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>One assign, one piece of logic</h2>
+<p>A line that starts with <code>assign</code> is a <dfn id="term-continuous-assignment">continuous assignment</dfn>: the wire on its left always carries the value of the expression on its right. It is not a step done once. Whenever a or b changes, s changes with it, as the output of an <a href="/knowledge/gates-and-truth-tables/">XOR gate</a> does.</p>
+<p>In these expressions <code>^</code> is XOR, <code>&amp;</code> AND, <code>|</code> OR and <code>~</code> NOT. <code>sel ? s : c</code> reads: if sel is 1, s; if not, c. That is what a 2-to-1 <a href="/knowledge/multiplexers-and-decoders/">multiplexer</a> does. So each <code>assign</code> line builds the logic its right-hand side names and connects that logic's output to the wire on its left.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Order does not matter: everything works at once</h2>
+<p>In a program, a line that reads a value must come after the line that sets it. Here <code>assign y = sel ? s : c;</code> may come before <code>assign s = a ^ b;</code> and nothing changes. Each line names its part's inputs and its output, and the wires join the parts by name, whatever order the lines are in. All three parts work at the same time, all the time, as the gates on a circuit board do.</p>
+<p>The recorded run checked this. Three files hold the same three lines in three orders: as written, with the first two swapped, and with all three reversed. One simulation fed all three the same inputs, and at every check the three gave the same s, y and q.</p>
+<p>This holds for separate <code>assign</code> lines and separate blocks. Inside one block that holds several lines, order can matter; later lessons in this course take that up.</p>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>One description, two uses</h2>
+<p>The first use is <dfn id="term-simulation">simulation</dfn>: a computer runs a model of the description. A simulator works out the value on every wire as the inputs change over time, so a design can be checked before any hardware exists. Icarus Verilog, a simulator, worked out every value of s, y and q on this page.</p>
+<p>The second is <dfn id="term-synthesis">synthesis</dfn>: turning the description into a circuit. A synthesis tool reads the file and writes a <dfn id="term-netlist">netlist</dfn>: a list of parts, such as gates and flip-flops, and of the wires that join them. Later steps turn the netlist into a chip. Yosys, a synthesis tool, built the same three parts from each of the three orders: one XOR gate, one multiplexer and one flip-flop.</p>
+<p>Verilog was first made for simulating hardware, so it can also describe things no circuit can do. A designer writes only what synthesis can turn into hardware, and uses simulation to see what that hardware will do.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: synthesis keeps behaviour, not the drawing</summary>
+<p>A synthesis tool optimises the logic and maps it onto the cells its target offers, such as the gates of a chip library. Its netlist only has to behave the same as the RTL, so in a large design it need not match the RTL line for line: logic can be merged, shared or rebuilt. This example is too small to simplify: Yosys's generic cells for each order were one <code>$_XOR_</code>, one <code>$_MUX_</code> and one <code>$_DFF_P_</code>, a flip-flop that acts on the rising edge. Simulating the RTL has no delays; timing is checked on the netlist later.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: a falls, q waits for the edge</h2>
+<p>In the run, clk starts at 0 and rises at 10 and 30 ns; the run stops at 35 ns. The inputs start at a = 1, b = 1, c = 0, sel = 1.</p>
+<p>a and b are the same, so s = 0. sel is 1, so the multiplexer passes s: y = 0. At 10 ns clk rises and q takes y, so at 15 ns q = 0.</p>
+<p>At 22 ns, while clk is 0, a falls to 0. Now a and b differ, so s = 1, and y = s = 1 at once. q does not move: at 25 ns it is still 0, because no rising edge has come.</p>
+<p>At 30 ns clk rises; q takes y, so at 35 ns q = 1. The other two orders printed the same s, y and q at all three times.</p>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-row-table" id="parts-table"><caption>The recorded run at 15, 25 and 35 ns</caption><thead><tr><th scope="col" class="kd-in">a</th><th scope="col" class="kd-in">b</th><th scope="col" class="kd-in">c</th><th scope="col" class="kd-in">sel</th><th scope="col" class="kd-in">clk</th><th scope="col" class="kd-out">y</th><th scope="col" class="kd-out">q</th></tr></thead><tbody><tr data-row="0" data-in="11011" data-out="00" data-nets="a=1 b=1 c=0 sel=1 clk=1 s=0 y=0 q=0" data-say="a = 1, b = 1, c = 0, sel = 1, clk = 1, so y = 0, q = 0"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="01010" data-out="10" data-nets="a=0 b=1 c=0 sel=1 clk=0 s=1 y=1 q=0" data-say="a = 0, b = 1, c = 0, sel = 1, clk = 0, so y = 1, q = 0"><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr data-row="2" data-in="01011" data-out="11" data-nets="a=0 b=1 c=0 sel=1 clk=1 s=1 y=1 q=1" data-say="a = 0, b = 1, c = 0, sel = 1, clk = 1, so y = 1, q = 1"><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+</div>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Step through the three orders the run tested. For each, say which parts are built and what q is at 35 ns before you read on.</p>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Order {k} of {n}.">
+<ol data-kit-steps>
+<li>Order 1, as in the file: <code>assign s = a ^ b;</code>, then <code>assign y = sel ? s : c;</code>, then the <code>always_ff</code> line. An XOR gate, a multiplexer and a flip-flop; at 15, 25 and 35 ns, y is 0, 1, 1 and q is 0, 0, 1.</li>
+<li>Order 2, the first two swapped: <code>assign y = sel ? s : c;</code> comes before <code>assign s = a ^ b;</code>. The same parts and wires; y is 0, 1, 1 and q is 0, 0, 1.</li>
+<li>Order 3, all reversed: the <code>always_ff</code> line first, then <code>assign y = sel ? s : c;</code>, then <code>assign s = a ^ b;</code>. Still the same: y is 0, 1, 1 and q is 0, 0, 1, and Yosys built one XOR gate, one multiplexer and one flip-flop.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Pick an order of the lines">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">Order 1</button>
+<button type="button" data-kit-at="1">Order 2</button>
+<button type="button" data-kit-at="2">Order 3</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Pick an order, or press Next.</p>
+</div>
+</div>
+<div class="quiz kone">
+<details><summary>What to look for</summary><p>Nothing changes. No line waits for another: each describes a part that is always there, and the names of the wires, not the order of the lines, say how the parts connect.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>What does <code>assign z = a &amp; b;</code> build?</legend>
+<label><input type="radio" name="q1" value="a"> One AND gate, whose output z follows a and b at all times</label>
+<label><input type="radio" name="q1" value="b"> A step that sets z once, when the line is reached</label>
+<label><input type="radio" name="q1" value="c"> A flip-flop that stores a AND b at each clock edge</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: a continuous assignment is a piece of logic. <code>&amp;</code> is AND, so this is one AND gate, and z changes whenever a or b does.</li>
+<li data-kit-for="b">Not quite: an <code>assign</code> line is not a step. It describes a gate that is always there, so z follows a and b at all times.</li>
+<li data-kit-for="c">Not quite: nothing here names a clock. Only lines like <code>always_ff @(posedge clk)</code> describe flip-flops; this is one AND gate.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend><code>assign y = x | c;</code> comes before <code>assign x = a &amp; b;</code>. Is x used too early?</legend>
+<label><input type="radio" name="q2" value="a"> Yes: x has no value yet when the first line runs</label>
+<label><input type="radio" name="q2" value="b"> No: both lines are parts working at once, so y = (a &amp; b) | c</label>
+<label><input type="radio" name="q2" value="c"> Yes, so the lines must be swapped before the circuit works</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is how a program reads. Here no line runs first; the AND gate drives x all the time, and the OR gate reads it.</li>
+<li data-kit-for="b" data-kit-right>Yes: an AND gate drives x and an OR gate reads x and c. The wire named x joins them whatever the order of the lines, as the three orders in the run showed.</li>
+<li data-kit-for="c">Not quite: swapping the lines builds the same two gates joined by the same wire, so nothing needs fixing.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>In <code>always_ff @(posedge clk) q &lt;= d;</code>, when does q change?</legend>
+<label><input type="radio" name="q3" value="a"> Whenever d changes</label>
+<label><input type="radio" name="q3" value="b"> Only at a rising edge of clk: it is a D flip-flop</label>
+<label><input type="radio" name="q3" value="c"> For as long as clk is 1</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that would be <code>assign q = d;</code>, a wire. In the worked example y rose at 22 ns, but q waited for the edge at 30 ns.</li>
+<li data-kit-for="b" data-kit-right>Yes: <code>@(posedge clk)</code> means at each rising edge of clk, so q copies d there and holds it until the next rising edge.</li>
+<li data-kit-for="c">Not quite: following d while clk is 1 is what a latch does. A flip-flop acts only at the edge.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Which step turns RTL into a netlist?</legend>
+<label><input type="radio" name="q4" value="a"> Simulation</label>
+<label><input type="radio" name="q4" value="b"> Synthesis</label>
+<label><input type="radio" name="q4" value="c"> Putting the lines in the right order</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: simulation runs a model of the description to show what it does; it does not make a list of parts.</li>
+<li data-kit-for="b" data-kit-right>Yes: synthesis reads the RTL and writes a netlist, the parts and the wires that join them.</li>
+<li data-kit-for="c">Not quite: the order of <code>assign</code> lines changes nothing; Yosys built the same parts from all three orders.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A 3-bit counter holds 101 and sees four rising edges. What does it hold then?</legend>
+<label><input type="radio" name="q5" value="a"> 001</label>
+<label><input type="radio" name="q5" value="b"> 1001</label>
+<label><input type="radio" name="q5" value="c"> 111</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: 110, 111, then 000, since the register keeps only three bits, then 001 (<a href="/knowledge/registers-and-counters/">Registers, counters and shift registers</a>).</li>
+<li data-kit-for="b">Not quite: 5 + 4 = 9 is 1001, but that needs four bits. Three flip-flops keep the low three bits, so the count wraps past 111 to 000.</li>
+<li data-kit-for="c">Not quite: 111 comes after two edges. Two more give 000 and 001.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>Each line of RTL describes a part: an <code>assign</code> line a piece of logic, an <code>always_ff @(posedge clk)</code> line flip-flops that copy at each rising edge.</li>
+<li>All the parts work at once, so the order of <code>assign</code> lines changes neither the circuit nor its outputs.</li>
+<li>One description, two uses: simulation runs a model of it to check what it does; synthesis turns it into a netlist of parts and wires.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-hardware-description-language">hardware description language</a></li>
+<li><a href="#term-register-transfer-level">register-transfer level (RTL)</a></li>
+<li><a href="#term-continuous-assignment">continuous assignment</a></li>
+<li><a href="#term-simulation">simulation</a></li>
+<li><a href="#term-synthesis">synthesis</a></li>
+<li><a href="#term-netlist">netlist</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(8)</span></summary>
+<ol>
+<li><a href="https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/c980dc163d6d7e9739a76e002c6ce861_l3_combi_veri.pdf">6.111 Introductory Digital Systems Laboratory, L3: Introduction to Verilog (Combinational Logic)</a>, MIT OpenCourseWare, Spring 2006. Read on 9 December 2026.</li>
+<li><a href="https://www.csl.cornell.edu/courses/ece5745/handouts/ece4750-tut3-verilog.pdf">ECE 4750 Tutorial 3: Verilog Hardware Description Language</a>, Cornell University, revision 2022-09-05. Read on 9 December 2026.</li>
+<li><a href="https://www.csl.cornell.edu/courses/ece5745/handouts/ece5745-verilog-rules.pdf">ECE 5745 Verilog Usage Rules</a>, Cornell University, revision 2021-03-04. Read on 9 December 2026.</li>
+<li><a href="https://yosyshq.readthedocs.io/projects/yosys/en/latest/appendix/primer.html">Yosys documentation: A primer on digital circuit synthesis</a>, YosysHQ, 2026. Read on 9 December 2026.</li>
+<li><a href="https://steveicarus.github.io/iverilog/usage/getting_started.html">Icarus Verilog documentation: Getting Started With Icarus Verilog</a>, Icarus Verilog project, undated. Read on 9 December 2026.</li>
+<li><a href="https://yosyshq.readthedocs.io/projects/yosys/en/latest/cell/gate_comb_simple.html">Yosys documentation: Combinatorial cells (simple)</a>, YosysHQ, 2026. Read on 9 December 2026.</li>
+<li><a href="https://yosyshq.readthedocs.io/projects/yosys/en/latest/cell/gate_reg_ff.html">Yosys documentation: Flip-flop cells</a>, YosysHQ, 2026. Read on 9 December 2026.</li>
+<li><a href="https://eclipse.umbc.edu/robucci/cmpeRSD/Lectures/Lecture02__Events_Timing_and_Testbenches/L02__Events_Timing_and_Testbenches.html">L02: Verilog Events, Timing, and Testbenches</a>, Ryan Robucci, UMBC, 10 September 2024. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 1 of 10 in Writing hardware in Verilog and SystemVerilog</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
