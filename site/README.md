@@ -438,6 +438,54 @@ and was not checked:
   were opened by the builder and again by the check pass; live links not yet checked.
 - **Facts:** every claim has a row in `docs/knowledge-factcheck/how-chips-talk.md`.
 
+Digital logic, published 2026-12-08 (the course page `/knowledge/digital-logic/`, its notes
+`/knowledge/notes/digital-logic/` and lessons dl-01 to dl-08, set live in
+`scripts/knowledge_catalog/digital-logic.toml`). No forms, cookies, keys or third-party loads, and no new
+favicon, 404 page or analytics, so items 3 to 5, 8, 15 and 17 to 19 are unchanged. What was and was not
+checked:
+
+- **1, 2 Privacy and terms; 9 Sitemap:** all ten pages have the site footer and are in `sitemap.xml`,
+  each with its own canonical URL, and none keeps `noindex` (tests check the footer and the sitemap).
+- **6, 7 Meta and preview:** every page has its own title, description, canonical and `og:` tags; they
+  reuse `og-image.png`.
+- **10 Alt text:** no `<img>`; every drawing is an inline `svg` with `role="img"`, drawn in the HTML (a test
+  checks this), and the accessibility run found none of the 29 without a label.
+- **11, 12 Size and speed:** speed not measured. Each lesson's own HTML plus script is under the 45,000
+  byte budget, measured as it will be once live (a test keeps it). No new font or image.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations
+  (contrast it could not determine over gradients is listed as not measured); a 360 px run found no
+  sideways page scroll, console errors or off-site requests. Both are recorded in
+  `docs/knowledge-courses/digital-logic.md`. Tap target sizes not measured.
+- **16 Links:** a script run for this change over the ten pages found all 701 internal links and
+  fragments resolve to a file and an id in `site/` (no committed test); external links not checked.
+- **20 Single clear CTA:** not separately checked; the lesson pages follow the lesson template.
+- **Facts:** every claim has a row in `docs/knowledge-factcheck/<slug>.md` for each lesson, with its check
+  pass, domain pass decision and browser check recorded there.
+
+Clocks, flip-flops and timing, published 2026-12-08 (the course page
+`/knowledge/clocks-flip-flops-and-timing/`, its notes `/knowledge/notes/clocks-flip-flops-and-timing/`
+and lessons cft-01 to cft-09, set live in `scripts/knowledge_catalog/clocks-flip-flops-and-timing.toml`).
+No forms, cookies, keys or third-party loads, and no new favicon, 404 page or analytics, so items 3 to 5,
+8, 15 and 17 to 19 are unchanged. What was and was not checked:
+
+- **1, 2 Privacy and terms; 9 Sitemap:** all eleven pages have the site footer and are in `sitemap.xml`,
+  each with its own canonical URL, and none keeps `noindex` (tests check the footer and the sitemap).
+- **6, 7 Meta and preview:** every page has its own title, description, canonical and `og:` tags; they
+  reuse `og-image.png`.
+- **10 Alt text:** no `<img>`; every drawing is an inline `svg` with `role="img"`, drawn in the HTML (a test
+  checks this), and the accessibility run found none of the 20 without a label.
+- **11, 12 Size and speed:** speed not measured. Each lesson's own HTML plus script is under the 45,000
+  byte budget (a test keeps it; the largest, cft-05, is 44,966). No new font or image.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations
+  after the cft-04 scroll box fix (contrast it could not determine over gradients is listed as not
+  measured); a 360 px run found no sideways page scroll, console errors or off-site requests. Both are
+  recorded in `docs/knowledge-courses/clocks-flip-flops-and-timing.md`. Tap target sizes not measured.
+- **16 Links:** a script run for this change over the eleven pages found all 778 internal links and
+  fragments resolve to a file and an id in `site/` (no committed test); external links not checked.
+- **20 Single clear CTA:** not separately checked; the lesson pages follow the lesson template.
+- **Facts:** every claim has a row in `docs/knowledge-factcheck/<slug>.md` for each lesson, with its check
+  pass, domain pass decision and browser check recorded there.
+
 ## Deploying
 
 Deploy on Vercel as its own project with **Root Directory** set to `site`
