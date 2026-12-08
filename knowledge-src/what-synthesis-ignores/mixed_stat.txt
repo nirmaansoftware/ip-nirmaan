@@ -1,0 +1,19 @@
+
+3. Printing statistics.
+
+=== mixed ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        6 wires
+        6 wire bits
+        6 public wires
+        6 public wire bits
+        6 ports
+        6 port bits
+        4 cells
+        1   $_AND_
+        1   $_DFF_P_
+        1   $_XOR_
+        1   $print
+
