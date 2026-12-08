@@ -596,8 +596,8 @@ def test_committed_example_matches_its_record_without_tools():
     recipe = kr.load_recipe(EXAMPLE)
     record = json.loads((EXAMPLE / "run-record.json").read_text(encoding="utf-8"))
     assert kr.check_files(EXAMPLE, recipe, record) == []
-    assert [s["exit_code"] for s in record["steps"]] == [0, 0, 0]
-    assert "PASS: all 4 rows match a + b" in record["steps"][-1]["output"]
+    assert [s["exit_code"] for s in record["steps"]] == [0] * 6
+    assert "PASS: all 4 rows match a + b" in record["steps"][2]["output"]
     assert set(record["tools"]) == {"iverilog", "vvp", "verilator"}
 
 
@@ -605,12 +605,13 @@ def test_committed_example_matches_its_record_without_tools():
 def test_example_runs_on_the_real_tools(tmp_path, monkeypatch):
     folder = tmp_path / "example"
     folder.mkdir()
-    for name in ("half_adder.v", "half_adder_tb.v", "run.toml"):
+    for name in ("half_adder.v", "half_adder_tb.v", "delta_ff.v", "delta_tb.v", "run.toml"):
         shutil.copyfile(EXAMPLE / name, folder / name)
     monkeypatch.setattr(kr, "suite_bin", lambda explicit: None)
     assert kr.main([str(folder)]) == 0
     record = json.loads((folder / "run-record.json").read_text(encoding="utf-8"))
-    assert [s["exit_code"] for s in record["steps"]] == [0, 0, 0]
-    assert "PASS: all 4 rows match a + b" in record["steps"][-1]["output"]
+    assert [s["exit_code"] for s in record["steps"]] == [0] * 6
+    assert "PASS: all 4 rows match a + b" in record["steps"][2]["output"]
+    assert "10 ns end of step: q=1 y=0" in record["steps"][-1]["output"]
     assert not any(str(tmp_path) in line for s in record["steps"] for line in s["output"])
     assert kr.main(["--verify", str(folder)]) == 0

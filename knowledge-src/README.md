@@ -16,7 +16,9 @@ A folder holds:
   pictures drawn from them by `scripts/knowledge_draw.py`.
 
 `_example/` is a worked example: a half adder with a self-checking testbench,
-and a state machine drawn from data (`detector.toml`).
+a flip-flop and a gate whose 10 ns time step is drawn as an event queue
+(`delta_ff.v`, `delta_tb.v`, `delta_steps.toml`), and a state machine drawn
+from data (`detector.toml`).
 The leading underscore keeps it out of the lesson namespace.
 
 ## run.toml
@@ -75,10 +77,9 @@ picture differs from what the script draws now. Neither writes anything.
 A record made on one machine verifies only where the same tool versions are
 installed. Record a lesson's run with the versions CI uses, and copy the
 record's tools and the output hash into the lesson's fact-check file. The
-`_example` record is the exception for now: it was made with local tools
-(Icarus Verilog 13.0, Verilator 5.052), CI checks it by its hashes only, and a
-later pull request re-records it with CI's versions and adds a `--verify` step
-to CI.
+`_example` record was made with the OSS CAD Suite (`--suite ~/oss-cad-suite`:
+Icarus Verilog 14.0 devel, Verilator 5.053 devel); CI checks it by its hashes
+only, and a later pull request adds a `--verify` step to CI.
 
 ## Drawing without a run
 
@@ -288,6 +289,59 @@ transition) and the state after the clock edge. The kit's `data-kit="fsm"`
 player (`site/README.md`, "Knowledge kit") steps through those rows; a page
 using it links `fsm.css` after `kit.css` and `fsm.js` after `core.js`.
 
+## The event queue of one time step
+
+`event-queue` draws the events of one time step in the order a simulator runs
+them, region by region (tb-01's picture), and checks every value it shows
+against the text a recorded run printed:
+
+```
+python3 scripts/knowledge_draw.py event-queue --steps delta_steps.toml --log delta.log \
+    --id eq --label "One time step at 10 ns ..." [--format svg|html]
+```
+
+The log is a kept output of the run: `vvp -n -l delta.log delta.vvp` writes
+everything the bench prints (its `$display` and `$strobe` lines) to a file as
+well as to the record, so it is hashed in `run-record.json` and never typed.
+Each printed line starts with its time stamp (`$display("%0t ns ...", $time)`
+under `timescale 1ns/1ns`). The steps file lists the events, in the order shown
+(`_example/delta_steps.toml`):
+
+```toml
+[[event]]                        # 1 to 12 events
+region = "active"                # active, nba or end
+pass = 1                         # the delta cycle, from 1
+text = "clk rises: the block runs and prints q=0"   # 1 to 60 characters
+log = "10 ns block runs: q=0"    # optional: a line the bench printed
+```
+
+The command draws nothing, says why and exits 2 unless:
+
+- every `log` line is a whole line of the log, all with one time stamp (the
+  time drawn), and in the log's order among its lines at that stamp; at least
+  one event has a `log`, since the time is read from the log;
+- every value in `text` is written `NAME=VALUE`, and is the value the log
+  prints next for NAME: on the event's own log line, or else on the lines
+  after the last one named before it (so "q updates to q=1" after the block
+  printed q=0 is checked against the next line that prints q). No other number
+  may appear in the words;
+- the first event is pass 1; a pass never decreases and goes up by one at a
+  time; within a pass `active` comes before `nba`; `end` is the last event, once.
+
+The SVG (at most 480 units wide, so it fits a phone) puts the regions side by
+side as boxes, one row per event, the pass on the left, and the log's lines at
+that time stamp under them; an event with a `log` marks its line with its
+number. An `active` event after an `nba` one, in the next pass, is drawn with
+an arrow back to the active box (`kd-eq-return`). Each event is a stored
+state, `g.kd-eq-state` with `data-state`, `data-region`, `data-pass`,
+`data-text` and `data-kit-at`, so the kit's stepper shows state k on Next;
+state 0, the time stamp, is the empty step, so a stepper over it has events +
+1 items. `--format html` writes a table: step, time, pass, region, event and
+log line, its rows `tr[data-state]` with the same data. The regions are one
+table, `EQ_REGIONS` in `scripts/knowledge_draw.py` (title, order within a pass,
+and whether it ends the step): a new region, such as the inactive region of
+`#0`, is one new entry there.
+
 ## Circuits of gates
 
 `circuit` draws a small circuit from a TOML netlist, and with `--format html`
@@ -419,7 +473,7 @@ site's custom properties (in a player, lines and text in the text colour,
 shapes unfilled; `kd-wave` in `site/knowledge/kit/v1/wave.css`, `kd-fsm` in
 `fsm.css`).
 Classes: `kd` on every drawing, then `kd-tt`, `kd-kmap`, `kd-gate`, `kd-circuit`,
-`kd-bits`, `kd-wheel`, `kd-wave` or `kd-fsm`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
+`kd-bits`, `kd-wheel`, `kd-wave`, `kd-fsm` or `kd-event-queue`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
 `kd-tt-bg`, `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; K-maps `kd-km-head`,
 `kd-km-rows`, `kd-km-cols`, `kd-km-code` (a Gray code), `kd-km-cell` (with
 `data-row`, `data-in`, `data-value`), `kd-km-box`, `kd-km-m` (the row, `m3`),
@@ -445,7 +499,11 @@ moves it), and with an overlay `kd-win`, `kd-dim`, `kd-mark`, `kd-ann`, `kd-note
 `kd-sname`, `kd-sout`, `kd-arc` (with `data-t`, `data-from`, `data-to`),
 `kd-edge`, `kd-head`, `kd-cond`, `kd-init`, and table rows `tr[data-step]`
 (with `data-clock`, `data-state`, `data-in`, `data-out`, `data-t`,
-`data-next`); tables `kd-table`, with `tr[data-cycle]` rows.
+`data-next`); event queues `kd-eq-box` (a region, with `data-region`),
+`kd-eq-region`, `kd-eq-time`, `kd-eq-pass`, `kd-eq-rule`, `kd-eq-state`,
+`kd-eq-event`, `kd-eq-text`, `kd-eq-flow` (plus `kd-eq-return`), `kd-head`,
+`kd-eq-logtitle`, `kd-eq-line`, `kd-eq-mark`, `kd-eq-num`, and `kd-eq-table`;
+tables `kd-table`, with `tr[data-cycle]` rows.
 
 A waveform becomes a cursor with the kit's `data-kit="wave"` (`site/README.md`,
 "Knowledge kit"): put the drawn SVG and its `--format html` table inside one
