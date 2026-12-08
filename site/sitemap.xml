@@ -76,13 +76,13 @@
     <loc>https://ip.nirmaan.online/knowledge/clock-signal/</loc>
   </url>
   <url>
-    <loc>https://ip.nirmaan.online/knowledge/delay-and-glitches/</loc>
-  </url>
-  <url>
     <loc>https://ip.nirmaan.online/knowledge/critical-path/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/registers-and-counters/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/moore-and-mealy/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/a-z/</loc>
