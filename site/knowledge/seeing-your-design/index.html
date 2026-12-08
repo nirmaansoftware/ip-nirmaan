@@ -186,7 +186,7 @@
 <li>45 and 55 ns: en is 0, so count holds 3.</li>
 <li>65 and 75 ns: en is 1 again: 4, then 5.</li>
 </ul>
-<p class="cap">Drawn from a recorded run of the testbench below in a Verilog simulator (Icarus Verilog). Each column is one change, not to scale: the time under it says when, and the last column ends after the run stops at 80 ns. Simplified model: zero delay; outputs change exactly at the clock edge.</p>
+<p class="cap">Drawn from a recorded run of the testbench below in a Verilog simulator (Icarus Verilog). Each column starts at one change, not to scale, with its time under it. The run stops at 80 ns, so the last column, out to the 85 ns mark, only shows the final values. Simplified model: zero delay; outputs change exactly at the clock edge.</p>
 </div>
 </section>
 
@@ -296,7 +296,7 @@ endmodule</code></pre>
 <section class="band" id="stop-4">
 <div class="wrap">
 <h2>Recording: $dumpfile, $dumpvars and the VCD</h2>
-<p>The simulator writes a <dfn id="term-value-change-dump-vcd">value change dump (VCD)</dfn>: a text file that names each recorded signal and its scope, then lists, in time order, each time something changed and the new values. Only changes are stored. <code>$dumpvars(0, counter_tb)</code> records every level under counter_tb (the 0 means all levels), so count appears twice, once in the bench and once inside dut. The start of this run's file:</p>
+<p>The simulator writes a <dfn id="term-value-change-dump-vcd">value change dump (VCD)</dfn>: a text file that names each recorded signal and its scope (the module instance it sits in), then lists, in time order, each time something changed and the new values. After the start values, only changes are stored. <code>$dumpvars(0, counter_tb)</code> records every level under counter_tb (the 0 means all levels), so count appears twice, once in the bench and once inside dut. The start of this run's file:</p>
 <pre class="kcode" tabindex="0" role="group" aria-label="The signals in counter.vcd">$scope module counter_tb $end
 $var wire 4 ! count [3:0] $end
 $var reg 1 " clk $end
@@ -333,7 +333,7 @@ counter_tb.sv:31: $finish called at 80 (1ns)</pre>
 <section class="band alt" id="stop-5">
 <div class="wrap">
 <h2>Reading the waveform</h2>
-<p>Each row is one signal. A 1-bit signal is a line, high for 1 and low for 0; count is a bus, a band with its value written in it. Read a counter at the rising edges of clk: at each one, every flip-flop takes the value its input had just before the edge.</p>
+<p>Each row is one signal. A 1-bit signal is a line, high for 1 and low for 0; count, four bits wide, is a band with its value written in it. Read a counter at the rising edges of clk: at each one, every flip-flop takes the value its input had just before the edge.</p>
 <p>In this zero-delay run, count changes at the edge itself, so the table's row at 15 ns shows clk = 1 and count = 1 together. What decided that step was en just before 15 ns, which was 1. At 45 ns en was 0, so count held 3.</p>
 </div>
 </section>
@@ -363,7 +363,7 @@ counter_tb.sv:31: $finish called at 80 (1ns)</pre>
 <h2>Try it</h2>
 <p>Move the cursor along the run above and say, at each edge, why count stepped or held. Then predict: a second stored run keeps en at 1 until 200 ns. At which edge does count wrap from 15 to 0?</p>
 <div class="quiz kone">
-<details><summary>Show the second run, 150 to 170 ns</summary>
+<details><summary>Show the second run</summary>
 <div class="kscroll" tabindex="0" role="group" aria-label="The second run as a table; scrolls sideways on a narrow screen">
 <table class="kd-table kd-wave-table" id="ww-table"><caption>The second run, 150 to 170 ns, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">clk</th><th scope="col">en</th><th scope="col">count</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>150 ns</td><td>0</td><td>1</td><td>14</td></tr><tr data-cycle="1"><th scope="row">1</th><td>155 ns</td><td>1</td><td>1</td><td>15</td></tr><tr data-cycle="2"><th scope="row">2</th><td>160 ns</td><td>0</td><td>1</td><td>15</td></tr><tr data-cycle="3"><th scope="row">3</th><td>165 ns</td><td>1</td><td>1</td><td>0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>170 ns</td><td>0</td><td>1</td><td>0</td></tr></tbody></table>
 </div>
