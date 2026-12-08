@@ -2469,7 +2469,7 @@ class Curve:
     def _state(self, text: str, k: int) -> dict:
         items = _pairs([p for p in text.split(",") if p.strip()], "--state")
         at, shade = items.pop("at", str(k)), items.pop("shade", None)
-        if not at.isdigit():
+        if not re.fullmatch(r"\d+", at, re.ASCII):
             raise ValueError(f"--state at={at}: a stepper step, a whole number from 0")
         if shade is not None:
             match = re.fullmatch(r"([^:]+):([^:]+):(.+)", shade)
