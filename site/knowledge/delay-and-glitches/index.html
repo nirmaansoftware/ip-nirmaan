@@ -249,7 +249,7 @@
 <div class="wrap">
 <h2>Why a clocked design usually does not care</h2>
 <p>In a synchronous circuit, as in "The clock", a flip-flop looks at the logic before it only at rising clock edges. Suppose F feeds a flip-flop whose clock rises at 20 ns. The glitch was over at 13 ns, so F has been steady at 1 for 7 ns and the flip-flop copies 1. The glitch is never stored.</p>
-<p>What the logic does between edges, glitches included, does not matter, as long as every output has settled a little before the next edge (how long, and a check just after the edge, are the next lesson). So designers of clocked logic do not remove every glitch: they make sure the slowest path settles in time.</p>
+<p>What the logic does between edges, glitches included, does not matter, as long as every output has settled a little before the next edge (how long, and a condition just after the edge, are the next lesson). So designers of clocked logic do not remove every glitch: they make sure the slowest path settles in time. Glitches between flip-flops are normal.</p>
 </div>
 </section>
 <section class="band alt" id="stop-5">
