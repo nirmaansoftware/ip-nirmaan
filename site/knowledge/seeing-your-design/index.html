@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seeing your design: a first testbench and waveform · IP Nirmaan Knowledge</title>
+<meta name="description" content="A module with no ports that makes a clock, drives your design and records every change.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/seeing-your-design/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/seeing-your-design/">
+<meta property="og:title" content="Seeing your design: a first testbench and waveform">
+<meta property="og:description" content="A module with no ports that makes a clock, drives your design and records every change.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kscroll{overflow-x:auto}.kscroll svg{display:block;width:100%;height:auto}.kwave svg{min-width:60rem}.kcode{margin:var(--s2) 0 0;padding:.75rem;overflow-x:auto;border:1px solid var(--line-2);font-size:var(--fs-small);line-height:1.45}main code{font-variant-ligatures:none}.kfig{margin:var(--s2) 0 0}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center;white-space:nowrap}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Seeing your design: a first testbench and waveform","item":"https://ip.nirmaan.online/knowledge/seeing-your-design/"}]},{"@type":"LearningResource","name":"Seeing your design: a first testbench and waveform","description":"A module with no ports that makes a clock, drives your design and records every change.","url":"https://ip.nirmaan.online/knowledge/seeing-your-design/","educationalLevel":"For students","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Writing hardware in Verilog and SystemVerilog</li><li aria-current="page">Seeing your design: a first testbench and waveform</li></ol></nav>
+<p class="eyebrow">Lesson 9 of 10 in Writing hardware in Verilog and SystemVerilog · About 12 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Writing hardware in Verilog and SystemVerilog, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Seeing your design: a first testbench and waveform</h1>
+<p class="lead" id="in-one-line">A testbench is extra code, never built into a chip, that makes a clock, sets your design's inputs and records every change, so you can read what the design did as a waveform.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>trace a small testbench (clock, reset, stimulus, <code>$finish</code>) and predict the design's outputs edge by edge;</li>
+<li>compute the period, frequency and edge times of a clock from a line such as <code>always #5 clk = ~clk;</code>;</li>
+<li>explain what <code>$dumpfile</code> and <code>$dumpvars</code> record, and how the file they write becomes a waveform.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> <a href="/knowledge/clock-signal/">The clock</a>, Resets and What synthesis ignores.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">A counter, driven and recorded for 80 ns</a></li><li><a href="#stop-1">A testbench: a top module with no ports</a></li><li><a href="#stop-2">Making a clock</a></li><li><a href="#stop-3">Reset, then stimulus</a></li><li><a href="#stop-4">Recording: $dumpfile, $dumpvars and the VCD</a></li><li><a href="#stop-5">Reading the waveform</a></li><li><a href="#stop-6">What a waveform cannot tell you</a></li><li><a href="#example">Worked example: the run, edge by edge</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>Some Verilog is written only to run in a simulator and is never built into a chip. If it waits with <code>#10</code>, is that a problem?</summary><p>No. Synthesis ignores <code>#</code> delays, as What synthesis ignores showed, but code that is never synthesized only has to simulate, and there <code>#10</code> waits 10 time units. This lesson is about such code.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>A counter, driven and recorded for 80 ns</h2>
+<p>A <dfn id="term-testbench">testbench</dfn> is a module with no ports that runs only in the simulator: it makes a clock, drives the inputs of the module it tests, the <dfn id="term-design-under-test-dut">design under test (DUT)</dfn>, and records what comes out. Here the DUT is a 4-bit counter with an asynchronous active-low reset, rst_n, and an enable, en: at each rising edge of clk it adds 1 when en is 1 and holds when en is 0.</p>
+<figure class="kfig" id="cw-player" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
+<div class="kscroll kwave" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="cw" viewBox="0 0 1404 220" role="img" aria-label="Waveform of the recorded run, 0 to 80 ns. clk rises at 5, 15, 25, 35, 45, 55, 65 and 75 ns. rst_n and en rise at 12 ns; en is 0 from 42 to 62 ns. count is in the table below."><g class="kd-cycle" id="cw-c0" data-cycle="0" data-t0="0" data-t1="5" data-x0="96" data-x1="160" data-time="0 ns" data-values="clk=0;rst_n=0;en=0;count=0"><rect class="kd-slot" x="96" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c1" data-cycle="1" data-t0="5" data-t1="10" data-x0="160" data-x1="224" data-time="5 ns" data-values="clk=1;rst_n=0;en=0;count=0"><rect class="kd-slot" x="160" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c2" data-cycle="2" data-t0="10" data-t1="12" data-x0="224" data-x1="288" data-time="10 ns" data-values="clk=0;rst_n=0;en=0;count=0"><rect class="kd-slot" x="224" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c3" data-cycle="3" data-t0="12" data-t1="15" data-x0="288" data-x1="352" data-time="12 ns" data-values="clk=0;rst_n=1;en=1;count=0"><rect class="kd-slot" x="288" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c4" data-cycle="4" data-t0="15" data-t1="20" data-x0="352" data-x1="416" data-time="15 ns" data-values="clk=1;rst_n=1;en=1;count=1"><rect class="kd-slot" x="352" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c5" data-cycle="5" data-t0="20" data-t1="25" data-x0="416" data-x1="480" data-time="20 ns" data-values="clk=0;rst_n=1;en=1;count=1"><rect class="kd-slot" x="416" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c6" data-cycle="6" data-t0="25" data-t1="30" data-x0="480" data-x1="544" data-time="25 ns" data-values="clk=1;rst_n=1;en=1;count=2"><rect class="kd-slot" x="480" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c7" data-cycle="7" data-t0="30" data-t1="35" data-x0="544" data-x1="608" data-time="30 ns" data-values="clk=0;rst_n=1;en=1;count=2"><rect class="kd-slot" x="544" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c8" data-cycle="8" data-t0="35" data-t1="40" data-x0="608" data-x1="672" data-time="35 ns" data-values="clk=1;rst_n=1;en=1;count=3"><rect class="kd-slot" x="608" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c9" data-cycle="9" data-t0="40" data-t1="42" data-x0="672" data-x1="736" data-time="40 ns" data-values="clk=0;rst_n=1;en=1;count=3"><rect class="kd-slot" x="672" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c10" data-cycle="10" data-t0="42" data-t1="45" data-x0="736" data-x1="800" data-time="42 ns" data-values="clk=0;rst_n=1;en=0;count=3"><rect class="kd-slot" x="736" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c11" data-cycle="11" data-t0="45" data-t1="50" data-x0="800" data-x1="864" data-time="45 ns" data-values="clk=1;rst_n=1;en=0;count=3"><rect class="kd-slot" x="800" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c12" data-cycle="12" data-t0="50" data-t1="55" data-x0="864" data-x1="928" data-time="50 ns" data-values="clk=0;rst_n=1;en=0;count=3"><rect class="kd-slot" x="864" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c13" data-cycle="13" data-t0="55" data-t1="60" data-x0="928" data-x1="992" data-time="55 ns" data-values="clk=1;rst_n=1;en=0;count=3"><rect class="kd-slot" x="928" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c14" data-cycle="14" data-t0="60" data-t1="62" data-x0="992" data-x1="1056" data-time="60 ns" data-values="clk=0;rst_n=1;en=0;count=3"><rect class="kd-slot" x="992" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c15" data-cycle="15" data-t0="62" data-t1="65" data-x0="1056" data-x1="1120" data-time="62 ns" data-values="clk=0;rst_n=1;en=1;count=3"><rect class="kd-slot" x="1056" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c16" data-cycle="16" data-t0="65" data-t1="70" data-x0="1120" data-x1="1184" data-time="65 ns" data-values="clk=1;rst_n=1;en=1;count=4"><rect class="kd-slot" x="1120" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c17" data-cycle="17" data-t0="70" data-t1="75" data-x0="1184" data-x1="1248" data-time="70 ns" data-values="clk=0;rst_n=1;en=1;count=4"><rect class="kd-slot" x="1184" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c18" data-cycle="18" data-t0="75" data-t1="80" data-x0="1248" data-x1="1312" data-time="75 ns" data-values="clk=1;rst_n=1;en=1;count=5"><rect class="kd-slot" x="1248" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c19" data-cycle="19" data-t0="80" data-t1="85" data-x0="1312" data-x1="1376" data-time="80 ns" data-values="clk=0;rst_n=1;en=1;count=5"><rect class="kd-slot" x="1312" y="8" width="64" height="176"/></g><g class="kd-sig kd-sig-bit" data-signal="clk"><text class="kd-name" x="84" y="35" text-anchor="end">clk</text><path class="kd-line" d="M96 44H160"/><path class="kd-line" d="M160 16H224"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M224 44H352"/><path class="kd-line kd-edge" d="M224 16V44"/><path class="kd-line" d="M352 16H416"/><path class="kd-line kd-edge" d="M352 16V44"/><path class="kd-line" d="M416 44H480"/><path class="kd-line kd-edge" d="M416 16V44"/><path class="kd-line" d="M480 16H544"/><path class="kd-line kd-edge" d="M480 16V44"/><path class="kd-line" d="M544 44H608"/><path class="kd-line kd-edge" d="M544 16V44"/><path class="kd-line" d="M608 16H672"/><path class="kd-line kd-edge" d="M608 16V44"/><path class="kd-line" d="M672 44H800"/><path class="kd-line kd-edge" d="M672 16V44"/><path class="kd-line" d="M800 16H864"/><path class="kd-line kd-edge" d="M800 16V44"/><path class="kd-line" d="M864 44H928"/><path class="kd-line kd-edge" d="M864 16V44"/><path class="kd-line" d="M928 16H992"/><path class="kd-line kd-edge" d="M928 16V44"/><path class="kd-line" d="M992 44H1120"/><path class="kd-line kd-edge" d="M992 16V44"/><path class="kd-line" d="M1120 16H1184"/><path class="kd-line kd-edge" d="M1120 16V44"/><path class="kd-line" d="M1184 44H1248"/><path class="kd-line kd-edge" d="M1184 16V44"/><path class="kd-line" d="M1248 16H1312"/><path class="kd-line kd-edge" d="M1248 16V44"/><path class="kd-line" d="M1312 44H1376"/><path class="kd-line kd-edge" d="M1312 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="rst_n"><text class="kd-name" x="84" y="79" text-anchor="end">rst_n</text><path class="kd-line" d="M96 88H288"/><path class="kd-line" d="M288 60H1376"/><path class="kd-line kd-edge" d="M288 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="en"><text class="kd-name" x="84" y="123" text-anchor="end">en</text><path class="kd-line" d="M96 132H288"/><path class="kd-line" d="M288 104H736"/><path class="kd-line kd-edge" d="M288 104V132"/><path class="kd-line" d="M736 132H1056"/><path class="kd-line kd-edge" d="M736 104V132"/><path class="kd-line" d="M1056 104H1376"/><path class="kd-line kd-edge" d="M1056 104V132"/></g><g class="kd-sig kd-sig-bus" data-signal="count" data-kit-answer=""><text class="kd-name" x="84" y="167" text-anchor="end">count</text><polygon class="kd-bus" points="96,162 100,148 348,148 352,162 348,176 100,176"/><text class="kd-val" x="224" y="167" text-anchor="middle">0</text><polygon class="kd-bus" points="352,162 356,148 476,148 480,162 476,176 356,176"/><text class="kd-val" x="416" y="167" text-anchor="middle">1</text><polygon class="kd-bus" points="480,162 484,148 604,148 608,162 604,176 484,176"/><text class="kd-val" x="544" y="167" text-anchor="middle">2</text><polygon class="kd-bus" points="608,162 612,148 1116,148 1120,162 1116,176 612,176"/><text class="kd-val" x="864" y="167" text-anchor="middle">3</text><polygon class="kd-bus" points="1120,162 1124,148 1244,148 1248,162 1244,176 1124,176"/><text class="kd-val" x="1184" y="167" text-anchor="middle">4</text><polygon class="kd-bus" points="1248,162 1252,148 1372,148 1376,162 1372,176 1252,176"/><text class="kd-val" x="1312" y="167" text-anchor="middle">5</text></g><path class="kd-tick" d="M96 184v6M160 184v6M224 184v6M288 184v6M352 184v6M416 184v6M480 184v6M544 184v6M608 184v6M672 184v6M736 184v6M800 184v6M864 184v6M928 184v6M992 184v6M1056 184v6M1120 184v6M1184 184v6M1248 184v6M1312 184v6M1376 184v6"/><text class="kd-time" x="96" y="208" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="208" text-anchor="middle">5 ns</text><text class="kd-time" x="224" y="208" text-anchor="middle">10 ns</text><text class="kd-time" x="288" y="208" text-anchor="middle">12 ns</text><text class="kd-time" x="352" y="208" text-anchor="middle">15 ns</text><text class="kd-time" x="416" y="208" text-anchor="middle">20 ns</text><text class="kd-time" x="480" y="208" text-anchor="middle">25 ns</text><text class="kd-time" x="544" y="208" text-anchor="middle">30 ns</text><text class="kd-time" x="608" y="208" text-anchor="middle">35 ns</text><text class="kd-time" x="672" y="208" text-anchor="middle">40 ns</text><text class="kd-time" x="736" y="208" text-anchor="middle">42 ns</text><text class="kd-time" x="800" y="208" text-anchor="middle">45 ns</text><text class="kd-time" x="864" y="208" text-anchor="middle">50 ns</text><text class="kd-time" x="928" y="208" text-anchor="middle">55 ns</text><text class="kd-time" x="992" y="208" text-anchor="middle">60 ns</text><text class="kd-time" x="1056" y="208" text-anchor="middle">62 ns</text><text class="kd-time" x="1120" y="208" text-anchor="middle">65 ns</text><text class="kd-time" x="1184" y="208" text-anchor="middle">70 ns</text><text class="kd-time" x="1248" y="208" text-anchor="middle">75 ns</text><text class="kd-time" x="1312" y="208" text-anchor="middle">80 ns</text><text class="kd-time" x="1376" y="208" text-anchor="middle">85 ns</text><path class="kd-cursor" id="cw-cursor" d="M0 8V184"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the run">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">count reaches 3 at the edge at 35 ns, and en falls to 0 at 42 ns. Predict count after the rising edge at 45 ns, then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="cw-table"><caption>The run, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">clk</th><th scope="col">rst_n</th><th scope="col">en</th><th scope="col" data-kit-answer="">count</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>0</td><td>0</td><td>0</td><td data-kit-answer="">0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>5 ns</td><td>1</td><td>0</td><td>0</td><td data-kit-answer="">0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>10 ns</td><td>0</td><td>0</td><td>0</td><td data-kit-answer="">0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>12 ns</td><td>0</td><td>1</td><td>1</td><td data-kit-answer="">0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>15 ns</td><td>1</td><td>1</td><td>1</td><td data-kit-answer="">1</td></tr><tr data-cycle="5"><th scope="row">5</th><td>20 ns</td><td>0</td><td>1</td><td>1</td><td data-kit-answer="">1</td></tr><tr data-cycle="6"><th scope="row">6</th><td>25 ns</td><td>1</td><td>1</td><td>1</td><td data-kit-answer="">2</td></tr><tr data-cycle="7"><th scope="row">7</th><td>30 ns</td><td>0</td><td>1</td><td>1</td><td data-kit-answer="">2</td></tr><tr data-cycle="8"><th scope="row">8</th><td>35 ns</td><td>1</td><td>1</td><td>1</td><td data-kit-answer="">3</td></tr><tr data-cycle="9"><th scope="row">9</th><td>40 ns</td><td>0</td><td>1</td><td>1</td><td data-kit-answer="">3</td></tr><tr data-cycle="10"><th scope="row">10</th><td>42 ns</td><td>0</td><td>1</td><td>0</td><td data-kit-answer="">3</td></tr><tr data-cycle="11"><th scope="row">11</th><td>45 ns</td><td>1</td><td>1</td><td>0</td><td data-kit-answer="">3</td></tr><tr data-cycle="12"><th scope="row">12</th><td>50 ns</td><td>0</td><td>1</td><td>0</td><td data-kit-answer="">3</td></tr><tr data-cycle="13"><th scope="row">13</th><td>55 ns</td><td>1</td><td>1</td><td>0</td><td data-kit-answer="">3</td></tr><tr data-cycle="14"><th scope="row">14</th><td>60 ns</td><td>0</td><td>1</td><td>0</td><td data-kit-answer="">3</td></tr><tr data-cycle="15"><th scope="row">15</th><td>62 ns</td><td>0</td><td>1</td><td>1</td><td data-kit-answer="">3</td></tr><tr data-cycle="16"><th scope="row">16</th><td>65 ns</td><td>1</td><td>1</td><td>1</td><td data-kit-answer="">4</td></tr><tr data-cycle="17"><th scope="row">17</th><td>70 ns</td><td>0</td><td>1</td><td>1</td><td data-kit-answer="">4</td></tr><tr data-cycle="18"><th scope="row">18</th><td>75 ns</td><td>1</td><td>1</td><td>1</td><td data-kit-answer="">5</td></tr><tr data-cycle="19"><th scope="row">19</th><td>80 ns</td><td>0</td><td>1</td><td>1</td><td data-kit-answer="">5</td></tr></tbody></table>
+</div>
+</figure>
+<ul class="kfig" data-kit-answer="cw-player">
+<li>15, 25 and 35 ns: en is 1, so count steps to 1, 2 and 3.</li>
+<li>45 and 55 ns: en is 0, so count holds 3.</li>
+<li>65 and 75 ns: en is 1 again: 4, then 5.</li>
+</ul>
+<p class="cap">Drawn from a recorded run of the testbench below in a Verilog simulator (Icarus Verilog). Each column starts at one change, not to scale, with its time under it. The run stops at 80 ns, so the last column, out to the 85 ns mark, only shows the final values. Simplified model: zero delay; outputs change exactly at the clock edge.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>A testbench: a top module with no ports</h2>
+<p>The DUT is ordinary RTL, the kind of code the earlier lessons built:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="counter.sv, the design under test"><code>`timescale 1ns/1ns
+module counter (
+    input  logic       clk,
+    input  logic       rst_n,
+    input  logic       en,
+    output logic [3:0] count
+);
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n)
+            count &lt;= 4'd0;
+        else if (en)
+            count &lt;= count + 4'd1;
+    end
+endmodule</code></pre>
+<p>The testbench, counter_tb, places one copy of it and drives it. Nothing outside drives the testbench, so it has no ports: it is the top-level module of the simulation, with the DUT one level below. It is never synthesized, so it may use everything synthesis ignores: <code>initial</code> blocks, <code>#</code> delays and system tasks such as <code>$display</code>.</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="counter_tb.sv, the testbench"><code>`timescale 1ns/1ns
+module counter_tb;
+    logic       clk;
+    logic       rst_n;
+    logic       en;
+    logic [3:0] count;
+
+    counter dut (
+        .clk   (clk),
+        .rst_n (rst_n),
+        .en    (en),
+        .count (count)
+    );
+
+    initial clk = 1'b0;
+    always #5 clk = ~clk;
+
+    initial begin
+        $dumpfile("counter.vcd");
+        $dumpvars(0, counter_tb);
+        rst_n = 1'b0;
+        en    = 1'b0;
+        #12 rst_n = 1'b1;
+        en = 1'b1;
+        repeat (3) @(posedge clk);
+        #7  en = 1'b0;
+        #20 en = 1'b1;
+        #18;
+        if (count == 4'd5) $display("PASS: count is 5 at %0t ns", $time);
+        else               $display("FAIL: count is %0d at %0t ns", count, $time);
+        $finish;
+    end
+endmodule</code></pre>
+<div class="kfig" data-kit="stepper" data-kit-count="Part {k} of {n}.">
+<ol data-kit-steps>
+<li>The DUT: one <code>logic</code> signal per port, then <code>counter dut (...)</code> places the counter, ports connected by name.</li>
+<li>The clock: <code>initial clk = 1'b0;</code> gives clk its start value, and <code>always #5 clk = ~clk;</code> flips it every 5 ns for as long as the run lasts.</li>
+<li>Recording: <code>$dumpfile</code> names the file; <code>$dumpvars(0, counter_tb)</code> records every signal in the bench and below.</li>
+<li>Reset, then stimulus: rst_n and en start at 0 and rise at 12 ns; after three rising edges en falls at 42 ns and rises at 62 ns.</li>
+<li>Finish: at 80 ns the bench compares count with 5, prints PASS or FAIL, and <code>$finish</code> ends the run.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Jump to a part of the bench">
+<button type="button" data-kit-at="0">DUT</button>
+<button type="button" data-kit-at="1">Clock</button>
+<button type="button" data-kit-at="2">Recording</button>
+<button type="button" data-kit-at="3">Stimulus</button>
+<button type="button" data-kit-at="4">Finish</button>
+</div>
+<div class="kit-btns" role="group" aria-label="Walk through the bench">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Press Next to walk through the bench, one part at a time.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Making a clock</h2>
+<p><code>`timescale 1ns/1ns</code> at the top of each file makes each <code>#1</code> wait 1 ns. clk starts at 0. <code>always #5 clk = ~clk;</code> waits 5 ns, flips clk, and starts again, so clk is 0 for 5 ns, then 1 for 5 ns, over and over.</p>
+<p>One full cycle is two waits: the <a href="/knowledge/clock-signal/#term-clock-period">clock period</a> is 2 x 5 = 10 ns, and the <a href="/knowledge/clock-signal/#term-clock-frequency">clock frequency</a> is 1 / 10 ns = 100 MHz. The first rising edge comes after the first wait, at 5 ns, then every 10 ns: 5, 15, 25 ns and on. In general, a clock that starts at 0 with <code>always #h</code> has period 2h and rises at h, 3h, 5h and on.</p>
+<p>The clock line never stops by itself, so the run ends only when the bench calls <code>$finish</code>.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Reset, then stimulus</h2>
+<p>The <dfn id="term-stimulus">stimulus</dfn> is the input values a testbench applies, and when. This bench starts with rst_n = 0, so the reset holds count at 0, and en = 0. Two kinds of wait set the times:</p>
+<ul>
+<li><code>#12</code> waits a fixed 12 ns; rst_n and en rise at 12 ns.</li>
+<li><code>repeat (3) @(posedge clk);</code> waits for three rising edges (15, 25 and 35 ns), whatever the period. <code>@(posedge clk)</code> waits for the next one even when clk is already 1.</li>
+</ul>
+<p>Then <code>#7</code> lowers en at 42 ns, <code>#20</code> raises it at 62 ns, and <code>#18</code> brings the bench to 80 ns. Every input changes between rising edges, never at one, so each edge sees settled inputs.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: timing inputs from the clock</summary>
+<p>Inputs can be driven from the clock itself: change them at the falling edge, or with nonblocking assignments in a block that waits for the rising edge, as a flip-flop would. Then which value an edge sees never depends on the order in which the simulator runs things at one instant. Testbenches from zero, a later course, covers that order.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Recording: $dumpfile, $dumpvars and the VCD</h2>
+<p>The simulator writes a <dfn id="term-value-change-dump-vcd">value change dump (VCD)</dfn>: a text file that names each recorded signal and its scope (the module instance it sits in), then lists, in time order, each time something changed and the new values. After the start values, only changes are stored. <code>$dumpvars(0, counter_tb)</code> records every level under counter_tb (the 0 means all levels), so count appears twice, once in the bench and once inside dut. The start of this run's file:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="The signals in counter.vcd">$scope module counter_tb $end
+$var wire 4 ! count [3:0] $end
+$var reg 1 " clk $end
+$var reg 1 # en $end
+$var reg 1 $ rst_n $end
+$scope module dut $end
+$var wire 1 " clk $end
+$var wire 1 # en $end
+$var wire 1 $ rst_n $end
+$var reg 4 % count [3:0] $end
+$upscope $end
+$upscope $end</pre>
+<p>Each signal gets a short code: <code>"</code> is clk, <code>#</code> en, <code>$</code> rst_n. Inside dut, clk, en and rst_n reuse the bench's codes, because each is the same net seen from two levels. Later in the file, <code>#12</code> is a time, <code>1#</code> means en became 1, and <code>b1 !</code> means count became binary 1:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="Changes from 12 to 15 ns in counter.vcd">#12
+1#
+1$
+#15
+b1 !
+b1 %
+1"</pre>
+<p>A <dfn id="term-waveform-viewer">waveform viewer</dfn>, such as GTKWave or Surfer, reads the VCD and draws each signal against time. The waveform above was drawn from this file by a script of this site in the same way. The run itself is two commands: <code>iverilog</code> compiles (<code>-g2012</code> turns on IEEE 1800-2012 SystemVerilog, <code>-Wall</code> almost every warning, <code>-o</code> names the result) and <code>vvp</code> runs it:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="The commands and what the run printed">$ iverilog -g2012 -Wall -o counter.vvp counter.sv counter_tb.sv
+$ vvp -n counter.vvp
+VCD info: dumpfile counter.vcd opened for output.
+PASS: count is 5 at 80 ns
+counter_tb.sv:31: $finish called at 80 (1ns)</pre>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: FST and the default file</summary>
+<p>VCD is the default because the most tools read it. For long runs, <code>vvp counter.vvp -fst</code> writes FST, which is more compact and faster to load in GTKWave. Without <code>$dumpfile</code>, the file is called dump.vcd (or dump.fst). <code>vvp -n</code> treats a <code>$stop</code> as <code>$finish</code>, so a run with no one typing still ends.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Reading the waveform</h2>
+<p>Each row is one signal. A 1-bit signal is a line, high for 1 and low for 0; count, four bits wide, is a band with its value written in it. Read a counter at the rising edges of clk: at each one, every flip-flop takes the value its input had just before the edge.</p>
+<p>In this zero-delay run, count changes at the edge itself, so the table's row at 15 ns shows clk = 1 and count = 1 together. What decided that step was en just before 15 ns, which was 1. At 45 ns en was 0, so count held 3.</p>
+</div>
+</section>
+
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>What a waveform cannot tell you</h2>
+<p>The run lasted 80 ns and applied one pattern. count never went above 5, so it never wrapped from 15 to 0; rst_n was low only at the start, so a reset in the middle of a count was never tried. A waveform shows only the inputs this testbench applied, for the time it ran. Everything else is untested, however right the picture looks.</p>
+<p>The PASS line has the same limit: it compares one value at one time. A check covers only what it is told to compare.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: checking by machine instead of by eye</summary>
+<p>Reading waveforms to judge a design is slow, error-prone and has to be done again after every change. A self-checking testbench compares every output with an expected value, cycle by cycle, and reports any difference, so the same check runs again after every change at no extra effort. Testbenches from zero, a later course, builds one.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: the run, edge by edge</h2>
+<p>Each <code>#1</code> is 1 ns. clk starts at 0 and flips every 5 ns: period 10 ns, frequency 1 / 10 ns = 100 MHz, rising edges at 5, 15, 25, 35, 45, 55, 65 and 75 ns.</p>
+<p>At 5 ns rst_n is 0, so count stays 0. rst_n and en rise at 12 ns: count is 1 at 15 ns, 2 at 25 ns and 3 at 35 ns. en is 0 from 42 to 62 ns: count holds 3 at 45 and 55 ns. en is 1 again: 4 at 65 ns, 5 at 75 ns. At 80 ns the bench prints PASS (count is 5) and <code>$finish</code> ends the run.</p>
+</div>
+</section>
+
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Move the cursor along the run above and say, at each edge, why count stepped or held. Then predict: a second stored run keeps en at 1 until 200 ns. At which edge does count wrap from 15 to 0?</p>
+<div class="quiz kone">
+<details><summary>Show the second run</summary>
+<div class="kscroll" tabindex="0" role="group" aria-label="The second run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="ww-table"><caption>The second run, 150 to 170 ns, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">clk</th><th scope="col">en</th><th scope="col">count</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>150 ns</td><td>0</td><td>1</td><td>14</td></tr><tr data-cycle="1"><th scope="row">1</th><td>155 ns</td><td>1</td><td>1</td><td>15</td></tr><tr data-cycle="2"><th scope="row">2</th><td>160 ns</td><td>0</td><td>1</td><td>15</td></tr><tr data-cycle="3"><th scope="row">3</th><td>165 ns</td><td>1</td><td>1</td><td>0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>170 ns</td><td>0</td><td>1</td><td>0</td></tr></tbody></table>
+</div>
+<p>count is 1 at 15 ns and gains 1 at each edge, so it is 15 at 155 ns. At 165 ns 15 + 1 = 10000 in binary, and 4 bits keep 0000: count wraps to 0. The first run never got there, so it said nothing about the wrap. This run never sets en to 0, so it says nothing about en.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check; nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>clk starts at 0 and <code>always #4 clk = ~clk;</code> runs with 1 ns units. What are the period and the first two rising edges?</legend>
+<label><input type="radio" name="q1" value="a"> 8 ns; 4 and 12 ns</label>
+<label><input type="radio" name="q1" value="b"> 4 ns; 4 and 8 ns</label>
+<label><input type="radio" name="q1" value="c"> 8 ns; 0 and 8 ns</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: a cycle is two waits, 2 x 4 = 8 ns. clk rises after the first wait, at 4 ns, then every 8 ns: 12 ns.</li>
+<li data-kit-for="b">Not quite: 4 ns is one wait, half a cycle; clk falls at 8 ns.</li>
+<li data-kit-for="c">Not quite: clk starts at 0, so nothing rises at 0 ns; it first rises after one wait, at 4 ns.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>In the worked example, what is count just after the rising edge at 35 ns?</legend>
+<label><input type="radio" name="q2" value="a"> 2</label>
+<label><input type="radio" name="q2" value="b"> 3</label>
+<label><input type="radio" name="q2" value="c"> 4</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 2 is count after the edge at 25 ns; en is still 1 at 35 ns.</li>
+<li data-kit-for="b" data-kit-right>Yes: en rose at 12 ns, so the edges at 15, 25 and 35 ns give 1, 2 and 3.</li>
+<li data-kit-for="c">Not quite: 4 comes only at 65 ns, after en has been 0.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>What does <code>$dumpvars(0, counter_tb)</code> record?</legend>
+<label><input type="radio" name="q3" value="a"> Only the ports of counter_tb</label>
+<label><input type="radio" name="q3" value="b"> The value of every signal once, when the run ends</label>
+<label><input type="radio" name="q3" value="c"> Every signal in counter_tb and below it, each change with its time, into the dump file</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: a testbench has no ports. The 0 asks for every level below counter_tb.</li>
+<li data-kit-for="b">Not quite: the VCD lists every change with its time, in time order, from the moment recording starts.</li>
+<li data-kit-for="c" data-kit-right>Yes: the 0 means every level below counter_tb, dut included, and each change is written with its time into the file <code>$dumpfile</code> named.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>The 80 ns run never shows count above 5, and the bench printed PASS. Does it show that the wrap from 15 to 0 works?</legend>
+<label><input type="radio" name="q4" value="a"> Yes: the counter is the same hardware at every value</label>
+<label><input type="radio" name="q4" value="b"> No: it shows only what this stimulus reached</label>
+<label><input type="radio" name="q4" value="c"> Yes: PASS means the counter is right</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: a bug can hide in the values a run never reaches. Only a run that reaches 15 shows the wrap.</li>
+<li data-kit-for="b" data-kit-right>Yes: a waveform shows only the inputs applied, for the time the run lasted. The wrap needs a run that reaches 15, like the one in Try it.</li>
+<li data-kit-for="c">Not quite: PASS says only that count was 5 at 80 ns, the one thing the bench compared.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From Parameters and generate: what is <code>$clog2(20)</code>?</legend>
+<label><input type="radio" name="q5" value="a"> 4</label>
+<label><input type="radio" name="q5" value="b"> 5</label>
+<label><input type="radio" name="q5" value="c"> 10</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 2 to the 4 is 16, less than 20. <code>$clog2</code> rounds the log up, not down.</li>
+<li data-kit-for="b" data-kit-right>Yes: 16 &lt; 20 &lt;= 32 = 2 to the 5, so the base-2 log rounded up is 5.</li>
+<li data-kit-for="c">Not quite: <code>$clog2</code> is the base-2 log rounded up, not a half.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A testbench is a top module with no ports, never synthesized: it makes a clock, places the DUT, applies stimulus with <code>#</code> and <code>@(posedge clk)</code>, and ends with <code>$finish</code>.</li>
+<li>With clk starting at 0, <code>always #h clk = ~clk;</code> gives period 2h and rising edges at h, 3h, 5h: <code>#5</code> in 1 ns units is 10 ns, 100 MHz.</li>
+<li><code>$dumpfile</code> and <code>$dumpvars</code> write every change with its time into a VCD file, which a waveform viewer draws. A waveform shows only what this stimulus reached.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-testbench">testbench</a></li>
+<li><a href="#term-design-under-test-dut">design under test (DUT)</a></li>
+<li><a href="#term-stimulus">stimulus</a></li>
+<li><a href="#term-value-change-dump-vcd">value change dump (VCD)</a></li>
+<li><a href="#term-waveform-viewer">waveform viewer</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(8)</span></summary>
+<ol>
+<li><a href="https://steveicarus.github.io/iverilog/usage/getting_started.html">Getting Started With Icarus Verilog</a>, Icarus Verilog documentation, Stephen Williams, 2024-2026. Read on 8 December 2026.</li>
+<li><a href="https://steveicarus.github.io/iverilog/usage/waveform_viewer.html">Viewing Waveforms</a>, Icarus Verilog documentation, Stephen Williams, 2024-2026. Read on 8 December 2026.</li>
+<li><a href="https://steveicarus.github.io/iverilog/usage/command_line_flags.html">iverilog Command Line Flags</a>, Icarus Verilog documentation, Stephen Williams, 2024-2026. Read on 8 December 2026.</li>
+<li><a href="https://steveicarus.github.io/iverilog/usage/vvp_flags.html">VVP Command Line Flags</a>, Icarus Verilog documentation, Stephen Williams, 2024-2026. Read on 8 December 2026.</li>
+<li><a href="https://www.csl.cornell.edu/courses/ece5745/handouts/ece4750-tut3-verilog.pdf">ECE 4750 Tutorial 3: Verilog Hardware Description Language</a>, Cornell University, revision 2022-09-05. Read on 8 December 2026.</li>
+<li><a href="https://eclipse.umbc.edu/robucci/cmpeRSD/Lectures/Lecture02__Events_Timing_and_Testbenches/L02__Events_Timing_and_Testbenches.html">L02: Verilog Events, Timing, and Testbenches</a>, Ryan Robucci, UMBC, 2024-09-10. Read on 8 December 2026.</li>
+<li><a href="https://sutherland-hdl.com/papers/2013-SNUG-SV_Synthesizable-SystemVerilog_paper.pdf">Synthesizing SystemVerilog</a>, Stuart Sutherland and Don Mills, SNUG Silicon Valley, 2013. Read on 8 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Value_change_dump">Value change dump</a>, Wikipedia, last edited 11 August 2025; background only. Read on 8 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 8 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 9 of 10 in Writing hardware in Verilog and SystemVerilog</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
