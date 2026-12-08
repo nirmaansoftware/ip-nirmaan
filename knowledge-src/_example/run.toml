@@ -112,6 +112,29 @@ argv = ["wheel", "--width", "4", "--from", "6", "--add", "3",
         "--id", "wh-dl02", "--format", "html",
         "--label", "The 4-bit number wheel, clockwise from 0000"]
 
+# tcf-02's circuit, F = AB + C, with one single stuck-at fault: n1 stuck at 0. The picture is the
+# faulty circuit; the table holds the good and faulty outputs and marks the one row that detects it.
+[[picture]]
+out = "fault_models-circuit.svg"
+argv = ["circuit", "--netlist", "fault_models.toml", "--stuck", "n1=0", "--id", "fm",
+        "--label", "F = AB + C: an AND gate drives net n1 from A and B, and an OR gate joins n1 and C into F. A cross on n1 marks the fault, which makes F = C."]
+
+[[picture]]
+out = "fault_models-circuit.html"
+argv = ["circuit", "--netlist", "fault_models.toml", "--stuck", "n1=0", "--id", "fm", "--format", "html",
+        "--label", "Every input row of F = AB + C, the good output beside the faulty one"]
+
+# tcf-07's test set {110, 010} marked on the same circuit's truth table (rows 6 and 2).
+[[picture]]
+out = "fault_models-tt.svg"
+argv = ["truth-table", "--in", "A,B,C", "--out", "F=A & B | C", "--expect", "F=01010111", "--mark", "6,2",
+        "--id", "fm-tt", "--label", "Truth table of F = AB + C with the two rows of a test set marked"]
+
+[[picture]]
+out = "fault_models-tt.html"
+argv = ["truth-table", "--in", "A,B,C", "--out", "F=A & B | C", "--expect", "F=01010111", "--mark", "6,2",
+        "--id", "fm-tt", "--format", "html", "--label", "Truth table of F = AB + C with the two rows of a test set marked"]
+
 # A wafer map and a yield curve, drawn without a run (knowledge_draw.py wafer and curve).
 [[picture]]
 out = "teaching-wafer.svg"
