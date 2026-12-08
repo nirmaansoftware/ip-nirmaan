@@ -1,0 +1,21 @@
+# A 2-bit equality comparator: x1 = a1 XNOR b1, x0 = a0 XNOR b0, eq = x1 AND x0.
+# Drawn by scripts/knowledge_draw.py circuit; expect is eq for the 16 rows of a1, a0, b1, b0
+# (a1 the top bit): 1 only where a1 a0 = b1 b0 (rows 0000, 0101, 1010, 1111).
+inputs = ["a1", "a0", "b1", "b0"]
+outputs = ["eq"]
+expect = { eq = "1000010000100001" }
+
+[[gate]]
+id = "x1"
+type = "xnor"
+in = ["a1", "b1"]
+
+[[gate]]
+id = "x0"
+type = "xnor"
+in = ["a0", "b0"]
+
+[[gate]]
+id = "eq"
+type = "and"
+in = ["x1", "x0"]

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delay and glitches · IP Nirmaan Knowledge</title>
+<meta name="description" content="Gates take time, so outputs can wobble before they settle.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/delay-and-glitches/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/delay-and-glitches/">
+<meta property="og:title" content="Delay and glitches">
+<meta property="og:description" content="Gates take time, so outputs can wobble before they settle.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+@layer pages {
+.kfig{margin:var(--s2) 0 0}
+.kscroll{overflow-x:auto}
+.kfig svg{display:block;width:100%;height:auto}
+.kwave svg{min-width:30rem;max-width:40rem}
+.gates svg{min-width:17.5rem;max-width:26rem}
+.kd-table{margin-top:.5rem}
+.kd-table caption{font-size:var(--fs-small)}
+.kd-table :is(th,td){text-align:center}
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/gates.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/gates.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Delay and glitches","item":"https://ip.nirmaan.online/knowledge/delay-and-glitches/"}]},{"@type":"LearningResource","name":"Delay and glitches","description":"Gates take time, so outputs can wobble before they settle.","url":"https://ip.nirmaan.online/knowledge/delay-and-glitches/","educationalLevel":"For students","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Clocks, flip-flops and timing</li><li aria-current="page">Delay and glitches</li></ol></nav>
+<p class="eyebrow">Lesson 5 of 9 in Clocks, flip-flops and timing · About 12 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Clocks, flip-flops and timing, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Delay and glitches</h1>
+<p class="lead" id="in-one-line">Every gate takes a moment to answer, so when one change races along two paths of different delays, an output can flick to a wrong value and back before it settles.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute a small circuit's propagation delay (its longest path) and contamination delay (its shortest path) from its gate delays;</li>
+<li>trace, step by step in time, how two paths of unequal delay make a glitch;</li>
+<li>explain when a glitch does not matter (it settles before the next capturing edge) and where it does (on a clock, on a reset that acts at once, or on an output that leaves the chip).</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Gates and truth tables, Boolean algebra and De Morgan's laws and The clock.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">One input change, from a recorded run</a></li><li><a href="#stop-1">Gates take time: propagation delay</a></li><li><a href="#stop-2">The longest and the shortest path</a></li><li><a href="#stop-3">Two paths, two arrival times: a glitch</a></li><li><a href="#stop-4">Why a clocked design usually does not care</a></li><li><a href="#stop-5">Where a glitch does matter</a></li><li><a href="#stop-6">Removing this glitch: the consensus term BC</a></li><li><a href="#example">Worked example: the delays and the glitch</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>From "The clock": what is the period of a 250 MHz clock?</summary><p>4 ns: T = 1 / f = 1 / (250 &times; 10<sup>6</sup>) s = 4 &times; 10<sup>-9</sup> s.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>One input change, from a recorded run</h2>
+<p>The circuit is F = AB + A'C, in the notation of "Boolean algebra and De Morgan's laws": an inverter makes A', AND gates make AB and A'C, and an OR gate joins them into F (stop 1 draws it). B and C stay at 1, so F = AB = 1 while A is 1, and F = A'C = 1 once A is 0. Every gate takes 1 ns to answer.</p>
+<figure class="kfig kwave" id="dg-player" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="dg-wave" viewBox="0 0 636 264" role="img" aria-label="Recorded run of F = AB + A&#x27;C, B and C at 1, 1 ns per gate: A falls at 10 ns and rises at 20 ns. A&#x27; and AB change 1 ns after A, A&#x27;C 2 ns after. F&#x27;s values are in the table below."><g class="kd-cycle" id="dg-wave-c0" data-cycle="0" data-t0="8" data-t1="10" data-x0="96" data-x1="160" data-time="8 ns" data-values="A=1;A&#x27;=0;AB=1;A&#x27;C=0;F=1"><rect class="kd-slot" x="96" y="8" width="64" height="220"/></g><g class="kd-cycle" id="dg-wave-c1" data-cycle="1" data-t0="10" data-t1="11" data-x0="160" data-x1="224" data-time="10 ns" data-values="A=0;A&#x27;=0;AB=1;A&#x27;C=0;F=1"><rect class="kd-slot" x="160" y="8" width="64" height="220"/></g><g class="kd-cycle" id="dg-wave-c2" data-cycle="2" data-t0="11" data-t1="12" data-x0="224" data-x1="288" data-time="11 ns" data-values="A=0;A&#x27;=1;AB=0;A&#x27;C=0;F=1"><rect class="kd-slot" x="224" y="8" width="64" height="220"/></g><g class="kd-cycle" id="dg-wave-c3" data-cycle="3" data-t0="12" data-t1="13" data-x0="288" data-x1="352" data-time="12 ns" data-values="A=0;A&#x27;=1;AB=0;A&#x27;C=1;F=0"><rect class="kd-slot" x="288" y="8" width="64" height="220"/></g><g class="kd-cycle" id="dg-wave-c4" data-cycle="4" data-t0="13" data-t1="20" data-x0="352" data-x1="416" data-time="13 ns" data-values="A=0;A&#x27;=1;AB=0;A&#x27;C=1;F=1"><rect class="kd-slot" x="352" y="8" width="64" height="220"/></g><g class="kd-cycle" id="dg-wave-c5" data-cycle="5" data-t0="20" data-t1="21" data-x0="416" data-x1="480" data-time="20 ns" data-values="A=1;A&#x27;=1;AB=0;A&#x27;C=1;F=1"><rect class="kd-slot" x="416" y="8" width="64" height="220"/></g><g class="kd-cycle" id="dg-wave-c6" data-cycle="6" data-t0="21" data-t1="22" data-x0="480" data-x1="544" data-time="21 ns" data-values="A=1;A&#x27;=0;AB=1;A&#x27;C=1;F=1"><rect class="kd-slot" x="480" y="8" width="64" height="220"/></g><g class="kd-cycle" id="dg-wave-c7" data-cycle="7" data-t0="22" data-t1="30" data-x0="544" data-x1="608" data-time="22 ns" data-values="A=1;A&#x27;=0;AB=1;A&#x27;C=0;F=1"><rect class="kd-slot" x="544" y="8" width="64" height="220"/></g><g class="kd-sig kd-sig-bit" data-signal="A"><text class="kd-name" x="84" y="35" text-anchor="end">A</text><path class="kd-line" d="M96 16H160"/><path class="kd-line" d="M160 44H416"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M416 16H608"/><path class="kd-line kd-edge" d="M416 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="A&#x27;"><text class="kd-name" x="84" y="79" text-anchor="end">A&#x27;</text><path class="kd-line" d="M96 88H224"/><path class="kd-line" d="M224 60H480"/><path class="kd-line kd-edge" d="M224 60V88"/><path class="kd-line" d="M480 88H608"/><path class="kd-line kd-edge" d="M480 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="AB"><text class="kd-name" x="84" y="123" text-anchor="end">AB</text><path class="kd-line" d="M96 104H224"/><path class="kd-line" d="M224 132H480"/><path class="kd-line kd-edge" d="M224 104V132"/><path class="kd-line" d="M480 104H608"/><path class="kd-line kd-edge" d="M480 104V132"/></g><g class="kd-sig kd-sig-bit" data-signal="A&#x27;C"><text class="kd-name" x="84" y="167" text-anchor="end">A&#x27;C</text><path class="kd-line" d="M96 176H288"/><path class="kd-line" d="M288 148H544"/><path class="kd-line kd-edge" d="M288 148V176"/><path class="kd-line" d="M544 176H608"/><path class="kd-line kd-edge" d="M544 148V176"/></g><g class="kd-sig kd-sig-bit" data-signal="F" data-kit-answer=""><text class="kd-name" x="84" y="211" text-anchor="end">F</text><path class="kd-line" d="M96 192H288"/><path class="kd-line" d="M288 220H352"/><path class="kd-line kd-edge" d="M288 192V220"/><path class="kd-line" d="M352 192H608"/><path class="kd-line kd-edge" d="M352 192V220"/></g><path class="kd-tick" d="M96 228v6M160 228v6M224 228v6M288 228v6M352 228v6M416 228v6M480 228v6M544 228v6M608 228v6"/><text class="kd-time" x="96" y="252" text-anchor="middle">8 ns</text><text class="kd-time" x="160" y="252" text-anchor="middle">10 ns</text><text class="kd-time" x="224" y="252" text-anchor="middle">11 ns</text><text class="kd-time" x="288" y="252" text-anchor="middle">12 ns</text><text class="kd-time" x="352" y="252" text-anchor="middle">13 ns</text><text class="kd-time" x="416" y="252" text-anchor="middle">20 ns</text><text class="kd-time" x="480" y="252" text-anchor="middle">21 ns</text><text class="kd-time" x="544" y="252" text-anchor="middle">22 ns</text><text class="kd-time" x="608" y="252" text-anchor="middle">30 ns</text><path class="kd-cursor" id="dg-wave-cursor" d="M0 8V228"/></svg>
+</div>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="Move the cursor along the run"><button type="button" data-kit-back>Previous</button><button type="button" data-kit-next>Next</button></div>
+<p data-kit-readout aria-live="polite">A falls at 10 ns, and F is 1 before and after. Predict whether F stays at 1 the whole time, then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The table; scrolls sideways">
+<table class="kd-table kd-wave-table" id="dg-wave-table"><caption>The recorded run, one change at a time</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">A</th><th scope="col">A&#x27;</th><th scope="col">AB</th><th scope="col">A&#x27;C</th><th scope="col" data-kit-answer="">F</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>8 ns</td><td>1</td><td>0</td><td>1</td><td>0</td><td data-kit-answer="">1</td></tr><tr data-cycle="1"><th scope="row">1</th><td>10 ns</td><td>0</td><td>0</td><td>1</td><td>0</td><td data-kit-answer="">1</td></tr><tr data-cycle="2"><th scope="row">2</th><td>11 ns</td><td>0</td><td>1</td><td>0</td><td>0</td><td data-kit-answer="">1</td></tr><tr data-cycle="3"><th scope="row">3</th><td>12 ns</td><td>0</td><td>1</td><td>0</td><td>1</td><td data-kit-answer="">0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>13 ns</td><td>0</td><td>1</td><td>0</td><td>1</td><td data-kit-answer="">1</td></tr><tr data-cycle="5"><th scope="row">5</th><td>20 ns</td><td>1</td><td>1</td><td>0</td><td>1</td><td data-kit-answer="">1</td></tr><tr data-cycle="6"><th scope="row">6</th><td>21 ns</td><td>1</td><td>0</td><td>1</td><td>1</td><td data-kit-answer="">1</td></tr><tr data-cycle="7"><th scope="row">7</th><td>22 ns</td><td>1</td><td>0</td><td>1</td><td>0</td><td data-kit-answer="">1</td></tr></tbody></table>
+</div>
+</figure>
+<p class="kfig" data-kit-answer="dg-player">No. F is 0 from 12 ns to 13 ns, a wrong value for 1 ns. Stop 3 follows it gate by gate.</p>
+<p class="cap">A recorded run of this lesson's own circuit in a digital simulator. Each column is one change, not to scale: read the time under it. Simplified model: every gate takes exactly 1 ns, whatever its input and load, and its shortest and longest delays are equal.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Gates take time: propagation delay</h2>
+<p>A gate does not answer the instant its input changes: its output reaches the new value a short time later. The <dfn id="term-propagation-delay">propagation delay</dfn> is the longest time, after an input changes, until the output is sure to have settled. Delays add along a path: a change in A through the inverter, an AND gate and the OR gate reaches F after 1 + 1 + 1 = 3 ns. A circuit's propagation delay is that of its slowest path from any input to the output.</p>
+<p>NA is A' and NAC is A'C. The same gates build G = AB + A'C + BC, for stop 6; for now, follow F.</p>
+<div class="gates kfig" data-kit="gates">
+<div class="kscroll">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-circuit" id="dg-c" viewBox="0 0 459 324" role="img" aria-label="Two circuits sharing gates: an inverter makes NA (A&#x27;) from A; AND gates make AB, NAC (A&#x27;C) and BC. One OR gate joins AB and NAC into F = AB + A&#x27;C; a second joins AB, NAC and BC into G = AB + A&#x27;C + BC."><g class="kd-g" data-gate="NA"><path class="kd-gate-body" d="M71 134L111 158L71 182Z"/><circle class="kd-bubble" cx="116" cy="158" r="5"/></g><g class="kd-g" data-gate="AB"><path class="kd-gate-body" d="M186 26H206A36 36 0 0 1 206 98H186Z"/></g><g class="kd-g" data-gate="NAC"><path class="kd-gate-body" d="M186 122H206A36 36 0 0 1 206 194H186Z"/></g><g class="kd-g" data-gate="BC"><path class="kd-gate-body" d="M186 218H206A36 36 0 0 1 206 290H186Z"/></g><g class="kd-g" data-gate="F"><path class="kd-gate-body" d="M328 62Q338 98 328 134Q361.6 134 384 98Q361.6 62 328 62Z"/></g><g class="kd-g" data-gate="G"><path class="kd-gate-body" d="M328 158Q338 206 328 254Q368.8 254 396 206Q368.8 158 328 158Z"/></g><path class="kd-wire" data-kit-wire="A" d="M57 50H186M23 158H71M57 50V158"/><circle class="kd-dot" data-kit-wire="A" cx="57" cy="158" r="3"/><path class="kd-wire" data-kit-wire="B" d="M23 74H186M45 242H186M45 74V242"/><circle class="kd-dot" data-kit-wire="B" cx="45" cy="74" r="3"/><path class="kd-wire" data-kit-wire="C" d="M172 170H186M172 266H186M23 310H172M172 170V310"/><circle class="kd-dot" data-kit-wire="C" cx="172" cy="266" r="3"/><path class="kd-wire is-on" data-kit-wire="NA" d="M160 146H186M121 158H160M160 146V158"/><path class="kd-wire" data-kit-wire="AB" d="M242 62H290M290 86H332.4M290 182H331.8M290 62V182"/><circle class="kd-dot" data-kit-wire="AB" cx="290" cy="86" r="3"/><path class="kd-wire" data-kit-wire="NAC" d="M302 110H332.4M242 158H302M302 206H333M302 110V206"/><circle class="kd-dot" data-kit-wire="NAC" cx="302" cy="158" r="3"/><path class="kd-wire" data-kit-wire="BC" d="M314 230H331.8M242 254H314M314 230V254"/><path class="kd-wire" data-kit-wire="F" d="M384 98H436"/><path class="kd-wire" data-kit-wire="G" d="M396 206H436"/><text class="kd-name" x="17" y="163" text-anchor="end">A</text><text class="kd-name" x="17" y="79" text-anchor="end">B</text><text class="kd-name" x="17" y="315" text-anchor="end">C</text><text class="kd-net" x="125" y="152" text-anchor="start">NA</text><text class="kd-net" x="246" y="56" text-anchor="start">AB</text><text class="kd-net" x="246" y="152" text-anchor="start">NAC</text><text class="kd-net" x="246" y="248" text-anchor="start">BC</text><text class="kd-name" x="442" y="103" text-anchor="start">F</text><text class="kd-name" x="442" y="211" text-anchor="start">G</text><text class="kd-v" x="33" y="152" text-anchor="middle" data-kit-net="A">0</text><text class="kd-v" x="33" y="68" text-anchor="middle" data-kit-net="B">0</text><text class="kd-v" x="33" y="304" text-anchor="middle" data-kit-net="C">0</text><text class="kd-v" x="147" y="152" text-anchor="start" data-kit-net="NA">1</text><text class="kd-v" x="268" y="56" text-anchor="start" data-kit-net="AB">0</text><text class="kd-v" x="277" y="152" text-anchor="start" data-kit-net="NAC">0</text><text class="kd-v" x="268" y="248" text-anchor="start" data-kit-net="BC">0</text><text class="kd-v" x="424" y="92" text-anchor="middle" data-kit-net="F">0</text><text class="kd-v" x="424" y="200" text-anchor="middle" data-kit-net="G">0</text></svg>
+</div>
+<table class="kd-table kd-tt-table" id="dg-c-table"><caption>F and G: every row, settled</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-in">C</th><th scope="col" class="kd-out">F</th><th scope="col" class="kd-out">G</th></tr></thead><tbody><tr data-row="0" data-in="000" data-out="00" data-nets="A=0 B=0 C=0 NA=1 AB=0 NAC=0 BC=0 F=0 G=0" data-say="A = 0, B = 0, C = 0, so F = 0, G = 0"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="001" data-out="11" data-nets="A=0 B=0 C=1 NA=1 AB=0 NAC=1 BC=0 F=1 G=1" data-say="A = 0, B = 0, C = 1, so F = 1, G = 1"><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="2" data-in="010" data-out="00" data-nets="A=0 B=1 C=0 NA=1 AB=0 NAC=0 BC=0 F=0 G=0" data-say="A = 0, B = 1, C = 0, so F = 0, G = 0"><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="3" data-in="011" data-out="11" data-nets="A=0 B=1 C=1 NA=1 AB=0 NAC=1 BC=1 F=1 G=1" data-say="A = 0, B = 1, C = 1, so F = 1, G = 1"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="4" data-in="100" data-out="00" data-nets="A=1 B=0 C=0 NA=0 AB=0 NAC=0 BC=0 F=0 G=0" data-say="A = 1, B = 0, C = 0, so F = 0, G = 0"><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="5" data-in="101" data-out="00" data-nets="A=1 B=0 C=1 NA=0 AB=0 NAC=0 BC=0 F=0 G=0" data-say="A = 1, B = 0, C = 1, so F = 0, G = 0"><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr data-row="6" data-in="110" data-out="11" data-nets="A=1 B=1 C=0 NA=0 AB=1 NAC=0 BC=0 F=1 G=1" data-say="A = 1, B = 1, C = 0, so F = 1, G = 1"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr data-row="7" data-in="111" data-out="11" data-nets="A=1 B=1 C=1 NA=0 AB=1 NAC=0 BC=1 F=1 G=1" data-say="A = 1, B = 1, C = 1, so F = 1, G = 1"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="Inputs A, B and C"><button type="button" data-kit-input aria-pressed="false">A</button><button type="button" data-kit-input aria-pressed="false">B</button><button type="button" data-kit-input aria-pressed="false">C</button></div>
+<p data-kit-readout aria-live="polite">Press A, B or C to flip it.</p></div>
+</div>
+<p class="cap">Simplified model: settled values only, with no delay. Rows 111 and 011 are the two ends of the run's change: F is 1 in both.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: where the time goes</summary>
+<p>A gate's output must charge or discharge the wire and the gate inputs it drives, through the resistance of its transistors and the wire. A gate's quoted propagation delay is a maximum over the conditions it is specified for (manufacturing variation, temperature, supply voltage); real delays also differ for a rising or a falling output and grow with the load driven, so timing programs add each gate's figure along every path.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>The longest and the shortest path</h2>
+<p>A circuit's inputs reach its output by paths with different numbers of gates. F = AB + A'C has four:</p>
+<ul>
+<li>A, through the inverter, an AND gate and the OR gate: 3 gates, 3 ns;</li>
+<li>A, B and C, each through an AND gate and the OR gate: 2 gates, 2 ns.</li>
+</ul>
+<p>The slowest path sets the propagation delay: 3 ns. The fastest sets the <dfn id="term-contamination-delay">contamination delay</dfn>: the shortest time, after an input changes, for which the output is sure to keep its old value: 2 ns. So F holds its old value until at least 2 ns after A changes and is settled by 3 ns; in between, it may change once or several times. In the run, F first moves at 12 ns and is settled at 13 ns.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: names and safe assumptions</summary>
+<p>The two are written t<sub>PD</sub> and t<sub>CD</sub>; data sheets often call the contamination delay the minimum propagation delay. When it is not given, the safe assumption is 0: the output may change as soon as an input does. It returns in "Setup time and hold time", where the shortest path matters too.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Two paths, two arrival times: a glitch</h2>
+<p>Follow the run from 10 ns, one gate delay at a time:</p>
+<ol>
+<li><b>10 ns.</b> A falls from 1 to 0.</li>
+<li><b>11 ns.</b> AB falls and A' rises, but A'C is still 0: its AND gate has not answered yet.</li>
+<li><b>12 ns.</b> The OR gate has seen two 0s since 11 ns, so F falls to 0. A'C rises to 1.</li>
+<li><b>13 ns.</b> The OR gate answers the 1 on A'C, and F is back at 1.</li>
+</ol>
+<p>The change in A reached the OR gate by two paths of different delays: AB turning off arrived 1 ns before A'C turning on. A short wrong value like this, seen only while a circuit settles, is a <dfn id="term-glitch">glitch</dfn>. A circuit in which some input change can cause a glitch, because its paths have different delays, has a <dfn id="term-hazard">hazard</dfn>. With real delays, whether a hazard shows as a glitch, and how wide, depends on the paths' delays; a pulse much shorter than a gate's delay may not get through it.</p>
+<p>With these delays, the direction matters. When A rises at 20 ns, AB turns on at 21 ns, before A'C turns off at 22 ns, so an OR input is 1 throughout and F stays at 1; with other delays, a rise could glitch too.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: kinds of hazard, and their cost</summary>
+<p>This is a static-1 hazard: an output that should stay 1 drops to 0 for a moment. A static-0 hazard is a brief 1 on an output that should stay 0. A dynamic hazard is an output that should change once but changes several times, say 1, 0, 1, 0. Even a harmless glitch can set off short-lived changes in the logic after it, and every change uses energy.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Why a clocked design usually does not care</h2>
+<p>In a synchronous circuit, as in "The clock", a flip-flop looks at the logic before it only at rising clock edges. Suppose F feeds a flip-flop whose clock rises at 20 ns. The glitch was over at 13 ns, so F has been steady at 1 for 7 ns and the flip-flop copies 1. The glitch is never stored.</p>
+<p>What the logic does between edges, glitches included, does not matter, as long as every output has settled a little before the next edge (how long before, and one more condition just after the edge, are the next lesson). So designers of clocked logic do not remove every glitch: they make sure the slowest path settles in time. A glitch between flip-flops is normal, not a sign of a broken circuit.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Where a glitch does matter</h2>
+<p>A glitch is harmless only where nothing acts on it before it ends. Three kinds of signal act at any moment:</p>
+<ul>
+<li><b>A clock.</b> A glitch on a clock is an extra rising edge, and any flip-flop on that clock can copy its input at it. A clock must never come from logic that can glitch.</li>
+<li><b>An asynchronous reset.</b> Many flip-flops have an input that clears them the moment it becomes active, without waiting for a clock edge. A glitch that activates it, even briefly, can clear the flip-flop.</li>
+<li><b>An output that leaves the chip.</b> Whatever is outside does not wait for this chip's clock edges, so it can act on the glitch.</li>
+</ul>
+<p>For the reset and the output, one cure is to drive the signal from a flip-flop's output, which changes once, just after a clock edge.</p>
+</div>
+</section>
+
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>Removing this glitch: the consensus term BC</h2>
+<p>During the glitch, B and C stay 1 and only A moves. Add a third product term, BC, with its own AND gate. BC is 1 whenever B = C = 1, whatever A does, so it holds the OR gate's output at 1 while AB turns off and A'C turns on. That is G in stop 1's drawing: G = AB + A'C + BC cannot glitch when only A changes.</p>
+<p>The extra term changes no row of the truth table: when B = C = 1, either A = 1 and AB = 1, or A = 0 and A'C = 1. For terms XY and X'Z, the term YZ is their <dfn id="term-consensus-term">consensus term</dfn>; adding it leaves the function unchanged. In stop 1's table, G's column matches F's in all eight rows.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: removing glitches in general</summary>
+<p>In a two-level sum of products, including every prime implicant (from "Simplifying with K-maps") removes the glitches caused by one input changing at a time: the extra terms cover each place where one product term hands over to another. The output then holds only while the inputs that set it stay steady, so when several inputs change together a glitch can remain. Extra terms also cost gates, and a program that simplifies the logic, seeing that BC changes no row, may remove it; so clocked designs usually leave glitches alone and drive a reset or an output from a flip-flop.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: the delays and the glitch</h2>
+<p>Every gate takes 1 ns (a teaching model, not a real process). B = C = 1, and A falls at 10 ns.</p>
+<ol>
+<li>Paths to F: 3 gates through the inverter, 2 gates otherwise. Propagation delay 3 &times; 1 = 3 ns; contamination delay 2 &times; 1 = 2 ns.</li>
+<li>AB falls at 10 + 1 = 11 ns. A' rises at 11 ns, so A'C rises at 11 + 1 = 12 ns.</li>
+<li>From 11 to 12 ns both inputs of the OR gate are 0, so F falls at 11 + 1 = 12 ns and rises again at 12 + 1 = 13 ns: a glitch 1 ns wide.</li>
+<li>F first moves 2 ns after A, here exactly the contamination delay, and is settled 3 ns after, here exactly the propagation delay.</li>
+<li>A flip-flop copying F at a rising edge at 20 ns finds F steady at 1 for 20 - 13 = 7 ns, and stores 1.</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>The same run, now read at G, the output with BC. Move the cursor with Next or the arrow keys and see whether G dips at 12 ns, where F did.</p>
+<figure class="kfig kwave" data-kit="wave" data-kit-say="At {t}: {v}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="The second waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="dg-wave2" viewBox="0 0 380 264" role="img" aria-label="The same run into G = AB + A&#x27;C + BC, 8 to 19 ns: A falls at 10 ns, AB falls at 11 ns, A&#x27;C rises at 12 ns, and BC and G stay 1."><g class="kd-cycle" id="dg-wave2-c0" data-cycle="0" data-t0="8" data-t1="10" data-x0="96" data-x1="160" data-time="8 ns" data-values="A=1;AB=1;A&#x27;C=0;BC=1;G=1"><rect class="kd-slot" x="96" y="8" width="64" height="220"/></g><g class="kd-cycle" id="dg-wave2-c1" data-cycle="1" data-t0="10" data-t1="11" data-x0="160" data-x1="224" data-time="10 ns" data-values="A=0;AB=1;A&#x27;C=0;BC=1;G=1"><rect class="kd-slot" x="160" y="8" width="64" height="220"/></g><g class="kd-cycle" id="dg-wave2-c2" data-cycle="2" data-t0="11" data-t1="12" data-x0="224" data-x1="288" data-time="11 ns" data-values="A=0;AB=0;A&#x27;C=0;BC=1;G=1"><rect class="kd-slot" x="224" y="8" width="64" height="220"/></g><g class="kd-cycle" id="dg-wave2-c3" data-cycle="3" data-t0="12" data-t1="19" data-x0="288" data-x1="352" data-time="12 ns" data-values="A=0;AB=0;A&#x27;C=1;BC=1;G=1"><rect class="kd-slot" x="288" y="8" width="64" height="220"/></g><g class="kd-sig kd-sig-bit" data-signal="A"><text class="kd-name" x="84" y="35" text-anchor="end">A</text><path class="kd-line" d="M96 16H160"/><path class="kd-line" d="M160 44H352"/><path class="kd-line kd-edge" d="M160 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="AB"><text class="kd-name" x="84" y="79" text-anchor="end">AB</text><path class="kd-line" d="M96 60H224"/><path class="kd-line" d="M224 88H352"/><path class="kd-line kd-edge" d="M224 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="A&#x27;C"><text class="kd-name" x="84" y="123" text-anchor="end">A&#x27;C</text><path class="kd-line" d="M96 132H288"/><path class="kd-line" d="M288 104H352"/><path class="kd-line kd-edge" d="M288 104V132"/></g><g class="kd-sig kd-sig-bit" data-signal="BC"><text class="kd-name" x="84" y="167" text-anchor="end">BC</text><path class="kd-line" d="M96 148H352"/></g><g class="kd-sig kd-sig-bit" data-signal="G"><text class="kd-name" x="84" y="211" text-anchor="end">G</text><path class="kd-line" d="M96 192H352"/></g><path class="kd-tick" d="M96 228v6M160 228v6M224 228v6M288 228v6M352 228v6"/><text class="kd-time" x="96" y="252" text-anchor="middle">8 ns</text><text class="kd-time" x="160" y="252" text-anchor="middle">10 ns</text><text class="kd-time" x="224" y="252" text-anchor="middle">11 ns</text><text class="kd-time" x="288" y="252" text-anchor="middle">12 ns</text><text class="kd-time" x="352" y="252" text-anchor="middle">19 ns</text><path class="kd-cursor" id="dg-wave2-cursor" d="M0 8V228"/></svg>
+</div>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="Move the cursor along the run, read at G"><button type="button" data-kit-back>Previous</button><button type="button" data-kit-next>Next</button></div>
+<p data-kit-readout aria-live="polite">Press Next to put the cursor on the first change.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The second table; scrolls sideways">
+<table class="kd-table kd-wave-table" id="dg-wave2-table"><caption>The run with BC, one change at a time</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">A</th><th scope="col">AB</th><th scope="col">A&#x27;C</th><th scope="col">BC</th><th scope="col">G</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>8 ns</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr data-cycle="1"><th scope="row">1</th><td>10 ns</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr data-cycle="2"><th scope="row">2</th><td>11 ns</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr data-cycle="3"><th scope="row">3</th><td>12 ns</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+</div>
+</figure>
+<div class="quiz kone">
+<details><summary>Show what happens</summary><p>G stays at 1. AB still falls at 11 ns and A'C rises at 12 ns, but BC is 1 throughout, so an input of G's OR gate is always 1.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A path passes through a NOT gate, an AND gate and an OR gate, each taking 2 ns. What is its delay?</legend>
+<label><input type="radio" name="q1" value="a"> 2 ns</label>
+<label><input type="radio" name="q1" value="b"> 6 ns</label>
+<label><input type="radio" name="q1" value="c"> 8 ns</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary><ul>
+<li data-kit-for="a">Not quite: that is one gate. Delays add: 2 + 2 + 2 = 6 ns.</li>
+<li data-kit-for="b" data-kit-right>Yes. Delays add along a path: 2 + 2 + 2 = 6 ns.</li>
+<li data-kit-for="c">Not quite: three gates, not four: 3 &times; 2 = 6 ns.</li>
+</ul></details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A circuit's input-to-output paths pass through 2, 3 and 5 gates of 1 ns each. What are its propagation delay and contamination delay?</legend>
+<label><input type="radio" name="q2" value="a"> 5 ns and 2 ns</label>
+<label><input type="radio" name="q2" value="b"> 2 ns and 5 ns</label>
+<label><input type="radio" name="q2" value="c"> 10 ns and 2 ns</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary><ul>
+<li data-kit-for="a" data-kit-right>Yes. The slowest path sets the propagation delay, the fastest the contamination delay.</li>
+<li data-kit-for="b">Not quite: swapped. The propagation delay comes from the slowest path.</li>
+<li data-kit-for="c">Not quite: the paths are alternatives, not one chain. The slowest takes 5 ns.</li>
+</ul></details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>In this lesson's circuit, with B = C = 1, suppose the inverter took 3 ns and every other gate 1 ns. A falls at 0 ns. How long is F's glitch?</legend>
+<label><input type="radio" name="q3" value="a"> 1 ns</label>
+<label><input type="radio" name="q3" value="b"> No glitch</label>
+<label><input type="radio" name="q3" value="c"> 3 ns</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary><ul>
+<li data-kit-for="a">Not quite: that is the glitch with a 1 ns inverter. Now A'C rises only at 4 ns, so F is 0 from 2 to 5 ns.</li>
+<li data-kit-for="b">Not quite: a slower inverter makes A'C turn on later, so the gap grows: F is 0 from 2 to 5 ns.</li>
+<li data-kit-for="c" data-kit-right>Yes. AB falls at 1 ns and A'C rises at 4 ns, so F is 0 from 2 to 5 ns.</li>
+</ul></details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>F feeds a flip-flop whose clock rises every 10 ns, and A changes just after a rising edge. Does the flip-flop store F's glitch?</legend>
+<label><input type="radio" name="q4" value="a"> Yes: a glitch means the circuit is broken</label>
+<label><input type="radio" name="q4" value="b"> No: F settles 3 ns after A changes, long before the next edge</label>
+<label><input type="radio" name="q4" value="c"> Only if the glitch lasts longer than 1 ns</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary><ul>
+<li data-kit-for="a">Not quite: glitches between flip-flops are normal. The flip-flop looks at F only at the edge.</li>
+<li data-kit-for="b" data-kit-right>Yes. F is settled about 7 ns before the next edge, so the flip-flop copies 1.</li>
+<li data-kit-for="c">Not quite: what matters is whether F has settled before the next edge, and it has.</li>
+</ul></details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Why must a signal used as a clock never come from logic that can glitch?</legend>
+<label><input type="radio" name="q5" value="a"> A glitch is an extra edge, and every flip-flop on that clock could copy its input at it</label>
+<label><input type="radio" name="q5" value="b"> A glitch makes the clock period longer</label>
+<label><input type="radio" name="q5" value="c"> Glitches happen only on clocks</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary><ul>
+<li data-kit-for="a" data-kit-right>Yes. A flip-flop copies at every rising edge, planned or not.</li>
+<li data-kit-for="b">Not quite: the trouble is the extra edge, not the period.</li>
+<li data-kit-for="c">Not quite: any logic output with unequal paths can glitch; between flip-flops it is harmless.</li>
+</ul></details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From "Flip-flops: the edge matters": while the clock is high, D has a short pulse between two rising edges. A D latch enabled while the clock is high and a rising-edge D flip-flop both get this D. Which ignores the pulse?</legend>
+<label><input type="radio" name="q6" value="a"> The D latch</label>
+<label><input type="radio" name="q6" value="b"> The D flip-flop</label>
+<label><input type="radio" name="q6" value="c"> Neither: both pass it to Q</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary><ul>
+<li data-kit-for="a">Not quite: the latch is open while the clock is high, so the pulse comes out on Q.</li>
+<li data-kit-for="b" data-kit-right>Yes. It copies D only at rising edges, and the pulse is over before the next one.</li>
+<li data-kit-for="c">Not quite: only the open latch passes it.</li>
+</ul></details>
+</fieldset>
+</div>
+</section>
+
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>Every gate takes time. A circuit's propagation delay is its slowest path's total; its contamination delay is its fastest path's.</li>
+<li>When one change reaches an output by paths of different delay, the output can glitch: a short wrong value before it settles.</li>
+<li>Between flip-flops a glitch is harmless if it settles before the next edge; on a clock, an asynchronous reset or a chip's output it is not. A consensus term such as BC removes a glitch caused by one input changing.</li>
+</ul>
+</div>
+</section>
+
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-propagation-delay">propagation delay</a></li>
+<li><a href="#term-contamination-delay">contamination delay</a></li>
+<li><a href="#term-glitch">glitch</a></li>
+<li><a href="#term-hazard">hazard</a></li>
+<li><a href="#term-consensus-term">consensus term</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(9)</span></summary>
+<ol>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/">6.004 Computation Structures, 3.1 Annotated Slides: CMOS Technology</a>, MIT OpenCourseWare, Spring 2017. Read on 7 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/">6.004 Computation Structures, 4.1 Annotated Slides: Combinational Logic</a>, MIT OpenCourseWare, Spring 2017. Read on 7 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/">6.004 Computation Structures, 5.1 Annotated Slides: Sequential Logic</a>, MIT OpenCourseWare, Spring 2017. Read on 7 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/resources/l4_seql_blocks/">6.111 Introductory Digital Systems Laboratory, lecture L4: Sequential Building Blocks</a>, MIT OpenCourseWare, Spring 2006. Read on 7 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_7.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 7: Boolean Algebra</a>, Tony R. Kuphaldt, undated. Read on 7 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_10.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 10: Multivibrators</a>, Tony R. Kuphaldt, undated. Read on 7 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_11.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 11: Sequential Circuits</a>, Tony R. Kuphaldt, undated. Read on 7 December 2026.</li>
+<li><a href="https://en.wikipedia.org/w/index.php?title=Hazard_(logic)&amp;oldid=1361711932">Hazard (logic)</a>, Wikipedia, revision of 29 June 2026; background only. Read on 7 December 2026.</li>
+<li><a href="https://en.wikipedia.org/w/index.php?title=Consensus_theorem&amp;oldid=1377902950">Consensus theorem</a>, Wikipedia, revision of 1 October 2026; background only. Read on 7 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 7 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 5 of 9 in Clocks, flip-flops and timing</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
