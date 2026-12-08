@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first testbench · IP Nirmaan Knowledge</title>
+<meta name="description" content="A clock, a reset, inputs and an end: the parts every bench needs.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/your-first-testbench/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/your-first-testbench/">
+<meta property="og:title" content="Your first testbench">
+<meta property="og:description" content="A clock, a reset, inputs and an end: the parts every bench needs.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kscroll{overflow-x:auto}.kscroll svg{display:block;width:100%;height:auto}.kwave svg{min-width:44rem;max-width:62rem}.kfig{margin:var(--s2) 0 0}.kcodes{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));margin-top:var(--s2)}.kcodes>div{min-width:0}.kcodes p{margin:0 0 .25rem}.kcode{margin:0;max-width:100%;overflow-x:auto;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}main code{font-family:var(--mono);font-variant-ligatures:none}.ktimes{border-collapse:collapse;margin-top:.5rem}.ktimes caption{font-size:var(--fs-small);text-align:left}.ktimes :is(th,td){padding:.3rem .7rem;border-bottom:1px solid var(--line);text-align:center}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Your first testbench","item":"https://ip.nirmaan.online/knowledge/your-first-testbench/"}]},{"@type":"LearningResource","name":"Your first testbench","description":"A clock, a reset, inputs and an end: the parts every bench needs.","url":"https://ip.nirmaan.online/knowledge/your-first-testbench/","educationalLevel":"For students","timeRequired":"PT13M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Testbenches from zero</li><li aria-current="page">Your first testbench</li></ol></nav>
+<p class="eyebrow">Lesson 2 of 7 in Testbenches from zero · About 13 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Testbenches from zero, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Your first testbench</h1>
+<p class="lead" id="in-one-line">A testbench is the code that runs your design in a simulator: it makes a clock, holds the reset, sets the inputs at chosen times, and ends the run.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute the delay a simulator really waits when a delay is rounded to the time precision, and the clock period and frequency that follow;</li>
+<li>trace a bench of several <code>initial</code> and <code>always</code> blocks, which run side by side, to the time each input changes;</li>
+<li>explain why a bench whose clock never stops needs <code>$finish</code> to end.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> What a simulator does: time, events and delta cycles, <a href="/knowledge/clock-signal/">The clock</a>, <a href="/knowledge/registers-and-counters/">Registers, counters and shift registers</a>, Resets and Seeing your design: a first testbench and waveform.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (11)</summary><ol><li><a href="#picture">One clock line, two runs</a></li><li><a href="#stop-1">A bench is several blocks running side by side</a></li><li><a href="#stop-2">Time unit and time precision</a></li><li><a href="#stop-3">A clock generator</a></li><li><a href="#stop-4">Reset first, then inputs, between edges</a></li><li><a href="#stop-5">Ending the run: $finish</a></li><li><a href="#example">Worked example: rounding, then the counter bench</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band" id="picture">
+<div class="wrap">
+<h2>One clock line, two runs</h2>
+<p>Two small benches hold the same clock line, <code>always #2.5 clk = ~clk;</code>, with clk starting at 0. They differ only in their module names and their first line: <code>`timescale 1ns/1ps</code> in one, <code>`timescale 1ns/1ns</code> in the other. That line says what a delay of 1 means and how finely the simulator places a change in time. Each bench printed the time of every rising edge of clk.</p>
+<div class="panel kpic" id="prec" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="The two runs' rising edges as a table; scrolls sideways on a narrow screen">
+<table class="ktimes">
+<caption>Rising edges of clk as the two recorded runs printed them, and the period and frequency they give</caption>
+<thead><tr><th scope="col">Run</th><th scope="col">1ns/1ps</th><th scope="col">1ns/1ns</th></tr></thead>
+<tbody>
+<tr><th scope="row">First rise</th><td>2.5 ns</td><td data-kit-answer>3 ns</td></tr>
+<tr><th scope="row">Second rise</th><td>7.5 ns</td><td data-kit-answer>9 ns</td></tr>
+<tr><th scope="row">Third rise</th><td>12.5 ns</td><td data-kit-answer>15 ns</td></tr>
+<tr><th scope="row">Period</th><td>5 ns</td><td data-kit-answer>6 ns</td></tr>
+<tr><th scope="row">Frequency</th><td>200 MHz</td><td data-kit-answer>about 166.7 MHz</td></tr>
+</tbody>
+</table>
+</div>
+<ol data-kit-steps data-kit-answer>
+<li>1ns/1ps: 2.5 ns is 2,500 steps of 1 ps, so the delay is kept as written. clk changes every 2.5 ns and rises at 2.5, 7.5 and 12.5 ns: a period of 5 ns, 200 MHz.</li>
+<li>1ns/1ns: the smallest step is 1 ns, and 2.5 ns is not a whole number of steps. The delay was rounded to 3 ns, so clk changes every 3 ns and first rises at 3 ns, then at 9 and 15 ns.</li>
+<li>Two waits of 3 ns make a period of 6 ns, not 5, so the frequency is 1 / 6 ns, about 166.7 MHz instead of 200 MHz. The line never says 3: the rounding does.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the two runs">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">1ns/1ps</button>
+<button type="button" data-kit-at="1">1ns/1ns</button>
+<button type="button" data-kit-at="2">Period</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">The 1ns/1ps clock first rises at 2.5 ns. Predict when the 1ns/1ns clock first rises, then press Next.</p>
+</div>
+</div>
+<p class="cap">Times printed by two recorded runs in a Verilog simulator, one per bench; the period and frequency are worked out from them. Both benches are in full under Time unit and time precision.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>A bench is several blocks running side by side</h2>
+<p>A testbench is a module that holds the design being tested, the design under test, and makes its inputs. It usually has no ports of its own, and it is not meant to be built into a chip. Most of a bench is a handful of blocks of two kinds. An <code>initial</code> block starts at time 0 and runs its statements once, top to bottom. An <code>always</code> block also starts at time 0, and each time it reaches its end it starts again, for as long as the run lasts.</p>
+<p>All the blocks of a bench start together and run side by side. Inside one block a delay such as <code>#12</code> pauses that block alone, and its delays add up: after <code>#22 en = 1'b1;</code> the line <code>#30 en = 1'b0;</code> acts 30 later, at 52 (the next stop says 30 of what). Delays in different blocks do not add, because each block keeps its own place in time: one block that waits <code>#12</code> and another that waits <code>#22</code> act at 12 and at 22.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Time unit and time precision</h2>
+<p>A delay is a bare number. The directive <code>`timescale 1ns/1ps</code> on a file's first line says what it counts. The first value is the <dfn id="term-time-unit">time unit</dfn>: what a delay of 1 means in that file, here 1 ns, so <code>#12</code> waits 12 ns. The second is the <dfn id="term-time-precision">time precision</dfn>: the smallest step of time the simulator keeps for that file, here 1 ps. A delay is rounded to a whole number of precision steps before it is waited.</p>
+<p>Under 1ns/1ps, <code>#2.5</code> is 2,500 steps and is kept. Under 1ns/1ns it must become a whole number of nanoseconds, and the run made it 3. A third recorded bench, not shown, waited 1 ns for <code>#1.4</code> under 1ns/1ns: a delay goes to the nearest whole step. The two benches of the picture:</p>
+<div class="kcodes">
+<div><p><code>clk_ps.sv</code></p>
+<pre class="kcode" tabindex="0" role="group" aria-label="clk_ps.sv; scrolls sideways on a narrow screen">`timescale 1ns/1ps
+module clk_ps;
+    logic clk;
+
+    initial clk = 1'b0;
+    always #2.5 clk = ~clk;
+
+    always @(posedge clk)
+        $display("clk rises at %0.1f ns", $realtime);
+
+    initial #20 $finish;
+endmodule
+</pre></div>
+<div><p><code>clk_ns.sv</code></p>
+<pre class="kcode" tabindex="0" role="group" aria-label="clk_ns.sv; scrolls sideways on a narrow screen">`timescale 1ns/1ns
+module clk_ns;
+    logic clk;
+
+    initial clk = 1'b0;
+    always #2.5 clk = ~clk;
+
+    always @(posedge clk)
+        $display("clk rises at %0.1f ns", $realtime);
+
+    initial #20 $finish;
+endmodule
+</pre></div>
+</div>
+<p>The block under <code>always @(posedge clk)</code> waits for each rising edge of clk and prints <code>$realtime</code>, the time now; the runs printed it with its fraction, 2.5 under 1ns/1ps.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: rounding adds up, and times in precision steps</summary>
+<p>Rounding happens on every delay, so the error can grow over a long run: under <code>`timescale 1ns/100ps</code> a delay of 10/3 ns is waited as 3.3 ns each time, about 0.033 ns short, and a clock built from it falls further behind with every change. Icarus Verilog reports times in precision steps: the 1ns/1ps run reported its end as <code>$finish called at 20000 (1ps)</code>, 20,000 steps of 1 ps, which is 20 ns.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>A clock generator</h2>
+<p>A <dfn id="term-clock-generator">clock generator</dfn> is the part of a bench that makes the clock: a starting value, and an <code>always</code> block that inverts the clock after a fixed delay, over and over. In the counter bench of the worked example it is two lines, <code>initial clk = 1'b0;</code> and <code>always #5 clk = ~clk;</code>, with 1 ns units.</p>
+<p>clk starts at 0, and every 5 ns the block flips it. One <a href="/knowledge/clock-signal/#term-clock-period">clock period</a> holds two flips, so the period is 2 &times; 5 = 10 ns and the frequency 1 / 10 ns = 100 MHz. The first rising edge comes after the first wait, at 5 ns, then at 15, 25, 35 ns and on. The period is always twice the delay as waited, after rounding: <code>always #2.5 clk = ~clk;</code> under 1ns/1ns waits 3 ns, so its period is 6 ns.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Reset first, then inputs, between edges</h2>
+<p>The design here is a <a href="/knowledge/registers-and-counters/#term-counter">counter</a> that counts from 0 to 9 and back to 0. Besides the clock it has a reset, rst, and an enable, en. At each rising edge it goes to 0 while rst is 1, adds one while en is 1, and otherwise holds its value. Its reset is synchronous: it acts only at a rising edge, like the other inputs.</p>
+<p>Until the first edge with rst at 1, count shows x: the simulator has no value for it yet. So the bench sets rst to 1 at time 0, keeps it there across the edge at 5 ns, where count becomes 0, and lets it go at 12 ns. Only after that does en rise, at 22 ns.</p>
+<p>Every input changes at 12, 22 or 52 ns, never at 5, 15, 25 ns or another rising edge. When the bench changes an input at the very instant the design reads it, the outcome depends on which of the two blocks the simulator runs first, and that order is not fixed. A later lesson of this course, Driving at the right time, shows why and the clean ways to drive at an edge. Between edges, nothing in this design is reading.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: inputs from a file and from the command line</summary>
+<p>A long list of inputs, each with the outputs expected for it, can sit in a text file that the bench reads as it runs: into an array with <code>$readmemh</code>, or line by line with <code>$fopen</code> and <code>$fscanf</code>. Icarus Verilog's runner also passes arguments that start with + to the bench, which reads them with <code>$value$plusargs</code> or <code>$test$plusargs</code>, so one compiled bench can run with different values without being compiled again.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Ending the run: $finish</h2>
+<p>A clock generator never runs out of work: each time it flips clk, the block starts again and waits to flip it once more, so there is always a next change, and the run would never end. A bench with a clock needs <code>$finish</code>, a system task that ends the run. In the counter bench the last <code>initial</code> block waits 60 ns, looks at count once and calls <code>$finish</code>.</p>
+<p>That look compares count with 3, the value worked out by hand for 60 ns, and prints PASS or FAIL. One comparison at the end is not much of a check; the next lesson of this course, Self-checking tests and reference models, makes the bench compare its outputs all the way through.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: $stop and $finish</summary>
+<p><code>$stop</code> pauses a run instead of ending it: in a simulator's interactive mode the user can look around and then carry on from the same time. <code>$finish</code> ends the run for good.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: rounding, then the counter bench</h2>
+<p>Rounding. Under 1ns/1ns, <code>#2.5</code> rounds to 3 ns. The period is 2 &times; 3 = 6 ns and the frequency 1 / 6 ns = 166.7 MHz, to one decimal place. The rises come at 3, 3 + 6 = 9 and 9 + 6 = 15 ns, as the run printed.</p>
+<p>The counter bench has four blocks after the design: the clock generator, one <code>initial</code> block for reset, one for the input en, and one that records every change to a file, takes one look and ends the run.</p>
+<div class="kcodes">
+<div><p><code>counter_tb.sv</code>, the bench</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="counter_tb.sv; scrolls sideways on a narrow screen">`timescale 1ns/1ns
+module counter_tb;
+    logic       clk;
+    logic       rst;
+    logic       en;
+    logic [3:0] count;
+
+    counter dut (.clk(clk), .rst(rst), .en(en), .count(count));
+
+    // the clock generator
+    initial clk = 1'b0;
+    always #5 clk = ~clk;
+
+    // reset
+    initial begin
+        rst = 1'b1;
+        #12 rst = 1'b0;
+    end
+
+    // inputs
+    initial begin
+        en = 1'b0;
+        #22 en = 1'b1;
+        #30 en = 1'b0;
+    end
+
+    // the record, one look at count, and the end
+    initial begin
+        $dumpfile("counter.vcd");
+        $dumpvars(0, counter_tb);
+        #60;
+        if (count == 4'd3) $display("PASS: count is 3 at %0t ns", $time);
+        else               $display("FAIL: count is %0d at %0t ns", count, $time);
+        $finish;
+    end
+endmodule
+</pre></div>
+<div><p><code>counter.sv</code>, the design under test</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="counter.sv; scrolls sideways on a narrow screen">`timescale 1ns/1ns
+module counter (
+    input  logic       clk,
+    input  logic       rst,
+    input  logic       en,
+    output logic [3:0] count
+);
+    always_ff @(posedge clk) begin
+        if (rst)
+            count &lt;= 4'd0;
+        else if (en)
+            count &lt;= (count == 4'd9) ? 4'd0 : count + 4'd1;
+    end
+endmodule
+</pre></div>
+</div>
+<p>Tracing it, block by block: rising edges at 5, 15, 25, 35, 45 and 55 ns; rst is 1 from 0 to 12 ns; en is 0, then 1 at 22 ns, then 0 at 22 + 30 = 52 ns; the run ends at 60 ns. Edge by edge: at 5 ns rst is 1, so count becomes 0. At 15 ns rst and en are 0: count holds 0. At 25, 35 and 45 ns en is 1: 1, 2, 3. At 55 ns en is 0: count holds 3. At 60 ns the look finds 3 and the run printed <code>PASS: count is 3 at 60 ns</code>.</p>
+<figure class="kfig" id="cw-player" data-kit="wave" data-kit-say="At {t}: {v}.">
+<div class="kscroll kwave" tabindex="0" role="group" aria-label="The counter bench's waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="cw" viewBox="0 0 1148 220" role="img" aria-label="Waveform of the recorded run, 0 to 60 ns. clk rises at 5, 15, 25, 35, 45 and 55 ns. rst falls at 12 ns. en rises at 22 ns and falls at 52 ns. count is 0 from 5 ns, 1 from 25 ns, 2 from 35 ns and 3 from 45 ns to the end."><g class="kd-cycle" id="cw-c0" data-cycle="0" data-t0="0" data-t1="5" data-x0="96" data-x1="160" data-time="0 ns" data-values="clk=0;rst=1;en=0;count=x"><rect class="kd-slot" x="96" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c1" data-cycle="1" data-t0="5" data-t1="10" data-x0="160" data-x1="224" data-time="5 ns" data-values="clk=1;rst=1;en=0;count=0"><rect class="kd-slot" x="160" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c2" data-cycle="2" data-t0="10" data-t1="12" data-x0="224" data-x1="288" data-time="10 ns" data-values="clk=0;rst=1;en=0;count=0"><rect class="kd-slot" x="224" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c3" data-cycle="3" data-t0="12" data-t1="15" data-x0="288" data-x1="352" data-time="12 ns" data-values="clk=0;rst=0;en=0;count=0"><rect class="kd-slot" x="288" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c4" data-cycle="4" data-t0="15" data-t1="20" data-x0="352" data-x1="416" data-time="15 ns" data-values="clk=1;rst=0;en=0;count=0"><rect class="kd-slot" x="352" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c5" data-cycle="5" data-t0="20" data-t1="22" data-x0="416" data-x1="480" data-time="20 ns" data-values="clk=0;rst=0;en=0;count=0"><rect class="kd-slot" x="416" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c6" data-cycle="6" data-t0="22" data-t1="25" data-x0="480" data-x1="544" data-time="22 ns" data-values="clk=0;rst=0;en=1;count=0"><rect class="kd-slot" x="480" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c7" data-cycle="7" data-t0="25" data-t1="30" data-x0="544" data-x1="608" data-time="25 ns" data-values="clk=1;rst=0;en=1;count=1"><rect class="kd-slot" x="544" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c8" data-cycle="8" data-t0="30" data-t1="35" data-x0="608" data-x1="672" data-time="30 ns" data-values="clk=0;rst=0;en=1;count=1"><rect class="kd-slot" x="608" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c9" data-cycle="9" data-t0="35" data-t1="40" data-x0="672" data-x1="736" data-time="35 ns" data-values="clk=1;rst=0;en=1;count=2"><rect class="kd-slot" x="672" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c10" data-cycle="10" data-t0="40" data-t1="45" data-x0="736" data-x1="800" data-time="40 ns" data-values="clk=0;rst=0;en=1;count=2"><rect class="kd-slot" x="736" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c11" data-cycle="11" data-t0="45" data-t1="50" data-x0="800" data-x1="864" data-time="45 ns" data-values="clk=1;rst=0;en=1;count=3"><rect class="kd-slot" x="800" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c12" data-cycle="12" data-t0="50" data-t1="52" data-x0="864" data-x1="928" data-time="50 ns" data-values="clk=0;rst=0;en=1;count=3"><rect class="kd-slot" x="864" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c13" data-cycle="13" data-t0="52" data-t1="55" data-x0="928" data-x1="992" data-time="52 ns" data-values="clk=0;rst=0;en=0;count=3"><rect class="kd-slot" x="928" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c14" data-cycle="14" data-t0="55" data-t1="60" data-x0="992" data-x1="1056" data-time="55 ns" data-values="clk=1;rst=0;en=0;count=3"><rect class="kd-slot" x="992" y="8" width="64" height="176"/></g><g class="kd-cycle" id="cw-c15" data-cycle="15" data-t0="60" data-t1="65" data-x0="1056" data-x1="1120" data-time="60 ns" data-values="clk=0;rst=0;en=0;count=3"><rect class="kd-slot" x="1056" y="8" width="64" height="176"/></g><g class="kd-sig kd-sig-bit" data-signal="clk"><text class="kd-name" x="84" y="35" text-anchor="end">clk</text><path class="kd-line" d="M96 44H160"/><path class="kd-line" d="M160 16H224"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M224 44H352"/><path class="kd-line kd-edge" d="M224 16V44"/><path class="kd-line" d="M352 16H416"/><path class="kd-line kd-edge" d="M352 16V44"/><path class="kd-line" d="M416 44H544"/><path class="kd-line kd-edge" d="M416 16V44"/><path class="kd-line" d="M544 16H608"/><path class="kd-line kd-edge" d="M544 16V44"/><path class="kd-line" d="M608 44H672"/><path class="kd-line kd-edge" d="M608 16V44"/><path class="kd-line" d="M672 16H736"/><path class="kd-line kd-edge" d="M672 16V44"/><path class="kd-line" d="M736 44H800"/><path class="kd-line kd-edge" d="M736 16V44"/><path class="kd-line" d="M800 16H864"/><path class="kd-line kd-edge" d="M800 16V44"/><path class="kd-line" d="M864 44H992"/><path class="kd-line kd-edge" d="M864 16V44"/><path class="kd-line" d="M992 16H1056"/><path class="kd-line kd-edge" d="M992 16V44"/><path class="kd-line" d="M1056 44H1120"/><path class="kd-line kd-edge" d="M1056 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="rst"><text class="kd-name" x="84" y="79" text-anchor="end">rst</text><path class="kd-line" d="M96 60H288"/><path class="kd-line" d="M288 88H1120"/><path class="kd-line kd-edge" d="M288 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="en"><text class="kd-name" x="84" y="123" text-anchor="end">en</text><path class="kd-line" d="M96 132H480"/><path class="kd-line" d="M480 104H928"/><path class="kd-line kd-edge" d="M480 104V132"/><path class="kd-line" d="M928 132H1120"/><path class="kd-line kd-edge" d="M928 104V132"/></g><g class="kd-sig kd-sig-bus" data-signal="count"><text class="kd-name" x="84" y="167" text-anchor="end">count</text><polygon class="kd-bus kd-x" points="96,162 100,148 156,148 160,162 156,176 100,176"/><text class="kd-val" x="128" y="167" text-anchor="middle">x</text><polygon class="kd-bus" points="160,162 164,148 540,148 544,162 540,176 164,176"/><text class="kd-val" x="352" y="167" text-anchor="middle">0</text><polygon class="kd-bus" points="544,162 548,148 668,148 672,162 668,176 548,176"/><text class="kd-val" x="608" y="167" text-anchor="middle">1</text><polygon class="kd-bus" points="672,162 676,148 796,148 800,162 796,176 676,176"/><text class="kd-val" x="736" y="167" text-anchor="middle">2</text><polygon class="kd-bus" points="800,162 804,148 1116,148 1120,162 1116,176 804,176"/><text class="kd-val" x="960" y="167" text-anchor="middle">3</text></g><path class="kd-tick" d="M96 184v6M160 184v6M224 184v6M288 184v6M352 184v6M416 184v6M480 184v6M544 184v6M608 184v6M672 184v6M736 184v6M800 184v6M864 184v6M928 184v6M992 184v6M1056 184v6M1120 184v6"/><text class="kd-time" x="96" y="208" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="208" text-anchor="middle">5 ns</text><text class="kd-time" x="224" y="208" text-anchor="middle">10 ns</text><text class="kd-time" x="288" y="208" text-anchor="middle">12 ns</text><text class="kd-time" x="352" y="208" text-anchor="middle">15 ns</text><text class="kd-time" x="416" y="208" text-anchor="middle">20 ns</text><text class="kd-time" x="480" y="208" text-anchor="middle">22 ns</text><text class="kd-time" x="544" y="208" text-anchor="middle">25 ns</text><text class="kd-time" x="608" y="208" text-anchor="middle">30 ns</text><text class="kd-time" x="672" y="208" text-anchor="middle">35 ns</text><text class="kd-time" x="736" y="208" text-anchor="middle">40 ns</text><text class="kd-time" x="800" y="208" text-anchor="middle">45 ns</text><text class="kd-time" x="864" y="208" text-anchor="middle">50 ns</text><text class="kd-time" x="928" y="208" text-anchor="middle">52 ns</text><text class="kd-time" x="992" y="208" text-anchor="middle">55 ns</text><text class="kd-time" x="1056" y="208" text-anchor="middle">60 ns</text><text class="kd-time" x="1120" y="208" text-anchor="middle">65 ns</text><path class="kd-cursor" id="cw-cursor" d="M0 8V184"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the run">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Press Next to put the cursor on the first change of the run.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="cw-table"><caption>The run, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">clk</th><th scope="col">rst</th><th scope="col">en</th><th scope="col">count</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>0</td><td>1</td><td>0</td><td>x</td></tr><tr data-cycle="1"><th scope="row">1</th><td>5 ns</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>10 ns</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>12 ns</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>15 ns</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>20 ns</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="6"><th scope="row">6</th><td>22 ns</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr data-cycle="7"><th scope="row">7</th><td>25 ns</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr data-cycle="8"><th scope="row">8</th><td>30 ns</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr data-cycle="9"><th scope="row">9</th><td>35 ns</td><td>1</td><td>0</td><td>1</td><td>2</td></tr><tr data-cycle="10"><th scope="row">10</th><td>40 ns</td><td>0</td><td>0</td><td>1</td><td>2</td></tr><tr data-cycle="11"><th scope="row">11</th><td>45 ns</td><td>1</td><td>0</td><td>1</td><td>3</td></tr><tr data-cycle="12"><th scope="row">12</th><td>50 ns</td><td>0</td><td>0</td><td>1</td><td>3</td></tr><tr data-cycle="13"><th scope="row">13</th><td>52 ns</td><td>0</td><td>0</td><td>0</td><td>3</td></tr><tr data-cycle="14"><th scope="row">14</th><td>55 ns</td><td>1</td><td>0</td><td>0</td><td>3</td></tr><tr data-cycle="15"><th scope="row">15</th><td>60 ns</td><td>0</td><td>0</td><td>0</td><td>3</td></tr></tbody></table>
+</div>
+</figure>
+<p class="cap">Drawn from the recorded run of this bench in Icarus Verilog. Each column is one change, not to scale: the time under it says when. Simplified model: RTL with no delays inside the design; outputs change at the clock edge.</p>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Switch the precision and read what each run printed. From the rises, work out the period, the frequency and the next rise the run did not reach before it ended at 20 ns.</p>
+<div class="panel kpic" id="try" data-kit="stepper">
+<ol data-kit-steps>
+<li>1ns/1ps printed: <code>clk rises at 2.5 ns</code>, <code>7.5 ns</code>, <code>12.5 ns</code>, <code>17.5 ns</code>, then <code>$finish called at 20000 (1ps)</code>. Period 5 ns, 200 MHz; the next rise would be at 22.5 ns.</li>
+<li>1ns/1ns printed: <code>clk rises at 3.0 ns</code>, <code>9.0 ns</code>, <code>15.0 ns</code>, then <code>$finish called at 20 (1ns)</code>. Only three rises fit: period 6 ns, about 166.7 MHz; the next rise would be at 21 ns.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Pick a run">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">1ns/1ps</button>
+<button type="button" data-kit-at="1">1ns/1ns</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Pick a run to read what it printed.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A bench has <code>always #1.4 clk = ~clk;</code> under <code>`timescale 1ns/1ns</code>, with clk starting at 0. What is the clock period?</legend>
+<label><input type="radio" name="q1" value="a"> 2.8 ns</label>
+<label><input type="radio" name="q1" value="b"> 2 ns, so 500 MHz</label>
+<label><input type="radio" name="q1" value="c"> 4 ns</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that keeps 1.4 as written. With a 1 ns precision the delay is rounded before it is waited.</li>
+<li data-kit-for="b" data-kit-right>Yes. 1.4 rounds to the nearest whole nanosecond, 1, so clk flips every 1 ns and the period is 2 ns: 1 / 2 ns = 500 MHz.</li>
+<li data-kit-for="c">Not quite: that rounds 1.4 up to 2. It goes to the nearest whole step, 1.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Under <code>`timescale 1us/1ns</code>, how long does <code>#3</code> wait?</legend>
+<label><input type="radio" name="q2" value="a"> 3 ns</label>
+<label><input type="radio" name="q2" value="b"> 3 us</label>
+<label><input type="radio" name="q2" value="c"> 3,000 us</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 1 ns is the precision, the smallest step. A delay counts in the time unit, the first value.</li>
+<li data-kit-for="b" data-kit-right>Yes. The time unit is 1 us, so <code>#3</code> waits 3 us; it is already a whole number of 1 ns steps, so nothing is rounded.</li>
+<li data-kit-for="c">Not quite: that is 1,000 times too long. 3 us is 3,000 steps of 1 ns, not 3,000 us.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Two <code>initial</code> blocks start at time 0, with 1 ns units. One waits <code>#12</code> and sets rst to 0; the other waits <code>#20</code> and sets en to 1. When does each change?</legend>
+<label><input type="radio" name="q3" value="a"> rst at 12 ns, en at 32 ns</label>
+<label><input type="radio" name="q3" value="b"> rst at 12 ns, en at 20 ns</label>
+<label><input type="radio" name="q3" value="c"> Both at 20 ns</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that adds the delays as if both lines were in one block. Each block keeps its own time from 0.</li>
+<li data-kit-for="b" data-kit-right>Yes. Both blocks start at 0 and run side by side, so their delays do not add.</li>
+<li data-kit-for="c">Not quite: neither block waits for the other. rst changes when its own block has waited 12 ns.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A bench has the clock line <code>always #5 clk = ~clk;</code> and no <code>$finish</code> anywhere. What happens when it runs?</legend>
+<label><input type="radio" name="q4" value="a"> It ends when its last <code>initial</code> block is done</label>
+<label><input type="radio" name="q4" value="b"> It ends after one clock period</label>
+<label><input type="radio" name="q4" value="c"> It does not end on its own</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the <code>always</code> block is still running, and it always has a next flip waiting.</li>
+<li data-kit-for="b">Not quite: an <code>always</code> block starts again each time it reaches its end, so the clock keeps going.</li>
+<li data-kit-for="c" data-kit-right>Yes. The clock always has a next change, so the run never runs out of work; <code>$finish</code> is what ends it.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A counter with a synchronous reset has rising edges at 5, 15 and 25 ns. Its reset is 1 from 8 ns to 18 ns. At which edge does the counter clear?</legend>
+<label><input type="radio" name="q5" value="a"> At 8 ns, when the reset rises</label>
+<label><input type="radio" name="q5" value="b"> At 15 ns</label>
+<label><input type="radio" name="q5" value="c"> At 5 ns and at 15 ns</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: a synchronous reset acts only at a rising edge, and 8 ns is not one.</li>
+<li data-kit-for="b" data-kit-right>Yes. 15 ns is the only rising edge while the reset is 1.</li>
+<li data-kit-for="c">Not quite: at 5 ns the reset is still 0, so that edge does not clear the counter.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A bench is several <code>initial</code> and <code>always</code> blocks that all start at time 0 and run side by side: delays add up inside one block, never across blocks.</li>
+<li><code>`timescale</code> gives the time unit, what a delay of 1 means, and the time precision, the step every delay is rounded to: <code>#2.5</code> under 1ns/1ns waits 3 ns, so the clock's period is 6 ns, not 5.</li>
+<li>A clock generator never runs out of changes. Hold reset across the first edge, change inputs between edges, and end the run with <code>$finish</code>.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-time-unit">time unit</a></li>
+<li><a href="#term-time-precision">time precision</a></li>
+<li><a href="#term-clock-generator">clock generator</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(4)</span></summary>
+<ol>
+<li><a href="https://eclipse.umbc.edu/robucci/cmpe316/lectures/L06__Events_Timing_and_Testbenches">Lecture 06: Events Timing and Basic Testbenches</a>, Ryan Robucci, UMBC CMPE 316, created 27 February 2025. Read on 9 December 2026.</li>
+<li><a href="https://people.ece.ubc.ca/~edc/2117.jan2023/lec4.pdf">ELEX 2117 Digital Techniques 2, lecture 4: Simulation</a>, UBC course notes, 2023 Winter Term. Read on 9 December 2026.</li>
+<li><a href="https://steveicarus.github.io/iverilog/usage/getting_started.html">Getting Started With Icarus Verilog</a>, Icarus Verilog documentation, Stephen Williams, 2024 to 2026. Read on 9 December 2026.</li>
+<li><a href="https://steveicarus.github.io/iverilog/usage/simulation.html">Simulation Using Icarus Verilog</a>, Icarus Verilog documentation, Stephen Williams, 2024 to 2026. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 2 of 7 in Testbenches from zero</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
