@@ -82,7 +82,7 @@ to CI.
 
 ## Drawing without a run
 
-Truth tables, K-maps (below) and bit rows need no simulator:
+Truth tables, K-maps (below), bit rows and number wheels need no simulator:
 
 ```
 python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \
@@ -196,6 +196,28 @@ In a `[[picture]]` the options go in `argv`, and `folder --check` compares the
 marked bytes like any others. Mark the picture and its `--format html` table
 the same way, or the table gives the answer away.
 
+## Number wheels
+
+```
+python3 scripts/knowledge_draw.py wheel --width 4 --from 6 --add 3 --highlight 1 \
+    --id wh4 --label "A 4-bit number wheel"
+```
+
+`wheel` draws every pattern of `--width` bits (3, 4 or 5) round a circle,
+0000 at the top and counting up clockwise, each labelled with its bits, its
+unsigned value and its two's complement value (outer, middle and inner ring;
+5-bit labels run along the spokes). Two cuts mark the wraps: unsigned between
+all ones and all zeros, signed between the largest positive and the most
+negative value. `--highlight` marks values (decimal, `0b` or `0x`; either
+reading of a pattern names it). `--from V --add K` draws one step: an arrow K
+places round (clockwise when K is positive) and three lines under the wheel,
+the sum in bits, then the unsigned and the signed reading with carry out and
+overflow. Each place carries `data-bits`, `data-unsigned` and `data-signed`;
+the step carries `data-from`, `data-add`, `data-to`, `data-carry` and
+`data-overflow`. The spacing assumes monospace text of at most 12 px; the
+drawing is at most 390 units wide. With `--format html` the wheel is a table
+in the same order, with a note on each marked place and each wrap.
+
 ## State machines
 
 A state diagram needs no simulator either. Write the machine as a small TOML
@@ -299,7 +321,7 @@ site's custom properties (in a player, lines and text in the text colour,
 shapes unfilled; `kd-wave` in `site/knowledge/kit/v1/wave.css`, `kd-fsm` in
 `fsm.css`).
 Classes: `kd` on every drawing, then `kd-tt`, `kd-kmap`, `kd-gate`, `kd-circuit`,
-`kd-bits`, `kd-wave` or `kd-fsm`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
+`kd-bits`, `kd-wheel`, `kd-wave` or `kd-fsm`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
 `kd-tt-bg`, `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; K-maps `kd-km-head`,
 `kd-km-rows`, `kd-km-cols`, `kd-km-code` (a Gray code), `kd-km-cell` (with
 `data-row`, `data-in`, `data-value`), `kd-km-box`, `kd-km-m` (the row, `m3`),
@@ -309,7 +331,12 @@ line), and with `--format html` `kd-km-table` and `kd-km-groups`; gates `kd-gate
 `kd-gate-back` (the extra curve of xor and xnor), `kd-bubble`, `kd-wire`,
 `kd-name`, `kd-v`; circuits also `kd-g` (one gate, with `data-gate`), `kd-dot`
 (a branch), `kd-net` (an inner net's name), `kd-state-table`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
-`kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`; waveforms `kd-cycle` (with
+`kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`; number wheels `kd-wh-ring` (a
+circle: give it no fill), `kd-wh-pos` (plus `kd-wh-on`, `kd-wh-from`,
+`kd-wh-to`), `kd-wh-dot`, `kd-wh-b`, `kd-wh-u`, `kd-wh-s`, `kd-wh-key`,
+`kd-wh-wrap` (plus `kd-wh-wrap-signed` or `kd-wh-wrap-unsigned`),
+`kd-wh-cut`, `kd-wh-note`, `kd-wh-step`, `kd-wh-arc` (no fill), `kd-wh-head`;
+waveforms `kd-cycle` (with
 `data-cycle`, `data-t0`, `data-t1`, `data-x0`, `data-x1`, `data-time`,
 `data-values`), `kd-slot`, `kd-sig`, `kd-clk`, `kd-sig-bit`, `kd-sig-bus`,
 `kd-name`, `kd-line`, `kd-edge`, `kd-x`, `kd-z`, `kd-bus`, `kd-val`,
