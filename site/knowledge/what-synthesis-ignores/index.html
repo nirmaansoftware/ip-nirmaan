@@ -165,7 +165,7 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>One module, two readers: the simulator and synthesis</h2>
-<p>The module below, mixed, has an <code>assign</code> line, a start value, a flip-flop, a message and a block that computes y2. In this lesson "chip" means an ASIC: a chip whose circuit is fixed when it is made, as most chips are; an <a href="/knowledge/kinds-of-chips/">FPGA</a>, whose wiring can be changed later, is different (stop 4). A second module, mixed_tb, sets a and b over time, makes a clock clk that rises at 5, 15, 25 and 35 ns, and records every change; it runs only in the simulator and is never synthesized.</p>
+<p>The module below, mixed, has an <code>assign</code> line, which keeps y1 equal to a XOR b, a start value, a flip-flop, a message and a block that computes y2. In this lesson "chip" means an ASIC: a chip whose circuit is fixed when it is made; an <a href="/knowledge/kinds-of-chips/">FPGA</a>, whose wiring can be changed later, is different (stop 4). A second module, mixed_tb, sets a and b over time, makes a clock clk that rises at 5, 15, 25 and 35 ns, and records every change; it runs only in the simulator and is never synthesized.</p>
 <p class="kcap">Lint clean. File mixed.v.</p>
 <pre class="kcode" tabindex="0" role="group" aria-label="mixed.v"><code>`timescale 1ns/1ns
 module mixed (
@@ -204,7 +204,7 @@ endmodule</code></pre>
 </div>
 </div>
 <ol data-kit-steps data-kit-answer>
-<li><code>assign #3 y1 = a ^ b;</code> The simulator holds each new value of y1 back 3 ns: y1 is x until 3 ns, then changes at 3, 13, 23 and 33 ns. Synthesis builds an XOR gate and ignores the 3.</li>
+<li><code>assign #3 y1 = a ^ b;</code> The simulator holds each new value of y1 back 3 ns: y1 is x, unknown, until 3 ns, then changes at 3, 13, 23 and 33 ns. Synthesis builds an XOR gate and ignores the 3.</li>
 <li><code>initial q = 1'b1;</code> The simulator makes q 1 at 0 ns, before any clock edge. A chip's flip-flop cannot load that value: it starts holding 0 or 1, and nobody can say which.</li>
 <li><code>q &lt;= a;</code> Here the two agree: at each rising edge of clk q takes a, in the simulator and in the flip-flop synthesis builds.</li>
 <li><code>$display(...)</code> The simulator prints a line at each rising edge, <code>5 ns: q gets 1</code> first. The chip gets no gate for it.</li>
@@ -222,7 +222,7 @@ endmodule</code></pre>
 <button type="button" data-kit-at="5">10 ns</button>
 <button type="button" class="go" data-kit-next>Next</button>
 </div>
-<p data-kit-readout aria-live="polite">b rises at 10 ns while a = 1. Predict y2_rtl, from the simulator running mixed.v, and y2_net, from a run of the netlist synthesis made, then press Next.</p>
+<p data-kit-readout aria-live="polite">b rises at 10 ns while a = 1. Predict y2_rtl, from the simulator running mixed.v, and y2_net, from a run of the netlist, the list of gates synthesis made, then press Next.</p>
 </div>
 </div>
 <p class="cap">y2_rtl is mixed's output y2 in a recorded run in a Verilog simulator (Icarus Verilog). y2_net is the output of the netlist Yosys, an open synthesis tool, made from a module holding only mixed's y2 line, simulated beside it with the same a and b. Each column is one change, not to scale: the time under it says when. Simplified model: the netlist is simulated with zero gate delay; a real chip adds its gates' delays.</p>
@@ -232,10 +232,10 @@ endmodule</code></pre>
 <div class="wrap">
 <h2>One language, two jobs</h2>
 <p>Verilog was first made for building simulators of hardware, not for describing hardware that a tool would then build. So one file has two readers. A simulator runs the whole language. Synthesis turns the description into a netlist, the list of gates and wires a chip is built from (RTL is hardware, not a program), and it can use only the <dfn id="term-synthesizable-subset">synthesizable subset</dfn>: the parts of the language that describe gates, flip-flops and the wires between them.</p>
-<p>Lines outside the subset do not stop a simulation, and synthesis does not build them. In the recorded runs Yosys ignored one such line without a word and stopped on another. When the simulator and the hardware behave differently for the same code, that is a <dfn id="term-simulation-synthesis-mismatch">simulation-synthesis mismatch</dfn>: a design can pass every simulation and still be built to do something else.</p>
+<p>Lines outside the subset do not stop a simulation, and synthesis builds no gates for them. In the recorded run Yosys dropped mixed's <code>#3</code> without a word, and stopped on its <code>initial</code> line only at a last step that asked for flip-flops with no start value (stop 4). When the simulator and the hardware behave differently for the same code, that is a <dfn id="term-simulation-synthesis-mismatch">simulation-synthesis mismatch</dfn>: a design can pass every simulation and still be built to do something else.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: the subset is written down</summary>
-<p>The synthesizable subset of Verilog has its own standard, IEEE 1364.1. Yosys names it twice: its documentation lists the non-synthesizable features that standard defines as unsupported, and in our run its note on the y2 line said it followed that standard. Project rules narrow the subset further; a course's rules may ban constructs a tool would accept.</p>
+<p>The synthesizable subset of Verilog is written down in a standard of its own, IEEE 1364.1 (2002). Yosys names it twice: its documentation lists the non-synthesizable features that standard defines as unsupported, and in our run its note on the y2 line said it followed that standard. Project rules narrow the subset further; a course's rules may ban constructs a tool would accept.</p>
 </details>
 </div>
 </section>
@@ -265,7 +265,7 @@ endmodule</code></pre>
 <div class="wrap">
 <h2>initial: a start value an ASIC cannot load</h2>
 <p>An <dfn id="term-initial-block">initial block</dfn> runs once, at 0 ns, when the simulation starts. In the run <code>initial q = 1'b1;</code> made q 1 from 0 ns, before the first clock edge at 5 ns.</p>
-<p>A chip has no "0 ns" that code can act at. A storage element starts holding 0 or 1 when the power comes on, and which one cannot be predicted (<a href="/knowledge/why-circuits-need-memory/">Why circuits need memory</a>, Go deeper on stop 5). An ASIC flip-flop has no way to load a start value written in code. Asked to map mixed's flip-flop to a plain flip-flop cell with no start value, the recorded Yosys run stopped with an error: initialized flip-flops are not supported. Tools differ in what they report, but none puts the 1 into the chip.</p>
+<p>A chip has no "0 ns" that code can act at. A storage element starts holding 0 or 1 when the power comes on, and which one cannot be predicted (<a href="/knowledge/why-circuits-need-memory/">Why circuits need memory</a>, Go deeper on stop 5). An ASIC flip-flop has no way to load a start value written in code. In the recorded run, Yosys's synthesis step took the line without a warning. A last step then asked Yosys to map mixed's flip-flop onto a plain flip-flop cell, one with no start value, and Yosys stopped with an error: it could not map a flip-flop that had one. Whatever a tool reports, nothing in an ASIC makes q start at 1.</p>
 <p>A start value in an ASIC comes from a reset (Resets): an input that puts the register into a value chosen in advance, on purpose, after power-up.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: FPGAs are different</summary>
@@ -277,7 +277,7 @@ endmodule</code></pre>
 <div class="wrap">
 <h2>Sensitivity lists: the simulator obeys them, synthesis builds from the code</h2>
 <p>The list in <code>always @(a)</code> is the block's sensitivity list (Sequential logic: blocking and nonblocking): the signals that wake it. The simulator obeys it exactly, so <code>y2 = a &amp; b</code> runs only when a changes. Synthesis builds from the code instead: <code>a &amp; b</code> is an AND gate, and a gate follows both its inputs all the time. The netlist Yosys wrote holds one line, <code>assign y2 = a &amp; b;</code>, and Yosys printed a note: it assumed the block was purely combinational and recommended <code>@*</code> for a better match of synthesis and simulation. Verilator's lint check, which reads code for likely mistakes without running it (Lint and coding style), reported nothing on mixed.v.</p>
-<p>For a combinational block, then, the list changes only the simulation. For an edge-triggered block, <code>@(posedge clk)</code>, it decides the hardware too: a flip-flop acts only at the listed edge. The fix for combinational code is to list nothing by hand: <code>always_comb</code> (Combinational logic and the accidental latch), or <code>always @*</code> in Verilog-2001, wakes on every signal the block reads.</p>
+<p>For a combinational block, then, the list changes only the simulation. For an edge-triggered block, <code>always @(posedge clk)</code> or SystemVerilog's <code>always_ff</code>, it decides the hardware too: a flip-flop acts only at the listed edge. The fix for combinational code is to list nothing by hand: <code>always_comb</code> (Combinational logic and the accidental latch), or <code>always @*</code> in Verilog-2001, wakes on every signal the block reads.</p>
 <p class="kcap">Lint clean. File and_comb.sv.</p>
 <pre class="kcode" tabindex="0" role="group" aria-label="and_comb.sv"><code>`timescale 1ns/1ns
 module and_comb (
@@ -375,7 +375,7 @@ endmodule</code></pre>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a">Not quite: that is what the simulator shows. An ASIC flip-flop cannot load an <code>initial</code> value.</li>
-<li data-kit-for="b" data-kit-right>Yes: each flip-flop starts holding 0 or 1, unpredictably. Only a reset gives a known start.</li>
+<li data-kit-for="b" data-kit-right>Yes: each flip-flop starts holding 0 or 1, unpredictably. A reset gives the counter a known start.</li>
 <li data-kit-for="c">Not quite: nothing sets the bits to 1 either; their start is unknown.</li>
 </ul>
 </details>

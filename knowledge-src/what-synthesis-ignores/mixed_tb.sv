@@ -28,16 +28,18 @@ module mixed_tb;
     initial begin
         $dumpfile("mixed.vcd");
         $dumpvars(0, mixed_tb);
-        a = 1'b1; b = 1'b0;
+        // Nonblocking, b first: a and b change once every block waits, and b
+        // is already 0 when a wakes mixed's y2 block (no race at 0 ns).
+        b <= 1'b0; a <= 1'b1;
         #1 check_y2(1'b0, 1'b0); check(y1, 1'bx, "y1"); check(q, 1'b1, "q");
         #3 check(y1, 1'b1, "y1");
-        #6 b = 1'b1;
+        #6 b <= 1'b1;
         #1 check_y2(1'b0, 1'b1); check(y1, 1'b1, "y1");
         #3 check(y1, 1'b0, "y1");
-        #6 a = 1'b0;
+        #6 a <= 1'b0;
         #1 check_y2(1'b0, 1'b0); check(q, 1'b1, "q");
         #3 check(y1, 1'b1, "y1");
-        #6 a = 1'b1;
+        #6 a <= 1'b1;
         #1 check_y2(1'b1, 1'b1); check(q, 1'b0, "q");
         #3 check(y1, 1'b0, "y1");
         #6 check(q, 1'b1, "q");
