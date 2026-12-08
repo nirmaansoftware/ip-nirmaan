@@ -17,7 +17,7 @@ Three files, self-hosted fonts and icons; no build step, no dependencies, no tra
 | `assets/fonts/`, `assets/motion/` | The self-hosted fonts (with their OFL licenses) and the page-transition masks, at the same paths as on nirmaan.online. |
 | `knowledge/index.html` | The knowledge overview: the topic tab bar (`.ktabs`, in `styles.css`) and one `product-card` per topic hub, on the same shell as `404.html` (nirmaan.online's nav, menu, page head, footer and dock). |
 | `knowledge/<hub>/index.html` | One page per topic tab (Making chips, Chip IP, ...): the same shell and tab bar, one `product-card` per explainer. |
-| `knowledge/<course>/index.html` | One page per published course, written whole by `scripts/knowledge_nav.py`: outcomes and every lesson with its time and level. |
+| `knowledge/<course>/index.html` | One page per published course, written whole by `scripts/knowledge_nav.py`: outcomes and every lesson with its time and level (a lesson not yet live shows "Coming soon", not linked). |
 | `knowledge/<slug>/` | One illustrated explainer each: `index.html` plus its script, on the same shell as the overview (nirmaan.online's nav, menu and footer, copied in by `scripts/knowledge_nav.py`) and the site's fonts and colours. Each page keeps its pictures' own inline `<style>`. |
 | `knowledge/explainer.css` | What sits inside an explainer's `<main>`, in the site's `pages` layer: the pictures' colour names mapped onto nirmaan.css tokens, the content base (headings, hero, panels, buttons, asides, quiz), the Go deeper, Who makes it and sources components, the jump list and pager band, and the parts of a lesson built from the template. IP-only; never a copy of a nirmaan.css component. |
 
@@ -38,8 +38,13 @@ and five tracks (the hubs); the twelve explainers are the course "Chips for ever
 order) and each `<course>.toml` lists every planned lesson. `python3 scripts/knowledge_nav.py` writes all
 navigation, the cards, the course pages and `sitemap.xml` from it (`--check` fails when out of step).
 A lesson pull request adds only `knowledge/<slug>/`, `docs/knowledge-factcheck/<slug>.md` and
-`knowledge-src/<slug>/` (`knowledge_nav.py guard` checks the paths); until its course is published the
-page is an unlinked, `noindex` draft. One pull request publishes a course by setting its lessons `live`.
+`knowledge-src/<slug>/` (`knowledge_nav.py guard` checks the paths); until the lesson is published the
+page is an unlinked, `noindex` draft. Each lesson is published on its own when it passes its checks (the
+founder's decision of 2026-12-07, an addendum to `council/records/2026-12-07-knowledge-courses.md`, in place
+of gate G5 publishing a whole course): a pull request sets that lesson's catalog row to `status = "live"`.
+A course is published, with its page, its track card, its notes and its sitemap entries, as soon as one of
+its lessons is live; its page lists every lesson in order, the ones not yet live as plain "Coming soon"
+text. The pager, the sitemap and the structured data name live lessons only.
 
 A new lesson starts from the template: `python3 scripts/knowledge_nav.py new <course> <slug>` (a `planned`
 lesson of that course) writes `knowledge/<slug>/index.html` from `scripts/knowledge_templates/lesson.html`,

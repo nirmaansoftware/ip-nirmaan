@@ -1,5 +1,6 @@
 """The Knowledge catalog (scripts/knowledge_catalog/) and what knowledge_nav.py makes of it (council
-record 2026-12-07: C3 slugs, C6 prerequisites, C20 catalog and numbering, C21 drafts and the path guard)."""
+record 2026-12-07: C3 slugs, C6 prerequisites, C20 catalog and numbering, C21 drafts and the path guard; and
+the founder's decision of 2026-12-07: a lesson is published on its own, a course is live once one lesson is)."""
 from __future__ import annotations
 
 import importlib.util
@@ -88,8 +89,9 @@ def test_schema_problems_are_reported(tmp_path: Path) -> None:
     problems = NAV.load_catalog(_catalog(tmp_path, rows)).problems
     for want in ("id used twice", "'glossary' is not allowed", "status 'soon'", "level 'Expert'"):
         assert any(want in p for p in problems), want
-    half = "\n".join([_lesson(1).replace('"planned"', '"live"'), _lesson(2), _lesson(3)])
-    assert any("all its lessons or none" in p for p in NAV.load_catalog(_catalog(tmp_path, half)).problems)
+    # One live lesson makes the course live (founder's decision 2026-12-07), so it needs a tagline and outcomes.
+    half = "\n".join([_lesson(1, ', tagline = "T."').replace('"planned"', '"live"'), _lesson(2), _lesson(3)])
+    assert NAV.load_catalog(_catalog(tmp_path, half)).problems == ["c.toml: a published course needs a tagline and outcomes"]
     (tmp_path / "stray.toml").write_text('title = "S"\nlevel = "S"\nlessons = []\n')
     assert any("stray.toml: not placed" in p for p in NAV.load_catalog(_catalog(tmp_path, _lesson(1))).problems)
 
@@ -119,7 +121,7 @@ def test_sitemap_is_exactly_the_live_pages() -> None:
     live = ["/", "/knowledge/", *(f"/knowledge/{t.slug}/" for t in CAT.tracks)]
     for course in CAT.courses.values():
         if course.published:
-            live += [f"/knowledge/{course.slug}/", *(lesson.url for lesson in course.lessons)]
+            live += [f"/knowledge/{course.slug}/", *(lesson.url for lesson in course.live)]
     live += ["/knowledge/a-z/", "/knowledge/glossary/"]
     live += [f"/knowledge/notes/{c.slug}/" for c in CAT.courses.values() if c.published]
     assert _sitemap_urls() == live
@@ -134,7 +136,9 @@ def test_planned_lessons_appear_nowhere() -> None:
     assert not linked & planned
     unpublished = [c for c in CAT.courses.values() if not c.published]
     assert not linked & {f"/knowledge/{c.slug}/" for c in unpublished}
-    assert "coming soon" not in text.lower()
+    # "Coming soon" (no link) appears only where a live course still has lessons that are not live.
+    partial = any(x.status != "live" for c in CAT.courses.values() if c.published for x in c.lessons)
+    assert ("coming soon" in text.lower()) == partial
 
 
 # A course that exists only in a copied catalog, so the tests that draft or start a lesson hold whichever
@@ -189,6 +193,87 @@ def test_a_draft_is_noindex_unlinked_and_changes_no_other_file(draft_site) -> No
             assert draft.url not in other, path
             # A lesson pull request touches only its own folder: every shared page stays as it is.
             assert other == (ROOT / path.relative_to(site.parent)).read_text(encoding="utf-8"), path
+
+
+def _partial_site(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, live: set[int]):
+    """A copy of site/knowledge and the catalog with a three-lesson test course, every lesson with a page (a
+    copy of an explainer, its <dfn> dropped so the glossary takes no second definition) and `live` lessons
+    set to status "live" in the catalog (the founder's decision of 2026-12-07: one lesson is published at a time)."""
+    site = tmp_path / "site"
+    shutil.copytree(KNOWLEDGE, site / "knowledge")
+    shutil.copy(SITE / "sitemap.xml", site / "sitemap.xml")
+    shutil.copytree(NAV.CATALOG, tmp_path / "catalog")
+    add_test_course(tmp_path / "catalog")
+    rows = "\n".join(f'  {{id = "tc-0{n}", slug = "{slug}", title = "Test lesson {n}", tagline = "Tag {n}."'
+                     + (', status = "live"' if n in live else "") + "},"
+                     for n, slug in enumerate(TEST_LESSONS[:3], 1))
+    (tmp_path / "catalog" / f"{TEST_COURSE}.toml").write_text(
+        f'title = "{TEST_TITLE}"\nlevel = "S"\ntagline = "A course only the tests publish."\n'
+        f'outcomes = "pass the tests."\nlessons = [\n{rows}\n]\n', encoding="utf-8")
+    page = re.sub(r"</?dfn\b[^>]*>", "", (KNOWLEDGE / "inside-a-chip" / "index.html").read_text(encoding="utf-8"))
+    for slug in TEST_LESSONS[:3]:
+        (site / "knowledge" / slug).mkdir()
+        (site / "knowledge" / slug / "index.html").write_text(page, encoding="utf-8")
+    for name, value in (("CATALOG", tmp_path / "catalog"), ("SITE", site), ("KNOWLEDGE", site / "knowledge")):
+        monkeypatch.setattr(NAV, name, value)
+    return site, {x.number: x for x in NAV.load_catalog().courses[TEST_COURSE].lessons}
+
+
+def test_one_live_lesson_publishes_its_course_and_only_itself(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    site, lessons = _partial_site(tmp_path, monkeypatch, live={2})
+    cat = NAV.load_catalog()
+    assert cat.problems == [] and NAV.site_problems(cat) == []
+    assert [NAV.state(lessons[n]) for n in (1, 2, 3)] == ["draft", "live", "draft"]
+    written = {path.relative_to(site).as_posix(): page for path, page in NAV.pages()}
+    course_url, (one, two, three) = f"/knowledge/{TEST_COURSE}/", (lessons[n].url for n in (1, 2, 3))
+    # The course is live: its track's tab lists it, and it has a page and notes.
+    assert f'<a href="{course_url}">{TEST_TITLE}</a>' in written["knowledge/how-chips-work/index.html"]
+    course = written[f"knowledge/{TEST_COURSE}/index.html"]
+    items = re.findall(r"<li>(.*?)</li>", re.search(r'<ol class="kroute__lessons".*?</ol>', course, re.S).group(0))
+    assert [re.sub(r"<[^>]+>|\s+·.*", "", i) for i in items] == [
+        "Test lesson 1 Coming soon", f"Test lesson 2 {NAV.about(NAV.minutes(lessons[2]))}", "Test lesson 3 Coming soon"]
+    assert re.findall(r'href="(/knowledge/test-[^"]+)"', course) == [two, two]  # the list and "Start with lesson 2"
+    assert "Start with lesson 2" in course
+    # Its count and minutes cover the same lessons: the live one.
+    assert f"1 of 3 lessons live · {NAV.about(NAV.minutes(lessons[2]))} · " in course
+    assert f"knowledge/notes/{TEST_COURSE}/index.html" in written
+    # The live lesson: indexable, no draft line, and its pager steps over the drafts on both sides.
+    page = written[f"knowledge/{TEST_LESSONS[1]}/index.html"]
+    assert "noindex" not in page and 'class="kdraft"' not in page
+    pager = re.search(r'<nav class="pager".*?</nav>', page, re.S).group(0)
+    later = NAV.next_course(cat, cat.courses[TEST_COURSE])
+    assert re.findall(r'href="([^"]+)" rel="(prev|next)"', pager) == [
+        (course_url, "prev"), (f"/knowledge/{later.slug}/" if later else course_url, "next")]
+    # The sitemap has the course, its one live lesson and its notes, and no draft.
+    sitemap = written["sitemap.xml"]
+    for want, there in ((course_url, True), (two, True), (f"/knowledge/notes/{TEST_COURSE}/", True),
+                        (one, False), (three, False)):
+        assert (f"<loc>{NAV.SITE_URL}{want}</loc>" in sitemap) is there, want
+    # The drafts: noindex, a draft line, their own navigation only, and linked from no other page.
+    for draft in (lessons[1], lessons[3]):
+        page = written[f"knowledge/{draft.slug}/index.html"]
+        assert '<meta name="robots" content="noindex" />' in page and "prefetch" not in page
+        assert "Draft: this lesson is not yet published." in page
+        pager = re.search(r'<nav class="pager".*?</nav>', page, re.S).group(0)
+        assert re.findall(r'href="([^"]+)" rel="(?:prev|next)"', pager) == ["/knowledge/"]
+        for path, other in written.items():
+            if path != f"knowledge/{draft.slug}/index.html":
+                assert f'href="{draft.url}"' not in other, (draft.slug, path)
+
+
+def test_a_course_with_no_live_lesson_stays_hidden(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    site, lessons = _partial_site(tmp_path, monkeypatch, live=set())
+    assert not NAV.load_catalog().courses[TEST_COURSE].published
+    written = {path.relative_to(site).as_posix(): page for path, page in NAV.pages()}
+    assert f"knowledge/{TEST_COURSE}/index.html" not in written
+    assert not any(TEST_COURSE in path for path in written)
+    for path, page in written.items():
+        if not path.startswith("knowledge/test-lesson-"):
+            assert f'href="/knowledge/{TEST_COURSE}/"' not in page and "test-lesson-" not in page, path
+            assert page == (SITE / path).read_text(encoding="utf-8"), path  # every shared page as it is
+    for draft in lessons.values():
+        assert (f"Draft: this lesson belongs to {TEST_TITLE}, a course that is not yet published."
+                in written[f"knowledge/{draft.slug}/index.html"])
 
 
 def test_lesson_pr_path_guard() -> None:

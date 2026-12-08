@@ -1,0 +1,31 @@
+# A full adder from two half adders and an OR (stop 3 of /knowledge/adders/).
+# The first half adder adds a and b: h = a XOR b, c1 = a AND b. The second adds h and cin:
+# s = h XOR cin, c2 = h AND cin. cout = c1 OR c2. Rows in counting order a, b, cin.
+inputs = ["a", "b", "cin"]
+outputs = ["s", "cout"]
+expect = { s = "01101001", cout = "00010111" }
+
+[[gate]]
+id = "h"
+type = "xor"
+in = ["a", "b"]
+
+[[gate]]
+id = "c1"
+type = "and"
+in = ["a", "b"]
+
+[[gate]]
+id = "s"
+type = "xor"
+in = ["h", "cin"]
+
+[[gate]]
+id = "c2"
+type = "and"
+in = ["h", "cin"]
+
+[[gate]]
+id = "cout"
+type = "or"
+in = ["c1", "c2"]

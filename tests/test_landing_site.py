@@ -484,7 +484,7 @@ def test_knowledge_home_has_the_portal_line_and_the_suggested_route() -> None:
     assert "Suggested route" in route
     assert re.findall(r'<a href="(/knowledge/[^"]+/)">', route) == [
         u for c in CATALOG.courses.values() if c.published
-        for u in [f"/knowledge/{c.slug}/", *(lesson.url for lesson in c.lessons)]]
+        for u in [f"/knowledge/{c.slug}/", *(lesson.url for lesson in c.live)]]
 
 
 NOTES = ("Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.",
@@ -510,22 +510,23 @@ def _pager_links(page: str) -> dict[str, str]:
 
 
 def test_every_knowledge_page_ends_with_previous_and_next() -> None:
-    # Previous and Next stay inside a course; the first lesson goes back to the course page, the
-    # last one on to the next published course (or back to its own course page).
+    # Previous and Next stay inside a course and step over lessons not yet live; the first live lesson goes
+    # back to the course page, the last one on to the next published course (or back to its own course page).
     for course in CATALOG.courses.values():
         if not course.published:
             continue
         home = f"/knowledge/{course.slug}/"
         later = NAV.next_course(CATALOG, course)
-        lessons = [lesson.url for lesson in course.lessons]
-        for i, url in enumerate(lessons):
-            page = _read(url)
+        lessons = [lesson.url for lesson in course.live]
+        for i, lesson in enumerate(course.live):
+            page = _read(lesson.url)
             links = _pager_links(page)
             last = f"/knowledge/{later.slug}/" if later else home
             assert links == {"prev": lessons[i - 1] if i else home,
-                             "next": lessons[i + 1] if i + 1 < len(lessons) else last}, url
-            assert f'<link rel="prefetch" href="{links["next"]}" />' in page, url
-            assert f'Lesson {i + 1} of {len(lessons)} in <a href="{home}">' in PAGER.findall(page)[0], url
+                             "next": lessons[i + 1] if i + 1 < len(lessons) else last}, lesson.url
+            assert f'<link rel="prefetch" href="{links["next"]}" />' in page, lesson.url
+            assert (f'Lesson {lesson.number} of {len(course.lessons)} in <a href="{home}">'
+                    in PAGER.findall(page)[0]), lesson.url
             assert page.index(NOTES[0]) < page.index('<nav class="pager"'), url
         assert _pager_links(_read(home))["next"] == lessons[0], home
     shell = ["/knowledge/", *_hubs()]

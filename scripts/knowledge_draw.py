@@ -1,12 +1,15 @@
-"""Knowledge drawings: truth tables, gates, bit rows, waveforms and state machines, drawn at build
-time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
+"""Knowledge drawings: truth tables, K-maps, gates, bit rows, number wheels, waveforms and state
+machines, drawn at build time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
 
     python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \\
         --expect sum=0110 --id ha-tt --label "Truth table of a half adder"
+    python3 scripts/knowledge_draw.py kmap --in A,B,C --out "F=~A & ~C | B & C" --expect F=10110001 \\
+        --group 0,2 --group 3,7 --id km --label "..."
     python3 scripts/knowledge_draw.py gate --type nand --in a,b --out y --id g1 --label "..."
     python3 scripts/knowledge_draw.py circuit --netlist mux.toml --id mux --label "..."
     python3 scripts/knowledge_draw.py bits --value -56 --width 8 --signed --id b8 --label "..."
     python3 scripts/knowledge_draw.py bit-states --width 4 --readings unsigned,hex --id b4 --label "..."
+    python3 scripts/knowledge_draw.py wheel --width 4 --from 6 --add 3 --id wh4 --label "..."
     python3 scripts/knowledge_draw.py wave --vcd run.vcd --signals clk,d,q=Q --clock clk --id w1 --label "..."
     python3 scripts/knowledge_draw.py fsm --spec machine.toml --id m1 --label "..."
     python3 scripts/knowledge_draw.py folder knowledge-src/<slug> [--check]
@@ -34,7 +37,11 @@ Rules the output keeps, so lessons and the kit can rely on them:
 - ``--answer`` marks the part of a drawing that answers a predict question with ``data-kit-answer``
   (``data-kit-answer="ID"`` with ``--answer-for ID``), the kit's predict mode (``NKit.hold`` in
   ``site/knowledge/kit/v1/core.js``): ``wave --answer NAME`` marks a signal's row and its table
-  column, ``bits``/``bit-states --answer read`` mark the reading only. Without it nothing changes.
+  column, ``bits``/``bit-states --answer read`` mark the reading only, ``kmap --answer K`` marks
+  group K and the sum line. Without it nothing changes.
+- ``--steps`` (``truth-table`` and ``kmap``, SVG only) numbers the parts for the kit's stepper with
+  ``data-kit-at``: truth table row k and the K-map cell of row k at step k, then K-map group g at
+  step 2 ** inputs + g. Without it nothing changes.
 - ``wave --window START:END:LABEL`` and ``--mark TIME:LABEL`` (repeatable, VCD time units) lay shaded
   windows and arrows over a recorded run from stored numbers, not simulated; ``--note`` is the visible
   caption line saying so, required with them. The windows, marks and caption are also in the text
@@ -163,8 +170,13 @@ def truth_rows(inputs: Sequence[str], outputs: Mapping[str, str | Callable[..., 
     return rows
 
 
+def step_attr(k: int, steps: bool) -> str:
+    """``--steps``: the stepper's mark for a part of the picture shown at step ``k``."""
+    return f' data-kit-at="{k}"' if steps else ""
+
+
 def truth_table_svg(inputs: Sequence[str], outputs: Sequence[str], rows: Sequence[tuple[str, str]],
-                    ident: str, label: str) -> str:
+                    ident: str, label: str, steps: bool = False) -> str:
     col, head, row_h = 56, 40, 36
     names = [*inputs, *outputs]
     width, height = col * len(names) + 8, head + row_h * len(rows) + 8
@@ -177,7 +189,8 @@ def truth_table_svg(inputs: Sequence[str], outputs: Sequence[str], rows: Sequenc
     parts.append("</g>")
     for r, (ins, outs) in enumerate(rows):
         top = head + row_h * r
-        parts.append(f'<g class="kd-tt-row" id="{ident}-r{r}" data-row="{r}" data-in="{ins}" data-out="{outs}">'
+        parts.append(f'<g class="kd-tt-row" id="{ident}-r{r}" data-row="{r}" data-in="{ins}" data-out="{outs}"'
+                     f'{step_attr(r, steps)}>'
                      f'<rect class="kd-tt-bg" x="4" y="{top}" width="{width - 8}" height="{row_h}"/>')
         for i, bit in enumerate(ins + outs):
             cls = "kd-cell kd-in" if i < len(ins) else "kd-cell kd-out"
@@ -206,6 +219,186 @@ def truth_table_html(inputs: Sequence[str], outputs: Sequence[str], rows: Sequen
                    for r, (ins, outs) in enumerate(rows))
     return (f'<table class="kd-table kd-tt-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
+
+
+# --- K-maps -----------------------------------------------------------------------------------------
+
+def gray(bits: int) -> list[str]:
+    """Gray order: each code differs from the next in one bit, and the last from the first."""
+    return [format(i ^ (i >> 1), f"0{bits}b") for i in range(2 ** bits)]
+
+
+def _ring_run(places: set[int], n: int) -> list[tuple[int, int, bool, bool]]:
+    """A run of neighbouring places on a ring of ``n`` as pieces (first, last, open before, open
+    after). A run that wraps past the end is two pieces, each open where it leaves the map."""
+    if len(places) == n:
+        return [(0, n - 1, False, False)]
+    starts = [p for p in places if (p - 1) % n not in places]
+    if len(starts) != 1:
+        raise ValueError("not a run")
+    first, last = starts[0], starts[0] + len(places) - 1
+    if last < n:
+        return [(first, last, False, False)]
+    return [(first, n - 1, False, True), (0, last - n, True, False)]
+
+
+class KMap:
+    """The K-map of one output, its cells the rows ``truth_rows`` gave for that output.
+
+    The first half of the inputs (rounded down) name the map's rows, the rest its columns, both in
+    Gray order, so neighbouring cells differ in one input and the edges wrap. Each group is checked
+    by ``group``: 1, 2, 4, 8 or 16 cells forming a rectangle on the map (edges wrapping), every
+    cell a 1. A group is named by its product term (``A'C'``).
+    """
+
+    def __init__(self, inputs: Sequence[str], output: str, rows: Sequence[tuple[str, str]],
+                 groups: Sequence[Sequence[int]] = ()):
+        self.inputs, self.output = list(inputs), output
+        n = len(self.inputs)
+        if not 2 <= n <= 4:
+            raise ValueError("a K-map takes 2, 3 or 4 inputs")
+        if len(rows) != 2 ** n or any(len(outs) != 1 for _, outs in rows):
+            raise ValueError("a K-map draws one output, from every row of its truth table")
+        self.rows = list(rows)
+        self.row_vars, self.col_vars = self.inputs[:n // 2], self.inputs[n // 2:]
+        self.row_codes, self.col_codes = gray(len(self.row_vars)), gray(len(self.col_vars))
+        self.grid = [[int(r + c, 2) for c in self.col_codes] for r in self.row_codes]
+        self.place = {m: (i, j) for i, line in enumerate(self.grid) for j, m in enumerate(line)}
+        self.groups = [self.group(cells, k) for k, cells in enumerate(groups)]
+
+    def value(self, m: int) -> str:
+        return self.rows[m][1]
+
+    def names(self, names: Sequence[str]) -> str:
+        """Inputs as one heading: ``BC``, or ``b,c`` when a name is longer than one letter."""
+        return ("" if all(len(name) == 1 for name in self.inputs) else ",").join(names)
+
+    def group(self, cells: Sequence[int], k: int = 0) -> tuple[list[int], str, list[tuple]]:
+        """One group, checked: its cells sorted, its product term, and the pieces it is drawn as."""
+        cells, size = list(cells), len(cells)
+        what = f"group {k} ({', '.join(map(str, cells))})"
+        if not cells or len(set(cells)) != size or any(not 0 <= m < len(self.rows) for m in cells):
+            raise ValueError(f"{what}: give distinct truth table rows from 0 to {len(self.rows) - 1}")
+        if size & (size - 1):
+            raise ValueError(f"{what} has {size} cells; a group holds 1, 2, 4, 8 or 16")
+        rows = {self.place[m][0] for m in cells}
+        cols = {self.place[m][1] for m in cells}
+        try:
+            if len(rows) * len(cols) != size:
+                raise ValueError("not a rectangle")
+            pieces = [(r, c) for r in _ring_run(rows, len(self.row_codes))
+                      for c in _ring_run(cols, len(self.col_codes))]
+        except ValueError:
+            raise ValueError(f"{what} is not a rectangle on the map, even with the edges wrapping") from None
+        zeros = [m for m in cells if self.value(m) != "1"]
+        if zeros:
+            raise ValueError(f"{what} covers {'row' if len(zeros) == 1 else 'rows'} {', '.join(map(str, zeros))}, "
+                             f"where {self.output} is 0")
+        literals = []
+        for v, name in enumerate(self.inputs):
+            seen = {self.rows[m][0][v] for m in cells}
+            if len(seen) == 1:
+                literals.append(name + ("" if seen == {"1"} else "'"))
+        joiner = "" if all(len(name) == 1 for name in self.inputs) else " "
+        return sorted(cells), joiner.join(literals) or "1", pieces
+
+    def reading(self) -> str:
+        return f"{self.output} = " + " + ".join(term for _, term, _ in self.groups)
+
+
+def _loop_path(x0: float, y0: float, x1: float, y1: float, open_sides: set[str], r: float = 10) -> str:
+    """A rounded outline; a side in ``open_sides`` is left undrawn, where a group leaves the map."""
+    corners = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    closed = [side not in open_sides for side in ("top", "right", "bottom", "left")]
+    rounded = [closed[i] and closed[i - 1] for i in range(4)]  # corner i joins side i - 1 to side i
+
+    def toward(a: tuple[float, float], b: tuple[float, float], d: float) -> str:
+        length = abs(b[0] - a[0]) + abs(b[1] - a[1])
+        return f"{_num(a[0] + (b[0] - a[0]) * d / length)} {_num(a[1] + (b[1] - a[1]) * d / length)}"
+
+    parts = []
+    for i in range(4):
+        a, b = corners[i], corners[(i + 1) % 4]
+        if rounded[i]:
+            parts.append(f"M{toward(a, corners[i - 1], r)}A{r} {r} 0 0 1 {toward(a, b, r)}")
+        if closed[i]:
+            parts.append(f"M{toward(a, b, r if rounded[i] else 0)}L{toward(b, a, r if rounded[(i + 1) % 4] else 0)}")
+    return "".join(parts)
+
+
+def kmap_svg(km: KMap, ident: str, label: str, answers: Sequence[int] = (), answer_for: str | None = None,
+             steps: bool = False) -> str:
+    """The map with every cell's value and truth table row (``m3``), the groups as loops (a group
+    that wraps is open pieces at the edges it crosses) and, with groups, the sum of their terms.
+
+    ``answers`` marks those groups and the sum line for predict mode; ``steps`` numbers the parts
+    for the stepper: the cell of row k at step k, then group g at step 2 ** inputs + g.
+    """
+    cell, left, top, pad = 80, 72, 64, 8
+    right, bottom = left + len(km.col_codes) * cell, top + len(km.row_codes) * cell
+    reading = km.reading() if km.groups else ""
+    width = max(right + pad, 2 * pad + _CH * len(reading))
+    height = bottom + pad + (36 if reading else 0)
+    parts = [_svg_open("kmap", ident, label, width, height)]
+    parts.append(f'<g class="kd-km-head"><path class="kd-rule" d="M{pad} {pad}L{left} {top}"/>'
+                 + _text(left - 4, pad + 16, "kd-head kd-km-cols", km.names(km.col_vars), anchor="end")
+                 + _text(pad + 2, top - 6, "kd-head kd-km-rows", km.names(km.row_vars), anchor="start"))
+    for j, code in enumerate(km.col_codes):
+        parts.append(_text(left + j * cell + cell / 2, top - 12, "kd-km-code", code))
+    for i, code in enumerate(km.row_codes):
+        parts.append(_text(left - 10, top + i * cell + cell / 2 + 6, "kd-km-code", code, anchor="end"))
+    parts.append("</g>")
+    for i, line in enumerate(km.grid):
+        for j, m in enumerate(line):
+            x, y = left + j * cell, top + i * cell
+            ins, v = km.rows[m]
+            parts.append(f'<g class="kd-km-cell" id="{ident}-m{m}" data-row="{m}" data-in="{ins}" data-value="{v}"'
+                         f'{step_attr(m, steps)}>'
+                         f'<rect class="kd-km-box" x="{x}" y="{y}" width="{cell}" height="{cell}"/>'
+                         + _text(x + cell / 2, y + 30, "kd-km-m", f"m{m}") + _text(x + cell / 2, y + 58, "kd-km-v", v)
+                         + "</g>")
+    for k, (cells, term, pieces) in enumerate(km.groups):
+        inset = 5 + 3 * (k % 4)
+        d = ""
+        for (r0, r1, open_top, open_bottom), (c0, c1, open_left, open_right) in pieces:
+            sides = {s for s, o in (("top", open_top), ("bottom", open_bottom), ("left", open_left),
+                                    ("right", open_right)) if o}
+            x0 = left - 3 if open_left else left + c0 * cell + inset
+            x1 = right + 3 if open_right else left + (c1 + 1) * cell - inset
+            y0 = top - 3 if open_top else top + r0 * cell + inset
+            y1 = bottom + 3 if open_bottom else top + (r1 + 1) * cell - inset
+            d += _loop_path(x0, y0, x1, y1, sides)
+        mark = answer_attr(answer_for) if k in answers else ""
+        parts.append(f'<g class="kd-km-group" id="{ident}-g{k}" data-group="{k}" data-term="{_esc(term)}" '
+                     f'data-cells="{" ".join(map(str, cells))}"{step_attr(len(km.rows) + k, steps)}{mark}>'
+                     f'<path class="kd-km-loop" d="{d}"/></g>')
+    if reading:
+        mark = answer_attr(answer_for) if answers else ""
+        parts.append(f'<text class="kd-read" x="{pad}" y="{bottom + 30}" text-anchor="start"{mark}>'
+                     f"{_esc(reading)}</text>")
+    parts.append("</svg>")
+    return "".join(parts) + "\n"
+
+
+def kmap_html(km: KMap, ident: str, label: str, answers: Sequence[int] = (), answer_for: str | None = None) -> str:
+    """The map as a table, each cell ``m3: 1`` (its truth table row and value), then the groups as a
+    list of terms and the sum line; ``answers`` marks those groups' items and the sum line."""
+    rows_by, cols_by = km.names(km.row_vars), km.names(km.col_vars)
+    head = "<td></td>" + "".join(f'<th scope="col">{_esc(cols_by)} = {c}</th>' for c in km.col_codes)
+    body = "".join(f'<tr><th scope="row">{_esc(rows_by)} = {km.row_codes[i]}</th>'
+                   + "".join(f'<td data-row="{m}" data-in="{km.rows[m][0]}" data-value="{km.value(m)}">'
+                             f"m{m}: {km.value(m)}</td>" for m in line) + "</tr>"
+                   for i, line in enumerate(km.grid))
+    out = (f'<table class="kd-table kd-km-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
+           f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>")
+    if km.groups:
+        items = "".join(f'<li data-group="{k}" data-cells="{" ".join(map(str, cells))}"'
+                        f'{answer_attr(answer_for) if k in answers else ""}>'
+                        f'{_esc(term)}: {", ".join(f"m{m}" for m in cells)}</li>'
+                        for k, (cells, term, _) in enumerate(km.groups))
+        out += (f'<ul class="kd-km-groups" id="{ident}-groups">{items}</ul>'
+                f'<p class="kd-read"{answer_attr(answer_for) if answers else ""}>{_esc(km.reading())}</p>')
+    return out + "\n"
 
 
 # --- gate symbols -----------------------------------------------------------------------------------
@@ -950,6 +1143,140 @@ def bit_states_html(width: int, ident: str, label: str, readings: Sequence[str] 
         body.append(f'<tr><th scope="row">{read["bits"]}</th>{cells}</tr>')
     return (f'<table class="kd-table kd-states-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f'<thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table>\n')
+# --- number wheels ----------------------------------------------------------------------------------
+
+# Radii of the signed, unsigned and bits rings, and whether labels run along the spokes (32 places
+# leave no room for level labels). The spacing assumes monospace text no larger than 12 px
+# (0.6 em a character); the stylesheet must keep wheel text at or below that size.
+WHEEL_RINGS = {3: (50, 76, 104, False), 4: (60, 88, 120, False), 5: (80, 110, 150, True)}
+CHAR_W = 7.2
+
+
+class Wheel:
+    """The 2**width bit patterns of a number wheel, 0 at the top and counting up clockwise, each
+    read unsigned and as two's complement. ``start`` and ``add`` make one step: adding ``add`` moves
+    that many places (clockwise when positive), and the step records carry out and overflow."""
+
+    def __init__(self, width: int, highlight: Sequence[int] = (), start: int | None = None,
+                 add: int | None = None):
+        if width not in WHEEL_RINGS:
+            raise ValueError(f"a wheel is {min(WHEEL_RINGS)} to {max(WHEEL_RINGS)} bits wide")
+        if (start is None) != (add is None):
+            raise ValueError("a step needs both --from and --add")
+        self.width, self.size = width, 2 ** width
+        self.places = [bits_readout(format(p, f"0{width}b")) for p in range(self.size)]
+        self.on = {int(to_bits(v, width), 2) for v in highlight}
+        self.step = None
+        if start is not None:
+            a, b = to_bits(start, width), to_bits(add, width)
+            ua, ub = int(a, 2), int(b, 2)
+            total = (ua + ub) % self.size
+            sa, sb, sr = from_bits(a, True), from_bits(b, True), from_bits(self.places[total]["bits"], True)
+            self.step = {"from": ua, "add": add, "to": total, "a": a, "b": b,
+                         "carry": int(ua + ub >= self.size), "overflow": int(sa + sb != sr),
+                         "unsigned": (ua, ub, total), "signed": (sa, sb, sr)}
+
+    def notes(self) -> list[str]:
+        top = self.size // 2 - 1
+        return [f"unsigned wrap: {self.size - 1} to 0", f"signed wrap: {top} to {-top - 1}"]
+
+    def readout(self) -> list[str]:
+        if self.step is None:
+            return []
+        s = self.step
+        (ua, ub, ur), (sa, sb, sr) = s["unsigned"], s["signed"]
+        return [f"{s['a']} + {s['b']} = {self.places[s['to']]['bits']}",
+                f"unsigned {ua} + {ub} gives {ur}: " + ("carry out, wrapped" if s["carry"] else "no carry out"),
+                f"signed {sa} + {sb} gives {sr}: " + ("overflow, wrapped" if s["overflow"] else "no overflow")]
+
+
+def wheel_svg(wh: Wheel, ident: str, label: str) -> str:
+    r_signed, r_unsigned, r_bits, radial = WHEEL_RINGS[wh.width]
+    ring = r_bits + wh.width * CHAR_W / 2 + 6
+    arc = ring + 10
+    lines = wh.readout()
+    width = max(2 * (arc + 6), 16 + CHAR_W * max((len(t) for t in [*lines, *wh.notes()]), default=0))
+    cx, cy = width / 2, 30 + arc
+    step = 2 * math.pi / wh.size
+
+    def at(r: float, p: float) -> tuple[float, float]:
+        return cx + r * math.sin(p * step), cy - r * math.cos(p * step)
+
+    parts = [_svg_open("wheel", ident, label, width, cy + arc + 34 + 20 * len(lines))]
+    parts.append(f'<circle class="kd-wh-ring" cx="{_num(cx)}" cy="{_num(cy)}" r="{_num(ring)}"/>')
+    for p, read in enumerate(wh.places):
+        cls = "kd-wh-pos" + (" kd-wh-on" if p in wh.on else "")
+        if wh.step and p == wh.step["from"]:
+            cls += " kd-wh-from"
+        if wh.step and p == wh.step["to"]:
+            cls += " kd-wh-to"
+        dx, dy = at(ring, p)
+        parts.append(f'<g class="{cls}" id="{ident}-p{p}" data-bits="{read["bits"]}" '
+                     f'data-unsigned="{read["unsigned"]}" data-signed="{read["signed"]}">'
+                     f'<circle class="kd-wh-dot" cx="{_num(dx)}" cy="{_num(dy)}" r="{5 if p in wh.on else 3}"/>')
+        for r, key in ((r_bits, "bits"), (r_unsigned, "unsigned"), (r_signed, "signed")):
+            x, y = at(r, p)
+            text = _text(x, y + 4, f"kd-wh-{key[0]}", read[key])
+            if radial:  # along the spoke, turned so that it never reads upside down
+                turn = 360 * p / wh.size
+                turn = turn - 90 if turn <= 180 else turn - 270
+                text = text.replace("<text ", f'<text transform="rotate({_num(turn)} {_num(x)} {_num(y)})" ', 1)
+            parts.append(text)
+        parts.append("</g>")
+    for k, (p, note, ty) in enumerate(((wh.size - 0.5, wh.notes()[0], 20),
+                                       (wh.size / 2 - 0.5, wh.notes()[1], cy + arc + 26))):
+        (x0, y0), (x1, y1) = at(r_signed - 16, p), at(ring + 8, p)
+        kind = ("kd-wh-wrap-unsigned", "kd-wh-wrap-signed")[k]
+        parts.append(f'<g class="kd-wh-wrap {kind}"><path class="kd-wh-cut" '
+                     f'd="M{_num(x0)} {_num(y0)}L{_num(x1)} {_num(y1)}"/>{_text(cx, ty, "kd-wh-note", note)}</g>')
+    for k, key in enumerate(("bits", "unsigned", "signed")):
+        parts.append(_text(cx, cy - 10 + 16 * k, f"kd-wh-{key[0]} kd-wh-key", key))
+    if wh.step:
+        s = wh.step
+        parts.append(f'<g class="kd-wh-step" data-from="{s["a"]}" data-add="{s["b"]}" '
+                     f'data-to="{wh.places[s["to"]]["bits"]}" data-carry="{s["carry"]}" '
+                     f'data-overflow="{s["overflow"]}">')
+        moves = s["add"]
+        if moves:
+            end = s["from"] + moves
+            (x0, y0), (x1, y1) = at(arc, s["from"]), at(arc, end)
+            sweep, large = int(moves > 0), int(abs(moves) * 2 > wh.size)
+            parts.append(f'<path class="kd-wh-arc" d="M{_num(x0)} {_num(y0)}A{_num(arc)} {_num(arc)} 0 '
+                         f'{large} {sweep} {_num(x1)} {_num(y1)}"/>')
+            turn, way = end * step, 1 if moves > 0 else -1
+            tx, ty = way * math.cos(turn), way * math.sin(turn)  # the direction of travel at the end
+            nx, ny = math.sin(turn), -math.cos(turn)
+            bx, by = x1 - 9 * tx, y1 - 9 * ty
+            parts.append(f'<polygon class="kd-wh-head" points="{_num(x1)},{_num(y1)} '
+                         f'{_num(bx + 4 * nx)},{_num(by + 4 * ny)} {_num(bx - 4 * nx)},{_num(by - 4 * ny)}"/>')
+        for k, line in enumerate(lines):
+            parts.append(_text(cx, cy + arc + 50 + 20 * k, "kd-read", line))
+        parts.append("</g>")
+    parts.append("</svg>")
+    return "".join(parts) + "\n"
+
+
+def wheel_html(wh: Wheel, ident: str, label: str) -> str:
+    top = wh.size // 2 - 1
+    rows = []
+    for p, read in enumerate(wh.places):
+        notes = ["marked"] if p in wh.on else []
+        if wh.step and p == wh.step["from"]:
+            notes.append("step starts here")
+        if wh.step and p == wh.step["to"]:
+            notes.append("step ends here")
+        if p == top:
+            notes.append(f"signed wrap: next is {-top - 1}")
+        if p == wh.size - 1:
+            notes.append("unsigned wrap: next is 0")
+        cls = ' class="kd-wh-on"' if p in wh.on else ""
+        rows.append(f'<tr{cls} data-bits="{read["bits"]}"><th scope="row">{read["bits"]}</th>'
+                    f'<td>{read["unsigned"]}</td><td>{read["signed"]}</td><td>{"; ".join(notes)}</td></tr>')
+    out = (f'<table class="kd-table kd-wh-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
+           '<thead><tr><th scope="col">Bits</th><th scope="col">Unsigned</th><th scope="col">Signed</th>'
+           f'<th scope="col">Note</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
+    out += "".join(f'<p class="kd-read">{_esc(line)}</p>' for line in wh.readout())
+    return out + "\n"
 
 
 # --- VCD --------------------------------------------------------------------------------------------
@@ -1477,6 +1804,13 @@ def _pairs(items: Sequence[str], what: str) -> dict[str, str]:
     return out
 
 
+def _rows_arg(text: str) -> list[int]:
+    try:
+        return [int(m) for m in text.split(",") if m.strip()]
+    except ValueError:
+        raise ValueError(f"--group lists truth table rows as whole numbers, comma separated: {text!r}") from None
+
+
 def _int(text: str) -> int:
     return int(text, 0)
 
@@ -1501,6 +1835,7 @@ def parser() -> argparse.ArgumentParser:
     tt.add_argument("--in", dest="inputs", required=True, help="inputs, comma separated, first is the top bit")
     tt.add_argument("--out", action="append", required=True, help="NAME=EXPRESSION, for example 'y=a & ~b'")
     tt.add_argument("--expect", action="append", default=[], help="NAME=BITS: the column you expect, row 0 first")
+    tt.add_argument("--steps", action="store_true", help="svg only: row k is the stepper's part at step k")
     common(tt)
     gate = sub.add_parser("gate", help="a gate symbol (svg) or its truth table (html), for the kit's gates player")
     gate.add_argument("--type", dest="kind", required=True, choices=sorted(GATE_BASE))
@@ -1515,6 +1850,19 @@ def parser() -> argparse.ArgumentParser:
 
     read_help = "mark the reading line (bit-states: the reading columns) as the predict answer"
     readings_help = f"the readings shown, comma separated, from {','.join(READINGS)} (default all three)"
+
+    km = sub.add_parser("kmap", help="the K-map of one output of a truth table, with its groups checked")
+    km.add_argument("--in", dest="inputs", required=True, help="2 to 4 inputs; the first half name the rows")
+    km.add_argument("--out", required=True, help="NAME=EXPRESSION, one output, as for truth-table")
+    km.add_argument("--expect", action="append", default=[], help="NAME=BITS: the column you expect, row 0 first")
+    km.add_argument("--group", action="append", default=[], metavar="ROWS",
+                    help="one group: its truth table rows, comma separated (groups are numbered from 0)")
+    km.add_argument("--answer", action="append", default=[], type=int, metavar="K",
+                    help="mark group K and the sum line as the predict answer")
+    answer_for(km)
+    km.add_argument("--steps", action="store_true",
+                    help="svg only: the cell of row k is the stepper's part at step k, group g at 2 ** inputs + g")
+    common(km)
 
     circuit = sub.add_parser("circuit", help="a small circuit of gates (svg) or its table of rows (html)")
     circuit.add_argument("--netlist", required=True, help="a TOML netlist; see knowledge-src/README.md")
@@ -1536,6 +1884,12 @@ def parser() -> argparse.ArgumentParser:
     states.add_argument("--id", required=True, help="id of the table is ID-table")
     states.add_argument("--label", required=True, help="the table's caption")
     states.add_argument("-o", "--output", help="write here instead of stdout")
+    wheel = sub.add_parser("wheel", help="every pattern of WIDTH bits round a circle, unsigned and signed")
+    wheel.add_argument("--width", type=int, required=True, help="3, 4 or 5 bits")
+    wheel.add_argument("--highlight", default="", help="values to mark, comma separated (decimal, 0b or 0x)")
+    wheel.add_argument("--from", dest="start", type=_int, help="where a step starts")
+    wheel.add_argument("--add", type=_int, help="the step: add this, moving that many places")
+    common(wheel)
     wave = sub.add_parser("wave", help="a waveform from a VCD file")
     wave.add_argument("--vcd", required=True)
     wave.add_argument("--signals", required=True, help="NAME or NAME=LABEL, comma separated, top row first")
@@ -1594,6 +1948,13 @@ def parse(argv: Sequence[str] | None = None) -> argparse.Namespace:
     args = top.parse_args(argv)
     if getattr(args, "answer_for", None) and not args.answer:
         top.error("--answer-for needs --answer")
+    if getattr(args, "steps", False) and args.format != "svg":
+        top.error("--steps marks the parts of the svg picture; a table outside it is not stepped")
+    if args.command == "kmap":
+        bad = [str(k) for k in args.answer if not 0 <= k < len(args.group)]
+        if bad:
+            top.error(f"--answer {', '.join(bad)}: not a group; give 0 to {len(args.group) - 1}"
+                      if args.group else f"--answer {', '.join(bad)}: there are no groups")
     if args.command == "wave":
         overlay = args.window or args.mark
         if overlay and not args.note:
@@ -1622,8 +1983,17 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
         inputs = [s.strip() for s in args.inputs.split(",") if s.strip()]
         outputs = _pairs(args.out, "--out")
         rows = truth_rows(inputs, outputs, _pairs(args.expect, "--expect"))
-        draw = truth_table_svg if args.format == "svg" else truth_table_html
-        return draw(inputs, list(outputs), rows, args.id, args.label)
+        if args.format == "svg":
+            return truth_table_svg(inputs, list(outputs), rows, args.id, args.label, args.steps)
+        return truth_table_html(inputs, list(outputs), rows, args.id, args.label)
+    if args.command == "kmap":
+        inputs = [s.strip() for s in args.inputs.split(",") if s.strip()]
+        output = _pairs([args.out], "--out")
+        km = KMap(inputs, next(iter(output)), truth_rows(inputs, output, _pairs(args.expect, "--expect")),
+                  [_rows_arg(g) for g in args.group])
+        if args.format == "svg":
+            return kmap_svg(km, args.id, args.label, args.answer, args.answer_for, args.steps)
+        return kmap_html(km, args.id, args.label, args.answer, args.answer_for)
     if args.command == "gate":
         inputs = [s.strip() for s in args.inputs.split(",") if s.strip()]
         rows = truth_rows(inputs, {args.out_name: gate_expression(args.kind, inputs)},
@@ -1641,6 +2011,10 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
         draw = bits_svg if args.format == "svg" else bits_html
         return draw(args.value, args.width, args.signed, args.id, args.label, args.readings,
                     answer_attr(args.answer_for) if args.answer else "")
+    if args.command == "wheel":
+        highlight = [_int(v.strip()) for v in args.highlight.split(",") if v.strip()]
+        wh = Wheel(args.width, highlight, args.start, args.add)
+        return (wheel_svg if args.format == "svg" else wheel_html)(wh, args.id, args.label)
     if args.command == "fsm":
         import tomllib
 
