@@ -1,0 +1,17 @@
+# The Moore detector of /knowledge/moore-and-mealy/: y is 1 when the last two inputs were 1.
+# The output is written in each state. Only the picture's diagram is drawn from this file, and a
+# diagram shows no sequence; the sequence is Try it's (clocks 1 to 8), which the reader traces by hand.
+kind = "moore"
+inputs = ["x"]
+outputs = ["y"]
+reset = "A"
+sequence = ["1", "0", "1", "1", "1", "0", "0", "1"]
+states = [{ name = "A", out = "0" }, { name = "B", out = "0" }, { name = "C", out = "1" }]
+transitions = [
+  { from = "A", to = "A", on = "0" },
+  { from = "A", to = "B", on = "1" },
+  { from = "B", to = "A", on = "0" },
+  { from = "B", to = "C", on = "1" },
+  { from = "C", to = "A", on = "0" },
+  { from = "C", to = "C", on = "1" },
+]
