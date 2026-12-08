@@ -1,0 +1,15 @@
+# The drawings of /knowledge/why-circuits-need-memory/ (council record 2026-12-07, C10). Drawings only:
+# no simulator run (the blueprint row: "Recorded run: none"), so knowledge_record.py is never run here.
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/why-circuits-need-memory --check
+
+# The central picture: the S-R latch of two crossed NOR gates, drawn at its first state (S = R = 0, Q = 0).
+[[picture]]
+out = "sr-latch.svg"
+argv = ["circuit", "--netlist", "sr_latch.toml", "--id", "sr",
+        "--label", "An S-R latch: two NOR gates. The upper gate takes R and Qn and drives Q; the lower gate takes S and Q and drives Qn. Each gate's output is wired back to an input of the other. Shown with S = 0, R = 0, Q = 0 and Qn = 1."]
+
+# Its states: every state a reader can reach by pressing S and R, from the first; the gates player's rows.
+[[picture]]
+out = "sr-states.html"
+argv = ["circuit", "--netlist", "sr_latch.toml", "--id", "sr", "--format", "html",
+        "--label", "Every state of the S-R latch you can reach by pressing S and R (Qn is Q')"]
