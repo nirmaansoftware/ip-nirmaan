@@ -848,21 +848,28 @@ check) and accepted them with required changes, which this version carries.
 ## Gaps and planned drawers
 
 **Drawers.** Every picture is drawn at build time by `scripts/knowledge_draw.py`
-(C10). The drawers below do not exist yet. Each lands in its own pull request
-(C9, C10), and a lesson whose picture needs one does not start until it merges:
+(C10). The drawers this course was waiting for, `circuit`, `fsm` and the window
+overlay on `wave`, each merged in its own pull request (C9, C10), and every
+lesson of this course was built with the drawers below (`gate`, `kmap` and
+`wheel` serve Digital logic):
 
-| Drawer | What it draws | Lessons that need it |
+| Drawer | What it draws | Used by (as built) |
 |---|---|---|
-| `gate` | one gate symbol | dl-03 (Digital logic) |
-| `fsm` | a state diagram | the lesson drawn by `fsm` (line 644 above) |
-| `circuit` | a few gates laid out from a small netlist, evaluated by the same Python reference as the truth tables | eight lessons across both courses: dl-03 (later, for its worked example's circuit), dl-04, dl-06, dl-07, dl-08, cft-01, cft-05, cft-06 |
-| `kmap` | a K-map from truth table data, every cell checked against the table | dl-05 (Digital logic) |
-| `wheel` | the n-bit number wheel, using `from_bits` for both readings | dl-02 (Digital logic) |
-| window overlay on `wave` | the setup and hold windows over a recorded waveform, labelled as the check | cft-06 |
+| `circuit` | a few gates laid out from a small netlist (at most 6 inputs and 12 gates; gates only, no flip-flop), evaluated by the same Python reference as the truth tables | cft-01, cft-05 |
+| `wave` | a waveform from a recorded run's VCD, one step per change or, with `--clock`, per rising edge; `--answer` marks a signal's row and table column for the predict | cft-02, cft-03, cft-04, cft-05, cft-06, cft-08, cft-09 |
+| `wave --window`, `--mark`, `--note` | shaded setup and hold windows and arrival arrows over a recorded run, from stored numbers, with the caption saying so | cft-06 |
+| `fsm` | a state diagram and its run over a stored input sequence, for the kit's fsm player | cft-09 |
+| `truth-table` | a truth table, every input row evaluated | cft-02 |
+| `bits`, `bit-states` | a row of bits and a table of every pattern, for the kit's bit register | cft-08 |
+| `folder` | regenerates every picture listed in a lesson's `run.toml`; `--check` fails on any drift | every lesson with drawings |
 
-The lessons of this course whose pictures use only existing drawers (`wave`,
-`bits`, or a stepper over a stored table) are cft-02, cft-03, cft-04,
-cft-07, cft-08 and cft-09.
+cft-07 needs no drawer: its picture is a stepper over a table written in the
+page. Still missing: a flip-flop element for `circuit`, without which cft-06
+names its launch and capture flip-flops in words instead of drawing them. That
+and the other limits the builders worked around (the `wave` window width and
+time labels, the `wave --clock` first column, the `fsm` player's one diagram
+and no input buttons, and the rest) are listed in "Follow-ups for the drawers
+and kit" at the end of this file.
 
 ## Proposed catalog file
 

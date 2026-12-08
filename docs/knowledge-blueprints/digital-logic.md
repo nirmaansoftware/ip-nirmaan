@@ -709,20 +709,26 @@ check) and accepted them with required changes, which this version carries.
 ## Gaps and planned drawers
 
 **Drawers.** Every picture is drawn at build time by `scripts/knowledge_draw.py`
-(C10). Four drawers that these courses need do not exist yet. Each lands in its
-own pull request (C9, C10), and a lesson whose picture needs one does not start
-until that drawer merges:
+(C10). The four drawers this course was waiting for, `gate`, `circuit`, `kmap`
+and `wheel`, each merged in its own pull request (C9, C10), and every lesson of
+this course was built with the drawers below:
 
-| Drawer | What it draws | Lessons that need it |
+| Drawer | What it draws | Used by (as built) |
 |---|---|---|
-| `gate` | one gate symbol | dl-03 (the pilot) |
-| `circuit` | a few gates laid out from a small netlist, evaluated by the same Python reference as the truth tables | eight lessons: dl-03 (later, for the worked example's circuit), dl-04, dl-06, dl-07, dl-08, cft-01, cft-05, cft-06 |
-| `kmap` | a K-map from the same truth table data, with a test that checks every cell against the table | dl-05 |
-| `wheel` | the n-bit number wheel from a width, using `from_bits` for both the unsigned and the signed reading | dl-02 |
+| `truth-table` | a truth table, every input row evaluated, columns held by `--expect`; `--steps` numbers its rows for the stepper | dl-03, dl-04, dl-05, dl-06, dl-07, dl-08 |
+| `gate` | one gate symbol and its table from one gate expression, for the gates player | dl-03 |
+| `circuit` | a few gates laid out from a small netlist (at most 6 inputs and 12 gates), evaluated by the same Python reference as the truth tables, with its table of rows | dl-04, dl-06, dl-07, dl-08 (static drawings); cft-01, cft-05 |
+| `kmap` | a K-map from the same truth table data, every cell and group checked against the table; `--steps` and `--answer` for the stepper and the predict | dl-05 |
+| `bits`, `bit-states` | a row of bits read unsigned, signed or hex, and a table of every pattern for the kit's bit register; `--answer read` marks the reading | dl-01, dl-02, dl-07, dl-08 |
+| `wheel` | the n-bit number wheel, with both the unsigned and the signed reading, and an optional step | dl-02 |
+| `wave`, `fsm` | waveforms and state machines | the next course (see its blueprint) |
+| `folder` | regenerates every picture listed in a lesson's `run.toml`; `--check` fails on any drift | every lesson |
 
-The pilot dl-03 waits for `gate` (its truth tables use the existing
-`truth-table` drawer), not for `circuit`: the worked example's circuit is added
-once `circuit` lands.
+Still missing: no drawer this course needs. dl-03's worked example circuit is
+not drawn yet; `circuit` can now draw it. The limits of the existing drawers
+that the builders worked around (the `circuit` size cap, no `--answer` on
+`circuit` or `wheel`, the `kmap` sum line's step, and the rest) are listed in
+"Follow-ups for the drawers and kit" at the end of this file.
 
 **Floating point.** The GATE EC syllabus lists floating-point numbers; this
 course has no lesson and no Go deeper note on them. R1's scope is fixed at 8
