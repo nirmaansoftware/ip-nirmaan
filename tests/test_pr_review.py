@@ -912,9 +912,11 @@ def test_dry_run_posts_never_green_dry_run_statuses(repo):
 
 def test_lock_is_shared_and_a_dead_holder_is_cleared(repo):
     r = repo()
-    held = [pr_review.acquire_lock(r.state, {"repo": "nirmaansoftware/Nirmaan", "pr": 9}, name=name)[0]
-            for name in ("review.lock", "model-slot-1.lock", "model-slot-2.lock")]
-    assert r.run()["exit"] == pr_review.EXIT_BUSY, "every model slot (cap 3) held elsewhere"
+    # Every slot of the cap (5 until 2026-12-10, then 3: council record 2026-11-19-parallel-keys.md,
+    # addendum 2026-12-07): slot 0 is review.lock, slot n model-slot-<n>.lock.
+    names = ["review.lock"] + [f"model-slot-{k}.lock" for k in range(1, pr_review.CONFIG["model_cap"])]
+    held = [pr_review.acquire_lock(r.state, {"repo": "nirmaansoftware/Nirmaan", "pr": 9}, name=name)[0] for name in names]
+    assert r.run()["exit"] == pr_review.EXIT_BUSY, "every model slot of the cap held elsewhere"
     assert r.calls() == []
     for release in held:
         release()

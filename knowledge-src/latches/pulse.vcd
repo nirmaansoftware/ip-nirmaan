@@ -1,0 +1,50 @@
+$date <stripped> $end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module d_latch_pulse_tb $end
+$var wire 1 ! q $end
+$var reg 1 " d $end
+$var reg 1 # en $end
+$var reg 64 $ fall_at [63:0] $end
+$var reg 1 % moved_again $end
+$var reg 64 & rise_at [63:0] $end
+$scope module dut $end
+$var wire 1 " d $end
+$var wire 1 # en $end
+$var reg 1 ! q $end
+$upscope $end
+$scope begin watch $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx &
+x%
+bx $
+1#
+0"
+0!
+$end
+#5
+b101 &
+1!
+1"
+#6
+b110 $
+0!
+0"
+#10
+0#
+#14
+1"
+#15
+0"
+#20
