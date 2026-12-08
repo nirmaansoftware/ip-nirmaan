@@ -110,3 +110,14 @@ argv = ["plot", "--spec", "rc.toml", "--id", "ec04-rc",
 out = "rc-plot.html"
 argv = ["plot", "--spec", "rc.toml", "--id", "ec04-rc", "--format", "html",
         "--label", "The RC charge's marks"]
+
+# Noise on a digital signal (knowledge_draw.py plot, sines, sum and read): ec-07's noisy 0, 1, 0.
+[[picture]]
+out = "noise-plot.svg"
+argv = ["plot", "--spec", "noise.toml", "--id", "ec07-noise",
+        "--label", "A 0, 1, 0 sent at 0.1 V and 0.9 V, with noise added, read at six samples by a receiver whose VIL is 0.35 V and VIH 0.65 V. With 0.2 V of noise every sample stays outside the forbidden zone between them and reads 0, 0, 1, 1, 0, 0. With 0.3 V of noise the first, fourth and fifth samples land at 0.4 V, 0.6 V and 0.4 V, inside the zone: not certain."]
+
+[[picture]]
+out = "noise-plot.html"
+argv = ["plot", "--spec", "noise.toml", "--id", "ec07-noise", "--format", "html",
+        "--label", "The noisy signal's samples and how each is read"]
