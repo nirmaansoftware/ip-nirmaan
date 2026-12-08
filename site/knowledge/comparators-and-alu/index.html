@@ -149,7 +149,7 @@
 <div class="kgoals" id="goals">
 <p><b>You will be able to</b></p>
 <ul>
-<li>compute A &minus; B with an adder (invert B, carry in 1) and read the zero, carry, negative and overflow flags;</li>
+<li>compute A − B with an adder (invert B, carry in 1) and read the zero, carry, negative and overflow flags;</li>
 <li>predict whether A &lt; B for the same bits read as unsigned and as signed numbers;</li>
 <li>trace a 2-bit operation code through a tiny ALU's multiplexer to its result.</li>
 </ul>
@@ -176,7 +176,7 @@
 
 <section class="band" id="picture">
 <div class="wrap">
-<h2>1000 &minus; 0111 in a tiny ALU</h2>
+<h2>1000 − 0111 in a tiny ALU</h2>
 <div class="panel kpic" id="alu" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
 <p>An <dfn id="term-alu">arithmetic logic unit (ALU)</dfn> is one block that can do several operations on two numbers; an <dfn id="term-operation-code">operation code</dfn> (op code), a few bits, chooses which. This tiny ALU takes 4-bit A and B and a 2-bit op code: 00 AND, 01 OR, 10 ADD, 11 SUB. With the result it gives four flags; each <dfn id="term-status-flag">status flag</dfn> is one bit that reports a fact about the result.</p>
 <div class="krow"><p>A</p><svg xmlns="http://www.w3.org/2000/svg" class="kd kd-bits" id="ra" viewBox="0 0 242 150" role="img" aria-label="A = 1000"><g class="kd-bitrow" data-bits="1000" data-unsigned="8" data-signed="-8"><g class="kd-bit" id="ra-b3" data-bit="3" data-v="1" data-w="8"><text class="kd-idx" x="34" y="18" text-anchor="middle">bit 3</text><rect class="kd-bit-box" x="8" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="34" y="63" text-anchor="middle" data-kit-v="0">1</text><text class="kd-w" x="34" y="100" text-anchor="middle">8</text></g><g class="kd-bit" id="ra-b2" data-bit="2" data-v="0" data-w="4"><text class="kd-idx" x="92" y="18" text-anchor="middle">bit 2</text><rect class="kd-bit-box" x="66" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="92" y="63" text-anchor="middle" data-kit-v="1">0</text><text class="kd-w" x="92" y="100" text-anchor="middle">4</text></g><g class="kd-bit" id="ra-b1" data-bit="1" data-v="0" data-w="2"><text class="kd-idx" x="150" y="18" text-anchor="middle">bit 1</text><rect class="kd-bit-box" x="124" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="150" y="63" text-anchor="middle" data-kit-v="2">0</text><text class="kd-w" x="150" y="100" text-anchor="middle">2</text></g><g class="kd-bit" id="ra-b0" data-bit="0" data-v="0" data-w="1"><text class="kd-idx" x="208" y="18" text-anchor="middle">bit 0</text><rect class="kd-bit-box" x="182" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="208" y="63" text-anchor="middle" data-kit-v="3">0</text><text class="kd-w" x="208" y="100" text-anchor="middle">1</text></g></g><text class="kd-read" x="8" y="136" text-anchor="start" data-kit-read="" data-kit-answer="alu">unsigned 8, signed -8</text></svg></div>
@@ -219,22 +219,22 @@
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Comparing by subtracting: A + B' + 1</h2>
-<p>The adder of the last lesson also subtracts. A &minus; B = A + (&minus;B), and &minus;B in two's complement is B with every bit inverted, plus 1. NOT gates invert B (B'), and the 1 goes in as the carry in of the bottom column, so the adder works out A + B' + 1. For A = 0101 (5) and B = 0011 (3): 0101 + 1100 + 1 = 1 0010, and the 4 bits kept, 0010, are 2.</p>
+<p>The adder of the last lesson also subtracts. A − B = A + (−B), and −B in two's complement is B with every bit inverted, plus 1. NOT gates invert B (B'), and the 1 goes in as the carry in of the bottom column, so the adder works out A + B' + 1. For A = 0101 (5) and B = 0011 (3): 0101 + 1100 + 1 = 1 0010, and the 4 bits kept, 0010, are 2.</p>
 <p>If A = B, the result is 0000. If not, it never is: the true difference lies between -15 and 15, and 4 bits only lose multiples of 16. A NOR gate over the four result bits gives 1 only when all of them are 0. That output is the zero flag Z, one of the four status flags: Z = 1 means A = B.</p>
 </div>
 </section>
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Unsigned: read the carry</h2>
-<p>Read unsigned, B and B' add up to 1111, which is 15, so B' = 15 &minus; B. Then A + B' + 1 = A + (15 &minus; B) + 1 = 16 + (A &minus; B). The carry out of the top column is worth 16, so it is 1 exactly when A &minus; B is 0 or more: when A &ge; B.</p>
-<p>The carry flag C here is that carry out. C = 1 means A &ge; B: no borrow. C = 0 means A &lt; B: it had to borrow. With Z, unsigned A &gt; B is C = 1 and Z = 0. For 0101 &minus; 0011, C = 1 and Z = 0: 5 &gt; 3.</p>
+<p>Read unsigned, B and B' add up to 1111, which is 15, so B' = 15 − B. Then A + B' + 1 = A + (15 − B) + 1 = 16 + (A − B). The carry out of the top column is worth 16, so it is 1 exactly when A − B is 0 or more: when A &ge; B.</p>
+<p>The carry flag C here is that carry out. C = 1 means A &ge; B: no borrow. C = 0 means A &lt; B: it had to borrow. With Z, unsigned A &gt; B is C = 1 and Z = 0. For 0101 − 0011, C = 1 and Z = 0: 5 &gt; 3.</p>
 </div>
 </section>
 <section class="band" id="stop-4">
 <div class="wrap">
 <h2>Signed: the sign, corrected by overflow</h2>
-<p>Read signed, the result's top bit is the negative flag N. If the 4 bits hold the true difference, N = 1 means A &minus; B &lt; 0, so A &lt; B. But 4 signed bits hold only -8 to 7, and A &minus; B can reach 7 &minus; (-8) = 15 or -8 &minus; 7 = -15. When the true difference is outside -8 to 7, the subtraction has overflowed, and the bits kept are 16 away from it: a true 9 reads -7, a true -9 reads 7. The sign is then the wrong way round.</p>
-<p>The overflow flag V catches this. The result overflowed exactly when the carry into the top column differs from the carry out of it. So signed A &lt; B is N when V = 0 and NOT N when V = 1: N XOR V.</p>
+<p>Read signed, the result's top bit is the negative flag N. If the 4 bits hold the true difference, N = 1 means A − B &lt; 0, so A &lt; B. But 4 signed bits hold only -8 to 7, and A − B can reach 7 − (-8) = 15 or -8 − 7 = -15. When the true difference is outside -8 to 7, the subtraction has overflowed, and the bits kept are 16 away from it: a true 9 reads -7, a true -9 reads 7. The sign is then the wrong way round.</p>
+<p>The overflow flag V catches this. The result overflowed exactly when the carry into the top column differs from the carry out of it, which is the two's complement sign rule in other words: A and B' have the same sign and the result has the other. So signed A &lt; B is N when V = 0 and NOT N when V = 1: N XOR V.</p>
 <div class="kfig kwide" tabindex="0" role="group" aria-label="Top column"><svg xmlns="http://www.w3.org/2000/svg" class="kd kd-circuit" id="top" viewBox="0 0 745 256" role="img" aria-label="The top column of A + B&#x27; + 1 and its flags: nb = NOT b3; h = a3 XOR nb and g = a3 AND nb; N = h XOR c3 and p = h AND c3; C = g OR p; V = c3 XOR C; LT = N XOR V. Shown with every input 0."><g class="kd-g" data-gate="nb"><path class="kd-gate-body" d="M68 86L108 110L68 134Z"/><circle class="kd-bubble" cx="113" cy="110" r="5"/></g><g class="kd-g" data-gate="h"><path class="kd-gate-body" d="M177 26Q187 62 177 98Q207 98 227 62Q207 26 177 26Z"/><path class="kd-gate-back" d="M171 26Q181 62 171 98"/></g><g class="kd-g" data-gate="g"><path class="kd-gate-body" d="M171 122H191A36 36 0 0 1 191 194H171Z"/></g><g class="kd-g" data-gate="N"><path class="kd-gate-body" d="M301 26Q311 62 301 98Q331 98 351 62Q331 26 301 26Z"/><path class="kd-gate-back" d="M295 26Q305 62 295 98"/></g><g class="kd-g" data-gate="p"><path class="kd-gate-body" d="M295 122H315A36 36 0 0 1 315 194H295Z"/></g><g class="kd-g" data-gate="C"><path class="kd-gate-body" d="M407 74Q417 110 407 146Q440.6 146 463 110Q440.6 74 407 74Z"/></g><g class="kd-g" data-gate="V"><path class="kd-gate-body" d="M511 74Q521 110 511 146Q541 146 561 110Q541 74 511 74Z"/><path class="kd-gate-back" d="M505 74Q515 110 505 146"/></g><g class="kd-g" data-gate="LT"><path class="kd-gate-body" d="M623 74Q633 110 623 146Q653 146 673 110Q653 74 623 74Z"/><path class="kd-gate-back" d="M617 74Q627 110 617 146"/></g><path class="kd-wire" data-kit-wire="a3" d="M32 50H175.4M54 146H171M54 50V146"/><circle class="kd-dot" data-kit-wire="a3" cx="54" cy="50" r="3"/><path class="kd-wire" data-kit-wire="b3" d="M32 110H68"/><path class="kd-wire" data-kit-wire="c3" d="M281 74H299.4M491 98H509.4M281 170H295M32 214H491M281 74V214M491 98V214"/><circle class="kd-dot" data-kit-wire="c3" cx="281" cy="170" r="3"/><circle class="kd-dot" data-kit-wire="c3" cx="281" cy="214" r="3"/><path class="kd-wire is-on" data-kit-wire="nb" d="M157 74H175.4M118 110H157M157 170H171M157 74V170"/><circle class="kd-dot is-on" data-kit-wire="nb" cx="157" cy="110" r="3"/><path class="kd-wire is-on" data-kit-wire="h" d="M257 50H299.4M227 62H257M257 146H295M257 50V146"/><circle class="kd-dot is-on" data-kit-wire="h" cx="257" cy="62" r="3"/><path class="kd-wire" data-kit-wire="g" d="M393 98H411.4M227 158H269M269 228H393M269 158V228M393 98V228"/><path class="kd-wire is-on" data-kit-wire="N" d="M351 62H713M591 98H621.4M591 62V98"/><circle class="kd-dot is-on" data-kit-wire="N" cx="591" cy="62" r="3"/><path class="kd-wire" data-kit-wire="p" d="M381 122H411.4M351 158H381M381 122V158"/><path class="kd-wire" data-kit-wire="C" d="M463 110H479M479 122H509.4M479 242H713M479 110V242"/><circle class="kd-dot" data-kit-wire="C" cx="479" cy="122" r="3"/><path class="kd-wire" data-kit-wire="V" d="M561 110H603M603 122H621.4M603 110V122"/><path class="kd-wire is-on" data-kit-wire="LT" d="M673 110H713"/><text class="kd-name" x="26" y="55" text-anchor="end">a3</text><text class="kd-name" x="26" y="115" text-anchor="end">b3</text><text class="kd-name" x="26" y="219" text-anchor="end">c3</text><text class="kd-net" x="122" y="104" text-anchor="start">nb</text><text class="kd-net" x="231" y="56" text-anchor="start">h</text><text class="kd-net" x="231" y="152" text-anchor="start">g</text><text class="kd-name" x="719" y="67" text-anchor="start">N</text><text class="kd-net" x="355" y="152" text-anchor="start">p</text><text class="kd-name" x="719" y="247" text-anchor="start">C</text><text class="kd-net" x="565" y="104" text-anchor="start">V</text><text class="kd-name" x="719" y="115" text-anchor="start">LT</text><text class="kd-v" x="42" y="44" text-anchor="middle" data-kit-net="a3">0</text><text class="kd-v" x="42" y="104" text-anchor="middle" data-kit-net="b3">0</text><text class="kd-v" x="42" y="208" text-anchor="middle" data-kit-net="c3">0</text><text class="kd-v" x="144" y="104" text-anchor="start" data-kit-net="nb">1</text><text class="kd-v" x="244" y="56" text-anchor="start" data-kit-net="h">1</text><text class="kd-v" x="244" y="152" text-anchor="start" data-kit-net="g">0</text><text class="kd-v" x="701" y="56" text-anchor="middle" data-kit-net="N">1</text><text class="kd-v" x="368" y="152" text-anchor="start" data-kit-net="p">0</text><text class="kd-v" x="701" y="236" text-anchor="middle" data-kit-net="C">0</text><text class="kd-v" x="578" y="104" text-anchor="start" data-kit-net="V">0</text><text class="kd-v" x="701" y="104" text-anchor="middle" data-kit-net="LT">1</text></svg></div>
 <div class="kscroll"><table class="kd-table kd-tt-table" id="flags-table"><caption>Every row of the top column: a3, b3, the carry in c3, then N, C, V and LT = N XOR V (signed A &lt; B)</caption><thead><tr><th scope="col" class="kd-in">a3</th><th scope="col" class="kd-in">b3</th><th scope="col" class="kd-in">c3</th><th scope="col" class="kd-out">N</th><th scope="col" class="kd-out">C</th><th scope="col" class="kd-out">V</th><th scope="col" class="kd-out">LT</th></tr></thead><tbody><tr data-row="0" data-in="000" data-out="1001" data-say="a3 = 0, b3 = 0, c3 = 0, so N = 1, C = 0, V = 0, LT = 1"><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr data-row="1" data-in="001" data-out="0100" data-say="a3 = 0, b3 = 0, c3 = 1, so N = 0, C = 1, V = 0, LT = 0"><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr data-row="2" data-in="010" data-out="0000" data-say="a3 = 0, b3 = 1, c3 = 0, so N = 0, C = 0, V = 0, LT = 0"><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="3" data-in="011" data-out="1010" data-say="a3 = 0, b3 = 1, c3 = 1, so N = 1, C = 0, V = 1, LT = 0"><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr data-row="4" data-in="100" data-out="0111" data-say="a3 = 1, b3 = 0, c3 = 0, so N = 0, C = 1, V = 1, LT = 1"><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr data-row="5" data-in="101" data-out="1101" data-say="a3 = 1, b3 = 0, c3 = 1, so N = 1, C = 1, V = 0, LT = 1"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr data-row="6" data-in="110" data-out="1001" data-say="a3 = 1, b3 = 1, c3 = 0, so N = 1, C = 0, V = 0, LT = 1"><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr data-row="7" data-in="111" data-out="0100" data-say="a3 = 1, b3 = 1, c3 = 1, so N = 0, C = 1, V = 0, LT = 0"><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
 <p class="cap">The top column of the subtractor, b3 inverted, drawn with every input 0, and every row. c3 is the carry into it from the three columns below; these three bits alone decide N, C, V and LT.</p>
@@ -271,9 +271,9 @@
 </section>
 <section class="band" id="example">
 <div class="wrap">
-<h2>Worked example: 0101 &minus; 0011 and 1000 &minus; 0111</h2>
-<p>0101 &minus; 0011: B' = 1100, and 0101 + 1100 + 1 = 1 0010. The result 0010 is 2 = 5 &minus; 3. C = 1 and Z = 0: unsigned A &gt; B. N = 0 and V = 0 (carry into the top column 1, carry out 1): signed A &gt; B too, 5 &gt; 3 both ways.</p>
-<p>1000 &minus; 0111: B' = 1000, and 1000 + 1000 + 1 = 1 0001. Result 0001; C = 1 and Z = 0: unsigned 8 &gt; 7. N = 0, but the carry into the top column is 0 and out of it 1, so V = 1: the sign is wrong, and signed -8 &lt; 7.</p>
+<h2>Worked example: 0101 − 0011 and 1000 − 0111</h2>
+<p>0101 − 0011: B' = 1100, and 0101 + 1100 + 1 = 1 0010. The result 0010 is 2 = 5 − 3. C = 1 and Z = 0: unsigned A &gt; B. N = 0 and V = 0 (carry into the top column 1, carry out 1): signed A &gt; B too, 5 &gt; 3 both ways.</p>
+<p>1000 − 0111: B' = 1000, and 1000 + 1000 + 1 = 1 0001. Result 0001; C = 1 and Z = 0: unsigned 8 &gt; 7. N = 0, but the carry into the top column is 0 and out of it 1, so V = 1: the sign is wrong, and signed -8 &lt; 7.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">
@@ -289,7 +289,7 @@
 <p data-kit-readout aria-live="polite">Press a bit to flip it.</p></div>
 </div>
 <div class="quiz kone">
-<details><summary>Show what happens</summary><p>0011 &minus; 0101: 0011 + 1010 + 1 = 1110, no carry out. C = 0: unsigned 3 &lt; 5. N = 1 and V = 0 (no carry into or out of the top column): signed 3 &lt; 5. Both readings agree.</p><p>1110 &minus; 0010: 1110 + 1101 + 1 = 1 1100. C = 1 and Z = 0: unsigned 14 &gt; 2. N = 1 and V = 0 (carry into the top column 1, carry out 1), so N XOR V = 1: signed -2 &lt; 2. The same bits, opposite answers; the result 1100 is 12 = 14 &minus; 2 unsigned and -4 = -2 &minus; 2 signed.</p></details>
+<details><summary>Show what happens</summary><p>0011 − 0101: 0011 + 1010 + 1 = 1110, no carry out. C = 0: unsigned 3 &lt; 5. N = 1 and V = 0 (no carry into or out of the top column): signed 3 &lt; 5. Both readings agree.</p><p>1110 − 0010: 1110 + 1101 + 1 = 1 1100. C = 1 and Z = 0: unsigned 14 &gt; 2. N = 1 and V = 0 (carry into the top column 1, carry out 1), so N XOR V = 1: signed -2 &lt; 2. The same bits, opposite answers; the result 1100 is 12 = 14 − 2 unsigned and -4 = -2 − 2 signed.</p></details>
 </div>
 </div>
 </section>
@@ -297,7 +297,7 @@
 <div class="wrap">
 <h2 id="check-title">Check yourself</h2>
 <fieldset class="kit-q">
-<legend>With the adder, what does 0110 &minus; 0010 give?</legend>
+<legend>With the adder, what does 0110 − 0010 give?</legend>
 <label><input type="radio" name="q1" value="a"> Result 0100; Z = 0, C = 1, N = 0, V = 0</label>
 <label><input type="radio" name="q1" value="b"> Result 0100; Z = 0, C = 0, N = 0, V = 0</label>
 <label><input type="radio" name="q1" value="c"> Result 0100; Z = 0, C = 1, N = 0, V = 1</label>
@@ -305,7 +305,7 @@
 <p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
-<li data-kit-for="a" data-kit-right>Yes. B' = 1101, and 0110 + 1101 + 1 = 1 0100: the result 0100 (4 = 6 &minus; 2) is not zero, the carry out is 1, the top bit is 0, and the carries into and out of the top column are both 1.</li>
+<li data-kit-for="a" data-kit-right>Yes. B' = 1101, and 0110 + 1101 + 1 = 1 0100: the result 0100 (4 = 6 − 2) is not zero, the carry out is 1, the top bit is 0, and the carries into and out of the top column are both 1.</li>
 <li data-kit-for="b">Not quite: 0110 + 1101 + 1 = 1 0100 carries out of the top column, so C = 1: no borrow, since 6 &ge; 2.</li>
 <li data-kit-for="c">Not quite: the carry into the top column is 1 (110 + 101 + 1 = 1100), the same as the carry out, so V = 0.</li>
 </ul>
@@ -343,21 +343,21 @@
 </fieldset>
 <fieldset class="kit-q">
 <legend>Why does subtraction set the adder's carry in to 1?</legend>
-<label><input type="radio" name="q4" value="a"> Inverting B and adding one makes &minus;B in two's complement; the carry in adds the one</label>
+<label><input type="radio" name="q4" value="a"> Inverting B and adding one makes −B in two's complement; the carry in adds the one</label>
 <label><input type="radio" name="q4" value="b"> It tells the flags that the operation is a subtraction</label>
 <label><input type="radio" name="q4" value="c"> It cancels the carry out of the top column</label>
 <div class="kit-ctl"><button type="button" data-kit-check>Check</button>
 <p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
-<li data-kit-for="a" data-kit-right>Yes. A &minus; B = A + (&minus;B), and &minus;B is B' + 1, so the adder works out A + B' + 1.</li>
+<li data-kit-for="a" data-kit-right>Yes. A − B = A + (−B), and −B is B' + 1, so the adder works out A + B' + 1.</li>
 <li data-kit-for="b">Not quite: the flags come from the result and the carries; the 1 is part of the sum A + B' + 1.</li>
 <li data-kit-for="c">Not quite: the carry out still appears; after SUB it is the C flag, 1 when no borrow is needed.</li>
 </ul>
 </details>
 </fieldset>
 <fieldset class="kit-q">
-<legend>Why does the sign of the result alone give the wrong signed answer for 1000 &minus; 0111?</legend>
+<legend>Why does the sign of the result alone give the wrong signed answer for 1000 − 0111?</legend>
 <label><input type="radio" name="q5" value="a"> The subtraction overflows, which flips the sign</label>
 <label><input type="radio" name="q5" value="b"> The carry out is 1, which flips the sign</label>
 <label><input type="radio" name="q5" value="c"> N is the sign of B, not of the result</label>
@@ -365,7 +365,7 @@
 <p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
-<li data-kit-for="a" data-kit-right>Yes. The true difference, -8 &minus; 7 = -15, is outside -8 to 7, so the 4 bits kept, 0001, read 1, which is -15 + 16. V = 1 says so, and N XOR V = 1 gives A &lt; B.</li>
+<li data-kit-for="a" data-kit-right>Yes. The true difference, -8 − 7 = -15, is outside -8 to 7, so the 4 bits kept, 0001, read 1, which is -15 + 16. V = 1 says so, and N XOR V = 1 gives A &lt; B.</li>
 <li data-kit-for="b">Not quite: C = 1 is the unsigned reading, 8 &ge; 7. The signed check is V, from the carries into and out of the top column.</li>
 <li data-kit-for="c">Not quite: N is the result's top bit; that bit is wrong here because the subtraction overflowed.</li>
 </ul>
