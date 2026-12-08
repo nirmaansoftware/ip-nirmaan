@@ -195,7 +195,7 @@
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>Gates take time: propagation delay</h2>
-<p>A gate's output reaches its new value a short time after its input changes. The <dfn id="term-propagation-delay">propagation delay</dfn> is the longest time, after an input changes, until the output is sure to have settled. Delays add along a path: a change in A through the inverter, an AND gate and the OR gate reaches F after 1 + 1 + 1 = 3 ns. A circuit's propagation delay is that of its slowest path from any input to the output.</p>
+<p>A gate does not answer the instant its input changes: its output reaches the new value a short time later. The <dfn id="term-propagation-delay">propagation delay</dfn> is the longest time, after an input changes, until the output is sure to have settled. Delays add along a path: a change in A through the inverter, an AND gate and the OR gate reaches F after 1 + 1 + 1 = 3 ns. A circuit's propagation delay is that of its slowest path from any input to the output.</p>
 <p>NA is A' and NAC is A'C. The same gates build G = AB + A'C + BC, for stop 6; for now, follow F.</p>
 <div class="gates kfig" data-kit="gates">
 <div class="kscroll">
@@ -249,7 +249,7 @@
 <div class="wrap">
 <h2>Why a clocked design usually does not care</h2>
 <p>In a synchronous circuit, as in "The clock", a flip-flop looks at the logic before it only at rising clock edges. Suppose F feeds a flip-flop whose clock rises at 20 ns. The glitch was over at 13 ns, so F has been steady at 1 for 7 ns and the flip-flop copies 1. The glitch is never stored.</p>
-<p>What the logic does between edges, glitches included, does not matter, as long as every output has settled a little before the next edge (how long, and a condition just after the edge, are the next lesson). So designers of clocked logic do not remove every glitch: they make sure the slowest path settles in time. Glitches between flip-flops are normal.</p>
+<p>What the logic does between edges, glitches included, does not matter, as long as every output has settled a little before the next edge (how long before, and one more condition just after the edge, are the next lesson). So designers of clocked logic do not remove every glitch: they make sure the slowest path settles in time. A glitch between flip-flops is normal, not a sign of a broken circuit.</p>
 </div>
 </section>
 <section class="band alt" id="stop-5">
@@ -318,7 +318,7 @@
 <label><input type="radio" name="q1" value="b"> 6 ns</label>
 <label><input type="radio" name="q1" value="c"> 8 ns</label>
 <div class="kit-ctl"><button type="button" data-kit-check>Check</button>
-<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer."></p></div>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary><ul>
 <li data-kit-for="a">Not quite: that is one gate. Delays add: 2 + 2 + 2 = 6 ns.</li>
 <li data-kit-for="b" data-kit-right>Yes. Delays add along a path: 2 + 2 + 2 = 6 ns.</li>
@@ -331,7 +331,7 @@
 <label><input type="radio" name="q2" value="b"> 2 ns and 5 ns</label>
 <label><input type="radio" name="q2" value="c"> 10 ns and 2 ns</label>
 <div class="kit-ctl"><button type="button" data-kit-check>Check</button>
-<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer."></p></div>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary><ul>
 <li data-kit-for="a" data-kit-right>Yes. The slowest path sets the propagation delay, the fastest the contamination delay.</li>
 <li data-kit-for="b">Not quite: swapped. The propagation delay comes from the slowest path.</li>
@@ -344,7 +344,7 @@
 <label><input type="radio" name="q3" value="b"> No glitch</label>
 <label><input type="radio" name="q3" value="c"> 3 ns</label>
 <div class="kit-ctl"><button type="button" data-kit-check>Check</button>
-<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer."></p></div>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary><ul>
 <li data-kit-for="a">Not quite: that is the glitch with a 1 ns inverter. Now A'C rises only at 4 ns, so F is 0 from 2 to 5 ns.</li>
 <li data-kit-for="b">Not quite: a slower inverter makes A'C turn on later, so the gap grows: F is 0 from 2 to 5 ns.</li>
@@ -357,7 +357,7 @@
 <label><input type="radio" name="q4" value="b"> No: F settles 3 ns after A changes, long before the next edge</label>
 <label><input type="radio" name="q4" value="c"> Only if the glitch lasts longer than 1 ns</label>
 <div class="kit-ctl"><button type="button" data-kit-check>Check</button>
-<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer."></p></div>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary><ul>
 <li data-kit-for="a">Not quite: glitches between flip-flops are normal. The flip-flop looks at F only at the edge.</li>
 <li data-kit-for="b" data-kit-right>Yes. F is settled about 7 ns before the next edge, so the flip-flop copies 1.</li>
@@ -370,7 +370,7 @@
 <label><input type="radio" name="q5" value="b"> A glitch makes the clock period longer</label>
 <label><input type="radio" name="q5" value="c"> Glitches happen only on clocks</label>
 <div class="kit-ctl"><button type="button" data-kit-check>Check</button>
-<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer."></p></div>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary><ul>
 <li data-kit-for="a" data-kit-right>Yes. A flip-flop copies at every rising edge, planned or not.</li>
 <li data-kit-for="b">Not quite: the trouble is the extra edge, not the period.</li>
@@ -383,7 +383,7 @@
 <label><input type="radio" name="q6" value="b"> The D flip-flop</label>
 <label><input type="radio" name="q6" value="c"> Neither: both pass it to Q</label>
 <div class="kit-ctl"><button type="button" data-kit-check>Check</button>
-<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer."></p></div>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary><ul>
 <li data-kit-for="a">Not quite: the latch is open while the clock is high, so the pulse comes out on Q.</li>
 <li data-kit-for="b" data-kit-right>Yes. It copies D only at rising edges, and the pulse is over before the next one.</li>
