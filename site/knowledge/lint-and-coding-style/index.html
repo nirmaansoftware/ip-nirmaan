@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lint and coding style · IP Nirmaan Knowledge</title>
+<meta name="description" content="A tool that reads your code for the mistakes a simulator lets through.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/lint-and-coding-style/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/lint-and-coding-style/">
+<meta property="og:title" content="Lint and coding style">
+<meta property="og:description" content="A tool that reads your code for the mistakes a simulator lets through.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+@layer pages {
+.kscroll { overflow-x: auto; }
+.kcode, .kout { margin: 0.5rem 0 0; padding: 0.6rem 0.8rem; background: var(--paper-2); font-family: var(--mono); font-size: var(--fs-small); line-height: 1.5; }
+.kout { white-space: pre; }
+main code { font-variant-ligatures: none; }
+.kcode code { counter-reset: ln; }
+.kcode code > span { counter-increment: ln; }
+.kcode code > span::before { content: counter(ln); display: inline-block; width: 2ch; margin-right: 1.5ch; text-align: right; color: var(--ink-3); }
+.kcap { margin: var(--s2) 0 0; font-size: var(--fs-small); }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Lint and coding style","item":"https://ip.nirmaan.online/knowledge/lint-and-coding-style/"}]},{"@type":"LearningResource","name":"Lint and coding style","description":"A tool that reads your code for the mistakes a simulator lets through.","url":"https://ip.nirmaan.online/knowledge/lint-and-coding-style/","educationalLevel":"For students","timeRequired":"PT14M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Writing hardware in Verilog and SystemVerilog</li><li aria-current="page">Lint and coding style</li></ol></nav>
+<p class="eyebrow">Lesson 10 of 10 in Writing hardware in Verilog and SystemVerilog · About 14 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Writing hardware in Verilog and SystemVerilog, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Lint and coding style</h1>
+<p class="lead" id="in-one-line">A lint tool reads your hardware code without running it and warns about lines that are probably mistakes, but it cannot tell you whether the design does its job.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>predict which warning a short piece of code triggers (a latch, a width, an implicit net, <code>=</code> in an <code>always_ff</code> block) and explain the bug behind it;</li>
+<li>explain what lint checks and what it does not: it reads code without running it and says nothing about whether the design works;</li>
+<li>explain three style rules and the mistake each one prevents.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Modules, ports and hierarchy, Combinational logic and the accidental latch, Sequential logic: blocking and nonblocking, Widths, signedness and X and What synthesis ignores.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Four planted problems, eight warnings</a></li><li><a href="#stop-1">Lint: reading code without running it</a></li><li><a href="#stop-2">Warnings about bugs</a></li><li><a href="#stop-3">Style warnings, and -Wall</a></li><li><a href="#stop-4">A style guide: rules that prevent bugs</a></li><li><a href="#stop-5">Turning one warning off, with a written reason</a></li><li><a href="#stop-6">Lint clean is not correct</a></li><li><a href="#example">Worked example: reading one warning</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>A 9-bit result goes into an 8-bit signal. What happens to bit 8?</summary><p>It is dropped: the signal keeps bits 7 to 0, and the simulator gives no error (from "Widths, signedness and X").</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Four planted problems, eight warnings</h2>
+<p>The module below is meant to count 0 to 9, one step per rising clock edge while <code>en</code> is 1, and to set <code>last</code> to 1 at 9. Four problems are planted in it. Icarus Verilog compiles it without a single message. Then <code>verilator --lint-only -Wall</code> reads it: its report is under the code. The stepper fixes one problem per step, and each step is a stored run.</p>
+<div class="panel kpic" id="lint-run" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<p class="kcap"><code>count_planted.sv</code>. Wrong on purpose: lint reports IMPLICIT, WIDTHTRUNC, WIDTHEXPAND, BLKSEQ, UNDRIVEN, UNUSEDSIGNAL and LATCH.</p>
+<div class="kscroll" tabindex="0" role="group" aria-label="The planted module; scrolls sideways on a narrow screen"><pre class="kcode"><code><span>`timescale 1ns/1ns</span>
+<span>module count_planted (</span>
+<span>  input  logic       clk,</span>
+<span>  input  logic       rst_n,</span>
+<span>  input  logic       en,</span>
+<span>  output logic [3:0] count,</span>
+<span>  output logic       last</span>
+<span>);</span>
+<span>  logic [2:0] next;</span>
+<span></span>
+<span>  assign lsat = (count == 4'd9);</span>
+<span></span>
+<span>  always_comb begin</span>
+<span>    if (en) next = (count == 4'd10) ? 4'd0 : count + 4'd1;</span>
+<span>  end</span>
+<span></span>
+<span>  always_ff @(posedge clk or negedge rst_n)</span>
+<span>    if (!rst_n) count = 4'd0;</span>
+<span>    else        count = next;</span>
+<span>endmodule</span></code></pre></div>
+<div data-kit-answer>
+<p class="kcap">Run 0: <code>verilator --lint-only -Wall -Wno-fatal -j 1 count_planted.sv</code>. The first line of each warning:</p>
+<div class="kscroll" tabindex="0" role="group" aria-label="The eight warnings; scrolls sideways on a narrow screen"><pre class="kout"><code>%Warning-IMPLICIT: count_planted.sv:11:10: Signal definition not found, creating implicitly: 'lsat'
+%Warning-WIDTHTRUNC: count_planted.sv:14:18: Operator ASSIGN expects 3 bits on the Assign RHS, but Assign RHS's COND generates 4 bits.
+%Warning-WIDTHEXPAND: count_planted.sv:19:23: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's VARREF 'next' generates 3 bits.
+%Warning-BLKSEQ: count_planted.sv:18:23: Blocking assignment '=' in sequential logic process
+%Warning-BLKSEQ: count_planted.sv:19:23: Blocking assignment '=' in sequential logic process
+%Warning-UNDRIVEN: count_planted.sv:7:22: Signal is not driven: 'last'
+%Warning-UNUSEDSIGNAL: count_planted.sv:11:10: Signal is not used: 'lsat'
+%Warning-LATCH: count_planted.sv:13:3: Latch inferred for signal 'count_planted.next' (not all control paths of combinational always assign a value)</code></pre></div>
+</div>
+<ol data-kit-steps data-kit-answer>
+<li>Run 0, the planted module: eight warnings. LATCH names line 13, where the <code>always_comb</code> block starts, for <code>next</code>: when <code>en</code> is 0, line 14 gives <code>next</code> no value, so it must keep its old one. The one typo on line 11 caused three: IMPLICIT and UNUSEDSIGNAL for <code>lsat</code>, UNDRIVEN for <code>last</code>.</li>
+<li>Run 1, the typo fixed: line 11 assigns <code>last</code>. Five warnings are left.</li>
+<li>Run 2, the width fixed: line 9 declares <code>next</code> as <code>logic [3:0]</code>. WIDTHTRUNC (line 14) and WIDTHEXPAND (line 19) were one mistake; three warnings are left: LATCH, and BLKSEQ on lines 18 and 19.</li>
+<li>Run 3, the latch fixed: a new line 14, <code>next = count;</code>, gives <code>next</code> a value on every path. Two warnings are left, both BLKSEQ, now on lines 19 and 20.</li>
+<li>Run 4, the assignments fixed: the <code>always_ff</code> block uses <code>&lt;=</code>. No warnings. This is <code>count10.sv</code>, in the last stop.</li>
+<li>Run 5, the simulator on <code>count10.sv</code>: it counts 0, 1, 2 and on to 10, then 0. That is eleven values for a counter meant to count 0 to 9. Lint never runs the code, so it could not see this.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Choose a run">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">Run 0</button>
+<button type="button" data-kit-at="1">Run 1</button>
+<button type="button" data-kit-at="2">Run 2</button>
+<button type="button" data-kit-at="3">Run 3</button>
+<button type="button" data-kit-at="4">Run 4</button>
+<button type="button" data-kit-at="5">Simulate</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Predict which line of <code>count_planted.sv</code> lint will report as a latch, then press Next.</p>
+</div>
+</div>
+<p class="cap">Recorded runs of Verilator 5.053 and Icarus Verilog 14.0 on our own small modules. Warnings are shown word for word, the first line of each; Verilator also quotes the line and adds a pointer to its manual.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Lint: reading code without running it</h2>
+<p>A simulator runs your code: it works out every signal, change by change. Synthesis turns the code into gates. <dfn id="term-lint">Lint</dfn> does neither. A lint tool reads the code as written and looks for patterns that are legal but are often mistakes. Each finding is a <dfn id="term-lint-warning">lint warning</dfn>: a message with a code naming the rule, the file, the line and column, and what looks wrong. Lint needs no testbench and no clock, so it can check a module before any testbench exists.</p>
+<p>Here the linter is Verilator with <code>--lint-only</code>, which checks the files and makes nothing else. On the planted module the simulator was no help: Icarus Verilog compiled it with no message at all, and with its own <code>-Wall</code> it reported one line:</p>
+<div class="kscroll" tabindex="0" role="group" aria-label="The Icarus Verilog warning; scrolls sideways on a narrow screen"><pre class="kout"><code>count_planted.sv:11: warning: implicit definition of wire 'lsat'.</code></pre></div>
+<p>Four problems, and the simulator flagged one of them. Code that compiles and simulates is not the same as clean code.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Warnings about bugs</h2>
+<p>Every warning starts with <code>%Warning-</code> and a code in capitals, then <code>file:line:column</code>. In the planted run, these point at likely bugs:</p>
+<ul>
+<li><b>LATCH.</b> An <code>always_comb</code> block leaves a signal without a value on some path, so the hardware must remember the old value: an inferred latch. Verilator names the line where the block starts.</li>
+<li><b>WIDTHTRUNC and WIDTHEXPAND.</b> A value is cut to fewer bits (truncation) or padded with zeros to more (zero extension). A 4-bit sum into the 3-bit <code>next</code> loses its top bit; the 3-bit <code>next</code> into the 4-bit <code>count</code> is padded.</li>
+<li><b>IMPLICIT.</b> A name is used without being declared, so Verilog makes a 1-bit implicit net for it. The typo <code>lsat</code> became a new net, and nothing connected it to <code>last</code>.</li>
+</ul>
+<p>Lint does not know which warnings share a cause. Fixing the typo removed three warnings at once, and fixing the width removed two. Start with the first warning, fix it, and run lint again.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Style warnings, and <code>-Wall</code></h2>
+<p>Some rules are about style: code that may work today but invites mistakes. Verilator keeps its style warnings off by default; <code>-Wall</code> turns them on, along with every other kind except a few special ones. Four of the eight warnings were style warnings, of three kinds:</p>
+<ul>
+<li><b>BLKSEQ.</b> A blocking <code>=</code> in a sequential block. The rule is <code>&lt;=</code> in every <code>always_ff</code> block, as in "Sequential logic: blocking and nonblocking", so that results never depend on which block the simulator runs first.</li>
+<li><b>UNDRIVEN and UNUSEDSIGNAL.</b> A signal that nothing drives, and one that nothing reads. Here they found the two halves of the typo: <code>last</code> had no source and <code>lsat</code> no reader.</li>
+</ul>
+<p>Icarus Verilog's <code>-Wall</code> enables a different list, which includes warnings for implicit declarations: so it found the typo and nothing else. Each tool's list is its own, so a team names the tool and options it lints with.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: Verilator's warning groups</summary>
+<p>In Verilator, <code>-Wall</code> is the same as <code>-Wwarn-lint -Wwarn-style</code>. <code>-Wno-lint</code> turns off the group Verilator calls lint and the style warnings too, <code>-Wno-style</code> only the style ones, and <code>-Wno-context</code> drops the quoted source lines. By default a warning stops Verilator after it prints; <code>-Wno-fatal</code> prints and carries on, which is how the planted runs here end with exit code 0. The manual notes that before version 5.044, <code>-Wwarn-lint</code> did not include style warnings, so check the version you run.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>A style guide: rules that prevent bugs</h2>
+<p>A <dfn id="term-style-guide">style guide</dfn> is a project's written rules for how code is written, so that everyone's code reads alike. Many of its rules exist because of a known mistake. Three of them, and the mistake each prevents:</p>
+<ol>
+<li><b>Declare every signal; never rely on implicit nets.</b> It stops a typo becoming a new net. One coding standard puts <code>`default_nettype none</code> first in every file, ahead of the module: then an undeclared name is an error, not a new net. With that line first and the typo put back into the clean module, Icarus Verilog stopped:
+<div class="kscroll" tabindex="0" role="group" aria-label="The Icarus Verilog error; scrolls sideways on a narrow screen"><pre class="kout"><code>count_none.sv:12: error: Net lsat is not defined in this context.
+1 error(s) during elaboration.</code></pre></div></li>
+<li><b>In an <code>always_comb</code> block, give every output a default value first.</b> No path can then leave it unset, so no latch is inferred. That is Run 3's fix.</li>
+<li><b><code>&lt;=</code> in <code>always_ff</code>, <code>=</code> in <code>always_comb</code>, never both in one block.</b> Results then never depend on the order the simulator runs the blocks.</li>
+</ol>
+<p>Guides differ. One university course's rules allow no asynchronous reset and no <code>negedge</code>; this course's modules use an asynchronous active-low reset, <code>rst_n</code>. A project picks one guide and follows it everywhere.</p>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Turning one warning off, with a written reason</h2>
+<p>Sometimes a warning is right about the code and the code is still what you meant. A <dfn id="term-waiver">waiver</dfn> turns one warning off for named lines, with a written reason. In <code>low_nibble</code> only the low four bits of <code>data</code> are used. Two comments switch UNUSEDSIGNAL off and on around that one port, and the line above them says why. Verilator reads the comments, and the run is clean.</p>
+<p class="kcap"><code>low_nibble.sv</code>: lints clean under <code>-Wall</code>.</p>
+<div class="kscroll" tabindex="0" role="group" aria-label="A module with a waiver; scrolls sideways on a narrow screen"><pre class="kcode"><code><span>`timescale 1ns/1ns</span>
+<span>module low_nibble (</span>
+<span>  // Waiver: the display shows one digit, so data[7:4] is not needed.</span>
+<span>  /* verilator lint_off UNUSEDSIGNAL */</span>
+<span>  input  logic [7:0] data,</span>
+<span>  /* verilator lint_on UNUSEDSIGNAL */</span>
+<span>  output logic [3:0] digit</span>
+<span>);</span>
+<span>  assign digit = data[3:0];</span>
+<span>endmodule</span></code></pre></div>
+<p>The same module without those three comment lines gives:</p>
+<div class="kscroll" tabindex="0" role="group" aria-label="The warning the waiver turns off; scrolls sideways on a narrow screen"><pre class="kout"><code>%Warning-UNUSEDSIGNAL: nibble_bare.sv:3:22: Bits of signal are not used: 'data'[7:4]</code></pre></div>
+<p>Two of the style guides read for this lesson say the same: an exception to a rule needs a comment that justifies it, and a waiver where lint would complain. Switching a warning off for the whole project hides it in every file; Verilator's manual advises against it.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: waivers outside the code</summary>
+<p>Verilator also takes waivers in a control file (<code>.vlt</code>) with <code>lint_off -rule</code>, <code>-file</code> and <code>-lines</code>, which leaves the source untouched; <code>--waiver-output</code> writes one for every warning of a run, as a starting point to edit. For signals left unused on purpose, its manual suggests collecting them in one wire whose name contains "unused", which Verilator does not report.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>Lint clean is not correct</h2>
+<p>After four fixes Verilator reports nothing for <code>count10.sv</code>:</p>
+<p class="kcap"><code>count10.sv</code>: lints clean under <code>-Wall</code>.</p>
+<div class="kscroll" tabindex="0" role="group" aria-label="The module that lints clean; scrolls sideways on a narrow screen"><pre class="kcode"><code><span>`timescale 1ns/1ns</span>
+<span>module count10 (</span>
+<span>  input  logic       clk,</span>
+<span>  input  logic       rst_n,</span>
+<span>  input  logic       en,</span>
+<span>  output logic [3:0] count,</span>
+<span>  output logic       last</span>
+<span>);</span>
+<span>  logic [3:0] next;</span>
+<span></span>
+<span>  assign last = (count == 4'd9);</span>
+<span></span>
+<span>  always_comb begin</span>
+<span>    next = count;</span>
+<span>    if (en) next = (count == 4'd10) ? 4'd0 : count + 4'd1;</span>
+<span>  end</span>
+<span></span>
+<span>  always_ff @(posedge clk or negedge rst_n)</span>
+<span>    if (!rst_n) count &lt;= 4'd0;</span>
+<span>    else        count &lt;= next;</span>
+<span>endmodule</span></code></pre></div>
+<p>Then a small testbench ran it in the simulator: reset first, then <code>en</code> at 1 and a rising edge every 10 ns. The first twelve lines it printed:</p>
+<div class="kscroll" tabindex="0" role="group" aria-label="What the simulation printed; scrolls sideways on a narrow screen"><pre class="kout"><code>2 ns: count 0, last 0
+6 ns: count 1, last 0
+16 ns: count 2, last 0
+26 ns: count 3, last 0
+36 ns: count 4, last 0
+46 ns: count 5, last 0
+56 ns: count 6, last 0
+66 ns: count 7, last 0
+76 ns: count 8, last 0
+86 ns: count 9, last 1
+96 ns: count 10, last 0
+106 ns: count 0, last 0</code></pre></div>
+<p>It counts to 10 before it starts again: eleven values from a counter meant to count 0 to 9. Every line is legal, every width matches and every path assigns a value, so lint has nothing to say. Lint checks how the code is written, never what it does. This bug shows only when the design is checked against what it should do, as the testbench here did by running it.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: what lint missed in "What synthesis ignores"</summary>
+<p>Our run of <code>verilator --lint-only -Wall</code> on <code>always @(a) y = a &amp; b;</code>, with <code>b</code> left out of the sensitivity list, printed no warning. The simulator re-runs that line only when <code>a</code> changes, so <code>y</code> can miss a change of <code>b</code>. Two of the style guides read for this lesson ask for <code>always_comb</code>, which has no list to get wrong.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: reading one warning</h2>
+<p>The WIDTHTRUNC warning of Run 0, in full:</p>
+<div class="kscroll" tabindex="0" role="group" aria-label="One warning in full; scrolls sideways on a narrow screen"><pre class="kout"><code>%Warning-WIDTHTRUNC: count_planted.sv:14:18: Operator ASSIGN expects 3 bits on the Assign RHS, but Assign RHS's COND generates 4 bits.
+                                           : ... note: In instance 'count_planted'
+   14 |     if (en) next = (count == 4'd10) ? 4'd0 : count + 4'd1;
+      |                  ^
+                     ... For warning description see https:/&lt;path&gt;/WIDTHTRUNC?v=5.053
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.</code></pre></div>
+<p><code>count_planted.sv:14:18</code> is line 14, column 18: the <code>=</code> of line 14, which the <code>^</code> under the quoted line points at. ASSIGN expects 3 bits because <code>next</code> is <code>logic [2:0]</code>; the right side, the <code>?:</code> (COND), makes 4 bits because <code>count</code>, <code>4'd0</code> and <code>4'd1</code> are 4 bits. So the top bit is cut off.</p>
+<p>What that would do: at <code>count</code> = 7, 0111 + 0001 = 1000, which is 8. Three bits keep 000, so <code>next</code> would be 0, and the counter would wrap after 7, never reaching 9. Lint found this without a single clock edge.</p>
+</div>
+</section>
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Find the counting bug in <code>count10.sv</code> (the last stop) yourself. Which line would you change, and to what, so that it counts 0 to 9? Lint cannot help you: it reported nothing.</p>
+<div class="quiz kone">
+<details><summary>Show the line</summary><p>Line 15: compare with <code>4'd9</code>, not <code>4'd10</code>, so the count goes from 9 back to 0. In the recorded run that version, <code>count_right.sv</code>, went 0 to 9, then 0, and it lints clean too.</p></details>
+</div>
+</div>
+</section>
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>Which warning does <code>always_comb if (load) r = d;</code> give under <code>-Wall</code>?</legend>
+<label><input type="radio" name="q1" value="a"> LATCH</label>
+<label><input type="radio" name="q1" value="b"> BLKSEQ</label>
+<label><input type="radio" name="q1" value="c"> None: the line is legal</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. When <code>load</code> is 0 nothing gives <code>r</code> a value, so it must keep its old one: an inferred latch.</li>
+<li data-kit-for="b">Not quite: BLKSEQ is <code>=</code> in a sequential block. In <code>always_comb</code>, <code>=</code> is the right choice.</li>
+<li data-kit-for="c">Not quite: it is legal, and the simulator accepts it, but lint flags it because <code>r</code> has no value when <code>load</code> is 0.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend><code>logic [3:0] s; assign s = a + b;</code> where <code>a</code> and <code>b</code> are 8 bits. Which warning?</legend>
+<label><input type="radio" name="q2" value="a"> WIDTHEXPAND</label>
+<label><input type="radio" name="q2" value="b"> WIDTHTRUNC</label>
+<label><input type="radio" name="q2" value="c"> IMPLICIT</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: nothing is padded here. The 8-bit sum is going into fewer bits.</li>
+<li data-kit-for="b" data-kit-right>Yes. The sum is 8 bits and <code>s</code> holds 4, so the top four bits are cut off: truncation.</li>
+<li data-kit-for="c">Not quite: every name is declared. IMPLICIT is for a name used without a declaration.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A module lints clean under <code>-Wall</code>. Does it count correctly?</legend>
+<label><input type="radio" name="q3" value="a"> Yes: no warnings means no bugs</label>
+<label><input type="radio" name="q3" value="b"> Yes, if it also compiles without errors</label>
+<label><input type="radio" name="q3" value="c"> Lint cannot tell: it never runs the code</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: <code>count10.sv</code> had no warnings and still counted to 10.</li>
+<li data-kit-for="b">Not quite: <code>count10.sv</code> compiled and simulated without errors, and still counted one too far.</li>
+<li data-kit-for="c" data-kit-right>Yes. Lint checks how the code is written. What it does is checked against what it should do, for example by a testbench that runs it.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>What does <code>`default_nettype none</code> at the top of a file prevent?</legend>
+<label><input type="radio" name="q4" value="a"> A typo becoming a new implicit net</label>
+<label><input type="radio" name="q4" value="b"> An inferred latch</label>
+<label><input type="radio" name="q4" value="c"> A width mismatch</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. With it, an undeclared name is an error, as <code>lsat</code> was in the Icarus run.</li>
+<li data-kit-for="b">Not quite: a latch comes from an unassigned path in <code>always_comb</code>. A default value first prevents that.</li>
+<li data-kit-for="c">Not quite: widths are a separate check. It is about names used without a declaration.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From "What synthesis ignores": an ASIC design has <code>initial q = 0;</code>. Does the chip start with <code>q</code> = 0?</legend>
+<label><input type="radio" name="q5" value="a"> Yes: the initial block sets it</label>
+<label><input type="radio" name="q5" value="b"> No: an ASIC flip-flop cannot load an <code>initial</code> value; a reset must set it</label>
+<label><input type="radio" name="q5" value="c"> Only if lint reports no warnings</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: <code>initial</code> only sets the start value in the simulator.</li>
+<li data-kit-for="b" data-kit-right>Yes. The simulator runs <code>initial</code>; the chip has no way to load it, so a known start value comes from a reset.</li>
+<li data-kit-for="c">Not quite: lint does not change what the hardware does, and a clean report says nothing about start values.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>Lint reads code without running it and flags legal code that is probably a mistake: a latch, lost bits, an implicit net, <code>=</code> in <code>always_ff</code>. The simulator accepted all of them.</li>
+<li>A style guide turns known mistakes into rules: declare every signal, a default value in <code>always_comb</code>, <code>&lt;=</code> in <code>always_ff</code>. A waiver turns one warning off for named lines, with a written reason.</li>
+<li>No warnings does not mean correct: lint never checks what the design does. That takes a check against what it should do, such as a testbench.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-lint">Lint</a></li>
+<li><a href="#term-lint-warning">lint warning</a></li>
+<li><a href="#term-style-guide">style guide</a></li>
+<li><a href="#term-waiver">waiver</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(9)</span></summary>
+<ol>
+<li><a href="https://verilator.org/guide/latest/warnings.html">Errors and Warnings</a>, Verilator manual (Wilson Snyder), version 5.055 devel. Read on 8 December 2026.</li>
+<li><a href="https://verilator.org/guide/latest/exe_verilator.html">verilator Arguments</a>, Verilator manual (Wilson Snyder), version 5.055 devel. Read on 8 December 2026.</li>
+<li><a href="https://github.com/lowRISC/style-guides/blob/master/VerilogCodingStyle.md">Verilog Coding Style Guide</a>, lowRISC, last changed 25 November 2026. Read on 8 December 2026.</li>
+<li><a href="https://google.github.io/styleguide/verilogguide.html">Google Verilog Style Guide</a>, Google, last changed 30 October 2026. Read on 8 December 2026.</li>
+<li><a href="https://www.csl.cornell.edu/courses/ece5745/handouts/ece5745-verilog-rules.pdf">ECE 5745 Verilog Usage Rules</a>, Cornell University, 4 March 2021. Read on 8 December 2026.</li>
+<li><a href="https://fpgacpu.ca/fpga/verilog.html">Verilog Coding Standard</a>, Charles Eric LaForest, fpgacpu.ca, undated. Read on 8 December 2026.</li>
+<li><a href="https://steveicarus.github.io/iverilog/usage/command_line_flags.html">iverilog Command Line Flags</a>, Icarus Verilog documentation, undated. Read on 8 December 2026.</li>
+<li><a href="https://eclipse.umbc.edu/robucci/cmpeRSD/Lectures/Lecture02__Events_Timing_and_Testbenches/L02__Events_Timing_and_Testbenches.html">L02 Verilog Events, Timing, and Testbenches</a>, Ryan Robucci, UMBC, 10 September 2024. Read on 8 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Lint_(software)">Lint (software)</a>, Wikipedia, last edited 28 November 2026 (background). Read on 8 December 2026.</li>
+</ol>
+<p>Runs: Verilator 5.053 devel and Icarus Verilog 14.0 devel from the OSS CAD Suite build of 28 September 2026, on our own modules.</p>
+<p class="checked">Last checked: 8 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 10 of 10 in Writing hardware in Verilog and SystemVerilog</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
