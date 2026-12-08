@@ -132,7 +132,7 @@
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Resets</h1>
-<p class="lead" id="in-one-line">A reset is a signal that puts every register into a known value, either at the next tick of the clock or the moment it arrives.</p>
+<p class="lead" id="in-one-line">A reset is a signal that puts registers into a known value, either at the next tick of the clock or the moment it arrives.</p>
 </div>
 <div class="kgoals" id="goals">
 <p><b>You will be able to</b></p>
@@ -250,7 +250,7 @@ endmodule
 </code></pre>
 </div>
 <p>An <dfn id="term-asynchronous-reset">asynchronous reset</dfn> acts the moment it becomes active, without waiting for a clock edge. The one change is <code>or negedge rst_n</code>: the block now also wakes when <code>rst_n</code> falls from 1 to 0, finds it at 0 and clears <code>q</code> at once. In the run, <code>q_async</code> goes to 0 at 2 ns and again at 48 ns.</p>
-<p>Take <code>or negedge rst_n</code> out and the block wakes only at clock edges: the code is then <code>count_sync</code>, a synchronous reset. While <code>rst_n</code> stays 0, each rising edge also finds it at 0, so the counter holds 0 until <code>rst_n</code> is 1 and the next edge comes. In hardware, an asynchronous reset goes to the clear input many flip-flops have, which acts without an edge (<a href="/knowledge/flip-flops/">Flip-flops: the edge matters</a>, Go deeper).</p>
+<p>While <code>rst_n</code> stays 0, each rising edge also finds it at 0, so the counter holds 0 until <code>rst_n</code> is 1 and the next edge comes. Take <code>or negedge rst_n</code> out and the block wakes only at clock edges: the code is then <code>count_sync</code>, a synchronous reset. In hardware, an asynchronous reset goes to the clear input many flip-flops have, which acts without an edge (<a href="/knowledge/flip-flops/">Flip-flops: the edge matters</a>, Go deeper).</p>
 </div>
 </section>
 
@@ -275,10 +275,10 @@ endmodule
 <section class="band" id="stop-6">
 <div class="wrap">
 <h2>A project picks one style</h2>
-<p>Both kinds work, and projects choose. One university's course notes ask students for synchronous resets only; one published style guide makes every reset active-low and asynchronous, with the default name <code>rst_n</code>. Using one reset signal both ways is seldom what was meant, and Verilator, run with <code>-Wall</code>, warns about it. From here on this course writes an asynchronous, active-low <code>rst_n</code>: its choice, not a rule.</p>
+<p>Both kinds work, and projects choose. One university's course notes ask students for synchronous resets only; one published style guide makes every reset active-low and asynchronous, with the default name <code>rst_n</code>. Using one reset signal as a synchronous reset for some registers and an asynchronous one for others is seldom what was meant, and Verilator, run with <code>-Wall</code>, warns about it. The run above does it on purpose, only to show the two kinds side by side, and tells Verilator not to warn about that one signal. From here on this course writes an asynchronous, active-low <code>rst_n</code>: its choice, not a rule.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: resets made by logic, and letting go of a reset</summary>
-<p>An asynchronous reset acts on any glitch that reaches it, so a reset built by logic gates can clear flip-flops by accident (<a href="/knowledge/delay-and-glitches/">Delay and glitches</a>); one cure is to drive it from a flip-flop's output. How a design lets go of a reset safely is a topic of the course Clock domain crossing.</p>
+<p>An asynchronous reset acts on any glitch that reaches it, so a reset built by logic gates can clear flip-flops by accident (<a href="/knowledge/delay-and-glitches/">Delay and glitches</a>); one cure is to drive it from a flip-flop's output. How a design lets go of a reset safely is a topic of the course Clock domain crossing, in its lesson Reset crossings and the reset synchronizer.</p>
 </details>
 </div>
 </section>
