@@ -82,7 +82,7 @@ to CI.
 
 ## Drawing without a run
 
-Truth tables and bit rows need no simulator:
+Truth tables, K-maps (below), bit rows and number wheels need no simulator:
 
 ```
 python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \
@@ -127,6 +127,44 @@ signed value; give both drawings the same list. In a `[[picture]]` the option
 goes in `argv` like any other. Unsigned and hex only saves 3,009 bytes on an
 8-bit table (about 16 KB instead of 19 KB).
 
+## K-maps
+
+`kmap` draws the K-map of one output from the same truth table data as
+`truth-table`: the same `--in`, one `--out NAME=EXPRESSION` and the same
+`--expect` check. The worked example of dl-05 (`_example/worked-kmap.svg`):
+
+```
+python3 scripts/knowledge_draw.py kmap --in A,B,C \
+    --out "F=~A & ~B & ~C | ~A & B & ~C | ~A & B & C | A & B & C" --expect F=10110001 \
+    --group 0,2 --group 3,7 --id km --label "K-map of F ..."
+```
+
+It takes 2, 3 or 4 inputs. The first half of them (rounded down) name the rows
+and the rest the columns, both in Gray order (00, 01, 11, 10), so neighbouring
+cells differ in one input and the left and right (and top and bottom) edges are
+neighbours. Each cell shows its value and its truth table row (`m3`), and
+carries `data-row`, `data-in` and `data-value` from that row.
+
+`--group ROWS` (repeatable; groups are numbered from 0 in the order given)
+lists the truth table rows of one group. The command fails, drawing nothing,
+unless every group has 1, 2, 4, 8 or 16 cells, forms a rectangle on the map
+with the edges wrapping, and covers only 1s. A group is drawn as a rounded loop
+(one that wraps is open pieces at the edges it crosses), carries `data-group`,
+`data-cells` and `data-term` (its product term, `A'C'`), and the sum of the
+terms is written under the map (`F = A'C' + BC`). Groups are not required to
+be minimal or to cover every 1, so a page can show a redundant group (dl-05's
+Try it). With `--format html` the map is a table (`BC = 00` column heads,
+`A = 0` row heads, cells `m3: 1`), then the groups as a list and the sum line.
+
+`kmap --answer K` marks group K and the sum line for a predict moment (below).
+`--steps` numbers the SVG's parts for the kit's stepper (`site/README.md`,
+"Knowledge kit") with `data-kit-at`: the cell of row k at step k, then group g
+at step 2 ** inputs + g. `truth-table --steps` gives row k step k, so a table
+drawn beside the map in the same stepper lights the row as its cell lights.
+Such a stepper has 2 ** inputs + groups items. `--steps` is refused with
+`--format html`, because a stepper's tappable parts outside the picture are
+buttons. Without either option the drawing keeps its bytes.
+
 ## Marking the answer of a predict moment
 
 A page pastes a drawing byte for byte, so the drawer itself marks the part
@@ -145,6 +183,10 @@ keeps the same bytes as before them.
   stay visible while the reader predicts. `bit-states --answer read` marks
   the reading columns (their `th` and every `td`), never the `bits` column of
   patterns.
+- `kmap --answer K` (repeatable): group K (counted from 0) gets the mark,
+  its `g.kd-km-group` in the SVG and its `li` with `--format html`, and so
+  does the sum line (`kd-read`), which names every term. The cells stay
+  visible. K must be a group given with `--group` (exit 2 otherwise).
 - `--answer-for ID`, with any `--answer`, writes `data-kit-answer="ID"`
   instead of the bare mark, for a drawing outside the predict player `ID`
   (for example a bit register beside a predict stepper). ID starts with a
@@ -153,6 +195,28 @@ keeps the same bytes as before them.
 In a `[[picture]]` the options go in `argv`, and `folder --check` compares the
 marked bytes like any others. Mark the picture and its `--format html` table
 the same way, or the table gives the answer away.
+
+## Number wheels
+
+```
+python3 scripts/knowledge_draw.py wheel --width 4 --from 6 --add 3 --highlight 1 \
+    --id wh4 --label "A 4-bit number wheel"
+```
+
+`wheel` draws every pattern of `--width` bits (3, 4 or 5) round a circle,
+0000 at the top and counting up clockwise, each labelled with its bits, its
+unsigned value and its two's complement value (outer, middle and inner ring;
+5-bit labels run along the spokes). Two cuts mark the wraps: unsigned between
+all ones and all zeros, signed between the largest positive and the most
+negative value. `--highlight` marks values (decimal, `0b` or `0x`; either
+reading of a pattern names it). `--from V --add K` draws one step: an arrow K
+places round (clockwise when K is positive) and three lines under the wheel,
+the sum in bits, then the unsigned and the signed reading with carry out and
+overflow. Each place carries `data-bits`, `data-unsigned` and `data-signed`;
+the step carries `data-from`, `data-add`, `data-to`, `data-carry` and
+`data-overflow`. The spacing assumes monospace text of at most 12 px; the
+drawing is at most 390 units wide. With `--format html` the wheel is a table
+in the same order, with a note on each marked place and each wrap.
 
 ## State machines
 
@@ -256,13 +320,23 @@ The drawings carry no colours. The kit's stylesheets colour them with the
 site's custom properties (in a player, lines and text in the text colour,
 shapes unfilled; `kd-wave` in `site/knowledge/kit/v1/wave.css`, `kd-fsm` in
 `fsm.css`).
-Classes: `kd` on every drawing, then `kd-tt`, `kd-gate`, `kd-circuit`,
-`kd-bits`, `kd-wave` or `kd-fsm`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
-`kd-tt-bg`, `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; gates `kd-gate-body`,
+Classes: `kd` on every drawing, then `kd-tt`, `kd-kmap`, `kd-gate`, `kd-circuit`,
+`kd-bits`, `kd-wheel`, `kd-wave` or `kd-fsm`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
+`kd-tt-bg`, `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; K-maps `kd-km-head`,
+`kd-km-rows`, `kd-km-cols`, `kd-km-code` (a Gray code), `kd-km-cell` (with
+`data-row`, `data-in`, `data-value`), `kd-km-box`, `kd-km-m` (the row, `m3`),
+`kd-km-v` (the value), `kd-km-group` (with `data-group`, `data-cells`,
+`data-term`), `kd-km-loop` (an outline: give it no fill), `kd-read` (the sum
+line), and with `--format html` `kd-km-table` and `kd-km-groups`; gates `kd-gate-body`,
 `kd-gate-back` (the extra curve of xor and xnor), `kd-bubble`, `kd-wire`,
 `kd-name`, `kd-v`; circuits also `kd-g` (one gate, with `data-gate`), `kd-dot`
 (a branch), `kd-net` (an inner net's name), `kd-state-table`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
-`kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`; waveforms `kd-cycle` (with
+`kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`; number wheels `kd-wh-ring` (a
+circle: give it no fill), `kd-wh-pos` (plus `kd-wh-on`, `kd-wh-from`,
+`kd-wh-to`), `kd-wh-dot`, `kd-wh-b`, `kd-wh-u`, `kd-wh-s`, `kd-wh-key`,
+`kd-wh-wrap` (plus `kd-wh-wrap-signed` or `kd-wh-wrap-unsigned`),
+`kd-wh-cut`, `kd-wh-note`, `kd-wh-step`, `kd-wh-arc` (no fill), `kd-wh-head`;
+waveforms `kd-cycle` (with
 `data-cycle`, `data-t0`, `data-t1`, `data-x0`, `data-x1`, `data-time`,
 `data-values`), `kd-slot`, `kd-sig`, `kd-clk`, `kd-sig-bit`, `kd-sig-bus`,
 `kd-name`, `kd-line`, `kd-edge`, `kd-x`, `kd-z`, `kd-bus`, `kd-val`,
