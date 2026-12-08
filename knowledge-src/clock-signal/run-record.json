@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-07",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "clock_path.v": "2369efd21d83f0b9194359e4cceb544a30f46e500c429ef673a4aa4075f24e4f",
+    "clock_path_tb.v": "52c75c90fde246cee1af07d01d76dd3d94f11921ca4df04fe8ff53f6f4e436da"
+  },
+  "outputs": {
+    "clock_path.vcd": "bfe065817bb9bfc80b28f4c6c9741c6726690e187b5bd148319b8cd811b515b1"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing clock_path_tb.v clock_path.v",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "3b3f7c2e240c6bbef87a2242e70ee59551bb08ecd1ef38aec6485cacd6c65b0f",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.049 MB sources in 4 modules, into 0.044 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o clock_path.vvp clock_path.v clock_path_tb.v",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n clock_path.vvp",
+      "exit_code": 0,
+      "log_lines": 13,
+      "log_sha256": "23aff19ffdaa61ac636ca05286f80f000e40fb805560bc3cb55d0051e4fdab9d",
+      "output": [
+        "VCD info: dumpfile clock_path.vcd opened for output.",
+        "0 ns: A changes to 0",
+        "0 ns: B changes to 1",
+        "0 ns: CLK falls",
+        "4 ns: Y changes to 1",
+        "10 ns: CLK rises",
+        "11 ns: A changes to 1",
+        "15 ns: Y changes to 0",
+        "16 ns: CLK falls",
+        "20 ns: CLK rises",
+        "21 ns: B changes to 0",
+        "PASS: A at 11 ns, Y at 15 ns, B at 21 ns",
+        "clock_path_tb.v:49: $finish called at 25 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}
