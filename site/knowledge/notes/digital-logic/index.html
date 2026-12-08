@@ -136,7 +136,7 @@
           <li aria-current="page">Course notes</li>
         </ol>
       </nav>
-      <p class="eyebrow">Course notes · 7 lessons</p>
+      <p class="eyebrow">Course notes · 8 lessons</p>
       <h1 class="page-head__title display" id="page-title">
         <span class="line"><span class="accent">Course notes</span></span>
       </h1>
@@ -149,7 +149,7 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="section__title display" id="notes-title">Digital logic</h2>
-      <p class="section__text">7 of 7 lessons have an "In one minute" section and 7 of 7 mark their words. Lessons written before these sections show only their title and link here.</p>
+      <p class="section__text">8 of 8 lessons have an "In one minute" section and 8 of 8 mark their words. Lessons written before these sections show only their title and link here.</p>
     </div>
     <div class="knotes">
     <article class="knotes__lesson" aria-labelledby="n-bits-binary-and-hex">
@@ -283,6 +283,23 @@
       <div class="kgloss__item"><dt>Full adder</dt><dd>A full adder adds all three, giving a sum bit s and a carry out, cout: s is 1 when an odd number of the inputs are 1, cout when two or more are. <a href="/knowledge/adders/#term-full-adder">From Adders: half, full and ripple carry</a></dd></div>
       <div class="kgloss__item"><dt>Half adder</dt><dd>A half adder adds two bits, a and b, giving a sum bit s and a carry c. <a href="/knowledge/adders/#term-half-adder">From Adders: half, full and ripple carry</a></dd></div>
       <div class="kgloss__item"><dt>Ripple-carry adder</dt><dd>This chain is a ripple-carry adder. <a href="/knowledge/adders/#term-ripple-carry-adder">From Adders: half, full and ripple carry</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-comparators-and-alu">
+      <h2 class="kroute__course" id="n-comparators-and-alu">8. <a href="/knowledge/comparators-and-alu/">Comparators and a tiny ALU</a></h2>
+      <p class="kroute__tag">Comparing by subtracting, and one block that adds, subtracts, ANDs and ORs.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Equality is an XNOR per column, then an AND. For less than, subtract, A + B' + 1, and read the flags; Z = 1 means A = B.</li>
+<li>The same bits compare differently: unsigned A &lt; B is C = 0, a borrow; signed A &lt; B is N XOR V, because overflow flips the sign.</li>
+<li>A tiny ALU works out AND, OR, ADD and SUB at once, and a 4-to-1 multiplexer per bit, steered by the op code, passes one; the flags Z, C, N and V come with the result.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Arithmetic logic unit (ALU)</dt><dd>An arithmetic logic unit (ALU) is one block that can do several operations on two numbers; an operation code (op code), a few bits, chooses which. <a href="/knowledge/comparators-and-alu/#term-alu">From Comparators and a tiny ALU</a></dd></div>
+      <div class="kgloss__item"><dt>Comparator</dt><dd>A comparator is a circuit that tells whether two numbers are equal, or which is larger. <a href="/knowledge/comparators-and-alu/#term-comparator">From Comparators and a tiny ALU</a></dd></div>
+      <div class="kgloss__item"><dt>Operation code</dt><dd>An arithmetic logic unit (ALU) is one block that can do several operations on two numbers; an operation code (op code), a few bits, chooses which. <a href="/knowledge/comparators-and-alu/#term-operation-code">From Comparators and a tiny ALU</a></dd></div>
+      <div class="kgloss__item"><dt>Status flag</dt><dd>With the result it gives four flags; each status flag is one bit that reports a fact about the result. <a href="/knowledge/comparators-and-alu/#term-status-flag">From Comparators and a tiny ALU</a></dd></div>
     </dl>
     </article>
     </div>
