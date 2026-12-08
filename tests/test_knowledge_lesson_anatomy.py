@@ -157,9 +157,10 @@ def anatomy_problems(page: str, lesson, cat, folder: Path) -> list[str]:
     if (_region(page, "kit") or "").strip() != NAV.kit_tags(lesson):
         problems.append("kit tags differ from the catalog's components (run knowledge_nav.py)")
     script = sum(p.stat().st_size for p in folder.glob("*.js"))
-    weight = NAV.own_bytes(folder)
+    weight = NAV.own_bytes(folder) if lesson.status == "live" else NAV.live_bytes(cat, lesson)
     if weight > PAGE_BUDGET:
-        problems.append(f"own HTML and script are {weight} bytes, over {PAGE_BUDGET}")
+        problems.append(f"own HTML and script are {weight} bytes{' once live' * (lesson.status != 'live')},"
+                        f" over {PAGE_BUDGET}")
     if script > OWN_SCRIPT and lesson.slug not in SCRIPT_ALLOWLIST:
         problems.append(f"own script is {script} bytes, over {OWN_SCRIPT}")
     problems += style_problems(page)

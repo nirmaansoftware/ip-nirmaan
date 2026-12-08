@@ -371,8 +371,11 @@ def test_track_pages_list_every_live_lesson_and_course_once() -> None:
     assert _hubs() == [f"/knowledge/{t.slug}/" for t in CATALOG.tracks]
     assert parts and all(parts.values()), "no track page may be empty"
     assert len(listed) == len(set(listed))
+    # A track page lists the Start courses' live lessons and every other published course, whose own lessons
+    # are listed on the course page (knowledge_nav.in_track).
     starts = {f"/knowledge/{c}/" for c in CATALOG.start}
-    assert sorted(listed) == sorted({*_explainers(), *COURSES} - starts)
+    first = [x.url for c in CATALOG.start for x in CATALOG.courses[c].live]
+    assert sorted(listed) == sorted({*first, *COURSES} - starts)
     for hub, found in parts.items():
         assert all(_hub_of(u) == hub for u in found if u in _explainers()), hub
     drafts = [lesson.url for lesson in CATALOG.lessons if NAV.state(lesson) == "draft"]
