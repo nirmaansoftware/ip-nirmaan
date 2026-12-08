@@ -216,8 +216,11 @@ Built in rollout R5; in use on real pull requests since 2026-10-18. The
 a pull request it wrote, and the script refuses when a Claude Code session has
 the branch checked out. In order:
 
-1. **At most three model calls at once** in this loop, in the three model
-   slots it has in GitHub Actions (`model_cap` 3 here; the slots are files in
+1. **At most five model calls at once until 2026-12-10, then three,** in this
+   loop, in the model slots it has in GitHub Actions (`model_cap` 5 here until
+   2026-12-10 inclusive, the founder's override of gate LW1 in the
+   [council record 2026-11-19, addendum 2026-12-07](../council/records/2026-11-19-parallel-keys.md#addendum-2026-12-07-five-pull-requests-at-once-until-2026-12-10),
+   and 3 again after it by a follow-up pull request; the slots are files in
    its own state folder, so Nirmaan's loop takes none of them). Across both
    repositories on a shared Mac state folder (`~/.nirmaan/pr-review/`) the cap
    stays 2, as Nirmaan's founder-approved record sets it (its
@@ -611,11 +614,15 @@ does a limit whose retry failed some other way. A limit any worker hits
 pauses all of them: no new step starts in that pass, and a step already
 running makes no further model call.
 
-**Three pull requests at once, every pull request each pass.** The width of
-three, with three model slots, is decision A1 of the
+**Five pull requests at once until 2026-12-10, then three, every pull request
+each pass.** The width of three, with three model slots, is decision A1 of the
 [council record 2026-11-19 (parallel keys), addendum 2026-11-24](../council/records/2026-11-19-parallel-keys.md#addendum-2026-11-24-the-review-loop-at-three-pull-requests-at-once);
 its gates LW1 to LW5 hold it, and more than three workers or slots is a new
-question for the founder. A model slot is
+question for the founder. The founder, with a deadline for the knowledge
+courses, raised both to five until 2026-12-10 inclusive (the
+[addendum 2026-12-07](../council/records/2026-11-19-parallel-keys.md#addendum-2026-12-07-five-pull-requests-at-once-until-2026-12-10)
+of the same record, an override of LW1); a follow-up pull request returns
+them to three after that date. A model slot is
 held only around each model call (step 1 of "How reviewers run"); the local
 checks run without one, so other reviews go on meanwhile. One pass at a time
 runs for this repository: the pass holds its own lock
@@ -623,7 +630,8 @@ runs for this repository: the pass holds its own lock
 that finds it held ends at once. Each pass takes one step on every open pull
 request, one the loop is fixing first, then by number, so a pull request
 waiting for CI, or one that just ran a review or a fix, never holds up the
-others. Up to `parallel_reviews` (3, `LOOP` in `scripts/pr_loop.py`) steps run
+others. Up to `parallel_reviews` (5 until 2026-12-10, then 3, `LOOP` in
+`scripts/pr_loop.py`) steps run
 at once, in that many workers of the one pass; each pull request is taken by
 one worker only, so no pull request, and no head, is ever reviewed or fixed by
 two at once. With `parallel_reviews` 1 the pass steps one pull request at a
@@ -632,8 +640,8 @@ lane, the merge path and every stop rule are the same in each, and a stop
 labels only its own pull request. Each pull request's state file is written
 by its own worker only, and every write of it, and of the pause file, is a
 whole file renamed into place, so no reader sees half of one. Every model call
-of a worker holds one of the `model_cap` (3, `CONFIG` in
-`scripts/pr_review.py`) model slots, one for each worker. Three
+of a worker holds one of the `model_cap` (5 until 2026-12-10, then 3, `CONFIG`
+in `scripts/pr_review.py`) model slots, one for each worker. That number
 holds where this loop has its own slots (GitHub Actions, today's setup). On a
 machine where the Nirmaan loop shares the state folder the shared cap is 2 (the
 Nirmaan record named in step 1 of "How reviewers run"), so this loop's

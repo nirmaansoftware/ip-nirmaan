@@ -1015,3 +1015,48 @@ what it changes.
 
 The two keys stay on every pull request, and the Founder Proxy on founder-class
 ones. Nothing here bypasses a review or merges by hand.
+
+## Addendum (2026-12-07): the founder's deadline decisions
+
+The founder, in session, 2026-12-07, set a deadline: the knowledge courses
+must be published before 2026-12-10. The orchestrator asked four questions,
+and the founder answered "yes to all". The founder took these decisions
+directly; they were not made in a council meeting, and the council adds
+nothing to them here. This addendum records each decision, what it replaces,
+and when the third ends. It does not repeat the earlier addendum on speed
+(PR #606).
+
+1. **"Require branches up to date" is off.** The founder turns off "require
+   branches to be up to date before merging" on the ruleset of `main`
+   (25313563). The founder applies it on GitHub; this is the record of the
+   founder's decision. It replaces that setting of the ruleset.
+2. **Gate G6 is waived.** Six lesson builders may run now, without waiting for
+   the first batch to be reviewed. Every lesson still gets its own independent
+   check pass, never by its builder (C24 is unchanged on that), and a domain
+   pass where its row requires one (C16). It replaces G6 and C24's last item
+   ("Full width (6 builders) only after gate G6").
+3. **Wider review until 2026-12-10 inclusive.** The review loop steps 5 pull
+   requests at once instead of 3, with 5 model slots (`parallel_reviews` 5 in
+   `scripts/pr_loop.py`, `model_cap` 5 in `scripts/pr_review.py`), and up to
+   10 knowledge pull requests may be in review at once. It replaces gate LW1
+   of council record 2026-11-19-parallel-keys.md (at most 3 of either), for
+   which that record has an addendum of the same date, and C24's cap on pull
+   requests in review. After 2026-12-10 both return to their earlier values,
+   by a follow-up pull request: the loop to 3 pull requests and 3 model
+   slots, and the cap to C24's (3 as C24 states it, or the value the earlier
+   addendum on speed (PR #606) sets, if that has merged). Where the loop
+   shares a state folder with the Nirmaan loop, its `model_cap` stays 2
+   (`docs/REVIEW_MECHANISM.md`, step 1 of "How reviewers run").
+4. **Each lesson is published when it passes its checks.** A lesson is
+   published once it passes its own checks (C25), instead of gate G5
+   publishing a whole course at once. A course appears on its tab as soon as
+   one of its lessons is published, and its lessons not yet published show as
+   coming soon. It replaces G5 and the ruling's "one serial publish change per
+   course makes the course public". The change to `scripts/knowledge_nav.py`
+   is its own pull request; this addendum records only the decision.
+
+The two review keys stay on every pull request, and the Founder Proxy on
+founder-class ones. Every other decision and gate of this record stands. The
+founder's word in session is not a review on GitHub: nothing here says the
+founder approved or reviewed the code of any pull request, and no time saving
+is recorded here.

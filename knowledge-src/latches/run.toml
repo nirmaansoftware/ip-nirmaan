@@ -1,0 +1,58 @@
+# The recorded runs behind /knowledge/latches/ and the pictures drawn from them (council record
+# 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py knowledge-src/latches
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/latches --check
+
+inputs = ["d_latch.sv", "d_latch_tb.sv", "d_latch_pulse_tb.sv"]
+outputs = ["latch.vcd", "pulse.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "d_latch.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "d_latch_tb.sv", "d_latch.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "d_latch_pulse_tb.sv", "d_latch.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "latch.vvp", "d_latch.sv", "d_latch_tb.sv"],
+  ["vvp", "-n", "latch.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "pulse.vvp", "d_latch.sv", "d_latch_pulse_tb.sv"],
+  ["vvp", "-n", "pulse.vvp"],
+]
+
+# The predict question: EN and D only, up to 14 ns (Q, the answer, is in the next picture).
+[[picture]]
+out = "question-wave.svg"
+argv = ["wave", "--vcd", "latch.vcd", "--signals", "d_latch_tb.en=EN,d_latch_tb.d=D", "--to", "14",
+        "--id", "lq",
+        "--label", "Waveform of EN and D from 0 to 14 ns: EN is 1 until 10 ns, then 0. D rises at 3 ns, falls at 7 ns and rises again at 12 ns. Q is not shown: predict it."]
+
+# The central picture: the whole recorded run, EN, D and Q.
+[[picture]]
+out = "latch-wave.svg"
+argv = ["wave", "--vcd", "latch.vcd", "--signals", "d_latch_tb.en=EN,d_latch_tb.d=D,d_latch_tb.q=Q",
+        "--id", "lw",
+        "--label", "Waveform of the recorded D latch run, 0 to 30 ns. EN is 1 from 0 to 10 ns, 0 from 10 to 20 ns and 1 from 20 to 30 ns. D rises at 3, falls at 7, rises at 12, falls at 15 and rises at 24 ns. Q is 0, then 1 from 3 ns, 0 from 7 ns, stays 0 from 10 to 20 ns while D changes, and is 1 from 24 ns."]
+
+[[picture]]
+out = "latch-wave.html"
+argv = ["wave", "--vcd", "latch.vcd", "--signals", "d_latch_tb.en=EN,d_latch_tb.d=D,d_latch_tb.q=Q",
+        "--id", "lw", "--format", "html",
+        "--label", "The D latch run, change by change"]
+
+# Try it: the second run, a short pulse on D while the latch is open and another while it is closed.
+[[picture]]
+out = "pulse-wave.svg"
+argv = ["wave", "--vcd", "pulse.vcd", "--signals", "d_latch_pulse_tb.en=EN,d_latch_pulse_tb.d=D,d_latch_pulse_tb.q=Q",
+        "--id", "pw",
+        "--label", "Waveform of the second recorded run, 0 to 20 ns. EN is 1 until 10 ns, then 0. D pulses high from 5 to 6 ns and again from 14 to 15 ns. Q copies the first pulse, high from 5 to 6 ns, and stays 0 through the second."]
+
+[[picture]]
+out = "pulse-wave.html"
+argv = ["wave", "--vcd", "pulse.vcd", "--signals", "d_latch_pulse_tb.en=EN,d_latch_pulse_tb.d=D,d_latch_pulse_tb.q=Q",
+        "--id", "pw", "--format", "html",
+        "--label", "The pulse run, change by change"]
+
+# The D latch as a gated S-R latch: S = EN AND D and R = EN AND NOT D drive the inner S-R latch,
+# so they are never both 1; Q is D while EN is 1 and Qold, the value held, while EN is 0.
+[[picture]]
+out = "dlatch-table.html"
+argv = ["truth-table", "--in", "EN,D,Qold", "--out", "S=EN & D", "--out", "R=EN & ~D", "--out", "Q=(EN & D) | (~EN & Qold)",
+        "--expect", "S=00000011", "--expect", "R=00001100", "--expect", "Q=01010011",
+        "--id", "dl", "--format", "html",
+        "--label", "D latch built from a gated S-R latch: S = EN AND D, R = EN AND NOT D, and the Q that results"]
