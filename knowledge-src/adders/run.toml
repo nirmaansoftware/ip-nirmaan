@@ -30,7 +30,7 @@ argv = ["truth-table", "--in", "a,b", "--out", "s=a ^ b", "--out", "c=a & b", "-
 # Stop 3: the full adder from two half adders and an OR, with every row (the gates player).
 [[picture]]
 out = "full-adder.svg"
-argv = ["circuit", "--netlist", "full_adder.toml", "--id", "fa", "--label", "A full adder: h = a XOR b, c1 = a AND b, s = h XOR cin, c2 = h AND cin, cout = c1 OR c2"]
+argv = ["circuit", "--netlist", "full_adder.toml", "--id", "fa", "--label", "A full adder: h = a XOR b, g = a AND b, s = h XOR cin, t = h AND cin, cout = g OR t"]
 
 [[picture]]
 out = "full-adder.html"
