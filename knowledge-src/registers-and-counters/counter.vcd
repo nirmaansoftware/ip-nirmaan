@@ -1,0 +1,206 @@
+$date <stripped> $end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module counter_tb $end
+$var wire 4 ! q_sw [3:0] $end
+$var wire 4 " q_rw [3:0] $end
+$var wire 4 # q_rq [3:0] $end
+$var wire 4 $ q_rg [3:0] $end
+$var wire 3 % q_c3 [2:0] $end
+$var parameter 32 & NQ $end
+$var parameter 32 ' NW $end
+$var parameter 24 ( WHAT_Q $end
+$var parameter 28 ) WHAT_W $end
+$var parameter 384 * WHEN_Q $end
+$var parameter 448 + WHEN_W $end
+$var reg 1 , clk $end
+$var reg 4 - d [3:0] $end
+$var reg 1 . load $end
+$var reg 1 / wrong $end
+$var integer 32 0 errors [31:0] $end
+$var integer 32 1 seen_q [31:0] $end
+$var integer 32 2 seen_w [31:0] $end
+$scope module c3 $end
+$var wire 1 , clk $end
+$var parameter 3 3 START $end
+$var parameter 32 4 WIDTH $end
+$var reg 3 5 q [2:0] $end
+$upscope $end
+$scope module rg $end
+$var wire 1 , clk $end
+$var wire 4 6 d [3:0] $end
+$var wire 1 . load $end
+$var parameter 4 7 START $end
+$var parameter 32 8 WIDTH $end
+$var reg 4 9 q [3:0] $end
+$upscope $end
+$scope module rq $end
+$var wire 1 , clk $end
+$var wire 4 : q [3:0] $end
+$var parameter 4 ; START $end
+$var reg 1 < q0 $end
+$var reg 1 = q1 $end
+$var reg 1 > q2 $end
+$var reg 1 ? q3 $end
+$upscope $end
+$scope module rw $end
+$var wire 1 , clk $end
+$var wire 4 @ q [3:0] $end
+$var parameter 4 A START $end
+$var reg 1 B q0 $end
+$var reg 1 C q1 $end
+$var reg 1 D q2 $end
+$var reg 1 E q3 $end
+$upscope $end
+$scope module sw $end
+$var wire 1 , clk $end
+$var parameter 4 F START $end
+$var parameter 32 G WIDTH $end
+$var reg 4 H q [3:0] $end
+$upscope $end
+$scope begin clock $end
+$upscope $end
+$scope task expect_values $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100 G
+b1111 F
+b1111 A
+b11 ;
+b100 8
+b110 7
+b11 4
+b110 3
+b100000000000000000000000000000000000000000000000000000000000000001111100000000000000000000000000000000000000000000000000000000000101010000000000000000000000000000000000000000000000000000000000001110000000000000000000000000000000000000000000000000000000000000110100000000000000000000000000000000000000000000000000000000000011000000000000000000000000000000000000000000000000000000000000001011 +
+b10000000000000000000000000000000000000000000000000000000000000000111110000000000000000000000000000000000000000000000000000000000010101000000000000000000000000000000000000000000000000000000000000110100000000000000000000000000000000000000000000000000000000000011000000000000000000000000000000000000000000000000000000000000001011 *
+b10000000010000100011001110 )
+b11001000101010000000010 (
+b111 '
+b110 &
+$end
+#0
+$dumpvars
+b1111 H
+1E
+1D
+1C
+1B
+b1111 @
+0?
+0>
+1=
+1<
+b11 :
+b110 9
+b1010 6
+b110 5
+b0 2
+b0 1
+b0 0
+x/
+0.
+b1010 -
+0,
+b110 %
+b110 $
+b11 #
+b1111 "
+b1111 !
+$end
+#10
+1,
+#11
+b1 2
+b1 1
+b1110 "
+b1110 @
+b10 #
+b10 :
+b111 %
+b111 5
+0B
+b0 !
+b0 H
+0<
+#12
+b10 2
+b10 1
+b1100 "
+b1100 @
+b0 #
+b0 :
+0C
+0=
+#13
+b11 2
+b11 1
+b1000 "
+b1000 @
+b100 #
+b100 :
+0D
+1>
+#14
+b100 2
+b0 "
+b0 @
+0E
+#15
+0,
+1.
+#20
+1,
+#21
+b100 1
+b101 2
+b101 #
+b101 :
+b1 "
+b1 @
+1<
+b1 !
+b1 H
+1B
+b0 %
+b0 5
+b1010 $
+b1010 9
+#25
+0,
+b1 -
+b1 6
+0.
+#30
+1,
+#31
+b110 2
+b101 1
+b0 "
+b0 @
+b100 #
+b100 :
+b1 %
+b1 5
+0B
+b10 !
+b10 H
+0<
+#32
+b111 2
+b110 1
+b10 "
+b10 @
+b110 #
+b110 :
+1C
+1=
+#35
+0,
+#38

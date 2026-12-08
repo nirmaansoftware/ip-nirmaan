@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registers, counters and shift registers · IP Nirmaan Knowledge</title>
+<meta name="description" content="Flip-flops in a row: storing a word, counting, and moving bits along.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/registers-and-counters/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/registers-and-counters/">
+<meta property="og:title" content="Registers, counters and shift registers">
+<meta property="og:description" content="Flip-flops in a row: storing a word, counting, and moving bits along.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+@layer pages {
+.kfig { margin: var(--s2) 0 0; }
+.kscroll { overflow-x: auto; }
+.kscroll svg { display: block; width: 100%; min-width: 40rem; max-width: 60rem; height: auto; }
+.bits svg { display: block; width: 100%; max-width: 20rem; height: auto; margin-top: var(--s2); }
+.kstates { margin-top: var(--s2); overflow-x: auto; }
+.kd-table { margin-top: 0.5rem; }
+.kd-table caption { font-size: var(--fs-small); }
+.kd-table :is(th, td) { text-align: center; white-space: nowrap; padding-inline: 0.3rem; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/bits.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/bits.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Registers, counters and shift registers","item":"https://ip.nirmaan.online/knowledge/registers-and-counters/"}]},{"@type":"LearningResource","name":"Registers, counters and shift registers","description":"Flip-flops in a row: storing a word, counting, and moving bits along.","url":"https://ip.nirmaan.online/knowledge/registers-and-counters/","educationalLevel":"For students","timeRequired":"PT10M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Clocks, flip-flops and timing</li><li aria-current="page">Registers, counters and shift registers</li></ol></nav>
+<p class="eyebrow">Lesson 8 of 9 in Clocks, flip-flops and timing · About 10 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Clocks, flip-flops and timing, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Registers, counters and shift registers</h1>
+<p class="lead" id="in-one-line">A register is a row of flip-flops that store their bits at the same clock edge; wired one way they count, and wired another way they pass bits along.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>trace an n-bit register with a load enable through several clock edges;</li>
+<li>predict the next values of a synchronous counter, including the wrap from all ones to zero, and the false values a ripple counter passes through;</li>
+<li>trace bits entering a serial-in parallel-out shift register, edge by edge.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Bits, binary and hex, Multiplexers, decoders and encoders, Adders: half, full and ripple carry and Flip-flops: the edge matters.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (12)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Four flip-flops in a row, four edges</a></li><li><a href="#stop-1">A register: one clock, a whole word</a></li><li><a href="#stop-2">A counter: a register and an adder that adds one</a></li><li><a href="#stop-3">A ripple counter, and its false counts</a></li><li><a href="#stop-4">Shift registers: one stage per edge</a></li><li><a href="#stop-5">Serial to parallel, and back</a></li><li><a href="#example">Worked example: shifting, counting and rippling</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>In a rising-edge master-slave flip-flop, which latch is open while the clock is 1?</summary><p>The slave. The master is open while the clock is 0; at the rising edge it closes and the slave opens, passing the stored bit to Q.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Four flip-flops in a row, four edges</h2>
+<p>A <dfn id="term-register">register</dfn> is a row of flip-flops that share one clock, each holding one bit of a word. In a <dfn id="term-shift-register">shift register</dfn> the flip-flops, its stages, are chained: at each rising edge stage 0 copies the input IN, and every other stage copies the stage below it. Here four stages, Q0 to Q3, start at 0, and IN brings 1, 0, 1 and 0, one bit per edge.</p>
+<figure class="kfig" id="srw-player" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="srw" viewBox="0 0 956 308" role="img" aria-label="Waveform of the recorded run, 0 to 48 ns. CLK rises at 10, 20, 30 and 40 ns; IN is 1, 0, 1, 0 at those edges. The stages Q0 to Q3 are in the table below."><g class="kd-cycle" id="srw-c0" data-cycle="0" data-t0="0" data-t1="10" data-x0="96" data-x1="160" data-time="0 ns" data-values="CLK=0;IN=1;Q0=0;Q1=0;Q2=0;Q3=0"><rect class="kd-slot" x="96" y="8" width="64" height="264"/></g><g class="kd-cycle" id="srw-c1" data-cycle="1" data-t0="10" data-t1="11" data-x0="160" data-x1="224" data-time="10 ns" data-values="CLK=1;IN=1;Q0=0;Q1=0;Q2=0;Q3=0"><rect class="kd-slot" x="160" y="8" width="64" height="264"/></g><g class="kd-cycle" id="srw-c2" data-cycle="2" data-t0="11" data-t1="15" data-x0="224" data-x1="288" data-time="11 ns" data-values="CLK=1;IN=1;Q0=1;Q1=0;Q2=0;Q3=0"><rect class="kd-slot" x="224" y="8" width="64" height="264"/></g><g class="kd-cycle" id="srw-c3" data-cycle="3" data-t0="15" data-t1="20" data-x0="288" data-x1="352" data-time="15 ns" data-values="CLK=0;IN=0;Q0=1;Q1=0;Q2=0;Q3=0"><rect class="kd-slot" x="288" y="8" width="64" height="264"/></g><g class="kd-cycle" id="srw-c4" data-cycle="4" data-t0="20" data-t1="21" data-x0="352" data-x1="416" data-time="20 ns" data-values="CLK=1;IN=0;Q0=1;Q1=0;Q2=0;Q3=0"><rect class="kd-slot" x="352" y="8" width="64" height="264"/></g><g class="kd-cycle" id="srw-c5" data-cycle="5" data-t0="21" data-t1="25" data-x0="416" data-x1="480" data-time="21 ns" data-values="CLK=1;IN=0;Q0=0;Q1=1;Q2=0;Q3=0"><rect class="kd-slot" x="416" y="8" width="64" height="264"/></g><g class="kd-cycle" id="srw-c6" data-cycle="6" data-t0="25" data-t1="30" data-x0="480" data-x1="544" data-time="25 ns" data-values="CLK=0;IN=1;Q0=0;Q1=1;Q2=0;Q3=0"><rect class="kd-slot" x="480" y="8" width="64" height="264"/></g><g class="kd-cycle" id="srw-c7" data-cycle="7" data-t0="30" data-t1="31" data-x0="544" data-x1="608" data-time="30 ns" data-values="CLK=1;IN=1;Q0=0;Q1=1;Q2=0;Q3=0"><rect class="kd-slot" x="544" y="8" width="64" height="264"/></g><g class="kd-cycle" id="srw-c8" data-cycle="8" data-t0="31" data-t1="35" data-x0="608" data-x1="672" data-time="31 ns" data-values="CLK=1;IN=1;Q0=1;Q1=0;Q2=1;Q3=0"><rect class="kd-slot" x="608" y="8" width="64" height="264"/></g><g class="kd-cycle" id="srw-c9" data-cycle="9" data-t0="35" data-t1="40" data-x0="672" data-x1="736" data-time="35 ns" data-values="CLK=0;IN=0;Q0=1;Q1=0;Q2=1;Q3=0"><rect class="kd-slot" x="672" y="8" width="64" height="264"/></g><g class="kd-cycle" id="srw-c10" data-cycle="10" data-t0="40" data-t1="41" data-x0="736" data-x1="800" data-time="40 ns" data-values="CLK=1;IN=0;Q0=1;Q1=0;Q2=1;Q3=0"><rect class="kd-slot" x="736" y="8" width="64" height="264"/></g><g class="kd-cycle" id="srw-c11" data-cycle="11" data-t0="41" data-t1="45" data-x0="800" data-x1="864" data-time="41 ns" data-values="CLK=1;IN=0;Q0=0;Q1=1;Q2=0;Q3=1"><rect class="kd-slot" x="800" y="8" width="64" height="264"/></g><g class="kd-cycle" id="srw-c12" data-cycle="12" data-t0="45" data-t1="48" data-x0="864" data-x1="928" data-time="45 ns" data-values="CLK=0;IN=0;Q0=0;Q1=1;Q2=0;Q3=1"><rect class="kd-slot" x="864" y="8" width="64" height="264"/></g><g class="kd-sig kd-sig-bit" data-signal="CLK"><text class="kd-name" x="84" y="35" text-anchor="end">CLK</text><path class="kd-line" d="M96 44H160"/><path class="kd-line" d="M160 16H288"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M288 44H352"/><path class="kd-line kd-edge" d="M288 16V44"/><path class="kd-line" d="M352 16H480"/><path class="kd-line kd-edge" d="M352 16V44"/><path class="kd-line" d="M480 44H544"/><path class="kd-line kd-edge" d="M480 16V44"/><path class="kd-line" d="M544 16H672"/><path class="kd-line kd-edge" d="M544 16V44"/><path class="kd-line" d="M672 44H736"/><path class="kd-line kd-edge" d="M672 16V44"/><path class="kd-line" d="M736 16H864"/><path class="kd-line kd-edge" d="M736 16V44"/><path class="kd-line" d="M864 44H928"/><path class="kd-line kd-edge" d="M864 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="IN"><text class="kd-name" x="84" y="79" text-anchor="end">IN</text><path class="kd-line" d="M96 60H288"/><path class="kd-line" d="M288 88H480"/><path class="kd-line kd-edge" d="M288 60V88"/><path class="kd-line" d="M480 60H672"/><path class="kd-line kd-edge" d="M480 60V88"/><path class="kd-line" d="M672 88H928"/><path class="kd-line kd-edge" d="M672 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="Q0" data-kit-answer=""><text class="kd-name" x="84" y="123" text-anchor="end">Q0</text><path class="kd-line" d="M96 132H224"/><path class="kd-line" d="M224 104H416"/><path class="kd-line kd-edge" d="M224 104V132"/><path class="kd-line" d="M416 132H608"/><path class="kd-line kd-edge" d="M416 104V132"/><path class="kd-line" d="M608 104H800"/><path class="kd-line kd-edge" d="M608 104V132"/><path class="kd-line" d="M800 132H928"/><path class="kd-line kd-edge" d="M800 104V132"/></g><g class="kd-sig kd-sig-bit" data-signal="Q1" data-kit-answer=""><text class="kd-name" x="84" y="167" text-anchor="end">Q1</text><path class="kd-line" d="M96 176H416"/><path class="kd-line" d="M416 148H608"/><path class="kd-line kd-edge" d="M416 148V176"/><path class="kd-line" d="M608 176H800"/><path class="kd-line kd-edge" d="M608 148V176"/><path class="kd-line" d="M800 148H928"/><path class="kd-line kd-edge" d="M800 148V176"/></g><g class="kd-sig kd-sig-bit" data-signal="Q2" data-kit-answer=""><text class="kd-name" x="84" y="211" text-anchor="end">Q2</text><path class="kd-line" d="M96 220H608"/><path class="kd-line" d="M608 192H800"/><path class="kd-line kd-edge" d="M608 192V220"/><path class="kd-line" d="M800 220H928"/><path class="kd-line kd-edge" d="M800 192V220"/></g><g class="kd-sig kd-sig-bit" data-signal="Q3" data-kit-answer=""><text class="kd-name" x="84" y="255" text-anchor="end">Q3</text><path class="kd-line" d="M96 264H800"/><path class="kd-line" d="M800 236H928"/><path class="kd-line kd-edge" d="M800 236V264"/></g><path class="kd-tick" d="M96 272v6M160 272v6M224 272v6M288 272v6M352 272v6M416 272v6M480 272v6M544 272v6M608 272v6M672 272v6M736 272v6M800 272v6M864 272v6M928 272v6"/><text class="kd-time" x="96" y="296" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="296" text-anchor="middle">10 ns</text><text class="kd-time" x="224" y="296" text-anchor="middle">11 ns</text><text class="kd-time" x="288" y="296" text-anchor="middle">15 ns</text><text class="kd-time" x="352" y="296" text-anchor="middle">20 ns</text><text class="kd-time" x="416" y="296" text-anchor="middle">21 ns</text><text class="kd-time" x="480" y="296" text-anchor="middle">25 ns</text><text class="kd-time" x="544" y="296" text-anchor="middle">30 ns</text><text class="kd-time" x="608" y="296" text-anchor="middle">31 ns</text><text class="kd-time" x="672" y="296" text-anchor="middle">35 ns</text><text class="kd-time" x="736" y="296" text-anchor="middle">40 ns</text><text class="kd-time" x="800" y="296" text-anchor="middle">41 ns</text><text class="kd-time" x="864" y="296" text-anchor="middle">45 ns</text><text class="kd-time" x="928" y="296" text-anchor="middle">48 ns</text><path class="kd-cursor" id="srw-cursor" d="M0 8V272"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the run">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">At the first rising edge, at 10 ns, IN is 1 and all four stages hold 0. Predict which stages hold the new 1 after that edge, then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="srw-table"><caption>The run, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">CLK</th><th scope="col">IN</th><th scope="col" data-kit-answer="">Q0</th><th scope="col" data-kit-answer="">Q1</th><th scope="col" data-kit-answer="">Q2</th><th scope="col" data-kit-answer="">Q3</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>0</td><td>1</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>10 ns</td><td>1</td><td>1</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>11 ns</td><td>1</td><td>1</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>15 ns</td><td>0</td><td>0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>20 ns</td><td>1</td><td>0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>21 ns</td><td>1</td><td>0</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td></tr><tr data-cycle="6"><th scope="row">6</th><td>25 ns</td><td>0</td><td>1</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td></tr><tr data-cycle="7"><th scope="row">7</th><td>30 ns</td><td>1</td><td>1</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td></tr><tr data-cycle="8"><th scope="row">8</th><td>31 ns</td><td>1</td><td>1</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td></tr><tr data-cycle="9"><th scope="row">9</th><td>35 ns</td><td>0</td><td>0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td></tr><tr data-cycle="10"><th scope="row">10</th><td>40 ns</td><td>1</td><td>0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td></tr><tr data-cycle="11"><th scope="row">11</th><td>41 ns</td><td>1</td><td>0</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td></tr><tr data-cycle="12"><th scope="row">12</th><td>45 ns</td><td>0</td><td>0</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td></tr></tbody></table>
+</div>
+</figure>
+<ul class="kfig" data-kit-answer="srw-player">
+<li>11 ns: only Q0 holds the 1. At the edge Q1 copied Q0, which was still 0.</li>
+<li>21 ns: the 1 has moved to Q1, and Q0 has taken the next bit, 0.</li>
+<li>41 ns: after four edges Q3 to Q0 read 1010, the bits in the order they came.</li>
+</ul>
+<p class="cap">Drawn from a recorded run of a small shift register in a Verilog simulator. Each column is one change, not to scale: the time under it says when. Simplified model, not a real process: every flip-flop takes exactly 1 ns after its edge, so in the shift register and the synchronous counter all bits change at the same instant.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>A register: one clock, a whole word</h2>
+<p>An n-bit register is n flip-flops on one clock. At each rising edge every flip-flop copies its own D, so the whole word is stored at the same instant and held until the next edge.</p>
+<p>To keep its word for many edges and take a new one only now and then, a register has a <dfn id="term-load-enable">load enable</dfn>: a 2-to-1 multiplexer in front of each D, with the load enable as its select. At 1 it passes the new bit; at 0 it passes the flip-flop's own Q back, so the edge copies the value already there. In the run, a register holding 0110 with 1010 on its inputs kept 0110 at an edge with load enable 0, and took 1010 at the next edge, with load enable 1.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>A counter: a register and an adder that adds one</h2>
+<p>A <dfn id="term-counter">counter</dfn> is a register that steps through a fixed sequence of values, one step per edge. A binary counter feeds the register's outputs to an adder that adds 1 and the sum back to the D inputs, so each edge stores Q + 1. Adding one flips a bit exactly when every bit below it is 1, the carry rule of the ripple-carry adder.</p>
+<p>All the flip-flops share the clock, so every bit changes together, just after the edge: a synchronous counter. Four bits hold 0 to 15. After 1111 the sum is 10000, five bits; the register keeps the low four, so the count wraps to 0000. Try it lists all 16 patterns in counting order.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>A ripple counter, and its false counts</h2>
+<p>A <dfn id="term-ripple-counter">ripple counter</dfn> needs no adder. Each flip-flop's D is its own Q inverted, so it flips at every rising edge of its clock input. Only bit 0 gets the clock; bit 1's clock input is bit 0 inverted, so bit 1 flips when bit 0 falls from 1 to 0, which is when adding one carries into it; bit 2 follows bit 1, and bit 3 bit 2.</p>
+<p>But each flip-flop waits for the one below it, so a change ripples up a bit at a time. In this run each flip-flop takes 1 ns. From 1111, the synchronous counter shows 0000 at 11 ns; the ripple counter 1110, 1100 and 1000 for a moment each before 0000 at 14 ns.</p>
+<figure class="kfig" data-kit="wave" data-kit-say="At {t}: {v}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="The two counters' waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="rpw" viewBox="0 0 572 176" role="img" aria-label="Waveform of the recorded run, 0 to 16 ns. CLK rises at 10 ns. Both counters hold 1111. SYNC shows 0000 at 11 ns. RIPPLE shows 1110 at 11 ns, 1100 at 12 ns, 1000 at 13 ns and 0000 at 14 ns."><g class="kd-cycle" id="rpw-c0" data-cycle="0" data-t0="0" data-t1="10" data-x0="96" data-x1="160" data-time="0 ns" data-values="CLK=0;RIPPLE=1111;SYNC=1111"><rect class="kd-slot" x="96" y="8" width="64" height="132"/></g><g class="kd-cycle" id="rpw-c1" data-cycle="1" data-t0="10" data-t1="11" data-x0="160" data-x1="224" data-time="10 ns" data-values="CLK=1;RIPPLE=1111;SYNC=1111"><rect class="kd-slot" x="160" y="8" width="64" height="132"/></g><g class="kd-cycle" id="rpw-c2" data-cycle="2" data-t0="11" data-t1="12" data-x0="224" data-x1="288" data-time="11 ns" data-values="CLK=1;RIPPLE=1110;SYNC=0000"><rect class="kd-slot" x="224" y="8" width="64" height="132"/></g><g class="kd-cycle" id="rpw-c3" data-cycle="3" data-t0="12" data-t1="13" data-x0="288" data-x1="352" data-time="12 ns" data-values="CLK=1;RIPPLE=1100;SYNC=0000"><rect class="kd-slot" x="288" y="8" width="64" height="132"/></g><g class="kd-cycle" id="rpw-c4" data-cycle="4" data-t0="13" data-t1="14" data-x0="352" data-x1="416" data-time="13 ns" data-values="CLK=1;RIPPLE=1000;SYNC=0000"><rect class="kd-slot" x="352" y="8" width="64" height="132"/></g><g class="kd-cycle" id="rpw-c5" data-cycle="5" data-t0="14" data-t1="15" data-x0="416" data-x1="480" data-time="14 ns" data-values="CLK=1;RIPPLE=0000;SYNC=0000"><rect class="kd-slot" x="416" y="8" width="64" height="132"/></g><g class="kd-cycle" id="rpw-c6" data-cycle="6" data-t0="15" data-t1="16" data-x0="480" data-x1="544" data-time="15 ns" data-values="CLK=0;RIPPLE=0000;SYNC=0000"><rect class="kd-slot" x="480" y="8" width="64" height="132"/></g><g class="kd-sig kd-sig-bit" data-signal="CLK"><text class="kd-name" x="84" y="35" text-anchor="end">CLK</text><path class="kd-line" d="M96 44H160"/><path class="kd-line" d="M160 16H480"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M480 44H544"/><path class="kd-line kd-edge" d="M480 16V44"/></g><g class="kd-sig kd-sig-bus" data-signal="RIPPLE"><text class="kd-name" x="84" y="79" text-anchor="end">RIPPLE</text><polygon class="kd-bus" points="96,74 100,60 220,60 224,74 220,88 100,88"/><text class="kd-val" x="160" y="79" text-anchor="middle">1111</text><polygon class="kd-bus" points="224,74 228,60 284,60 288,74 284,88 228,88"/><text class="kd-val" x="256" y="79" text-anchor="middle">1110</text><polygon class="kd-bus" points="288,74 292,60 348,60 352,74 348,88 292,88"/><text class="kd-val" x="320" y="79" text-anchor="middle">1100</text><polygon class="kd-bus" points="352,74 356,60 412,60 416,74 412,88 356,88"/><text class="kd-val" x="384" y="79" text-anchor="middle">1000</text><polygon class="kd-bus" points="416,74 420,60 540,60 544,74 540,88 420,88"/><text class="kd-val" x="480" y="79" text-anchor="middle">0000</text></g><g class="kd-sig kd-sig-bus" data-signal="SYNC"><text class="kd-name" x="84" y="123" text-anchor="end">SYNC</text><polygon class="kd-bus" points="96,118 100,104 220,104 224,118 220,132 100,132"/><text class="kd-val" x="160" y="123" text-anchor="middle">1111</text><polygon class="kd-bus" points="224,118 228,104 540,104 544,118 540,132 228,132"/><text class="kd-val" x="384" y="123" text-anchor="middle">0000</text></g><path class="kd-tick" d="M96 140v6M160 140v6M224 140v6M288 140v6M352 140v6M416 140v6M480 140v6M544 140v6"/><text class="kd-time" x="96" y="164" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="164" text-anchor="middle">10 ns</text><text class="kd-time" x="224" y="164" text-anchor="middle">11 ns</text><text class="kd-time" x="288" y="164" text-anchor="middle">12 ns</text><text class="kd-time" x="352" y="164" text-anchor="middle">13 ns</text><text class="kd-time" x="416" y="164" text-anchor="middle">14 ns</text><text class="kd-time" x="480" y="164" text-anchor="middle">15 ns</text><text class="kd-time" x="544" y="164" text-anchor="middle">16 ns</text><path class="kd-cursor" id="rpw-cursor" d="M0 8V140"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the two counters">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Press Next to put the cursor on the first change of the two counters.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The two counters as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="rpw-table"><caption>Both counters, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">CLK</th><th scope="col">RIPPLE</th><th scope="col">SYNC</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>0</td><td>1111</td><td>1111</td></tr><tr data-cycle="1"><th scope="row">1</th><td>10 ns</td><td>1</td><td>1111</td><td>1111</td></tr><tr data-cycle="2"><th scope="row">2</th><td>11 ns</td><td>1</td><td>1110</td><td>0000</td></tr><tr data-cycle="3"><th scope="row">3</th><td>12 ns</td><td>1</td><td>1100</td><td>0000</td></tr><tr data-cycle="4"><th scope="row">4</th><td>13 ns</td><td>1</td><td>1000</td><td>0000</td></tr><tr data-cycle="5"><th scope="row">5</th><td>14 ns</td><td>1</td><td>0000</td><td>0000</td></tr><tr data-cycle="6"><th scope="row">6</th><td>15 ns</td><td>0</td><td>0000</td><td>0000</td></tr></tbody></table>
+</div>
+</figure>
+<p>These passing values are false counts: a circuit reading the counter sees numbers it never meant to hold, and more bits ripple for longer. The added delays also limit how fast it can be clocked. A synchronous counter has no false counts.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Shift registers: one stage per edge</h2>
+<p>Why does the 1 not race through all four stages at the first edge? At the edge every stage copies the value its D has at that instant. Q1's D is Q0, which still shows its old 0 at 10 ns: its new 1 appears only after its clock-to-q delay, at 11 ns. So each stage takes its neighbour's old value, and a bit moves one stage per edge. The table's row at each edge shows the values copied.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: what keeps a shift register from racing</summary>
+<p>A flip-flop also needs its D to stay steady a short time after the edge, its hold time, from "Setup time and hold time". Between two stages there is only a wire, so the old value lasts only as long as the first flip-flop's shortest clock-to-q delay. The shift works only when that is longer than the hold time plus any clock skew; designers sometimes put a pair of inverters in the wire.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Serial to parallel, and back</h2>
+<p>When every stage's output can be read, the shift register is <dfn id="term-serial-in-parallel-out">serial-in parallel-out</dfn>: bits arrive one per edge on one wire, and after n edges all n are there at once, a word on n wires. In the run, after the fourth edge Q3 to Q0 read 1010, the first bit in Q3. The word must be used before the next edge shifts it on.</p>
+<p>The reverse is parallel-in serial-out: one edge loads a word into all the stages (a multiplexer in front of each D picks load or shift), then each later edge shifts one bit out of the last stage. Together they let a word travel over one wire instead of many.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: ring and Johnson counters</summary>
+<p>Feed a shift register's last stage back to its first and the pattern circulates: a ring counter. With a single 1 in n stages it repeats every n edges. Feed back the last stage inverted for a Johnson counter, repeating every 2n edges. Both must start from a known pattern.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: shifting, counting and rippling</h2>
+<p>Words are written Q3 Q2 Q1 Q0, top bit first. Every delay here is 1 ns, a teaching model, not a real process.</p>
+<p>The shift register from 0000, IN = 1, 0, 1, 0: each edge moves every bit one place left and puts IN in Q0: 0001, 0010, 0101, then 1010.</p>
+<p>A 4-bit synchronous counter from 1101 (13): 1101 + 1 = 1110 (14), then 1111 (15), then 1111 + 1 = 10000, of which the register keeps 0000.</p>
+<p>The ripple counter from 1111, one edge: bit 0 falls 1 ns after the edge (1110), bit 1 1 ns later (1100), then bit 2 (1000), then bit 3 (0000). Three false counts pass before the right one.</p>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Be the shift register. Pick an input sequence: A is 1, 1, 1, 0; B 0, 1, 0, 0; C 1, 0, 0, 1. From 0000, set the buttons to the word after each edge: every bit one place left, the new bit in bit 0. Then set 1101 and count up past 1111; the table lists every pattern in counting order.</p>
+<div class="bits" data-kit="bits">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-bits" id="cnt" viewBox="0 0 242 150" role="img" aria-label="A 4-bit register holding 0000: bits 3 to 0, with weights 8, 4, 2 and 1, and its readings"><g class="kd-bitrow" data-bits="0000" data-unsigned="0"><g class="kd-bit" id="cnt-b3" data-bit="3" data-v="0" data-w="8"><text class="kd-idx" x="34" y="18" text-anchor="middle">bit 3</text><rect class="kd-bit-box" x="8" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="34" y="63" text-anchor="middle" data-kit-v="0">0</text><text class="kd-w" x="34" y="100" text-anchor="middle">8</text></g><g class="kd-bit" id="cnt-b2" data-bit="2" data-v="0" data-w="4"><text class="kd-idx" x="92" y="18" text-anchor="middle">bit 2</text><rect class="kd-bit-box" x="66" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="92" y="63" text-anchor="middle" data-kit-v="1">0</text><text class="kd-w" x="92" y="100" text-anchor="middle">4</text></g><g class="kd-bit" id="cnt-b1" data-bit="1" data-v="0" data-w="2"><text class="kd-idx" x="150" y="18" text-anchor="middle">bit 1</text><rect class="kd-bit-box" x="124" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="150" y="63" text-anchor="middle" data-kit-v="2">0</text><text class="kd-w" x="150" y="100" text-anchor="middle">2</text></g><g class="kd-bit" id="cnt-b0" data-bit="0" data-v="0" data-w="1"><text class="kd-idx" x="208" y="18" text-anchor="middle">bit 0</text><rect class="kd-bit-box" x="182" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="208" y="63" text-anchor="middle" data-kit-v="3">0</text><text class="kd-w" x="208" y="100" text-anchor="middle">1</text></g></g><text class="kd-read" x="8" y="136" text-anchor="start" data-kit-read="">unsigned 0</text></svg>
+<details class="kstates"><summary>Every pattern of 4 bits, in counting order</summary>
+<table class="kd-table kd-states-table" id="cnt-table"><caption>Every pattern of 4 bits, in the order a counter steps through them</caption><thead><tr><th scope="col">bits</th><th scope="col">unsigned</th></tr></thead><tbody><tr><th scope="row">0000</th><td>0</td></tr><tr><th scope="row">0001</th><td>1</td></tr><tr><th scope="row">0010</th><td>2</td></tr><tr><th scope="row">0011</th><td>3</td></tr><tr><th scope="row">0100</th><td>4</td></tr><tr><th scope="row">0101</th><td>5</td></tr><tr><th scope="row">0110</th><td>6</td></tr><tr><th scope="row">0111</th><td>7</td></tr><tr><th scope="row">1000</th><td>8</td></tr><tr><th scope="row">1001</th><td>9</td></tr><tr><th scope="row">1010</th><td>10</td></tr><tr><th scope="row">1011</th><td>11</td></tr><tr><th scope="row">1100</th><td>12</td></tr><tr><th scope="row">1101</th><td>13</td></tr><tr><th scope="row">1110</th><td>14</td></tr><tr><th scope="row">1111</th><td>15</td></tr></tbody></table>
+</details>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Flip a bit"><button type="button" data-kit-bit aria-pressed="false">bit 3</button><button type="button" data-kit-bit aria-pressed="false">bit 2</button><button type="button" data-kit-bit aria-pressed="false">bit 1</button><button type="button" data-kit-bit aria-pressed="false">bit 0</button></div>
+<p data-kit-readout aria-live="polite">Press a bit to flip it.</p>
+</div>
+</div>
+<div class="quiz kone">
+<details><summary>Show the recorded words</summary><p>A: 0001, 0011, 0111, 1110. B: 0000, 0001, 0010, 0100. C: 0001, 0010, 0100, 1001. The first bit in ends in bit 3. The counter: 1101, 1110, 1111, then 0000 and 0001.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A 4-bit register holds 0110. At a rising edge its load enable is 0 and its D inputs carry 1010. What does it hold after the edge?</legend>
+<label><input type="radio" name="q1" value="a"> 0110</label>
+<label><input type="radio" name="q1" value="b"> 1010</label>
+<label><input type="radio" name="q1" value="c"> 0000</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. With load enable 0 each multiplexer passes Q back to D, so the edge copies 0110 again.</li>
+<li data-kit-for="b">Not quite: that needs load enable 1. With 0 the multiplexers pass Q, not the new word.</li>
+<li data-kit-for="c">Not quite: nothing clears the register. With load enable 0 the edge copies the word it holds.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A 3-bit synchronous counter holds 110 and then sees three rising edges. What does it hold?</legend>
+<label><input type="radio" name="q2" value="a"> 1001</label>
+<label><input type="radio" name="q2" value="b"> 001</label>
+<label><input type="radio" name="q2" value="c"> 000, where it stays</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: a 3-bit register keeps only three bits. 110, 111, then 1000 keeps 000, then 001.</li>
+<li data-kit-for="b" data-kit-right>Yes. 110 + 1 = 111, then 111 + 1 = 1000, of which three bits keep 000, then 001.</li>
+<li data-kit-for="c">Not quite: the counter keeps adding one, so the third edge gives 001.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A ripple counter goes from 0011 to 0100. Which false values does it show on the way?</legend>
+<label><input type="radio" name="q3" value="a"> None: all its bits change at the same instant</label>
+<label><input type="radio" name="q3" value="b"> 0111, then 0101</label>
+<label><input type="radio" name="q3" value="c"> 0010, then 0000</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is a synchronous counter. In a ripple counter each bit waits for the one below it to fall.</li>
+<li data-kit-for="b">Not quite: no bit rises before the bits below it have fallen: bit 0, then bit 1, then bit 2 rises.</li>
+<li data-kit-for="c" data-kit-right>Yes. Bit 0 falls first (0010), that makes bit 1 fall (0000), and that makes bit 2 rise (0100).</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A 4-bit shift register, shifting left with the input into Q0, holds 0000. Its input is 1 at the first edge and 0 at the second. What does it hold after the second edge?</legend>
+<label><input type="radio" name="q4" value="a"> 1000: the 1 ran through to the last stage</label>
+<label><input type="radio" name="q4" value="b"> 0010</label>
+<label><input type="radio" name="q4" value="c"> 0011</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: at each edge a stage copies its neighbour's old value, so a bit moves only one stage per edge.</li>
+<li data-kit-for="b" data-kit-right>Yes. The first edge gives 0001; the second moves the 1 to Q1 and puts the 0 in Q0.</li>
+<li data-kit-for="c">Not quite: the second bit is 0, so Q0 takes 0.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>The same register starts at 0000 and takes the inputs 1, 1, 0, 1, one per edge. What does it hold after four edges?</legend>
+<label><input type="radio" name="q5" value="a"> 1011</label>
+<label><input type="radio" name="q5" value="b"> 0111</label>
+<label><input type="radio" name="q5" value="c"> 1101</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is the bits in reverse. The first bit in ends in Q3.</li>
+<li data-kit-for="b">Not quite: the third bit in, a 0, sits in Q1 after four edges.</li>
+<li data-kit-for="c" data-kit-right>Yes. 0001, 0011, 0110, 1101: the first bit is in Q3 and the last in Q0.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From "The clock": a register is clocked at 250 MHz. How long is it from one rising edge to the next?</legend>
+<label><input type="radio" name="q6" value="a"> 4 ns</label>
+<label><input type="radio" name="q6" value="b"> 250 ns</label>
+<label><input type="radio" name="q6" value="c"> 0.25 ns</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. The period is 1 / f = 1 / (250 x 10^6) s = 4 ns.</li>
+<li data-kit-for="b">Not quite: the period is 1 / f, 1 / 250 MHz, not the same number in ns.</li>
+<li data-kit-for="c">Not quite: 1 / (250 x 10^6) s is 4 x 10^-9 s, 4 ns.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A register is a row of flip-flops on one clock; a load enable, a multiplexer in front of each D, lets it keep its word or take a new one.</li>
+<li>A synchronous counter is a register and an adder that adds one: all bits change together, and 1111 wraps to 0000. A ripple counter clocks each bit from the one below and passes false counts.</li>
+<li>A shift register moves every bit one stage per edge, because each stage copies its neighbour's old value; serial-in parallel-out turns bits on one wire into a word.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-register">register</a></li>
+<li><a href="#term-shift-register">shift register</a></li>
+<li><a href="#term-load-enable">load enable</a></li>
+<li><a href="#term-counter">counter</a></li>
+<li><a href="#term-ripple-counter">ripple counter</a></li>
+<li><a href="#term-serial-in-parallel-out">serial-in parallel-out</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(5)</span></summary>
+<ol>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_11.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 11: Sequential Circuits</a>, Tony R. Kuphaldt, undated. Read on 8 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_12.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 12: Shift Registers</a>, Tony R. Kuphaldt, undated. Read on 8 December 2026.</li>
+<li><a href="https://en.wikibooks.org/wiki/Digital_Circuits/Registers_and_Counters">Digital Circuits: Registers and Counters</a>, Wikibooks, last edited 23 October 2020. Read on 8 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/">6.004 Computation Structures, 5.1 Annotated Slides: Sequential Logic</a>, MIT OpenCourseWare, Spring 2017. Read on 8 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Flip-flop_(electronics)">Flip-flop (electronics)</a>, Wikipedia, last edited 29 November 2026; background only. Read on 8 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 8 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 8 of 9 in Clocks, flip-flops and timing</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
