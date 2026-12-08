@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "add4.sv": "563220bac372866785dcb5cac98fc4e8282af236066d56749062f1356858acb9",
+    "add4_none.sv": "3ff4ce59ed133165ed6fafd7eec09fdca88abd097c09f3efb72e42b6d28ad9de",
+    "add4_tb.sv": "01afb25a83b7e86398951ea74b07ee8f5686bc98c0ea0cffdd26da3a58c47a20",
+    "add4_typo.sv": "b5e0ae29933bd89256b6f79bb0dfb49f8017ef9fce603597ff8c97a4885f37fd",
+    "full_adder.sv": "89ff33dd6d634f082646c869a8bec26b4ed070456973f5ce25194ff49f3b1104"
+  },
+  "outputs": {
+    "hier.txt": "7db9cce06db8d45ab374ef0662dba99f1573265288f71d5919338314f51bb4b1"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 full_adder.sv add4.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "6149b906b77dc5c1bdadb01542094d73acd02c706b8fb16e0a52ea787a8a552a",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.047 MB sources in 4 modules, into 0.019 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 add4_typo.sv full_adder.sv",
+      "exit_code": 0,
+      "log_lines": 21,
+      "log_sha256": "61e91785d1401c71eac3c1186e99cffa493fff7dfdb32e18dd929dc4d64f9d2c",
+      "output": [
+        "%Warning-IMPLICIT: add4_typo.sv:14:46: Signal definition not found, creating implicitly: 'cc2'",
+        "                                     : ... Suggested alternative: 'c2'",
+        "   14 |     full_adder fa2 (.a(a[2]), .b(b[2]), .cin(cc2), .s(sum[2]), .cout(c3));",
+        "      |                                              ^~~",
+        "                   ... For warning description see https:/<path>/IMPLICIT?v=5.053",
+        "                   ... Use \"/* verilator lint_off IMPLICIT */\" and lint_on around source to disable this message.",
+        "%Warning-UNUSEDSIGNAL: add4_typo.sv:10:15: Signal is not used: 'c2'",
+        "                                         : ... note: In instance 'add4_typo'",
+        "   10 |     logic c1, c2, c3;",
+        "      |               ^~",
+        "                       ... For warning description see https:/<path>/UNUSEDSIGNAL?v=5.053",
+        "                       ... Use \"/* verilator lint_off UNUSEDSIGNAL */\" and lint_on around source to disable this message.",
+        "%Warning-UNDRIVEN: add4_typo.sv:14:46: Signal is not driven: 'cc2'",
+        "                                     : ... note: In instance 'add4_typo'",
+        "   14 |     full_adder fa2 (.a(a[2]), .b(b[2]), .cin(cc2), .s(sum[2]), .cout(c3));",
+        "      |                                              ^~~",
+        "                   ... For warning description see https:/<path>/UNDRIVEN?v=5.053",
+        "                   ... Use \"/* verilator lint_off UNDRIVEN */\" and lint_on around source to disable this message.",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.047 MB sources in 4 modules, into 0.019 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 --timing add4_tb.sv add4.sv add4_typo.sv full_adder.sv",
+      "exit_code": 0,
+      "log_lines": 21,
+      "log_sha256": "45924f285d88b8eb24512f2bd0dd1b5b04235d528b64c2f86cd43534a6c4341b",
+      "output": [
+        "%Warning-IMPLICIT: add4_typo.sv:14:46: Signal definition not found, creating implicitly: 'cc2'",
+        "                                     : ... Suggested alternative: 'c2'",
+        "   14 |     full_adder fa2 (.a(a[2]), .b(b[2]), .cin(cc2), .s(sum[2]), .cout(c3));",
+        "      |                                              ^~~",
+        "                   ... For warning description see https:/<path>/IMPLICIT?v=5.053",
+        "                   ... Use \"/* verilator lint_off IMPLICIT */\" and lint_on around source to disable this message.",
+        "%Warning-UNUSEDSIGNAL: add4_typo.sv:10:15: Signal is not used: 'c2'",
+        "                                         : ... note: In instance 'add4_tb.u_typo'",
+        "   10 |     logic c1, c2, c3;",
+        "      |               ^~",
+        "                       ... For warning description see https:/<path>/UNUSEDSIGNAL?v=5.053",
+        "                       ... Use \"/* verilator lint_off UNUSEDSIGNAL */\" and lint_on around source to disable this message.",
+        "%Warning-UNDRIVEN: add4_typo.sv:14:46: Signal is not driven: 'cc2'",
+        "                                     : ... note: In instance 'add4_tb.u_typo'",
+        "   14 |     full_adder fa2 (.a(a[2]), .b(b[2]), .cin(cc2), .s(sum[2]), .cout(c3));",
+        "      |                                              ^~~",
+        "                   ... For warning description see https:/<path>/UNDRIVEN?v=5.053",
+        "                   ... Use \"/* verilator lint_off UNDRIVEN */\" and lint_on around source to disable this message.",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.083 MB sources in 6 modules, into 0.031 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -o add4.vvp full_adder.sv add4.sv add4_typo.sv add4_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o typo.vvp full_adder.sv add4_typo.sv",
+      "exit_code": 0,
+      "log_lines": 1,
+      "log_sha256": "09b0943ea9b268676ac3ae92fe52089bd3ba4ba77d12e2353091da8674c1ba37",
+      "output": [
+        "add4_typo.sv:14: warning: implicit definition of wire 'cc2'."
+      ]
+    },
+    {
+      "command": "vvp -n add4.vvp",
+      "exit_code": 0,
+      "log_lines": 4,
+      "log_sha256": "0a4885361cdad75fcca9116d2c45ccf2e920eb105928a965b39357e9818e03ae",
+      "output": [
+        "a=0110 b=0111 cin=0: add4 c1 c2 c3=0 1 1 sum=1101 cout=0; add4_typo c3=1 sum=1x01 cout=0",
+        "a=0011 b=0101 cin=0: add4 c1 c2 c3=1 1 1 sum=1000 cout=0; add4_typo c3=x sum=xx00 cout=0",
+        "PASS: add4 1101 and 1000, add4_typo 1x01 and xx00, carry out 0; add4 equals a + b + cin in all 512 rows",
+        "add4_tb.sv:34: $finish called at 514 (1ns)"
+      ]
+    },
+    {
+      "command": "yosys -q -p 'read_verilog -sv full_adder.sv add4.sv; tee -q -o hier.txt hierarchy -top add4; tee -q -a hier.txt stat'",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 add4_none.sv full_adder.sv",
+      "exit_code": 1,
+      "log_lines": 6,
+      "log_sha256": "8d462a9ce69825a115bf629a8963103f1fd16493af8f319592c06f9845047923",
+      "output": [
+        "%Error: add4_none.sv:15:46: Signal definition not found, and implicit disabled with `default_nettype: 'cc2'",
+        "                          : ... Suggested alternative: 'c2'",
+        "   15 |     full_adder fa2 (.a(a[2]), .b(b[2]), .cin(cc2), .s(sum[2]), .cout(c3));",
+        "      |                                              ^~~",
+        "        ... See the manual at https:/<path>/verilator_doc.html?v=5.053 for more assistance.",
+        "%Error: Exiting due to 1 error(s)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "yosys": {
+      "from": "oss-cad-suite",
+      "version": "Yosys 0.69+154 (git sha1 30d62572e-dirty, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
+    }
+  }
+}
