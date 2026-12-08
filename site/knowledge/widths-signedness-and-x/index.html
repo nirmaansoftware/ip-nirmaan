@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/nirmaan.css">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/knowledge/explainer.css">
-<style>@layer pages{.kfig{margin:var(--s2) 0}.kscroll{overflow-x:auto}.kscroll svg{display:block;width:100%;height:auto}.kwave svg{min-width:20rem;max-width:34rem}.bits svg{display:block;width:100%;max-width:22rem;height:auto;margin-top:var(--s2)}.kcode{overflow-x:auto;margin:var(--s2) 0;border:1px solid var(--line);background:var(--paper-2)}.kcode pre{margin:0;padding:var(--s2);font:var(--fs-small)/1.5 var(--mono)}.klabel{margin:var(--s2) 0 0;font-size:var(--fs-small);font-weight:700}.kstates{margin-top:var(--s2);overflow-x:auto}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center;white-space:nowrap}}</style>
+<style>@layer pages{.kfig{margin:var(--s2) 0}.kscroll{overflow-x:auto}.kscroll svg{display:block;width:100%;height:auto}.kwave svg{min-width:20rem;max-width:34rem}.bits svg{display:block;width:100%;max-width:22rem;height:auto;margin-top:var(--s2)}.kcode{overflow-x:auto;margin:var(--s2) 0;border:1px solid var(--line);background:var(--paper-2)}.kcode pre{margin:0;padding:var(--s2);font:var(--fs-small)/1.5 var(--mono)}.klabel{margin:var(--s2) 0 0;font-size:var(--fs-small);font-weight:700}.kstates{margin-top:var(--s2);overflow-x:auto}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center;white-space:nowrap}main code{font-variant-ligatures:none}}</style>
   <script>
     (function () {
       var root = document.documentElement;
@@ -165,7 +165,7 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>200 + 100 in eight bits</h2>
-<p>The module <code>add8</code> adds two 8-bit unsigned numbers, a and b, twice: into the 9-bit <code>sum9</code> and into the 8-bit <code>sum8</code>. Modules, ports and <code>assign</code> come from the first lessons of this course. In the recorded run a stays at 200 while b steps through 20, 56 and 100.</p>
+<p>The module <code>add8</code> adds two 8-bit unsigned numbers, a and b, twice: into the 9-bit <code>sum9</code> and into the 8-bit <code>sum8</code>. A module is a block of hardware with named inputs and outputs, its ports, and <code>assign</code> drives an output from an expression at all times; both come from the first lessons of this course. In the recorded run a stays at 200 while b steps through 20, 56 and 100.</p>
 <div class="kcode" tabindex="0" role="group" aria-label="add8.sv; scrolls sideways on a narrow screen">
 <pre><code>`timescale 1ns/1ns
 module add8 (
@@ -205,7 +205,7 @@ endmodule</code></pre>
 <div class="wrap">
 <h2>Every signal has a width</h2>
 <p>The <dfn id="term-bit-width">bit width</dfn> of a signal is its number of bits, fixed where it is declared: <code>logic [7:0] a;</code> is 8 bits, numbered 7 down to 0, so read unsigned it holds 0 to 255. Every value written into it is made to fit that width.</p>
-<p>A <dfn id="term-sized-literal">sized literal</dfn> writes a constant with its width in front: <code>8'd200</code> is 200 in 8 bits (d for decimal), <code>4'b1010</code> is four bits written in binary, and <code>9'h12C</code> is 300 in 9 bits written in hex. Style guides ask for the width on every literal, so that readers and tools know how many bits are meant.</p>
+<p>A <dfn id="term-sized-literal">sized literal</dfn> writes a constant with its width in front: <code>8'd200</code> is 200 in 8 bits (d for decimal), <code>4'b1010</code> is four bits written in binary, and <code>9'h12C</code> is 300 in 9 bits written in hex. A style guide asks for the width on literals, so that readers and tools know how many bits are meant.</p>
 </div>
 </section>
 <section class="band" id="stop-2">
@@ -227,7 +227,7 @@ endmodule</code></pre>
 <p>To keep the carry, give the result room. In <code>add8</code>, braces join bits: <code>{1'b0, a}</code> is a 0 followed by a's 8 bits, so the addition behind <code>sum9</code> is 9 bits wide.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: dropping a carry on purpose</summary>
-<p>A counter that should wrap past its top value can drop its carry on purpose. One style guide allows that as an exception to its rule that widths match: a 4-bit <code>count + 4'd1</code> written into the 4-bit count, or the same with a size cast that says so, <code>4'(count + 4'd1)</code> (stop 3 explains size casts).</p>
+<p>A counter that should wrap past its top value can drop its carry on purpose. One style guide allows that as an exception to its rule that widths match: an 8-bit sum written as <code>sum8 = a + b</code>, as in <code>add8</code>, or with a size cast that says so, <code>8'(a + b)</code> (stop 3 explains size casts).</p>
 </details>
 </div>
 </section>
@@ -294,7 +294,7 @@ endmodule</code></pre>
 <section class="band" id="stop-6">
 <div class="wrap">
 <h2>X spreads, and an if hides it</h2>
-<p>When an operand is X, the simulator checks whether the result is known anyway. <code>r &amp; 1'b0</code> is 0 whatever r is, so it is 0, and <code>r | 1'b1</code> is 1. <code>r &amp; 1'b1</code> and <code>r | 1'b0</code> depend on r, so they are X. This passing on of unknowns is <dfn id="term-x-propagation">X propagation</dfn>. Addition is stricter: in the run, r + 1 came out with both of its bits X.</p>
+<p>When an operand is X, the simulator checks whether the result is known anyway. <code>r &amp; 1'b0</code> is 0 whatever r is, so it is 0, and <code>r | 1'b1</code> is 1. <code>r &amp; 1'b1</code> and <code>r | 1'b0</code> depend on r, so they are X. This passing on of unknowns is <dfn id="term-x-propagation">X propagation</dfn>. Addition is stricter: in the run, r + 1 came out with both of its bits X (the table's x).</p>
 <div class="kcode" tabindex="0" role="group" aria-label="x_demo.sv; scrolls sideways on a narrow screen">
 <pre><code>`timescale 1ns/1ns
 module x_demo (
@@ -330,7 +330,7 @@ endmodule</code></pre>
 <table class="kd-table kd-wave-table" id="xw-table"><caption>The run of x_demo, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">r</th><th scope="col">and0</th><th scope="col">and1</th><th scope="col">or1</th><th scope="col">inc</th><th scope="col">y</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>x</td><td>0</td><td>x</td><td>1</td><td>x</td><td>0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>10 ns</td><td>1</td><td>0</td><td>1</td><td>1</td><td>10</td><td>1</td></tr><tr data-cycle="2"><th scope="row">2</th><td>20 ns</td><td>0</td><td>0</td><td>0</td><td>1</td><td>01</td><td>0</td></tr></tbody></table>
 </div>
 </figure>
-<p>The <code>if</code> is different. With r = X the simulator cannot tell which branch to take, and it takes the <code>else</code> branch, as if r were 0: y shows 0, a known value. In the chip r is some 0 or 1, and when it is 1, y is 1. Turning an unknown into a known value like this is <dfn id="term-x-optimism">X-optimism</dfn>. It is a risk: a simulation can pass while the chip does something else.</p>
+<p>The <code>if</code> is different (<code>always_comb</code>, from lesson 3, describes combinational logic with statements such as <code>if</code>). With r = X the simulator cannot tell which branch to take, and it takes the <code>else</code> branch, as if r were 0: y shows 0, a known value. In the chip r is some 0 or 1, and when it is 1, y is 1. Turning an unknown into a known value like this is <dfn id="term-x-optimism">X-optimism</dfn>. It is a risk: a simulation can pass while the chip does something else.</p>
 <p class="cap">Drawn from a recorded run of <code>x_demo</code> in Icarus Verilog; each column is one change of r. Simplified model: X means the simulator does not know the value; in the real circuit the wire has some voltage that the simulator does not track.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: catching X</summary>
