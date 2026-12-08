@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-checking tests and reference models · IP Nirmaan Knowledge</title>
+<meta name="description" content="Give the bench the right answers, compare every cycle, and count the checks.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/self-checking-tests/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/self-checking-tests/">
+<meta property="og:title" content="Self-checking tests and reference models">
+<meta property="og:description" content="Give the bench the right answers, compare every cycle, and count the checks.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kfig{margin:var(--s2) 0 0}.kscroll{overflow-x:auto}.kscroll svg{display:block;width:100%;height:auto;min-width:40rem;max-width:48rem}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center;white-space:nowrap;padding-inline:.3rem}.kcode{margin:var(--s2) 0;padding:var(--s2);overflow-x:auto;border:1px solid var(--line-2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5}main code{font-variant-ligatures:none}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Self-checking tests and reference models","item":"https://ip.nirmaan.online/knowledge/self-checking-tests/"}]},{"@type":"LearningResource","name":"Self-checking tests and reference models","description":"Give the bench the right answers, compare every cycle, and count the checks.","url":"https://ip.nirmaan.online/knowledge/self-checking-tests/","educationalLevel":"For students","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Testbenches from zero</li><li aria-current="page">Self-checking tests and reference models</li></ol></nav>
+<p class="eyebrow">Lesson 3 of 7 in Testbenches from zero · About 12 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Testbenches from zero, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Self-checking tests and reference models</h1>
+<p class="lead" id="in-one-line">A testbench that checks itself works out the right answer for every clock cycle, compares the design's output with it, and counts its checks, because a test that compared nothing has shown nothing.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute the expected value a reference model gives on each clock cycle of a test;</li>
+<li>trace a self-checking testbench to its first mismatch, and explain why later mismatches can come from the same bug;</li>
+<li>explain why a run that reports no errors and made no checks is a failing run.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Your first testbench.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">A counter with a planted bug, checked at every falling edge</a></li><li><a href="#stop-1">Looking is not checking</a></li><li><a href="#stop-2">Where the right answers come from</a></li><li><a href="#stop-3">A model written differently from the design</a></li><li><a href="#stop-4">When to compare: halfway between rising edges</a></li><li><a href="#stop-5">Count the checks, then give one verdict</a></li><li><a href="#stop-6">Read the first mismatch first</a></li><li><a href="#example">Worked example: the model's answers and the 21 checks</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>From "Your first testbench": under <code>`timescale 1ns/1ns</code>, <code>clk</code> starts at 0 and <code>always #2.4 clk = ~clk;</code> runs. When does <code>clk</code> first rise?</summary><p>At 2 ns. A delay is rounded to the time precision, here 1 ns, so <code>#2.4</code> waits 2 ns. A recorded run of that line printed <code>clk first rises at 2 ns</code>.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>A counter with a planted bug, checked at every falling edge</h2>
+<p>The design under test, the module being checked, is a 4-bit <a href="/knowledge/registers-and-counters/">counter</a> that should count 0, 1, 2 and so on up to 9 and then start again at 0, one step at each rising clock edge while its enable input <code>en</code> is 1. A planted bug makes it go on to 10 first. The testbench, the module that drives the design's inputs in the simulator, works out the right answer itself, <code>expected</code>, and compares it with <code>count</code> at every falling edge; <code>errors</code> counts the checks that found a difference. Here is the recorded run from 90 to 130 ns.</p>
+<figure class="kfig" id="wbw-player" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="wbw" viewBox="0 0 700 220" role="img" aria-label="Waveform of the recorded wrap-bug run, 90 to 130 ns. clk rises at 95, 105, 115 and 125 ns and falls at 90, 100, 110, 120 and 130 ns. expected is 8, then 9 at 95 ns, 0 at 105 ns, 1 at 115 ns and 2 at 125 ns. count and errors are in the table below."><g class="kd-cycle" id="wbw-c0" data-cycle="0" data-t0="90" data-t1="95" data-x0="96" data-x1="160" data-time="90 ns" data-values="clk=0;expected=8;count=8;errors=0"><rect class="kd-slot" x="96" y="8" width="64" height="176"/></g><g class="kd-cycle" id="wbw-c1" data-cycle="1" data-t0="95" data-t1="100" data-x0="160" data-x1="224" data-time="95 ns" data-values="clk=1;expected=9;count=9;errors=0"><rect class="kd-slot" x="160" y="8" width="64" height="176"/></g><g class="kd-cycle" id="wbw-c2" data-cycle="2" data-t0="100" data-t1="105" data-x0="224" data-x1="288" data-time="100 ns" data-values="clk=0;expected=9;count=9;errors=0"><rect class="kd-slot" x="224" y="8" width="64" height="176"/></g><g class="kd-cycle" id="wbw-c3" data-cycle="3" data-t0="105" data-t1="110" data-x0="288" data-x1="352" data-time="105 ns" data-values="clk=1;expected=0;count=10;errors=0"><rect class="kd-slot" x="288" y="8" width="64" height="176"/></g><g class="kd-cycle" id="wbw-c4" data-cycle="4" data-t0="110" data-t1="115" data-x0="352" data-x1="416" data-time="110 ns" data-values="clk=0;expected=0;count=10;errors=1"><rect class="kd-slot" x="352" y="8" width="64" height="176"/></g><g class="kd-cycle" id="wbw-c5" data-cycle="5" data-t0="115" data-t1="120" data-x0="416" data-x1="480" data-time="115 ns" data-values="clk=1;expected=1;count=0;errors=1"><rect class="kd-slot" x="416" y="8" width="64" height="176"/></g><g class="kd-cycle" id="wbw-c6" data-cycle="6" data-t0="120" data-t1="125" data-x0="480" data-x1="544" data-time="120 ns" data-values="clk=0;expected=1;count=0;errors=2"><rect class="kd-slot" x="480" y="8" width="64" height="176"/></g><g class="kd-cycle" id="wbw-c7" data-cycle="7" data-t0="125" data-t1="130" data-x0="544" data-x1="608" data-time="125 ns" data-values="clk=1;expected=2;count=1;errors=2"><rect class="kd-slot" x="544" y="8" width="64" height="176"/></g><g class="kd-cycle" id="wbw-c8" data-cycle="8" data-t0="130" data-t1="135" data-x0="608" data-x1="672" data-time="130 ns" data-values="clk=0;expected=2;count=1;errors=3"><rect class="kd-slot" x="608" y="8" width="64" height="176"/></g><g class="kd-sig kd-sig-bit" data-signal="clk"><text class="kd-name" x="84" y="35" text-anchor="end">clk</text><path class="kd-line" d="M96 44H160"/><path class="kd-line" d="M160 16H224"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M224 44H288"/><path class="kd-line kd-edge" d="M224 16V44"/><path class="kd-line" d="M288 16H352"/><path class="kd-line kd-edge" d="M288 16V44"/><path class="kd-line" d="M352 44H416"/><path class="kd-line kd-edge" d="M352 16V44"/><path class="kd-line" d="M416 16H480"/><path class="kd-line kd-edge" d="M416 16V44"/><path class="kd-line" d="M480 44H544"/><path class="kd-line kd-edge" d="M480 16V44"/><path class="kd-line" d="M544 16H608"/><path class="kd-line kd-edge" d="M544 16V44"/><path class="kd-line" d="M608 44H672"/><path class="kd-line kd-edge" d="M608 16V44"/></g><g class="kd-sig kd-sig-bus" data-signal="expected"><text class="kd-name" x="84" y="79" text-anchor="end">expected</text><polygon class="kd-bus" points="96,74 100,60 156,60 160,74 156,88 100,88"/><text class="kd-val" x="128" y="79" text-anchor="middle">8</text><polygon class="kd-bus" points="160,74 164,60 284,60 288,74 284,88 164,88"/><text class="kd-val" x="224" y="79" text-anchor="middle">9</text><polygon class="kd-bus" points="288,74 292,60 412,60 416,74 412,88 292,88"/><text class="kd-val" x="352" y="79" text-anchor="middle">0</text><polygon class="kd-bus" points="416,74 420,60 540,60 544,74 540,88 420,88"/><text class="kd-val" x="480" y="79" text-anchor="middle">1</text><polygon class="kd-bus" points="544,74 548,60 668,60 672,74 668,88 548,88"/><text class="kd-val" x="608" y="79" text-anchor="middle">2</text></g><g class="kd-sig kd-sig-bus" data-signal="count" data-kit-answer=""><text class="kd-name" x="84" y="123" text-anchor="end">count</text><polygon class="kd-bus" points="96,118 100,104 156,104 160,118 156,132 100,132"/><text class="kd-val" x="128" y="123" text-anchor="middle">8</text><polygon class="kd-bus" points="160,118 164,104 284,104 288,118 284,132 164,132"/><text class="kd-val" x="224" y="123" text-anchor="middle">9</text><polygon class="kd-bus" points="288,118 292,104 412,104 416,118 412,132 292,132"/><text class="kd-val" x="352" y="123" text-anchor="middle">10</text><polygon class="kd-bus" points="416,118 420,104 540,104 544,118 540,132 420,132"/><text class="kd-val" x="480" y="123" text-anchor="middle">0</text><polygon class="kd-bus" points="544,118 548,104 668,104 672,118 668,132 548,132"/><text class="kd-val" x="608" y="123" text-anchor="middle">1</text></g><g class="kd-sig kd-sig-bus" data-signal="errors" data-kit-answer=""><text class="kd-name" x="84" y="167" text-anchor="end">errors</text><polygon class="kd-bus" points="96,162 100,148 348,148 352,162 348,176 100,176"/><text class="kd-val" x="224" y="167" text-anchor="middle">0</text><polygon class="kd-bus" points="352,162 356,148 476,148 480,162 476,176 356,176"/><text class="kd-val" x="416" y="167" text-anchor="middle">1</text><polygon class="kd-bus" points="480,162 484,148 604,148 608,162 604,176 484,176"/><text class="kd-val" x="544" y="167" text-anchor="middle">2</text><polygon class="kd-bus" points="608,162 612,148 668,148 672,162 668,176 612,176"/><text class="kd-val" x="640" y="167" text-anchor="middle">3</text></g><path class="kd-tick" d="M96 184v6M160 184v6M224 184v6M288 184v6M352 184v6M416 184v6M480 184v6M544 184v6M608 184v6M672 184v6"/><text class="kd-time" x="96" y="208" text-anchor="middle">90 ns</text><text class="kd-time" x="160" y="208" text-anchor="middle">95 ns</text><text class="kd-time" x="224" y="208" text-anchor="middle">100 ns</text><text class="kd-time" x="288" y="208" text-anchor="middle">105 ns</text><text class="kd-time" x="352" y="208" text-anchor="middle">110 ns</text><text class="kd-time" x="416" y="208" text-anchor="middle">115 ns</text><text class="kd-time" x="480" y="208" text-anchor="middle">120 ns</text><text class="kd-time" x="544" y="208" text-anchor="middle">125 ns</text><text class="kd-time" x="608" y="208" text-anchor="middle">130 ns</text><text class="kd-time" x="672" y="208" text-anchor="middle">135 ns</text><path class="kd-cursor" id="wbw-cursor" d="M0 8V184"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the run">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">At 105 ns the model's expected value goes from 9 to 0. Predict what count shows at the check at 110 ns, and whether errors goes up, then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="wbw-table"><caption>The wrap-bug run, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">clk</th><th scope="col">expected</th><th scope="col" data-kit-answer="">count</th><th scope="col" data-kit-answer="">errors</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>90 ns</td><td>0</td><td>8</td><td data-kit-answer="">8</td><td data-kit-answer="">0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>95 ns</td><td>1</td><td>9</td><td data-kit-answer="">9</td><td data-kit-answer="">0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>100 ns</td><td>0</td><td>9</td><td data-kit-answer="">9</td><td data-kit-answer="">0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>105 ns</td><td>1</td><td>0</td><td data-kit-answer="">10</td><td data-kit-answer="">0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>110 ns</td><td>0</td><td>0</td><td data-kit-answer="">10</td><td data-kit-answer="">1</td></tr><tr data-cycle="5"><th scope="row">5</th><td>115 ns</td><td>1</td><td>1</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td></tr><tr data-cycle="6"><th scope="row">6</th><td>120 ns</td><td>0</td><td>1</td><td data-kit-answer="">0</td><td data-kit-answer="">2</td></tr><tr data-cycle="7"><th scope="row">7</th><td>125 ns</td><td>1</td><td>2</td><td data-kit-answer="">1</td><td data-kit-answer="">2</td></tr><tr data-cycle="8"><th scope="row">8</th><td>130 ns</td><td>0</td><td>2</td><td data-kit-answer="">1</td><td data-kit-answer="">3</td></tr></tbody></table>
+</div>
+</figure>
+<p class="cap">A recorded run of this lesson's counter and testbench in Icarus Verilog. Each column is one change, not to scale: read the time under it. Simplified model: RTL with no delays inside the design; outputs change at the clock edge.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Looking is not checking</h2>
+<p>A testbench can print values, or save every change for a waveform viewer, and leave the judging to you. That works for a few cycles of one run. But reading waveforms by eye takes a long time on a big design, it has to be done again after every change to the design, and two readers may not judge alike.</p>
+<p>A <dfn id="term-self-checking-testbench">self-checking testbench</dfn> does the judging itself: it knows the right output for every moment it checks, compares the design's output with it, reports each difference, and ends with one verdict. Run it again after any change and it judges again, the same way every time.</p>
+</div>
+</section>
+
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Where the right answers come from</h2>
+<p>An <dfn id="term-expected-value">expected value</dfn> is the output the specification, the written description of what the design must do, says it should give at that moment. A bench gets expected values in one of two ways.</p>
+<ul>
+<li>Written down in advance: each set of inputs with the outputs it should produce, a <dfn id="term-test-vector">test vector</dfn>. A good list has typical inputs, the smallest and largest allowed ones, and inputs that are not allowed.</li>
+<li>Worked out while the bench runs, by a <dfn id="term-reference-model">reference model</dfn>: a second description of the required behaviour, written for the bench, which takes the same inputs as the design and computes what it should output.</li>
+</ul>
+<p>For the counter, the model is one line: from reset, every enabled rising edge adds one and takes the remainder after dividing by 10. After k enabled edges it expects k mod 10: 9 after nine edges, 0 after ten, 3 after thirteen.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: tables, other languages and scoreboards</summary>
+<p>A model can be a table of inputs and expected outputs, test vectors read from a file with <code>$fopen</code> and <code>$fscanf</code>, or a program in another language, for example a C library called from the simulator. In larger benches the design's results are collected as they come out and checked later: the model's predictions wait in a queue, and a <dfn id="term-scoreboard">scoreboard</dfn> compares each result with the prediction it belongs to.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>A model written differently from the design</h2>
+<p>Here is the design, with its planted bug in the line that wraps:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="counter.sv"><code>`timescale 1ns/1ns
+// Counts 0 to 9, then back to 0. Planted bug: it wraps at 10, not 9.
+module counter (
+  input  logic       clk,
+  input  logic       rst,
+  input  logic       en,
+  output logic [3:0] count
+);
+  always_ff @(posedge clk) begin
+    if (rst)
+      count &lt;= 4'd0;
+    else if (en)
+      count &lt;= (count == 4'd10) ? 4'd0 : count + 4'd1;
+  end
+endmodule
+</code></pre>
+<p>And here is the whole testbench. Its model, the <code>always @(posedge clk)</code> block, works out the same count another way: it never compares with 9 or 10, it takes the remainder after dividing by 10 (<code>%</code>). If the model were a copy of the design's code, it would make the same mistake, and the two would agree at every check while both were wrong. So a model is written from the specification, never copied from the design.</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="counter_tb.sv"><code>`timescale 1ns/1ns
+module counter_tb;
+  logic       clk, rst, en;
+  logic [3:0] count;     // from the design
+  logic [3:0] expected;  // from the reference model
+  int         checks, errors;
+
+  counter dut (.clk(clk), .rst(rst), .en(en), .count(count));
+
+  initial clk = 1'b0;
+  always #5 clk = ~clk;  // rising edges at 5, 15, 25 ... ns
+
+  // Reference model, written from the specification: count modulo 10.
+  always @(posedge clk)
+    if (rst)     expected &lt;= 4'd0;
+    else if (en) expected &lt;= (expected + 4'd1) % 4'd10;
+
+  // Checker: at every falling edge, when nothing in the design changes.
+  always @(negedge clk) begin
+    checks &lt;= checks + 1;
+    if (count !== expected) begin
+      errors &lt;= errors + 1;
+      $display("%0t ns: count=%0d expected=%0d MISMATCH", $time, count, expected);
+    end
+  end
+
+  initial begin
+    $dumpfile("counter.vcd");
+    $dumpvars(0, counter_tb);
+    checks = 0; errors = 0;
+    rst = 1'b1; en = 1'b0;
+    #10 rst = 1'b0; en = 1'b1;  // at the first falling edge
+    #205;                       // 20 more rising edges
+    $display("checks=%0d errors=%0d %s", checks, errors,
+             (checks &gt; 0 &amp;&amp; errors == 0) ? "PASS" : "FAIL");
+    $finish;
+  end
+endmodule
+</code></pre>
+<p>The model updates <code>expected</code> with <code>&lt;=</code> at the same rising edges at which the design updates <code>count</code>, so the two step together. <code>int</code> declares a whole-number variable, used here for counting.</p>
+</div>
+</section>
+
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>When to compare: halfway between rising edges</h2>
+<p>The counter's <a href="/knowledge/flip-flops/">flip-flops</a> change only at rising edges, and the model changes at the same edges. A check at a rising edge would run in the same instant of simulated time as those updates, so whether it saw the old value or the new one would depend on how the simulator orders the work of that instant, which lessons 1 and 4 of this course take apart. At the falling edge, half a clock period after one rising edge and half before the next, nothing in this design changes, so <code>count</code> and <code>expected</code> are both steady. With rising edges every 10 ns from 5 ns, the checks fall at 10, 20, 30 ns and so on.</p>
+<p>The compare is written <code>count !== expected</code>. Besides 0 and 1, a simulator can hold an unknown value, written x; <code>!==</code> counts an x in <code>count</code> as a difference too. Lesson 7 of this course shows why that matters.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Count the checks, then give one verdict</h2>
+<p>A bench that never compares anything prints no error messages either. Silence cannot tell "every check passed" from "nothing was checked", so the bench counts both: <code>checks</code> goes up at every compare, <code>errors</code> at every difference. At the end it prints one line, and the rule in this course is: PASS only when <code>checks</code> is more than 0 and <code>errors</code> is 0. A run with <code>checks=0</code> is a FAIL, whatever else it printed.</p>
+<p>A PASS is narrower than it sounds: these checks passed on these cycles. This bench never turns <code>en</code> off after reset, so even a PASS from it says nothing about holding the count. A test can show that a bug is there; passing tests cannot show that none is left.</p>
+</div>
+</section>
+
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>Read the first mismatch first</h2>
+<p>The run with the planted bug printed this:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="The wrap-bug run's output"><code>VCD info: dumpfile counter.vcd opened for output.
+110 ns: count=10 expected=0 MISMATCH
+120 ns: count=0 expected=1 MISMATCH
+130 ns: count=1 expected=2 MISMATCH
+140 ns: count=2 expected=3 MISMATCH
+150 ns: count=3 expected=4 MISMATCH
+160 ns: count=4 expected=5 MISMATCH
+170 ns: count=5 expected=6 MISMATCH
+180 ns: count=6 expected=7 MISMATCH
+190 ns: count=7 expected=8 MISMATCH
+200 ns: count=8 expected=9 MISMATCH
+210 ns: count=9 expected=0 MISMATCH
+checks=21 errors=11 FAIL
+counter_tb.sv:36: $finish called at 215 (1ns)
+</code></pre>
+<p>Eleven errors, one bug. At 110 ns the design shows 10 where the model expects 0: that is the bug. At the next edge the design wraps from 10 to 0 while the model goes from 0 to 1, so from then on the design is one step behind, and every later check differs too. Start from the first mismatch, the earliest cycle that went wrong; later ones can all be echoes of it. Changing the wrap line to compare with 9 fixes all eleven: that run, stored in Try it, ends <code>checks=21 errors=0 PASS</code>.</p>
+</div>
+</section>
+
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: the model's answers and the 21 checks</h2>
+<ol>
+<li>Reset is 1 at the first rising edge, at 5 ns: <code>count</code> and <code>expected</code> both become 0. The check at 10 ns: 0 against 0, a match.</li>
+<li>The bench sets <code>rst</code> to 0 and <code>en</code> to 1 at 10 ns. Nine rising edges, at 15, 25 and so on to 95 ns, take both to 1, 2 and up to 9. The checks at 20 to 100 ns all match.</li>
+<li>The edge at 105 ns: the model gives (9 + 1) mod 10 = 0; the design goes to 10. The check at 110 ns: 10 against 0, the first mismatch; <code>errors</code> becomes 1.</li>
+<li>The edge at 115 ns: the design goes from 10 to 0, the model from 0 to 1. From here the design is one step behind, so all ten checks from 120 to 210 ns differ: 11 errors in all.</li>
+<li>The checks fall at 10, 20 and so on to 210 ns: 21 of them. The last line reads <code>checks=21 errors=11 FAIL</code>.</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Three stored runs of the same bench. Pick one and read its last line; then think about what a reader would conclude without the count of checks.</p>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Run {k} of {n}.">
+<ol data-kit-steps>
+<li>Wrap bug: eleven MISMATCH lines, then <code>checks=21 errors=11 FAIL</code>.</li>
+<li>Fixed design, wrapping at 9: no MISMATCH lines, then <code>checks=21 errors=0 PASS</code>.</li>
+<li>Silent: the design with the bug again, but the checker runs only while a signal <code>check_on</code> is 1, and nothing ever sets it. No MISMATCH lines, then <code>checks=0 errors=0 FAIL</code>. Without the count, this run would look exactly like the fixed one.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Choose a stored run">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">Wrap bug</button>
+<button type="button" data-kit-at="1">Fixed</button>
+<button type="button" data-kit-at="2">Silent</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Pick a run, or press Next.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A run prints no MISMATCH lines, and its last line is <code>errors=0</code>. Did the test pass?</legend>
+<label><input type="radio" name="q1" value="a"> Yes: no errors means every check passed</label>
+<label><input type="radio" name="q1" value="b"> Not yet: you also need the number of checks, and 0 checks is a fail</label>
+<label><input type="radio" name="q1" value="c"> Yes, as long as the simulator ended without a crash</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: a bench that compared nothing also prints errors=0, like the silent run.</li>
+<li data-kit-for="b" data-kit-right>Yes. Silence fits both "all passed" and "nothing checked"; only a count of checks above 0 tells them apart.</li>
+<li data-kit-for="c">Not quite: a clean end says the run finished, not that anything was compared.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A counter should go 0, 1, 2, 3, 4, 5 and then back to 0. It starts at 0 after reset and is enabled at every edge. What does its reference model expect after 7 enabled edges?</legend>
+<label><input type="radio" name="q2" value="a"> 1</label>
+<label><input type="radio" name="q2" value="b"> 7</label>
+<label><input type="radio" name="q2" value="c"> 2</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. 1, 2, 3, 4, 5, 0, 1: six values per lap, and 7 mod 6 = 1.</li>
+<li data-kit-for="b">Not quite: the counter never reaches 7; it wraps after 5.</li>
+<li data-kit-for="c">Not quite: that counts the wrap as two steps. After 5 comes 0, then 1.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>In this lesson's run, one wrong wrap led to 11 errors. Why so many?</legend>
+<label><input type="radio" name="q3" value="a"> The design has 11 separate bugs</label>
+<label><input type="radio" name="q3" value="b"> The checker counts each mismatch eleven times</label>
+<label><input type="radio" name="q3" value="c"> After the wrong wrap, design and model are one step apart, so every later check differs</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: fixing the one wrap line clears all eleven.</li>
+<li data-kit-for="b">Not quite: errors goes up by one per check that differs.</li>
+<li data-kit-for="c" data-kit-right>Yes. The first mismatch, at 110 ns, is the bug; the ten after it follow from it.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Why does this bench compare at the falling edge?</legend>
+<label><input type="radio" name="q4" value="a"> The design changes only at rising edges, so halfway between them its outputs are steady</label>
+<label><input type="radio" name="q4" value="b"> The design's flip-flops store their values at the falling edge</label>
+<label><input type="radio" name="q4" value="c"> Comparing twice per period would double the number of checks</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. At a rising edge the values are being updated in the same instant; at the falling edge nothing in this design moves.</li>
+<li data-kit-for="b">Not quite: they act on the rising edge; that is why the falling edge is quiet.</li>
+<li data-kit-for="c">Not quite: the bench compares once per period, at the falling edge only.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Why not make the reference model a copy of the design's code?</legend>
+<label><input type="radio" name="q5" value="a"> A copy would run too slowly in the simulator</label>
+<label><input type="radio" name="q5" value="b"> A copy would share the design's mistakes, and the two would agree</label>
+<label><input type="radio" name="q5" value="c"> A model must be written in a language other than Verilog</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: speed is not the problem; agreement is.</li>
+<li data-kit-for="b" data-kit-right>Yes. A copy of the wrap at 10 would expect 10 too, and the bug would pass every check.</li>
+<li data-kit-for="c">Not quite: this lesson's model is Verilog; it is written differently, from the specification.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From "What a simulator does": <code>count</code> is 3. At a clock edge a block runs <code>count &lt;= 4;</code>, then <code>$display(count);</code>, then <code>$strobe(count);</code>. What do they print?</legend>
+<label><input type="radio" name="q6" value="a"> 4, then 4</label>
+<label><input type="radio" name="q6" value="b"> 3, then 3</label>
+<label><input type="radio" name="q6" value="c"> 3, then 4</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: <code>&lt;=</code> updates count only after the block's statements have run, so <code>$display</code> still sees 3.</li>
+<li data-kit-for="b">Not quite: <code>$strobe</code> prints at the end of the time step, after the update.</li>
+<li data-kit-for="c" data-kit-right>Yes. <code>$display</code> prints at once, before the nonblocking update; <code>$strobe</code> waits for the end of the time step and prints 4.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A self-checking testbench knows the expected value for every check, from test vectors or a reference model written differently from the design, and compares it with the design's output by itself.</li>
+<li>Compare when the design's outputs are steady (here at the falling edge), count both checks and errors, and end with one line: PASS only with checks above 0 and no errors.</li>
+<li>Read the first mismatch first: one bug can make every later check fail. A PASS says these checks passed on these cycles, not that the design has no bugs.</li>
+</ul>
+</div>
+</section>
+
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-self-checking-testbench">self-checking testbench</a></li>
+<li><a href="#term-expected-value">expected value</a></li>
+<li><a href="#term-test-vector">test vector</a></li>
+<li><a href="#term-reference-model">reference model</a></li>
+<li><a href="#term-scoreboard">scoreboard</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(8)</span></summary>
+<ol>
+<li><a href="https://people.ece.ubc.ca/~edc/2117.jan2023/lec4.pdf">ELEX 2117 Digital Techniques 2, lecture 4: Simulation</a>, Ed Casas, University of British Columbia, 2023. Read on 9 December 2026.</li>
+<li><a href="https://tu-dresden.de/ing/elektrotechnik/iee/hpsn/ressourcen/dateien/vorlesungen/sse_2020/SSE_Vorlesung_5e_Verilog_Verifikation.pdf">Verilog Verifikation (in German), slides 109 to 132</a>, Sebastian Höppner, TU Dresden, 2020. Read on 9 December 2026.</li>
+<li><a href="https://users.ece.utexas.edu/~gerstl/ece382m_f26/lectures/Hardware_Verification_-_Guest_Lecture_By_Vikash_Kumar.pdf">Hardware Verification in Practice, guest lecture for ECE 382M</a>, Vikash Kumar, University of Texas at Austin, 19 November 2026. Read on 9 December 2026.</li>
+<li><a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">Design Verification Methodology</a>, OpenTitan documentation, undated. Read on 9 December 2026.</li>
+<li><a href="https://eclipse.umbc.edu/robucci/cmpe316/lectures/L06__Events_Timing_and_Testbenches">Lecture 06: Events, Timing and Basic Testbenches</a>, Ryan Robucci, University of Maryland, Baltimore County, 2025. Read on 9 December 2026.</li>
+<li><a href="https://www.ece.lsu.edu/v/2001/l030-operators.html">EE 4702-1 notes and demos: Operators</a>, Louisiana State University, Spring 2001. Read on 9 December 2026.</li>
+<li><a href="https://en.wikipedia.org/w/index.php?title=Functional_verification&amp;oldid=1374145528">Functional verification</a>, Wikipedia, revision of 10 September 2026; background only. Read on 9 December 2026.</li>
+<li><a href="https://en.wikipedia.org/w/index.php?title=Test_vector&amp;oldid=1273690028">Test vector</a>, Wikipedia, revision of 3 February 2025; background only. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 3 of 7 in Testbenches from zero</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
