@@ -44,10 +44,11 @@ def test_catalog_schema_and_every_lesson_folder_is_a_catalog_entry() -> None:
 
 
 def test_the_whole_curriculum_map_is_seeded() -> None:
-    # 37 courses and 241 lessons through Wave 5, 2 later courses (10 lessons), and the 12 live lessons.
+    # 37 courses and 241 lessons through Wave 5, 2 later courses (10 lessons), and the 12 first-release
+    # lessons: 263 in all, each planned or live (lessons are published one at a time, founder 2026-12-07).
     assert len(CAT.courses) == 40
     assert len(list((ROOT / "scripts" / "knowledge_catalog").glob("*.toml"))) == 41
-    assert sum(lesson.status == "planned" for lesson in CAT.lessons) == 251
+    assert len(CAT.lessons) == 263 and {lesson.status for lesson in CAT.lessons} == {"planned", "live"}
     assert [t.label for t in CAT.tracks] == ["How chips work", "Making chips", "Chip IP", "Chip design",
                                              "Who makes what"]
     design = next(t for t in CAT.tracks if t.slug == "designing-chips")
@@ -55,11 +56,13 @@ def test_the_whole_curriculum_map_is_seeded() -> None:
 
 
 def test_the_first_release_courses_are_seeded() -> None:
-    assert [lesson.slug for lesson in CAT.lessons if lesson.status == "live"] == [
+    live = [lesson for lesson in CAT.lessons if lesson.status == "live"]
+    assert [lesson.slug for lesson in live[:12]] == [
         "inside-a-chip", "kinds-of-chips", "sand-to-wafer", "india-sand-to-chips", "how-chips-get-printed",
         "wafer-to-chip", "what-is-chip-ip", "how-chips-talk", "idea-to-tape-out", "checking-a-chip",
-        "chip-business-map", "india-chip-companies", "bits-binary-and-hex", "gates-and-truth-tables", "latches",
-        "clock-signal"]
+        "chip-business-map", "india-chip-companies"]
+    # Every lesson published since is a Wave 1 lesson.
+    assert {lesson.course for lesson in live[12:]} <= {"digital-logic", "clocks-flip-flops-and-timing"}
     assert len(CAT.courses["digital-logic"].lessons) == 8
     assert len(CAT.courses["clocks-flip-flops-and-timing"].lessons) == 9
 

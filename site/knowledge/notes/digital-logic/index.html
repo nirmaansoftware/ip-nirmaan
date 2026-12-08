@@ -136,7 +136,7 @@
           <li aria-current="page">Course notes</li>
         </ol>
       </nav>
-      <p class="eyebrow">Course notes · 2 lessons</p>
+      <p class="eyebrow">Course notes · 6 lessons</p>
       <h1 class="page-head__title display" id="page-title">
         <span class="line"><span class="accent">Course notes</span></span>
       </h1>
@@ -149,7 +149,7 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="section__title display" id="notes-title">Digital logic</h2>
-      <p class="section__text">2 of 2 lessons have an "In one minute" section and 2 of 2 mark their words. Lessons written before these sections show only their title and link here.</p>
+      <p class="section__text">6 of 6 lessons have an "In one minute" section and 6 of 6 mark their words. Lessons written before these sections show only their title and link here.</p>
     </div>
     <div class="knotes">
     <article class="knotes__lesson" aria-labelledby="n-bits-binary-and-hex">
@@ -172,6 +172,25 @@
       <div class="kgloss__item"><dt>Place value</dt><dd>That worth is the place value, or weight, of the place. <a href="/knowledge/bits-binary-and-hex/#term-place-value">From Bits, binary and hex</a></dd></div>
     </dl>
     </article>
+    <article class="knotes__lesson" aria-labelledby="n-twos-complement">
+      <h2 class="kroute__course" id="n-twos-complement">2. <a href="/knowledge/twos-complement/">Negative numbers: two's complement</a></h2>
+      <p class="kroute__tag">How the same bits hold negative numbers, and why carry is not overflow.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>In two's complement the top bit weighs -2<sup>n&minus;1</sup> (-8 in 4 bits), so n bits hold -2<sup>n&minus;1</sup> to 2<sup>n&minus;1</sup> &minus; 1 with one zero, and the top bit tells the sign.</li>
+<li>To negate, invert every bit and add one. Subtracting is adding the negative, so the same addition does both.</li>
+<li>Carry out is the unsigned check; overflow is the signed one, two numbers of one sign giving the other sign. Either can happen without the other.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Carry out</dt><dd>The carry out is that bit, carried out of the top column. <a href="/knowledge/twos-complement/#term-carry-out">From Negative numbers: two's complement</a></dd></div>
+      <div class="kgloss__item"><dt>Overflow</dt><dd>Overflow is when the true signed result lies outside the range, so the n bits kept read a wrong value. <a href="/knowledge/twos-complement/#term-overflow">From Negative numbers: two's complement</a></dd></div>
+      <div class="kgloss__item"><dt>Sign bit</dt><dd>A sign bit is a bit that tells whether a number is negative: 1 for negative, 0 for positive. <a href="/knowledge/twos-complement/#term-sign-bit">From Negative numbers: two's complement</a></dd></div>
+      <div class="kgloss__item"><dt>Signed number</dt><dd>Read as a signed number, it can be negative too: in 4 bits, from -8 to 7. <a href="/knowledge/twos-complement/#term-signed-number">From Negative numbers: two's complement</a></dd></div>
+      <div class="kgloss__item"><dt>Two's complement</dt><dd>Two's complement stores signed numbers by changing one weight. <a href="/knowledge/twos-complement/#term-twos-complement">From Negative numbers: two's complement</a></dd></div>
+      <div class="kgloss__item"><dt>Unsigned number</dt><dd>Read as an unsigned number, a pattern is a plain count, as in the last lesson: every weight is positive, so 4 bits count from 0 to 15. <a href="/knowledge/twos-complement/#term-unsigned-number">From Negative numbers: two's complement</a></dd></div>
+    </dl>
+    </article>
     <article class="knotes__lesson" aria-labelledby="n-gates-and-truth-tables">
       <h2 class="kroute__course" id="n-gates-and-truth-tables">3. <a href="/knowledge/gates-and-truth-tables/">Gates and truth tables</a></h2>
       <p class="kroute__tag">Six small rules, every input written down, and one gate that builds the rest.</p>
@@ -192,6 +211,61 @@
       <div class="kgloss__item"><dt>Truth table</dt><dd>A truth table lists every combination of the inputs, one row each, with the output for that row. <a href="/knowledge/gates-and-truth-tables/#term-truth-table">From Gates and truth tables</a></dd></div>
       <div class="kgloss__item"><dt>Universal gate</dt><dd>A universal gate is one from which every other gate can be built, given enough copies. <a href="/knowledge/gates-and-truth-tables/#term-universal-gate">From Gates and truth tables</a></dd></div>
       <div class="kgloss__item"><dt>XOR gate</dt><dd>An XOR gate (exclusive OR) gives 1 when its two inputs differ. <a href="/knowledge/gates-and-truth-tables/#term-xor-gate">From Gates and truth tables</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-boolean-algebra">
+      <h2 class="kroute__course" id="n-boolean-algebra">4. <a href="/knowledge/boolean-algebra/">Boolean algebra and De Morgan's laws</a></h2>
+      <p class="kroute__tag">Algebra for 0 and 1, and the rule for breaking a bar.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>In Boolean algebra every variable is 0 or 1: · is AND, + is OR, a prime is NOT. Rules such as A + AB = A and A + A'B = A + B shrink an expression, and a truth table checks each step.</li>
+<li>De Morgan: (A·B)' = A' + B' and (A + B)' = A'·B'. Breaking a bar swaps AND and OR, so (A·B)' is not A'·B'.</li>
+<li>From a truth table, write one minterm for each row whose output is 1, and OR them: a sum of products.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Boolean algebra</dt><dd>Boolean algebra is algebra in which every variable is 0 or 1 (false or true), with three operations: AND, OR and NOT. <a href="/knowledge/boolean-algebra/#term-boolean-algebra">From Boolean algebra and De Morgan's laws</a></dd></div>
+      <div class="kgloss__item"><dt>Complement</dt><dd>It is the complement of A, its opposite: 1 when A is 0, and 0 when A is 1. <a href="/knowledge/boolean-algebra/#term-complement">From Boolean algebra and De Morgan's laws</a></dd></div>
+      <div class="kgloss__item"><dt>De Morgan's laws</dt><dd>De Morgan's laws say what a NOT over a whole AND or OR becomes: <a href="/knowledge/boolean-algebra/#term-de-morgans-laws">From Boolean algebra and De Morgan's laws</a></dd></div>
+      <div class="kgloss__item"><dt>Minterm</dt><dd>Each is a minterm: a product of every input, plain or primed, that is 1 in exactly one row of the truth table. <a href="/knowledge/boolean-algebra/#term-minterm">From Boolean algebra and De Morgan's laws</a></dd></div>
+      <div class="kgloss__item"><dt>Sum of products</dt><dd>That is a sum of products: an OR of AND terms. <a href="/knowledge/boolean-algebra/#term-sum-of-products">From Boolean algebra and De Morgan's laws</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-multiplexers-and-decoders">
+      <h2 class="kroute__course" id="n-multiplexers-and-decoders">6. <a href="/knowledge/multiplexers-and-decoders/">Multiplexers, decoders and encoders</a></h2>
+      <p class="kroute__tag">Choosing one input, lighting one output, and naming the one that is on.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A multiplexer passes the data input whose number is on its select lines: n select lines choose among 2<sup>n</sup> inputs, not n.</li>
+<li>A decoder sets exactly one of 2<sup>n</sup> outputs (one-hot); a demultiplexer is a decoder that sends a data input to that output.</li>
+<li>An encoder turns one active input into its number; when several are on, a priority encoder lets the highest win.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Decoder</dt><dd>A (binary) decoder turns an n-bit code into 2^n output lines and sets to 1 only the line whose number the code is. <a href="/knowledge/multiplexers-and-decoders/#term-decoder">From Multiplexers, decoders and encoders</a></dd></div>
+      <div class="kgloss__item"><dt>Demultiplexer</dt><dd>A demultiplexer works the other way round from a multiplexer: one data input D, select lines and 2^n outputs. <a href="/knowledge/multiplexers-and-decoders/#term-demultiplexer">From Multiplexers, decoders and encoders</a></dd></div>
+      <div class="kgloss__item"><dt>Encoder</dt><dd>An encoder does the reverse of a decoder: it has 2^n inputs, expects exactly one to be on, and outputs that input's number in n bits. <a href="/knowledge/multiplexers-and-decoders/#term-encoder">From Multiplexers, decoders and encoders</a></dd></div>
+      <div class="kgloss__item"><dt>Multiplexer</dt><dd>A multiplexer (mux) has several data inputs, one output and a few select lines. <a href="/knowledge/multiplexers-and-decoders/#term-multiplexer">From Multiplexers, decoders and encoders</a></dd></div>
+      <div class="kgloss__item"><dt>One-hot</dt><dd>A group of lines in which exactly one is 1 is called one-hot. <a href="/knowledge/multiplexers-and-decoders/#term-one-hot">From Multiplexers, decoders and encoders</a></dd></div>
+      <div class="kgloss__item"><dt>Priority encoder</dt><dd>A priority encoder adds a rule: the highest-numbered input that is on wins, so I1 and I2 give 10. <a href="/knowledge/multiplexers-and-decoders/#term-priority-encoder">From Multiplexers, decoders and encoders</a></dd></div>
+      <div class="kgloss__item"><dt>Select line</dt><dd>A multiplexer (mux) has several data inputs, one output and a few select lines. <a href="/knowledge/multiplexers-and-decoders/#term-select-line">From Multiplexers, decoders and encoders</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-adders">
+      <h2 class="kroute__course" id="n-adders">7. <a href="/knowledge/adders/">Adders: half, full and ripple carry</a></h2>
+      <p class="kroute__tag">Adding with gates, and why a wider adder is a slower one.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A half adder (XOR and AND) adds two bits. A full adder adds two bits and a carry in; two half adders and an OR make one.</li>
+<li>A ripple-carry adder chains full adders, each carry out the next carry in. Invert B and set the first carry in to 1, and it subtracts.</li>
+<li>The answer does not appear all at once: each stage waits for the carry from below, so the worst-case wait grows in step with the width.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Carry in</dt><dd>Every higher column adds three bits: a, b and the carry from its right, its carry in (cin). <a href="/knowledge/adders/#term-carry-in">From Adders: half, full and ripple carry</a></dd></div>
+      <div class="kgloss__item"><dt>Full adder</dt><dd>A full adder adds all three, giving a sum bit s and a carry out, cout: s is 1 when an odd number of the inputs are 1, cout when two or more are. <a href="/knowledge/adders/#term-full-adder">From Adders: half, full and ripple carry</a></dd></div>
+      <div class="kgloss__item"><dt>Half adder</dt><dd>A half adder adds two bits, a and b, giving a sum bit s and a carry c. <a href="/knowledge/adders/#term-half-adder">From Adders: half, full and ripple carry</a></dd></div>
+      <div class="kgloss__item"><dt>Ripple-carry adder</dt><dd>This chain is a ripple-carry adder. <a href="/knowledge/adders/#term-ripple-carry-adder">From Adders: half, full and ripple carry</a></dd></div>
     </dl>
     </article>
     </div>
