@@ -366,17 +366,17 @@
 </details>
 </fieldset>
 <fieldset class="kit-q">
-<legend>From "The clock": a register is clocked at 250 MHz. How long is it from one rising edge to the next?</legend>
-<label><input type="radio" name="q6" value="a"> 4 ns</label>
-<label><input type="radio" name="q6" value="b"> 250 ns</label>
-<label><input type="radio" name="q6" value="c"> 0.25 ns</label>
+<legend>From "Setup time and hold time": a direct wire joins two flip-flops. Shortest clock-to-q 0.2 ns, hold time 0.05 ns, skew 0.1 ns. Does hold pass?</legend>
+<label><input type="radio" name="q6" value="a"> Only if the clock period is long enough</label>
+<label><input type="radio" name="q6" value="b"> Yes, with +0.05 ns of slack</label>
+<label><input type="radio" name="q6" value="c"> Yes, with +0.25 ns of slack</label>
 <div class="kit-ctl"><button type="button" data-kit-check>Check</button>
 <p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
-<li data-kit-for="a" data-kit-right>Yes. The period is 1 / f = 1 / (250 x 10^6) s = 4 ns.</li>
-<li data-kit-for="b">Not quite: the period is 1 / f, 1 / 250 MHz, not the same number in ns.</li>
-<li data-kit-for="c">Not quite: 1 / (250 x 10^6) s is 4 x 10^-9 s, 4 ns.</li>
+<li data-kit-for="a">Not quite: the period is nowhere in the hold check; both times come from the same edge.</li>
+<li data-kit-for="b" data-kit-right>Yes. (0.2 + 0) − (0.05 + 0.1) = 0.2 − 0.15 = +0.05 ns.</li>
+<li data-kit-for="c">Not quite: a later capturing clock needs the old value for longer, so the skew adds to the hold time.</li>
 </ul>
 </details>
 </fieldset>
