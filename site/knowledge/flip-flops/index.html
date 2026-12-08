@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flip-flops: the edge matters · IP Nirmaan Knowledge</title>
+<meta name="description" content="Two latches back to back, and a copy taken only at the edge.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/flip-flops/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/flip-flops/">
+<meta property="og:title" content="Flip-flops: the edge matters">
+<meta property="og:description" content="Two latches back to back, and a copy taken only at the edge.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion: the waveforms and their tables scroll sideways on a narrow screen. */
+@layer pages {
+  .kfig, .kread { margin: var(--s2) 0 0; }
+  .kread { margin-bottom: var(--s2); }
+  .kscroll { overflow-x: auto; }
+  .kscroll svg { display: block; width: 100%; min-width: 46rem; max-width: 60rem; height: auto; }
+  .kd-table { margin-top: 0.5rem; }
+  .kd-table caption { font-size: var(--fs-small); }
+  .kd-table :is(th, td) { text-align: center; white-space: nowrap; padding-inline: 0.3rem; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Flip-flops: the edge matters","item":"https://ip.nirmaan.online/knowledge/flip-flops/"}]},{"@type":"LearningResource","name":"Flip-flops: the edge matters","description":"Two latches back to back, and a copy taken only at the edge.","url":"https://ip.nirmaan.online/knowledge/flip-flops/","educationalLevel":"For students","timeRequired":"PT13M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Clocks, flip-flops and timing</li><li aria-current="page">Flip-flops: the edge matters</li></ol></nav>
+<p class="eyebrow">Lesson 3 of 9 in Clocks, flip-flops and timing · About 13 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Clocks, flip-flops and timing, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Flip-flops: the edge matters</h1>
+<p class="lead" id="in-one-line">A flip-flop is a one-bit memory that copies its input only at the instant its clock input rises from 0 to 1 (some use the fall instead), and its output shows the new value a moment after that instant.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>trace a rising-edge D flip-flop's output Q through a waveform, copying D only at rising edges;</li>
+<li>explain how two latches, open on opposite levels of the clock input, make an edge-triggered flip-flop;</li>
+<li>compute when Q changes, from the time of the edge and the clock-to-q delay.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Latches.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (12)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">One D, one clock input, two circuits</a></li><li><a href="#stop-1">One copy per edge</a></li><li><a href="#stop-2">Master and slave: two latches, open on opposite levels</a></li><li><a href="#stop-3">Reading a flip-flop waveform</a></li><li><a href="#stop-4">Clock-to-q: just after the edge</a></li><li><a href="#stop-5">Latch and flip-flop side by side</a></li><li><a href="#example">Worked example: tracing both outputs through the run</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>While a D latch is enabled, D changes. What does Q do?</summary><p>It follows D. While EN is 1 the latch is transparent, so every change on D shows up on Q.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>One D, one clock input, two circuits</h2>
+<p>One recorded run drives two circuits with the same D and the same clock input, CLK, a signal that switches between 0 and 1 again and again. Each change of CLK from 0 to 1 is a <dfn id="term-rising-edge">rising edge</dfn>; here they come at 10, 20 and 30 ns. Q(latch) is the output of a D latch whose enable is CLK. Q(FF) is the output of a <dfn id="term-flip-flop">flip-flop</dfn> (FF for short), a one-bit memory that takes in a new value only at an edge of its clock input. D rises at 13 ns, between the rising edges at 10 and 20 ns.</p>
+<figure class="kfig" id="ffw-player" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="ffw" viewBox="0 0 892 220" role="img" aria-label="Waveform of the recorded run, 0 to 38 ns. CLK is 1 from 0 to 5 ns and rises at 10, 20 and 30 ns, 1 for 5 ns each time. D rises at 13 ns and falls at 24 ns. Q(latch), the Q of a latch enabled by CLK, rises at 13 ns and falls at 24 ns. Q(FF), the flip-flop&#x27;s Q, is in the table below."><g class="kd-cycle" id="ffw-c0" data-cycle="0" data-t0="0" data-t1="5" data-x0="96" data-x1="160" data-time="0 ns" data-values="CLK=1;D=0;Q(latch)=0;Q(FF)=0"><rect class="kd-slot" x="96" y="8" width="64" height="176"/></g><g class="kd-cycle" id="ffw-c1" data-cycle="1" data-t0="5" data-t1="10" data-x0="160" data-x1="224" data-time="5 ns" data-values="CLK=0;D=0;Q(latch)=0;Q(FF)=0"><rect class="kd-slot" x="160" y="8" width="64" height="176"/></g><g class="kd-cycle" id="ffw-c2" data-cycle="2" data-t0="10" data-t1="13" data-x0="224" data-x1="288" data-time="10 ns" data-values="CLK=1;D=0;Q(latch)=0;Q(FF)=0"><rect class="kd-slot" x="224" y="8" width="64" height="176"/></g><g class="kd-cycle" id="ffw-c3" data-cycle="3" data-t0="13" data-t1="15" data-x0="288" data-x1="352" data-time="13 ns" data-values="CLK=1;D=1;Q(latch)=1;Q(FF)=0"><rect class="kd-slot" x="288" y="8" width="64" height="176"/></g><g class="kd-cycle" id="ffw-c4" data-cycle="4" data-t0="15" data-t1="20" data-x0="352" data-x1="416" data-time="15 ns" data-values="CLK=0;D=1;Q(latch)=1;Q(FF)=0"><rect class="kd-slot" x="352" y="8" width="64" height="176"/></g><g class="kd-cycle" id="ffw-c5" data-cycle="5" data-t0="20" data-t1="21" data-x0="416" data-x1="480" data-time="20 ns" data-values="CLK=1;D=1;Q(latch)=1;Q(FF)=0"><rect class="kd-slot" x="416" y="8" width="64" height="176"/></g><g class="kd-cycle" id="ffw-c6" data-cycle="6" data-t0="21" data-t1="24" data-x0="480" data-x1="544" data-time="21 ns" data-values="CLK=1;D=1;Q(latch)=1;Q(FF)=1"><rect class="kd-slot" x="480" y="8" width="64" height="176"/></g><g class="kd-cycle" id="ffw-c7" data-cycle="7" data-t0="24" data-t1="25" data-x0="544" data-x1="608" data-time="24 ns" data-values="CLK=1;D=0;Q(latch)=0;Q(FF)=1"><rect class="kd-slot" x="544" y="8" width="64" height="176"/></g><g class="kd-cycle" id="ffw-c8" data-cycle="8" data-t0="25" data-t1="30" data-x0="608" data-x1="672" data-time="25 ns" data-values="CLK=0;D=0;Q(latch)=0;Q(FF)=1"><rect class="kd-slot" x="608" y="8" width="64" height="176"/></g><g class="kd-cycle" id="ffw-c9" data-cycle="9" data-t0="30" data-t1="31" data-x0="672" data-x1="736" data-time="30 ns" data-values="CLK=1;D=0;Q(latch)=0;Q(FF)=1"><rect class="kd-slot" x="672" y="8" width="64" height="176"/></g><g class="kd-cycle" id="ffw-c10" data-cycle="10" data-t0="31" data-t1="35" data-x0="736" data-x1="800" data-time="31 ns" data-values="CLK=1;D=0;Q(latch)=0;Q(FF)=0"><rect class="kd-slot" x="736" y="8" width="64" height="176"/></g><g class="kd-cycle" id="ffw-c11" data-cycle="11" data-t0="35" data-t1="38" data-x0="800" data-x1="864" data-time="35 ns" data-values="CLK=0;D=0;Q(latch)=0;Q(FF)=0"><rect class="kd-slot" x="800" y="8" width="64" height="176"/></g><g class="kd-sig kd-sig-bit" data-signal="CLK"><text class="kd-name" x="84" y="35" text-anchor="end">CLK</text><path class="kd-line" d="M96 16H160"/><path class="kd-line" d="M160 44H224"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M224 16H352"/><path class="kd-line kd-edge" d="M224 16V44"/><path class="kd-line" d="M352 44H416"/><path class="kd-line kd-edge" d="M352 16V44"/><path class="kd-line" d="M416 16H608"/><path class="kd-line kd-edge" d="M416 16V44"/><path class="kd-line" d="M608 44H672"/><path class="kd-line kd-edge" d="M608 16V44"/><path class="kd-line" d="M672 16H800"/><path class="kd-line kd-edge" d="M672 16V44"/><path class="kd-line" d="M800 44H864"/><path class="kd-line kd-edge" d="M800 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="D"><text class="kd-name" x="84" y="79" text-anchor="end">D</text><path class="kd-line" d="M96 88H288"/><path class="kd-line" d="M288 60H544"/><path class="kd-line kd-edge" d="M288 60V88"/><path class="kd-line" d="M544 88H864"/><path class="kd-line kd-edge" d="M544 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="Q(latch)"><text class="kd-name" x="84" y="123" text-anchor="end">Q(latch)</text><path class="kd-line" d="M96 132H288"/><path class="kd-line" d="M288 104H544"/><path class="kd-line kd-edge" d="M288 104V132"/><path class="kd-line" d="M544 132H864"/><path class="kd-line kd-edge" d="M544 104V132"/></g><g class="kd-sig kd-sig-bit" data-signal="Q(FF)" data-kit-answer=""><text class="kd-name" x="84" y="167" text-anchor="end">Q(FF)</text><path class="kd-line" d="M96 176H480"/><path class="kd-line" d="M480 148H736"/><path class="kd-line kd-edge" d="M480 148V176"/><path class="kd-line" d="M736 176H864"/><path class="kd-line kd-edge" d="M736 148V176"/></g><path class="kd-tick" d="M96 184v6M160 184v6M224 184v6M288 184v6M352 184v6M416 184v6M480 184v6M544 184v6M608 184v6M672 184v6M736 184v6M800 184v6M864 184v6"/><text class="kd-time" x="96" y="208" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="208" text-anchor="middle">5 ns</text><text class="kd-time" x="224" y="208" text-anchor="middle">10 ns</text><text class="kd-time" x="288" y="208" text-anchor="middle">13 ns</text><text class="kd-time" x="352" y="208" text-anchor="middle">15 ns</text><text class="kd-time" x="416" y="208" text-anchor="middle">20 ns</text><text class="kd-time" x="480" y="208" text-anchor="middle">21 ns</text><text class="kd-time" x="544" y="208" text-anchor="middle">24 ns</text><text class="kd-time" x="608" y="208" text-anchor="middle">25 ns</text><text class="kd-time" x="672" y="208" text-anchor="middle">30 ns</text><text class="kd-time" x="736" y="208" text-anchor="middle">31 ns</text><text class="kd-time" x="800" y="208" text-anchor="middle">35 ns</text><text class="kd-time" x="864" y="208" text-anchor="middle">38 ns</text><path class="kd-cursor" id="ffw-cursor" d="M0 8V184"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the run">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">D rises at 13 ns, between the rising edges of CLK at 10 and 20 ns. Predict when Q(FF) rises, then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="ffw-table"><caption>The run, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">CLK</th><th scope="col">D</th><th scope="col">Q(latch)</th><th scope="col" data-kit-answer="">Q(FF)</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>1</td><td>0</td><td>0</td><td data-kit-answer="">0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>5 ns</td><td>0</td><td>0</td><td>0</td><td data-kit-answer="">0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>10 ns</td><td>1</td><td>0</td><td>0</td><td data-kit-answer="">0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>13 ns</td><td>1</td><td>1</td><td>1</td><td data-kit-answer="">0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>15 ns</td><td>0</td><td>1</td><td>1</td><td data-kit-answer="">0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>20 ns</td><td>1</td><td>1</td><td>1</td><td data-kit-answer="">0</td></tr><tr data-cycle="6"><th scope="row">6</th><td>21 ns</td><td>1</td><td>1</td><td>1</td><td data-kit-answer="">1</td></tr><tr data-cycle="7"><th scope="row">7</th><td>24 ns</td><td>1</td><td>0</td><td>0</td><td data-kit-answer="">1</td></tr><tr data-cycle="8"><th scope="row">8</th><td>25 ns</td><td>0</td><td>0</td><td>0</td><td data-kit-answer="">1</td></tr><tr data-cycle="9"><th scope="row">9</th><td>30 ns</td><td>1</td><td>0</td><td>0</td><td data-kit-answer="">1</td></tr><tr data-cycle="10"><th scope="row">10</th><td>31 ns</td><td>1</td><td>0</td><td>0</td><td data-kit-answer="">0</td></tr><tr data-cycle="11"><th scope="row">11</th><td>35 ns</td><td>0</td><td>0</td><td>0</td><td data-kit-answer="">0</td></tr></tbody></table>
+</div>
+</figure>
+<ul class="kfig" data-kit-answer="ffw-player">
+<li>10 ns: D is 0 at the edge, so Q(FF) stays 0, and D rising at 13 ns does not move it.</li>
+<li>21 ns: the edge at 20 ns finds D = 1, and Q(FF) shows the 1 just after it, 1 ns later.</li>
+<li>31 ns: the edge at 30 ns finds D = 0, and Q(FF) falls 1 ns later.</li>
+</ul>
+<p class="cap">Drawn from a recorded run of a small latch and flip-flop in a Verilog simulator. Each column is one change, so the columns are not to scale: the time under each line says when it happened. Both outputs start at 0, and the 1 ns delay is a teaching model, not taken from a real chip. Simplified model: the flip-flop's output always changes exactly 1 ns after the edge, the latch passes D with no delay, and D may change right up to the edge. Real flip-flops and latches have delays that vary, and a real flip-flop needs D to hold still for a short time around the edge.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>One copy per edge</h2>
+<p>A flip-flop ignores its data input except at an edge of its clock input. That is what <dfn id="term-edge-triggered">edge-triggered</dfn> means: the circuit acts at the instant its clock input changes, not for as long as the input stays at a level. A latch is level-sensitive; a flip-flop is edge-triggered.</p>
+<p>A <dfn id="term-d-flip-flop">D flip-flop</dfn> has a data input D, a clock input CLK and an output Q. At each rising edge it copies the value D has at that instant, and Q holds it until the next rising edge, whatever D does in between. Flip-flops usually act on the rising edge, and every flip-flop in this course does.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: falling edges, symbols, and another way to build one</summary>
+<p>Some flip-flops act on the falling edge instead, the change of the clock input from 1 to 0. In a drawn symbol, a small triangle at the clock input marks an edge-triggered device, and a small circle (a bubble) where the clock input meets the symbol marks one that acts on the falling edge. The two latches are not the only way to build one: a single latch can be enabled by a very short pulse made at each rising edge (or each falling edge) by a small pulse-detector circuit.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Master and slave: two latches, open on opposite levels</h2>
+<p>One way to build a D flip-flop is from two D latches in a row. The first, the master, takes D. The second, the slave, takes the master's output, M, and drives Q. The master's enable is NOT CLK, so it is open while CLK is 0; the slave's enable is CLK, so it is open while CLK is 1. Ideally one of them is always closed, so there is no open path from D straight through to Q. This pair is a <dfn id="term-master-slave-flip-flop">master-slave flip-flop</dfn>.</p>
+<p>Follow the pair across the rising edge at 20 ns of the run above, where D is 1 from 13 to 24 ns.</p>
+<div class="kread" data-kit="stepper" data-kit-count="Step {k} of {n}.">
+<ol data-kit-steps>
+<li>15 to 20 ns, CLK = 0: the master is open, so M follows D and is 1. The slave is closed, so Q holds 0.</li>
+<li>20 ns, CLK rises: the master closes, keeping M = 1, the value D had at the edge. The slave opens and passes M on: Q becomes 1.</li>
+<li>24 ns, CLK still 1: D falls, but the master is closed, so M stays 1 and Q stays 1.</li>
+<li>25 ns, CLK falls: the slave closes, so Q holds 1. The master opens, and M follows D down to 0.</li>
+<li>30 ns, CLK rises: the master closes, keeping M = 0, and the slave opens: Q becomes 0.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk the two latches across the edge">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">15 ns</button>
+<button type="button" data-kit-at="1">20 ns</button>
+<button type="button" data-kit-at="2">24 ns</button>
+<button type="button" data-kit-at="3">25 ns</button>
+<button type="button" data-kit-at="4">30 ns</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Press Next to follow the two latches across the edge at 20 ns.</p>
+</div>
+</div>
+<p>So Q changes only when the slave opens, at a rising edge, and it takes the value D had at that edge. Between edges a change on D gets no further than M, and only while CLK is 0. These steps come from a third circuit in the same recorded run: two latches with no delay, wired this way. Its Q matched Q(FF) at every check, except that it changed at the edge itself instead of 1 ns later.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Reading a flip-flop waveform</h2>
+<p>To trace Q of a rising-edge D flip-flop from a waveform:</p>
+<ol>
+<li>Find every rising edge of CLK.</li>
+<li>At each one, read D. That is the value the flip-flop copies.</li>
+<li>Q takes that value a short delay after the edge (next stop) and holds it until the next rising edge. If it already held that value, it does not move.</li>
+</ol>
+<p>Changes on D between edges never reach Q directly. They matter only if D still has the new value when the next rising edge comes. In the run, D rises at 13 ns, but Q(FF) waits for the edge at 20 ns.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Clock-to-q: just after the edge</h2>
+<p>A real flip-flop's output does not change at the very instant of the edge. In a master-slave flip-flop, the slave latch has just opened and needs a short time to pass the new value through to Q. (The two-latch circuit in the run changed at the edge only because its latches were given no delay.) The <dfn id="term-clock-to-q-delay">clock-to-q delay</dfn> is the time from the rising edge to the change on Q. In the run it is 1 ns, so the edge at 20 ns gives a change on Q at 21 ns:</p>
+<p>time Q changes = time of the edge + clock-to-q delay</p>
+<p>For a short time after the edge Q still shows its old value. That gap, and the delay's longest and shortest values in a real flip-flop, are what later lessons in this course build on.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: what data sheets call it</summary>
+<p>Texts and data sheets write the clock-to-q delay as tCQ or tCO. It is given as a longest value, by which Q is sure to be valid and steady after the edge, and a shortest value, before which Q is sure to keep its old value. A change of Q from 0 to 1 and a change from 1 to 0 can take different times. Both values also depend on the chip's temperature and supply voltage.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Latch and flip-flop side by side</h2>
+<p>In the run, the latch is open while CLK is 1. Q(latch) rises with D at 13 ns, holds 1 while CLK is 0 from 15 to 20 ns, and falls with D at 24 ns, when the latch is open again. Q(FF) waits for edges: it rises at 21 ns and falls at 31 ns.</p>
+<p>A latch enabled by CLK and a rising-edge flip-flop behave the same, apart from the clock-to-q delay, as long as D changes only while CLK is 0: the latch then opens at the rising edge and takes D, just as the flip-flop copies it. They differ when D changes while CLK is 1. The open latch passes that change at once; the flip-flop waits for the next edge. So a flip-flop gives a circuit one instant at which its stored bit can change, where a latch gives a stretch of time.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: preset and clear</summary>
+<p>Some flip-flops also have two extra inputs, preset and clear, that act without waiting for an edge, whatever the clock input is doing: preset forces Q to 1 and clear forces Q to 0. For that reason they are called asynchronous inputs. They are used when many flip-flops must be set or reset together by one line. In many flip-flops, activating both at once gives the invalid state of the S-R latch, with Q and its opposite output equal, so it is not allowed.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: tracing both outputs through the run</h2>
+<p>The run in the picture: CLK is 1 for the first 5 ns of every 10 ns, rising at 10, 20 and 30 ns (it starts at 1 at 0 ns). D is 0 until 13 ns, 1 from 13 to 24 ns, and 0 after that. The clock-to-q delay is 1 ns (a teaching model, not taken from a real chip). Both outputs start at 0.</p>
+<p>The flip-flop copies D at each rising edge:</p>
+<ul>
+<li>10 ns: D = 0, so Q stays 0.</li>
+<li>20 ns: D = 1, so Q rises at 20 + 1 = 21 ns.</li>
+<li>30 ns: D = 0, so Q falls at 30 + 1 = 31 ns.</li>
+</ul>
+<p>The latch follows D while CLK is 1:</p>
+<ul>
+<li>10 to 15 ns, open: Q rises at 13 ns, with D.</li>
+<li>15 to 20 ns, closed: Q holds 1.</li>
+<li>20 to 25 ns, open: Q falls at 24 ns, with D.</li>
+</ul>
+<p>So Q(latch) is 1 from 13 to 24 ns and Q(FF) is 1 from 21 to 31 ns. Every change of Q(FF) comes 1 ns after a rising edge, never at a time D itself changed.</p>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Here is a second recorded run of the same two circuits. D pulses high from 12 to 14 ns, while CLK is 1, and again from 16 to 18 ns, while CLK is 0. D is 0 at every rising edge. Predict which pulses reach Q(latch) and which reach Q(FF), then move the cursor with Next or the arrow keys.</p>
+<figure class="kfig" data-kit="wave" data-kit-say="At {t}: {v}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="The second run's waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="pw" viewBox="0 0 700 220" role="img" aria-label="Waveform of the second recorded run, 0 to 24 ns. CLK is 1 from 0 to 5 ns and rises at 10 and 20 ns. D pulses high from 12 to 14 ns, while CLK is 1, and from 16 to 18 ns, while CLK is 0. Q(latch) copies the first pulse only. Q(FF) stays 0."><g class="kd-cycle" id="pw-c0" data-cycle="0" data-t0="0" data-t1="5" data-x0="96" data-x1="160" data-time="0 ns" data-values="CLK=1;D=0;Q(latch)=0;Q(FF)=0"><rect class="kd-slot" x="96" y="8" width="64" height="176"/></g><g class="kd-cycle" id="pw-c1" data-cycle="1" data-t0="5" data-t1="10" data-x0="160" data-x1="224" data-time="5 ns" data-values="CLK=0;D=0;Q(latch)=0;Q(FF)=0"><rect class="kd-slot" x="160" y="8" width="64" height="176"/></g><g class="kd-cycle" id="pw-c2" data-cycle="2" data-t0="10" data-t1="12" data-x0="224" data-x1="288" data-time="10 ns" data-values="CLK=1;D=0;Q(latch)=0;Q(FF)=0"><rect class="kd-slot" x="224" y="8" width="64" height="176"/></g><g class="kd-cycle" id="pw-c3" data-cycle="3" data-t0="12" data-t1="14" data-x0="288" data-x1="352" data-time="12 ns" data-values="CLK=1;D=1;Q(latch)=1;Q(FF)=0"><rect class="kd-slot" x="288" y="8" width="64" height="176"/></g><g class="kd-cycle" id="pw-c4" data-cycle="4" data-t0="14" data-t1="15" data-x0="352" data-x1="416" data-time="14 ns" data-values="CLK=1;D=0;Q(latch)=0;Q(FF)=0"><rect class="kd-slot" x="352" y="8" width="64" height="176"/></g><g class="kd-cycle" id="pw-c5" data-cycle="5" data-t0="15" data-t1="16" data-x0="416" data-x1="480" data-time="15 ns" data-values="CLK=0;D=0;Q(latch)=0;Q(FF)=0"><rect class="kd-slot" x="416" y="8" width="64" height="176"/></g><g class="kd-cycle" id="pw-c6" data-cycle="6" data-t0="16" data-t1="18" data-x0="480" data-x1="544" data-time="16 ns" data-values="CLK=0;D=1;Q(latch)=0;Q(FF)=0"><rect class="kd-slot" x="480" y="8" width="64" height="176"/></g><g class="kd-cycle" id="pw-c7" data-cycle="7" data-t0="18" data-t1="20" data-x0="544" data-x1="608" data-time="18 ns" data-values="CLK=0;D=0;Q(latch)=0;Q(FF)=0"><rect class="kd-slot" x="544" y="8" width="64" height="176"/></g><g class="kd-cycle" id="pw-c8" data-cycle="8" data-t0="20" data-t1="24" data-x0="608" data-x1="672" data-time="20 ns" data-values="CLK=1;D=0;Q(latch)=0;Q(FF)=0"><rect class="kd-slot" x="608" y="8" width="64" height="176"/></g><g class="kd-sig kd-sig-bit" data-signal="CLK"><text class="kd-name" x="84" y="35" text-anchor="end">CLK</text><path class="kd-line" d="M96 16H160"/><path class="kd-line" d="M160 44H224"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M224 16H416"/><path class="kd-line kd-edge" d="M224 16V44"/><path class="kd-line" d="M416 44H608"/><path class="kd-line kd-edge" d="M416 16V44"/><path class="kd-line" d="M608 16H672"/><path class="kd-line kd-edge" d="M608 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="D"><text class="kd-name" x="84" y="79" text-anchor="end">D</text><path class="kd-line" d="M96 88H288"/><path class="kd-line" d="M288 60H352"/><path class="kd-line kd-edge" d="M288 60V88"/><path class="kd-line" d="M352 88H480"/><path class="kd-line kd-edge" d="M352 60V88"/><path class="kd-line" d="M480 60H544"/><path class="kd-line kd-edge" d="M480 60V88"/><path class="kd-line" d="M544 88H672"/><path class="kd-line kd-edge" d="M544 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="Q(latch)"><text class="kd-name" x="84" y="123" text-anchor="end">Q(latch)</text><path class="kd-line" d="M96 132H288"/><path class="kd-line" d="M288 104H352"/><path class="kd-line kd-edge" d="M288 104V132"/><path class="kd-line" d="M352 132H672"/><path class="kd-line kd-edge" d="M352 104V132"/></g><g class="kd-sig kd-sig-bit" data-signal="Q(FF)"><text class="kd-name" x="84" y="167" text-anchor="end">Q(FF)</text><path class="kd-line" d="M96 176H672"/></g><path class="kd-tick" d="M96 184v6M160 184v6M224 184v6M288 184v6M352 184v6M416 184v6M480 184v6M544 184v6M608 184v6M672 184v6"/><text class="kd-time" x="96" y="208" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="208" text-anchor="middle">5 ns</text><text class="kd-time" x="224" y="208" text-anchor="middle">10 ns</text><text class="kd-time" x="288" y="208" text-anchor="middle">12 ns</text><text class="kd-time" x="352" y="208" text-anchor="middle">14 ns</text><text class="kd-time" x="416" y="208" text-anchor="middle">15 ns</text><text class="kd-time" x="480" y="208" text-anchor="middle">16 ns</text><text class="kd-time" x="544" y="208" text-anchor="middle">18 ns</text><text class="kd-time" x="608" y="208" text-anchor="middle">20 ns</text><text class="kd-time" x="672" y="208" text-anchor="middle">24 ns</text><path class="kd-cursor" id="pw-cursor" d="M0 8V184"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the second run">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Press Next to put the cursor on the first change of the second run.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The second run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="pw-table"><caption>The second run, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">CLK</th><th scope="col">D</th><th scope="col">Q(latch)</th><th scope="col">Q(FF)</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>5 ns</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>10 ns</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>12 ns</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>14 ns</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>15 ns</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="6"><th scope="row">6</th><td>16 ns</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="7"><th scope="row">7</th><td>18 ns</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="8"><th scope="row">8</th><td>20 ns</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table>
+</div>
+</figure>
+<div class="quiz kone">
+<details><summary>Show what happens</summary><p>Q(latch) copies the first pulse, high from 12 to 14 ns, because the latch was open. The second pulse came while it was closed and does not get through. Q(FF) never moves: D was 0 at the edges at 10 and 20 ns, and the flip-flop looks at D only then.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>CLK has rising edges at 0, 10 and 20 ns, and D is 1 only from 4 to 8 ns. Q starts at 0. What does the flip-flop's Q do?</legend>
+<label><input type="radio" name="q1" value="a"> It stays 0</label>
+<label><input type="radio" name="q1" value="b"> It rises at 4 ns and falls at 8 ns</label>
+<label><input type="radio" name="q1" value="c"> It rises at 10 ns, because D was 1 before that edge</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. D is 0 at every rising edge, at 0, 10 and 20 ns, so every copy is 0. The pulse from 4 to 8 ns falls between edges and never reaches Q.</li>
+<li data-kit-for="b">Not quite: that is what an open latch would do. A flip-flop looks at D only at rising edges, and D is 0 at all three.</li>
+<li data-kit-for="c">Not quite: the flip-flop copies the value D has at the edge itself. At 10 ns D is back to 0.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>In a rising-edge master-slave flip-flop, which latch is open while CLK is 0?</legend>
+<label><input type="radio" name="q2" value="a"> The slave</label>
+<label><input type="radio" name="q2" value="b"> The master</label>
+<label><input type="radio" name="q2" value="c"> Both, until the next rising edge</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the slave's enable is CLK, so it is open while CLK is 1 and closed while CLK is 0.</li>
+<li data-kit-for="b" data-kit-right>Yes. The master's enable is NOT CLK, so it is open while CLK is 0 and M follows D. The slave is closed, so Q holds.</li>
+<li data-kit-for="c">Not quite: ideally the two latches are never open together.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A rising edge arrives at 40 ns and finds D different from Q. The clock-to-q delay is 0.5 ns. When does Q change?</legend>
+<label><input type="radio" name="q3" value="a"> At 40 ns, exactly at the edge</label>
+<label><input type="radio" name="q3" value="b"> At 39.5 ns, just before the edge</label>
+<label><input type="radio" name="q3" value="c"> At 40.5 ns</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: in a real flip-flop Q does not change at the very instant of the edge. It changes one clock-to-q delay later.</li>
+<li data-kit-for="b">Not quite: Q cannot show a value before the edge that copies it. The edge comes first, then Q.</li>
+<li data-kit-for="c" data-kit-right>Yes. Time of the edge plus the clock-to-q delay: 40 + 0.5 = 40.5 ns.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>D has a short pulse between two rising edges of CLK, while CLK is 1. Which passes it to its output: a D latch enabled by CLK, or a rising-edge D flip-flop?</legend>
+<label><input type="radio" name="q4" value="a"> The latch</label>
+<label><input type="radio" name="q4" value="b"> The flip-flop</label>
+<label><input type="radio" name="q4" value="c"> Both</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. While CLK is 1 the latch is open and transparent, so Q(latch) copies the pulse. The flip-flop looks at D only at rising edges, so the pulse never reaches its Q.</li>
+<li data-kit-for="b">Not quite: the flip-flop ignores D between edges. In the second run, Q(FF) never moved.</li>
+<li data-kit-for="c">Not quite: only the latch passes it. In the second run, the pulse from 12 to 14 ns came out on Q(latch) and not on Q(FF).</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From "Why circuits need memory": what makes a circuit sequential logic rather than combinational logic?</legend>
+<label><input type="radio" name="q5" value="a"> It has more gates</label>
+<label><input type="radio" name="q5" value="b"> Its outputs depend on its state, what it keeps from past inputs, as well as on its present inputs</label>
+<label><input type="radio" name="q5" value="c"> Its output changes in steps instead of smoothly</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: a large adder has many gates and is still combinational. What matters is whether the output depends on the past.</li>
+<li data-kit-for="b" data-kit-right>Yes. A combinational circuit's outputs depend only on its present inputs. A sequential circuit also keeps a state, held by feedback, like the latches inside a flip-flop.</li>
+<li data-kit-for="c">Not quite: every digital output, combinational or not, switches between 0 and 1. The difference is memory of past inputs.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A D flip-flop copies D only at a rising edge of its clock input, and Q keeps that copy until the next rising edge, whatever D does in between.</li>
+<li>A master-slave flip-flop is two latches with opposite enables: the master is open while CLK is 0, the slave while CLK is 1, so D never runs straight through to Q.</li>
+<li>Q changes one clock-to-q delay after the edge, not at the edge: an edge at 20 ns and a 1 ns delay give a change at 21 ns.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-rising-edge">rising edge</a></li>
+<li><a href="#term-flip-flop">flip-flop</a></li>
+<li><a href="#term-edge-triggered">edge-triggered</a></li>
+<li><a href="#term-d-flip-flop">D flip-flop</a></li>
+<li><a href="#term-master-slave-flip-flop">master-slave flip-flop</a></li>
+<li><a href="#term-clock-to-q-delay">clock-to-q delay</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(5)</span></summary>
+<ol>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_10.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 10: Multivibrators</a>, Tony R. Kuphaldt, undated. Read on 7 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/">6.004 Computation Structures, 5.1 Annotated Slides: Sequential Logic</a>, MIT OpenCourseWare, Spring 2017. Read on 7 December 2026.</li>
+<li><a href="https://en.wikibooks.org/wiki/Digital_Circuits/Flip-Flops">Digital Circuits: Flip-Flops</a>, Wikibooks, last edited 5 November 2021. Read on 7 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/resources/l4_seql_blocks/">6.111 Introductory Digital Systems Laboratory, L4: Sequential Building Blocks</a>, MIT OpenCourseWare, Spring 2006. Read on 7 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Flip-flop_(electronics)">Flip-flop (electronics)</a>, Wikipedia, last edited 29 November 2026; background only. Read on 7 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 7 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 3 of 9 in Clocks, flip-flops and timing</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
