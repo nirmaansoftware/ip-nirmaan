@@ -42,6 +42,10 @@ Rules the output keeps, so lessons and the kit can rely on them:
 - ``--steps`` (``truth-table`` and ``kmap``, SVG only) numbers the parts for the kit's stepper with
   ``data-kit-at``: truth table row k and the K-map cell of row k at step k, then K-map group g at
   step 2 ** inputs + g. Without it nothing changes.
+- ``wave --window START:END:LABEL`` and ``--mark TIME:LABEL`` (repeatable, VCD time units) lay shaded
+  windows and arrows over a recorded run from stored numbers, not simulated; ``--note`` is the visible
+  caption line saying so, required with them. The windows, marks and caption are also in the text
+  alternative in words. Without them nothing changes.
 
 Standard library only. Nothing here imports the product packages.
 """
@@ -54,6 +58,7 @@ import keyword
 import math
 import re
 import sys
+import textwrap
 from pathlib import Path
 from typing import Callable, Mapping, Sequence
 
@@ -1450,15 +1455,51 @@ def _wave_model(vcd: Vcd, signal_args: Sequence[str], clock: str | None, start: 
     return sigs, labels, clk, marks, values
 
 
+MAX_OVERLAY, OVERLAY_LABEL, NOTE_CHARS, CHAR_PX = 4, 24, 120, 8  # CHAR_PX: one 13px mono character
+
+
+def overlay_words(windows: Sequence[tuple[int, int, str]], marked: Sequence[tuple[int, str]], note: str | None,
+                  timescale: str) -> str:
+    """The overlay in words, for the text alternative: the caption, then each window and mark."""
+    if not windows and not marked:
+        return ""
+    if not note:
+        raise ValueError("windows and marks need a note, the caption line that says they are not simulated")
+    parts = [note.rstrip(".") + "."]
+    if windows:
+        parts.append("Shaded windows: " + "; ".join(
+            f"{n} from {_time_text(a, timescale)} to {_time_text(b, timescale)}" for a, b, n in windows) + ".")
+    if marked:
+        parts.append("Marked times: " + "; ".join(f"{n} at {_time_text(t, timescale)}" for t, n in marked) + ".")
+    return " ".join(parts)
+
+
+def _check_overlay(marks: Sequence[int], windows: Sequence[tuple[int, int, str]],
+                   marked: Sequence[tuple[int, str]]) -> None:
+    lo, hi = marks[0], marks[-1]
+    for given, inside in [*((f"--window {a}:{b}:{n}", lo <= a < b <= hi) for a, b, n in windows),
+                          *((f"--mark {t}:{n}", lo <= t <= hi) for t, n in marked)]:
+        if not inside:
+            raise ValueError(f"{given} is outside the drawn time, {lo} to {hi} (VCD units)")
+
+
 def wave_svg(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock: str | None = None,
              start: int | None = None, stop: int | None = None, radix: str = "hex",
-             answers: Sequence[str] = (), answer_for: str | None = None) -> str:
+             answers: Sequence[str] = (), answer_for: str | None = None,
+             windows: Sequence[tuple[int, int, str]] = (), marked: Sequence[tuple[int, str]] = (),
+             note: str | None = None) -> str:
     sigs, labels, clk, marks, values = _wave_model(vcd, signal_args, clock, start, stop, radix, answers)
+    _check_overlay(marks, windows, marked)
+    words = overlay_words(windows, marked, note, vcd.timescale)
     left, slot, row, pad = 96, 64, 44, 8
     steps = len(marks) - 1
     width = left + steps * slot + 28
-    top = pad
-    height = top + row * len(sigs) + 36
+    overlay = [*windows, *marked]
+    top = pad + (18 * len(overlay) + 6 if overlay else 0)  # one row above the signals per window or mark
+    lines = textwrap.wrap(note, (width - 8) // CHAR_PX) if overlay and note else []
+    height = top + row * len(sigs) + 36 + 18 * len(lines)
+    if words:
+        label = f"{label} {words}"
 
     def x_at(t: float) -> float:
         for k in range(steps):
@@ -1475,6 +1516,9 @@ def wave_svg(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock
                      f'data-t1="{marks[k + 1]}" data-x0="{x0}" data-x1="{x1}" '
                      f'data-time="{_esc(_time_text(marks[k], vcd.timescale))}" data-values="{_esc(readout)}">'
                      f'<rect class="kd-slot" x="{x0}" y="{top}" width="{slot}" height="{bottom - top}"/></g>')
+    for a, b, _ in windows:  # over the step slots, behind the signals
+        parts.append(f'<rect class="kd-win" x="{_num(x_at(a))}" y="{top}" width="{_num(x_at(b) - x_at(a))}" '
+                     f'height="{bottom - top}"/>')
     for n, (sig, name) in enumerate(zip(sigs, labels)):
         y0 = top + row * n
         hi, lo, mid = y0 + 8, y0 + row - 8, y0 + row / 2
@@ -1514,6 +1558,26 @@ def wave_svg(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock
     parts.append(f'<path class="kd-tick" d="{ticks}"/>')
     for t in marks:
         parts.append(_text(x_at(t), bottom + 24, "kd-time", _time_text(t, vcd.timescale)))
+    arrows: list[float] = []  # marks drawn so far: their lines cross every row below their own
+    for k, item in enumerate(overlay):
+        ym, base, name = pad + 18 * k + 9, pad + 18 * k + 13, item[-1]
+        if len(item) == 3:  # a window: a bracket over its span
+            xa, xb = x_at(item[0]), x_at(item[1])
+            parts.append(f'<path class="kd-dim" d="M{_num(xa)} {ym - 4}V{ym + 4}M{_num(xa)} {ym}H{_num(xb)}'
+                         f'M{_num(xb)} {ym - 4}V{ym + 4}"/>')
+        else:  # a mark: an arrow down to the time axis
+            xa = xb = x_at(item[0])
+            parts.append(f'<path class="kd-mark" d="M{_num(xa)} {ym}V{bottom}M{_num(xa - 4)} {bottom - 6}'
+                         f'L{_num(xa)} {bottom}L{_num(xa + 4)} {bottom - 6}"/>')
+        end = xb + 6 + CHAR_PX * len(name)
+        if end <= width - 4 and not any(xb + 2 <= x <= end + 2 for x in arrows):
+            parts.append(_text(xb + 6, base, "kd-ann", name, anchor="start"))
+        else:
+            parts.append(_text(xa - 6, base, "kd-ann", name, anchor="end"))
+        if len(item) == 2:
+            arrows.append(xa)
+    for i, line in enumerate(lines):
+        parts.append(_text(4, bottom + 24 + 18 * (i + 1), "kd-note", line, anchor="start"))
     # Drawn at x = 0: the wave kit moves it to a point's data-x0 (hidden until then).
     parts.append(f'<path class="kd-cursor" id="{ident}-cursor" d="M0 {top}V{bottom}"/>')
     parts.append("</svg>")
@@ -1522,8 +1586,14 @@ def wave_svg(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock
 
 def wave_html(vcd: Vcd, signal_args: Sequence[str], ident: str, label: str, clock: str | None = None,
               start: int | None = None, stop: int | None = None, radix: str = "hex",
-              answers: Sequence[str] = (), answer_for: str | None = None) -> str:
+              answers: Sequence[str] = (), answer_for: str | None = None,
+              windows: Sequence[tuple[int, int, str]] = (), marked: Sequence[tuple[int, str]] = (),
+              note: str | None = None) -> str:
     _sigs, labels, _clk, marks, values = _wave_model(vcd, signal_args, clock, start, stop, radix, answers)
+    _check_overlay(marks, windows, marked)
+    words = overlay_words(windows, marked, note, vcd.timescale)
+    if words:
+        label = f"{label} {words}"
     marks_at = [answer_attr(answer_for) if n in answers else "" for n in labels]
     head = '<th scope="col">Step</th><th scope="col">Time</th>' + "".join(
         f'<th scope="col"{m}>{_esc(n)}</th>' for n, m in zip(labels, marks_at))
@@ -1830,6 +1900,12 @@ def parser() -> argparse.ArgumentParser:
     wave.add_argument("--answer", action="append", default=[], metavar="NAME",
                       help="mark this drawn signal (its label) as the predict answer: its row and table column")
     answer_for(wave)
+    wave.add_argument("--window", action="append", default=[], type=window_arg, metavar="START:END:LABEL",
+                      help="shade START to END (VCD units) with this label: an overlay from stored numbers")
+    wave.add_argument("--mark", action="append", default=[], type=mark_arg, metavar="TIME:LABEL",
+                      help="an arrow at TIME (VCD units) with this label")
+    wave.add_argument("--note", help="the caption line drawn under the overlay (required with it), e.g. "
+                      "that it is drawn from stored numbers, not simulated")
     common(wave)
     fsm = sub.add_parser("fsm", help="a state machine diagram and its run over an input sequence")
     fsm.add_argument("--spec", required=True, help="TOML file: kind, inputs, outputs, states, transitions, "
@@ -1839,6 +1915,31 @@ def parser() -> argparse.ArgumentParser:
     folder.add_argument("folder")
     folder.add_argument("--check", action="store_true", help="write nothing; exit 1 if a picture differs")
     return top
+
+
+def _overlay_label(label: str) -> str:
+    if not 1 <= len(label) <= OVERLAY_LABEL or label != label.strip() or not label.isprintable():
+        raise argparse.ArgumentTypeError(f"a label of 1 to {OVERLAY_LABEL} characters, no outer spaces: {label!r}")
+    return label
+
+
+def window_arg(text: str) -> tuple[int, int, str]:
+    """``--window START:END:LABEL``: whole VCD time units, START before END."""
+    match = re.fullmatch(r"(\d+):(\d+):(.*)", text, re.S)
+    if not match:
+        raise argparse.ArgumentTypeError(f"give START:END:LABEL, whole VCD time units: {text!r}")
+    start, end = int(match.group(1)), int(match.group(2))
+    if start >= end:
+        raise argparse.ArgumentTypeError(f"START must be before END: {text!r}")
+    return start, end, _overlay_label(match.group(3))
+
+
+def mark_arg(text: str) -> tuple[int, str]:
+    """``--mark TIME:LABEL``: a whole VCD time unit."""
+    match = re.fullmatch(r"(\d+):(.*)", text, re.S)
+    if not match:
+        raise argparse.ArgumentTypeError(f"give TIME:LABEL, a whole VCD time unit: {text!r}")
+    return int(match.group(1)), _overlay_label(match.group(2))
 
 
 def parse(argv: Sequence[str] | None = None) -> argparse.Namespace:
@@ -1854,6 +1955,17 @@ def parse(argv: Sequence[str] | None = None) -> argparse.Namespace:
         if bad:
             top.error(f"--answer {', '.join(bad)}: not a group; give 0 to {len(args.group) - 1}"
                       if args.group else f"--answer {', '.join(bad)}: there are no groups")
+    if args.command == "wave":
+        overlay = args.window or args.mark
+        if overlay and not args.note:
+            top.error("--window and --mark need --note, the visible caption line saying they are not simulated")
+        if args.note is not None and not overlay:
+            top.error("--note needs --window or --mark")
+        if args.note is not None and not 1 <= len(args.note.strip()) <= NOTE_CHARS:
+            top.error(f"--note is 1 to {NOTE_CHARS} characters")
+        for given, what in ((args.window, "windows"), (args.mark, "marks")):
+            if len(given) > MAX_OVERLAY:
+                top.error(f"at most {MAX_OVERLAY} {what}")
     if args.command == "wave" and args.answer:
         names = [s.strip() for s in args.signals.split(",") if s.strip()]
         try:
@@ -1913,7 +2025,7 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
     names = [s.strip() for s in args.signals.split(",") if s.strip()]
     draw = wave_svg if args.format == "svg" else wave_html
     return draw(vcd, names, args.id, args.label, args.clock, args.start, args.stop, args.radix,
-                args.answer, args.answer_for)
+                args.answer, args.answer_for, args.window, args.mark, args.note)
 
 
 def pictures(folder: Path) -> list[tuple[Path, list[str]]]:
