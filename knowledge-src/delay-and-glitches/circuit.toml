@@ -1,0 +1,42 @@
+# The circuit of the run (glitch_pair.v), drawn by scripts/knowledge_draw.py circuit: two outputs on
+# shared gates, F = AB + A'C and G = AB + A'C + BC (with the consensus term BC).
+# NA is A' (NOT A) and NAC is A'C. Every row is evaluated; F and G must both match the column below.
+inputs = ["A", "B", "C"]
+outputs = ["F", "G"]
+expect = { F = "01010011", G = "01010011" }
+
+[[gate]]
+id = "NA"
+type = "not"
+in = ["A"]
+col = 0
+
+[[gate]]
+id = "AB"
+type = "and"
+in = ["A", "B"]
+col = 1
+
+[[gate]]
+id = "NAC"
+type = "and"
+in = ["NA", "C"]
+col = 1
+
+[[gate]]
+id = "BC"
+type = "and"
+in = ["B", "C"]
+col = 1
+
+[[gate]]
+id = "F"
+type = "or"
+in = ["AB", "NAC"]
+col = 2
+
+[[gate]]
+id = "G"
+type = "or"
+in = ["AB", "NAC", "BC"]
+col = 2

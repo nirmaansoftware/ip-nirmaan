@@ -1,0 +1,52 @@
+# What scripts/knowledge_record.py runs for this folder, and what scripts/knowledge_draw.py draws
+# from the kept output. Paths are relative to this folder. See knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/delay-and-glitches
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/delay-and-glitches --check
+
+inputs = ["glitch_pair.v", "glitch_tb.v"]
+outputs = ["glitch.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "glitch_pair.v"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "glitch_tb.v", "glitch_pair.v"],
+  ["iverilog", "-g2012", "-Wall", "-o", "glitch.vvp", "glitch_pair.v", "glitch_tb.v"],
+  ["vvp", "-n", "glitch.vvp"],
+]
+
+# The central picture: F = AB + A'C with B = C = 1, from 8 ns, while A falls at 10 ns and rises at 20 ns.
+# F is the predict answer, marked by the drawer.
+[[picture]]
+out = "glitch-wave.svg"
+argv = ["wave", "--vcd", "glitch.vcd", "--signals", "glitch_tb.a=A,glitch_tb.an=A',glitch_tb.p=AB,glitch_tb.q=A'C,glitch_tb.f=F",
+        "--from", "8", "--to", "30", "--id", "dg-wave", "--answer", "F",
+        "--label", "Recorded run of F = AB + A'C, B and C at 1, 1 ns per gate: A falls at 10 ns and rises at 20 ns. A' and AB change 1 ns after A, A'C 2 ns after. F's values are in the table below."]
+
+[[picture]]
+out = "glitch-wave.html"
+argv = ["wave", "--vcd", "glitch.vcd", "--signals", "glitch_tb.a=A,glitch_tb.an=A',glitch_tb.p=AB,glitch_tb.q=A'C,glitch_tb.f=F",
+        "--from", "8", "--to", "30", "--id", "dg-wave", "--answer", "F", "--format", "html",
+        "--label", "The recorded run, one change at a time"]
+
+# Try it: the same inputs into G = AB + A'C + BC, the circuit with the consensus term, while A falls.
+[[picture]]
+out = "consensus-wave.svg"
+argv = ["wave", "--vcd", "glitch.vcd", "--signals", "glitch_tb.a=A,glitch_tb.p=AB,glitch_tb.q=A'C,glitch_tb.r=BC,glitch_tb.g=G",
+        "--from", "8", "--to", "19", "--id", "dg-wave2",
+        "--label", "The same run into G = AB + A'C + BC, 8 to 19 ns: A falls at 10 ns, AB falls at 11 ns, A'C rises at 12 ns, and BC and G stay 1."]
+
+[[picture]]
+out = "consensus-wave.html"
+argv = ["wave", "--vcd", "glitch.vcd", "--signals", "glitch_tb.a=A,glitch_tb.p=AB,glitch_tb.q=A'C,glitch_tb.r=BC,glitch_tb.g=G",
+        "--from", "8", "--to", "19", "--id", "dg-wave2", "--format", "html",
+        "--label", "The run with BC, one change at a time"]
+
+# Both circuits of the run in one drawing: F = AB + A'C and G = AB + A'C + BC, and their eight rows
+# (settled values only). The same gates as glitch_pair.v.
+[[picture]]
+out = "circuit.svg"
+argv = ["circuit", "--netlist", "circuit.toml", "--id", "dg-c",
+        "--label", "Two circuits sharing gates: an inverter makes NA (A') from A; AND gates make AB, NAC (A'C) and BC. One OR gate joins AB and NAC into F = AB + A'C; a second joins AB, NAC and BC into G = AB + A'C + BC."]
+
+[[picture]]
+out = "circuit.html"
+argv = ["circuit", "--netlist", "circuit.toml", "--id", "dg-c", "--format", "html",
+        "--label", "F and G: every row, settled"]
