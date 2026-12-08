@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combinational logic and the accidental latch · IP Nirmaan Knowledge</title>
+<meta name="description" content="Forget one branch, and the tool builds memory you never asked for.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/accidental-latch/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/accidental-latch/">
+<meta property="og:title" content="Combinational logic and the accidental latch">
+<meta property="og:description" content="Forget one branch, and the tool builds memory you never asked for.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kscroll{overflow-x:auto}.kscroll svg{display:block;width:100%;height:auto}.kwave svg{min-width:32rem;max-width:44rem}.kcap{margin:var(--s2) 0 .25rem;font-size:var(--fs-small);font-weight:700}.kfig{margin:var(--s2) 0 0}.kcode{margin:0;width:max-content;min-width:100%;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}main code{font-family:var(--mono)}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Combinational logic and the accidental latch","item":"https://ip.nirmaan.online/knowledge/accidental-latch/"}]},{"@type":"LearningResource","name":"Combinational logic and the accidental latch","description":"Forget one branch, and the tool builds memory you never asked for.","url":"https://ip.nirmaan.online/knowledge/accidental-latch/","educationalLevel":"For students","timeRequired":"PT11M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Writing hardware in Verilog and SystemVerilog</li><li aria-current="page">Combinational logic and the accidental latch</li></ol></nav>
+<p class="eyebrow">Lesson 3 of 10 in Writing hardware in Verilog and SystemVerilog · About 11 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Writing hardware in Verilog and SystemVerilog, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Combinational logic and the accidental latch</h1>
+<p class="lead" id="in-one-line">If code for a circuit forgets to say what an output should be in one case, the circuit has to remember the old value, and that memory is a latch nobody asked for.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>trace an <code>always_comb</code> block with a <code>case</code> to its output for each input;</li>
+<li>predict whether a block meant to be combinational makes a latch: an output not assigned on every path keeps its old value;</li>
+<li>explain two fixes: a default assignment first, or an assignment on every path.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Modules, ports and hierarchy, <a href="/knowledge/multiplexers-and-decoders/">Multiplexers, decoders and encoders</a> and <a href="/knowledge/latches/">Latches</a>.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">A small logic unit with no item for op = 11</a></li><li><a href="#stop-1">assign and always_comb</a></li><li><a href="#stop-2">if and case inside always_comb</a></li><li><a href="#stop-3">Every path must assign every output</a></li><li><a href="#stop-4">What a missing path describes: a latch</a></li><li><a href="#stop-5">Fix one: a default assignment first</a></li><li><a href="#stop-6">Fix two: an else and a default everywhere</a></li><li><a href="#example">Worked example: the recorded run, change by change</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>While a D latch's enable is 0, its D input changes. What does Q do?</summary><p>It holds. Q keeps the value D had when the enable fell to 0, whatever D does now. Only while the enable is 1 does Q follow D.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="picture">
+<div class="wrap">
+<h2>A small logic unit with no item for op = 11</h2>
+<p>The unit below works on two bits, a and b. Its 2-bit input op is an <a href="/knowledge/comparators-and-alu/">operation code</a>, as in an ALU: 00 gives a AND b, 01 a OR b, 10 a XOR b. Its code has no line for op = 11. It is wrong on purpose: Verilator's lint check, a program that reads code for likely mistakes without running it (lesson 10, Lint and coding style), warns about it, and stop 4 says why.</p>
+<p class="kcap">Wrong on purpose: lint reports LATCH and CASEINCOMPLETE. File unit_latch.sv.</p>
+<div class="kscroll" tabindex="0" role="group" aria-label="unit_latch.sv; scrolls sideways on a narrow screen">
+<pre class="kcode"><code>// Wrong on purpose: lint reports LATCH and CASEINCOMPLETE.
+`timescale 1ns/1ns
+module unit_latch (
+    input  logic [1:0] op,
+    input  logic       a,
+    input  logic       b,
+    output logic       y
+);
+    always_comb begin
+        case (op)
+            2'b00: y = a &amp; b;
+            2'b01: y = a | b;
+            2'b10: y = a ^ b;
+        endcase
+    end
+endmodule</code></pre>
+</div>
+<p>A recorded run drives this unit and a fixed copy of it, unit_fixed (stop 5), with the same inputs. y_latch is unit_latch's output y, and y_fixed is unit_fixed's.</p>
+<figure class="kfig" id="uw-player" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
+<div class="kscroll kwave" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="uw" viewBox="0 0 508 264" role="img" aria-label="Waveform of the recorded run, 0 to 60 ns. op is 00, 01, 10, 11, 11 and 00 from 0, 10, 20, 30, 40 and 50 ns; a and b change with it. The outputs y_latch and y_fixed are in the table below."><g class="kd-cycle" id="uw-c0" data-cycle="0" data-t0="0" data-t1="10" data-x0="96" data-x1="160" data-time="0 ns" data-values="op=00;a=1;b=1;y_latch=1;y_fixed=1"><rect class="kd-slot" x="96" y="8" width="64" height="220"/></g><g class="kd-cycle" id="uw-c1" data-cycle="1" data-t0="10" data-t1="20" data-x0="160" data-x1="224" data-time="10 ns" data-values="op=01;a=0;b=0;y_latch=0;y_fixed=0"><rect class="kd-slot" x="160" y="8" width="64" height="220"/></g><g class="kd-cycle" id="uw-c2" data-cycle="2" data-t0="20" data-t1="30" data-x0="224" data-x1="288" data-time="20 ns" data-values="op=10;a=1;b=0;y_latch=1;y_fixed=1"><rect class="kd-slot" x="224" y="8" width="64" height="220"/></g><g class="kd-cycle" id="uw-c3" data-cycle="3" data-t0="30" data-t1="40" data-x0="288" data-x1="352" data-time="30 ns" data-values="op=11;a=1;b=0;y_latch=1;y_fixed=0"><rect class="kd-slot" x="288" y="8" width="64" height="220"/></g><g class="kd-cycle" id="uw-c4" data-cycle="4" data-t0="40" data-t1="50" data-x0="352" data-x1="416" data-time="40 ns" data-values="op=11;a=0;b=0;y_latch=1;y_fixed=0"><rect class="kd-slot" x="352" y="8" width="64" height="220"/></g><g class="kd-cycle" id="uw-c5" data-cycle="5" data-t0="50" data-t1="60" data-x0="416" data-x1="480" data-time="50 ns" data-values="op=00;a=0;b=1;y_latch=0;y_fixed=0"><rect class="kd-slot" x="416" y="8" width="64" height="220"/></g><g class="kd-sig kd-sig-bus" data-signal="op"><text class="kd-name" x="84" y="35" text-anchor="end">op</text><polygon class="kd-bus" points="96,30 100,16 156,16 160,30 156,44 100,44"/><text class="kd-val" x="128" y="35" text-anchor="middle">00</text><polygon class="kd-bus" points="160,30 164,16 220,16 224,30 220,44 164,44"/><text class="kd-val" x="192" y="35" text-anchor="middle">01</text><polygon class="kd-bus" points="224,30 228,16 284,16 288,30 284,44 228,44"/><text class="kd-val" x="256" y="35" text-anchor="middle">10</text><polygon class="kd-bus" points="288,30 292,16 412,16 416,30 412,44 292,44"/><text class="kd-val" x="352" y="35" text-anchor="middle">11</text><polygon class="kd-bus" points="416,30 420,16 476,16 480,30 476,44 420,44"/><text class="kd-val" x="448" y="35" text-anchor="middle">00</text></g><g class="kd-sig kd-sig-bit" data-signal="a"><text class="kd-name" x="84" y="79" text-anchor="end">a</text><path class="kd-line" d="M96 60H160"/><path class="kd-line" d="M160 88H224"/><path class="kd-line kd-edge" d="M160 60V88"/><path class="kd-line" d="M224 60H352"/><path class="kd-line kd-edge" d="M224 60V88"/><path class="kd-line" d="M352 88H480"/><path class="kd-line kd-edge" d="M352 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="b"><text class="kd-name" x="84" y="123" text-anchor="end">b</text><path class="kd-line" d="M96 104H160"/><path class="kd-line" d="M160 132H416"/><path class="kd-line kd-edge" d="M160 104V132"/><path class="kd-line" d="M416 104H480"/><path class="kd-line kd-edge" d="M416 104V132"/></g><g class="kd-sig kd-sig-bit" data-signal="y_latch" data-kit-answer=""><text class="kd-name" x="84" y="167" text-anchor="end">y_latch</text><path class="kd-line" d="M96 148H160"/><path class="kd-line" d="M160 176H224"/><path class="kd-line kd-edge" d="M160 148V176"/><path class="kd-line" d="M224 148H416"/><path class="kd-line kd-edge" d="M224 148V176"/><path class="kd-line" d="M416 176H480"/><path class="kd-line kd-edge" d="M416 148V176"/></g><g class="kd-sig kd-sig-bit" data-signal="y_fixed" data-kit-answer=""><text class="kd-name" x="84" y="211" text-anchor="end">y_fixed</text><path class="kd-line" d="M96 192H160"/><path class="kd-line" d="M160 220H224"/><path class="kd-line kd-edge" d="M160 192V220"/><path class="kd-line" d="M224 192H288"/><path class="kd-line kd-edge" d="M224 192V220"/><path class="kd-line" d="M288 220H480"/><path class="kd-line kd-edge" d="M288 192V220"/></g><path class="kd-tick" d="M96 228v6M160 228v6M224 228v6M288 228v6M352 228v6M416 228v6M480 228v6"/><text class="kd-time" x="96" y="252" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="252" text-anchor="middle">10 ns</text><text class="kd-time" x="224" y="252" text-anchor="middle">20 ns</text><text class="kd-time" x="288" y="252" text-anchor="middle">30 ns</text><text class="kd-time" x="352" y="252" text-anchor="middle">40 ns</text><text class="kd-time" x="416" y="252" text-anchor="middle">50 ns</text><text class="kd-time" x="480" y="252" text-anchor="middle">60 ns</text><path class="kd-cursor" id="uw-cursor" d="M0 8V228"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the run">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">At 30 ns op becomes 11, which has no line in the code, and at 40 ns a falls to 0 (b is already 0). Predict y_latch at 45 ns, then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="uw-table"><caption>The run, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">op</th><th scope="col">a</th><th scope="col">b</th><th scope="col" data-kit-answer="">y_latch</th><th scope="col" data-kit-answer="">y_fixed</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>00</td><td>1</td><td>1</td><td data-kit-answer="">1</td><td data-kit-answer="">1</td></tr><tr data-cycle="1"><th scope="row">1</th><td>10 ns</td><td>01</td><td>0</td><td>0</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>20 ns</td><td>10</td><td>1</td><td>0</td><td data-kit-answer="">1</td><td data-kit-answer="">1</td></tr><tr data-cycle="3"><th scope="row">3</th><td>30 ns</td><td>11</td><td>1</td><td>0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>40 ns</td><td>11</td><td>0</td><td>0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>50 ns</td><td>00</td><td>0</td><td>1</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td></tr></tbody></table>
+</div>
+</figure>
+<ul class="kfig" data-kit-answer="uw-player">
+<li>30 ns: nothing in the code matches op = 11, so nothing gives y_latch a new value. It keeps the 1 the XOR gave at 20 ns. y_fixed is 0, from its first line (stop 5).</li>
+<li>40 ns: a falls, and y_latch is still 1. AND, OR and XOR of 0 and 0 are all 0, so this 1 is a stored value: the unit remembers.</li>
+<li>50 ns: op is 00 again, and both compute a AND b = 0 AND 1 = 0.</li>
+</ul>
+<p class="cap">Drawn from a recorded run of the two units in a Verilog simulator (Icarus Verilog). Each column is one change, not to scale: the time under it says when. Simplified model: zero delay; the latch is shown by what it holds, not by its timing.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>assign and always_comb</h2>
+<p>A continuous assignment, an <code>assign</code> line (RTL is hardware, not a program), is one piece of logic whose output follows its inputs all the time. When a result is easier to describe as a choice between several, RTL uses a <dfn id="term-procedural-block">procedural block</dfn>: statements between <code>begin</code> and <code>end</code> that a simulator runs from top to bottom, in order, and that synthesis turns into hardware giving the same result.</p>
+<p>An <dfn id="term-always-comb-block">always_comb block</dfn> is SystemVerilog's procedural block for <a href="/knowledge/why-circuits-need-memory/">combinational logic</a>. The simulator runs it again whenever a signal it reads changes, so each output should depend only on the inputs at that moment. The keyword also says what you mean, so tools can check that the block really is combinational.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>if and case inside always_comb</h2>
+<p>An <code>if</code> with an <code>else</code> picks one of two assignments, like a 2-to-1 <a href="/knowledge/multiplexers-and-decoders/">multiplexer</a> whose select line is the condition. A <code>case</code> compares its expression with each item's value and runs the statement of the item that matches. In unit_latch each item makes y the AND, the OR or the XOR of a and b, so the block works like a multiplexer choosing among three gates, with op on its select lines.</p>
+<p>To trace a block, find the item that matches, then work out its expression. At 20 ns in the run, op = 10, a = 1 and b = 0: the item <code>2'b10</code> runs <code>y = a ^ b</code>, so y = 1 XOR 0 = 1.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Every path must assign every output</h2>
+<p>Each way through the block for one set of input values is a path. unit_latch has four, one for each value of op. The paths for 00, 01 and 10 each assign y. The path for 11 matches no item, so it assigns nothing.</p>
+<p>For the block to be combinational, every path must assign every output the block drives. On a path that assigns nothing, the output has no new value to take.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>What a missing path describes: a latch</h2>
+<p>A missing <code>else</code> or <code>case</code> item does not mean "do nothing, harmlessly". When op = 11, y still needs a value, and the only one the code leaves it is the one it had before. Keeping an old value is memory: on that path the code describes a <a href="/knowledge/latches/">latch</a>, transparent while op is 00, 01 or 10 and holding while op is 11. It is an <dfn id="term-inferred-latch">inferred latch</dfn>: a latch the tools build because the code needs one, though nobody placed it. It is level-sensitive, and almost never wanted in logic meant to be combinational.</p>
+<p>In the recorded run, three tools show it. The simulator held the old value (y_latch in the picture). Verilator's lint check reported LATCH (not every path of the block assigns y) and CASEINCOMPLETE (no item for op = 11). Yosys, an open synthesis tool, stopped with an error: a latch inferred for y from an always_comb block. Some synthesis tools build the latch instead.</p>
+<p>The smallest case has one <code>if</code> and no <code>else</code>. While en is 1, q follows d; while en is 0, no path assigns q, so it keeps its value: a D latch with en as its enable. In the run, d rose from 0 to 1 at 30 ns while en was 0, and q stayed 0 until en returned to 1 at 40 ns.</p>
+<p class="kcap">Wrong on purpose: lint reports LATCH. File en_latch.sv.</p>
+<div class="kscroll" tabindex="0" role="group" aria-label="en_latch.sv; scrolls sideways on a narrow screen">
+<pre class="kcode"><code>// Wrong on purpose: lint reports LATCH.
+`timescale 1ns/1ns
+module en_latch (
+    input  logic en,
+    input  logic d,
+    output logic q
+);
+    always_comb begin
+        if (en) q = d;
+    end
+endmodule</code></pre>
+</div>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Fix one: a default assignment first</h2>
+<p>A <dfn id="term-default-assignment">default assignment</dfn> gives an output a value at the top of the block, before any <code>if</code> or <code>case</code>. Later lines may overwrite it, and because the block runs in order, the last assignment on the path wins. Every path now assigns y at least once, so nothing has to be remembered. In unit_fixed the first line, <code>y = 1'b0;</code>, makes y 0 whenever op is 11.</p>
+<p class="kcap">Lint clean. File unit_fixed.sv.</p>
+<div class="kscroll" tabindex="0" role="group" aria-label="unit_fixed.sv; scrolls sideways on a narrow screen">
+<pre class="kcode"><code>`timescale 1ns/1ns
+module unit_fixed (
+    input  logic [1:0] op,
+    input  logic       a,
+    input  logic       b,
+    output logic       y
+);
+    always_comb begin
+        y = 1'b0;
+        case (op)
+            2'b00:   y = a &amp; b;
+            2'b01:   y = a | b;
+            2'b10:   y = a ^ b;
+            default: ;
+        endcase
+    end
+endmodule</code></pre>
+</div>
+<p>The value of a default assignment is a choice: here 0, which op = 11 now gives. In the run, a copy with only this first line and no <code>default</code> item behaved as unit_fixed did; Verilator reported no LATCH, and Yosys built it without a latch. Lint still reported CASEINCOMPLETE, because the <code>case</code> has no item for 11 (stop 6).</p>
+</div>
+</section>
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>Fix two: an else and a default everywhere</h2>
+<p>The other fix makes every path assign. Every <code>if</code> gets an <code>else</code>, and every <code>case</code> gets a <code>default</code> item, the one that runs when no other item matches, and each of them assigns every output the block drives.</p>
+<p>unit_fixed uses both. Its first line does the assigning, and its empty item, <code>default: ;</code>, says that op = 11 was thought about. An empty <code>default</code> on its own assigns nothing: in the run, a copy with the empty item and no first line held its old value just as unit_latch did.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: latches on purpose, X defaults and priority</summary>
+<p>A latch you want is written with <code>always_latch</code>, which says it is intended: Verilator's LATCH warning suggests it, and Yosys, which stops on a latch in an always_comb block, accepts one in an always_latch block.</p>
+<p>Some texts make the default assignment X, the unknown value from Modules, ports and hierarchy, to tell synthesis the value does not matter. The lowRISC style guide forbids X assignments in RTL, because they can make simulation and synthesis behave differently; this course uses 0.</p>
+<p>A chain of <code>else if</code> tests its conditions in order, and the first true one wins, so synthesis builds priority logic even when the conditions can never be true together. Conditions that exclude each other let it build a simpler circuit.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: the recorded run, change by change</h2>
+<p>At each change, find the item op matches, then work out each output.</p>
+<ul>
+<li>0 ns: op = 00, a = b = 1. Both units: y = 1 AND 1 = 1.</li>
+<li>10 ns: op = 01, a = b = 0. Both: y = 0 OR 0 = 0.</li>
+<li>20 ns: op = 10, a = 1, b = 0. Both: y = 1 XOR 0 = 1.</li>
+<li>30 ns: op = 11, no item. y_latch keeps its 1; y_fixed has its first line's 0.</li>
+<li>40 ns: a = 0, b still 0. y_latch is still 1; y_fixed 0.</li>
+<li>50 ns: op = 00, a = 0, b = 1. Both: y = 0 AND 1 = 0.</li>
+</ul>
+<p>The two outputs differ only while op is 11, from 30 to 50 ns.</p>
+</div>
+</section>
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Change what the unit did just before op became 11. Run A starts with op = 01 (OR), a = 1, b = 0. Run B starts with op = 00 (AND), a = 1, b = 0. In both, op becomes 11 at 10 ns and b rises to 1 at 20 ns. Predict y_latch and y_fixed at 0, 10 and 20 ns in each run.</p>
+<div class="quiz kone">
+<details><summary>Show the recorded values</summary><p>Run A: y_latch 1, 1, 1; y_fixed 1, 0, 0. Run B: y_latch 0, 0, 0; y_fixed 0, 0, 0. In run B the two agree, because the value the latch held happened to be the default, 0. The latch is still there; this run cannot show it. Lint reads the code, not one run, so it reports LATCH either way.</p></details>
+</div>
+</div>
+</section>
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>In unit_latch, op is 11 and then a and b change. What does y do?</legend>
+<label><input type="radio" name="q1" value="a"> It becomes 0: no item means do nothing</label>
+<label><input type="radio" name="q1" value="b"> It keeps its last value: a latch</label>
+<label><input type="radio" name="q1" value="c"> It follows a AND b, the first item</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: nothing assigns y on that path, so nothing makes it 0. Doing nothing leaves the old value.</li>
+<li data-kit-for="b" data-kit-right>Yes. No path for op = 11 assigns y, so it keeps its old value whatever a and b do: memory, an inferred latch.</li>
+<li data-kit-for="c">Not quite: an item runs only when op matches its value, and 00 does not match 11.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>In unit_latch, op = 01, a = 1 and b = 0. What is y?</legend>
+<label><input type="radio" name="q2" value="a"> 0</label>
+<label><input type="radio" name="q2" value="b"> 1</label>
+<label><input type="radio" name="q2" value="c"> Its last value, held</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 0 is a AND b. The item for 01 is the OR.</li>
+<li data-kit-for="b" data-kit-right>Yes. op = 01 matches the item <code>y = a | b</code>, and 1 OR 0 = 1.</li>
+<li data-kit-for="c">Not quite: only op = 11 has no item. 01 has one, which assigns y.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>An always_comb block holds only <code>if (en) q = d;</code>, with no else. What does it describe?</legend>
+<label><input type="radio" name="q3" value="a"> An AND gate of en and d</label>
+<label><input type="radio" name="q3" value="b"> A wire from d to q</label>
+<label><input type="radio" name="q3" value="c"> A D latch enabled by en</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: an AND gate gives 0 while en is 0. Here nothing assigns q then, so q keeps its value.</li>
+<li data-kit-for="b">Not quite: q follows d only while en is 1. While en is 0 it holds.</li>
+<li data-kit-for="c" data-kit-right>Yes. q follows d while en is 1 and holds while en is 0. Lint reports LATCH, and some synthesis tools stop with an error inside always_comb.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Which one line, added to unit_latch, removes the latch?</legend>
+<label><input type="radio" name="q4" value="a"> <code>y = 1'b0;</code> as the block's first line</label>
+<label><input type="radio" name="q4" value="b"> <code>default: ;</code> as the last case item</label>
+<label><input type="radio" name="q4" value="c"> always_latch in place of always_comb</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. A default assignment first means every path assigns y. Lint still reports CASEINCOMPLETE and asks for a default item (stop 6).</li>
+<li data-kit-for="b">Not quite: an empty item assigns nothing, so the path for 11 still leaves y unassigned.</li>
+<li data-kit-for="c">Not quite: that keeps the latch and says it is wanted.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From RTL is hardware, not a program: two assign lines in a module swap places. Does the circuit change?</legend>
+<label><input type="radio" name="q5" value="a"> No</label>
+<label><input type="radio" name="q5" value="b"> Yes: the line that was second now runs first</label>
+<label><input type="radio" name="q5" value="c"> Only in simulation</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. Each assign is its own piece of logic, and all of them work at once, so their order does not matter.</li>
+<li data-kit-for="b">Not quite: assign lines do not run in turn. Order matters only inside a procedural block.</li>
+<li data-kit-for="c">Not quite: the simulator models the same parallel logic, so the outputs are the same there too.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>An always_comb block describes combinational logic only if every path through it assigns every output it drives.</li>
+<li>A missing else or case item is not "do nothing": the output keeps its old value, which is a latch. The simulator holds, lint reports LATCH, and synthesis builds a latch or stops.</li>
+<li>Fix it with a default assignment as the block's first line, or with an else for every if and a default item that assigns, for every case.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-procedural-block">procedural block</a></li>
+<li><a href="#term-always-comb-block">always_comb block</a></li>
+<li><a href="#term-inferred-latch">inferred latch</a></li>
+<li><a href="#term-default-assignment">default assignment</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(8)</span></summary>
+<ol>
+<li><a href="https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/c980dc163d6d7e9739a76e002c6ce861_l3_combi_veri.pdf">6.111 Introductory Digital Systems Laboratory, L3: Introduction to Verilog (Combinational Logic)</a>, MIT OpenCourseWare, Spring 2006. Read on 8 December 2026.</li>
+<li><a href="https://www.csl.cornell.edu/courses/ece5745/handouts/ece4750-tut3-verilog.pdf">ECE 4750 Tutorial 3: Verilog Hardware Description Language</a>, Cornell University, revision 2022-09-05. Read on 8 December 2026.</li>
+<li><a href="https://www.csl.cornell.edu/courses/ece5745/handouts/ece5745-verilog-rules.pdf">ECE 5745 Verilog Usage Rules</a>, Cornell University, revision 2021-03-04. Read on 8 December 2026.</li>
+<li><a href="https://github.com/lowRISC/style-guides/blob/master/VerilogCodingStyle.md">Verilog Coding Style Guide</a>, lowRISC, last changed 25 November 2026. Read on 8 December 2026.</li>
+<li><a href="https://verilator.org/guide/latest/warnings.html">Verilator manual: Warnings</a>, Wilson Snyder and contributors, 2026. Read on 8 December 2026.</li>
+<li><a href="https://verilator.org/guide/latest/exe_verilator.html">Verilator manual: verilator Arguments</a>, Wilson Snyder and contributors, 2026. Read on 8 December 2026.</li>
+<li><a href="https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/verilog.html">Notes on Verilog support in Yosys</a>, YosysHQ, 2026. Read on 8 December 2026.</li>
+<li><a href="https://en.wikibooks.org/wiki/Digital_Circuits/Latches">Digital Circuits: Latches</a>, Wikibooks, last edited 5 February 2024. Read on 8 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 8 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 3 of 10 in Writing hardware in Verilog and SystemVerilog</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
