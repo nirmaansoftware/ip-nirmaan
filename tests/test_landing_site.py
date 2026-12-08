@@ -630,3 +630,15 @@ def test_vercel_deploys_main_only():
     true rule wins in Vercel, and `**` (minimatch) also matches branch names with a slash."""
     config = json.loads((SITE / "vercel.json").read_text(encoding="utf-8"))
     assert config["git"]["deploymentEnabled"] == {"main": True, "**": False}
+
+
+def test_own_bytes_leaves_out_the_site_shell_on_learner_pages_too() -> None:
+    # The glossary and A to Z are built on the Knowledge home's shell without knav markers; the header,
+    # menu and footer they carry are the same bytes as every page's and are not the page's own (C9).
+    top, foot = NAV.site_shell()
+    for name in ("a-z", "glossary"):
+        folder = KNOWLEDGE / name
+        page = (folder / "index.html").read_text(encoding="utf-8")
+        assert top in page and foot in page, name
+        scripts = sum(p.stat().st_size for p in folder.glob("*.js"))
+        assert NAV.own_bytes(folder) == len(page.encode()) - len(top.encode()) - len(foot.encode()) + scripts, name
