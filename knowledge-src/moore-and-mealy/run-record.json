@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-07",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "detectors_tb.sv": "538e51ba9ed35ae9d30da3c55579215ba0a20ea19d8567abe8a6fad9255433b4",
+    "mealy_detector.sv": "59d082b849c3847e036a511bb26c801af1575ed388796a7d3250682ec5097d65",
+    "moore_detector.sv": "6e654d0a51ff4deccea8b5e6383f8d9bc9d1d06fd1c5d2a9c4120fd11302a50a"
+  },
+  "outputs": {
+    "detectors.vcd": "1446a25257ba8e9f7c39c376a8fb5277f845fb0ab1e94d58968be0a884612866"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing detectors_tb.sv mealy_detector.sv moore_detector.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "a95f5733620c72358dbf5a7f6a6b7099e0263045b7ebb4a92d678b44f8c5f93a",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.067 MB sources in 5 modules, into 0.027 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o detectors.vvp mealy_detector.sv moore_detector.sv detectors_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n detectors.vvp",
+      "exit_code": 0,
+      "log_lines": 11,
+      "log_sha256": "6900287e2fef37204724d27118fa774e9847e5d029e37d3ce7bd8a6cff7ba44b",
+      "output": [
+        "VCD info: dumpfile detectors.vcd opened for output.",
+        "cycle 0 (5 ns): x=0  Mealy state 0 y=0  Moore state 00 y=0",
+        "cycle 1 (15 ns): x=1  Mealy state 0 y=0  Moore state 00 y=0",
+        "cycle 2 (25 ns): x=1  Mealy state 1 y=1  Moore state 01 y=0",
+        "cycle 3 (35 ns): x=1  Mealy state 1 y=1  Moore state 10 y=1",
+        "cycle 4 (45 ns): x=0  Mealy state 1 y=0  Moore state 10 y=1",
+        "cycle 5 (55 ns): x=1  Mealy state 0 y=0  Moore state 00 y=0",
+        "cycle 6 (65 ns): x=1  Mealy state 1 y=1  Moore state 01 y=0",
+        "cycle 7 (75 ns): x=0  Mealy state 1 y=0  Moore state 10 y=1",
+        "PASS: Mealy y high in cycles 2, 3 and 6; Moore y high in cycles 3, 4 and 7",
+        "detectors_tb.sv:59: $finish called at 80 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}
