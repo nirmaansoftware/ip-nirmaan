@@ -1,14 +1,16 @@
 title = "Testing chips in the factory"
 level = "A/S"
 start_with = "wafer-to-chip"
+tagline = "How every chip is checked after it is made: probe, yield, burn-in, binning and stacking."
+outcomes = "explain how factory test differs from verification, trace which input rows expose a stuck-at fault, compute yield from a wafer map and from defect density and die area, explain burn-in with the bathtub curve, sort tested chips into bins, and compute a defect level and the yield of a stack of dies."
 
 lessons = [
-  {id = "tcf-01", title = "Built right, or designed right? Testing is not verification"},
-  {id = "tcf-02", title = "How a defect looks to a tester: fault models"},
-  {id = "tcf-03", title = "Wafer probe and the wafer map"},
-  {id = "tcf-04", title = "Yield: why big chips fail more often"},
-  {id = "tcf-05", title = "Final test, burn-in and the bathtub curve"},
-  {id = "tcf-06", title = "Binning: hard bins, soft bins, speed bins"},
-  {id = "tcf-07", title = "Test quality: coverage, escapes and defect level"},
-  {id = "tcf-08", title = "Known good die: testing chiplets before stacking"},
+  {id = "tcf-01", slug = "testing-is-not-verification", title = "Built right, or designed right? Testing is not verification", level = "A", status = "planned", tagline = "Verification checks the design once; test checks every chip that is built.", prerequisites = ["cfe-01", "cfe-06"], kit = ["gates", "stepper", "quiz"]},
+  {id = "tcf-02", slug = "fault-models", title = "How a defect looks to a tester: fault models", level = "S", status = "planned", tagline = "A real defect is messy; a fault model turns it into a wire stuck at 0 or 1.", prerequisites = ["tcf-01", "dl-03"], kit = ["gates", "stepper", "quiz"]},
+  {id = "tcf-03", slug = "wafer-probe", title = "Wafer probe and the wafer map", level = "A", status = "planned", tagline = "Needles touch every die, and a map remembers which ones passed.", prerequisites = ["tcf-01", "cfe-06"], kit = ["stepper", "quiz"]},
+  {id = "tcf-04", slug = "yield-and-die-size", title = "Yield: why big chips fail more often", level = "S", status = "planned", tagline = "The same specks of dust cost a big chip far more than a small one.", prerequisites = ["tcf-03"], kit = ["stepper", "quiz"]},
+  {id = "tcf-05", slug = "final-test-and-burn-in", title = "Final test, burn-in and the bathtub curve", level = "A", status = "planned", tagline = "Packed chips are tested again, and weak ones are made to fail early.", prerequisites = ["tcf-03"], kit = ["stepper", "quiz"]},
+  {id = "tcf-06", slug = "binning", title = "Binning: hard bins, soft bins, speed bins", level = "A", status = "planned", tagline = "One design, one wafer, several products: sorting chips by what they can do.", prerequisites = ["tcf-03", "tcf-05"], kit = ["stepper", "quiz"]},
+  {id = "tcf-07", slug = "test-quality", title = "Test quality: coverage, escapes and defect level", level = "S", status = "planned", tagline = "Why 99% fault coverage does not mean 99% of bad chips are caught.", prerequisites = ["tcf-02", "tcf-04"], kit = ["stepper", "quiz"]},
+  {id = "tcf-08", slug = "known-good-die", title = "Known good die: testing chiplets before stacking", level = "S", status = "planned", tagline = "One bad die spoils a whole stack, so every die is tested first.", prerequisites = ["tcf-04", "tcf-07"], kit = ["stepper", "quiz"]},
 ]

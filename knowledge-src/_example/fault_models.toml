@@ -1,0 +1,16 @@
+# tcf-02's circuit (docs/knowledge-blueprints/testing-chips-in-the-factory.md): F = AB + C, A AND B
+# into net n1, then OR with C. Five lines, so ten single stuck-at faults; run.toml draws it with
+# n1 stuck at 0 (circuit --stuck) and its truth table with tcf-07's test set marked (--mark).
+inputs = ["A", "B", "C"]
+outputs = ["F"]
+expect = { F = "01010111" }
+
+[[gate]]
+id = "n1"
+type = "and"
+in = ["A", "B"]
+
+[[gate]]
+id = "F"
+type = "or"
+in = ["n1", "C"]

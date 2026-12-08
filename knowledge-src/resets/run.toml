@@ -1,0 +1,29 @@
+# The recorded run behind /knowledge/resets/ and the picture drawn from it (council record 2026-12-07,
+# C10 and C17). Paths are relative to this folder; see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/resets
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/resets --check
+
+inputs = ["count_sync.sv", "count_async.sv", "count_none.sv", "resets_tb.sv"]
+outputs = ["resets.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "count_sync.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "count_async.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "count_none.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "resets_tb.sv", "count_sync.sv", "count_async.sv", "count_none.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "resets.vvp", "count_sync.sv", "count_async.sv", "count_none.sv", "resets_tb.sv"],
+  ["vvp", "-n", "resets.vvp"],
+]
+
+# The central picture: the three counters, every change from 0 to 68 ns. The counters are the predict
+# answer, marked by the drawer, so clk and rst_n stay in view while the reader predicts.
+[[picture]]
+out = "resets-wave.svg"
+argv = ["wave", "--vcd", "resets.vcd", "--signals", "resets_tb.clk=clk,resets_tb.rst_n=rst_n,resets_tb.qs=q_sync,resets_tb.qa=q_async,resets_tb.qn=q_none",
+        "--radix", "dec", "--id", "rsw", "--answer", "q_sync", "--answer", "q_async", "--answer", "q_none",
+        "--label", "Waveform of the recorded run, 0 to 68 ns. clk rises at 5, 15, 25 ns and every 10 ns after. rst_n is low from 2 to 12 ns and from 48 to 62 ns. The three counters are in the table below."]
+
+[[picture]]
+out = "resets-wave.html"
+argv = ["wave", "--vcd", "resets.vcd", "--signals", "resets_tb.clk=clk,resets_tb.rst_n=rst_n,resets_tb.qs=q_sync,resets_tb.qa=q_async,resets_tb.qn=q_none",
+        "--radix", "dec", "--id", "rsw", "--answer", "q_sync", "--answer", "q_async", "--answer", "q_none", "--format", "html",
+        "--label", "The run, change by change"]

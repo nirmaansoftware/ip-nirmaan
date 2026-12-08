@@ -1,0 +1,37 @@
+# The recorded runs behind /knowledge/seeing-your-design/ and the pictures drawn from them (council
+# record 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/seeing-your-design
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/seeing-your-design --check
+
+inputs = ["counter.sv", "counter_tb.sv", "wrap_tb.sv"]
+outputs = ["counter.vcd", "wrap.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "counter_tb.sv", "counter.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "wrap_tb.sv", "counter.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "counter.vvp", "counter.sv", "counter_tb.sv"],
+  ["vvp", "-n", "counter.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "wrap.vvp", "counter.sv", "wrap_tb.sv"],
+  ["vvp", "-n", "wrap.vvp"],
+]
+
+# The central picture: the page's bench, every change from 0 to 80 ns. count is the predict answer,
+# marked by the drawer, so clk, rst_n and en stay in view while the reader predicts.
+[[picture]]
+out = "counter-wave.svg"
+argv = ["wave", "--vcd", "counter.vcd", "--signals", "counter_tb.clk=clk,counter_tb.rst_n=rst_n,counter_tb.en=en,counter_tb.count=count",
+        "--radix", "dec", "--id", "cw", "--answer", "count",
+        "--label", "Waveform of the recorded run, 0 to 80 ns. clk rises at 5, 15, 25, 35, 45, 55, 65 and 75 ns. rst_n and en rise at 12 ns; en is 0 from 42 to 62 ns. count is in the table below."]
+
+[[picture]]
+out = "counter-wave.html"
+argv = ["wave", "--vcd", "counter.vcd", "--signals", "counter_tb.clk=clk,counter_tb.rst_n=rst_n,counter_tb.en=en,counter_tb.count=count",
+        "--radix", "dec", "--id", "cw", "--answer", "count", "--format", "html",
+        "--label", "The run, change by change"]
+
+# Try it: the second stored run, en held at 1 to 200 ns, as a table from 150 to 170 ns, where count wraps.
+# Only the table: a second waveform would not fit the page's 45,000 bytes (fact-check builder note).
+[[picture]]
+out = "wrap-wave.html"
+argv = ["wave", "--vcd", "wrap.vcd", "--signals", "wrap_tb.clk=clk,wrap_tb.en=en,wrap_tb.count=count",
+        "--from", "150", "--to", "170", "--radix", "dec", "--id", "ww", "--format", "html",
+        "--label", "The second run, 150 to 170 ns, change by change"]

@@ -1,12 +1,14 @@
 title = "Electricity for chips"
 level = "A/S"
+tagline = "Charge, voltage, resistors and capacitors: the electricity under every gate, wire and watt."
+outcomes = "compute currents, voltages and resistances in small circuits, compute how much charge a capacitor holds and how long a resistor takes to fill it, explain why longer wires are slower and where a chip's heat comes from, and check whether a digital signal is still read correctly when noise is added."
 
 lessons = [
-  {id = "ec-01", title = "Charge, voltage and current"},
-  {id = "ec-02", title = "Resistance and Ohm's law"},
-  {id = "ec-03", title = "Capacitors store charge"},
-  {id = "ec-04", title = "RC charging: why every wire is slow"},
-  {id = "ec-05", title = "Power and energy: where the heat comes from"},
-  {id = "ec-06", title = "A signal is a voltage: analog and digital"},
-  {id = "ec-07", title = "Noise, and why digital uses margins"},
+  {id = "ec-01", slug = "charge-voltage-current", title = "Charge, voltage and current", level = "A", status = "planned", tagline = "What moves in a wire, what pushes it, and how fast it flows.", prerequisites = [], kit = ["stepper", "quiz"]},
+  {id = "ec-02", slug = "ohms-law", title = "Resistance and Ohm's law", level = "A", status = "planned", tagline = "The push, the flow, and what holds it back, wires included.", prerequisites = ["ec-01"], kit = ["stepper", "quiz"]},
+  {id = "ec-03", slug = "capacitors", title = "Capacitors store charge", level = "A", status = "planned", tagline = "Two plates, a gap, and why voltage cannot jump.", prerequisites = ["ec-01"], kit = ["stepper", "quiz"]},
+  {id = "ec-04", slug = "rc-charging", title = "RC charging: why every wire is slow", level = "S", status = "planned", tagline = "A resistor filling a capacitor: fast at first, then slower and slower.", prerequisites = ["ec-02", "ec-03"], kit = ["stepper", "quiz"]},
+  {id = "ec-05", slug = "power-and-energy", title = "Power and energy: where the heat comes from", level = "S", status = "planned", tagline = "Every switch fills and empties a capacitor, and half the energy turns to heat each way.", prerequisites = ["ec-02", "ec-04"], kit = ["stepper", "quiz"]},
+  {id = "ec-06", slug = "analog-and-digital", title = "A signal is a voltage: analog and digital", level = "A", status = "planned", tagline = "One wire, one voltage, and two ways to read it.", prerequisites = ["ec-01"], kit = ["stepper", "quiz"]},
+  {id = "ec-07", slug = "noise-margins", title = "Noise, and why digital uses margins", level = "S", status = "planned", tagline = "Senders promise more than receivers need, and the gap absorbs the noise.", prerequisites = ["ec-04", "ec-06"], kit = ["stepper", "quiz"]},
 ]
