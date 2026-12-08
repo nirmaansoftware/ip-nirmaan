@@ -1,0 +1,35 @@
+# The recorded runs behind /knowledge/your-first-testbench/ and the pictures drawn from them (council
+# record 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/your-first-testbench
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/your-first-testbench --check
+
+inputs = ["clk_ps.sv", "clk_ns.sv", "round_ns.sv", "counter.sv", "counter_tb.sv"]
+outputs = ["counter.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "clk_ps.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "clk_ns.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "round_ns.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "counter_tb.sv", "counter.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "clk_ps.vvp", "clk_ps.sv"],
+  ["vvp", "-n", "clk_ps.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "clk_ns.vvp", "clk_ns.sv"],
+  ["vvp", "-n", "clk_ns.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "round_ns.vvp", "round_ns.sv"],
+  ["vvp", "-n", "round_ns.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "counter.vvp", "counter.sv", "counter_tb.sv"],
+  ["vvp", "-n", "counter.vvp"],
+]
+
+# Worked example: the counter bench, every change from 0 to 60 ns. Not the central picture (that is the
+# precision table, a stepper over the printed edge times), so no predict mark.
+[[picture]]
+out = "counter-wave.svg"
+argv = ["wave", "--vcd", "counter.vcd", "--signals", "counter_tb.clk=clk,counter_tb.rst=rst,counter_tb.en=en,counter_tb.count=count",
+        "--radix", "dec", "--id", "cw",
+        "--label", "Waveform of the recorded run, 0 to 60 ns. clk rises at 5, 15, 25, 35, 45 and 55 ns. rst falls at 12 ns. en rises at 22 ns and falls at 52 ns. count is 0 from 5 ns, 1 from 25 ns, 2 from 35 ns and 3 from 45 ns to the end."]
+
+[[picture]]
+out = "counter-wave.html"
+argv = ["wave", "--vcd", "counter.vcd", "--signals", "counter_tb.clk=clk,counter_tb.rst=rst,counter_tb.en=en,counter_tb.count=count",
+        "--radix", "dec", "--id", "cw", "--format", "html",
+        "--label", "The run, change by change"]

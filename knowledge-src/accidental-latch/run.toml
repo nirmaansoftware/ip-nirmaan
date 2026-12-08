@@ -1,0 +1,39 @@
+# The recorded run behind /knowledge/accidental-latch/ and the picture drawn from it (council record
+# 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/accidental-latch
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/accidental-latch --check
+#
+# unit_latch.sv and en_latch.sv are "Wrong on purpose" on the page; unit_first.sv and unit_empty.sv are
+# not on the page (Check yourself 4 and stop 6 rest on them). These four are linted with -Wno-fatal, and
+# their warnings are in the record's log. The bench step lints every file together, so it shows the same
+# warnings, none of them in unit_tb.sv. The last step fails on purpose: Yosys stops on the latch in
+# unit_latch's always_comb block, so recording exits 4 by design (knowledge-src/README.md).
+
+inputs = ["unit_latch.sv", "unit_fixed.sv", "unit_first.sv", "unit_empty.sv", "en_latch.sv", "unit_tb.sv"]
+outputs = ["unit.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "unit_latch.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "unit_fixed.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "unit_first.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "unit_empty.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "en_latch.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "--timing", "unit_tb.sv", "unit_latch.sv", "unit_fixed.sv", "unit_first.sv", "unit_empty.sv", "en_latch.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "unit.vvp", "unit_latch.sv", "unit_fixed.sv", "unit_first.sv", "unit_empty.sv", "en_latch.sv", "unit_tb.sv"],
+  ["vvp", "-n", "unit.vvp"],
+  ["yosys", "-q", "-p", "read_verilog -sv unit_fixed.sv unit_first.sv; proc; select -assert-none t:$dlatch"],
+  ["yosys", "-q", "-p", "read_verilog -sv unit_latch.sv; proc"],
+]
+
+# The central picture: the inputs and both units' outputs, every change. y_latch and y_fixed are the
+# predict answer, marked by the drawer, so op, a and b stay in view while the reader predicts.
+[[picture]]
+out = "unit-wave.svg"
+argv = ["wave", "--vcd", "unit.vcd", "--signals", "unit_tb.op=op,unit_tb.a=a,unit_tb.b=b,unit_tb.y_latch=y_latch,unit_tb.y_fixed=y_fixed",
+        "--radix", "bin", "--id", "uw", "--answer", "y_latch", "--answer", "y_fixed",
+        "--label", "Waveform of the recorded run, 0 to 60 ns. op is 00, 01, 10, 11, 11 and 00 from 0, 10, 20, 30, 40 and 50 ns; a and b change with it. The outputs y_latch and y_fixed are in the table below."]
+
+[[picture]]
+out = "unit-wave.html"
+argv = ["wave", "--vcd", "unit.vcd", "--signals", "unit_tb.op=op,unit_tb.a=a,unit_tb.b=b,unit_tb.y_latch=y_latch,unit_tb.y_fixed=y_fixed",
+        "--radix", "bin", "--id", "uw", "--answer", "y_latch", "--answer", "y_fixed", "--format", "html",
+        "--label", "The run, change by change"]
