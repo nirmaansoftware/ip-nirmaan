@@ -294,3 +294,16 @@ def test_headings_keep_powers_and_indexes_as_plain_text() -> None:
     assert NAV.plain("A truth table lists every row: 2<sup>n</sup> of them") == (
         "A truth table lists every row: 2^n of them")
     assert NAV.plain("2<sup>10</sup> and t<sub>PD</sub> &amp; more") == "2^(10) and t_(PD) & more"
+
+
+def test_reading_time_skips_drawn_tables_and_counts_written_ones(tmp_path: Path, monkeypatch) -> None:
+    prose = "<p>" + "word " * 400 + "</p>"
+    cells = "".join(f"<tr><td>{n}</td><td>row {n}</td></tr>" for n in range(200))
+    drawn = f'<table class="kd-table kd-states-table" id="r-table"><caption>All</caption>{cells}</table>'
+    written = f'<table class="facts"><caption>All</caption>{cells}</table>'
+    monkeypatch.setattr(NAV, "KNOWLEDGE", tmp_path)
+    lesson = NAV.Lesson(id="t", slug="t", title="T", level="S", status="draft", course="c", number=1)
+    (tmp_path / "t").mkdir()
+    for table, want in ((drawn, 2), (written, 5)):  # 400 words; 400 plus 601 in the written table
+        (tmp_path / "t" / "index.html").write_text(f"<main>{prose}{table}</main>", encoding="utf-8")
+        assert NAV.minutes(lesson) == want

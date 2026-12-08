@@ -189,8 +189,8 @@ and cite.
   inside the chip." Fix: hex is only a way of writing bits; each hex digit is
   exactly four bits, and the chip holds the same bits either way.
 - **Warm-up:** none (lesson 1).
-- **Central picture:** an 8-bit register (`bits`) with place weights 128 down
-  to 1 above the cells and a readout in decimal and hex. Predict: the register
+- **Central picture:** an 8-bit register (`bits`) with the bit number above
+  each cell, place weights 128 down to 1 below the cells, and a readout in decimal and hex. Predict: the register
   shows 1011 0110; "write the hex before you press Next" (B6).
 - **Drawn by:** `bits`.
 - **Kit:** `bits`, `stepper`, `quiz`.
@@ -215,7 +215,7 @@ and cite.
 - **Recorded run:** none.
 - **Simplified model:** not needed (the readouts are stored values, nothing is left out).
 - **Go deeper:** octal (groups of three bits); words of 16, 32 and 64 bits; why hex rather than octal is the usual shorthand (K1).
-- **Sources:** K1 (decimal versus binary numeration; octal and hexadecimal numeration), M1 (encoding positive integers; hexadecimal notation).
+- **Sources:** K1 (decimal versus binary numeration; octal and hexadecimal numeration), K2 (byte, nibble and word; bit width; the negative place weight), M1 (encoding positive integers; hexadecimal notation).
 - **Passes:** check pass. No domain pass.
 
 ### dl-02: Negative numbers: two's complement

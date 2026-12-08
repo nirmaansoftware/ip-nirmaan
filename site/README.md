@@ -111,7 +111,7 @@ storage, no randomness, no timers that repeat (`tests/test_knowledge_kit.py`).
 
 | File | What it does | Ceiling (bytes) |
 |---|---|---|
-| `v1/core.js` | `NKit`: motion gate, aria-live readout, arrow keys, play once in view with Replay (`data-kit="play"`), Go deeper opened for printing | 3,000 |
+| `v1/core.js` | `NKit`: motion gate, aria-live readout, arrow keys, play once in view with Replay (`data-kit="play"`), predict mode's held answers (`NKit.hold`), Go deeper opened for printing | 3,000 |
 | `v1/stepper.js` | `data-kit="stepper"`: Back, Next, arrow keys, Home, End or a tap walk the items of `[data-kit-steps]`; `[data-kit-at=k]` parts get `is-on`, the readout copies item k; with `data-kit-predict`, `[data-kit-answer]` parts wait for the first step | 3,000 |
 | `v1/quiz.js` | `data-kit="quiz"`: Check yourself, one `fieldset` per question; Check shows the page's own words for the chosen option; unlimited retries, nothing kept | 3,000 |
 | `v1/gates.js` | `data-kit="gates"`: gates and truth table player; native toggle buttons `[data-kit-input]` (`aria-pressed`) pick the stored row `tr[data-in]` of a table drawn by `knowledge_draw.py`, which gets `is-on` and `aria-current`; the picture's `[data-kit-in]` and `[data-kit-out]` slots show its bits, the readout its `data-say`; a circuit's row fills each `[data-kit-net]` slot from its `data-nets` and marks `[data-kit-wire]` wires at 1 `is-on`; rows with `data-from` are the states of a circuit with a loop, and a press moves only to a row whose `data-from` names the row shown; nothing evaluated | 3,000 |
@@ -119,9 +119,9 @@ storage, no randomness, no timers that repeat (`tests/test_knowledge_kit.py`).
 | `v1/gates.css` | Styles for `gates.js`: the drawing in the text colour, the row in use and a circuit's wires at 1 marked; a page using the gates player links it | 3,000 |
 | `v1/bits.js` | `data-kit="bits"`: bit register; native toggle buttons `[data-kit-bit]` (`aria-pressed`, top bit first) pick the stored row of a `knowledge_draw.py bit-states` table (its `th scope=row` holds the pattern), which gets `is-on` and `aria-current`; the picture's `[data-kit-v]` slots show the pattern, `[data-kit-read]` and the readout the row's unsigned, signed and hex readings; nothing converted | 3,000 |
 | `v1/bits.css` | Styles for `bits.js`: the drawing in the text colour, the row in use marked; a page using the bit register links it | 3,000 |
-| `v1/wave.js` | `data-kit="wave"`: a cursor over a waveform drawn by `knowledge_draw.py wave`; Previous, Next, arrow keys, Home, End or a tap move it across the stored time points (`g.kd-cycle`); that point and its `tr[data-cycle]` row get `is-on`, the readout fills `data-kit-say` (`{t}` time, `{v}` values) | 3,000 |
+| `v1/wave.js` | `data-kit="wave"`: a cursor over a waveform drawn by `knowledge_draw.py wave`; Previous, Next, arrow keys, Home, End or a tap move it across the stored time points (`g.kd-cycle`); that point and its `tr[data-cycle]` row get `is-on`, the readout fills `data-kit-say` (`{t}` time, `{v}` values); with `data-kit-predict`, `[data-kit-answer]` parts wait for the first move | 3,000 |
 | `v1/wave.css` | Styles for `wave.js` and the `kd-wave` drawing; a page using the cursor links it after `kit.css`; the cursor glides only under `.motion` | 3,000 |
-| `v1/fsm.js` | `data-kit="fsm"`: a state machine player over a diagram and table drawn by `knowledge_draw.py fsm`; Back, Next, arrow keys, Home or End show one stored clock (`tr[data-step]`); its row, state (`g.kd-state`) and taken transition (`g.kd-arc`) get `is-on`, the readout fills `data-kit-say` (`{k}` clock, `{s}` state, `{i}` input, `{o}` output, `{n}` next state) | 3,000 |
+| `v1/fsm.js` | `data-kit="fsm"`: a state machine player over a diagram and table drawn by `knowledge_draw.py fsm`; Back, Next, arrow keys, Home or End show one stored clock (`tr[data-step]`); its row, state (`g.kd-state`) and taken transition (`g.kd-arc`) get `is-on`, the readout fills `data-kit-say` (`{k}` clock, `{s}` state, `{i}` input, `{o}` output, `{n}` next state); with `data-kit-predict`, `[data-kit-answer]` parts wait for the first step | 3,000 |
 | `v1/fsm.css` | Styles for `fsm.js` and the `kd-fsm` drawing; a page using the player links it after `kit.css`; no motion | 3,000 |
 
 The kit's JS and CSS together stay within 30,000 bytes, and one page loads at
@@ -141,6 +141,9 @@ How the kit works:
   `[data-kit-replay]` button inside plays it again.
 - `NKit.wire` calls a component once for each element that names it, after the
   page has parsed. Before printing, every Go deeper is opened, then put back.
+- `NKit.hold(el)` is predict mode for a player (below): when `el` has
+  `data-kit-predict` it hides the player's answers and returns the function
+  that shows them for good; otherwise it hides nothing.
 - The stepper's steps are the items of the list marked `data-kit-steps`. Every
   `[data-kit-at="k"]` gets `is-on` at step k and `is-past` before it, the
   stepper gets `data-kit-step="k"`, and the readout copies item k after the
@@ -148,19 +151,45 @@ How the kit works:
   nothing is chosen and the picture is whole. When a button turns off at either
   end, focus moves to the other button.
 - Predict mode, for the lesson's "predict, then press Next" moment (council
-  record 2026-12-07, C8): add `data-kit-predict` to the stepper and
-  `data-kit-answer` to each part that gives the answer away. Answers inside the
-  stepper take the bare attribute; an answer elsewhere on the page names the
-  stepper's `id` (`data-kit-answer="<id>"`). The stepper's own script adds the
-  class `kit-hidden` (`visibility: hidden`, so nothing moves) to every answer
-  when it is wired and removes it at the first step, whatever made it (Next, a
-  tapped part, a key). The HTML never hides an answer: no `hidden` attribute,
-  no hiding style and no `kit-hidden` class, so with scripts off, before the
-  script runs, or if it fails, the picture is complete; printing shows the
-  answers too. An answer may be the steps list or part of a drawing, never Next,
-  Back or the readout. Mark only the part that answers the question; hidden
-  answers keep their space. The readout's first words pose the question. Tests:
-  `stepper_problems` and `predict_problems` in `tests/test_knowledge_kit.py`.
+  record 2026-12-07, C8), works the same on the three players that step
+  through stored states: the stepper, the waveform cursor and the state
+  machine player. Add `data-kit-predict` to the player's root (the element
+  with `data-kit="stepper"`, `"wave"` or `"fsm"`) and `data-kit-answer` to
+  each part that gives the answer away. Answers inside the player take the
+  bare attribute; an answer elsewhere on the page names the player's `id`
+  (`data-kit-answer="<id>"`). Once the player is set up (the last thing its
+  script does, through `NKit.hold`), the class `kit-hidden`
+  (`visibility: hidden`, so nothing moves) goes on every answer; the first
+  step removes it for good, whatever made it (Next, a tapped part or time
+  point, a key), and stepping back never hides it again. The HTML never hides
+  an answer: no `hidden` attribute, no hiding style and no `kit-hidden`
+  class, so with scripts off, before the script runs, or if it fails, the
+  picture is complete; printing shows the answers too. Nothing animates when
+  the answers appear, so reduced motion changes nothing. An answer may be the
+  steps list, a drawn table or part of a drawing, never Next, Back or the
+  readout. Mark only the part that answers the question; hidden answers keep
+  their space. Drawings are pasted byte for byte, so a page does not edit one
+  to mark a part: the drawer marks it (`knowledge-src/README.md`, "Marking
+  the answer of a predict moment"). `wave --answer NAME` marks one signal's
+  row in the SVG (`g.kd-sig`) and its column cells in the table, so the
+  inputs stay in view while the reader predicts the output;
+  `bits --answer read` and `bit-states --answer read` mark only the reading,
+  never the bits; `--answer-for ID` gives the mark for an answer outside
+  player `ID`. `kit-hidden` works the same on an SVG group (its children
+  inherit `visibility`) and on a table cell (the column keeps its width), so
+  `core.js` needs nothing more. To hide a whole drawing, wrap it:
+  `<div data-kit-answer>`. The readout's first words pose the question. Tests:
+  `answer_problems` and `predict_problems` in `tests/test_knowledge_kit.py`,
+  used by `stepper_problems` there and by `wave_problems` and `fsm_problems`
+  in `tests/test_knowledge_kit_wave.py` and `_fsm.py`, which also run the
+  scripts under node (`tests/kit_dom.py`).
+- A lesson's central picture is exactly one of these players, and its first
+  readout asks the reader to predict, then press Next
+  (`tests/test_knowledge_lesson_anatomy.py`). A waveform cursor or state
+  machine player there is always in predict mode, since its table shows every
+  answer from the start; for a stepper, predict mode stays optional. The
+  lesson's catalog kit holds `quiz` and at least one of `stepper`, `wave` and
+  `fsm`.
 - Drawings from `scripts/knowledge_draw.py` carry classes and no colours.
   `kit.css` gives every `svg.kd` lines and text in the text colour with no fill
   (both themes), a light fill for unknown (X) values, filled arrowheads and
