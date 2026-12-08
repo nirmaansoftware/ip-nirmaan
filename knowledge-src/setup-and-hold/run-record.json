@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-07",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "setup_hold_tb.v": "4c493f1b17a97c6ad420e21660497d7be1574c253b361e58447cc5cb06307ed2",
+    "two_paths.v": "44f36a946a99d26aded9d640be35b22464e2f607bdae83c4c0c93f42ee94df8f"
+  },
+  "outputs": {
+    "setup_hold.vcd": "f97946152b2a8aec111b83982959105a7ea3afe6888a266911d080b9ab1ab558"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing two_paths.v",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "fffa73ce9f2ea75ccbd66a9947f66dc91cebdadf09bf57a43de48981ca84413b",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.033 MB sources in 3 modules, into 0.039 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing setup_hold_tb.v two_paths.v",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "b442fb39dcc458517109ef5badb372650877a7e8ad880763f8e7ebd38e5d817e",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.053 MB sources in 4 modules, into 0.230 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o setup_hold.vvp two_paths.v setup_hold_tb.v",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n setup_hold.vvp",
+      "exit_code": 0,
+      "log_lines": 24,
+      "log_sha256": "c0ae75795a8daa5676e803f04fb9080585d9f87713e64882e972b29e8a4c9a97",
+      "output": [
+        "VCD info: dumpfile setup_hold.vcd opened for output.",
+        "T=2.0: Q3, Q end rises at 100 ps",
+        "T=2.5: Q3, Q end rises at 100 ps",
+        "T=4.0: Q3, Q end rises at 100 ps",
+        "T=2.0: CLK4 rises at 150 ps",
+        "T=2.5: CLK4 rises at 150 ps",
+        "T=4.0: CLK4 rises at 150 ps",
+        "T=2.0: Q fix end rises at 250 ps",
+        "T=2.5: Q fix end rises at 250 ps",
+        "T=4.0: Q fix end rises at 250 ps",
+        "T=2.0: Q1 rises at 300 ps",
+        "T=2.5: Q1 rises at 300 ps",
+        "T=4.0: Q1 rises at 300 ps",
+        "T=2.0: P fix end rises at 1700 ps",
+        "T=2.5: P fix end rises at 1700 ps",
+        "T=4.0: P fix end rises at 1700 ps",
+        "T=2.0: next edge rises at 2000 ps",
+        "T=2.0: P end rises at 2100 ps",
+        "T=2.5: P end rises at 2100 ps",
+        "T=4.0: P end rises at 2100 ps",
+        "T=2.5: next edge rises at 2500 ps",
+        "T=4.0: next edge rises at 4000 ps",
+        "PASS: every arrival time and clock edge is as the lesson quotes, at all three periods",
+        "setup_hold_tb.v:76: $finish called at 500 (10ps)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}
