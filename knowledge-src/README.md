@@ -16,7 +16,8 @@ A folder holds:
   pictures drawn from them by `scripts/knowledge_draw.py`.
 
 `_example/` is a worked example: a half adder with a self-checking testbench,
-and a state machine drawn from data (`detector.toml`).
+a state machine drawn from data (`detector.toml`), a wafer map
+(`teaching-wafer.toml`) and a yield curve.
 The leading underscore keeps it out of the lesson namespace.
 
 ## run.toml
@@ -412,6 +413,105 @@ The types live in one table, `SYMBOLS` in `scripts/knowledge_draw.py`: each
 says how its `[[gate]]` entry is read, how tall it is, how it is drawn and
 whether its value is worked out or given. A new type is one new entry there.
 
+## Wafer maps
+
+`wafer` draws a wafer cut into dies, with defects and bins, from a small TOML
+file (`_example/teaching-wafer.toml`, the teaching wafer of "Testing chips in
+the factory"):
+
+```toml
+radius = 5                      # the wafer's radius, in die units
+die = [1, 1]                    # die width and height
+offset = [0, 0]                 # optional: where a die corner sits (default the centre)
+defects = [[3.5, -2.5], ...]    # defect points (x, y); or instead:
+# seed = 7                      # count points from Python's random.Random(seed),
+# count = 9                     # drawn on the picture as "9 defects placed by ..."
+[[bin]]                         # optional, 1 to 6; default two bins, pass and fail
+name = "pass"                   # the first bin is the passing one, drawn plain
+label = "pass"                  # optional, default the name
+hard = "good"                   # optional: its hard bin (give every bin one, or none)
+[assign]                        # optional: a die's bin, by its grid column and row
+"3,-3" = "continuity"
+[[state]]                       # optional, at most 4: one panel and one stepper state each
+die = [2, 2]                    # any of die, offset, probed, mark, and at
+probed = 20                     # the first 20 dies in probe order show their bin
+mark = ["0,3"]                  # dies outlined twice (the probe card, a picked die)
+at = 2                          # the stepper step (default the state's index)
+```
+
+```
+python3 scripts/knowledge_draw.py wafer --spec teaching-wafer.toml --id wf --label "..."
+python3 scripts/knowledge_draw.py wafer --spec teaching-wafer.toml --id wf --label "..." --format html
+```
+
+Numbers are read exactly (a TOML `1.5` is 3/2). Die (i, j) has its lower-left
+corner at (offset x + i w, offset y + j h); a die is drawn only when it is
+whole, its four corners inside the circle or on it (x^2 + y^2 <= r^2, in
+exact arithmetic). A defect lies in the die that holds it, a die's lower and
+left edges included. A die's bin is its `assign` entry, otherwise `fail` when
+it holds a defect and `pass` when not; a die whose bin is not listed is
+refused. `assign` names dies of the top-level cut, so a state with `assign`
+cannot change `die` or `offset`. Probe order is row by row from the top, the
+first row left to right, turning at each end; a die not yet probed is drawn as
+a smaller box with no bin. Seeded points take each coordinate as
+`(2 * random() - 1) * radius` to two decimal places, x then y, and a point
+outside the circle is drawn again.
+
+The SVG has one rect per die (`rect.kd-wf-die`, with `id`, `data-die="i,j"`
+and `data-bin`), one hatching path per failing bin (`path.kd-wf-hatch`), the
+defects (`circle.kd-wf-defect`, with exact `data-x`, `data-y`), under each
+panel its die count and each bin's count and share, and a legend. Bins carry
+`kd-wf-b0` to `kd-wf-b5` and are told apart without colour: the first bin is
+plain, the others hatched `/`, `\`, crossed, `-` and `|`, the same in the legend,
+in light and dark themes and in print. With states, each panel is a
+`g.kd-wf-state` with `data-state`, `data-kit-at`, `data-dies`, `data-good` (the
+first bin's count) and `data-die`. With `--format html` the counts are a
+table, one row per cut and bin (`tr` with `data-state`, `data-bin`,
+`data-count`, `data-total`), and a second table of hard bins when bins have
+them (`data-hard`).
+
+## Curves from a model
+
+`curve` evaluates a model at build time and draws it with marked values:
+
+```
+python3 scripts/knowledge_draw.py curve --model poisson-yield --x A=0:4 --param D=0.2 \
+    --mark 0.5,1,2,4 --x-label "die area A (cm2)" --id py --label "..."
+```
+
+| Model | Variables | Formula |
+|---|---|---|
+| `poisson-yield` | A, D | Y = e^(-AD) |
+| `negbin-yield` | A, D, alpha | Y = (1 + AD/alpha)^(-alpha) |
+| `defect-level` | Y, T | DL = 1 - Y^(1-T) |
+| `stack-yield` | y, n (whole) | y^n |
+| `bathtub` | t, early, base, wear, tau, life | early e^(-t/tau) + base + wear e^((t-life)/tau) |
+
+`--x NAME=START:END` picks the variable along the x axis; `--param NAME=VALUE`
+gives every other one. `--samples N` is the number of intervals along x
+(default 60, 2 to 400; named so because `--steps` already means stepper
+numbering); a whole-number variable (`n`) is drawn as a point at every whole
+value, never a line, and refuses `--samples`. `--mark` lists x values; each is
+a point (`circle.kd-cv-pt kd-cv-mark`, with `data-x` and `data-y` to 12
+significant digits) with its value beside it, and with `--format html` the
+table lists the marked values (every point when none are marked).
+`--x-label` and `--y-label` name the axes. `bathtub` always carries the
+visible caption "Drawn to explain; teaching model, not measured data", also
+in the text alternative.
+
+`--state KEY=VALUE,...` (repeatable, at most 6) is one stepper state, a
+`g.kd-cv-state` with `data-state` and `data-kit-at`. A state may change
+parameters (`Y=0.5`): then every state draws its own curve, labelled with its
+values, and the base curve is not drawn. It may shade a span,
+`shade=START:END:LABEL`: hatching over the plot and a bracket with its label
+above it, also listed in the text alternative. `at=K` puts it at stepper step
+K (default its index). tcf-07's picture is `--x T=0.9:1 --param Y=0.8 --mark
+0.9,0.99,0.999 --state Y=0.5 --state Y=0.8 --state Y=0.9`.
+
+Models are a registry, `CURVE_MODELS` in `scripts/knowledge_draw.py`: a new
+model is one `CurveModel(variables, evaluate, y, formula, whole=(),
+caption="")` entry and needs no other change.
+
 ## Classes the drawings use
 
 The drawings carry no colours. The kit's stylesheets colour them with the
@@ -419,7 +519,7 @@ site's custom properties (in a player, lines and text in the text colour,
 shapes unfilled; `kd-wave` in `site/knowledge/kit/v1/wave.css`, `kd-fsm` in
 `fsm.css`).
 Classes: `kd` on every drawing, then `kd-tt`, `kd-kmap`, `kd-gate`, `kd-circuit`,
-`kd-bits`, `kd-wheel`, `kd-wave` or `kd-fsm`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
+`kd-bits`, `kd-wheel`, `kd-wave`, `kd-fsm`, `kd-wafer` or `kd-curve`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
 `kd-tt-bg`, `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; K-maps `kd-km-head`,
 `kd-km-rows`, `kd-km-cols`, `kd-km-code` (a Gray code), `kd-km-cell` (with
 `data-row`, `data-in`, `data-value`), `kd-km-box`, `kd-km-m` (the row, `m3`),
@@ -445,7 +545,11 @@ moves it), and with an overlay `kd-win`, `kd-dim`, `kd-mark`, `kd-ann`, `kd-note
 `kd-sname`, `kd-sout`, `kd-arc` (with `data-t`, `data-from`, `data-to`),
 `kd-edge`, `kd-head`, `kd-cond`, `kd-init`, and table rows `tr[data-step]`
 (with `data-clock`, `data-state`, `data-in`, `data-out`, `data-t`,
-`data-next`); tables `kd-table`, with `tr[data-cycle]` rows.
+`data-next`); wafer maps `kd-wf-edge`, `kd-wf-die`, `kd-wf-b0` to `kd-wf-b5`, `kd-wf-todo`,
+`kd-wf-hatch`, `kd-wf-mark`, `kd-wf-defect`, `kd-wf-cap`, `kd-wf-swatch`, `kd-wf-key`,
+`kd-wf-state`, `kd-note`; curves `kd-cv-formula`, `kd-cv-title`, `kd-cv-axis`, `kd-tick`,
+`kd-cv-tick`, `kd-cv-line`, `kd-cv-pt`, `kd-cv-mark`, `kd-cv-val`, `kd-cv-key`,
+`kd-cv-state`, `kd-cv-shade`, `kd-dim`, `kd-cv-ann`, `kd-note`; tables `kd-table`, with `tr[data-cycle]` rows.
 
 A waveform becomes a cursor with the kit's `data-kit="wave"` (`site/README.md`,
 "Knowledge kit"): put the drawn SVG and its `--format html` table inside one
