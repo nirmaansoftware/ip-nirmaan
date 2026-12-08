@@ -157,6 +157,10 @@ worked example in this blueprint uses a source's numbers.
 | W-2C | Wikipedia, "Two's complement", https://en.wikipedia.org/wiki/Two%27s_complement | background only | CC BY-SA 4.0 |
 | W-CMP | Wikipedia, "Digital comparator", https://en.wikipedia.org/wiki/Digital_comparator | background only | CC BY-SA 4.0 |
 | W-ALU | Wikipedia, "Arithmetic logic unit", https://en.wikipedia.org/wiki/Arithmetic_logic_unit | background only | CC BY-SA 4.0 |
+| WB-LO | Wikibooks, Digital Circuits, "Logic Operations" (notation; properties; simplification; duality), revision 4666746, https://en.wikibooks.org/wiki/Digital_Circuits/Logic_Operations | free, no login; added by the dl-04 builder, read 2026-12-07 | CC BY-SA 4.0 |
+| WB-ED | Wikibooks, Digital Circuits, "Encoders-Decoders" (encoder and decoder definitions; the 4:2 encoder table; a short stub, used only beside K9, M4 or W-PE), https://en.wikibooks.org/wiki/Digital_Circuits/Encoders-Decoders | free, no login; added by the dl-06 builder, read 2026-12-07 | CC BY-SA 4.0 |
+| W-PE | Wikipedia, "Priority encoder", https://en.wikipedia.org/wiki/Priority_encoder | background only, never the only source of a row; added by the dl-06 builder | CC BY-SA 4.0 |
+| W-1H | Wikipedia, "One-hot" (the name of the term; the idea is in M4), https://en.wikipedia.org/wiki/One-hot | background only; added by the dl-06 builder | CC BY-SA 4.0 |
 | G1 | GATE 2026 EC syllabus, https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/EC_2026_Syllabus.pdf | free, no login; text read with pdftotext | coverage check only, never cited on a page |
 | G2 | GATE 2026 EE syllabus, https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/EE_2026_Syllabus.pdf | free, no login; text read with pdftotext | coverage check only, never cited on a page |
 
@@ -173,6 +177,15 @@ so the lecture list could not be read without a browser).
 The ShareAlike and NonCommercial licences above apply to the sources' text and
 figures. Nothing from them is reproduced; lessons state facts in our own words
 and cite.
+
+Sources whose access column names a builder were added by that lesson's builder and are recorded, with
+the date read and the licence as stated, in that lesson's fact-check file
+(`docs/knowledge-factcheck/<slug>.md`). Under the quoting rule
+(`docs/KNOWLEDGE_RULES.md` section 6; council record 2026-12-07, addendum A1)
+the Kuphaldt book and Wikibooks are open for reuse and may be quoted in
+fact-check files within its limits; MIT OpenCourseWare (NonCommercial) gets a
+locator and our paraphrase; Wikipedia is open but background only, never the
+only source of a row.
 
 ## Lesson rows
 
@@ -191,8 +204,15 @@ and cite.
 - **Warm-up:** none (lesson 1).
 - **Central picture:** an 8-bit register (`bits`) with the bit number above
   each cell, place weights 128 down to 1 below the cells, and a readout in decimal and hex. Predict: the register
-  shows 1011 0110; "write the hex before you press Next" (B6).
-- **Drawn by:** `bits`.
+  shows 1011 0110; "write the hex before you press Next" (B6). As built, the
+  register shows the unsigned and hex readings only, so no signed reading
+  appears one lesson before two's complement, and every reading it can reach
+  is in a folded 256-row table under it. The predict moment hides the steps
+  list, the register's reading line and that fold; the cells and weights stay
+  in view.
+- **Drawn by:** `bits --readings unsigned,hex` (the reading line marked with
+  `--answer`), and `bit-states` for the folded 256-row table and the stop 4
+  nibble table, neither with a signed column.
 - **Kit:** `bits`, `stepper`, `quiz`.
 - **Stops:**
   1. A bit is one of two values.
@@ -238,9 +258,15 @@ and cite.
   (0 to 15) and its signed value (-8 to 7), with the wrap between 0111 and 1000
   marked; beside it a `bits` row for the sum. Predict: "6 + 3 in 4 bits: predict
   the signed result before you press Next" (1001, read as -7: overflow, no
-  carry out).
-- **Drawn by:** needs drawer: wheel (the number wheel); `bits` for the sum row.
-  The lesson does not start until the `wheel` drawer merges.
+  carry out). As built, the wheel is drawn with no step and stays in view
+  during the predict, because it is the tool the learner predicts with; the
+  sum row is drawn at the first number, 0110, and the learner sets it to the
+  sum after predicting. The wheel drawn with a step is used in stop 5, for
+  (-2) + (-3), the carry-without-overflow case.
+- **Drawn by:** `wheel --width 4` (merged) for the number wheel;
+  `bits --signed --readings unsigned,signed` and `bit-states` for the sum row
+  and its 16-row table. The wheel's own table is left out, because the sum
+  row's table holds the same patterns with both readings (byte budget).
 - **Kit:** `bits`, `stepper`, `quiz`.
 - **Stops:**
   1. Why not a plain sign bit: sign and magnitude has two zeros.
@@ -249,11 +275,13 @@ and cite.
   4. The range is uneven: -8 to 7, and -8 has no positive partner.
   5. Carry out and overflow are different checks.
   6. Subtracting is adding the negative.
-- **Worked example:** -5 in 4 bits: 5 is 0101, inverted 1010, plus one 1011.
-  Check: -8 + 2 + 1 = -5. Then two sums: (-2) + (-3) = 1110 + 1101 = 1 1011:
+- **Worked example:** -3 in 4 bits: 3 is 0011, inverted 1100, plus one 1101.
+  Check: -8 + 4 + 1 = -3. (Not -5, as first planned: -5 and 7 + (-5) are K2's
+  own worked examples, which the quoting rule, A1, never copies.) Then two sums: (-2) + (-3) = 1110 + 1101 = 1 1011:
   carry out 1, result 1011 = -5, correct, no overflow. 6 + 3 = 0110 + 0011 =
   1001: no carry out, but two positives gave a negative, so it overflowed.
-- **Try it:** negate 1000 with the stepper and see that it comes back as 1000.
+- **Try it:** negate 1000 by hand on the sum row (`bits`): flip every bit, add
+  one, and see that it comes back as 1000.
 - **Check yourself:**
   1. (O1) Write -20 as 8 bits. Answer: 1110 1100.
   2. (O2) What range does 8-bit two's complement cover? Answer: -128 to 127.
@@ -264,8 +292,8 @@ and cite.
 - **Terms:** signed number, unsigned number, two's complement, sign bit, carry out, overflow.
 - **Recorded run:** none.
 - **Simplified model:** not needed.
-- **Go deeper:** the overflow check as the carry into the top bit compared with the carry out of it (T8, W-2C); sign extension when widening a number (needs a source read in full before it is kept; W-2C alone is background only); why hardware prefers two's complement: one adder for both signs (K2, T8).
-- **Sources:** K2 (negative binary numbers; subtraction; overflow), M1 (two's complement; range; the top bit as a negative weight), T8 (asymmetric range; overflow when the carry into the sign bit differs from the carry out). W-2C for background.
+- **Go deeper:** the overflow check as the carry into the top bit compared with the carry out of it (T8); why hardware prefers two's complement: one adder for both signs (K2, T8). Sign extension is left out: no free source read in full states the rule (W-2C is background only, and K2 shows -5 in 8 bits without stating it).
+- **Sources:** K2 (negative binary numbers; subtraction; overflow), M1 (two's complement; range; the top bit as a negative weight), T8 (asymmetric range; overflow when the carry into the sign bit differs from the carry out; slides 2, 4 and 7 only: slide 3 is marked as Katz and Borriello's material, used with permission rather than under the OCW licence, so it is not cited). W-2C is not used on the page.
 - **Passes:** check pass. No domain pass.
 
 ### dl-03: Gates and truth tables (pilot lesson, W0-10)
@@ -287,10 +315,13 @@ and cite.
   row lit. Predict: "the gate is NAND and both inputs are 1: predict the output,
   then press Next" (0). A second predict runs on the worked example's truth
   table, row ABC = 101; the three-gate circuit itself is not drawn until the
-  `circuit` drawer lands (the table carries the lesson).
-- **Drawn by:** needs drawer: `gate` (one gate symbol), and `truth-table` (the
-  gate's table and the worked example's table; exists). The pilot does not
-  start until the `gate` drawer merges in its own pull request (C9, C10).
+  `circuit` drawer lands (the table carries the lesson). As built, the
+  picture is a stepper in predict mode over five gate players (NAND, AND, OR,
+  NOR, XOR), one per step, each with its symbol and table; before the first
+  Next the steps list and NAND's drawing are hidden.
+- **Drawn by:** `gate --expect` (merged; each gate's symbol and table from one
+  gate expression), and `truth-table --expect` for NOT, the NAND-only table and
+  the worked example's table. The worked example's circuit is not drawn yet.
 - **Kit:** `gates`, `stepper`, `quiz`.
 - **Stops:**
   1. A gate is a rule from inputs to one output.
@@ -314,7 +345,7 @@ and cite.
 - **Recorded run:** none. The gate tables are drawn at build time by `scripts/knowledge_draw.py` and checked exhaustively against the Python reference (C10).
 - **Simplified model:** "Simplified model: outputs change the instant an input changes. Real gates take a short time to respond."
 - **Go deeper:** a CMOS NAND as two p-type transistors in parallel and two n-type in series, so that in CMOS the NAND is the one-stage gate and an AND is a NAND followed by an inverter (K3 CMOS gate circuitry, M4). This stays in Go deeper only; no question tests it. XNOR; wide gates built from two-input gates (M4). Link back to `inside-a-chip` (live) for switches.
-- **Sources:** K3 (gate sections; CMOS gate circuitry; gate universality), M4 (truth tables; sum of products; inverting logic and why CMOS favours NAND and NOR).
+- **Sources:** K3 (gate sections; CMOS gate circuitry; gate universality), M4 (truth tables; sum of products; inverting logic and why CMOS favours NAND and NOR), K1 (only for the warm-up and question 6, which come from dl-01).
 - **Passes:** check pass, reading the Go deeper text against the design trap list (NAND and NOR are the natural one-stage CMOS gates). No domain pass.
 
 ### dl-04: Boolean algebra and De Morgan's laws
@@ -333,9 +364,17 @@ and cite.
 - **Central picture:** three circuits on one `gates` picture: NOT(A·B), A' + B'
   and the wrong A'·B', with their tables stepping through the four rows
   together. Predict: "at A = 1, B = 0, do NOT(A·B) and A'·B' agree?" (no: 1
-  against 0). The tables show the true pair agreeing in all four rows.
-- **Drawn by:** needs drawer: circuit (the three small circuits); `truth-table`
-  for their tables. The lesson does not start until the `circuit` drawer merges.
+  against 0). The tables show the true pair agreeing in all four rows. As
+  built, the three circuits are one netlist with three outputs (X a NAND; Y and
+  Z from two shared inverters) in a `gates` player, and a stepper holds the
+  four rows in the order 10, 00, 01, 11, so the first Next answers the predict;
+  its steps list and the circuit's table are held back until then. The stepper
+  and the gates player are driven separately (the kit has no link between
+  them), so the circuit does not step with the tables.
+- **Drawn by:** `circuit` (merged) from the netlist `demorgan.toml`, with its
+  table; `truth-table --expect` for the identity, laws, sum-of-products and
+  worked example tables. A fourth output for NOR was dropped: every layout the
+  drawer accepts crossed the picture with long wires.
 - **Kit:** `gates`, `stepper`, `quiz`.
 - **Stops:**
   1. Notation: · for AND, + for OR, a bar or a prime for NOT.
@@ -347,20 +386,21 @@ and cite.
 - **Worked example:** F = AB + AB' + A'B. AB + AB' = A(B + B') = A·1 = A, so
   F = A + A'B = A + B, checked against the four-row table. Then De Morgan:
   NOT(A + BC) = A'·(BC)' = A'(B' + C').
-- **Try it:** step the four input rows for NOT(A + B) and A'·B' and confirm they
-  agree in every row.
+- **Try it:** press the four input rows on the gates player and compare Z
+  (A'·B') with the NOR rule from dl-03, NOT(A + B); they agree in every row.
+  The laws table in stop 4 shows (A + B)' beside A'·B'.
 - **Check yourself:**
   1. (O2, misconception) Which equals NOT(A + B): A' + B' or A'·B'? Answer: A'·B'.
   2. (O1) Simplify A + AB. Answer: A.
   3. (O1) Simplify (A + B)(A + B'). Answer: A (multiply out: A + AB' + AB + BB' = A).
   4. (O2) A NOR gate is the same as which gate with both inputs inverted? Answer: AND.
   5. (O3) Write the sum of products for a 2-input function that is 1 only for rows AB = 01 and 10. Answer: A'B + AB' (the XOR).
-  6. (two lessons back: dl-02) In 4-bit two's complement, what is 1111? Answer: -1.
+  6. (two lessons back: dl-02) In 4-bit two's complement, what is 1111? Answer: -1. dl-02 is not a prerequisite of this lesson; the course publishes whole, so dl-02 is live before this question is.
 - **Terms:** Boolean algebra, complement, De Morgan's laws, sum of products, minterm.
 - **Recorded run:** none.
 - **Simplified model:** the `gates` line from dl-03.
 - **Go deeper:** duality; product of sums and maxterms (K8 minterm versus maxterm); the consensus identity, which returns in "Delay and glitches" in the next course.
-- **Sources:** K7 (identities; rules for simplification; DeMorgan's theorems; truth tables into expressions), M4 (De Morgan's law; sum of products; NAND/NAND forms).
+- **Sources:** K7 (identities; rules for simplification; DeMorgan's theorems; truth tables into expressions), M4 (De Morgan's law; sum of products; NAND/NAND forms), WB-LO (notation and order of operations; properties; duality), K8 (the words minterm and maxterm, which K7 does not use), K2 (stop 1's binary sum; question 6, from dl-02).
 - **Passes:** check pass. No domain pass.
 
 ### dl-05: Simplifying with K-maps
@@ -381,10 +421,16 @@ and cite.
   10) beside its truth table; the stepper moves each row into its cell, then
   draws the groups. Predict: for F = Σm(0, 2, 4, 6), "can the cells in columns
   00 and 10 be grouped?" (yes: the edges wrap, giving one group of four, F = C').
-- **Drawn by:** needs drawer: kmap (fed by the same truth table data, every cell
-  checked against the table by a test); `truth-table` for the table beside it.
-  The simplified form is checked against the table as truth table rows, not as
-  a drawn circuit. The lesson does not start until the `kmap` drawer merges.
+  As built, the readout gives the setting first (F is 1 in the map's first and
+  last columns, which are drawn apart) and then asks whether those four 1s can
+  form one group; the map's text alternative stops at the cells, so a screen
+  reader does not hear the answer before Next.
+- **Drawn by:** `kmap` (merged; every cell and group checked against the
+  table); `truth-table --expect` for the table beside it. The simplified form
+  is checked against the table as truth table rows, not as a drawn circuit:
+  the `gates` player holds the drawn table of F and G = A'C' + BC (both held to
+  10110001), three input buttons and the readout, and no drawn symbol, since
+  no single gate stands for A'C' + BC.
 - **Kit:** `stepper`, `gates` (to check the simplified form against the table), `quiz`.
 - **Stops:**
   1. Why simplify: fewer gates and fewer inputs per gate.
@@ -394,21 +440,24 @@ and cite.
   5. Reading the answer, and checking it.
   6. Four inputs.
 - **Worked example:** F(A, B, C) = Σm(0, 2, 3, 7). Group m0 with m2 (A = 0,
-  C = 0): A'C'. Group m3 with m7 (B = 1, C = 1): BC. F = A'C' + BC: 2 terms and
-  4 literals, against 4 terms and 12 literals for the sum of minterms. Four
-  inputs: Σm(0, 2, 8, 10) is the four corners, F = B'D'.
+  C = 0): A'C'. Group m3 with m7 (B = 1, C = 1): BC. F = A'C' + BC: two terms
+  of 2 inputs, against four terms of 3 inputs for the sum of minterms (the
+  same numbers as 4 literals against 12, said without the new word literal).
+  Four inputs: Σm(0, 2, 8, 10) is the four corners, F = B'D'.
 - **Try it:** in the worked example, add a third group m2 with m3 and see that
-  its term A'B covers nothing new.
+  its term A'B covers nothing new. The map with the third group is pasted in
+  the drawer's table form (`kmap --format html`), not as a drawing, to keep
+  the page within 45,000 bytes.
 - **Check yourself:**
   1. (O1, misconception) In a 3-input map with columns BC, what is the third column? Answer: 11.
   2. (O2) Which cells are neighbours of m0 in a 3-input map? Answer: m1, m2 (across the edge) and m4.
-  3. (O3) Simplify Σm(1, 3, 5, 7). Answer: C.
+  3. (O3) Simplify Σm(0, 1, 4, 5). Answer: B'. (Replaces Σm(1, 3, 5, 7), answer C, a worked result in K8: A1 never copies a source's worked example.)
   4. (O2) Why can a group never hold three cells? Answer: a group is one product term in which some inputs take every value, so its size is a power of two.
   5. (two lessons back: dl-03) How many NAND gates make an OR? Answer: three: two as NOTs on the inputs, then one NAND.
 - **Terms:** Karnaugh map, Gray code, prime implicant (Go deeper), don't care (Go deeper).
 - **Recorded run:** none.
 - **Simplified model:** the `gates` line from dl-03 on the checking picture.
-- **Go deeper:** don't care cells (K8); prime implicants (M4); grouping the 0s for a product of sums (K8); why large functions are simplified by other methods than maps (only with a source read in full).
+- **Go deeper:** don't care cells (K8); prime implicants (M4); grouping the 0s for a product of sums (K8); why large functions are simplified by other methods than maps (read in full in K8 "Introduction" and M4 slide 13).
 - **Sources:** K8 (Venn diagram to map; simplification; Gray code adjacency; don't care cells; 4-variable maps), M4 (K-maps: Gray-code layout, implicants, prime implicants).
 - **Passes:** check pass. No domain pass.
 
@@ -426,26 +475,36 @@ and cite.
   inputs.
 - **Warm-up:** from dl-04: "Write the sum of products for a 2-input function
   that is 1 only when A = 1 and B = 0" (AB').
-- **Central picture:** a 4-to-1 multiplexer with its select code as a 2-bit
-  `bits` row and its four data inputs as buttons; the chosen path is lit.
-  Predict: "S1S0 = 10: which input reaches the output?" (I2).
-- **Drawn by:** needs drawer: circuit (the multiplexer with its lit path);
-  `bits` for the select code; `truth-table` for the lookup-table stop. The
-  lesson does not start until the `circuit` drawer merges.
+- **Central picture:** the select half of a 4-to-1 multiplexer in a `gates`
+  player: S1 and S0 drive the four enable lines E0 to E3 (4 rows), the chosen
+  line lit. Predict: "S1S0 = 10: which input reaches the output?" (I2). Stop 2
+  states the other half, Y = E0·I0 + E1·I1 + E2·I2 + E3·I3, beside a 2-to-1
+  multiplexer whose data inputs are buttons (8 rows); the select half doubles
+  as the 2-to-4 decoder of stop 3. Byte budget: the planned 4-to-1 multiplexer
+  with four data buttons and a 2-bit select row measured 51,068 own bytes
+  against 45,000.
+- **Drawn by:** `circuit` (merged) from two netlists with `expect` (the select
+  half; the 2-to-1 multiplexer); `bits` for the four select lines of a 16-to-1
+  multiplexer in stop 1, not in the central picture (a gates player and a bit
+  row cannot share buttons without a page script); `truth-table --expect` for
+  the encoder tables and the lookup-table stop.
 - **Kit:** `gates`, `bits`, `stepper`, `quiz`.
 - **Stops:**
   1. A multiplexer is a switch steered by a number.
   2. Inside a 2-to-1 multiplexer: Y = S'·I0 + S·I1.
   3. A decoder: n inputs, 2^n outputs, exactly one high.
-  4. Encoders, and the priority encoder.
+  4. Encoders, and the priority encoder (a drawn table of a plain 4-to-2
+     encoder beside a priority encoder, so the O3 misconception reads row by
+     row).
   5. A multiplexer as a lookup table for any function.
   6. A demultiplexer: a decoder with a data input.
 - **Worked example:** a 2-to-4 decoder with input 10 drives Y2 high and the
   others low. A 4-input priority encoder with I3..I0 = 0110 outputs 10 (I2 is
   the highest input that is on) and a valid bit of 1. A 4-to-1 multiplexer with
   S1 = A, S0 = B and data inputs 0, 1, 1, 0 is an XOR: A = 1, B = 0 selects I2 = 1.
-- **Try it:** change the four data inputs to 0, 0, 0, 1 and step the four
-  select codes: the multiplexer is now an AND.
+- **Try it:** with the four data inputs tied to 0, 0, 0, 1 (stated, not
+  pressed), step S1 and S0 in the picture and watch E3, which equals Y: the
+  multiplexer is now an AND of S1 and S0.
 - **Check yourself:**
   1. (O1) A 4-to-1 multiplexer has S1S0 = 01 and inputs I0..I3 = 1, 0, 1, 1. Output? Answer: 0 (I1).
   2. (O2, misconception) How many select lines does a 16-to-1 multiplexer need? Answer: 4.
@@ -455,8 +514,8 @@ and cite.
 - **Terms:** multiplexer, select line, decoder, one-hot, encoder, priority encoder, demultiplexer.
 - **Recorded run:** none.
 - **Simplified model:** the `gates` line from dl-03.
-- **Go deeper:** building a 16-to-1 multiplexer from 4-to-1s; multiplexers as universal elements and lookup tables (M4); decoders inside memories (M4). Code converters (binary to Gray) only if a source is read in full.
-- **Sources:** K9 (decoder; encoder; demultiplexers; multiplexers), M4 (multiplexers, their use as lookup tables and universality; decoders in ROMs), WB-M (a multiplexer as a controlled switch; select inputs).
+- **Go deeper:** building a 16-to-1 multiplexer from 4-to-1s; multiplexers as universal elements and lookup tables (M4); decoders inside memories (M4). Code converters (binary to Gray) are not included: no source was read in full for them.
+- **Sources:** K9 (decoder; encoder; demultiplexers; multiplexers), M4 (multiplexers, their use as lookup tables and universality; decoders in ROMs), WB-M (a multiplexer as a controlled switch; select inputs), WB-ED (encoder and decoder definitions; the 4:2 encoder table), K7 (the notation, the warm-up and question 5, from dl-04). W-PE and W-1H for background: K9 names the multiple-input problem but not the priority rule, and no listed source names one-hot; neither is the only source of a row.
 - **Passes:** check pass. No domain pass.
 
 ### dl-07: Adders: half, full and ripple carry
@@ -473,21 +532,30 @@ and cite.
   worst case is a carry that passes every stage.
 - **Warm-up:** from dl-03: "What does XOR output when exactly one input is 1?"
   (1: the sum bit of a column).
-- **Central picture:** a 4-bit ripple-carry adder of four full adders, operands
-  as `bits` rows, the carry drawn between stages. The stepper moves the carry
-  one stage per step for 0111 + 0001. Predict: "after the first step, is the top
-  sum bit right yet?" (no: it waits for the carry).
-- **Drawn by:** needs drawer: circuit (four full adders in a chain); `bits` for
-  the operands and sum; `truth-table` for the full adder's table. The lesson
-  does not start until the `circuit` drawer merges.
+- **Central picture:** a predict stepper over four stored `bits` drawings of
+  the 4-bit sum, one after each step of the teaching model for 0111 + 0001,
+  with the carry into each stage named in the step text; A and B are written
+  as text above the sum rows (drawing them as `bits` rows put the page over
+  its byte budget). Predict: the sum after step 1: is its top bit right yet?
+  (no: it waits for the carry). Not the planned chain of four full adders: the
+  `circuit` drawer takes at most 6 inputs and 12 gates (four full adders need
+  9 and 20) and stores no per-step states.
+- **Drawn by:** `bits` for the four sum rows and the worked example's bit row
+  (with `bit-states`); `circuit` for the full adder with its table, and in
+  stop 4 for two full adders in a chain (`rca2.toml`, 5 inputs, 10 gates) as a
+  static picture of its first row, its 32-row table left out for the byte
+  budget; `truth-table` for the half adder's table.
 - **Kit:** `gates`, `bits`, `stepper`, `quiz`.
 - **Stops:**
   1. Adding one column in binary.
   2. The half adder: S = A XOR B, C = A AND B.
   3. The full adder: three inputs, built from two half adders and an OR.
-  4. Chaining full adders: the ripple-carry adder.
+  4. Chaining full adders: the ripple-carry adder (two stages drawn, stage 0
+     on the left so the carry runs left to right; a 4-bit adder repeats the
+     pattern).
   5. The carry ripples: delay grows with width.
-  6. The same adder subtracts: invert B, carry in 1.
+  6. The same adder subtracts: invert B, carry in 1 (worked on 0111 - 0011, so
+     that dl-07 and dl-08 share no worked example).
 - **Worked example:** 0111 + 0001. Column 0: 1 + 1 = 0, carry 1. Column 1:
   1 + 0 + 1 = 0, carry 1. Column 2: 1 + 0 + 1 = 0, carry 1. Column 3:
   0 + 0 + 1 = 1, carry 0. Sum 1000. Teaching model, not a real process: if
@@ -496,18 +564,19 @@ and cite.
   bit at 4 units; a 32-bit adder can need 32.
 - **Try it:** step 0100 + 0010: starting from carries at 0, no carry changes,
   so every sum bit is right after the first step. The adder cannot know that,
-  so the clock must still allow for the worst case. Compare with 0111 + 0001.
+  so a design must still allow time for the worst case (clocks are the next
+  course). Compare with 0111 + 0001.
 - **Check yourself:**
   1. (O1) A full adder gets 1, 0 and carry in 1. S and carry out? Answer: S = 0, carry out = 1.
   2. (O2) 0110 + 0011 in 4 bits? Answer: 1001 (6 + 3 = 9), carry out 0.
   3. (O3, misconception) In the teaching model, an 8-bit ripple adder takes up to 8 units. What about 16 bits? Answer: up to 16 units.
-  4. (O1) Why can a half adder only be the lowest column? Answer: it has no carry input.
-  5. (two lessons back: dl-05) Simplify the 3-input function Σm(0, 1, 2, 3). Answer: A'.
+  4. (O1) Why can a half adder add only the lowest column? Answer: it has no carry input. (Worded so because K9 says the lowest bits also go through a full adder in practice; stop 4 says why.)
+  5. (two lessons back: dl-05) F(A, B, C) is 1 only in rows 100 and 101. Simplify it. Answer: AB'. (Replaces Σm(0, 1, 2, 3), answer A', which is K8's own example: A1 never copies a source's worked example.)
 - **Terms:** half adder, full adder, carry in, ripple-carry adder.
 - **Recorded run:** none. The ripple steps are stored states from the Python reference with one time unit per stage; real waveforms with gate delays start in "Delay and glitches" in the next course.
 - **Simplified model:** "Simplified model: each stage settles its sum and carry one time unit after its carry in arrives. Real stage delays differ."
 - **Go deeper:** carry-lookahead (carry delay growing with log N rather than N) and carry-select (two halves computed for both carries, a multiplexer choosing) (M8, T8); generate and propagate signals.
-- **Sources:** K9 (half adder; full adder from two half adders; chained adders wait for each carry), M8 (the carry chain is the critical path; latency grows linearly with width; lookahead and select), T8 (ripple carry structure; subtraction with the carry in set to 1).
+- **Sources:** K9 (half adder; full adder from two half adders; chained adders wait for each carry), M8 (the carry chain is the critical path; latency grows linearly with width; lookahead and select), T8 (ripple carry structure; subtraction with the carry in set to 1), K2 (binary addition; negative numbers; subtraction), K8 (only for question 5, from dl-05).
 - **Passes:** check pass. No domain pass (the delays are a labelled teaching model; real timing is the next course).
 
 ### dl-08: Comparators and a tiny ALU
@@ -529,9 +598,21 @@ and cite.
   operation code (00 AND, 01 OR, 10 ADD, 11 SUB) steering a 4-to-1
   multiplexer, and flags Z, C, N and V. Predict: "A = 1000, B = 0111, SUB: does
   the signed reading say A < B?" (yes, -8 < 7, although N = 0, because V = 1).
-- **Drawn by:** needs drawer: circuit (the tiny ALU and its multiplexer); `bits`
-  for A, B, the result and the flags. The lesson does not start until the
-  `circuit` drawer merges.
+  As built, a predict stepper over drawn parts: A and B as `bits` rows read
+  unsigned and signed, and the ALU as its table of results, each result bit a
+  4-to-1 multiplexer over op1 and op0; the flags are worked out in the steps
+  in words, and the predict is answered at step 4. The whole ALU is not drawn
+  as a circuit: A, B and the operation code are 10 inputs, far over the
+  `circuit` drawer's 6 inputs and 12 gates.
+- **Drawn by:** `bits` for A, B and the Try it bit row; `truth-table --expect`
+  for the ALU's table of results; `circuit` for two static drawings showing
+  their first row (the catalog kit has no `gates`): a 2-bit equality
+  comparator in stop 1 (a 4-bit one needs 8 inputs; its 16-row table left out
+  for the byte budget, the rule given in words) and the subtractor's top
+  column in stop 4 (3 inputs, 8 gates, with its 8-row table; V drawn as a
+  labelled inner net, because with N, C, V and LT all as outputs their value
+  labels overlap). The flags are not a `bits` row: that drawer reads a row as
+  a number with place weights.
 - **Kit:** `bits`, `stepper`, `quiz`.
 - **Stops:**
   1. Equal or not: XNOR each bit pair, then AND the results.
@@ -539,15 +620,19 @@ and cite.
   3. Unsigned: no carry out means A < B. C here is the carry out of
      A + B' + 1, so C = 1 means no borrow.
   4. Signed: the sign of the result, flipped when the subtraction overflowed.
-  5. A tiny ALU: four operations and a multiplexer.
+  5. A tiny ALU: four operations and a multiplexer. ADD and SUB can share one
+     adder, one control bit (op0 here) choosing B or B' and giving the carry
+     in (T8 slide 7).
   6. Flags.
 - **Worked example:** A = 0101 (5), B = 0011 (3): 0101 + 1100 + 1 = 1 0010.
   Result 0010 = 2, C = 1 (A >= B unsigned), Z = 0, so A > B. Then A = 1000,
   B = 0111: 1000 + 1000 + 1 = 1 0001. Result 0001, C = 1, so unsigned 8 >= 7.
   N = 0, but the carry into the top bit is 0 and the carry out is 1, so V = 1:
   the sign is wrong, and signed A < B (-8 < 7).
-- **Try it:** with SUB, set A = 0011, B = 0101 (both readings agree: 3 < 5),
-  then A = 1110, B = 0010 (unsigned 14 > 2, signed -2 < 2), and watch C, N and V.
+- **Try it:** with SUB, work A = 0011, B = 0101 (both readings agree: 3 < 5),
+  then A = 1110, B = 0010 (unsigned 14 > 2, signed -2 < 2), and open a reveal
+  with C, N and V; a bit row reads each pattern unsigned and signed. There is
+  no live ALU to set: that needs a gates player or a page script.
 - **Check yourself:**
   1. (O1) 0110 - 0010 with the adder: result and flags? Answer: 0110 + 1101 + 1 = 1 0100: result 0100 (4), Z = 0, C = 1, N = 0, V = 0.
   2. (O2, misconception) Compare 1011 and 0100 unsigned and signed. Answer: unsigned 11 > 4; signed -5 < 4.
@@ -558,8 +643,8 @@ and cite.
 - **Terms:** comparator, arithmetic logic unit (ALU), operation code, status flag.
 - **Recorded run:** none.
 - **Simplified model:** "Simplified model: no delay; the result and flags appear at once."
-- **Go deeper:** a magnitude comparator that looks from the top bit down (W-CMP, background); ALUs built from separate modules whose unused inputs are held still to save power (M8); the parity flag (W-ALU, background).
-- **Sources:** K2 (subtraction by adding the complement; overflow), K3 (XNOR is 1 when its inputs are equal), T8 (a comparator built from a subtractor with N and Z flags; overflow rule), M8 (an ALU with arithmetic, Boolean, shift and comparison modules). W-CMP and W-ALU for background.
+- **Go deeper:** a magnitude comparator that looks from the top bit down (W-CMP, background); ALUs built from separate modules whose unused inputs are held still to save power (M8); the parity flag (W-ALU, background). The parity flag rests on W-ALU alone, as the builder records; under A1 Wikipedia is never the only source of a row, so the owner seat confirms the item or names a second source.
+- **Sources:** K2 (subtraction by adding the complement; overflow), K3 (XNOR is 1 when its inputs are equal), T8 (a comparator built from a subtractor with N and Z flags; overflow rule; one adder for ADD and SUB), M8 (an ALU with arithmetic, Boolean, shift and comparison modules), M1 (the two's complement weights the signed rule is derived from). W-CMP and W-ALU for background.
 - **Source note for the builder:** T8's comparator slide gives A < B as the sign
   of the result alone, which holds only when the subtraction does not
   overflow; the lesson must not repeat that shortcut. No source opened on
@@ -624,20 +709,28 @@ check) and accepted them with required changes, which this version carries.
 ## Gaps and planned drawers
 
 **Drawers.** Every picture is drawn at build time by `scripts/knowledge_draw.py`
-(C10). Four drawers that these courses need do not exist yet. Each lands in its
-own pull request (C9, C10), and a lesson whose picture needs one does not start
-until that drawer merges:
+(C10). The four drawers this course was waiting for, `gate`, `circuit`, `kmap`
+and `wheel`, each merged in its own pull request (C9, C10). Lessons dl-01 to
+dl-07 were built with the drawers below; dl-08 (comparators-and-alu) is still
+planned (status "planned" in `scripts/knowledge_catalog/digital-logic.toml`), so
+its entries are the drawers it is planned to use:
 
-| Drawer | What it draws | Lessons that need it |
+| Drawer | What it draws | Used by (as built; dl-08 planned) |
 |---|---|---|
-| `gate` | one gate symbol | dl-03 (the pilot) |
-| `circuit` | a few gates laid out from a small netlist, evaluated by the same Python reference as the truth tables | eight lessons: dl-03 (later, for the worked example's circuit), dl-04, dl-06, dl-07, dl-08, cft-01, cft-05, cft-06 |
-| `kmap` | a K-map from the same truth table data, with a test that checks every cell against the table | dl-05 |
-| `wheel` | the n-bit number wheel from a width, using `from_bits` for both the unsigned and the signed reading | dl-02 |
+| `truth-table` | a truth table, every input row evaluated, columns held by `--expect`; `--steps` numbers its rows for the stepper | dl-03, dl-04, dl-05, dl-06, dl-07, dl-08 |
+| `gate` | one gate symbol and its table from one gate expression, for the gates player | dl-03 |
+| `circuit` | a few gates laid out from a small netlist (at most 6 inputs and 12 gates), evaluated by the same Python reference as the truth tables, with its table of rows | dl-04, dl-06, dl-07, dl-08 (static drawings); cft-01, cft-05 |
+| `kmap` | a K-map from the same truth table data, every cell and group checked against the table; `--steps` and `--answer` for the stepper and the predict | dl-05 |
+| `bits`, `bit-states` | a row of bits read unsigned, signed or hex, and a table of every pattern for the kit's bit register; `--answer read` marks the reading | dl-01, dl-02, dl-07, dl-08 |
+| `wheel` | the n-bit number wheel, with both the unsigned and the signed reading, and an optional step | dl-02 |
+| `wave`, `fsm` | waveforms and state machines | the next course (see its blueprint) |
+| `folder` | regenerates every picture listed in a lesson's `run.toml`; `--check` fails on any drift | every lesson |
 
-The pilot dl-03 waits for `gate` (its truth tables use the existing
-`truth-table` drawer), not for `circuit`: the worked example's circuit is added
-once `circuit` lands.
+Still missing: no drawer this course needs. dl-03's worked example circuit is
+not drawn yet; `circuit` can now draw it. The limits of the existing drawers
+that the builders worked around (the `circuit` size cap, no `--answer` on
+`circuit` or `wheel`, the `kmap` sum line's step, and the rest) are listed in
+"Follow-ups for the drawers and kit" at the end of this file.
 
 **Floating point.** The GATE EC syllabus lists floating-point numbers; this
 course has no lesson and no Go deeper note on them. R1's scope is fixed at 8
@@ -675,3 +768,29 @@ lessons = [
   {id = "dl-08", slug = "comparators-and-alu", title = "Comparators and a tiny ALU", level = "S", status = "planned", tagline = "Comparing by subtracting, and one block that adds, subtracts, ANDs and ORs.", prerequisites = ["dl-02", "dl-06", "dl-07"], kit = ["bits", "stepper", "quiz"]},
 ]
 ```
+
+## Follow-ups for the drawers and kit
+
+Gaps the Wave 1 builders met, each recorded in the lesson's fact-check file.
+None blocked a lesson; each was worked around as its row says.
+
+- `kmap`: the sum line under a map has no step number, so under `--steps` it
+  shows from step 1 while the group it reads appears later; giving it the
+  last group's step would fix every map (dl-05).
+- `circuit`: at most 6 inputs and 12 gates, and no stored per-step states, so
+  a 4-bit ripple-carry adder or the tiny ALU cannot be drawn (dl-07, dl-08).
+- `circuit`: no `--answer` option, so a page wraps the circuit's table in an
+  answer mark of its own (dl-04).
+- `circuit`: layout with several outputs: a fourth output crossed the picture
+  with long wires (dl-04), and with four outputs two value labels along the
+  bottom overlap (dl-08).
+- `wheel`: no `--answer` option, so a wheel drawn with a step cannot sit in a
+  predict moment without hiding the whole wheel (dl-02).
+- `bits`: every box is labelled as a bit with a place weight and the row is
+  read as a number, so status flags cannot be drawn as a row (dl-08).
+- `bit-states`: marking the reading columns of the 256-row table as answers
+  adds about 13 KB, so the page hides the whole fold instead (dl-01).
+- Kit: no link from a stepper to a `gates` player, so a stepper's rows and a
+  circuit's inputs cannot move together (dl-04).
+- Kit: a `gates` player and a `bits` row cannot share buttons without a page
+  script (dl-06).
