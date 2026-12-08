@@ -1,0 +1,54 @@
+$date <stripped> $end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module x_tb $end
+$var wire 1 ! y $end
+$var wire 1 " or1 $end
+$var wire 2 # inc [1:0] $end
+$var wire 1 $ and1 $end
+$var wire 1 % and0 $end
+$var reg 1 & r $end
+$var integer 32 ' errors [31:0] $end
+$scope module dut $end
+$var wire 1 % and0 $end
+$var wire 1 $ and1 $end
+$var wire 1 " or1 $end
+$var wire 1 & r $end
+$var wire 2 ( inc [1:0] $end
+$var reg 1 ! y $end
+$upscope $end
+$scope task check $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx (
+b0 '
+x&
+0%
+x$
+bx #
+1"
+0!
+$end
+#10
+1$
+1!
+b10 #
+b10 (
+1&
+#20
+0$
+0!
+b1 #
+b1 (
+0&
+#30

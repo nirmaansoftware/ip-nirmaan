@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "add8.sv": "2dd37de91dcdb462dd059a94e1fa2f7145e51b7db2cb26ca180deaf9a9e9d19b",
+    "add8_tb.sv": "3e025711426818725de3646dbc0567324f355ed3b03bd44b731577215e50380e",
+    "drop_bit.sv": "1e6b16d9b8d007d395be80a37b5b94d81b2e775b7da6da09aa841d9f2083ba84",
+    "extend.sv": "7c2f1b58c09fa8cd15db4d34e2113ab676f5a334e8052b291d696dde7016fc33",
+    "sign_fix.sv": "5e928723b884c486e80d692af9b12674f2cd96a5e80ff4a362023e9f97cbbf58",
+    "sign_mix.sv": "ec4d0b0ec1eaada678acc15bfa111ceede402c1c1e4136cdbd6d5eb35576065d",
+    "traps_tb.sv": "520a0830c6d658f58c900950f641a8ab99c1fd047d8d9b01ca5bf0863ed797c9",
+    "values_tb.sv": "4270324bd9ce3b96f925538ff2434b1f11e79b28aa0fd647003e5ee2132dea2f",
+    "x_demo.sv": "c65d2c1b85cebd2c51d161c09c4d8f87b528b7457f937be2168a810cae82f463",
+    "x_tb.sv": "09e8541fa8e38fb1fa07270239c60dd79eef5e0fcbad19ef3e550f1df46e244f"
+  },
+  "outputs": {
+    "add8.vcd": "3827aafb0b2b5b1b2abb6e0b4301e7ed47161d6b89c6a7730abff8e86d082290",
+    "x.vcd": "1421d1f2e23eb6e6717e072c7d9a1a81c0f359cfa9a0a306e30c166c3b6f88ec"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing add8_tb.sv add8.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "f4c93110516a0c1b06e6f1daf560d145ea941d071e14545fc802f5b3b7d028c5",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.048 MB sources in 4 modules, into 0.022 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing values_tb.sv add8.sv extend.sv sign_fix.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "b6e6394f0f8b7b5966126815dd97132cb9861bc5eb5193ace1e865f9b50640de",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.082 MB sources in 6 modules, into 0.025 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing x_tb.sv x_demo.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "23ef87fbe9ec81ce38d6de6a644f056f3dc957e7a8ac3199fc54d91f2e1a91be",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.049 MB sources in 4 modules, into 0.022 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 drop_bit.sv",
+      "exit_code": 0,
+      "log_lines": 15,
+      "log_sha256": "55c05b1e92cd0304e647fb458ad8b9ba70175d4b8443631082ada82734acc65b",
+      "output": [
+        "%Warning-WIDTHTRUNC: drop_bit.sv:6:16: Operator ASSIGNW expects 8 bits on the Assign RHS, but Assign RHS's VARREF 's9' generates 9 bits.",
+        "                                     : ... note: In instance 'drop_bit'",
+        "    6 |   assign keep8 = s9;",
+        "      |                ^",
+        "                     ... For warning description see https:/<path>/WIDTHTRUNC?v=5.053",
+        "                     ... Use \"/* verilator lint_off WIDTHTRUNC */\" and lint_on around source to disable this message.",
+        "%Warning-UNUSEDSIGNAL: drop_bit.sv:3:22: Bits of signal are not used: 's9'[8]",
+        "                                       : ... note: In instance 'drop_bit'",
+        "    3 |   input  logic [8:0] s9,",
+        "      |                      ^~",
+        "                       ... For warning description see https:/<path>/UNUSEDSIGNAL?v=5.053",
+        "                       ... Use \"/* verilator lint_off UNUSEDSIGNAL */\" and lint_on around source to disable this message.",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.012 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 sign_mix.sv",
+      "exit_code": 0,
+      "log_lines": 13,
+      "log_sha256": "c13a38beb489d88bf1c00d0b09e5c52819951b025de95b24b457374aec1bebc8",
+      "output": [
+        "%Warning-WIDTHEXPAND: sign_mix.sv:7:20: Operator ADD expects 16 bits on the LHS, but LHS's VARREF 'n' generates 8 bits.",
+        "                                      : ... note: In instance 'sign_mix'",
+        "    7 |   assign total = n + d;",
+        "      |                    ^",
+        "                      ... For warning description see https:/<path>/WIDTHEXPAND?v=5.053",
+        "                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.",
+        "%Warning-WIDTHEXPAND: sign_mix.sv:7:20: Operator ADD expects 16 bits on the RHS, but RHS's VARREF 'd' generates 8 bits.",
+        "                                      : ... note: In instance 'sign_mix'",
+        "    7 |   assign total = n + d;",
+        "      |                    ^",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.013 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 --timing traps_tb.sv drop_bit.sv sign_mix.sv",
+      "exit_code": 0,
+      "log_lines": 25,
+      "log_sha256": "6f68ce09e47872ec7fe9c7e758fc7581f4c2dedb7a5dec33f06e7df2a17c37b4",
+      "output": [
+        "%Warning-WIDTHEXPAND: sign_mix.sv:7:20: Operator ADD expects 16 bits on the LHS, but LHS's VARREF 'n' generates 8 bits.",
+        "                                      : ... note: In instance 'traps_tb.mix'",
+        "    7 |   assign total = n + d;",
+        "      |                    ^",
+        "                      ... For warning description see https:/<path>/WIDTHEXPAND?v=5.053",
+        "                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.",
+        "%Warning-WIDTHEXPAND: sign_mix.sv:7:20: Operator ADD expects 16 bits on the RHS, but RHS's VARREF 'd' generates 8 bits.",
+        "                                      : ... note: In instance 'traps_tb.mix'",
+        "    7 |   assign total = n + d;",
+        "      |                    ^",
+        "%Warning-WIDTHTRUNC: drop_bit.sv:6:16: Operator ASSIGNW expects 8 bits on the Assign RHS, but Assign RHS's VARREF 's9' generates 9 bits.",
+        "                                     : ... note: In instance 'traps_tb.drop'",
+        "    6 |   assign keep8 = s9;",
+        "      |                ^",
+        "                     ... For warning description see https:/<path>/WIDTHTRUNC?v=5.053",
+        "                     ... Use \"/* verilator lint_off WIDTHTRUNC */\" and lint_on around source to disable this message.",
+        "%Warning-UNUSEDSIGNAL: drop_bit.sv:3:22: Bits of signal are not used: 's9'[8]",
+        "                                       : ... note: In instance 'traps_tb.drop'",
+        "    3 |   input  logic [8:0] s9,",
+        "      |                      ^~",
+        "                       ... For warning description see https:/<path>/UNUSEDSIGNAL?v=5.053",
+        "                       ... Use \"/* verilator lint_off UNUSEDSIGNAL */\" and lint_on around source to disable this message.",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.063 MB sources in 5 modules, into 0.018 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o add8.vvp add8.sv add8_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n add8.vvp",
+      "exit_code": 0,
+      "log_lines": 6,
+      "log_sha256": "a23f52d619074deffe7c198d6d3de17125609972b8dee043b6d47740c76e2ac6",
+      "output": [
+        "VCD info: dumpfile add8.vcd opened for output.",
+        "5 ns: a=200 b=20 sum9=220 sum8=220",
+        "15 ns: a=200 b=56 sum9=256 sum8=0",
+        "25 ns: a=200 b=100 sum9=300 sum8=44",
+        "PASS: 200 + 20, 56, 100 gives 220, 256, 300 in 9 bits and 220, 0, 44 in 8",
+        "add8_tb.sv:28: $finish called at 30 (1ns)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o values.vvp add8.sv extend.sv sign_fix.sv values_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n values.vvp",
+      "exit_code": 0,
+      "log_lines": 8,
+      "log_sha256": "0115b8d2fa5ae89c3aea83e7d19ec4d65f0744d29b4eceb12bb920e1bb7d2f73",
+      "output": [
+        "180 + 90: sum9=270 sum8=14",
+        "1010 widened: signed 11111010 (-6), unsigned 00001010 (10)",
+        "0111 widened: signed 00000111 (7), unsigned 00000111 (7)",
+        "1001 widened: signed 11111001 (-7), unsigned 00001001 (9)",
+        "n=10 d=-5: sign_fix total=5 (16'h0005)",
+        "d < n with n unsigned: 0; with both signed: 1",
+        "PASS: 180 + 90 keeps 14; 1010, 0111, 1001 widened; sign_fix gives 5; -5 < 10 only when both are signed",
+        "values_tb.sv:41: $finish called at 5 (1ns)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o traps.vvp drop_bit.sv sign_mix.sv traps_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n traps.vvp",
+      "exit_code": 0,
+      "log_lines": 4,
+      "log_sha256": "4a96be1015afce32e41697794f0c13958f520c9abf375e037366a7dcf2d29b84",
+      "output": [
+        "s9=300 (100101100): keep8=44 (00101100)",
+        "n=10 d=-5: sign_mix total=261 (16'h0105)",
+        "PASS: 300 kept as 44; 10 + (-5) read as 10 + 251 = 261",
+        "traps_tb.sv:19: $finish called at 1 (1ns)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o x.vvp x_demo.sv x_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n x.vvp",
+      "exit_code": 0,
+      "log_lines": 7,
+      "log_sha256": "8bf48a849610dba134a995ad9678272d8aec431e9891f16bd49202f0d02d9007",
+      "output": [
+        "VCD info: dumpfile x.vcd opened for output.",
+        "5 ns: r=x and0=0 and1=x or1=1 inc=xx y=0, r|0=x",
+        "r === 1'bx: 1; r == 1'bx: x",
+        "15 ns: r=1 and0=0 and1=1 or1=1 inc=10 y=1, r|0=1",
+        "25 ns: r=0 and0=0 and1=0 or1=1 inc=01 y=0, r|0=0",
+        "PASS: with r = x, r & 0 = 0, r & 1 = x, r | 1 = 1, r | 0 = x, r + 1 = xx, if (r) gives y = 0; r === x is 1, r == x is x",
+        "x_tb.sv:31: $finish called at 30 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}
