@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parameters and generate · IP Nirmaan Knowledge</title>
+<meta name="description" content="One description, any width: the tool makes the copies.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/parameters-and-generate/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/parameters-and-generate/">
+<meta property="og:title" content="Parameters and generate">
+<meta property="og:description" content="One description, any width: the tool makes the copies.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kscroll{overflow-x:auto}.kcode{margin:var(--s2) 0 0;padding:.75rem;overflow-x:auto;border:1px solid var(--line-2);font-size:var(--fs-small);line-height:1.45}.kfig{margin:var(--s2) 0 0}main code{font-variant-ligatures:none}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){white-space:nowrap}.kbits svg{display:block;width:100%;height:auto;max-width:11rem}.kbits--wide{display:flex;flex-wrap:wrap;gap:var(--s2)}.kbits--wide svg{max-width:20rem}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/bits.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/bits.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Parameters and generate","item":"https://ip.nirmaan.online/knowledge/parameters-and-generate/"}]},{"@type":"LearningResource","name":"Parameters and generate","description":"One description, any width: the tool makes the copies.","url":"https://ip.nirmaan.online/knowledge/parameters-and-generate/","educationalLevel":"For students","timeRequired":"PT13M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Writing hardware in Verilog and SystemVerilog</li><li aria-current="page">Parameters and generate</li></ol></nav>
+<p class="eyebrow">Lesson 7 of 10 in Writing hardware in Verilog and SystemVerilog · About 13 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Writing hardware in Verilog and SystemVerilog, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Parameters and generate</h1>
+<p class="lead" id="in-one-line">A parameter is a number you choose when you place a block of hardware, and a generate loop tells the tools to build that many copies of a circuit before anything runs.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute the port widths and the number of instances a parameterised module makes for a given parameter value;</li>
+<li>trace a generate <code>for</code> loop to the named copies it makes at elaboration;</li>
+<li>compute the address width <code>$clog2(N)</code> for N entries, including N = 1 and powers of two.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Modules, ports and hierarchy and Widths, signedness and X.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">One adder description, four widths</a></li><li><a href="#stop-1">A parameter: a number fixed when the module is placed</a></li><li><a href="#stop-2">Overriding it: #(.N(8))</a></li><li><a href="#stop-3">localparam and $clog2</a></li><li><a href="#stop-4">Generate for: named copies made at elaboration</a></li><li><a href="#stop-5">Generate if: choosing hardware by a parameter</a></li><li><a href="#stop-6">Only the parameter values you simulate are tested</a></li><li><a href="#example">Worked example: a 6-bit sum and four address widths</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>An 8-bit signal is given the 9-bit value 1 0000 0101. What does it hold?</summary><p>0000 0101, which is 5. The top bit is dropped without an error, as Widths, signedness and X showed. In this lesson every width comes from a number you choose.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>One adder description, four widths</h2>
+<p>The module <code>addn</code> describes an adder of any width. Its width is a <dfn id="term-parameter">parameter</dfn>, N: a constant number fixed when the module is placed, before any circuit exists. A loop places one <code>full_adder</code> per bit, each a separate copy called an instance, and chains the carries. Before a simulator or a synthesis tool can use the description, it works out what the description builds for the chosen N: that step is <dfn id="term-elaboration">elaboration</dfn>.</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="addn.sv, an adder N bits wide"><code>`timescale 1ns/1ns
+module addn #(
+    parameter int N = 4
+) (
+    input  logic [N-1:0] a,
+    input  logic [N-1:0] b,
+    output logic [N-1:0] sum,
+    output logic         cout
+);
+    logic [N:0] c;
+    assign c[0] = 1'b0;
+
+    for (genvar i = 0; i &lt; N; i++) begin : gen_fa
+        full_adder fa (
+            .a    (a[i]),
+            .b    (b[i]),
+            .cin  (c[i]),
+            .s    (sum[i]),
+            .cout (c[i+1])
+        );
+    end
+
+    assign cout = c[N];
+endmodule</code></pre>
+<div class="panel kpic" id="el-player" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="What elaboration makes for each N; scrolls sideways on a narrow screen">
+<table class="kd-table">
+<caption>What elaboration makes of addn for each N</caption>
+<thead><tr><th scope="col">N</th><th scope="col">full_adder instances</th><th scope="col">their names</th><th scope="col">a, b and sum</th><th scope="col">port bits</th></tr></thead>
+<tbody>
+<tr><th scope="row">2</th><td>2</td><td>gen_fa[0].fa, gen_fa[1].fa</td><td>[1:0], 2 bits</td><td>7</td></tr>
+<tr><th scope="row">4</th><td>4</td><td>gen_fa[0].fa to gen_fa[3].fa</td><td>[3:0], 4 bits</td><td>13</td></tr>
+<tr><th scope="row">6</th><td>6</td><td>gen_fa[0].fa to gen_fa[5].fa</td><td>[5:0], 6 bits</td><td>19</td></tr>
+<tr data-kit-answer><th scope="row">8</th><td>8</td><td>gen_fa[0].fa to gen_fa[7].fa</td><td>[7:0], 8 bits</td><td>25</td></tr>
+</tbody>
+</table>
+</div>
+<ol data-kit-steps>
+<li>N = 2: two instances, gen_fa[0].fa and gen_fa[1].fa; a, b and sum are 2 bits wide, [1:0]; cout is 1 bit.</li>
+<li>N = 4, the default: four instances, gen_fa[0].fa to gen_fa[3].fa; a, b and sum are 4 bits wide, [3:0].</li>
+<li>N = 6: six instances, gen_fa[0].fa to gen_fa[5].fa; a, b and sum are 6 bits wide, [5:0].</li>
+<li data-kit-answer>N = 8: eight instances, gen_fa[0].fa to gen_fa[7].fa; a, b and sum are 8 bits wide, [7:0]; cout is still 1 bit.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Jump to a value of N">
+<button type="button" data-kit-at="0">N = 2</button>
+<button type="button" data-kit-at="1">N = 4</button>
+<button type="button" data-kit-at="2">N = 6</button>
+<button type="button" data-kit-at="3">N = 8</button>
+</div>
+<div class="kit-btns" role="group" aria-label="Walk through the values of N">
+<button type="button" data-kit-back>Back</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Predict: with N = 8, how many full_adder instances does elaboration make, and how wide is sum? Then press Next.</p>
+</div>
+</div>
+<p class="cap">From a recorded run: Yosys, an open synthesis tool, elaborated addn for each N and listed its instances and port bits; Icarus Verilog, a simulator, checked every possible sum for each N (16, 256, 4,096 and 65,536 sums). Simplified model: the table lists the instances the description asks for, before synthesis optimises them.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>A parameter: a number fixed when the module is placed</h2>
+<p><code>parameter int N = 4</code> declares N and gives it a default, 4, used whenever nobody chooses another value. Every width in <code>addn</code> is written with N: <code>[N-1:0]</code> is N bits, and the carry chain <code>c</code>, <code>[N:0]</code>, is N + 1 bits, one carry into each adder and one out of the last.</p>
+<p>N is a constant. It is settled at elaboration, so nothing in the circuit can change it while the circuit works: hardware cannot grow a ninth adder at run time. A different N describes a different circuit.</p>
+</div>
+</section>
+
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Overriding it: <code>#(.N(8))</code></h2>
+<p>Where a module is placed, <code>#( ... )</code> before the instance name sets its parameters, by name, as ports are connected by name. Each instance gets its own value. This module places two adders from the one description:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="add_pair.sv, two adders of different widths"><code>`timescale 1ns/1ns
+module add_pair (
+    input  logic [7:0] a8,
+    input  logic [7:0] b8,
+    input  logic [2:0] a3,
+    input  logic [2:0] b3,
+    output logic [7:0] s8,
+    output logic [2:0] s3,
+    output logic       c8,
+    output logic       c3
+);
+    addn #(.N(8)) u8 (.a(a8), .b(b8), .sum(s8), .cout(c8));
+    addn #(.N(3)) u3 (.a(a3), .b(b3), .sum(s3), .cout(c3));
+endmodule</code></pre>
+<p>Elaboration makes an 8-bit adder and a 3-bit adder: 8 + 3 = 11 full adders, all present at once. Yosys lists exactly 11, gen_fa[0] to gen_fa[7] inside u8 and gen_fa[0] to gen_fa[2] inside u3.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: other ways to set a parameter</summary>
+<p>Parameters can also be given by position, <code>addn #(8) u8 (...)</code>; one style guide (lowRISC) allows that only when a module has a single, obvious parameter such as a width. The old <code>defparam</code> statement is another way to set one; both the lowRISC guide and Cornell's rules for synthesizable code forbid it.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2><code>localparam</code> and <code>$clog2</code></h2>
+<p>A <dfn id="term-local-parameter">local parameter</dfn> (<code>localparam</code>) is a constant worked out inside the module, often from its parameters. Nobody can override it from outside. Here W follows MAX:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="count_to.sv, a counter from 0 to MAX"><code>`timescale 1ns/1ns
+module count_to #(
+    parameter  int MAX = 64,
+    localparam int W   = $clog2(MAX + 1)
+) (
+    input  logic         clk,
+    input  logic         rst_n,
+    output logic [W-1:0] count
+);
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n)
+            count &lt;= '0;
+        else if (count == W'(MAX))
+            count &lt;= '0;
+        else
+            count &lt;= count + 1'b1;
+    end
+endmodule</code></pre>
+<p><code>$clog2(N)</code>, a function built into the language, gives the smallest k with 2<sup>k</sup> at least N: log<sub>2</sub> N rounded up. Used for a width, as here, it is worked out at elaboration, so its argument must be a constant, never a signal: a width cannot change while the circuit works. k bits count from 0 to 2<sup>k</sup> - 1. So <code>$clog2(N)</code> bits number N things, 0 to N - 1, but do not reach N itself when N is a power of two. A counter that must reach 64 needs <code>$clog2(65)</code> = 7 bits, not <code>$clog2(64)</code> = 6: 64 is 100 0000. With MAX = 64, Yosys finds one 7-bit register of flip-flops in <code>count_to</code>, and a simulation run shows count reaching 64, then going back to 0.</p>
+<p><code>rst_n</code> is an asynchronous reset, as in Resets: when it goes low, count becomes 0 at once, without waiting for a clock edge; a synchronous reset would wait for the next rising edge. Two small pieces of syntax: <code>'0</code> sets every bit to 0, whatever the width, and <code>W'(MAX)</code> makes MAX W bits wide, so both sides of <code>==</code> match.</p>
+<p>Try three address bits. Flip them all to 1: the largest value is 7, so 3 bits number 8 addresses, 0 to 7, and <code>$clog2(8)</code> = 3. No pattern of three bits reads 8.</p>
+<div class="kfig" data-kit="bits">
+<div class="kbits">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-bits" id="ab" viewBox="0 0 184 150" role="img" aria-label="Three address bits, 101, read as unsigned 5"><g class="kd-bitrow" data-bits="101" data-unsigned="5"><g class="kd-bit" id="ab-b2" data-bit="2" data-v="1" data-w="4"><text class="kd-idx" x="34" y="18" text-anchor="middle">bit 2</text><rect class="kd-bit-box" x="8" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="34" y="63" text-anchor="middle" data-kit-v="0">1</text><text class="kd-w" x="34" y="100" text-anchor="middle">4</text></g><g class="kd-bit" id="ab-b1" data-bit="1" data-v="0" data-w="2"><text class="kd-idx" x="92" y="18" text-anchor="middle">bit 1</text><rect class="kd-bit-box" x="66" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="92" y="63" text-anchor="middle" data-kit-v="1">0</text><text class="kd-w" x="92" y="100" text-anchor="middle">2</text></g><g class="kd-bit" id="ab-b0" data-bit="0" data-v="1" data-w="1"><text class="kd-idx" x="150" y="18" text-anchor="middle">bit 0</text><rect class="kd-bit-box" x="124" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="150" y="63" text-anchor="middle" data-kit-v="2">1</text><text class="kd-w" x="150" y="100" text-anchor="middle">1</text></g></g><text class="kd-read" x="8" y="136" text-anchor="start" data-kit-read="">unsigned 5</text></svg>
+</div>
+<details class="kstates"><summary>Every pattern of 3 bits: 8 rows</summary>
+<table class="kd-table kd-states-table" id="ab-table"><caption>Every pattern of three address bits</caption><thead><tr><th scope="col">bits</th><th scope="col">unsigned</th></tr></thead><tbody><tr><th scope="row">000</th><td>0</td></tr><tr><th scope="row">001</th><td>1</td></tr><tr><th scope="row">010</th><td>2</td></tr><tr><th scope="row">011</th><td>3</td></tr><tr><th scope="row">100</th><td>4</td></tr><tr><th scope="row">101</th><td>5</td></tr><tr><th scope="row">110</th><td>6</td></tr><tr><th scope="row">111</th><td>7</td></tr></tbody></table>
+</details>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="Flip an address bit"><button type="button" data-kit-bit aria-pressed="true">bit 2</button><button type="button" data-kit-bit aria-pressed="false">bit 1</button><button type="button" data-kit-bit aria-pressed="true">bit 0</button></div>
+<p data-kit-readout aria-live="polite">Press a bit to flip it.</p></div>
+</div>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: a value of 64 in six bits</summary>
+<p>A paper on synthesizable SystemVerilog by Sutherland and Mills defines <code>$clog2</code> as the base-2 log rounded up, which is right. Its example then sizes a field with <code>$clog2</code> of a maximum of 64 and says the width follows the bits that value needs; <code>$clog2(64)</code> is 6, and 6 bits hold 0 to 63, one short of 64. Reading the result as the number of bits that hold N is wrong exactly at powers of two. The recorded run printed <code>$clog2(N)</code> for every N from 0 to 256 in both Icarus Verilog and Verilator, and every value equals the smallest k with 2<sup>k</sup> at least N.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Generate <code>for</code>: named copies made at elaboration</h2>
+<p>The loop in <code>addn</code> places this module, the full adder of Modules, ports and hierarchy, written as its gate equations:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="full_adder.sv, a one-bit full adder"><code>`timescale 1ns/1ns
+module full_adder (
+    input  logic a,
+    input  logic b,
+    input  logic cin,
+    output logic s,
+    output logic cout
+);
+    assign s    = a ^ b ^ cin;
+    assign cout = (a &amp; b) | (cin &amp; (a ^ b));
+endmodule</code></pre>
+<p>A <code>for</code> loop outside any <code>always</code> block is a generate loop. Its counter is a <code>genvar</code>, which exists only during elaboration. Elaboration runs the loop once, before any simulation or synthesis, and leaves N copies of its body behind, one for each value of i, each with <code>[i]</code> replaced by that number. Copy 3 connects <code>a[3]</code>, <code>b[3]</code>, <code>c[3]</code> into an adder whose carry out drives <code>c[4]</code>.</p>
+<p>Each copy is a <dfn id="term-generate-block">generate block</dfn>: hardware that a generate loop or a generate <code>if</code> makes or chooses, named by its label. The label <code>gen_fa</code> gives the copies the names gen_fa[0] to gen_fa[N-1], and the instance inside each is <code>fa</code>, so the full name is gen_fa[3].fa. All N copies exist at the same time and work in parallel, like any other instances. When the circuit simulates, nothing loops: the loop finished before the first moment of simulated time.</p>
+<p>Name every generate block. Without a label the tools give each block a generated name, and such names for the same signal can differ from one tool to the next.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: <code>generate</code> and <code>endgenerate</code></summary>
+<p>The keywords <code>generate</code> and <code>endgenerate</code> around such loops are optional: <code>addn</code> has none, and all three tools in the run accept it. Cornell's rules list them among the allowed constructs; the lowRISC guide says not to write them, and declares the <code>genvar</code> inside the loop, as <code>addn</code> does. For loops that are meant to build hardware, Cornell's rules ask for generate blocks.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Generate <code>if</code>: choosing hardware by a parameter</h2>
+<p>An <code>if</code> outside any <code>always</code> block is a generate <code>if</code>. Its condition must be a constant, so elaboration knows which branch to build, and builds only that one.</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="opt_reg.sv, an output with or without a register"><code>`timescale 1ns/1ns
+module opt_reg #(
+    parameter int N   = 4,
+    parameter bit REG = 1'b1
+) (
+    input  logic         clk,
+    input  logic         rst_n,
+    input  logic [N-1:0] d,
+    output logic [N-1:0] q
+);
+    if (REG) begin : gen_ff
+        always_ff @(posedge clk or negedge rst_n) begin
+            if (!rst_n) q &lt;= '0;
+            else        q &lt;= d;
+        end
+    end else begin : gen_wire
+        assign q = d;
+    end
+endmodule</code></pre>
+<p>With REG = 1, Yosys finds one 4-bit register of flip-flops with an asynchronous reset. With REG = 0 it finds no flip-flops or gates at all: q is wired straight to d. Both branches are named, gen_ff and gen_wire, for the same reason as gen_fa.</p>
+</div>
+</section>
+
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>Only the parameter values you simulate are tested</h2>
+<p>Each value of a parameter describes a different circuit. The run behind the picture checked every sum for N = 2, 4, 6 and 8, and nothing else: it says nothing about N = 1, 3 or 32. A design meant for many values needs runs at many values, including the edges, such as the smallest N.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: <code>[AW-1:0]</code> with AW = 0</summary>
+<p>A module <code>pick</code> chooses one of N inputs with <code>localparam int AW = $clog2(N)</code> and a select port <code>[AW-1:0]</code>. With N = 1, AW is 0 and the range is <code>[-1:0]</code>: two bits, from -1 to 0, not none. In the recorded run Icarus Verilog reports a 2-bit sel, and Verilator warns ASCRANGE (a range written low to high), WIDTHTRUNC (a 2-bit index into a 1-bit vector) and UNUSEDSIGNAL (a bit of sel never used). A design that allows N = 1 has to handle it, for example with a generate <code>if</code>.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: a 6-bit sum and four address widths</h2>
+<p>N = 6, a = 45 and b = 30, as the recorded run applied them:</p>
+<div class="kfig kbits kbits--wide">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-bits" id="wa" viewBox="0 0 358 150" role="img" aria-label="a, six bits: 101101, unsigned 45"><g class="kd-bitrow" data-bits="101101" data-unsigned="45"><g class="kd-bit" id="wa-b5" data-bit="5" data-v="1" data-w="32"><text class="kd-idx" x="34" y="18" text-anchor="middle">bit 5</text><rect class="kd-bit-box" x="8" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="34" y="63" text-anchor="middle" data-kit-v="0">1</text><text class="kd-w" x="34" y="100" text-anchor="middle">32</text></g><g class="kd-bit" id="wa-b4" data-bit="4" data-v="0" data-w="16"><text class="kd-idx" x="92" y="18" text-anchor="middle">bit 4</text><rect class="kd-bit-box" x="66" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="92" y="63" text-anchor="middle" data-kit-v="1">0</text><text class="kd-w" x="92" y="100" text-anchor="middle">16</text></g><g class="kd-bit" id="wa-b3" data-bit="3" data-v="1" data-w="8"><text class="kd-idx" x="150" y="18" text-anchor="middle">bit 3</text><rect class="kd-bit-box" x="124" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="150" y="63" text-anchor="middle" data-kit-v="2">1</text><text class="kd-w" x="150" y="100" text-anchor="middle">8</text></g><g class="kd-bit" id="wa-b2" data-bit="2" data-v="1" data-w="4"><text class="kd-idx" x="208" y="18" text-anchor="middle">bit 2</text><rect class="kd-bit-box" x="182" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="208" y="63" text-anchor="middle" data-kit-v="3">1</text><text class="kd-w" x="208" y="100" text-anchor="middle">4</text></g><g class="kd-bit" id="wa-b1" data-bit="1" data-v="0" data-w="2"><text class="kd-idx" x="266" y="18" text-anchor="middle">bit 1</text><rect class="kd-bit-box" x="240" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="266" y="63" text-anchor="middle" data-kit-v="4">0</text><text class="kd-w" x="266" y="100" text-anchor="middle">2</text></g><g class="kd-bit" id="wa-b0" data-bit="0" data-v="1" data-w="1"><text class="kd-idx" x="324" y="18" text-anchor="middle">bit 0</text><rect class="kd-bit-box" x="298" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="324" y="63" text-anchor="middle" data-kit-v="5">1</text><text class="kd-w" x="324" y="100" text-anchor="middle">1</text></g></g><text class="kd-read" x="8" y="136" text-anchor="start" data-kit-read="">unsigned 45</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-bits" id="wb" viewBox="0 0 358 150" role="img" aria-label="b, six bits: 011110, unsigned 30"><g class="kd-bitrow" data-bits="011110" data-unsigned="30"><g class="kd-bit" id="wb-b5" data-bit="5" data-v="0" data-w="32"><text class="kd-idx" x="34" y="18" text-anchor="middle">bit 5</text><rect class="kd-bit-box" x="8" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="34" y="63" text-anchor="middle" data-kit-v="0">0</text><text class="kd-w" x="34" y="100" text-anchor="middle">32</text></g><g class="kd-bit" id="wb-b4" data-bit="4" data-v="1" data-w="16"><text class="kd-idx" x="92" y="18" text-anchor="middle">bit 4</text><rect class="kd-bit-box" x="66" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="92" y="63" text-anchor="middle" data-kit-v="1">1</text><text class="kd-w" x="92" y="100" text-anchor="middle">16</text></g><g class="kd-bit" id="wb-b3" data-bit="3" data-v="1" data-w="8"><text class="kd-idx" x="150" y="18" text-anchor="middle">bit 3</text><rect class="kd-bit-box" x="124" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="150" y="63" text-anchor="middle" data-kit-v="2">1</text><text class="kd-w" x="150" y="100" text-anchor="middle">8</text></g><g class="kd-bit" id="wb-b2" data-bit="2" data-v="1" data-w="4"><text class="kd-idx" x="208" y="18" text-anchor="middle">bit 2</text><rect class="kd-bit-box" x="182" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="208" y="63" text-anchor="middle" data-kit-v="3">1</text><text class="kd-w" x="208" y="100" text-anchor="middle">4</text></g><g class="kd-bit" id="wb-b1" data-bit="1" data-v="1" data-w="2"><text class="kd-idx" x="266" y="18" text-anchor="middle">bit 1</text><rect class="kd-bit-box" x="240" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="266" y="63" text-anchor="middle" data-kit-v="4">1</text><text class="kd-w" x="266" y="100" text-anchor="middle">2</text></g><g class="kd-bit" id="wb-b0" data-bit="0" data-v="0" data-w="1"><text class="kd-idx" x="324" y="18" text-anchor="middle">bit 0</text><rect class="kd-bit-box" x="298" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="324" y="63" text-anchor="middle" data-kit-v="5">0</text><text class="kd-w" x="324" y="100" text-anchor="middle">1</text></g></g><text class="kd-read" x="8" y="136" text-anchor="start" data-kit-read="">unsigned 30</text></svg>
+</div>
+<p>Elaboration makes six instances, gen_fa[0].fa to gen_fa[5].fa. 45 + 30 = 75 = 64 + 11. Six bits hold 0 to 63, so sum keeps 11, 001011, and the 64 leaves as cout = 1. The run printed sum = 001011 and cout = 1.</p>
+<p>Address widths, from both runs: a memory of depth 48 needs <code>$clog2(48)</code> = 6 address bits, because 32 &lt; 48 &le; 64. Depth 64 also needs 6 (addresses 0 to 63). Depth 65 needs 7. Depth 1 needs 0: one entry, nothing to choose.</p>
+</div>
+</section>
+
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Step N through 2, 4, 6 and 8 in the picture and read the instances, the width of sum and the port bits. What rule ties each to N? Then predict them for N = 16.</p>
+<div class="quiz kone">
+<details><summary>Show the rule</summary><p>Instances: N. a, b and sum: N bits each. Port bits: 3N + 1, the three N-bit ports and the 1-bit cout (7, 13, 19, 25). For N = 16 the rule gives 16 instances, 16-bit sum and 49 port bits; that value was not in the run, so it is a prediction, not a result.</p></details>
+</div>
+</div>
+</section>
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check; nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>1. <code>addn</code> is placed with N = 12. How many full_adder instances does elaboration make, and how wide is sum?</legend>
+<label><input type="radio" name="q1" value="a"> 12 instances; sum is 12 bits</label>
+<label><input type="radio" name="q1" value="b"> 1 instance, used 12 times; sum is 12 bits</label>
+<label><input type="radio" name="q1" value="c"> 12 instances; sum is 13 bits</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: one instance per bit, gen_fa[0].fa to gen_fa[11].fa, and sum is <code>[N-1:0]</code>, 12 bits.</li>
+<li data-kit-for="b">Not quite: the loop leaves 12 separate copies, all present at once; no adder is reused.</li>
+<li data-kit-for="c">Not quite: sum is <code>[N-1:0]</code>, 12 bits; the thirteenth bit of the result leaves as cout.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>2. When does a generate <code>for</code> loop run?</legend>
+<label><input type="radio" name="q2" value="a"> At every rising clock edge</label>
+<label><input type="radio" name="q2" value="b"> At every step of the simulation</label>
+<label><input type="radio" name="q2" value="c"> Once, at elaboration, before simulation or synthesis</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: a clock edge makes flip-flops copy their inputs; it never adds or removes hardware. The copies were made before the clock first ticked.</li>
+<li data-kit-for="b">Not quite: when the simulation starts, the loop is already gone; what is left is N copies working in parallel.</li>
+<li data-kit-for="c" data-kit-right>Yes: elaboration unrolls it once into named copies that all exist at once.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>3. A counter must reach 128. How many bits does it need?</legend>
+<label><input type="radio" name="q3" value="a"> <code>$clog2(128)</code> = 7</label>
+<label><input type="radio" name="q3" value="b"> <code>$clog2(129)</code> = 8</label>
+<label><input type="radio" name="q3" value="c"> 9</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 7 bits count 0 to 127. 128 is 1000 0000, eight bits.</li>
+<li data-kit-for="b" data-kit-right>Yes: to reach MAX use <code>$clog2(MAX + 1)</code>; 2<sup>7</sup> = 128 &lt; 129 &le; 256 = 2<sup>8</sup>.</li>
+<li data-kit-for="c">Not quite: 8 bits already count 0 to 255, which includes 128.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>4. What is <code>$clog2(1)</code>?</legend>
+<label><input type="radio" name="q4" value="a"> 0</label>
+<label><input type="radio" name="q4" value="b"> 1</label>
+<label><input type="radio" name="q4" value="c"> No value: it is an error</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: 2<sup>0</sup> = 1 is already at least 1. A one-entry memory needs no address bits, a case the code must handle.</li>
+<li data-kit-for="b">Not quite: k = 0 is the smallest k with 2<sup>k</sup> at least 1; both tools in the run print 0.</li>
+<li data-kit-for="c">Not quite: it is a legal 0. The trouble comes later, when <code>[AW-1:0]</code> becomes <code>[-1:0]</code>.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>5. From Resets: a counter with a synchronous reset sees rst_n fall between two rising edges and stay low. When does it clear?</legend>
+<label><input type="radio" name="q5" value="a"> At once, when rst_n falls</label>
+<label><input type="radio" name="q5" value="b"> At the next rising edge</label>
+<label><input type="radio" name="q5" value="c"> Never, while it is counting</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: clearing at once is what an asynchronous reset does.</li>
+<li data-kit-for="b" data-kit-right>Yes: a synchronous reset is seen only at a clock edge.</li>
+<li data-kit-for="c">Not quite: the reset wins at the next edge, whatever the count.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A parameter is a constant fixed when a module is placed, <code>#(.N(8))</code>; a <code>localparam</code> is worked out inside the module and cannot be overridden.</li>
+<li>A generate <code>for</code> or <code>if</code> is worked out once, at elaboration, into named copies that all exist at once; it never runs while the circuit simulates.</li>
+<li><code>$clog2(N)</code> bits number 0 to N - 1: N entries need <code>$clog2(N)</code> address bits, a counter that reaches N needs <code>$clog2(N + 1)</code>, and <code>$clog2(1)</code> is 0.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-parameter">parameter</a></li>
+<li><a href="#term-elaboration">elaboration</a></li>
+<li><a href="#term-local-parameter">local parameter</a></li>
+<li><a href="#term-generate-block">generate block</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(10)</span></summary>
+<ol>
+<li><a href="https://www.csl.cornell.edu/courses/ece5745/handouts/ece4750-tut3-verilog.pdf">ECE 4750 Tutorial 3: Verilog Hardware Description Language</a>, Cornell University, revision 2022-09-05. Read on 8 December 2026.</li>
+<li><a href="https://www.csl.cornell.edu/courses/ece5745/handouts/ece5745-verilog-rules.pdf">ECE 5745 Verilog Usage Rules</a>, Cornell University, revision 2021-03-04. Read on 8 December 2026.</li>
+<li><a href="https://github.com/lowRISC/style-guides/blob/master/VerilogCodingStyle.md">lowRISC Verilog Coding Style Guide</a>, lowRISC, last changed 25 November 2026. Read on 8 December 2026.</li>
+<li><a href="https://sutherland-hdl.com/papers/2013-SNUG-SV_Synthesizable-SystemVerilog_paper.pdf">Synthesizing SystemVerilog</a>, Stuart Sutherland and Don Mills, SNUG Silicon Valley, 2013. Read on 8 December 2026.</li>
+<li><a href="https://verilator.org/guide/latest/warnings.html">Verilator manual: Warnings</a>, Wilson Snyder, 2026. Read on 8 December 2026.</li>
+<li><a href="https://yosyshq.readthedocs.io/projects/yosys/en/latest/">Yosys Open SYnthesis Suite</a>, Yosys documentation, YosysHQ, 2026. Read on 8 December 2026.</li>
+<li><a href="https://yosyshq.readthedocs.io/projects/yosys/en/latest/cmd/index_passes_status.html">Design status (the stat command)</a>, Yosys documentation, YosysHQ, 2026. Read on 8 December 2026.</li>
+<li><a href="https://yosyshq.readthedocs.io/projects/yosys/en/latest/cell/word_reg.html">Registers (cell library)</a>, Yosys documentation, YosysHQ, 2026. Read on 8 December 2026.</li>
+<li><a href="https://steveicarus.github.io/iverilog/usage/getting_started.html">Getting Started With Icarus Verilog</a>, Icarus Verilog documentation, Stephen Williams, 2024-2026. Read on 8 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/09793dcc124f0226e93eb01591762630_l5_seql_verilog.pdf">L5: Simple Sequential Circuits and Verilog</a>, 6.111 Introductory Digital Systems Laboratory, MIT OpenCourseWare, Spring 2006. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 7 of 10 in Writing hardware in Verilog and SystemVerilog</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
