@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The verification plan · IP Nirmaan Knowledge</title>
+<meta name="description" content="Before writing tests, write down what must be shown to work, and how you will know.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/verification-plan/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/verification-plan/">
+<meta property="og:title" content="The verification plan">
+<meta property="og:description" content="Before writing tests, write down what must be shown to work, and how you will know.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kfig{margin:var(--s2) 0 0}.kscroll{overflow-x:auto}.kplan{border-collapse:collapse;font-size:var(--fs-small);min-width:46rem}.kplan caption{text-align:left;color:var(--ink-2)}.kplan :is(th,td){padding:.35rem .5rem;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}.kfig:has([data-kit-step="0"]) .s0,.kfig:has([data-kit-step="1"]) .s1,.kfig:has([data-kit-step="2"]) .s2,.kfig:has([data-kit-step="3"]) .s3,.kfig:has([data-kit-step="4"]) .s4{outline:2px solid var(--ink);outline-offset:-2px;font-weight:700}.kfig:has([data-kit-step="0"]) :is(.s1,.s2,.s3,.s4),.kfig:has([data-kit-step="1"]) :is(.s2,.s3,.s4),.kfig:has([data-kit-step="2"]) :is(.s3,.s4),.kfig:has([data-kit-step="3"]) .s4{opacity:.35}.kcode{margin:var(--s2) 0;padding:var(--s2);overflow-x:auto;border:1px solid var(--line-2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5}main code{font-variant-ligatures:none}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"The verification plan","item":"https://ip.nirmaan.online/knowledge/verification-plan/"}]},{"@type":"LearningResource","name":"The verification plan","description":"Before writing tests, write down what must be shown to work, and how you will know.","url":"https://ip.nirmaan.online/knowledge/verification-plan/","educationalLevel":"For students","timeRequired":"PT15M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Testbenches from zero</li><li aria-current="page">The verification plan</li></ol></nav>
+<p class="eyebrow">Lesson 5 of 7 in Testbenches from zero · About 15 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Testbenches from zero, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>The verification plan</h1>
+<p class="lead" id="in-one-line">A verification plan is a list, written from what a design must do before any test is written, of every behaviour that must be shown to work, the test that shows it, and whether that test has passed.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>explain how a plan item comes from one line of the specification: the feature, how it is checked, and the test that exercises it;</li>
+<li>predict the corner cases a small design's plan needs: smallest, largest and turning-point values, and resets at awkward moments;</li>
+<li>trace a plan row to the tests and check results that close it.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Self-checking tests and reference models.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (12)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">The counter's plan, row by row</a></li><li><a href="#stop-1">From specification lines to features</a></li><li><a href="#stop-2">One row: ID, feature, check, tests, status</a></li><li><a href="#stop-3">Corner cases</a></li><li><a href="#stop-4">Tests map to rows</a></li><li><a href="#stop-5">When a row is closed</a></li><li><a href="#example">Worked example: closing the plan from two runs</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>From "Self-checking tests and reference models": at each check, what does a reference model give the testbench?</summary><p>The expected value: the output the design should give at that moment, worked out by a second description of the required behaviour. The testbench compares the design's real output with it and counts a difference as an error.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>The counter's plan, row by row</h2>
+<p>The <a href="/knowledge/seeing-your-design/#term-design-under-test-dut">design under test</a> is the 4-bit <a href="/knowledge/registers-and-counters/#term-counter">counter</a> of this course: at each rising edge of <code>clk</code> it goes up by one while its enable input <code>en</code> is 1, its reset input <code>rst</code> puts it back to 0, and after 9 it should go back to 0. One version has a planted bug: it goes on to 10 first. The table is its verification plan, the list of everything the counter must be shown to do. Each row is one such thing; the last two columns say, for each version, whether passing tests have shown it (closed) or not yet (open).</p>
+<figure class="kfig">
+<div class="kscroll" tabindex="0" role="group" aria-label="The plan table; scrolls sideways on a narrow screen">
+<table class="kplan">
+<caption>The counter's verification plan. Statuses are read from the two recorded runs.</caption>
+<thead><tr><th scope="col">ID</th><th scope="col">Feature, from the specification</th><th scope="col">What the check must see</th><th scope="col">Tests</th><th scope="col" data-kit-answer="pp">Wrap-bug design</th><th scope="col">Fixed design</th></tr></thead>
+<tbody>
+<tr><th scope="row">RST-01</th><td>Reset gives 0</td><td>count is 0 after a reset edge</td><td>t_reset</td><td class="s0" data-kit-answer="pp">closed: t_reset PASS</td><td class="s1">closed: t_reset PASS</td></tr>
+<tr><th scope="row">EN-01</th><td>Holds while en is 0</td><td>count does not change</td><td>t_hold</td><td class="s0" data-kit-answer="pp">closed: t_hold PASS</td><td class="s2">closed: t_hold PASS</td></tr>
+<tr><th scope="row">UP-01</th><td>Counts up by one</td><td>one more after each enabled edge</td><td>t_count20, t_reset_mid</td><td class="s0" data-kit-answer="pp">closed: t_reset_mid PASS</td><td class="s3">closed: t_count20 PASS</td></tr>
+<tr><th scope="row">WRAP-01</th><td>9 goes to 0</td><td>after 9 comes 0, never 10</td><td>t_count20</td><td class="s0" data-kit-answer="pp">open: t_count20 FAIL</td><td class="s3">closed: t_count20 PASS</td></tr>
+<tr><th scope="row">RST-02</th><td>Reset during a count</td><td>count is 0 after a reset with en still 1</td><td>t_reset_mid</td><td class="s0" data-kit-answer="pp">closed: t_reset_mid PASS</td><td class="s4">closed: t_reset_mid PASS</td></tr>
+</tbody>
+</table>
+</div>
+<div class="panel kpic" id="pp" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<ol data-kit-steps>
+<li>The design with the wrap bug. t_reset, t_hold and t_reset_mid print PASS; t_count20 prints checks=21 errors=11 FAIL, its first mismatch at the wrap. WRAP-01 stays open. UP-01 still closes, through t_reset_mid, which never gets past 6.</li>
+<li>The bug is fixed and the same bench runs again. t_reset: checks=3 errors=0 PASS, so RST-01 closes.</li>
+<li>t_hold: checks=8 errors=0 PASS, so EN-01 closes.</li>
+<li>t_count20: checks=21 errors=0 PASS. One test closes two rows, UP-01 and WRAP-01.</li>
+<li>t_reset_mid: checks=10 errors=0 PASS. RST-02 closes, and UP-01 gets a second passing test. Every row is closed.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Read the plan run by run">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">Wrap bug</button>
+<button type="button" data-kit-at="1">t_reset</button>
+<button type="button" data-kit-at="2">t_hold</button>
+<button type="button" data-kit-at="3">t_count20</button>
+<button type="button" data-kit-at="4">t_reset_mid</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">The four tests run first on the design with the wrap bug, and t_count20 fails at the wrap. Predict which rows the plan shows as closed and which stay open, then press Next.</p>
+</div>
+</div>
+</figure>
+<p class="cap">Every status comes from the result lines of two recorded runs of one testbench in Icarus Verilog, one on each version of the counter. Shown at the step it changes; later steps are dimmed.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>From specification lines to features</h2>
+<p>A plan starts from the specification, the written description of what the design must do, not from the code and not from tests already written. The <a href="/knowledge/seeing-your-design/#term-testbench">testbench</a> comes after it. The counter's specification has four lines:</p>
+<ol>
+<li>At a rising edge of <code>clk</code> with <code>rst</code> = 1, <code>count</code> becomes 0, whatever <code>en</code> is.</li>
+<li>At a rising edge with <code>rst</code> = 0 and <code>en</code> = 0, <code>count</code> keeps its value.</li>
+<li>At a rising edge with <code>rst</code> = 0 and <code>en</code> = 1, <code>count</code> goes up by one,</li>
+<li>except that after 9 it goes back to 0, so <code>count</code> runs 0 to 9.</li>
+</ol>
+<p>Read each line and write down every behaviour it asks for, one per row. Line 1 gives two rows: reset gives 0 (RST-01), and reset still works during a count, while <code>en</code> is 1 (RST-02). Lines 2, 3 and 4 give one each.</p>
+<p>The result is a <dfn id="term-verification-plan">verification plan</dfn>: a document, written from the specification before the testbench, that lists every feature that must be shown to work, how each one will be checked, which tests exercise it, and whether it has been shown yet. Writing it first matters. A plan made by listing the tests already in the folder only repeats what someone thought of; a feature in the specification that nobody built or tested never gets a row, so nobody notices it is missing.</p>
+</div>
+</section>
+
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>One row: ID, feature, check, tests, status</h2>
+<p>Each row of the plan is a <dfn id="term-plan-item">plan item</dfn>: one feature from the specification, with an ID, what the check must see, the tests that exercise it, and its status. Take WRAP-01:</p>
+<ul>
+<li><b>ID.</b> WRAP-01: a group name and a number, unique in the plan. Bug reports, test names and results all point to it, so anyone can follow one feature from its specification line to its tests, its results and its bugs.</li>
+<li><b>Feature.</b> 9 goes to 0, from specification line 4.</li>
+<li><b>What the check must see.</b> After 9 comes 0, never 10. Here the testbench's reference model, a second description of the counter written for the bench, counts from 0 to 9 and back to 0, and the bench compares <code>count</code> with it once every clock cycle.</li>
+<li><b>Tests.</b> t_count20, which runs 20 enabled edges and so passes 9 twice.</li>
+<li><b>Status.</b> Open until a test linked to the row has passed, then closed.</li>
+</ul>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: plans in real projects</summary>
+<p>Real plans group items by kind, for example features, registers, error handling, reset, performance and stress, and build IDs from the block, the group and a number. Each item also names the <a href="/knowledge/checking-a-chip/#term-coverage">coverage</a> that shows it was exercised; coverage is a later course. As of 9 December 2026, OpenTitan's documentation asks every block to carry a testplan file: a list of planned tests for the features in the design specification, and the functional coverage points to collect, read by tools that mark each planned test with its latest nightly result. Its verification moves through stages V1 to V3. Full code coverage does not mean no bugs: code coverage shows which lines ran, not whether a feature the specification asks for was ever built.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Corner cases</h2>
+<p>Good tests aim at the edges of what a design handles, not only its middle. A <dfn id="term-corner-case">corner case</dfn> is a situation at the edge of what a design handles: the smallest or largest value, the value where its behaviour turns, or two events at an awkward moment, such as a reset while the design is busy.</p>
+<p>For the counter:</p>
+<ul>
+<li>the smallest value, 0, straight after reset (RST-01);</li>
+<li>the largest value and the turn, 9 going to 0 (WRAP-01), where the planted bug sits;</li>
+<li>a reset during a count, with <code>en</code> still 1 (RST-02), not only at the start of the run.</li>
+</ul>
+<p>A test can only show a corner it reaches. A test that counts to 6 says nothing about the wrap, however many times it passes. That is why WRAP-01 has a row of its own, and a test that runs 20 enabled edges.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: corners in bigger designs</summary>
+<p>For data inputs, lists of test values usually take typical values, the smallest and largest legal values, illegal values and some chosen at random. For a design with state, the corners are often orders of events: a reset while a transfer is in flight, a write arriving just as a buffer is full. Random stimulus with weights pushed toward the edges finds corners nobody listed; it comes in a later course.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Tests map to rows</h2>
+<p>A <dfn id="term-directed-test">directed test</dfn> is a test whose inputs are written out by hand, step by step, to reach the situations the plan names. It is exact, but it finds only the bugs someone thought to aim at. The counter's four directed tests live in one testbench, run one after another:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="plan_tb.sv"><code>`timescale 1ns/1ns
+// Four directed tests from the counter's verification plan, one after
+// another. Each test prints one result line, and the plan reads those lines.
+module plan_tb;
+  parameter bit FIXED = 1'b0;  // 0: the design with the wrap bug; 1: fixed
+  logic       clk, rst, en;
+  logic [3:0] count;           // from the design
+  logic [3:0] expected;        // from the reference model
+  int         checks, errors;
+
+  if (FIXED) begin : g_dut
+    counter_fixed dut (.clk(clk), .rst(rst), .en(en), .count(count));
+  end else begin : g_dut
+    counter dut (.clk(clk), .rst(rst), .en(en), .count(count));
+  end
+
+  initial clk = 1'b0;
+  always #5 clk = ~clk;        // rising edges at 5, 15, 25 ... ns
+
+  // One clock cycle: set rst and en, wait through one rising edge to the
+  // next falling edge, work out the expected value, then compare.
+  task automatic cycle(input logic r, input logic e);
+    rst = r; en = e;
+    #10;
+    if (r)      expected = 4'd0;  // reference model: count modulo 10
+    else if (e) expected = (expected + 4'd1) % 4'd10;
+    checks++;
+    if (count !== expected) begin
+      errors++;
+      $display("%0t ns: count=%0d expected=%0d MISMATCH", $time, count, expected);
+    end
+  endtask
+
+  task automatic report(input string name);
+    $display("%s checks=%0d errors=%0d %s", name, checks, errors,
+             (checks &gt; 0 &amp;&amp; errors == 0) ? "PASS" : "FAIL");
+    checks = 0; errors = 0;
+  endtask
+
+  initial begin
+    checks = 0; errors = 0;
+    // t_reset (RST-01): reset, then two cycles with en = 0
+    cycle(1, 0); repeat (2) cycle(0, 0);
+    report("t_reset");
+    // t_hold (EN-01): reset, count up to 4, then en = 0 for three cycles
+    cycle(1, 0); repeat (4) cycle(0, 1); repeat (3) cycle(0, 0);
+    report("t_hold");
+    // t_count20 (UP-01, WRAP-01): reset, then 20 enabled edges
+    cycle(1, 0); repeat (20) cycle(0, 1);
+    report("t_count20");
+    // t_reset_mid (RST-02, UP-01): reset, count up to 6, reset with
+    // en = 1, then two more enabled edges
+    cycle(1, 0); repeat (6) cycle(0, 1); cycle(1, 1); repeat (2) cycle(0, 1);
+    report("t_reset_mid");
+    $finish;
+  end
+endmodule
+</code></pre>
+<p>The task <code>cycle</code> sets <code>rst</code> and <code>en</code>, waits 10 ns, one rising edge and on to the next falling edge (clk going from 1 to 0), and there works out the expected value and compares. Inputs change only at the start and at falling edges, and the counter moves at rising edges, so each check sees steady values. <code>!==</code> also counts an unknown value, written x, as a difference; lesson 7 of this course comes back to it. <code>report</code> prints one line per test: PASS only when <code>checks</code> is above 0 and <code>errors</code> is 0. The <code>if (FIXED)</code> picks which version of the counter the bench holds; the second run sets <code>FIXED</code> to 1 from the command line.</p>
+<p>One test can close several rows: t_count20 passes through the middle values and the wrap, so the plan links it to UP-01 and WRAP-01. One row can have several tests: UP-01 lists t_count20 and t_reset_mid, which both count up. The comment over each test names its rows, so the plan and the code point at each other.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>When a row is closed</h2>
+<p>The rule on this page: a row is closed when a test linked to it ran with <code>checks</code> above 0 and <code>errors</code> equal to 0. A test that ran but compared nothing closes nothing, whatever else it printed. A failing test keeps its row open, and its first mismatch says where to look.</p>
+<p>The plan follows the specification, not the tests: when the specification changes, the plan changes with it, and the tests follow the plan. When every row is closed, the plan says that every listed feature passed its checks in these runs. It does not say the design has no bugs: a feature missing from the specification, or a corner nobody listed, has no row to stay open.</p>
+</div>
+</section>
+
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: closing the plan from two runs</h2>
+<p>Each run starts at 0 ns, with rising edges at 5, 15, 25 ns and so on; every test starts with one reset cycle.</p>
+<ol>
+<li>t_reset: reset, then two cycles with <code>en</code> = 0. count is 0 at all three checks: <code>checks=3 errors=0 PASS</code>. RST-01 closes.</li>
+<li>t_hold: reset, four enabled edges (1, 2, 3, 4), then <code>en</code> = 0 for three cycles: 4, 4, 4. 1 + 4 + 3 = 8 checks, no errors. EN-01 closes.</li>
+<li>t_count20: reset, then 20 enabled edges. On the fixed design 9 goes to 0 at the 10th and the 20th edge: 1 + 20 = 21 checks, no errors. UP-01 and WRAP-01 close.</li>
+<li>t_reset_mid: reset, six enabled edges up to 6, a reset with <code>en</code> still 1, so 0 at the next check, then 1 and 2. 1 + 6 + 1 + 2 = 10 checks, no errors. RST-02 closes; UP-01 had closed already.</li>
+<li>On the design with the bug, the same bench printed this:</li>
+</ol>
+<pre class="kcode" tabindex="0" role="group" aria-label="The wrap-bug run's output"><code>t_reset checks=3 errors=0 PASS
+t_hold checks=8 errors=0 PASS
+220 ns: count=10 expected=0 MISMATCH
+230 ns: count=0 expected=1 MISMATCH
+240 ns: count=1 expected=2 MISMATCH
+250 ns: count=2 expected=3 MISMATCH
+260 ns: count=3 expected=4 MISMATCH
+270 ns: count=4 expected=5 MISMATCH
+280 ns: count=5 expected=6 MISMATCH
+290 ns: count=6 expected=7 MISMATCH
+300 ns: count=7 expected=8 MISMATCH
+310 ns: count=8 expected=9 MISMATCH
+320 ns: count=9 expected=0 MISMATCH
+t_count20 checks=21 errors=11 FAIL
+t_reset_mid checks=10 errors=0 PASS
+plan_tb.sv:55: $finish called at 420 (1ns)
+</code></pre>
+<p>t_count20 starts after the 3 + 8 = 11 cycles of the first two tests, at 110 ns, so its tenth enabled edge, the one from 9, is checked at 220 ns: 10 where the model expects 0. The first mismatch is at the wrap, and from there the counter runs one step behind the model, so the 10 checks after it differ too: 11 errors. WRAP-01 stays open. The checks before the wrap matched, and t_reset_mid passed, so UP-01 is closed. All four tests together took 3 + 8 + 21 + 10 = 42 cycles, 420 ns.</p>
+</div>
+</section>
+
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Delete the WRAP-01 row from the plan and read it again for the design with the wrap bug. The result lines stay the same.</p>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Plan {k} of {n}.">
+<ol data-kit-steps>
+<li>Plan as written: RST-01, EN-01, UP-01 and RST-02 closed, WRAP-01 open. The plan says the work is not done, and points at the wrap.</li>
+<li>WRAP-01 deleted: t_reset, t_hold and t_reset_mid pass and close every row that is left. No row asks for a test that reaches 9, so t_count20 need never have been written. The plan reads all closed while the counter still goes to 10.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Choose a plan">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">As written</button>
+<button type="button" data-kit-at="1">WRAP-01 deleted</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Pick a plan, or press Next.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A team makes its plan by listing the tests already in its folder. What can such a plan miss?</legend>
+<label><input type="radio" name="q1" value="a"> Nothing, as long as every test passes</label>
+<label><input type="radio" name="q1" value="b"> A feature in the specification that nobody built or tested</label>
+<label><input type="radio" name="q1" value="c"> Only tests that fail</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: passing tests show only what they test; a feature no test touches never appears.</li>
+<li data-kit-for="b" data-kit-right>Yes. A plan written from the specification gets a row for every feature, so a missing one shows up as an open row.</li>
+<li data-kit-for="c">Not quite: failing tests are in the folder too; what is missing is what nobody wrote.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A counter runs 0 to 15 and has a load input that sets it to a given value. Which list holds corner cases for its plan?</legend>
+<label><input type="radio" name="q2" value="a"> 15 going to 0, loading 15, loading while counting, a reset during a count</label>
+<label><input type="radio" name="q2" value="b"> 3 going to 4, 7 going to 8, 10 going to 11</label>
+<label><input type="radio" name="q2" value="c"> Counting from 0 to 15 four times over</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. The largest value and its turn, a load of the largest value, and two things at an awkward moment.</li>
+<li data-kit-for="b">Not quite: those are steps in the middle of the range; none is at an edge or an awkward moment.</li>
+<li data-kit-for="c">Not quite: repeating the same values adds no new corner; it never loads.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A test linked to a row ran to the end, but its checker counted 0 checks. Does it close the row?</legend>
+<label><input type="radio" name="q3" value="a"> Yes: it ran and reported no errors</label>
+<label><input type="radio" name="q3" value="b"> Yes, if the simulation ended normally</label>
+<label><input type="radio" name="q3" value="c"> No: a row closes only with checks above 0 and no errors</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: with nothing compared, no errors means nothing.</li>
+<li data-kit-for="b">Not quite: ending normally says the run finished, not that anything was checked.</li>
+<li data-kit-for="c" data-kit-right>Yes. A test that compared nothing has shown nothing about its row.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Why does each plan row get an ID such as RST-02?</legend>
+<label><input type="radio" name="q4" value="a"> So the simulator can find the test to run</label>
+<label><input type="radio" name="q4" value="b"> So the specification line, the tests, their results and bug reports can all point to the same row</label>
+<label><input type="radio" name="q4" value="c"> To sort the rows from easiest to hardest</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the simulator never reads the plan; people and their tools do.</li>
+<li data-kit-for="b" data-kit-right>Yes. One short name links a feature to everything done about it.</li>
+<li data-kit-for="c">Not quite: an ID names a feature; it says nothing about difficulty.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From "Self-checking tests and reference models": a reference model for an 8-bit adder with a carry out is given 250 and 10. What does it expect?</legend>
+<label><input type="radio" name="q5" value="a"> 260, which takes 9 bits: 1 0000 0100, so carry 1 and sum 4</label>
+<label><input type="radio" name="q5" value="b"> Sum 260 in 8 bits, carry 0</label>
+<label><input type="radio" name="q5" value="c"> Sum 4, carry 0</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. 250 + 10 = 260, more than 255, so the ninth bit is the carry out.</li>
+<li data-kit-for="b">Not quite: 8 bits hold at most 255.</li>
+<li data-kit-for="c">Not quite: the sum bits are 4, but the carry that went past 255 is 1.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A verification plan is written from the specification before the testbench: one row per feature, with an ID, what the check must see, the tests and a status.</li>
+<li>Corner cases get rows of their own: smallest and largest values, the value where behaviour turns, and events at awkward moments such as a reset mid-count.</li>
+<li>A row closes when a linked test ran with checks above 0 and no errors. All rows closed means every listed feature passed its checks, not that the design has no bugs.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-verification-plan">verification plan</a></li>
+<li><a href="#term-plan-item">plan item</a></li>
+<li><a href="#term-corner-case">corner case</a></li>
+<li><a href="#term-directed-test">directed test</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(5)</span></summary>
+<ol>
+<li><a href="https://users.ece.utexas.edu/~gerstl/ece382m_f26/lectures/Hardware_Verification_-_Guest_Lecture_By_Vikash_Kumar.pdf">Hardware Verification in Practice, guest lecture for ECE 382M</a>, Vikash Kumar, University of Texas at Austin, 19 November 2026. Read on 9 December 2026.</li>
+<li><a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">Design Verification Methodology within OpenTitan</a>, OpenTitan documentation, undated. Read on 9 December 2026.</li>
+<li><a href="https://people.ece.ubc.ca/~edc/2117.jan2023/lec4.pdf">ELEX 2117 Digital Techniques 2, lecture 4: Simulation</a>, Ed Casas, course notes hosted on people.ece.ubc.ca, 2023. Read on 9 December 2026.</li>
+<li><a href="https://en.wikipedia.org/w/index.php?title=Functional_verification&amp;oldid=1374145528">Functional verification</a>, Wikipedia, revision of 10 September 2026; background only. Read on 9 December 2026.</li>
+<li><a href="https://www.ece.lsu.edu/v/2001/l030-operators.html">EE 4702-1 notes and demos: Operators</a>, Louisiana State University, Spring 2001. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 5 of 7 in Testbenches from zero</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
