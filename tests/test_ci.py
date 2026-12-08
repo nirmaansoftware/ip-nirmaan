@@ -275,7 +275,10 @@ def test_the_required_test_jobs_gather_their_shards_and_fail_unless_all_passed()
         assert 'test "$RESULT" = success' in body and "python3 scripts/shards.py shards/*.json" in body
         assert f"pattern: shards-{job}-*" in body
         assert f"junit-{job}-${{{{ matrix.shard }}}}" in shard_job
-    assert "needs: [classify, test, no-tools, physical-design]" in jobs["test-union"]
+    # test-union needs `test`, which needs a job one of the two paths skips, so without
+    # `if: always()` GitHub skips it on both paths and the required check never passes.
+    assert "    needs: [classify, test, no-tools, physical-design]\n    if: always()\n" in jobs["test-union"]
+    assert 'test "$TEST" = success && test "$NO_TOOLS" = success && test "$PD" = success' in jobs["test-union"]
     assert "pattern: junit-*" in jobs["test-union"]
 
 

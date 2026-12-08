@@ -465,13 +465,24 @@ jobs:
   # in its image), so this fails if any test was skipped in every job that collected it.
   # It reads every shard's report (junit-test-*, junit-physical-design-*). On the fast path
   # the only reports are `test (fast path)`'s and no-tools', so it checks the union over the
-  # fast-path tests and says that the full suite did not run.
+  # fast-path tests and says that the full suite did not run. `if: always()` because `test`
+  # needs a job that one path skips, and GitHub skips a job whose needs chain holds a skip;
+  # its first step fails unless test, no-tools and physical-design passed.
   test-union:
     needs: [classify, test, no-tools, physical-design]
+    if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: The jobs it reads passed
+        env:
+          TEST: ${{ needs.test.result }}
+          NO_TOOLS: ${{ needs.no-tools.result }}
+          PD: ${{ needs.physical-design.result }}
+        run: |
+          echo "test $TEST, no-tools $NO_TOOLS, physical-design $PD"
+          test "$TEST" = success && test "$NO_TOOLS" = success && test "$PD" = success
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: junit-*
