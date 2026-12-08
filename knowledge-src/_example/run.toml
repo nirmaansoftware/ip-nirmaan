@@ -157,3 +157,14 @@ out = "poisson-yield-curve.html"
 argv = ["curve", "--model", "poisson-yield", "--x", "A=0:4", "--param", "D=0.2", "--mark", "0.5,1,2,4",
         "--x-label", "die area A (cm2)", "--id", "py", "--format", "html",
         "--label", "Yield at the marked die areas, D = 0.2 per cm2"]
+
+# A small electrical circuit, solved at build time (knowledge_draw.py schematic): ec-01's loop, two states.
+[[picture]]
+out = "loop-schematic.svg"
+argv = ["schematic", "--schematic", "loop.toml", "--id", "ec01-loop",
+        "--label", "A loop: a 1.5 V source, a switch, a 500 ohm resistor and three ammeters, one before the resistor, one after it and one on the return wire. With the switch closed every meter reads 3 mA; with it open every meter reads 0 A."]
+
+[[picture]]
+out = "loop-schematic.html"
+argv = ["schematic", "--schematic", "loop.toml", "--id", "ec01-loop", "--format", "html",
+        "--label", "The loop's values, switch closed and switch open"]

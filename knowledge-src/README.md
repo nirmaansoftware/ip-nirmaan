@@ -561,6 +561,85 @@ Models are a registry, `CURVE_MODELS` in `scripts/knowledge_draw.py`: a new
 model is one `CurveModel(variables, evaluate, y, formula, whole=(),
 caption="")` entry and needs no other change.
 
+## Schematics
+
+`schematic` draws a small electrical circuit and solves it at build time, so
+every voltage, current, power and charge on the page is worked out, never
+typed (electricity-for-chips, ec-01 to ec-05):
+
+```
+python3 scripts/knowledge_draw.py schematic --schematic loop.toml --id ec01-loop --label "A loop ..."
+python3 scripts/knowledge_draw.py schematic --schematic loop.toml --id ec01-loop --label "Its values" --format html
+```
+
+```toml
+show = ["voltages", "currents"]  # optional, any of: voltages, currents, powers, charges
+solve = true                     # optional; false draws and labels without solving
+
+[[node]]                         # 1 to 12 nodes on a coarse grid; one is named gnd
+name = "p"
+x = 0                            # whole numbers 0 to 12; one unit is 120 drawing units
+y = 0
+
+[[part]]
+kind = "source"                  # see the kinds below
+a = "p"                          # a source's a end is its + terminal
+b = "gnd"
+value = 1.5
+label = "V1"                     # letters, digits and _; every part but a wire needs one
+
+[[state]]                        # optional: one stored state each, the file's values plus "set"
+name = "Switch open"             # optional caption, drawn over the state
+set = { S1 = { closed = false } }
+```
+
+The kinds, with their own keys:
+
+- `source`: `value` in volts; V(a) - V(b) = value.
+- `resistor`: `value` in ohms, above 0.
+- `capacitor`: `value` in farads, or `kappa`, `area` (m²) and `gap` (m) instead,
+  and the drawer computes C = kappa x 8.85 x 10^-12 x area / gap (K13); optional
+  `stored`, its voltage V(a) - V(b). Q = CV.
+- `switch`: `closed = true` or `false`.
+- `ammeter` and `voltmeter`: no keys; each shows its reading, the current from
+  a to b or V(a) - V(b).
+- `wire`: optional `bend = "x"` (the default: along the row first) or `"y"`.
+
+Numbers are exact: TOML floats are read as their decimal text into fractions,
+so 1.68e-8 is 168/10^10, not the nearest binary float.
+
+Layout: a part joins two nodes on one row or column and may not pass over
+another node; a wire may bend once. Solving, state by state: closed switches,
+ammeters and wires are 0 ohm and merge their nodes; open switches and
+voltmeters are open; a capacitor is open, or a source at its `stored` voltage;
+then modified nodal analysis in fractions. The command refuses, saying why: a
+floating node (no path to gnd through a source, a resistor or a charged
+capacitor; an empty capacitor behind an open switch is one, so give it a
+`stored` voltage), a loop of sources and 0 ohm parts (a source shorted by a
+wire is one), more than 12 nodes, a part off its row or column, and unknown
+kinds or keys. A `[[state]]` changes values and switch positions only, never
+`kind`, `a`, `b`, `label` or `bend`: a different circuit is its own
+`[[picture]]`, and the stepper steps between drawings.
+
+Values are SI to 3 significant figures (`750 mV`, `1.33 mA`, `8.85 pF`). The
+SVG holds one `g.kd-sch-state` per state, id `<id>-s<n>`, stacked top to
+bottom so every state shows with scripts off. Each part is a `g.kd-part` with
+`data-part`, `data-kind`, `data-a` and `data-b` (a switch also `data-closed`),
+its label and value beside it; `show` adds the node voltages (once per merged
+node, never gnd), currents as conventional arrows (`I = 3 mA`), powers
+(`P = 250 µW` for a resistor, `gives` or `takes` for a source) and charges
+(`Q = 2 fC`). With `--format html` the same values are a table: one row per
+labelled node and per part (not wires) and state, `tr[data-state][data-item]`,
+the current written with its direction (`3 mA, a to q`).
+
+Part kinds are a registry, `PART_KINDS` in `knowledge_draw.py`: kind to
+`PartKind(draw, stamp, keys, text, reads, farads)`. The stamp says what a part
+is to the solver in one state (open, 0 ohm, a resistance or a source); a kind
+without one (a diode, say) is drawn only, in a file with `solve = false`.
+Adding a kind adds one entry and changes nothing else
+(`tests/test_knowledge_draw_schematic.py` adds one). Example:
+`_example/loop.toml`, ec-01's loop, closed and open.
+
 ## Classes the drawings use
 
 The drawings carry no colours. The kit's stylesheets colour them with the
@@ -568,7 +647,7 @@ site's custom properties (in a player, lines and text in the text colour,
 shapes unfilled; `kd-wave` in `site/knowledge/kit/v1/wave.css`, `kd-fsm` in
 `fsm.css`).
 Classes: `kd` on every drawing, then `kd-tt`, `kd-kmap`, `kd-gate`, `kd-circuit`,
-`kd-bits`, `kd-wheel`, `kd-wave`, `kd-fsm`, `kd-wafer` or `kd-curve`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
+`kd-bits`, `kd-wheel`, `kd-wave`, `kd-fsm`, `kd-wafer`, `kd-curve` or `kd-schematic`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
 `kd-tt-bg`, `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; K-maps `kd-km-head`,
 `kd-km-rows`, `kd-km-cols`, `kd-km-code` (a Gray code), `kd-km-cell` (with
 `data-row`, `data-in`, `data-value`), `kd-km-box`, `kd-km-m` (the row, `m3`),
@@ -601,7 +680,12 @@ moves it), and with an overlay `kd-win`, `kd-dim`, `kd-mark`, `kd-ann`, `kd-note
 `kd-wf-hatch`, `kd-wf-mark`, `kd-wf-defect`, `kd-wf-cap`, `kd-wf-swatch`, `kd-wf-key`,
 `kd-wf-state`, `kd-note`; curves `kd-cv-formula`, `kd-cv-title`, `kd-cv-axis`, `kd-tick`,
 `kd-cv-tick`, `kd-cv-line`, `kd-cv-pt`, `kd-cv-mark`, `kd-cv-val`, `kd-cv-key`,
-`kd-cv-state`, `kd-cv-shade`, `kd-dim`, `kd-cv-ann`, `kd-note`; tables `kd-table`, with `tr[data-cycle]` rows.
+`kd-cv-state`, `kd-cv-shade`, `kd-dim`, `kd-cv-ann`, `kd-note`; schematics `kd-sch-state`, `kd-part` (plus `kd-part-<kind>`),
+`kd-wire`, `kd-sym` (a symbol's outline: give it no fill), `kd-sign`,
+`kd-dot`, `kd-ground`, `kd-sch-m` (a meter's letter), `kd-sch-name`,
+`kd-sch-read`, `kd-sch-v` (a node voltage), `kd-sch-i` (a current arrow:
+`kd-sch-arrow` and `kd-head`), `kd-sch-caption`, and with `--format html`
+`kd-sch-table`; tables `kd-table`, with `tr[data-cycle]` rows.
 
 A waveform becomes a cursor with the kit's `data-kit="wave"` (`site/README.md`,
 "Knowledge kit"): put the drawn SVG and its `--format html` table inside one
