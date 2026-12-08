@@ -987,6 +987,35 @@ key 2; it involves no spending, contract or sending.
 A key is an agent review. Nothing in this addendum is a person's approval or
 legal advice.
 
+## Addendum (2026-12-07): the founder's decisions on speed
+
+The founder, in session, 2026-12-07, asked how to speed up merges ("bypass
+review? manual merging?"). The orchestrator proposed four changes and advised
+against bypassing review or merging by hand: the keys had caught a source no
+one could check (#592), a citation of a record not yet merged (#593) and a
+banned phrase spreading into new public pages (#601). The founder: "yes to 1
+and 2, do all four". The direction is the founder's. This addendum records
+what it changes.
+
+1. **No up-to-date requirement before a merge.** `main`'s ruleset drops
+   "require branches to be up to date before merging". A pull request no longer
+   re-runs CI and both keys only because another one merged first; CI still
+   runs on `main` after every merge. The ruleset itself is the record of the
+   setting; the founder applies it.
+2. **C24, third item: at most 5 pull requests in review at once** across the
+   repository (was 3). The review loop's own width does not change: three
+   workers and three model slots (council record 2026-11-19, addendum
+   2026-11-24). A pull request waiting for CI holds no slot, so five open keep
+   the three slots busy. The other C24 items stand.
+3. **Bigger pull requests** within the 200,000-byte diff limit, so finished
+   pieces of one kind share one review.
+4. **A CI fast path** for pull requests that change only docs and the site:
+   `docs/TEST_CI_HARDENING.md`, section 11. Every required check still runs and
+   says which path it took.
+
+The two keys stay on every pull request, and the Founder Proxy on founder-class
+ones. Nothing here bypasses a review or merges by hand.
+
 ## Addendum (2026-12-07): the founder's deadline decisions
 
 The founder, in session, 2026-12-07, set a deadline: the knowledge courses

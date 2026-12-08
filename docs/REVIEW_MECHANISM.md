@@ -161,7 +161,9 @@ its head (`fast_lane` in `CONFIG` and `fast_lane()` in `scripts/pr_review.py`):
    each counting, as in step 5 of "How reviewers run". The record tests run in
    the required `test` job, which runs the whole suite in four shards;
    `scripts/shards.py` there checks the shards ran every collected test exactly
-   once.
+   once. A records pull request always takes CI's full path: `evals/` and
+   `capability/` are not on the CI fast path's allowlist
+   ([TEST_CI_HARDENING.md, section 11](TEST_CI_HARDENING.md#11-the-ci-fast-path-for-docs-and-site-pull-requests-2026-12-07)).
 8. **Record tests:** each of these files is at the head (the path rule means
    the pull request cannot change one): `tests/test_capability_levels.py` (the
    levels file against `levels.py`, and `capability_levels.py --check`),
@@ -252,6 +254,12 @@ the branch checked out. In order:
    job finished without success, both checks are posted as `action_required`
    with the title "CI failed on <sha>; review not run" (terminal, and never
    green: a required check is satisfied only by success, neutral or skipped).
+   On CI's fast path (a pull request that changes only docs and the static
+   site, [TEST_CI_HARDENING.md, section 11](TEST_CI_HARDENING.md#11-the-ci-fast-path-for-docs-and-site-pull-requests-2026-12-07))
+   the same five checks run and conclude `success` only when the fast-path tests
+   passed, so this step reads them as before; "green" then means the
+   fast-path tests, not the whole suite, ran on the head. The skipped shard
+   jobs are not required checks and are not read.
    No model is called in either case. A diff of `main...head` over 200,000
    bytes is not reviewed either: both checks stay pending with "review not
    run: ... split the pull request". The reviewers always get the whole diff,
