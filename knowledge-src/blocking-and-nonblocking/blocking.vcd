@@ -1,0 +1,129 @@
+$date <stripped> $end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module blocking_tb $end
+$var wire 1 ! q2b $end
+$var wire 1 " q2 $end
+$var wire 1 # q1b $end
+$var wire 1 $ q1 $end
+$var wire 4 % bb [3:0] $end
+$var wire 4 & b [3:0] $end
+$var wire 4 ' ab [3:0] $end
+$var wire 4 ( a [3:0] $end
+$var reg 1 ) clk $end
+$var reg 1 * d $end
+$var reg 1 + load $end
+$var integer 32 , errors [31:0] $end
+$scope module sb $end
+$var wire 1 ) clk $end
+$var wire 1 * d $end
+$var reg 1 # q1 $end
+$var reg 1 ! q2 $end
+$upscope $end
+$scope module sn $end
+$var wire 1 ) clk $end
+$var wire 1 * d $end
+$var reg 1 $ q1 $end
+$var reg 1 " q2 $end
+$upscope $end
+$scope module wb $end
+$var wire 1 ) clk $end
+$var wire 1 + load $end
+$var reg 4 - a [3:0] $end
+$var reg 4 . b [3:0] $end
+$upscope $end
+$scope module wn $end
+$var wire 1 ) clk $end
+$var wire 1 + load $end
+$var reg 4 / a [3:0] $end
+$var reg 4 0 b [3:0] $end
+$upscope $end
+$scope task expect_shift $end
+$upscope $end
+$scope task expect_swap $end
+$upscope $end
+$scope task show $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx 0
+bx /
+bx .
+bx -
+b0 ,
+1+
+0*
+0)
+bx (
+bx '
+bx &
+bx %
+x$
+x#
+x"
+x!
+$end
+#5
+0$
+b101 &
+b101 0
+b11 (
+b11 /
+0!
+0#
+b101 %
+b101 .
+b11 '
+b11 -
+1)
+#10
+0)
+0+
+#12
+1*
+#15
+b11 &
+b11 0
+b101 (
+b101 /
+0"
+1$
+b101 '
+b101 -
+1!
+1#
+1)
+#20
+0)
+#22
+0*
+#25
+1"
+0$
+b101 &
+b101 0
+b11 (
+b11 /
+0!
+0#
+1)
+#30
+0)
+#35
+b11 &
+b11 0
+b101 (
+b101 /
+0"
+1)
+#40
+0)
