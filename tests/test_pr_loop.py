@@ -930,10 +930,12 @@ def test_a_pause_in_one_worker_starts_no_new_step(repo):
     assert sorted(seen) == [1, 2], "pull request 3 is not stepped"
 
 
-# --- Three pull requests at once ---------------------------------------------------------
+# --- The loop's width: pull requests at once ---------------------------------------------
 #
 # The width of three: council record 2026-11-19-parallel-keys.md, addendum 2026-11-24, decision A1,
-# held by its gates LW1 to LW5. The fake reviewers below run inside the real Loop.step (its skips,
+# held by its gates LW1 to LW5. Five until 2026-12-10 inclusive: the founder's override of gate LW1,
+# addendum 2026-12-07 of the same record; back to three after 2026-12-10 by a follow-up pull request.
+# The tests below run at the width LOOP sets (W). The fake reviewers below run inside the real Loop.step (its skips,
 # labels, stops and pauses) on the real per pull request state store, model slots and pause file;
 # only the review itself (Loop._step) is a fake that takes a model slot for its one call, as the
 # review script does.
@@ -1014,22 +1016,25 @@ class FakeReviewers:
         return res
 
 
-def test_three_pull_requests_are_reviewed_at_once_never_more_each_pull_request_and_head_by_one_worker(repo):
-    assert LOOP["parallel_reviews"] == 3, "the council record's width (2026-11-19 addendum, decision A1)"
-    assert pr_review.CONFIG["model_cap"] >= LOOP["parallel_reviews"], "each worker can hold a model slot (gate LW1)"
-    assert pr_review.CONFIG["model_cap"] <= 3, "more than three slots is the founder's to say (gate LW1)"
+W = LOOP["parallel_reviews"]
+
+
+def test_the_loops_width_of_pull_requests_is_reviewed_at_once_never_more_each_pull_request_and_head_by_one_worker(repo):
+    assert W == 5, "the founder's width until 2026-12-10 (2026-11-19 record, addendum 2026-12-07; 3 after, decision A1)"
+    assert pr_review.CONFIG["model_cap"] >= W, "each worker can hold a model slot (gate LW1)"
+    assert pr_review.CONFIG["model_cap"] <= 5, "more than five slots is the founder's to say (gate LW1, addendum 2026-12-07)"
     r = repo()
     loop = r.loop()
-    together = threading.Barrier(3, timeout=10)
-    fake = FakeReviewers(loop, range(1, 8), in_call=lambda n: together.wait() if n <= 3 else None)
+    together = threading.Barrier(W, timeout=10)
+    fake = FakeReviewers(loop, range(1, W + 3), in_call=lambda n: together.wait() if n <= W else None)
     results = loop.tick()
-    assert fake.peak[0] == 3, "three at once, never more"
-    assert sorted(fake.calls) == list(range(1, 8)), "every pull request reviewed once"
-    assert [(x["pr"], x["outcome"]) for x in results] == [(n, "ready") for n in range(1, 8)], "results in the pass's order"
-    for n in range(1, 8):
+    assert fake.peak[0] == W, "the width at once, never more"
+    assert sorted(fake.calls) == list(range(1, W + 3)), "every pull request reviewed once"
+    assert [(x["pr"], x["outcome"]) for x in results] == [(n, "ready") for n in range(1, W + 3)], "results in the pass's order"
+    for n in range(1, W + 3):
         st = pr_loop.load_state(r.state, CONFIG["repo"], n)
         assert st["pr"] == n and st["done"]["head"] == fake.heads[n] and st["stopped"] is None, "each state holds its own pull request"
-    assert [x["outcome"] for x in loop.tick()] == ["skip"] * 7 and len(fake.calls) == 7, "nothing more on finished heads"
+    assert [x["outcome"] for x in loop.tick()] == ["skip"] * (W + 2) and len(fake.calls) == W + 2, "nothing more on finished heads"
     assert not list((r.state / "loop").glob(".*.tmp")), "no temporary state file is left"
 
 
@@ -1061,35 +1066,35 @@ def test_a_stop_on_one_pull_request_leaves_the_others_reviewed_and_unlabelled(re
     assert len(fake.calls) == 5, "no model call on the second pass"
 
 
-def test_a_rate_limit_in_one_worker_pauses_all_three_and_every_later_pass(repo):
+def test_a_rate_limit_in_one_worker_pauses_every_worker_and_every_later_pass(repo):
     r = repo()
     loop = r.loop()
-    in_steps, written, first_pass = threading.Barrier(3, timeout=10), threading.Event(), [True]
+    in_steps, written, first_pass = threading.Barrier(W, timeout=10), threading.Event(), [True]
 
     def before_call(n):
-        # Pull requests 1, 2 and 3 are in their steps together; 2 and 3 reach their model call only
+        # Pull requests 1 to W are in their steps together; the others reach their model call only
         # after 1 hit the limit and wrote the pause.
-        if first_pass[0] and n <= 3:
+        if first_pass[0] and n <= W:
             in_steps.wait()
             if n != 1:
                 assert written.wait(10)
 
-    fake = FakeReviewers(loop, range(1, 7), verdicts={1: "limit"}, before_call=before_call,
+    fake = FakeReviewers(loop, range(1, W + 2), verdicts={1: "limit"}, before_call=before_call,
                          after=lambda n: written.set() if n == 1 else None)
     results = loop.tick()
     first_pass[0] = False
-    assert [(x["pr"], x["outcome"]) for x in results] == [(1, "paused"), (2, "paused"), (3, "paused")], "no new step after the limit"
-    assert fake.calls == [1], "pull requests 2 and 3 made no model call once the pause was written"
+    assert [(x["pr"], x["outcome"]) for x in results] == [(n, "paused") for n in range(1, W + 1)], "no new step after the limit"
+    assert fake.calls == [1], "the other workers made no model call once the pause was written"
     assert json.loads(pause_file(r).read_text())["pr"] == 1
     assert all(not labels for labels in fake.labels.values()) and fake.posts == [], "a limit labels and posts nothing"
-    assert [x["outcome"] for x in loop.tick()] == ["paused"] * 6 and fake.calls == [1], "the next pass makes no call at all"
+    assert [x["outcome"] for x in loop.tick()] == ["paused"] * (W + 1) and fake.calls == [1], "the next pass makes no call at all"
     fake.verdicts.clear()
     end_pause(r)
-    assert [x["outcome"] for x in loop.tick()] == ["ready"] * 6, "after the pause the same heads are reviewed"
-    assert sorted(fake.calls) == [1, 1, 2, 3, 4, 5, 6]
+    assert [x["outcome"] for x in loop.tick()] == ["ready"] * (W + 1), "after the pause the same heads are reviewed"
+    assert sorted(fake.calls) == [1] + list(range(1, W + 2))
 
 
-def test_one_worker_gives_the_same_results_state_and_labels_as_three(repo, tmp_path):
+def test_one_worker_gives_the_same_results_state_and_labels_as_the_full_width(repo, tmp_path):
     r = repo()
 
     def run(lc, state):
@@ -1102,9 +1107,9 @@ def test_one_worker_gives_the_same_results_state_and_labels_as_three(repo, tmp_p
             states.append((st["pr"], st["rounds"], st["seen"], st["last_fix_head"], (st["done"] or {}).get("head"),
                            {k: v for k, v in (st["stopped"] or {}).items() if k != "at"}))
         return passes, states, sorted(fake.calls), fake.labels, sorted(fake.posts), fake.peak[0]
-    serial, three = run(SERIAL, tmp_path / "one"), run(LOOP, tmp_path / "three")
-    assert serial[:5] == three[:5], "the same results, state, model calls, labels and comments"
-    assert serial[5] == 1 and three[5] <= 3, "one worker reviews one pull request at a time"
+    serial, full = run(SERIAL, tmp_path / "one"), run(LOOP, tmp_path / "full")
+    assert serial[:5] == full[:5], "the same results, state, model calls, labels and comments"
+    assert serial[5] == 1 and full[5] <= W, "one worker reviews one pull request at a time"
 
 
 def test_concurrent_state_and_pause_writes_are_never_seen_half_written(tmp_path):
@@ -1294,16 +1299,23 @@ def test_a_merge_conflict_stops_and_removing_the_label_resumes(repo):
     assert r.tick() == ["auto-merge"]
 
 
+def _slot_names():
+    """Every model slot of the cap (5 until 2026-12-10, then 3: council record 2026-11-19-parallel-keys.md,
+    addendum 2026-12-07): slot 0 is review.lock, slot n model-slot-<n>.lock."""
+    return ["review.lock"] + [f"model-slot-{k}.lock" for k in range(1, pr_review.CONFIG["model_cap"])]
+
+
 def test_every_model_slot_held_elsewhere_makes_the_step_busy_and_one_free_slot_is_enough(repo):
     r = repo()
     held = [pr_review.acquire_lock(r.state, {"repo": "nirmaansoftware/Nirmaan", "pr": 9}, name=name)[0]
-            for name in ("review.lock", "model-slot-1.lock", "model-slot-2.lock")]
-    assert r.tick() == ["busy"] and r.calls() == [], "every slot of the cap (3) taken: no model call"
+            for name in _slot_names()]
+    assert r.tick() == ["busy"] and r.calls() == [], "every slot of the cap taken: no model call"
     held[1]()
     assert r.tick() == ["auto-merge"], "the shared review.lock held (the Nirmaan loop reviewing): this loop takes slot 1"
-    held[0]()
-    held[2]()
-    assert not any((r.state / n).exists() for n in ("review.lock", "model-slot-1.lock", "model-slot-2.lock"))
+    for k, release in enumerate(held):
+        if k != 1:
+            release()
+    assert not any((r.state / n).exists() for n in _slot_names())
 
 
 def test_a_model_slot_is_held_for_each_review_call_and_the_fixer_call_and_free_during_the_local_checks(repo, monkeypatch):
@@ -1337,9 +1349,9 @@ def test_a_lock_held_elsewhere_between_key1_and_key2_ends_the_step_and_the_next_
 
     def acquire(state_dir, owner, *a, **kw):
         if other.get("release") is None and "release" in other and kw.get("name", "review.lock") == "review.lock":
-            # Every model slot (cap 3) taken elsewhere (the Nirmaan loop and hand runs).
+            # Every model slot of the cap taken elsewhere (the Nirmaan loop and hand runs).
             held = [real_acquire(state_dir, {"repo": "nirmaansoftware/Nirmaan", "pr": 9}, name=name)[0]
-                    for name in ("review.lock", "model-slot-1.lock", "model-slot-2.lock")]
+                    for name in _slot_names()]
             other["release"] = lambda: [h() for h in held]
         return real_acquire(state_dir, owner, *a, **kw)
     monkeypatch.setattr(pr_review, "acquire_lock", acquire)

@@ -62,3 +62,29 @@ argv = ["circuit", "--netlist", "sr_latch.toml", "--id", "sr",
 out = "sr_latch-circuit.html"
 argv = ["circuit", "--netlist", "sr_latch.toml", "--id", "sr", "--format", "html",
         "--label", "Every state of the S-R latch a reader can reach by pressing s and r"]
+
+# A K-map from the same truth table data as truth-table (dl-05's worked example), its groups checked.
+[[picture]]
+out = "worked-kmap.svg"
+argv = ["kmap", "--in", "A,B,C", "--out", "F=~A & ~B & ~C | ~A & B & ~C | ~A & B & C | A & B & C",
+        "--expect", "F=10110001", "--group", "0,2", "--group", "3,7", "--id", "km",
+        "--label", "K-map of F(A, B, C), 1 for rows 0, 2, 3 and 7 of its truth table. Rows are A = 0 and 1; columns are BC in Gray order 00, 01, 11, 10. One group joins m0 and m2 across the left and right edges: A'C'. Another joins m3 and m7: BC. So F = A'C' + BC."]
+
+[[picture]]
+out = "worked-kmap.html"
+argv = ["kmap", "--in", "A,B,C", "--out", "F=~A & ~B & ~C | ~A & B & ~C | ~A & B & C | A & B & C",
+        "--expect", "F=10110001", "--group", "0,2", "--group", "3,7", "--id", "km", "--format", "html",
+        "--label", "K-map of F, 1 for rows 0, 2, 3 and 7"]
+
+# Drawn without a run: dl-02's 4-bit number wheel with the step 6 + 3.
+[[picture]]
+out = "wheel-dl02.svg"
+argv = ["wheel", "--width", "4", "--from", "6", "--add", "3",
+        "--id", "wh-dl02",
+        "--label", "A 4-bit number wheel: the 16 patterns 0000 to 1111 round a circle, each with its unsigned value, 0 to 15, and its two's complement value, 0 to 7 then -8 to -1. The unsigned wrap is between 1111 and 0000; the signed wrap is between 0111 (7) and 1000 (-8). An arrow adds 3 to 0110 and lands on 1001: unsigned 9 with no carry out, signed -7, an overflow."]
+
+[[picture]]
+out = "wheel-dl02.html"
+argv = ["wheel", "--width", "4", "--from", "6", "--add", "3",
+        "--id", "wh-dl02", "--format", "html",
+        "--label", "The 4-bit number wheel, clockwise from 0000"]
