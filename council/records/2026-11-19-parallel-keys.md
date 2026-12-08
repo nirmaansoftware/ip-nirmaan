@@ -434,3 +434,34 @@ Gates PK1 to PK3 stand as written.
 
 1. This addendum, to confirm or overrule. It rests on the founder's word in
    session, read by the council as a width of three with three slots.
+
+## Addendum (2026-12-07): five pull requests at once until 2026-12-10
+
+The founder, in session, 2026-12-07, set a deadline: the knowledge courses
+must be published before 2026-12-10. Asked four questions, the founder
+answered "yes to all". The third: until 2026-12-10 inclusive, the review loop
+steps 5 pull requests at once instead of 3, with 5 model slots. The founder
+took this decision directly; it was not made in a council meeting. It is the
+founder's override of gate LW1 ("more than 3 of either is the founder's to
+say") until 2026-12-10. All four decisions are recorded in council record
+2026-12-07-knowledge-courses.md, addendum 2026-12-07.
+
+- **The width is five until 2026-12-10 inclusive.** `parallel_reviews` 5
+  (`scripts/pr_loop.py`) and `model_cap` 5 (`scripts/pr_review.py`). Until
+  then gate LW1 reads: both at most 5, and `model_cap` never less than
+  `parallel_reviews`.
+- **After 2026-12-10** both return to 3 by a follow-up pull request, and LW1
+  holds as written.
+- **What stays.** `model_cap` is never less than `parallel_reviews`, and a
+  slot is tried, never waited for. Decisions A2 and A3, gates LW2 to LW5 and
+  PK1 to PK3 stand as written; the order of the keys does not change. Both
+  review keys stay on every pull request, and the Founder Proxy on
+  founder-class ones. Where this loop shares a state folder with the Nirmaan
+  loop, its `model_cap` stays 2.
+- **A limit at this width.** Calls already running when a worker hits a limit
+  still finish (fact AF3): up to four more at a width of five, where it was
+  two.
+
+The founder's word in session is not a review on GitHub: nothing here says
+the founder approved or reviewed the code of any pull request. No time saving
+is recorded here (gate LW5).

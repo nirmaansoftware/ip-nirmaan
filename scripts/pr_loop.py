@@ -72,9 +72,10 @@ per call, as a state machine that survives restarts:
             `needs-founder`, say why. A stop whose label or comment could not
             be posted (GitHub unreachable) is logged and posted on a later pass.
 
-Up to `parallel_reviews` (3) pull requests are stepped at once in a pass, each
-by one worker; every model call holds one of the model slots shared with the
-Nirmaan loop (pr_review CONFIG model_cap, 3, so each worker can hold one). With
+Up to `parallel_reviews` (5 until 2026-12-10, then 3) pull requests are stepped
+at once in a pass, each by one worker; every model call holds one of the model
+slots shared with the Nirmaan loop (pr_review CONFIG model_cap, as many, so each
+worker can hold one). With
 `parallel_reviews` 1 the pass steps one pull request at a time.
 
 Usage: python scripts/pr_loop.py (--once | --watch) [--pr N] [--interval-minutes 5] [--no-post]
@@ -193,10 +194,12 @@ LOOP = {
     "transient_backoff_minutes": 2,
     "stalled_label": "loop-stalled",
     # Pull requests stepped at once in one pass (each by one worker); 1 steps them
-    # one at a time. Three: council record 2026-11-19-parallel-keys.md, addendum
-    # 2026-11-24, decision A1; at most 3 (gate LW1). pr_review CONFIG model_cap
-    # is at least this, so each worker can hold a model slot.
-    "parallel_reviews": 3,
+    # one at a time. Five until 2026-12-10 inclusive: the founder's override of
+    # gate LW1 (at most 3), council record 2026-11-19-parallel-keys.md, addendum
+    # 2026-12-07; back to 3 after 2026-12-10 by a follow-up pull request (addendum
+    # 2026-11-24, decision A1). pr_review CONFIG model_cap is at least this, so
+    # each worker can hold a model slot.
+    "parallel_reviews": 5,
     "needs_founder_label": "needs-founder",
     # A finding on a path the fixer may not change: the fixer does not run, the
     # pull request gets this label, and the author's next head clears it.
