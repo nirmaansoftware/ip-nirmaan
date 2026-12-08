@@ -88,3 +88,26 @@ out = "wheel-dl02.html"
 argv = ["wheel", "--width", "4", "--from", "6", "--add", "3",
         "--id", "wh-dl02", "--format", "html",
         "--label", "The 4-bit number wheel, clockwise from 0000"]
+
+# A wafer map and a yield curve, drawn without a run (knowledge_draw.py wafer and curve).
+[[picture]]
+out = "teaching-wafer.svg"
+argv = ["wafer", "--spec", "teaching-wafer.toml", "--id", "wf",
+        "--label", "The teaching wafer, radius 5, with nine defects, cut two ways. As 60 dies of 1 x 1, 9 dies hold a defect and 51 pass, 85%. As 12 dies of 2 x 2, 5 dies hold a defect and 7 pass, 58.3%."]
+
+[[picture]]
+out = "teaching-wafer.html"
+argv = ["wafer", "--spec", "teaching-wafer.toml", "--id", "wf", "--format", "html",
+        "--label", "Dies per bin on the teaching wafer, for each cut"]
+
+[[picture]]
+out = "poisson-yield-curve.svg"
+argv = ["curve", "--model", "poisson-yield", "--x", "A=0:4", "--param", "D=0.2", "--mark", "0.5,1,2,4",
+        "--x-label", "die area A (cm2)", "--id", "py",
+        "--label", "Yield Y = e^(-AD) against die area A from 0 to 4 cm2, at a defect density D of 0.2 per cm2: the curve falls from 1. Marked: 0.5 cm2 gives 0.905, 1 gives 0.819, 2 gives 0.670, 4 gives 0.449."]
+
+[[picture]]
+out = "poisson-yield-curve.html"
+argv = ["curve", "--model", "poisson-yield", "--x", "A=0:4", "--param", "D=0.2", "--mark", "0.5,1,2,4",
+        "--x-label", "die area A (cm2)", "--id", "py", "--format", "html",
+        "--label", "Yield at the marked die areas, D = 0.2 per cm2"]
