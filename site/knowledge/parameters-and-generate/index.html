@@ -49,7 +49,7 @@
 <meta name="robots" content="noindex" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Parameters and generate","item":"https://ip.nirmaan.online/knowledge/parameters-and-generate/"}]},{"@type":"LearningResource","name":"Parameters and generate","description":"One description, any width: the tool makes the copies.","url":"https://ip.nirmaan.online/knowledge/parameters-and-generate/","educationalLevel":"For students","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Parameters and generate","item":"https://ip.nirmaan.online/knowledge/parameters-and-generate/"}]},{"@type":"LearningResource","name":"Parameters and generate","description":"One description, any width: the tool makes the copies.","url":"https://ip.nirmaan.online/knowledge/parameters-and-generate/","educationalLevel":"For students","timeRequired":"PT13M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -128,7 +128,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Writing hardware in Verilog and SystemVerilog</li><li aria-current="page">Parameters and generate</li></ol></nav>
-<p class="eyebrow">Lesson 7 of 10 in Writing hardware in Verilog and SystemVerilog · About 12 minutes · For students</p>
+<p class="eyebrow">Lesson 7 of 10 in Writing hardware in Verilog and SystemVerilog · About 13 minutes · For students</p>
 <p class="kdraft">Draft: this lesson belongs to Writing hardware in Verilog and SystemVerilog, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
@@ -166,7 +166,7 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>One adder description, four widths</h2>
-<p>The module <code>addn</code> describes an adder of any width. Its width is a <dfn id="term-parameter">parameter</dfn>, N: a constant number fixed when the module is placed, before any circuit exists. A loop places one <code>full_adder</code> per bit and chains the carries. Before a simulator or a synthesis tool can use the description, it works out what the description builds for the chosen N: that step is <dfn id="term-elaboration">elaboration</dfn>.</p>
+<p>The module <code>addn</code> describes an adder of any width. Its width is a <dfn id="term-parameter">parameter</dfn>, N: a constant number fixed when the module is placed, before any circuit exists. A loop places one <code>full_adder</code> per bit, each a separate copy called an instance, and chains the carries. Before a simulator or a synthesis tool can use the description, it works out what the description builds for the chosen N: that step is <dfn id="term-elaboration">elaboration</dfn>.</p>
 <pre class="kcode" tabindex="0" role="group" aria-label="addn.sv, an adder N bits wide"><code>`timescale 1ns/1ns
 module addn #(
     parameter int N = 4
@@ -284,8 +284,8 @@ module count_to #(
             count &lt;= count + 1'b1;
     end
 endmodule</code></pre>
-<p><code>$clog2(N)</code>, a function built into the language, gives the smallest k with 2<sup>k</sup> at least N: log<sub>2</sub> N rounded up. It is worked out at elaboration, so its argument must be a constant, never a signal. k bits count from 0 to 2<sup>k</sup> - 1. So <code>$clog2(N)</code> bits number N things, 0 to N - 1, but do not reach N itself when N is a power of two. A counter that must reach 64 needs <code>$clog2(65)</code> = 7 bits, not <code>$clog2(64)</code> = 6: 64 is 100 0000. With MAX = 64, Yosys finds one 7-bit register of flip-flops in <code>count_to</code>, and a simulation run shows count reaching 64, then going back to 0.</p>
-<p>Two small pieces of syntax: <code>'0</code> sets every bit to 0, whatever the width, and <code>W'(MAX)</code> makes MAX W bits wide, so both sides of <code>==</code> match.</p>
+<p><code>$clog2(N)</code>, a function built into the language, gives the smallest k with 2<sup>k</sup> at least N: log<sub>2</sub> N rounded up. Used for a width, as here, it is worked out at elaboration, so its argument must be a constant, never a signal: a width cannot change while the circuit works. k bits count from 0 to 2<sup>k</sup> - 1. So <code>$clog2(N)</code> bits number N things, 0 to N - 1, but do not reach N itself when N is a power of two. A counter that must reach 64 needs <code>$clog2(65)</code> = 7 bits, not <code>$clog2(64)</code> = 6: 64 is 100 0000. With MAX = 64, Yosys finds one 7-bit register of flip-flops in <code>count_to</code>, and a simulation run shows count reaching 64, then going back to 0.</p>
+<p><code>rst_n</code> is an asynchronous reset, as in Resets: when it goes low, count becomes 0 at once, without waiting for a clock edge; a synchronous reset would wait for the next rising edge. Two small pieces of syntax: <code>'0</code> sets every bit to 0, whatever the width, and <code>W'(MAX)</code> makes MAX W bits wide, so both sides of <code>==</code> match.</p>
 <p>Try three address bits. Flip them all to 1: the largest value is 7, so 3 bits number 8 addresses, 0 to 7, and <code>$clog2(8)</code> = 3. No pattern of three bits reads 8.</p>
 <div class="kfig" data-kit="bits">
 <div class="kbits">
@@ -299,7 +299,7 @@ endmodule</code></pre>
 </div>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: a value of 64 in six bits</summary>
-<p>A paper on synthesizable SystemVerilog by Sutherland and Mills describes <code>$clog2</code> correctly as the base-2 log rounded up, then sizes a field for a value of 64 with <code>$clog2(64)</code>, which is 6 bits: enough for 0 to 63, one short of 64. The rounding is right; reading the result as "bits to hold N" is wrong exactly at powers of two. The recorded run printed <code>$clog2(N)</code> for every N from 0 to 256 in both Icarus Verilog and Verilator, and every value equals the smallest k with 2<sup>k</sup> at least N.</p>
+<p>A paper on synthesizable SystemVerilog by Sutherland and Mills defines <code>$clog2</code> as the base-2 log rounded up, which is right. Its example then sizes a field with <code>$clog2</code> of a maximum of 64 and says the width follows the bits that value needs; <code>$clog2(64)</code> is 6, and 6 bits hold 0 to 63, one short of 64. Reading the result as the number of bits that hold N is wrong exactly at powers of two. The recorded run printed <code>$clog2(N)</code> for every N from 0 to 256 in both Icarus Verilog and Verilator, and every value equals the smallest k with 2<sup>k</sup> at least N.</p>
 </details>
 </div>
 </section>
@@ -321,7 +321,7 @@ module full_adder (
 endmodule</code></pre>
 <p>A <code>for</code> loop outside any <code>always</code> block is a generate loop. Its counter is a <code>genvar</code>, which exists only during elaboration. Elaboration runs the loop once, before any simulation or synthesis, and leaves N copies of its body behind, one for each value of i, each with <code>[i]</code> replaced by that number. Copy 3 connects <code>a[3]</code>, <code>b[3]</code>, <code>c[3]</code> into an adder whose carry out drives <code>c[4]</code>.</p>
 <p>Each copy is a <dfn id="term-generate-block">generate block</dfn>: hardware that a generate loop or a generate <code>if</code> makes or chooses, named by its label. The label <code>gen_fa</code> gives the copies the names gen_fa[0] to gen_fa[N-1], and the instance inside each is <code>fa</code>, so the full name is gen_fa[3].fa. All N copies exist at the same time and work in parallel, like any other instances. When the circuit simulates, nothing loops: the loop finished before the first moment of simulated time.</p>
-<p>Name every generate block. Without a label each tool makes up its own names, and the names of the same signal can differ from one tool to the next.</p>
+<p>Name every generate block. Without a label the tools give each block a generated name, and such names for the same signal can differ from one tool to the next.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: <code>generate</code> and <code>endgenerate</code></summary>
 <p>The keywords <code>generate</code> and <code>endgenerate</code> around such loops are optional: <code>addn</code> has none, and all three tools in the run accept it. Cornell's rules list them among the allowed constructs; the lowRISC guide says not to write them, and declares the <code>genvar</code> inside the loop, as <code>addn</code> does. For loops that are meant to build hardware, Cornell's rules ask for generate blocks.</p>
@@ -352,7 +352,7 @@ module opt_reg #(
         assign q = d;
     end
 endmodule</code></pre>
-<p>With REG = 1, Yosys finds one 4-bit register of flip-flops with an asynchronous reset. With REG = 0 it finds no cells at all: q is wired straight to d. Both branches are named, gen_ff and gen_wire, for the same reason as gen_fa.</p>
+<p>With REG = 1, Yosys finds one 4-bit register of flip-flops with an asynchronous reset. With REG = 0 it finds no flip-flops or gates at all: q is wired straight to d. Both branches are named, gen_ff and gen_wire, for the same reason as gen_fa.</p>
 </div>
 </section>
 
@@ -362,7 +362,7 @@ endmodule</code></pre>
 <p>Each value of a parameter describes a different circuit. The run behind the picture checked every sum for N = 2, 4, 6 and 8, and nothing else: it says nothing about N = 1, 3 or 32. A design meant for many values needs runs at many values, including the edges, such as the smallest N.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: <code>[AW-1:0]</code> with AW = 0</summary>
-<p>A module <code>pick</code> chooses one of N inputs with <code>localparam int AW = $clog2(N)</code> and a select port <code>[AW-1:0]</code>. With N = 1, AW is 0 and the range is <code>[-1:0]</code>: two bits, from -1 to 0, not none. In the recorded run Icarus Verilog reports a 2-bit sel, and Verilator warns ASCRANGE (a range written low to high), WIDTHTRUNC and UNUSEDSIGNAL. A design that allows N = 1 has to handle it, for example with a generate <code>if</code>.</p>
+<p>A module <code>pick</code> chooses one of N inputs with <code>localparam int AW = $clog2(N)</code> and a select port <code>[AW-1:0]</code>. With N = 1, AW is 0 and the range is <code>[-1:0]</code>: two bits, from -1 to 0, not none. In the recorded run Icarus Verilog reports a 2-bit sel, and Verilator warns ASCRANGE (a range written low to high), WIDTHTRUNC (a 2-bit index into a 1-bit vector) and UNUSEDSIGNAL (a bit of sel never used). A design that allows N = 1 has to handle it, for example with a generate <code>if</code>.</p>
 </details>
 </div>
 </section>
