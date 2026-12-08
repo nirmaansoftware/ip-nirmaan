@@ -1,0 +1,52 @@
+# The pictures of /knowledge/adders/, drawn by scripts/knowledge_draw.py (no recorded run).
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/adders --check
+# Readings are unsigned only: every number on the page is a plain count.
+
+# The central picture: the sum of 0111 + 0001 after each step of the teaching
+# model (each stage settles its sum and carry one time unit after its carry in arrives; every
+# carry starts at 0). The stored sums are recomputed by the script in the fact-check file (Runs).
+[[picture]]
+out = "sum-1.svg"
+argv = ["bits", "--value", "0b0110", "--width", "4", "--readings", "unsigned", "--id", "sum1", "--label", "Sum after step 1: 0110, bit 0 settled"]
+
+[[picture]]
+out = "sum-2.svg"
+argv = ["bits", "--value", "0b0100", "--width", "4", "--readings", "unsigned", "--id", "sum2", "--label", "Sum after step 2: 0100, bits 1 and 0 settled"]
+
+[[picture]]
+out = "sum-3.svg"
+argv = ["bits", "--value", "0b0000", "--width", "4", "--readings", "unsigned", "--id", "sum3", "--label", "Sum after step 3: 0000, bits 2 to 0 settled"]
+
+[[picture]]
+out = "sum-4.svg"
+argv = ["bits", "--value", "0b1000", "--width", "4", "--readings", "unsigned", "--id", "sum4", "--label", "Sum after step 4: 1000, every bit settled"]
+
+# Stop 2: the half adder's truth table.
+[[picture]]
+out = "half-adder-table.html"
+argv = ["truth-table", "--in", "a,b", "--out", "s=a ^ b", "--out", "c=a & b", "--expect", "s=0110", "--expect", "c=0001",
+        "--id", "ha", "--format", "html", "--label", "Half adder: sum s = a XOR b, carry c = a AND b"]
+
+# Stop 3: the full adder from two half adders and an OR, with every row (the gates player).
+[[picture]]
+out = "full-adder.svg"
+argv = ["circuit", "--netlist", "full_adder.toml", "--id", "fa", "--label", "A full adder: h = a XOR b, c1 = a AND b, s = h XOR cin, c2 = h AND cin, cout = c1 OR c2"]
+
+[[picture]]
+out = "full-adder.html"
+argv = ["circuit", "--netlist", "full_adder.toml", "--id", "fa", "--format", "html", "--label", "Full adder, every row"]
+
+# Stop 4: two full adders in a chain (the circuit drawer takes at most 6 inputs and 12 gates, so
+# four cannot be drawn). Drawing only: its 32-row table would cost about 10 KB.
+[[picture]]
+out = "chain-2bit.svg"
+argv = ["circuit", "--netlist", "rca2.toml", "--id", "rc2", "--label", "Two full adders in a chain, every input 0, joined by the carry c1"]
+
+# Worked example: a 4-bit row for reading sums (the kit's bit register, data-kit="bits").
+[[picture]]
+out = "sum-register.svg"
+argv = ["bits", "--value", "0b1000", "--width", "4", "--readings", "unsigned", "--id", "reg", "--label", "A 4-bit row holding the sum 1000: bits 3 to 0, place weights 8, 4, 2 and 1, and its reading"]
+
+[[picture]]
+out = "sum-register-states.html"
+argv = ["bit-states", "--width", "4", "--readings", "unsigned", "--id", "reg", "--label", "Every pattern of 4 bits and its unsigned reading"]
