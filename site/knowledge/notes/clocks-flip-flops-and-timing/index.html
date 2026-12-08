@@ -136,7 +136,7 @@
           <li aria-current="page">Course notes</li>
         </ol>
       </nav>
-      <p class="eyebrow">Course notes · 6 lessons</p>
+      <p class="eyebrow">Course notes · 7 lessons</p>
       <h1 class="page-head__title display" id="page-title">
         <span class="line"><span class="accent">Course notes</span></span>
       </h1>
@@ -149,7 +149,7 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="section__title display" id="notes-title">Clocks, flip-flops and timing</h2>
-      <p class="section__text">6 of 6 lessons have an "In one minute" section and 6 of 6 mark their words. Lessons written before these sections show only their title and link here.</p>
+      <p class="section__text">7 of 7 lessons have an "In one minute" section and 7 of 7 mark their words. Lessons written before these sections show only their title and link here.</p>
     </div>
     <div class="knotes">
     <article class="knotes__lesson" aria-labelledby="n-why-circuits-need-memory">
@@ -224,6 +224,24 @@
       <div class="kgloss__item"><dt>Clock skew</dt><dd>That difference in arrival time is the clock skew. <a href="/knowledge/clock-signal/#term-clock-skew">From The clock</a></dd></div>
       <div class="kgloss__item"><dt>Duty cycle</dt><dd>The duty cycle is the high time as a share of the period: high time = duty cycle × T. <a href="/knowledge/clock-signal/#term-duty-cycle">From The clock</a></dd></div>
       <div class="kgloss__item"><dt>Synchronous circuit</dt><dd>A synchronous circuit is one in which every flip-flop gets the same clock, so they all copy their inputs at the same rising edges. <a href="/knowledge/clock-signal/#term-synchronous-circuit">From The clock</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-delay-and-glitches">
+      <h2 class="kroute__course" id="n-delay-and-glitches">5. <a href="/knowledge/delay-and-glitches/">Delay and glitches</a></h2>
+      <p class="kroute__tag">Gates take time, so outputs can wobble before they settle.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Every gate takes time. A circuit's propagation delay is its slowest path's total; its contamination delay is its fastest path's.</li>
+<li>When one change reaches an output by paths of different delay, the output can glitch: a short wrong value before it settles.</li>
+<li>Between flip-flops a glitch is harmless if it settles before the next edge; on a clock, an asynchronous reset or a chip's output it is not. A consensus term such as BC removes a glitch caused by one input changing.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Consensus term</dt><dd>For terms XY and X'Z, the term YZ is their consensus term; adding it leaves the function unchanged. <a href="/knowledge/delay-and-glitches/#term-consensus-term">From Delay and glitches</a></dd></div>
+      <div class="kgloss__item"><dt>Contamination delay</dt><dd>The fastest sets the contamination delay: the shortest time, after an input changes, for which the output is sure to keep its old value: 2 ns. <a href="/knowledge/delay-and-glitches/#term-contamination-delay">From Delay and glitches</a></dd></div>
+      <div class="kgloss__item"><dt>Glitch</dt><dd>A short wrong value like this, seen only while a circuit settles, is a glitch. <a href="/knowledge/delay-and-glitches/#term-glitch">From Delay and glitches</a></dd></div>
+      <div class="kgloss__item"><dt>Hazard</dt><dd>A circuit in which some input change can cause a glitch, because its paths have different delays, has a hazard. <a href="/knowledge/delay-and-glitches/#term-hazard">From Delay and glitches</a></dd></div>
+      <div class="kgloss__item"><dt>Propagation delay</dt><dd>The propagation delay is the longest time, after an input changes, until the output is sure to have settled. <a href="/knowledge/delay-and-glitches/#term-propagation-delay">From Delay and glitches</a></dd></div>
     </dl>
     </article>
     <article class="knotes__lesson" aria-labelledby="n-critical-path">
