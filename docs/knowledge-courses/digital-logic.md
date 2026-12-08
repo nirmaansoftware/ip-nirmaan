@@ -253,3 +253,5 @@ Not run: real phones, text zoom, landscape, reduced motion, print.
 ## Accessibility re-run after the fix
 
 2026-12-08: the scroll boxes axe flagged, dl-06 (encoder table), dl-07 (ripple-carry chain) and dl-08 (top-column figure, and the hidden ALU results box), were given tabindex="0", role="group" and a short aria-label, as the passing boxes have (commit 1e9b0986 on site/publish-dl). axe-core 4.14.1 re-run with the same script on the same 10 pages, 40 runs (390 px and 1280 px, light and dark): no violations. The color-contrast items axe left undetermined are unchanged.
+
+After #641 and #642 merged and main was merged into the publish branch (site/publish-dl at 64cfbc24), the same axe run was repeated on every page: no violations.

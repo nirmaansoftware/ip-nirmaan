@@ -314,3 +314,5 @@ Not run: real phones, text zoom, landscape, reduced motion, print.
 ## Accessibility re-run after the fix
 
 2026-12-08: the scroll boxes axe flagged, cft-04 (the box around the clock run), were given tabindex="0", role="group" and a short aria-label, as the passing boxes have (commit 4b21d84f on site/publish-cft). axe-core 4.14.1 re-run with the same script on the same 11 pages, 44 runs (390 px and 1280 px, light and dark): no violations. The color-contrast items axe left undetermined are unchanged.
+
+After #641 and #642 merged and main was merged into the publish branch (site/publish-dl at 64cfbc24), the same axe run was repeated on every page: no violations.
