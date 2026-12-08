@@ -63,6 +63,29 @@ out = "sr_latch-circuit.html"
 argv = ["circuit", "--netlist", "sr_latch.toml", "--id", "sr", "--format", "html",
         "--label", "Every state of the S-R latch a reader can reach by pressing s and r"]
 
+# The circuit drawer's extra symbols: a mux2 and a dff (rtl-01's picture) and labelled blocks (a
+# 4-bit adder of four full_adder blocks, rtl-02 and dl-07). The values a dff or a block drives come
+# from each [[row]] of the netlist.
+[[picture]]
+out = "rtl_parts-circuit.svg"
+argv = ["circuit", "--netlist", "rtl_parts.toml", "--id", "rtl",
+        "--label", "What three lines of RTL build: s = a XOR b; a 2-to-1 multiplexer gives y = s when sel is 1, c when sel is 0; a D flip-flop stores y as q at each rising edge of clk."]
+
+[[picture]]
+out = "rtl_parts-circuit.html"
+argv = ["circuit", "--netlist", "rtl_parts.toml", "--id", "rtl", "--format", "html",
+        "--label", "Stored rows of the three parts: q changes only at a rising edge of clk"]
+
+[[picture]]
+out = "add4_blocks-circuit.svg"
+argv = ["circuit", "--netlist", "add4_blocks.toml", "--id", "add4",
+        "--label", "A 4-bit adder of four full_adder blocks, fa0 to fa3: each adds its a, b and carry in cin; its carry out cout is the next block's cin."]
+
+[[picture]]
+out = "add4_blocks-circuit.html"
+argv = ["circuit", "--netlist", "add4_blocks.toml", "--id", "add4", "--format", "html",
+        "--label", "Stored rows of the 4-bit adder: 0110 + 0111 and 0011 + 0101"]
+
 # A K-map from the same truth table data as truth-table (dl-05's worked example), its groups checked.
 [[picture]]
 out = "worked-kmap.svg"

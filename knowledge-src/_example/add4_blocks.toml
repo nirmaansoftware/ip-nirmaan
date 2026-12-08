@@ -1,0 +1,39 @@
+# A 4-bit adder of four full_adder blocks (rtl-02's add4; dl-07's 4-bit chain), drawn by
+# scripts/knowledge_draw.py circuit. A block is a labelled box; in and out connect its pins to
+# nets by name, as a Verilog instance does. A block's outputs are never worked out: each [[row]]
+# gives them. These rows are written by hand to show the format (0110 + 0111 = 1101, rtl-02's worked
+# example, then 0011 + 0101 = 1000); a lesson copies its rows from its recorded run.
+inputs = ["c0", "a0", "b0", "a1", "b1", "a2", "b2", "a3", "b3"]
+outputs = ["s0", "s1", "s2", "s3", "c4"]
+
+[[gate]]
+id = "fa0"
+type = "block"
+in = { a = "a0", b = "b0", cin = "c0" }
+out = { s = "s0", cout = "c1" }
+
+[[gate]]
+id = "fa1"
+type = "block"
+in = { a = "a1", b = "b1", cin = "c1" }
+out = { s = "s1", cout = "c2" }
+
+[[gate]]
+id = "fa2"
+type = "block"
+in = { a = "a2", b = "b2", cin = "c2" }
+out = { s = "s2", cout = "c3" }
+
+[[gate]]
+id = "fa3"
+type = "block"
+in = { a = "a3", b = "b3", cin = "c3" }
+out = { s = "s3", cout = "c4" }
+
+[[row]]
+in = { c0 = 0, a0 = 0, b0 = 1, a1 = 1, b1 = 1, a2 = 1, b2 = 1, a3 = 0, b3 = 0 }
+given = { s0 = 1, c1 = 0, s1 = 0, c2 = 1, s2 = 1, c3 = 1, s3 = 1, c4 = 0 }
+
+[[row]]
+in = { c0 = 0, a0 = 1, b0 = 1, a1 = 1, b1 = 0, a2 = 0, b2 = 1, a3 = 0, b3 = 0 }
+given = { s0 = 0, c1 = 1, s1 = 0, c2 = 1, s2 = 0, c3 = 1, s3 = 1, c4 = 0 }
