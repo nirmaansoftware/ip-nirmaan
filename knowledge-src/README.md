@@ -352,6 +352,66 @@ and lights the wires; with `data-from`, a press moves only to a row whose
 `data-from` names the row shown. Examples: `_example/mux2.toml`,
 `_example/full_adder.toml`, `_example/sr_latch.toml`.
 
+### Multiplexers, flip-flops and blocks
+
+Three more types draw the parts an RTL picture needs:
+
+```toml
+[[gate]]
+id = "y"
+type = "mux2"                    # a 2-to-1 multiplexer: y = sel ? s : c
+in = ["c", "s", "sel"]           # the net chosen when the select is 0, the one chosen at 1, the select
+
+[[gate]]
+id = "q"
+type = "dff"                     # a D flip-flop
+in = ["y", "clk"]                # d, then the clock
+
+[[gate]]
+id = "fa0"                       # the instance name
+type = "block"                   # a labelled box with named pins
+label = "fa0"                    # optional: the text on its top line (default the id), 1 to 24 characters
+in = { a = "a0", b = "b0", cin = "c0" }   # pin = net, top pin first, 1 to 6
+out = { s = "s0", cout = "c1" }           # pin = net it drives, top pin first, 1 to 6
+```
+
+`mux2` is a trapezoid with its three pins down the left side, marked `0`,
+`1` and `sel` inside, and is worked out like a gate: every row is evaluated.
+`dff` is a box with `D` at the top pin, the clock pin marked with a triangle
+(`kd-clock`), and `Q` leaving the right edge level with `D`. `block` is a box
+with its label on the top line, its input pins named down the left edge and
+its output pins down the right; a pin name may be used once in a block, and
+its nets are connected by name, as a Verilog instance connects its ports. A
+block drives the nets of its `out`, so those, not its id, are the net names.
+
+A flip-flop's `q` and a block's outputs are never worked out from their
+inputs: they come from the recorded run's stored rows. A circuit with a `dff`
+or a `block` therefore lists its rows, in the order a page steps through them:
+
+```toml
+[[row]]                          # 1 to 64 rows
+in = { a = 1, b = 1, c = 0, sel = 1, clk = 1 }   # every input
+given = { q = 0 }                # every net a dff or a block drives
+```
+
+A row that leaves out an input or a given net fails; the rest of the circuit
+is evaluated from them, row by row, and `expect` (a column of bits per output,
+row 0 first) checks the listed rows. Such a circuit takes up to 10 inputs,
+since it stores only its listed rows. A loop must pass through a `dff` (a loop
+of gates alone still needs `[[state]]`, and the two do not mix). The table
+(`--format html`) has the class `kd-row-table` and one row per `[[row]]`,
+with the same hooks as above; two rows may have the same inputs (before and
+after a clock edge), so step them with the stepper rather than the gates
+player, which finds a row by its inputs. Examples: `_example/rtl_parts.toml`
+(rtl-01's XOR, multiplexer and flip-flop) and `_example/add4_blocks.toml` (a
+4-bit adder of four `full_adder` blocks; about 755 units wide, wider than a
+phone shows well). Their rows are written by hand to show the format; a lesson
+copies its rows from its recorded run.
+
+The types live in one table, `SYMBOLS` in `scripts/knowledge_draw.py`: each
+says how its `[[gate]]` entry is read, how tall it is, how it is drawn and
+whether its value is worked out or given. A new type is one new entry there.
+
 ## Classes the drawings use
 
 The drawings carry no colours. The kit's stylesheets colour them with the
@@ -368,7 +428,9 @@ Classes: `kd` on every drawing, then `kd-tt`, `kd-kmap`, `kd-gate`, `kd-circuit`
 line), and with `--format html` `kd-km-table` and `kd-km-groups`; gates `kd-gate-body`,
 `kd-gate-back` (the extra curve of xor and xnor), `kd-bubble`, `kd-wire`,
 `kd-name`, `kd-v`; circuits also `kd-g` (one gate, with `data-gate`), `kd-dot`
-(a branch), `kd-net` (an inner net's name), `kd-state-table`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
+(a branch), `kd-net` (an inner net's name), `kd-pin` (a pin's name inside a
+part), `kd-clock` (a flip-flop's clock triangle), `kd-part-name` (a block's
+label), `kd-state-table`, `kd-row-table`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
 `kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`; number wheels `kd-wh-ring` (a
 circle: give it no fill), `kd-wh-pos` (plus `kd-wh-on`, `kd-wh-from`,
 `kd-wh-to`), `kd-wh-dot`, `kd-wh-b`, `kd-wh-u`, `kd-wh-s`, `kd-wh-key`,
