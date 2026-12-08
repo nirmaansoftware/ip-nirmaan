@@ -136,7 +136,7 @@
           <li aria-current="page">Course notes</li>
         </ol>
       </nav>
-      <p class="eyebrow">Course notes · 7 lessons</p>
+      <p class="eyebrow">Course notes · 9 lessons</p>
       <h1 class="page-head__title display" id="page-title">
         <span class="line"><span class="accent">Course notes</span></span>
       </h1>
@@ -149,7 +149,7 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="section__title display" id="notes-title">Clocks, flip-flops and timing</h2>
-      <p class="section__text">7 of 7 lessons have an "In one minute" section and 7 of 7 mark their words. Lessons written before these sections show only their title and link here.</p>
+      <p class="section__text">9 of 9 lessons have an "In one minute" section and 9 of 9 mark their words. Lessons written before these sections show only their title and link here.</p>
     </div>
     <div class="knotes">
     <article class="knotes__lesson" aria-labelledby="n-why-circuits-need-memory">
@@ -224,6 +224,43 @@
       <div class="kgloss__item"><dt>Clock skew</dt><dd>That difference in arrival time is the clock skew. <a href="/knowledge/clock-signal/#term-clock-skew">From The clock</a></dd></div>
       <div class="kgloss__item"><dt>Duty cycle</dt><dd>The duty cycle is the high time as a share of the period: high time = duty cycle × T. <a href="/knowledge/clock-signal/#term-duty-cycle">From The clock</a></dd></div>
       <div class="kgloss__item"><dt>Synchronous circuit</dt><dd>A synchronous circuit is one in which every flip-flop gets the same clock, so they all copy their inputs at the same rising edges. <a href="/knowledge/clock-signal/#term-synchronous-circuit">From The clock</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-delay-and-glitches">
+      <h2 class="kroute__course" id="n-delay-and-glitches">5. <a href="/knowledge/delay-and-glitches/">Delay and glitches</a></h2>
+      <p class="kroute__tag">Gates take time, so outputs can wobble before they settle.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Every gate takes time. A circuit's propagation delay is its slowest path's total; its contamination delay is its fastest path's.</li>
+<li>When one change reaches an output by paths of different delay, the output can glitch: a short wrong value before it settles.</li>
+<li>Between flip-flops a glitch is harmless if it settles before the next edge; on a clock, an asynchronous reset or a chip's output it is not. A consensus term such as BC removes a glitch caused by one input changing.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Consensus term</dt><dd>For terms XY and X'Z, the term YZ is their consensus term; adding it leaves the function unchanged. <a href="/knowledge/delay-and-glitches/#term-consensus-term">From Delay and glitches</a></dd></div>
+      <div class="kgloss__item"><dt>Contamination delay</dt><dd>The fastest sets the contamination delay: the shortest time, after an input changes, for which the output is sure to keep its old value: 2 ns. <a href="/knowledge/delay-and-glitches/#term-contamination-delay">From Delay and glitches</a></dd></div>
+      <div class="kgloss__item"><dt>Glitch</dt><dd>A short wrong value like this, seen only while a circuit settles, is a glitch. <a href="/knowledge/delay-and-glitches/#term-glitch">From Delay and glitches</a></dd></div>
+      <div class="kgloss__item"><dt>Hazard</dt><dd>A circuit in which some input change can cause a glitch, because its paths have different delays, has a hazard. <a href="/knowledge/delay-and-glitches/#term-hazard">From Delay and glitches</a></dd></div>
+      <div class="kgloss__item"><dt>Propagation delay</dt><dd>The propagation delay is the longest time, after an input changes, until the output is sure to have settled. <a href="/knowledge/delay-and-glitches/#term-propagation-delay">From Delay and glitches</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-setup-and-hold">
+      <h2 class="kroute__course" id="n-setup-and-hold">6. <a href="/knowledge/setup-and-hold/">Setup time and hold time</a></h2>
+      <p class="kroute__tag">Two checks around every clock edge, and two different fixes.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A flip-flop needs D steady from its setup time before the clock edge until its hold time after it; slack says by how much a check passes or fails.</li>
+<li>Setup: the slowest data (longest clock-to-q plus longest logic) must be steady a setup time before the next edge. A longer period or a faster path fixes a failure.</li>
+<li>Hold: the fastest data must not arrive within the hold time, plus the skew, after the same edge. The period is not in this check, so only more delay on the path or less skew fixes it, never a slower clock.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Hold time</dt><dd>The setup time is how long before the clock edge D must already be steady; the hold time is how long after the edge it must stay steady. <a href="/knowledge/setup-and-hold/#term-hold-time">From Setup time and hold time</a></dd></div>
+      <div class="kgloss__item"><dt>Hold violation</dt><dd>The new data is 0.10 ns too early: a hold violation. <a href="/knowledge/setup-and-hold/#term-hold-violation">From Setup time and hold time</a></dd></div>
+      <div class="kgloss__item"><dt>Metastability</dt><dd>Data changing inside the window can leave the loop near that point, an undecided state called metastability. <a href="/knowledge/setup-and-hold/#term-metastability">From Setup time and hold time</a></dd></div>
+      <div class="kgloss__item"><dt>Setup time</dt><dd>The setup time is how long before the clock edge D must already be steady; the hold time is how long after the edge it must stay steady. <a href="/knowledge/setup-and-hold/#term-setup-time">From Setup time and hold time</a></dd></div>
+      <div class="kgloss__item"><dt>Setup violation</dt><dd>With T = 2.0 ns, D2 must be steady by 2.0 − 0.2 = 1.8 ns, so the data is 0.3 ns late: a setup violation, a path too slow for its clock period. <a href="/knowledge/setup-and-hold/#term-setup-violation">From Setup time and hold time</a></dd></div>
+      <div class="kgloss__item"><dt>Slack</dt><dd>The slack of a check is how far the data's arrival is on the safe side of its limit. <a href="/knowledge/setup-and-hold/#term-slack">From Setup time and hold time</a></dd></div>
     </dl>
     </article>
     <article class="knotes__lesson" aria-labelledby="n-critical-path">
