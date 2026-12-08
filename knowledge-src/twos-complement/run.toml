@@ -1,0 +1,24 @@
+# The pictures of /knowledge/twos-complement/, drawn by scripts/knowledge_draw.py (no recorded run).
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/twos-complement --check
+# The central wheel is drawn without a step: it shows every pattern with both readings, which the reader
+# uses to predict 6 + 3. The sum row starts at the first number, 0110, so nothing in view during the
+# predict moment gives the signed result; the reader sets it to the sum afterwards. The second wheel draws one
+# step, (-2) + (-3), for stop 5: a carry out without overflow.
+# bits, bit-states and wheel take no --expect; every number is recomputed by an independent script
+# (docs/knowledge-factcheck/twos-complement.md, Runs) and the wheel by tests/test_knowledge_draw_wheel.py.
+
+[[picture]]
+out = "wheel.svg"
+argv = ["wheel", "--width", "4", "--highlight", "6", "--id", "wh4", "--label", "A 4-bit number wheel: the 16 patterns 0000 to 1111 round a circle, each with its unsigned value, 0 to 15, and its signed value, -8 to 7. 0110, where 6 + 3 starts, is marked. One cut marks the unsigned wrap from 1111 to 0000, the other the signed wrap from 0111 to 1000"]
+
+[[picture]]
+out = "sum.svg"
+argv = ["bits", "--value", "0b0110", "--width", "4", "--signed", "--readings", "unsigned,signed", "--id", "sum", "--label", "The sum row: bits 3 to 0 holding 0110, the first number, with weights -8, 4, 2 and 1, and the pattern's readings"]
+
+[[picture]]
+out = "sum-states.html"
+argv = ["bit-states", "--width", "4", "--readings", "unsigned,signed", "--id", "sum", "--label", "Every pattern of 4 bits, read unsigned and signed"]
+
+[[picture]]
+out = "minus-two-minus-three.svg"
+argv = ["wheel", "--width", "4", "--from", "-2", "--add", "-3", "--id", "wh-neg", "--label", "The 4-bit wheel with one step: from 1110, which is -2, adding 1101, which is -3, moves three places back to 1011, which is -5. Read unsigned, 14 + 13 gives 11 with a carry out. Read signed, -2 + -3 gives -5 with no overflow"]
