@@ -412,6 +412,55 @@ The types live in one table, `SYMBOLS` in `scripts/knowledge_draw.py`: each
 says how its `[[gate]]` entry is read, how tall it is, how it is drawn and
 whether its value is worked out or given. A new type is one new entry there.
 
+### Stuck-at faults
+
+`circuit --stuck NET=0|1` draws the circuit with one net held at 0 or 1, a
+single stuck-at fault (tcf-02):
+
+```
+python3 scripts/knowledge_draw.py circuit --netlist fault_models.toml --stuck n1=0 --id fm --label "..."
+python3 scripts/knowledge_draw.py circuit --netlist fault_models.toml --stuck n1=0 --id fm --label "..." --format html
+```
+
+The faulty circuit is worked out by the same evaluator as the good one, with
+that net forced for every input row. The whole net is held, every branch of it
+(a fault on one branch only is not drawn). NET is an input or a net a gate
+drives; a name that is not a net of the circuit is refused (exit 2), and so is
+a circuit with a loop, a `dff` or a `block`, whose rows are not all worked out
+from its inputs.
+
+The picture is the faulty circuit: its first row in the value slots, a cross
+(`kd-fault-x`) on the net's wire, in the middle of its longest level wire (on
+a net that branches, on its stem near its source), and under the circuit the
+same cross beside the fault in words, `n1 stuck at 0` (`kd-fault-note`); the
+three sit in `g.kd-fault` with `data-fault` (the net) and `data-stuck` (0 or 1).
+The `aria-label` is the `--label`, then "Fault: n1 stuck at 0.".
+
+With `--format html` the table has the inputs, each output good (`F good`),
+each output with the fault (`F faulty`, class `kd-fault`) and a `detects`
+column saying `yes` or `no`, so the mark is not colour alone. A row where any
+output differs detects the fault and gets the class `kd-detect`. Each row
+carries `data-out` (good), `data-faulty` and `data-nets` (the faulty
+circuit's, as drawn), and its `data-say` ends with the fault, the faulty
+outputs and whether the row detects it. The caption is the label, then the
+fault. `_example/fault_models.toml` is tcf-02's circuit, F = AB + C, drawn
+with n1 stuck at 0: only row 110 detects it. One picture shows one fault; a
+page that walks through several draws each one.
+
+## Marking truth table rows
+
+`truth-table --mark ROWS` marks rows of the table, numbered from 0 as in
+`kmap --group` (tcf-07 marks its test set {110, 010} as `--mark 6,2`). In the
+SVG a marked row's `g.kd-tt-row` also gets `kd-marked` and the word `marked`
+in a column of its own (`kd-mark-cue`); with `--format html` its `tr` gets
+`kd-marked` and a last column, `marked`, says `yes` or `no`. The `aria-label`
+(or caption) is the label, then "Marked rows: 010, 110." A row out of range,
+a row named twice or a list that is not whole numbers is refused (exit 2).
+It works with `--steps`. `_example/run.toml` draws tcf-07's marked table.
+
+In a `[[picture]]`, `--stuck` and `--mark` go in `argv` like any other
+option. Without them every drawing keeps the same bytes as before them.
+
 ## Classes the drawings use
 
 The drawings carry no colours. The kit's stylesheets colour them with the
@@ -430,7 +479,10 @@ line), and with `--format html` `kd-km-table` and `kd-km-groups`; gates `kd-gate
 `kd-name`, `kd-v`; circuits also `kd-g` (one gate, with `data-gate`), `kd-dot`
 (a branch), `kd-net` (an inner net's name), `kd-pin` (a pin's name inside a
 part), `kd-clock` (a flip-flop's clock triangle), `kd-part-name` (a block's
-label), `kd-state-table`, `kd-row-table`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
+label), `kd-state-table`, `kd-row-table`, and with `--stuck` `kd-fault` (the
+marker's group, and the faulty columns' heads), `kd-fault-x` (a cross),
+`kd-fault-note` (the fault in words), `kd-detect` (a row that detects it);
+truth tables with `--mark` `kd-marked` and `kd-mark-cue`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
 `kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`; number wheels `kd-wh-ring` (a
 circle: give it no fill), `kd-wh-pos` (plus `kd-wh-on`, `kd-wh-from`,
 `kd-wh-to`), `kd-wh-dot`, `kd-wh-b`, `kd-wh-u`, `kd-wh-s`, `kd-wh-key`,

@@ -177,13 +177,26 @@ def step_attr(k: int, steps: bool) -> str:
     return f' data-kit-at="{k}"' if steps else ""
 
 
+def with_words(label: str, words: str) -> str:
+    """The label, then a sentence the drawer adds for the text alternative (a fault, marked rows)."""
+    return f"{label.rstrip('.')}. {words}"
+
+
+def marked_label(label: str, rows: Sequence[tuple[str, str]], marked: Sequence[int]) -> str:
+    """``--mark`` in words: the marked rows by their input bits, after the label."""
+    if not marked:
+        return label
+    return with_words(label, f"Marked rows: {', '.join(rows[r][0] for r in sorted(marked))}.")
+
+
 def truth_table_svg(inputs: Sequence[str], outputs: Sequence[str], rows: Sequence[tuple[str, str]],
-                    ident: str, label: str, steps: bool = False) -> str:
-    col, head, row_h = 56, 40, 36
+                    ident: str, label: str, steps: bool = False, marked: Sequence[int] = ()) -> str:
+    """With ``marked``, those rows get ``kd-marked`` and the word "marked" in a column of its own."""
+    col, head, row_h, cue = 56, 40, 36, 72
     names = [*inputs, *outputs]
-    width, height = col * len(names) + 8, head + row_h * len(rows) + 8
+    width, height = col * len(names) + 8 + (cue if marked else 0), head + row_h * len(rows) + 8
     split = 4 + col * len(inputs)
-    parts = [_svg_open("tt", ident, label, width, height)]
+    parts = [_svg_open("tt", ident, marked_label(label, rows, marked), width, height)]
     parts.append('<g class="kd-tt-head">')
     for i, name in enumerate(names):
         cls = "kd-head kd-in" if i < len(inputs) else "kd-head kd-out"
@@ -191,12 +204,15 @@ def truth_table_svg(inputs: Sequence[str], outputs: Sequence[str], rows: Sequenc
     parts.append("</g>")
     for r, (ins, outs) in enumerate(rows):
         top = head + row_h * r
-        parts.append(f'<g class="kd-tt-row" id="{ident}-r{r}" data-row="{r}" data-in="{ins}" data-out="{outs}"'
+        mark = " kd-marked" if r in marked else ""
+        parts.append(f'<g class="kd-tt-row{mark}" id="{ident}-r{r}" data-row="{r}" data-in="{ins}" data-out="{outs}"'
                      f'{step_attr(r, steps)}>'
                      f'<rect class="kd-tt-bg" x="4" y="{top}" width="{width - 8}" height="{row_h}"/>')
         for i, bit in enumerate(ins + outs):
             cls = "kd-cell kd-in" if i < len(ins) else "kd-cell kd-out"
             parts.append(_text(4 + col * i + col / 2, top + 24, cls, bit))
+        if mark:
+            parts.append(_text(4 + col * len(names) + cue / 2, top + 24, "kd-cell kd-mark-cue", "marked"))
         parts.append("</g>")
     parts.append(f'<path class="kd-rule" d="M4 {head}H{width - 4}M{split} 8V{height - 4}"/>')
     parts.append("</svg>")
@@ -211,14 +227,23 @@ def row_words(inputs: Sequence[str], outputs: Sequence[str], ins: str, outs: str
 
 
 def truth_table_html(inputs: Sequence[str], outputs: Sequence[str], rows: Sequence[tuple[str, str]],
-                     ident: str, label: str) -> str:
-    """The table; each row carries ``data-in``, ``data-out`` and ``data-say`` for the kit's gates player."""
+                     ident: str, label: str, marked: Sequence[int] = ()) -> str:
+    """The table; each row carries ``data-in``, ``data-out`` and ``data-say`` for the kit's gates player.
+    With ``marked``, those rows get ``kd-marked`` and a last column says "yes" or "no"."""
     head = "".join(f'<th scope="col" class="kd-in">{_esc(n)}</th>' for n in inputs)
     head += "".join(f'<th scope="col" class="kd-out">{_esc(n)}</th>' for n in outputs)
-    body = "".join(f'<tr data-row="{r}" data-in="{ins}" data-out="{outs}" '
+    head += '<th scope="col">marked</th>' if marked else ""
+
+    def mark(r: int) -> tuple[str, str]:
+        if not marked:
+            return "", ""
+        return (' class="kd-marked"', "<td>yes</td>") if r in marked else ("", "<td>no</td>")
+
+    body = "".join(f'<tr{mark(r)[0]} data-row="{r}" data-in="{ins}" data-out="{outs}" '
                    f'data-say="{_esc(row_words(inputs, outputs, ins, outs))}">'
-                   + "".join(f"<td>{b}</td>" for b in ins + outs) + "</tr>"
+                   + "".join(f"<td>{b}</td>" for b in ins + outs) + mark(r)[1] + "</tr>"
                    for r, (ins, outs) in enumerate(rows))
+    label = marked_label(label, rows, marked)
     return (f'<table class="kd-table kd-tt-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
 
@@ -679,9 +704,12 @@ def _state_rows(inputs: list[str], outputs: list[str], gates: list[Gate], states
     return [Row(ins, outs, {n: seen[i][n] for n in nets}, sorted(came[i])) for i, (ins, outs) in enumerate(listed)]
 
 
-def _evaluator(inputs: list[str], gates: list[Gate], nets: list[str]) -> Callable[[Mapping[str, int]], dict[str, int]]:
+def _evaluator(inputs: list[str], gates: list[Gate], nets: list[str],
+               forced: Mapping[str, int] | None = None) -> Callable[[Mapping[str, int]], dict[str, int]]:
     """Every net from the inputs (and the values each row gives), the worked-out parts in an order
-    where each part's inputs are known first."""
+    where each part's inputs are known first. A ``forced`` net keeps its value whatever drives it
+    (a stuck-at fault)."""
+    forced = forced or {}
     known = set(inputs) | {n for g in gates if g.func is None for n in g.outs}
     order: list[Gate] = []
     todo = [g for g in gates if g.func is not None]
@@ -689,9 +717,9 @@ def _evaluator(inputs: list[str], gates: list[Gate], nets: list[str]) -> Callabl
         order += [g for g in todo if g not in order and all(n in known or n in {h.id for h in order} for n in g.ins)]
 
     def evaluate(env: Mapping[str, int]) -> dict[str, int]:
-        values = dict(env)
+        values = {**env, **forced}
         for g in order:
-            values[g.id] = g.func(**values)
+            values[g.id] = forced[g.id] if g.id in forced else g.func(**values)
         return {n: values[n] for n in nets}
 
     return evaluate
@@ -826,6 +854,27 @@ def circuit_from_toml(text: str) -> Circuit:
     import tomllib
 
     return parse_circuit(tomllib.loads(text))
+
+
+def stuck_rows(c: Circuit, net: str, value: int) -> list[Row]:
+    """Every row of the circuit with one net stuck at ``value``: the same evaluator, that net forced
+    (the whole net, every branch of it), for the same input rows."""
+    if c.looped or c.listed:
+        raise ValueError("--stuck needs a circuit without a loop, a dff or a block, so that every row is "
+                         "worked out from its inputs")
+    nets = list(c.rows[0].nets)
+    if net not in nets:
+        raise ValueError(f"--stuck {net}: not a net of this circuit; its nets are {', '.join(nets)}")
+    evaluate = _evaluator(c.inputs, c.gates, nets, {net: value})
+    out = []
+    for row in c.rows:
+        values = evaluate({n: int(b) for n, b in zip(c.inputs, row.ins)})
+        out.append(Row(row.ins, "".join(str(values[o]) for o in c.outputs), values, None))
+    return out
+
+
+def stuck_words(stuck: tuple[str, int]) -> str:
+    return f"{stuck[0]} stuck at {stuck[1]}"
 
 
 # Layout, in SVG units: pin pitch, gap between stacked gates, wire track pitch, room before a column,
@@ -1204,12 +1253,41 @@ def circuit_layout(c: Circuit) -> Layout:
     return lay
 
 
-def circuit_svg(c: Circuit, ident: str, label: str) -> str:
+def _cross(x: float, y: float) -> str:
+    return (f'<path class="kd-fault-x" d="M{_num(x - 5)} {_num(y - 5)}L{_num(x + 5)} {_num(y + 5)}'
+            f'M{_num(x - 5)} {_num(y + 5)}L{_num(x + 5)} {_num(y - 5)}"/>')
+
+
+def fault_marker(lay: Layout, stuck: tuple[str, int]) -> str:
+    """A cross on the stuck net's wire, and under the circuit the same cross as a key beside the fault
+    in words. The cross sits in the middle of the net's longest level wire; on a net that branches,
+    on its stem, just after the point it leaves its source, since the fault holds every branch."""
+    net = stuck[0]
+    hs = lay.wires[net][0]
+    if lay.dots[net]:
+        sx, sy = lay.outs[net] if net in lay.outs else min((a, y) for y, a, _ in hs)
+        end = next(b for y, a, b in hs if y == sy and a <= sx < b)
+        x = sx + min(22, (end - sx) / 2)
+    else:
+        sy, a, b = max(hs, key=lambda h: h[2] - h[1])
+        x = (a + b) / 2
+    words_y = lay.height + 12
+    return (f'<g class="kd-fault" data-fault="{net}" data-stuck="{stuck[1]}">{_cross(x, sy)}{_cross(13, words_y - 5)}'
+            f'{_text(24, words_y, "kd-fault-note", stuck_words(stuck), "start")}</g>')
+
+
+def circuit_svg(c: Circuit, ident: str, label: str, stuck: tuple[str, int] | None = None) -> str:
     """The circuit showing its first row. Every net's value slot carries ``data-kit-net``, and its
-    wire and branch dots ``data-kit-wire`` (with ``is-on`` while it carries 1), for the gates player."""
+    wire and branch dots ``data-kit-wire`` (with ``is-on`` while it carries 1), for the gates player.
+    With ``stuck`` (net, value), the circuit drawn is the faulty one: its first row, and a marker on
+    the net with the fault in words under the circuit."""
     lay = circuit_layout(c)
-    first = c.rows[0].nets
-    parts = [_svg_open("circuit", ident, label, lay.width, lay.height), *lay.shapes]
+    first = c.rows[0].nets if stuck is None else stuck_rows(c, *stuck)[0].nets
+    width, height = lay.width, lay.height
+    if stuck is not None:
+        label = with_words(label, f"Fault: {stuck_words(stuck)}.")
+        width, height = max(width, 32 + _CH * len(stuck_words(stuck))), height + 20
+    parts = [_svg_open("circuit", ident, label, width, height), *lay.shapes]
     for net, (hs, vs) in lay.wires.items():
         on = " is-on" if first[net] else ""
         d = "".join(f"M{_num(a)} {_num(y)}H{_num(b)}" for y, a, b in hs)
@@ -1217,6 +1295,8 @@ def circuit_svg(c: Circuit, ident: str, label: str) -> str:
         parts.append(f'<path class="kd-wire{on}" data-kit-wire="{net}" d="{d}"/>')
         parts += [f'<circle class="kd-dot{on}" data-kit-wire="{net}" cx="{_num(x)}" cy="{_num(y)}" r="3"/>'
                   for x, y in lay.dots[net]]
+    if stuck is not None:
+        parts.append(fault_marker(lay, stuck))
     parts += [_text(x, y, cls, body, anchor) for cls, x, y, anchor, body in lay.texts]
     for net, (x, y, anchor) in lay.slots.items():
         parts.append(f'<text class="kd-v" x="{_num(x)}" y="{_num(y)}" text-anchor="{anchor}" '
@@ -1225,9 +1305,37 @@ def circuit_svg(c: Circuit, ident: str, label: str) -> str:
     return "".join(parts) + "\n"
 
 
-def circuit_html(c: Circuit, ident: str, label: str) -> str:
+def _stuck_html(c: Circuit, ident: str, label: str, stuck: tuple[str, int]) -> str:
+    """The truth table of a circuit with a stuck net: the good outputs, the faulty outputs and whether
+    the row detects the fault (an output differs). Such a row gets ``kd-detect``; ``data-nets`` are
+    the faulty circuit's, as drawn."""
+    head = "".join(f'<th scope="col" class="kd-in">{_esc(n)}</th>' for n in c.inputs)
+    head += "".join(f'<th scope="col" class="kd-out">{_esc(n)} good</th>' for n in c.outputs)
+    head += "".join(f'<th scope="col" class="kd-out kd-fault">{_esc(n)} faulty</th>' for n in c.outputs)
+    head += '<th scope="col">detects</th>'
+    fault = stuck_words(stuck)
+    body = []
+    for r, (row, bad) in enumerate(zip(c.rows, stuck_rows(c, *stuck))):
+        differ = row.outs != bad.outs
+        said = (f"{row_words(c.inputs, c.outputs, row.ins, row.outs)}; with {fault}, "
+                + ", ".join(f"{o} = {b}" for o, b in zip(c.outputs, bad.outs))
+                + (": the outputs differ, so this row detects the fault" if differ
+                   else ": the outputs match, so this row does not detect it"))
+        nets = " ".join(f"{n}={v}" for n, v in bad.nets.items())
+        cls = ' class="kd-detect"' if differ else ""
+        body.append(f'<tr{cls} data-row="{r}" data-in="{row.ins}" '
+                    f'data-out="{row.outs}" data-faulty="{bad.outs}" data-nets="{nets}" data-say="{_esc(said)}">'
+                    + "".join(f"<td>{b}</td>" for b in row.ins + row.outs + bad.outs)
+                    + f"<td>{'yes' if differ else 'no'}</td></tr>")
+    return (f'<table class="kd-table kd-tt-table" id="{ident}-table"><caption>{_esc(with_words(label, f"Fault: {fault}."))}'
+            f"</caption><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table>\n")
+
+
+def circuit_html(c: Circuit, ident: str, label: str, stuck: tuple[str, int] | None = None) -> str:
     """The truth table (or, with a loop, the table of states), each row with the player's hooks and
     ``data-nets``, every net's value; a state's ``data-from`` names the rows one press away."""
+    if stuck is not None:
+        return _stuck_html(c, ident, label, stuck)
     head = "".join(f'<th scope="col" class="kd-in">{_esc(n)}</th>' for n in c.inputs)
     head += "".join(f'<th scope="col" class="kd-out">{_esc(n)}</th>' for n in c.outputs)
     body = []
@@ -2019,6 +2127,30 @@ def _rows_arg(text: str) -> list[int]:
         raise ValueError(f"--group lists truth table rows as whole numbers, comma separated: {text!r}") from None
 
 
+def _marked_arg(text: str, count: int) -> list[int]:
+    """``--mark ROWS``: distinct truth table rows, 0 to count - 1."""
+    try:
+        rows = [int(m) for m in text.split(",") if m.strip()]
+    except ValueError:
+        rows = []
+    if not rows:
+        raise ValueError(f"--mark lists truth table rows as whole numbers, comma separated: {text!r}")
+    for r in rows:
+        if not 0 <= r < count:
+            raise ValueError(f"--mark {r}: not a row; give 0 to {count - 1}")
+        if rows.count(r) > 1:
+            raise ValueError(f"--mark names row {r} twice")
+    return rows
+
+
+def stuck_arg(text: str) -> tuple[str, int]:
+    """``--stuck NET=0|1``: one net held at 0 or 1."""
+    match = re.fullmatch(r"([A-Za-z_][A-Za-z0-9_]*)=([01])", text)
+    if not match:
+        raise argparse.ArgumentTypeError(f"give NET=0 or NET=1: {text!r}")
+    return match.group(1), int(match.group(2))
+
+
 def _int(text: str) -> int:
     return int(text, 0)
 
@@ -2044,6 +2176,8 @@ def parser() -> argparse.ArgumentParser:
     tt.add_argument("--out", action="append", required=True, help="NAME=EXPRESSION, for example 'y=a & ~b'")
     tt.add_argument("--expect", action="append", default=[], help="NAME=BITS: the column you expect, row 0 first")
     tt.add_argument("--steps", action="store_true", help="svg only: row k is the stepper's part at step k")
+    tt.add_argument("--mark", metavar="ROWS", help="mark these rows (numbered from 0, comma separated) with a "
+                    "class and the word 'marked'")
     common(tt)
     gate = sub.add_parser("gate", help="a gate symbol (svg) or its truth table (html), for the kit's gates player")
     gate.add_argument("--type", dest="kind", required=True, choices=sorted(GATE_BASE))
@@ -2074,6 +2208,9 @@ def parser() -> argparse.ArgumentParser:
 
     circuit = sub.add_parser("circuit", help="a small circuit of gates (svg) or its table of rows (html)")
     circuit.add_argument("--netlist", required=True, help="a TOML netlist; see knowledge-src/README.md")
+    circuit.add_argument("--stuck", type=stuck_arg, metavar="NET=0|1",
+                         help="draw the circuit with this net stuck at 0 or 1, and (html) the good and faulty "
+                         "outputs with the rows that detect it marked")
     common(circuit)
 
     bits = sub.add_parser("bits", help="a row of bits with weights, read unsigned, signed and hex")
@@ -2191,9 +2328,10 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
         inputs = [s.strip() for s in args.inputs.split(",") if s.strip()]
         outputs = _pairs(args.out, "--out")
         rows = truth_rows(inputs, outputs, _pairs(args.expect, "--expect"))
+        marked = _marked_arg(args.mark, len(rows)) if args.mark is not None else []
         if args.format == "svg":
-            return truth_table_svg(inputs, list(outputs), rows, args.id, args.label, args.steps)
-        return truth_table_html(inputs, list(outputs), rows, args.id, args.label)
+            return truth_table_svg(inputs, list(outputs), rows, args.id, args.label, args.steps, marked)
+        return truth_table_html(inputs, list(outputs), rows, args.id, args.label, marked)
     if args.command == "kmap":
         inputs = [s.strip() for s in args.inputs.split(",") if s.strip()]
         output = _pairs([args.out], "--out")
@@ -2214,7 +2352,7 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
                                answer_attr(args.answer_for) if args.answer else "")
     if args.command == "circuit":
         c = circuit_from_toml((base / args.netlist).read_text(encoding="utf-8"))
-        return (circuit_svg if args.format == "svg" else circuit_html)(c, args.id, args.label)
+        return (circuit_svg if args.format == "svg" else circuit_html)(c, args.id, args.label, args.stuck)
     if args.command == "bits":
         draw = bits_svg if args.format == "svg" else bits_html
         return draw(args.value, args.width, args.signed, args.id, args.label, args.readings,
