@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "counter.sv": "6077b8da89e1b8b86d2b4766cd86140728e789b1ef999a1039d02ee779b4b93b",
+    "counter_tb.sv": "ee24851fdd386a0a2b9394c691e1593272a5017c4864b8adea87db7b70e31204",
+    "wrap_tb.sv": "c07b6c65147a2cf671ae70aa1c51ff434a7c6d098709b4edbb684e1d0a9f9642"
+  },
+  "outputs": {
+    "counter.vcd": "6989cfb29af5a3fc1b1bfb1a11b81b9a5dd3258d16a78c03ff633a8f2ed2c017",
+    "wrap.vcd": "b7ddeb19cdc688e0ab30d4e661527142f8370da59514e3e3cabfde7c007303d8"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing counter_tb.sv counter.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "95d00682d2bc750a8d6692db9c4a913c594d4a08ee90b627a4f59cf59eacdaa6",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.048 MB sources in 4 modules, into 0.023 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing wrap_tb.sv counter.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "f4c93110516a0c1b06e6f1daf560d145ea941d071e14545fc802f5b3b7d028c5",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.048 MB sources in 4 modules, into 0.022 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o counter.vvp counter.sv counter_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n counter.vvp",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "062e81f31aba43d2b0313e2b52241971f7895cea760034e0d79c9ab54eae62a4",
+      "output": [
+        "VCD info: dumpfile counter.vcd opened for output.",
+        "PASS: count is 5 at 80 ns",
+        "counter_tb.sv:31: $finish called at 80 (1ns)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o wrap.vvp counter.sv wrap_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n wrap.vvp",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "5d144a1edb19eba6f56292d1373f7fdde659689683f662e663b4a4b2bceeb491",
+      "output": [
+        "VCD info: dumpfile wrap.vcd opened for output.",
+        "PASS: count 15 at 160 ns, 0 at 170 ns, 3 at 200 ns",
+        "wrap_tb.sv:40: $finish called at 200 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}
