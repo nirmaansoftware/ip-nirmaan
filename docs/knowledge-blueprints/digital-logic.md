@@ -710,10 +710,12 @@ check) and accepted them with required changes, which this version carries.
 
 **Drawers.** Every picture is drawn at build time by `scripts/knowledge_draw.py`
 (C10). The four drawers this course was waiting for, `gate`, `circuit`, `kmap`
-and `wheel`, each merged in its own pull request (C9, C10), and every lesson of
-this course was built with the drawers below:
+and `wheel`, each merged in its own pull request (C9, C10). Lessons dl-01 to
+dl-07 were built with the drawers below; dl-08 (comparators-and-alu) is still
+planned (status "planned" in `scripts/knowledge_catalog/digital-logic.toml`), so
+its entries are the drawers it is planned to use:
 
-| Drawer | What it draws | Used by (as built) |
+| Drawer | What it draws | Used by (as built; dl-08 planned) |
 |---|---|---|
 | `truth-table` | a truth table, every input row evaluated, columns held by `--expect`; `--steps` numbers its rows for the stepper | dl-03, dl-04, dl-05, dl-06, dl-07, dl-08 |
 | `gate` | one gate symbol and its table from one gate expression, for the gates player | dl-03 |
