@@ -1,0 +1,61 @@
+$date <stripped> $end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module clock_path_tb $end
+$var wire 1 ! y $end
+$var wire 1 " b $end
+$var wire 1 # a $end
+$var reg 1 $ clk $end
+$var reg 1 % d $end
+$var integer 32 & errors [31:0] $end
+$scope module dut $end
+$var wire 1 $ clk $end
+$var wire 1 % d $end
+$var wire 1 ! y $end
+$var reg 1 # a $end
+$var reg 1 " b $end
+$upscope $end
+$scope begin clock $end
+$upscope $end
+$scope task expect_bits $end
+$var reg 3 ' want [2:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx '
+b0 &
+1%
+0$
+0#
+1"
+x!
+$end
+#4
+1!
+#10
+1$
+#11
+1#
+#13
+b111 '
+#15
+0!
+#16
+b101 '
+0$
+#20
+1$
+#21
+0"
+#22
+b100 '
+#25
