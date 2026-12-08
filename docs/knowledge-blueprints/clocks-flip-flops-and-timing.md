@@ -221,8 +221,11 @@ W-CS (Wikipedia), which is background only; the skew rows still rest on M5,
 the signed skew form reasoned from M5 slide 18.
 
 Sources whose access column names a builder were added by that lesson's
-builder and are recorded, with the date read and the licence as stated, in
-that lesson's fact-check file (`docs/knowledge-factcheck/<slug>.md`). K2, K3,
+builder are to be recorded, with the date read and the licence as stated, in
+that lesson's fact-check file (`docs/knowledge-factcheck/<slug>.md`). At this
+commit only the files for why-circuits-need-memory, latches and clock-signal
+exist; for the other lessons the access and licence entries here are the
+blueprint's own notes, with no fact-check file behind them yet. K2, K3,
 K7 and K9 are also on the Digital logic blueprint's list. Under the quoting
 rule (`docs/KNOWLEDGE_RULES.md` section 6; council record 2026-12-07, addendum
 A1) the Kuphaldt book and Wikibooks are open for reuse and may be quoted in
@@ -849,11 +852,12 @@ check) and accepted them with required changes, which this version carries.
 
 **Drawers.** Every picture is drawn at build time by `scripts/knowledge_draw.py`
 (C10). The drawers this course was waiting for, `circuit`, `fsm` and the window
-overlay on `wave`, each merged in its own pull request (C9, C10), and every
-lesson of this course was built with the drawers below (`gate`, `kmap` and
-`wheel` serve Digital logic):
+overlay on `wave`, each merged in its own pull request (C9, C10). The table below is the plan
+for which lesson uses which drawer; at this commit only cft-01, cft-02 and
+cft-04 have been built, and the rows for the other lessons are not yet
+backed by built pages (`gate`, `kmap` and `wheel` serve Digital logic):
 
-| Drawer | What it draws | Used by (as built) |
+| Drawer | What it draws | Used by (planned) |
 |---|---|---|
 | `circuit` | a few gates laid out from a small netlist (at most 6 inputs and 12 gates; gates only, no flip-flop), evaluated by the same Python reference as the truth tables | cft-01, cft-05 |
 | `wave` | a waveform from a recorded run's VCD, one step per change or, with `--clock`, per rising edge; `--answer` marks a signal's row and table column for the predict | cft-02, cft-03, cft-04, cft-05, cft-06, cft-08, cft-09 |
@@ -899,8 +903,9 @@ lessons = [
 
 ## Follow-ups for the drawers and kit
 
-Gaps the Wave 1 builders met, each recorded in the lesson's fact-check file.
-None blocked a lesson; each was worked around as its row says.
+Gaps expected or met while building, to be recorded in the lesson's
+fact-check file (only three of the nine files exist at this commit). Each is
+worked around as its row says.
 
 - `circuit`: no flip-flop symbol, so a launch flip-flop, logic and capture
   flip-flop cannot be drawn (cft-06).
