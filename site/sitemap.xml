@@ -61,6 +61,24 @@
     <loc>https://ip.nirmaan.online/knowledge/india-chip-companies/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/digital-logic/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/bits-binary-and-hex/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/gates-and-truth-tables/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/clocks-flip-flops-and-timing/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/latches/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/clock-signal/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/a-z/</loc>
   </url>
   <url>
@@ -68,5 +86,11 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/chips-for-everyone/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/digital-logic/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/clocks-flip-flops-and-timing/</loc>
   </url>
 </urlset>

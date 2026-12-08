@@ -22,7 +22,7 @@ import json
 import re
 import sys
 import tomllib
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -957,6 +957,18 @@ def own_bytes(folder: Path) -> int:
     Words list, notes lines and pager. The kit is budgeted on its own (C9)."""
     return sum(len(SHELL.sub("", f.read_text(encoding="utf-8")).encode()) if f.suffix == ".html"
                else f.stat().st_size for f in folder.iterdir() if f.suffix in {".html", ".js"})
+
+
+def live_bytes(cat: Catalog, lesson: Lesson) -> int:
+    """own_bytes of a lesson's folder with its page as this script writes it once the lesson is live. Going
+    live adds the prefetch, crumb, pager and JSON-LD links (600 to 720 bytes on the first five lessons), so a
+    draft is held to the budget its live page will have (C9)."""
+    row, course = replace(lesson, status="live"), cat.courses[lesson.course]
+    lessons = tuple(row if x.id == lesson.id else x for x in course.lessons)
+    live = replace(cat, courses={**cat.courses, course.slug: replace(course, lessons=lessons)})
+    path, page = write_lesson(live, row, site_shell())
+    now = len(SHELL.sub("", path.read_text(encoding="utf-8")).encode())
+    return own_bytes(path.parent) - now + len(SHELL.sub("", learner_pass(live, path, page)).encode())
 
 
 def lesson_files(slug: str) -> tuple[Path, Path, Path]:

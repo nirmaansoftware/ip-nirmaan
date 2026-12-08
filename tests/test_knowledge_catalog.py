@@ -58,7 +58,8 @@ def test_the_first_release_courses_are_seeded() -> None:
     assert [lesson.slug for lesson in CAT.lessons if lesson.status == "live"] == [
         "inside-a-chip", "kinds-of-chips", "sand-to-wafer", "india-sand-to-chips", "how-chips-get-printed",
         "wafer-to-chip", "what-is-chip-ip", "how-chips-talk", "idea-to-tape-out", "checking-a-chip",
-        "chip-business-map", "india-chip-companies"]
+        "chip-business-map", "india-chip-companies", "bits-binary-and-hex", "gates-and-truth-tables", "latches",
+        "clock-signal"]
     assert len(CAT.courses["digital-logic"].lessons) == 8
     assert len(CAT.courses["clocks-flip-flops-and-timing"].lessons) == 9
 
