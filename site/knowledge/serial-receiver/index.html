@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked example: a serial receiver · IP Nirmaan Knowledge</title>
+<meta name="description" content="No clock on the wire: count from the start bit, sample in the middle.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/serial-receiver/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/serial-receiver/">
+<meta property="og:title" content="Worked example: a serial receiver">
+<meta property="og:description" content="No clock on the wire: count from the start bit, sample in the middle.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kfig{margin:var(--s2) 0 0}.kscroll{overflow-x:auto}.kscroll .kd-wave{display:block;width:100%;min-width:46rem;max-width:58rem;height:auto}.ktry svg{display:block;width:100%;max-width:24rem;height:auto;overflow:visible;padding-left:.8rem;box-sizing:border-box}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center;white-space:nowrap;padding-inline:.3rem}.kcode{margin:0;padding:var(--s2);border:1px solid var(--line-2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;overflow-x:auto}.kcode,main code{font-variant-ligatures:none}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/fsm.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/fsm.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Worked example: a serial receiver","item":"https://ip.nirmaan.online/knowledge/serial-receiver/"}]},{"@type":"LearningResource","name":"Worked example: a serial receiver","description":"No clock on the wire: count from the start bit, sample in the middle.","url":"https://ip.nirmaan.online/knowledge/serial-receiver/","educationalLevel":"For students","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>State machines in RTL</li><li aria-current="page">Worked example: a serial receiver</li></ol></nav>
+<p class="eyebrow">Lesson 4 of 4 in State machines in RTL · About 12 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to State machines in RTL, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Worked example: a serial receiver</h1>
+<p class="lead" id="in-one-line">A serial receiver gets no clock from the sender, so it counts its own clock ticks from the start of each byte and reads every bit in the middle.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute the clocks at which a receiver checks the start bit and samples each data bit;</li>
+<li>trace the receiver's state, bit counter and shift register through one frame;</li>
+<li>explain why the receiver counts clocks from the start edge, and what it does on a false start and a bad stop bit.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> <a href="/knowledge/registers-and-counters/">Registers, counters and shift registers</a>, Coding a state machine and Worked example: a sequence detector.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (12)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">One byte arrives on one wire</a></li><li><a href="#stop-1">The frame</a></li><li><a href="#stop-2">No shared clock</a></li><li><a href="#stop-3">Sampling in the middle</a></li><li><a href="#stop-4">The machine and its helpers</a></li><li><a href="#stop-5">Going wrong: a false start, a bad stop bit</a></li><li><a href="#example">Worked example: 0xB2 through one frame</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>From Registers, counters and shift registers: a 4-bit register shifts right at each edge, the new bit going into bit 3. From 0000 it takes in 1, then 0. What does it hold?</summary><p>0100. The 1 went into bit 3 (1000), then moved to bit 2 when the 0 came in.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="picture">
+<div class="wrap">
+<h2>One byte arrives on one wire</h2>
+<p>A sender puts bits on one wire, <code>rx</code>, one after another, with no clock wire beside it. The receiver, <code>serial_rx.sv</code>, has its own <a href="/knowledge/clock-signal/#term-clock">clock</a>, rising every 10 ns; a testbench sends it one byte, 0xB2. The line rests at 1 and falls at 92 ns. Clock 0 is the first rising edge to see it low, at 100 ns; clock n is at 100 + 10n ns.</p>
+<figure class="kfig" id="sr-player" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="sr-wave" viewBox="0 0 828 264" role="img" aria-label="Waveform of the recorded run, clocks 0 to 10 (100 to 200 ns), one column per rising edge. rx is 0, then 1 from 172 ns. state is 1 at clocks 0 and 1, then 2. cnt counts 1, 0, then 3, 2, 1, 0 again and again. nbits and data are in the table below."><g class="kd-cycle" id="sr-wave-c0" data-cycle="0" data-t0="100" data-t1="110" data-x0="96" data-x1="160" data-time="100 ns" data-values="rx=0;state=1;cnt=1;nbits=0;data=00"><rect class="kd-slot" x="96" y="8" width="64" height="220"/></g><g class="kd-cycle" id="sr-wave-c1" data-cycle="1" data-t0="110" data-t1="120" data-x0="160" data-x1="224" data-time="110 ns" data-values="rx=0;state=1;cnt=0;nbits=0;data=00"><rect class="kd-slot" x="160" y="8" width="64" height="220"/></g><g class="kd-cycle" id="sr-wave-c2" data-cycle="2" data-t0="120" data-t1="130" data-x0="224" data-x1="288" data-time="120 ns" data-values="rx=0;state=2;cnt=3;nbits=0;data=00"><rect class="kd-slot" x="224" y="8" width="64" height="220"/></g><g class="kd-cycle" id="sr-wave-c3" data-cycle="3" data-t0="130" data-t1="140" data-x0="288" data-x1="352" data-time="130 ns" data-values="rx=0;state=2;cnt=2;nbits=0;data=00"><rect class="kd-slot" x="288" y="8" width="64" height="220"/></g><g class="kd-cycle" id="sr-wave-c4" data-cycle="4" data-t0="140" data-t1="150" data-x0="352" data-x1="416" data-time="140 ns" data-values="rx=0;state=2;cnt=1;nbits=0;data=00"><rect class="kd-slot" x="352" y="8" width="64" height="220"/></g><g class="kd-cycle" id="sr-wave-c5" data-cycle="5" data-t0="150" data-t1="160" data-x0="416" data-x1="480" data-time="150 ns" data-values="rx=0;state=2;cnt=0;nbits=0;data=00"><rect class="kd-slot" x="416" y="8" width="64" height="220"/></g><g class="kd-cycle" id="sr-wave-c6" data-cycle="6" data-t0="160" data-t1="170" data-x0="480" data-x1="544" data-time="160 ns" data-values="rx=0;state=2;cnt=3;nbits=1;data=00"><rect class="kd-slot" x="480" y="8" width="64" height="220"/></g><g class="kd-cycle" id="sr-wave-c7" data-cycle="7" data-t0="170" data-t1="180" data-x0="544" data-x1="608" data-time="170 ns" data-values="rx=0;state=2;cnt=2;nbits=1;data=00"><rect class="kd-slot" x="544" y="8" width="64" height="220"/></g><g class="kd-cycle" id="sr-wave-c8" data-cycle="8" data-t0="180" data-t1="190" data-x0="608" data-x1="672" data-time="180 ns" data-values="rx=1;state=2;cnt=1;nbits=1;data=00"><rect class="kd-slot" x="608" y="8" width="64" height="220"/></g><g class="kd-cycle" id="sr-wave-c9" data-cycle="9" data-t0="190" data-t1="200" data-x0="672" data-x1="736" data-time="190 ns" data-values="rx=1;state=2;cnt=0;nbits=1;data=00"><rect class="kd-slot" x="672" y="8" width="64" height="220"/></g><g class="kd-cycle" id="sr-wave-c10" data-cycle="10" data-t0="200" data-t1="210" data-x0="736" data-x1="800" data-time="200 ns" data-values="rx=1;state=2;cnt=3;nbits=2;data=80"><rect class="kd-slot" x="736" y="8" width="64" height="220"/></g><g class="kd-sig kd-sig-bit" data-signal="rx"><text class="kd-name" x="84" y="35" text-anchor="end">rx</text><path class="kd-line" d="M96 44H556.8"/><path class="kd-line" d="M556.8 16H800"/><path class="kd-line kd-edge" d="M556.8 16V44"/></g><g class="kd-sig kd-sig-bus" data-signal="state"><text class="kd-name" x="84" y="79" text-anchor="end">state</text><polygon class="kd-bus" points="96,74 100,60 220,60 224,74 220,88 100,88"/><text class="kd-val" x="160" y="79" text-anchor="middle">1</text><polygon class="kd-bus" points="224,74 228,60 796,60 800,74 796,88 228,88"/><text class="kd-val" x="512" y="79" text-anchor="middle">2</text></g><g class="kd-sig kd-sig-bus" data-signal="cnt"><text class="kd-name" x="84" y="123" text-anchor="end">cnt</text><polygon class="kd-bus" points="96,118 100,104 156,104 160,118 156,132 100,132"/><text class="kd-val" x="128" y="123" text-anchor="middle">1</text><polygon class="kd-bus" points="160,118 164,104 220,104 224,118 220,132 164,132"/><text class="kd-val" x="192" y="123" text-anchor="middle">0</text><polygon class="kd-bus" points="224,118 228,104 284,104 288,118 284,132 228,132"/><text class="kd-val" x="256" y="123" text-anchor="middle">3</text><polygon class="kd-bus" points="288,118 292,104 348,104 352,118 348,132 292,132"/><text class="kd-val" x="320" y="123" text-anchor="middle">2</text><polygon class="kd-bus" points="352,118 356,104 412,104 416,118 412,132 356,132"/><text class="kd-val" x="384" y="123" text-anchor="middle">1</text><polygon class="kd-bus" points="416,118 420,104 476,104 480,118 476,132 420,132"/><text class="kd-val" x="448" y="123" text-anchor="middle">0</text><polygon class="kd-bus" points="480,118 484,104 540,104 544,118 540,132 484,132"/><text class="kd-val" x="512" y="123" text-anchor="middle">3</text><polygon class="kd-bus" points="544,118 548,104 604,104 608,118 604,132 548,132"/><text class="kd-val" x="576" y="123" text-anchor="middle">2</text><polygon class="kd-bus" points="608,118 612,104 668,104 672,118 668,132 612,132"/><text class="kd-val" x="640" y="123" text-anchor="middle">1</text><polygon class="kd-bus" points="672,118 676,104 732,104 736,118 732,132 676,132"/><text class="kd-val" x="704" y="123" text-anchor="middle">0</text><polygon class="kd-bus" points="736,118 740,104 796,104 800,118 796,132 740,132"/><text class="kd-val" x="768" y="123" text-anchor="middle">3</text></g><g class="kd-sig kd-sig-bus" data-signal="nbits" data-kit-answer=""><text class="kd-name" x="84" y="167" text-anchor="end">nbits</text><polygon class="kd-bus" points="96,162 100,148 476,148 480,162 476,176 100,176"/><text class="kd-val" x="288" y="167" text-anchor="middle">0</text><polygon class="kd-bus" points="480,162 484,148 732,148 736,162 732,176 484,176"/><text class="kd-val" x="608" y="167" text-anchor="middle">1</text><polygon class="kd-bus" points="736,162 740,148 796,148 800,162 796,176 740,176"/><text class="kd-val" x="768" y="167" text-anchor="middle">2</text></g><g class="kd-sig kd-sig-bus" data-signal="data" data-kit-answer=""><text class="kd-name" x="84" y="211" text-anchor="end">data</text><polygon class="kd-bus" points="96,206 100,192 732,192 736,206 732,220 100,220"/><text class="kd-val" x="416" y="211" text-anchor="middle">00</text><polygon class="kd-bus" points="736,206 740,192 796,192 800,206 796,220 740,220"/><text class="kd-val" x="768" y="211" text-anchor="middle">80</text></g><path class="kd-tick" d="M96 228v6M160 228v6M224 228v6M288 228v6M352 228v6M416 228v6M480 228v6M544 228v6M608 228v6M672 228v6M736 228v6M800 228v6"/><text class="kd-time" x="96" y="252" text-anchor="middle">100 ns</text><text class="kd-time" x="160" y="252" text-anchor="middle">110 ns</text><text class="kd-time" x="224" y="252" text-anchor="middle">120 ns</text><text class="kd-time" x="288" y="252" text-anchor="middle">130 ns</text><text class="kd-time" x="352" y="252" text-anchor="middle">140 ns</text><text class="kd-time" x="416" y="252" text-anchor="middle">150 ns</text><text class="kd-time" x="480" y="252" text-anchor="middle">160 ns</text><text class="kd-time" x="544" y="252" text-anchor="middle">170 ns</text><text class="kd-time" x="608" y="252" text-anchor="middle">180 ns</text><text class="kd-time" x="672" y="252" text-anchor="middle">190 ns</text><text class="kd-time" x="736" y="252" text-anchor="middle">200 ns</text><text class="kd-time" x="800" y="252" text-anchor="middle">210 ns</text><path class="kd-cursor" id="sr-wave-cursor" d="M0 8V228"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the run">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">The line has been low since clock 0 and does not change until 172 ns. Predict what the receiver takes in at clock 6, then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="sr-wave-table"><caption>The run, clock by clock: the values just after each rising edge</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">rx</th><th scope="col">state</th><th scope="col">cnt</th><th scope="col" data-kit-answer="">nbits</th><th scope="col" data-kit-answer="">data</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>100 ns</td><td>0</td><td>1</td><td>1</td><td data-kit-answer="">0</td><td data-kit-answer="">00</td></tr><tr data-cycle="1"><th scope="row">1</th><td>110 ns</td><td>0</td><td>1</td><td>0</td><td data-kit-answer="">0</td><td data-kit-answer="">00</td></tr><tr data-cycle="2"><th scope="row">2</th><td>120 ns</td><td>0</td><td>2</td><td>3</td><td data-kit-answer="">0</td><td data-kit-answer="">00</td></tr><tr data-cycle="3"><th scope="row">3</th><td>130 ns</td><td>0</td><td>2</td><td>2</td><td data-kit-answer="">0</td><td data-kit-answer="">00</td></tr><tr data-cycle="4"><th scope="row">4</th><td>140 ns</td><td>0</td><td>2</td><td>1</td><td data-kit-answer="">0</td><td data-kit-answer="">00</td></tr><tr data-cycle="5"><th scope="row">5</th><td>150 ns</td><td>0</td><td>2</td><td>0</td><td data-kit-answer="">0</td><td data-kit-answer="">00</td></tr><tr data-cycle="6"><th scope="row">6</th><td>160 ns</td><td>0</td><td>2</td><td>3</td><td data-kit-answer="">1</td><td data-kit-answer="">00</td></tr><tr data-cycle="7"><th scope="row">7</th><td>170 ns</td><td>0</td><td>2</td><td>2</td><td data-kit-answer="">1</td><td data-kit-answer="">00</td></tr><tr data-cycle="8"><th scope="row">8</th><td>180 ns</td><td>1</td><td>2</td><td>1</td><td data-kit-answer="">1</td><td data-kit-answer="">00</td></tr><tr data-cycle="9"><th scope="row">9</th><td>190 ns</td><td>1</td><td>2</td><td>0</td><td data-kit-answer="">1</td><td data-kit-answer="">00</td></tr><tr data-cycle="10"><th scope="row">10</th><td>200 ns</td><td>1</td><td>2</td><td>3</td><td data-kit-answer="">2</td><td data-kit-answer="">80</td></tr></tbody></table>
+</div>
+</figure>
+<ul class="kfig" data-kit-answer="sr-player">
+<li>Clock 6: <code>cnt</code> has counted down to 0, a sample point, so the receiver takes in <code>rx</code>, a 0, as data bit 0. <code>nbits</code> becomes 1; <code>data</code> stays 00, because the new bit, a 0, went into bit 7.</li>
+<li>The line did not change at clock 6. It rises at 172 ns, and that 1 is taken in at clock 10: <code>data</code> 80.</li>
+</ul>
+<p class="cap">Drawn from a recorded run of serial_rx.sv in Icarus Verilog: clocks 0 to 10 (100 to 200 ns), one column per rising edge, showing the values just after it; <code>data</code> in hex. <code>state</code> shows numbers: IDLE 0, START 1, DATA 2, STOP 3, WAIT_HIGH 4. Simplified model: 4 clocks per bit (a real receiver may use 16); the two ends' clocks match exactly; rx already in step with this clock (hardware adds two flip-flops on rx: Go deeper); no extra check bit.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>The frame</h2>
+<p>Here a byte travels in a frame of ten bits. While nothing is sent the line rests at 1, so the frame begins with a <dfn id="term-start-bit">start bit</dfn>: a 0 lasting one bit, whose falling edge tells the receiver a frame has begun. Eight data bits follow, least significant first, then a <dfn id="term-stop-bit">stop bit</dfn>: a 1 lasting one bit, which leaves the line at rest, ready for the next start bit.</p>
+<p>So 0xB2, 1011 0010, goes out as 0, 1, 0, 0, 1, 1, 0, 1. This frame sends the least significant bit first; both ends must agree on how a frame is built. The frame here is simplified for learning.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>No shared clock</h2>
+<p>With no clock wire, the receiver cannot see where one bit ends and the next begins, so the two ends agree in advance on the <dfn id="term-bit-period">bit period</dfn>, the time each bit holds the line. Here it is 40 ns: 4 of the receiver's <a href="/knowledge/clock-signal/#term-clock-period">clock periods</a>. The receiver finds the start bit's falling edge on its own clock and counts from there.</p>
+<p>Running the receiver's clock several times per bit period is <dfn id="term-oversampling">oversampling</dfn>: the receiver finds the falling edge to within one clock and can pick a point near the middle of each bit. At 4 clocks per bit the edge is seen up to a quarter of a bit late (in the run, 8 ns after the fall); at 16, a sixteenth.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Sampling in the middle</h2>
+<p>Half a bit after clock 0, at clock 2, the receiver checks the start bit: still 0 means a real start. From there it samples once per bit period, every 4 clocks. Data bit k is sampled at clock 2 + 4(k + 1) = 6 + 4k: bit 0 at clock 6, bit 7 at clock 34, and the stop bit, the tenth bit, at clock 38.</p>
+<p>Each sample sits near the middle of its bit, far from both edges, so a small timing error still reads the right bit. In the run, bit 0 holds the line from 132 to 172 ns and is sampled at 160 ns: 28 ns in, not 20, because clock 0 came 8 ns after the fall.</p>
+<p>At 16 clocks per bit the same rule gives the start check at clock 8, data bit k at 8 + 16(k + 1) = 24 + 16k, and the stop bit at 8 + 16 &#215; 9 = 152. A second recorded run, at 16 clocks per bit, samples at exactly these clocks.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>The machine and its helpers</h2>
+<p>The receiver is a <a href="/knowledge/moore-and-mealy/#term-state-machine">state machine</a> with five states. IDLE waits for <code>rx</code> to fall; START checks the start bit in its middle; DATA takes in 8 bits; STOP checks the stop bit; WAIT_HIGH waits for the line to rest at 1.</p>
+<p>Its arrows read three inputs, <code>rx</code>, <code>mid</code> and <code>last</code>, and set two outputs, <code>done</code> and <code>bad_stop</code>, so it is a <a href="/knowledge/moore-and-mealy/#term-mealy-machine">Mealy machine</a>. Two <a href="/knowledge/registers-and-counters/#term-counter">counters</a> and a <a href="/knowledge/registers-and-counters/#term-shift-register">shift register</a> do the rest:</p>
+<ul>
+<li><code>cnt</code> counts down the clocks to the next sample point, and <code>mid</code> is 1 when it reaches 0. Leaving IDLE it starts at 1, half a bit; at each sample point it starts again at 3, a whole bit.</li>
+<li><code>nbits</code> counts the data bits taken in; <code>last</code> is 1 when it is 7.</li>
+<li><code>data</code> shifts right at each sample point in DATA, the new bit going into bit 7. After 8 bits the first one, bit 0, sits in bit 0.</li>
+</ul>
+<p><code>done</code>, on the arrow from STOP to IDLE, loads a register, <code>valid</code>, at that edge, so <code>valid</code> is 1 for the clock after it; <code>bad_stop</code> loads <code>frame_error</code> the same way.</p>
+<figure class="kfig ktry" data-kit="fsm" data-kit-predict data-kit-say="In {s} with {i}: {o}. At the edge it moves to {n}.">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-fsm" id="sr-fsm" viewBox="0 0 416 416" role="img" aria-label="State diagram of the receiver, IDLE first. IDLE goes to START when rx is 0. At a sample point, START goes to DATA if rx is 0, else back to IDLE; DATA goes to STOP after the last bit; STOP goes to IDLE with done if rx is 1, else to WAIT_HIGH with bad_stop. WAIT_HIGH goes to IDLE when rx is 1. Otherwise each state stays."><g class="kd-arc" id="sr-fsm-t0" data-t="0" data-from="IDLE" data-to="IDLE"><path class="kd-edge" d="M67.7 221.4C25.3 253.8 25.3 162.2 67.7 194.6"/><polygon class="kd-head" points="67.7,194.6 56.8,192.5 62.8,184.5"/><text class="kd-cond" x="13.1" y="213" text-anchor="middle">1--/00</text></g><g class="kd-arc" id="sr-fsm-t1" data-t="1" data-from="IDLE" data-to="START"><path class="kd-edge" d="M91.6 180Q90.2 122.4 145.4 106"/><polygon class="kd-head" points="145.4,106 137.3,113.6 134.4,104"/><text class="kd-cond" x="104.4" y="137.7" text-anchor="middle">0--/00</text></g><g class="kd-arc" id="sr-fsm-t2" data-t="2" data-from="START" data-to="START"><path class="kd-edge" d="M151.9 78.8C107.9 48.4 195.1 20.1 177.4 70.5"/><polygon class="kd-head" points="177.4,70.5 176,59.4 185.5,62.7"/><text class="kd-cond" x="147.8" y="27.7" text-anchor="middle">-0-/00</text></g><g class="kd-arc" id="sr-fsm-t3" data-t="3" data-from="START" data-to="DATA"><path class="kd-edge" d="M198.9 106.6L275 131.3"/><polygon class="kd-head" points="275,131.3 263.9,133 267,123.5"/><text class="kd-cond" x="221.7" y="119" text-anchor="middle">01-/00</text></g><g class="kd-arc" id="sr-fsm-t4" data-t="4" data-from="START" data-to="IDLE"><path class="kd-edge" d="M172.9 126Q174.3 183.6 119.1 200"/><polygon class="kd-head" points="119.1,200 127.3,192.4 130.2,201.9"/><text class="kd-cond" x="160.2" y="178.3" text-anchor="middle">11-/00</text></g><g class="kd-arc" id="sr-fsm-t5" data-t="5" data-from="DATA" data-to="DATA"><path class="kd-edge" d="M313.6 114.7C328.9 63.5 382.8 137.7 329.4 136.4"/><polygon class="kd-head" points="329.4,136.4 339.5,131.7 339.2,141.7"/><text class="kd-cond" x="365.7" y="98.4" text-anchor="middle">-0-,-10/00</text></g><g class="kd-arc" id="sr-fsm-t6" data-t="6" data-from="DATA" data-to="STOP"><path class="kd-edge" d="M301.6 168L301.6 248"/><polygon class="kd-head" points="301.6,248 296.6,238 306.6,238"/><text class="kd-cond" x="301.6" y="197" text-anchor="middle">-11/00</text></g><g class="kd-arc" id="sr-fsm-t7" data-t="7" data-from="STOP" data-to="STOP"><path class="kd-edge" d="M329.4 279.6C382.8 278.3 328.9 352.5 313.6 301.3"/><polygon class="kd-head" points="313.6,301.3 321.2,309.5 311.7,312.3"/><text class="kd-cond" x="365.7" y="327.6" text-anchor="middle">-0-/00</text></g><g class="kd-arc" id="sr-fsm-t8" data-t="8" data-from="STOP" data-to="IDLE"><path class="kd-edge" d="M275 267.3L118.9 216.7"/><polygon class="kd-head" points="118.9,216.7 130,215 126.9,224.5"/><text class="kd-cond" x="228.2" y="257.1" text-anchor="middle">11-/10</text></g><g class="kd-arc" id="sr-fsm-t9" data-t="9" data-from="STOP" data-to="WAIT_HIGH"><path class="kd-edge" d="M275 284.7L198.9 309.4"/><polygon class="kd-head" points="198.9,309.4 206.8,301.5 209.9,311"/><text class="kd-cond" x="252.1" y="297.1" text-anchor="middle">01-/01</text></g><g class="kd-arc" id="sr-fsm-t10" data-t="10" data-from="WAIT_HIGH" data-to="WAIT_HIGH"><path class="kd-edge" d="M177.4 345.5C195.1 395.9 107.9 367.6 151.9 337.2"/><polygon class="kd-head" points="151.9,337.2 146.5,347 140.8,338.8"/><text class="kd-cond" x="147.8" y="398.3" text-anchor="middle">0--/00</text></g><g class="kd-arc" id="sr-fsm-t11" data-t="11" data-from="WAIT_HIGH" data-to="IDLE"><path class="kd-edge" d="M155.8 295.4L108.8 230.7"/><polygon class="kd-head" points="108.8,230.7 118.7,235.8 110.6,241.7"/><text class="kd-cond" x="141.7" y="281" text-anchor="middle">1--/00</text></g><g class="kd-init"><path class="kd-edge" d="M71.3 262.1L82.2 234.1"/><polygon class="kd-head" points="82.2,234.1 83.2,245.2 73.9,241.6"/></g><g class="kd-state" id="sr-fsm-s-IDLE" data-state="IDLE"><circle class="kd-node" cx="92.3" cy="208" r="28"/><text class="kd-sname" x="92.3" y="213" text-anchor="middle">IDLE</text></g><g class="kd-state" id="sr-fsm-s-START" data-state="START"><circle class="kd-node" cx="172.3" cy="98" r="28"/><text class="kd-sname" x="172.3" y="103" text-anchor="middle">START</text></g><g class="kd-state" id="sr-fsm-s-DATA" data-state="DATA"><circle class="kd-node" cx="301.6" cy="140" r="28"/><text class="kd-sname" x="301.6" y="145" text-anchor="middle">DATA</text></g><g class="kd-state" id="sr-fsm-s-STOP" data-state="STOP"><circle class="kd-node" cx="301.6" cy="276" r="28"/><text class="kd-sname" x="301.6" y="281" text-anchor="middle">STOP</text></g><g class="kd-state" id="sr-fsm-s-WAIT_HIGH" data-state="WAIT_HIGH"><circle class="kd-node" cx="172.3" cy="318" r="28"/><text class="kd-sname" x="172.3" y="323" text-anchor="middle">WAIT_HIGH</text></g></svg>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Step the machine through the edges">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Later in the run, rx is low for one clock only, from 1052 to 1062 ns. Predict where the machine goes at the start check, then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The false start as a table; scrolls sideways on a narrow screen" data-kit-answer>
+<table class="kd-table kd-fsm-table" id="sr-fsm-table"><caption>The false start, edge by edge</caption><thead><tr><th scope="col">Clock</th><th scope="col">State</th><th scope="col">rx</th><th scope="col">mid</th><th scope="col">last</th><th scope="col">done</th><th scope="col">bad_stop</th><th scope="col">Next state</th></tr></thead><tbody><tr data-step="0" data-clock="1" data-state="IDLE" data-t="1" data-in="rx=0, mid=0, last=0" data-out="done=0, bad_stop=0" data-next="START"><th scope="row">1</th><td>IDLE</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>START</td></tr><tr data-step="1" data-clock="2" data-state="START" data-t="2" data-in="rx=1, mid=0, last=0" data-out="done=0, bad_stop=0" data-next="START"><th scope="row">2</th><td>START</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>START</td></tr><tr data-step="2" data-clock="3" data-state="START" data-t="4" data-in="rx=1, mid=1, last=0" data-out="done=0, bad_stop=0" data-next="IDLE"><th scope="row">3</th><td>START</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>IDLE</td></tr></tbody></table>
+</div>
+</figure>
+<p class="cap">Each arrow reads <code>rx</code>, <code>mid</code>, <code>last</code> (- for either), then <code>done</code>, <code>bad_stop</code>. The player steps the run's edges at 1060, 1070 and 1080 ns, numbered 1 to 3 in its table.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: the whole of serial_rx.sv</summary>
+<pre class="kcode" tabindex="0" role="group" aria-label="serial_rx.sv">`timescale 1ns/1ns
+module serial_rx #(
+    parameter int CLKS = 4               // clocks per bit
+) (
+    input  logic       clk,
+    input  logic       rst_n,
+    input  logic       rx,               // the line: 1 while idle
+    output logic [7:0] data,
+    output logic       valid,
+    output logic       frame_error
+);
+    typedef enum logic [2:0] {IDLE, START, DATA, STOP, WAIT_HIGH} state_t;
+    state_t state, next;
+    localparam int W = $clog2(CLKS);
+    logic [W-1:0] cnt;                   // clocks to the next sample
+    logic [2:0]   nbits;                 // data bits taken in
+    logic mid, last, done, bad_stop;
+
+    assign mid  = (cnt == 0);            // a sample point
+    assign last = (nbits == 3'd7);
+
+    // State register
+    always_ff @(posedge clk or negedge rst_n)
+        if (!rst_n) state &lt;= IDLE;
+        else        state &lt;= next;
+
+    // Next state, and the arrows' outputs
+    always_comb begin
+        next     = state;
+        done     = 1'b0;
+        bad_stop = 1'b0;
+        case (state)
+            IDLE:      if (!rx) next = START;
+            START:     if (mid) begin
+                           if (rx) next = IDLE;           // a false start
+                           else    next = DATA;
+                       end
+            DATA:      if (mid &amp;&amp; last) next = STOP;
+            STOP:      if (mid) begin
+                           if (rx) begin
+                               next = IDLE;      done = 1'b1;
+                           end else begin
+                               next = WAIT_HIGH; bad_stop = 1'b1;
+                           end
+                       end
+            WAIT_HIGH: if (rx) next = IDLE;
+            default:   next = IDLE;
+        endcase
+    end
+
+    // The helpers: counters, shift register, output registers
+    always_ff @(posedge clk or negedge rst_n)
+        if (!rst_n) begin
+            cnt   &lt;= W'(CLKS / 2 - 1);
+            nbits &lt;= '0;
+            data  &lt;= '0;
+            valid &lt;= 1'b0;
+            frame_error &lt;= 1'b0;
+        end else begin
+            if (state == IDLE) cnt &lt;= W'(CLKS / 2 - 1);  // half a bit
+            else if (mid)      cnt &lt;= W'(CLKS - 1);      // a whole bit
+            else               cnt &lt;= cnt - 1'b1;
+            if (state != DATA) nbits &lt;= '0;
+            else if (mid)      nbits &lt;= nbits + 1'b1;
+            if (state == DATA &amp;&amp; mid) data &lt;= {rx, data[7:1]};
+            valid       &lt;= done;
+            frame_error &lt;= bad_stop;
+        end
+endmodule
+</pre>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Going wrong: a false start, a bad stop bit</h2>
+<p>A short low pulse also moves IDLE to START. At the start check, two clocks later, <code>rx</code> is back at 1, so START returns to IDLE, as the player above shows.</p>
+<p>A stop bit that reads 0 means the frame did not end where the receiver expected: a <dfn id="term-framing-error">framing error</dfn>. The arrow from STOP to WAIT_HIGH sets <code>bad_stop</code>, so <code>frame_error</code> is 1 for a clock and <code>valid</code> stays 0: the byte is not passed on. WAIT_HIGH then waits for <code>rx</code> to be 1, because in IDLE a low line looks like a new start bit. Waiting is this receiver's choice.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: the line is not timed to this clock</summary>
+<p>A real <code>rx</code> can change at any moment, including inside a flip-flop's <a href="/knowledge/setup-and-hold/#term-setup-time">setup</a> or hold window, so the flip-flop that catches it can go <a href="/knowledge/setup-and-hold/#term-metastability">metastable</a>. A receiver passes <code>rx</code> through two flip-flops in a row before using it, which gives a metastable value a clock to settle and delays everything by two clocks; serial_rx.sv has none, so hardware needs them. The run cannot show metastability: its simulated flip-flops have no setup or hold window.</p>
+<p>The two ends' clocks never match exactly, and the error grows with every bit; once it reaches half a bit, a sample lands in the wrong bit. The stop bit is sampled about 9.5 bit periods after the fall, so the mismatch must stay under 0.5 / 9.5, about 5%, less the late start. Some receivers take several samples in each bit and keep the majority.</p>
+<p>This is, in outline, how the serial port most microcontrollers have, the UART, receives.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: 0xB2 through one frame</h2>
+<p>0xB2 arrives as 0, 1, 0, 0, 1, 1, 0, 1, so the line is low for 8 clocks, the start bit and bit 0, from 92 to 172 ns. The bit, then <code>data</code>, at each sample point:</p>
+<ul>
+<li>clock 6: 0, 0x00; clock 10: 1, 0x80; clock 14: 0, 0x40; clock 18: 0, 0x20;</li>
+<li>clock 22: 1, 0x90; clock 26: 1, 0xC8; clock 30: 0, 0x64; clock 34: 1, 0xB2, and STOP.</li>
+</ul>
+<p>Clock 38, 480 ns: the stop bit reads 1, so <code>done</code> and back to IDLE. <code>valid</code> is 1 from 480 to 490 ns, with <code>data</code> 0xB2.</p>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Change one thing: send 0xB2 with a stop bit of 0, the run's second frame (clock 0 at 600 ns; <code>rx</code> high again at 1012 ns). With the diagram, predict the state after clock 38 and what makes it leave.</p>
+<div class="quiz kone">
+<details><summary>Show what the run did</summary><p>At clock 38, 980 ns, STOP reads 0 at the sample point: <code>bad_stop</code>, WAIT_HIGH, <code>frame_error</code> 1 from 980 to 990 ns, <code>valid</code> 0. WAIT_HIGH holds while <code>rx</code> is low; the edge at 1020 ns sees it high, and the receiver is back in IDLE. In IDLE, the edge at 990 ns would have taken the low line for a start bit.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<fieldset class="kit-q">
+<legend>16 clocks per bit, clock 0 the edge that first sees rx low. At which clock is data bit 5 sampled?</legend>
+<label><input type="radio" name="q1" value="a"> 96</label>
+<label><input type="radio" name="q1" value="b"> 104</label>
+<label><input type="radio" name="q1" value="c"> 88</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 96 is where bit 5 starts; its middle is 8 later.</li>
+<li data-kit-for="b" data-kit-right>Yes. 24 + 16 &#215; 5 = 104.</li>
+<li data-kit-for="c">Not quite: that is bit 4, 24 + 64.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>data shifts right from 0x00, each new bit going into bit 7. Bits 0, 1 and 2 of 0xB2 arrive. What does it hold?</legend>
+<label><input type="radio" name="q2" value="a"> 0x02</label>
+<label><input type="radio" name="q2" value="b"> 0x80</label>
+<label><input type="radio" name="q2" value="c"> 0x40</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the bits enter at the top and move down; they reach the bottom only after 8.</li>
+<li data-kit-for="b">Not quite: that is after two bits; the third, a 0, shifts the 1 down to bit 6.</li>
+<li data-kit-for="c" data-kit-right>Yes. 0, 1, 0 give 0x00, 0x80, then 0x40.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>For 0xB2 the line is low from clock 0 to clock 7, with no change. How many data bits has the receiver taken in by clock 7?</legend>
+<label><input type="radio" name="q3" value="a"> One, at clock 6</label>
+<label><input type="radio" name="q3" value="b"> None: the line has not changed</label>
+<label><input type="radio" name="q3" value="c"> Two, one for each 0</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. It counts its own clocks and samples at 6 + 4k, change or not.</li>
+<li data-kit-for="b">Not quite: equal bits make no change; the counter says when to sample.</li>
+<li data-kit-for="c">Not quite: the first 0 is the start bit, checked at clock 2 but not taken in.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>4 clocks per bit. rx is low for one clock, then high. What does the receiver do?</legend>
+<label><input type="radio" name="q4" value="a"> It takes in a byte of eight 1s</label>
+<label><input type="radio" name="q4" value="b"> It goes back to IDLE at the start check</label>
+<label><input type="radio" name="q4" value="c"> It waits in START until rx falls again</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: it reaches DATA only if rx is still 0 at the check.</li>
+<li data-kit-for="b" data-kit-right>Yes. Two clocks in, rx is 1: no start bit, a false start.</li>
+<li data-kit-for="c">Not quite: START leaves at the first sample point, to DATA or to IDLE.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>The stop bit reads 0. Why does the receiver wait for rx to be 1 before IDLE?</legend>
+<label><input type="radio" name="q5" value="a"> To sample the stop bit a second time</label>
+<label><input type="radio" name="q5" value="b"> To give valid time to rise</label>
+<label><input type="radio" name="q5" value="c"> In IDLE a low line looks like a new start bit</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: WAIT_HIGH samples nothing; it only watches rx.</li>
+<li data-kit-for="b">Not quite: valid stays 0 after a framing error.</li>
+<li data-kit-for="c" data-kit-right>Yes. Waiting stops a broken frame being read as a new one.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From State encoding: how many flip-flops hold the state of a 5-state machine in binary encoding, and in one-hot?</legend>
+<label><input type="radio" name="q6" value="a"> 3 and 5</label>
+<label><input type="radio" name="q6" value="b"> 5 and 3</label>
+<label><input type="radio" name="q6" value="c"> 3 and 3</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. 2 bits give only 4 codes; one-hot needs one per state. serial_rx.sv uses 3.</li>
+<li data-kit-for="b">Not quite: the other way round.</li>
+<li data-kit-for="c">Not quite: one-hot gives each state its own flip-flop.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A frame: a start bit (0), eight data bits, least significant first, a stop bit (1). No clock travels with it; both ends agree on the bit period.</li>
+<li>The receiver counts its own clocks from the start bit's falling edge: start check half a bit in, then one sample per bit period, at 6 + 4k for 4 clocks per bit, 24 + 16k for 16.</li>
+<li>It reads a bit at each sample point, not at each change of the line. A false start returns to IDLE; a stop bit of 0 is a framing error.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-start-bit">start bit</a></li>
+<li><a href="#term-stop-bit">stop bit</a></li>
+<li><a href="#term-bit-period">bit period</a></li>
+<li><a href="#term-oversampling">oversampling</a></li>
+<li><a href="#term-framing-error">framing error</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(3)</span></summary>
+<ol>
+<li><a href="https://people.eecs.berkeley.edu/~prabal/teaching/eecs373/notes/Serial-Notes.pdf">Serial Busses</a>, Prabal Dutta, EECS 373 course notes, 27 October 2015. Read on 9 December 2026.</li>
+<li><a href="https://users.ece.utexas.edu/~valvano/Volume1/E-Book/C11_SerialInterface.htm">Embedded Systems, Shape the World: Chapter 11, Serial Interfacing</a>, Jonathan Valvano and Ramesh Yerraballi, The University of Texas at Austin, page of 19 April 2021. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/resources/l6_fsm/">6.111, L6: FSMs and Synchronization</a>, MIT OpenCourseWare, Spring 2006. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 4 of 4 in State machines in RTL</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

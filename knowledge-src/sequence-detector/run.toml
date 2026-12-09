@@ -1,0 +1,64 @@
+# The recorded run behind /knowledge/sequence-detector/ and the pictures drawn from it and from the
+# detector written as data (council record 2026-12-07, C10 and C17). Paths are relative to this folder;
+# see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/sequence-detector
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/sequence-detector --check
+
+inputs = ["det.sv", "det_tb.sv"]
+outputs = ["det.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "det.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "det_tb.sv", "det.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "det.vvp", "det.sv", "det_tb.sv"],
+  ["vvp", "-n", "det.vvp"],
+]
+
+# The central picture: the overlapping detector as a state machine player over the picture's eight
+# inputs (seq.toml). Its table is the predict answer, wrapped on the page in <div data-kit-answer>.
+[[picture]]
+out = "seq-diagram.svg"
+argv = ["fsm", "--spec", "seq.toml", "--id", "sd-fsm",
+        "--label", "State diagram of the overlapping 1101 detector, S0 first; found is 1 in S1101 only. On 1: S0 to S1, S1 to S11, S11 stays, S110 to S1101, S1101 to S11. On 0: S11 to S110, every other state to S0."]
+
+[[picture]]
+out = "seq-table.html"
+argv = ["fsm", "--spec", "seq.toml", "--id", "sd-fsm", "--format", "html",
+        "--label", "The overlapping detector, clock by clock, for the inputs 1, 1, 0, 1, 1, 0, 1, 0"]
+
+# The worked example: the recorded run of both detectors, the reset column and the picture's eight
+# clocks (0 to 80 ns, one column per clock cycle; the clock sets the columns and is not drawn).
+[[picture]]
+out = "run-wave.svg"
+argv = ["wave", "--vcd", "det.vcd", "--clock", "det_tb.clk", "--to", "80", "--radix", "bin",
+        "--signals", "det_tb.x=x,det_tb.found_ov=found(ov),det_tb.found_non=found(non)",
+        "--id", "sd-wave",
+        "--label", "Waveform of the recorded run, 0 to 90 ns: the reset cycle, then clocks 1 to 8, one column each. x: 0, then 1, 1, 0, 1, 1, 0, 1, 0. found(ov) is 1 in clocks 5 and 8, found(non) in clock 5."]
+
+[[picture]]
+out = "run-wave.html"
+argv = ["wave", "--vcd", "det.vcd", "--clock", "det_tb.clk", "--to", "80", "--radix", "bin",
+        "--signals", "det_tb.x=x,det_tb.found_ov=found(ov),det_tb.found_non=found(non)",
+        "--id", "sd-wave", "--format", "html",
+        "--label", "The run, one clock cycle per row; step 0 is the reset cycle, step k is clock k"]
+
+# Try it: the run's other three stored inputs, each as a table from its reset cycle to its last clock.
+[[picture]]
+out = "try1.html"
+argv = ["wave", "--vcd", "det.vcd", "--clock", "det_tb.clk", "--from", "100", "--to", "200", "--radix", "bin",
+        "--signals", "det_tb.x=x,det_tb.found_ov=found(ov),det_tb.found_non=found(non)",
+        "--id", "sd-try1", "--format", "html",
+        "--label", "Run 1: step 0 is the reset cycle, step k is clock k"]
+
+[[picture]]
+out = "try2.html"
+argv = ["wave", "--vcd", "det.vcd", "--clock", "det_tb.clk", "--from", "220", "--to", "310", "--radix", "bin",
+        "--signals", "det_tb.x=x,det_tb.found_ov=found(ov),det_tb.found_non=found(non)",
+        "--id", "sd-try2", "--format", "html",
+        "--label", "Run 2: step 0 is the reset cycle, step k is clock k"]
+
+[[picture]]
+out = "try3.html"
+argv = ["wave", "--vcd", "det.vcd", "--clock", "det_tb.clk", "--from", "330", "--to", "420", "--radix", "bin",
+        "--signals", "det_tb.x=x,det_tb.found_ov=found(ov),det_tb.found_non=found(non)",
+        "--id", "sd-try3", "--format", "html",
+        "--label", "Run 3: step 0 is the reset cycle, step k is clock k"]

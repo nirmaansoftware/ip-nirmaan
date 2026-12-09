@@ -1,0 +1,24 @@
+# tcf-03's teaching wafer (knowledge-src/README.md, "Wafer maps"): radius 5, dies of 1 x 1, a die corner at
+# the centre, so 60 whole dies. Nine failing dies placed by hand, five of them in the right-hand column (an
+# arc along one edge); the same nine dies as _example/teaching-wafer.toml (tcf-04). No defect points: probe
+# sees only pass or fail. Teaching model, not real data.
+radius = 5
+die = [1, 1]
+
+[[bin]]
+name = "pass"
+
+[[bin]]
+name = "fail"
+
+[assign]
+"3,-3" = "fail"
+"3,-2" = "fail"
+"3,-1" = "fail"
+"3,0" = "fail"
+"3,1" = "fail"
+"-3,2" = "fail"
+"-1,-1" = "fail"
+"1,3" = "fail"
+"-4,-1" = "fail"
+
