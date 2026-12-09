@@ -1,0 +1,113 @@
+$date <stripped> $end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module crossing_tb $end
+$var wire 1 ! walk $end
+$var wire 1 " go $end
+$var reg 1 # clk $end
+$var reg 1 $ req $end
+$var reg 1 % rst_n $end
+$var reg 1 & tick $end
+$var integer 32 ' errors [31:0] $end
+$scope module dut $end
+$var wire 1 # clk $end
+$var wire 1 $ req $end
+$var wire 1 % rst_n $end
+$var wire 1 & tick $end
+$var wire 1 ! walk $end
+$var wire 1 " go $end
+$var reg 2 ( next [1:0] $end
+$var reg 2 ) state [1:0] $end
+$upscope $end
+$scope task check $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 )
+b0 (
+b0 '
+0&
+0%
+0$
+0#
+1"
+0!
+$end
+#10
+1#
+#15
+0#
+1%
+#20
+1#
+#22
+b1 (
+1$
+#25
+0#
+#30
+0"
+b1 )
+1#
+#32
+0$
+#35
+0#
+#40
+1#
+#42
+b10 (
+1&
+#45
+0#
+#50
+b11 (
+1!
+b10 )
+1#
+#52
+b10 (
+0&
+#55
+0#
+#60
+1#
+#62
+b11 (
+1&
+#65
+0#
+#70
+b0 (
+0!
+b11 )
+1#
+#72
+b11 (
+0&
+#75
+0#
+#80
+1#
+#82
+b0 (
+1&
+#85
+0#
+#90
+1"
+b0 )
+1#
+#92
+0&
+#95
+0#

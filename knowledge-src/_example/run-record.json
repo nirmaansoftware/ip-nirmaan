@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "environment": {
     "LC_ALL": "C",
     "OMP_NUM_THREADS": "1",
@@ -8,12 +8,12 @@
   "format": 1,
   "inputs": {
     "delta_ff.v": "6c045a4c64d0c6fb79c2d558510d09fb4fa48345d6cb9a146910b9822a452fc7",
-    "delta_tb.v": "7cb072197d93869251060e50bdff99e5286de1a408b75d22740d36fcc18949f3",
+    "delta_tb.v": "bdb46b17639a302613ab5f64977a861d8e8de5b768f400b6d7f729af68725bf9",
     "half_adder.v": "20f6e40e541029d654f741fb2c00866f167f24e56e1e5c29945381ca6aa6ee8b",
     "half_adder_tb.v": "e506ebe547e3c25f95208ef9b4a2b3785bef8fef091d2a7ef9e600d8b18f5af5"
   },
   "outputs": {
-    "delta.log": "3f81e6434a867e873d109aeb43057e8790398b36dabf7121ac81b80cd92daa66",
+    "delta.log": "21de298e6669514887899723b8cf9ee602449ef076e673590108d3ed09ccfa04",
     "half_adder.vcd": "16baae92b1cf54b95b364c393f0e5c437eb34ed13112e2462cbd02e1468b84cf"
   },
   "steps": [
@@ -50,10 +50,10 @@
       "command": "verilator --lint-only -Wall -j 1 --timing delta_tb.v delta_ff.v",
       "exit_code": 0,
       "log_lines": 3,
-      "log_sha256": "1371334524b5b7855f423e0cacc110c5082a3c111be722b06f2ba59e999248c9",
+      "log_sha256": "000aef7e43a8532ea14364ba5b8e2f0146eeef491b71960b6587bc1b404d3545",
       "output": [
         "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
-        "- Verilator: Built from 0.047 MB sources in 4 modules, into 0.020 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Built from 0.048 MB sources in 4 modules, into 0.020 MB in 3 C++ files needing 0.000 MB",
         "- Verilator: Walltime <stripped>"
       ]
     },
@@ -68,7 +68,7 @@
       "command": "vvp -n -l delta.log delta.vvp",
       "exit_code": 0,
       "log_lines": 7,
-      "log_sha256": "7217f7c7379438332a20a20f32e1988d898202b8496dd1b1991e0355d6ac95df",
+      "log_sha256": "f22fed0a48a133c6bd59b7c76b0fbfa5c1ef4e1c4c6fc7f0550361204206d5dc",
       "output": [
         "5 ns q changed: q=0",
         "5 ns y changed: y=1",
@@ -76,7 +76,7 @@
         "10 ns q changed: q=1",
         "10 ns y changed: y=0",
         "10 ns end of step: q=1 y=0",
-        "delta_tb.v:17: $finish called at 11 (1ns)"
+        "delta_tb.v:21: $finish called at 11 (1ns)"
       ]
     }
   ],

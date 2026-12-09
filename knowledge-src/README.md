@@ -694,6 +694,110 @@ Adding a kind adds one entry and changes nothing else
 (`tests/test_knowledge_draw_schematic.py` adds one). Example:
 `_example/loop.toml`, ec-01's loop, closed and open.
 
+## Plots
+
+`plot` draws curves computed from an equation at build time, never by hand, so
+every point, mark and label on the page is worked out (electricity-for-chips,
+ec-03 to ec-05):
+
+```
+python3 scripts/knowledge_draw.py plot --spec rc.toml --id ec04-rc --label "The voltage on ..."
+python3 scripts/knowledge_draw.py plot --spec rc.toml --id ec04-rc --label "Its marks" --format html
+```
+
+```toml
+samples = 241                    # optional, 2 to 2001 points from x min to x max
+
+[x]                              # both axes: a quantity, a unit, min, max and tick
+quantity = "time"
+unit = "s"
+min = 0
+max = 5e-10
+tick = 1e-10                     # must divide max - min; at most 20 ticks
+
+[y]
+quantity = "voltage"
+unit = "V"
+min = 0
+max = 1
+tick = 0.2
+
+[[series]]                       # 1 to 6 curves
+name = "v"                       # letters, digits and _; marks and states name it
+label = "v(t)"                   # optional: drawn at the curve's right end (default: name)
+model = "rc"                     # see the models below; the rest are the model's keys
+vf = 1.0
+r = 2000
+c = 50e-15
+
+[[mark]]                         # up to 12: a dot on a curve, its guides to the axes, a label
+series = "v"
+label = "τ"
+x = 1e-10                        # an x to evaluate, or y = 0.9: a y to solve for
+
+[[hline]]                        # up to 6 each: y = ... for [[hline]], x = ... for [[vline]]
+y = 0.5
+label = "halfway"
+
+[[band]]                         # up to 6: x = [from, to] or y = [from, to]
+x = [1.05e-11, 2.303e-10]
+label = "10% to 90%"
+
+[[state]]                        # optional: one stored state each, the file's values plus "set"
+name = "R = 4 kΩ"
+set = { v = { r = 4000 } }
+```
+
+The models, with their keys:
+
+- `rc`: a step at `t0` (default 0) from `v0` (default 0) towards `vf` through
+  `r` ohms into `c` farads (both above 0); `quantity` is `voltage` (the
+  default), `current`, `supply-energy`, `stored-energy` or `heat`:
+  v = vf + (v0 - vf)e^(-(t - t0)/rc), i = (vf - v0)/r e^(-(t - t0)/rc),
+  supply energy vf c (v - v0), stored energy c (v^2 - v0^2)/2, and heat, their
+  difference. Before `t0` nothing moves: v = v0, no current, no energy. Its
+  inverse is t = t0 + rc ln((v0 - vf)/(v - vf)), after finding the v at
+  which the quantity has the value asked for (for an energy that two voltages
+  share, the one met first on the way from v0).
+- `line`: y = `intercept` (default 0) + `slope` x; its inverse is exact.
+- `steps`: ideal levels: `at` (a rising list of x) and `level` (as many y);
+  y is the level of the last step at or before x, and the first level before
+  the first step. No inverse.
+
+`rc` is computed in floating point (within 1e-9 of the closed form); `line`
+and `steps` exactly in fractions. Numbers are read as decimal text, as in a
+schematic. A `[[mark]]` gives `x` (the curve's y there is computed) or `y` (the
+model's inverse solves for x); a y on a model with no inverse, a y the curve
+never reaches, and an x outside the x axis, given or solved, are refused. A
+curve that leaves the y axis is refused too: pick the axis to fit it. A
+`[[state]]` changes a series' own keys only, never its `name`, `label` or
+`model`; the axes, lines, bands and marks stay, so a mark at a y moves with the
+curve (ec-04's Try it: halfway at 34.7, 69.3 and 139 ps).
+
+The SVG holds one `g.kd-pl-state` per state, id `<id>-s<n>`, stacked top to
+bottom so every state shows with scripts off, each with its own axes, SI tick
+labels (`100 ps`, `200 mV`) and, when states have names, its caption. A curve
+is one `polyline.kd-pl-curve` of `samples` points, coordinates to 0.1 units,
+plus two points at each jump (a step's edge, an `rc` current at `t0`) in
+place of the sample there, so an edge is upright. A mark is a `g.kd-pl-mark`
+(id `<id>-s<n>-m<k>`, with `data-series`, `data-label`, `data-at` and
+`data-value`), its label the computed value: `τ: 632 mV` for an x, `0.9: 230 ps`
+for a y. A line's label carries its value (`halfway, 500 mV`). Labels are placed
+clear of the curves, guides, lines and other labels where they fit; the
+spacing assumes monospace text of at most 12 px, as for wheels. Under the
+picture is the caption "Drawn to explain; not a simulation run", also added
+to the `aria-label` (and to the table's caption) after `--label`. With
+`--format html` the marks are a table, one `tr[data-state][data-mark]` per
+mark and state: the state, the series, the mark, x and y.
+
+Models are a registry, `PLOT_MODELS` in `knowledge_draw.py`: name to
+`PlotModel(evaluate, params, inverse, choices, check, jumps)`. `params` maps
+each numeric key to its default (`None` when required, `list` for a list of
+numbers), `choices` each word-valued key to its allowed words. Adding a model
+adds one entry and changes nothing else (`tests/test_knowledge_draw_plot.py`
+adds one). Example: `_example/rc.toml`, ec-04's RC charge with marks at τ and
+0.9 V.
+
 ## Classes the drawings use
 
 The drawings carry no colours. The kit's stylesheets colour them with the
@@ -701,7 +805,7 @@ site's custom properties (in a player, lines and text in the text colour,
 shapes unfilled; `kd-wave` in `site/knowledge/kit/v1/wave.css`, `kd-fsm` in
 `fsm.css`).
 Classes: `kd` on every drawing, then `kd-tt`, `kd-kmap`, `kd-gate`, `kd-circuit`,
-`kd-bits`, `kd-wheel`, `kd-wave`, `kd-fsm`, `kd-wafer`, `kd-curve`, `kd-schematic` or `kd-event-queue`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
+`kd-bits`, `kd-wheel`, `kd-wave`, `kd-fsm`, `kd-wafer`, `kd-curve`, `kd-schematic`, `kd-plot` or `kd-event-queue`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
 `kd-tt-bg`, `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; K-maps `kd-km-head`,
 `kd-km-rows`, `kd-km-cols`, `kd-km-code` (a Gray code), `kd-km-cell` (with
 `data-row`, `data-in`, `data-value`), `kd-km-box`, `kd-km-m` (the row, `m3`),
@@ -739,7 +843,13 @@ moves it), and with an overlay `kd-win`, `kd-dim`, `kd-mark`, `kd-ann`, `kd-note
 `kd-dot`, `kd-ground`, `kd-sch-m` (a meter's letter), `kd-sch-name`,
 `kd-sch-read`, `kd-sch-v` (a node voltage), `kd-sch-i` (a current arrow:
 `kd-sch-arrow` and `kd-head`), `kd-sch-caption`, and with `--format html`
-`kd-sch-table`;
+`kd-sch-table`; plots `kd-pl-state`, `kd-pl-caption`, `kd-pl-title`,
+`kd-pl-tick`, `kd-tick`, `kd-pl-axis`, `kd-pl-series` (with `data-series`,
+`data-model`), `kd-pl-curve` (a polyline: give it no fill), `kd-pl-name`,
+`kd-pl-band` (with `data-axis`, `data-from`, `data-to`), `kd-pl-area`,
+`kd-pl-hline` and `kd-pl-vline` (with `data-y` or `data-x`), `kd-pl-rule`,
+`kd-pl-mark`, `kd-pl-guide`, `kd-dot`, `kd-pl-ann`, `kd-note`, and with
+`--format html` `kd-pl-table`;
 event queues `kd-eq-box` (a region, with `data-region`),
 `kd-eq-region`, `kd-eq-time`, `kd-eq-pass`, `kd-eq-rule`, `kd-eq-state`,
 `kd-eq-event`, `kd-eq-text`, `kd-eq-flow` (plus `kd-eq-return`), `kd-head`,
