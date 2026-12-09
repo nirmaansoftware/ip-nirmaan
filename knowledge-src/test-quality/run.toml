@@ -1,0 +1,28 @@
+# The pictures of /knowledge/test-quality/, drawn by scripts/knowledge_draw.py (no recorded run).
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/test-quality --check
+# Every number in them is recomputed by the script in README.md (docs/knowledge-factcheck/test-quality.md, Runs).
+
+# The central picture (a predict stepper): the teaching model DL = 1 - Y^(1-T) for three yields.
+# States are drawn in the order 0.4, 0.8, 0.9, so that no curve's key or value label lands on another's;
+# at=K puts Y = 0.9 at stepper step 0 and Y = 0.4 at step 2, the order the predict question walks.
+# The page wraps the drawing and its table in <div data-kit-answer>: the curve drawer has no --answer option.
+[[picture]]
+out = "curve.svg"
+argv = ["curve", "--model", "defect-level", "--x", "T=0.9:1", "--param", "Y=0.8", "--mark", "0.9,0.99,0.999",
+        "--state", "Y=0.4,at=2", "--state", "Y=0.8,at=1", "--state", "Y=0.9,at=0",
+        "--x-label", "fault coverage T", "--y-label", "defect level DL", "--id", "dl",
+        "--label", "The defect level DL = 1 - Y^(1-T) against fault coverage T from 0.9 to 1, one line for each of three yields Y. Every line falls to 0 at T = 1, and the lower the yield, the higher the line. At T = 0.99: 0.001053 for Y = 0.9, 0.002229 for Y = 0.8 and 0.009121 for Y = 0.4. Teaching model."]
+
+[[picture]]
+out = "curve-table.html"
+argv = ["curve", "--model", "defect-level", "--x", "T=0.9:1", "--param", "Y=0.8", "--mark", "0.9,0.99,0.999",
+        "--state", "Y=0.4,at=2", "--state", "Y=0.8,at=1", "--state", "Y=0.9,at=0",
+        "--x-label", "fault coverage T", "--y-label", "defect level DL", "--id", "dl",
+        "--label", "Defect level at the marked fault coverages, for each yield", "--format", "html"]
+
+# Fault coverage (stop 1): tcf-02's circuit F = AB + C with the test set {110, 010} marked (rows 6 and 2).
+[[picture]]
+out = "tt-marked.html"
+argv = ["truth-table", "--in", "A,B,C", "--out", "F=A & B | C", "--expect", "F=01010111", "--mark", "6,2",
+        "--id", "tq-tt", "--format", "html",
+        "--label", "Truth table of F = AB + C with the two rows of the test set, 010 and 110, marked"]
