@@ -1,5 +1,5 @@
 """The learner pages (council record 2026-12-07: C3 reserved paths, C14 glossary, A to Z and print, G9 the
-A to Z ceiling; W0-9): the glossary (an index of letters and one page per initial letter, so that no page
+A to Z ceiling; W0-9): the glossary (an index and one page per range of first letters, so that no page
 outgrows the 45,000-byte budget as lessons publish), the A to Z and its filter, the course notes, the print
 stylesheet and the JSON-LD, all written by scripts/knowledge_nav.py from the lessons and the catalog."""
 from __future__ import annotations
@@ -53,27 +53,27 @@ def _main(page: str) -> str:
     return re.sub(r"<!-- knav:(\w+) -->.*?<!-- /knav:\1 -->", "", main, flags=re.S)
 
 
-LETTER = re.compile(r'<li><a href="(/knowledge/glossary/([^/"]+)/)" data-words="([^"]*)">([^<]+)</a> '
+RANGE = re.compile(r'<li><a href="(/knowledge/glossary/([^/"]+)/)" data-words="([^"]*)">([^<]+)</a> '
                     r'<span class="kaz__kind">(\d+) words?</span></li>')
 ENTRY = re.compile(r'<div class="kgloss__item" id="([^"]+)"><dt>([^<]+)</dt><dd>[^<]*<a href="([^"]+)">')
 
 
-def _letters(page: str | None = None) -> list[tuple[str, str, list[str], str, int]]:
-    """(page url, letter, the word ids its link carries, label, count) for every letter the index lists."""
+def _ranges(page: str | None = None) -> list[tuple[str, str, list[str], str, int]]:
+    """(page url, range, the word ids its link carries, label, count) for every range the index lists."""
     return [(u, k, ids.split(), label, int(n))
-            for u, k, ids, label, n in LETTER.findall(page or _read("/knowledge/glossary/"))]
+            for u, k, ids, label, n in RANGE.findall(page or _read("/knowledge/glossary/"))]
 
 
 def _glossary() -> list[tuple[str, str, str, str]]:
-    """(letter page, entry id, word, link back) for every glossary entry, letter by letter."""
-    return [(u, *e) for u, *_ in _letters() for e in ENTRY.findall(_read(u))]
+    """(range page, entry id, word, link back) for every glossary entry, range by range."""
+    return [(u, *e) for u, *_ in _ranges() for e in ENTRY.findall(_read(u))]
 
 
 def _glossary_over_budget(knowledge: Path) -> list[str]:
-    """Every glossary page (the index and each letter page) over the budget, named, with its weight."""
+    """Every glossary page (the index and each range page) over the budget, named, with its weight."""
     folders = [knowledge / "glossary", *sorted(p.parent for p in (knowledge / "glossary").glob("*/index.html"))]
     return [f"/{f.relative_to(knowledge.parent).as_posix()}/ is {NAV.own_bytes(f)} bytes, over {PAGE_BUDGET}:"
-            " split its letter or ask the council (C9)" for f in folders if NAV.own_bytes(f) > PAGE_BUDGET]
+            " split its range (GLOSSARY_RANGES) in a pull request of its own (C9)" for f in folders if NAV.own_bytes(f) > PAGE_BUDGET]
 
 
 def test_the_learner_paths_are_reserved_and_generated() -> None:
@@ -101,31 +101,34 @@ def test_every_live_definition_is_in_the_glossary_once_and_links_back() -> None:
     assert len(words) == len(set(words))
 
 
-def test_the_glossary_is_one_page_per_initial_letter() -> None:
-    letters = _letters()
-    assert letters, "no letter pages"
-    keys = [k for _, k, *_ in letters]
-    assert keys == sorted(keys) and set(keys) <= set("abcdefghijklmnopqrstuvwxyz") | {"0-9"}
-    # A page for each letter that has words and for no other, nothing stale left behind.
-    assert sorted(p.parent.name for p in (KNOWLEDGE / "glossary").glob("*/index.html")) == keys
-    for page, key, ids, label, count in letters:
+def test_the_glossary_ranges_cover_every_first_character_once() -> None:
+    chars = [c for r in NAV.GLOSSARY_RANGES for c in map(chr, range(ord(r[0]), ord(r[-1]) + 1))]
+    assert chars == list("0123456789abcdefghijklmnopqrstuvwxyz")
+
+
+def test_the_glossary_is_one_page_per_range_of_ranges() -> None:
+    ranges = _ranges()
+    keys = [k for _, k, *_ in ranges]
+    assert keys and keys == [r for r in NAV.GLOSSARY_RANGES if r in keys]
+    # A page for each range that has words and for no other, nothing stale left behind.
+    assert sorted(p.parent.name for p in (KNOWLEDGE / "glossary").glob("*/index.html")) == sorted(keys)
+    for page, key, ids, label, count in ranges:
         entries = ENTRY.findall(_read(page))
         found = [gid for gid, _, _ in entries]
         assert found and found == ids and count == len(found), page  # the index's map is the page's words
-        assert all(gid[0] == key if key != "0-9" else gid[0].isdigit() for gid in found), page
-        assert label == ("0-9" if key == "0-9" else key.upper()), page
+        assert all(key[0] <= gid[0] <= key[-1] for gid in found) and label == key.upper(), page
         words = [word.casefold() for _, word, _ in entries]
         assert words == sorted(words), page
         assert f"{count} word{'s' * (count != 1)} from" in _read(page), page
 
 
-def test_the_glossary_index_lists_the_letters_and_sends_an_old_link_on() -> None:
+def test_the_glossary_index_lists_the_ranges_and_sends_an_old_link_on() -> None:
     index = _read("/knowledge/glossary/")
-    assert "kgloss__item" not in index, "the index holds the letters only"
-    total = sum(n for *_, n in _letters())
+    assert "kgloss__item" not in index, "the index holds the ranges only"
+    total = sum(n for *_, n in _ranges())
     assert f"{total} words from " in index and total == len(_glossary())
-    # With scripts off every letter is a plain link; with scripts on an old /knowledge/glossary/#<word>
-    # link moves to its letter page, from the map the index carries (data-words). Nothing is fetched.
+    # With scripts off every range is a plain link; with scripts on an old /knowledge/glossary/#<word>
+    # link moves to its range page, from the map the index carries (data-words). Nothing is fetched.
     assert '<script src="/knowledge/glossary/jump.js" defer></script>' in index
     script = (KNOWLEDGE / "glossary" / "jump.js").read_text(encoding="utf-8")
     assert len(script.encode()) <= OWN_SCRIPT_CEILING
@@ -139,14 +142,14 @@ def test_every_glossary_page_stays_within_the_page_budget() -> None:
     assert _glossary_over_budget(KNOWLEDGE) == []
 
 
-def test_the_budget_guard_names_a_letter_page_that_outgrows_it(site_copy: Path) -> None:
+def test_the_budget_guard_names_a_range_page_that_outgrows_it(site_copy: Path) -> None:
     _edit(site_copy / "wafer-to-chip" / "index.html", "</h1>", '</h1><p>A <dfn id="term-zz">zz top</dfn> is '
           + "very " * 9_500 + "long.</p>")
     for path, page in NAV.pages():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(page, encoding="utf-8")
     over = _glossary_over_budget(site_copy)
-    assert len(over) == 1 and over[0].startswith("/knowledge/glossary/z/ is "), over
+    assert len(over) == 1 and over[0].startswith(f"/knowledge/glossary/{NAV.GLOSSARY_RANGES[-1]}/ is "), over
 
 
 def test_a_word_that_starts_with_a_digit_is_on_the_0_9_page(site_copy: Path) -> None:
@@ -157,11 +160,11 @@ def test_a_word_that_starts_with_a_digit_is_on_the_0_9_page(site_copy: Path) -> 
     assert '<div class="kgloss__item" id="8b-10b-code"><dt>8b/10b code</dt>' in digits
     assert "<title>Glossary: 0-9 · IP Nirmaan Knowledge</title>" in digits and "starts with a digit" in digits
     index = out[site_copy / "glossary" / "index.html"]
-    assert _letters(index)[0][:4] == ("/knowledge/glossary/0-9/", "0-9", ["8b-10b-code"], "0-9")
+    assert _ranges(index)[0][:4] == ("/knowledge/glossary/0-9/", "0-9", ["8b-10b-code"], "0-9")
     assert '<a href="/knowledge/glossary/0-9/#8b-10b-code">8b/10b code</a>' in out[site_copy / "a-z" / "index.html"]
 
 
-def test_a_letter_page_no_longer_needed_is_stale(site_copy: Path) -> None:
+def test_a_range_page_no_longer_needed_is_stale(site_copy: Path) -> None:
     stale = site_copy / "glossary" / "q" / "index.html"
     stale.parent.mkdir()
     stale.write_text("old", encoding="utf-8")
@@ -178,6 +181,11 @@ def site_copy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return site / "knowledge"
 
 
+def _built_glossary(knowledge: Path) -> str:
+    """Every glossary range page as the generator would write it, run together."""
+    return "".join(page for path, page in NAV.pages() if path.parent.parent == knowledge / "glossary")
+
+
 def _edit(path: Path, old: str, new: str) -> None:
     text = path.read_text(encoding="utf-8")
     assert old in text
@@ -189,12 +197,11 @@ def test_a_glossary_entry_carries_its_defining_sentence(site_copy: Path) -> None
           ' <b><dfn id="term-die">die</dfn></b> is one of them, still part of the wafer. It is cut out later.</p>')
     _edit(site_copy / "sand-to-wafer" / "index.html", "</h1>", '</h1><p>It cools. <dfn id="term-boule">Boule</dfn>'
           " is another word for an ingot.</p>")
-    out = dict(NAV.pages())
+    glossary = _built_glossary(site_copy)
     assert ('<div class="kgloss__item" id="die"><dt>Die</dt><dd>Each die is one of them, still part of the wafer. '
-            '<a href="/knowledge/wafer-to-chip/#term-die">From From wafer to finished chip</a></dd></div>'
-            ) in out[site_copy / "glossary" / "d" / "index.html"]
+            '<a href="/knowledge/wafer-to-chip/#term-die">From From wafer to finished chip</a></dd></div>') in glossary
     # A sentence that starts with its word is cut at the sentence before it.
-    assert "<dd>Boule is another word for an ingot. <a" in out[site_copy / "glossary" / "b" / "index.html"]
+    assert "<dd>Boule is another word for an ingot. <a" in glossary
 
 
 def test_two_definitions_of_one_word_fail_the_generator(site_copy: Path) -> None:
@@ -212,7 +219,7 @@ def test_a_definition_needs_an_anchor(site_copy: Path) -> None:
 
 def test_an_id_on_the_parent_anchors_a_definition(site_copy: Path) -> None:
     _edit(site_copy / "wafer-to-chip" / "index.html", "</h1>", '</h1><p>A <b id="die"><dfn>die</dfn></b> is one chip.</p>')
-    glossary = dict(NAV.pages())[site_copy / "glossary" / "d" / "index.html"]
+    glossary = _built_glossary(site_copy)
     assert '<dt>Die</dt><dd>A die is one chip. <a href="/knowledge/wafer-to-chip/#die">' in glossary
 
 
@@ -234,7 +241,7 @@ def test_a_to_z_lists_exactly_the_live_lessons_courses_and_words() -> None:
     assert names == sorted(names)
     drafts = [x.url for x in CAT.lessons if NAV.state(x) != "live"]
     assert not any(href in drafts for href, _, _ in listed)
-    # Every word links to its letter page, never to the index (C14: the A to Z links into the glossary).
+    # Every word links to its range page, never to the index (C14: the A to Z links into the glossary).
     assert not any(href.startswith("/knowledge/glossary/#") for href, _, _ in listed)
 
 
@@ -339,9 +346,9 @@ def test_the_learner_pages_are_findable_and_linked_from_the_knowledge_home() -> 
     sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
     home = _read("/knowledge/")
     region = re.search(r"<!-- knav:lookup -->(.*?)<!-- /knav:lookup -->", home, re.S).group(1)
-    letters = [u for u, *_ in _letters()]
-    assert letters and set(letters) <= set(NAV.learner_urls(CAT))
-    assert re.findall(r'<a href="([^"]+)">', region) == [u for u in NAV.learner_urls(CAT) if u not in letters]
+    ranges = [u for u, *_ in _ranges()]
+    assert ranges and set(ranges) <= set(NAV.learner_urls(CAT))
+    assert re.findall(r'<a href="([^"]+)">', region) == [u for u in NAV.learner_urls(CAT) if u not in ranges]
     for url in NAV.learner_urls(CAT):
         page = _read(url)
         assert f"<loc>{SITE_URL}{url}</loc>" in sitemap, url
@@ -351,7 +358,7 @@ def test_the_learner_pages_are_findable_and_linked_from_the_knowledge_home() -> 
         assert re.search(rf'property="og:title" content="{re.escape(html.escape(title))}"', page), url
         assert page.count("<h1") == 1 and re.search(r'<meta name="description" content="[^"]+"', page), url
         assert re.search(r'<a class="ktabs__link" href="/knowledge/" aria-current="true">Start</a>', page), url
-    for url, key, _, label, _ in _letters():
+    for url, key, _, label, _ in _ranges():
         page = _read(url)
         crumbs = re.search(r'<nav aria-label="Breadcrumb" class="crumbs mono">(.*?)</nav>', page, re.S).group(1)
         assert re.findall(r'<a href="([^"]+)">', crumbs) == ["/", "/knowledge/", "/knowledge/glossary/"], url

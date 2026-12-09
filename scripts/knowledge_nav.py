@@ -663,7 +663,8 @@ def write_sitemap(cat: Catalog) -> tuple[Path, str]:
 
 
 # ---- Learner pages (council record 2026-12-07 C14, W0-9) --------------------------------------------------
-# The glossary (an index of letters and one page per initial letter, so no page outgrows C9's budget), the A to Z, one printable notes page per published course, the "Look it up" links on the
+# The glossary (an index and one page per range of initial letters, so no page outgrows C9's budget), the
+# A to Z, one printable notes page per published course, the "Look it up" links on the
 # Knowledge home and a course page, and JSON-LD on every knowledge page. Terms come from the live lessons'
 # <dfn id> (or a <dfn> whose parent element carries the id); "In one minute" from a lesson's
 # <section id="in-one-minute">. The lessons live today predate both: the notes page says what is missing.
@@ -672,8 +673,13 @@ LEARNER = {"a-z": ("A to Z", "Every lesson, course and defined word, in one list
            "glossary": ("Glossary", "Every word a lesson defines, with the sentence that defines it.")}
 NOTES_DIR = "notes"
 AZ_SCRIPT = "/knowledge/a-z/filter.js"
-JUMP_SCRIPT = "/knowledge/glossary/jump.js"  # moves an old /knowledge/glossary/#<word> link to its letter page
-DIGITS = "0-9"  # the one page for words that start with a digit
+JUMP_SCRIPT = "/knowledge/glossary/jump.js"  # moves an old /knowledge/glossary/#<word> link to its range page
+# The glossary's pages, each a range of the first character of a word's slug (its entry id): "a-l" holds a to l,
+# a range may be one character ("s"). Together they cover 0 to 9 and a to z once; a and m halve the 138 words
+# of 2026-12-09 (69 each), and "0-9" has none, so it writes no page yet. Two pages keep this change within the
+# review's diff size. When a range page nears the 45,000-byte budget (the glossary budget test names it), a
+# later pull request splits that range.
+GLOSSARY_RANGES = ("0-9", "a-l", "m-z")
 DFN = re.compile(r'(?:<(\w+)\b[^>]*\bid="([^"]+)"[^>]*>\s*)?<dfn\b([^>]*)>(.*?)</dfn>', re.S)
 BLOCK = re.compile(r"</?(?:p|li|dd|dt|td|th|h[1-6]|figcaption|div|section|summary|blockquote|ol|ul)\b[^>]*>")
 PROVIDER = {"@type": "Organization", "name": "IP Nirmaan", "url": SITE_URL + "/"}
@@ -699,13 +705,13 @@ class Term:
         return f"{self.lesson.url}#{self.anchor}"
 
     @property
-    def letter(self) -> str:
-        """The glossary page the word is on: the first character of its slug (its entry id), or DIGITS."""
-        return self.slug[:1] if self.slug[:1].isalpha() else DIGITS
+    def glossary_range(self) -> str:
+        """The glossary page the word is on: the range that holds the first character of its slug."""
+        return next(r for r in GLOSSARY_RANGES if r[0] <= self.slug[:1] <= r[-1])
 
     @property
     def glossary_href(self) -> str:
-        return f"{url(f'glossary/{self.letter}')}#{self.slug}"
+        return f"{url(f'glossary/{self.glossary_range}')}#{self.slug}"
 
 
 def lesson_main(lesson: Lesson) -> str:
@@ -741,6 +747,8 @@ def glossary_terms(cat: Catalog) -> list[Term]:
         found, bad = lesson_terms(lesson)
         terms += found
         problems += bad
+    problems += [f"{t.lesson.slug}#{t.anchor}: the word {t.name!r} needs a letter or digit (its glossary id)"
+                 for t in terms if not t.slug]
     by_key: dict[str, list[Term]] = {}
     for term in terms:
         by_key.setdefault(term.key, []).append(term)
@@ -751,16 +759,16 @@ def glossary_terms(cat: Catalog) -> list[Term]:
     return sorted(terms, key=lambda t: t.key)
 
 
-def by_letter(terms: list[Term]) -> dict[str, list[Term]]:
-    """The glossary's letter pages in order (DIGITS first), each with its words A to Z."""
-    pages: dict[str, list[Term]] = {}
-    for term in sorted(terms, key=lambda t: (t.letter, t.key)):
-        pages.setdefault(term.letter, []).append(term)
-    return pages
+def by_range(terms: list[Term]) -> dict[str, list[Term]]:
+    """The glossary's range pages that have words, in GLOSSARY_RANGES order, each with its words A to Z."""
+    pages: dict[str, list[Term]] = {r: [] for r in GLOSSARY_RANGES}
+    for term in sorted(terms, key=lambda t: t.key):
+        pages[term.glossary_range].append(term)
+    return {r: ts for r, ts in pages.items() if ts}
 
 
 def learner_urls(cat: Catalog) -> list[str]:
-    return ([url(s) for s in LEARNER] + [url(f"glossary/{k}") for k in by_letter(glossary_terms(cat))]
+    return ([url(s) for s in LEARNER] + [url(f"glossary/{k}") for k in by_range(glossary_terms(cat))]
             + [url(f"{NOTES_DIR}/{c.slug}") for c in published(cat)])
 
 
@@ -813,23 +821,30 @@ def n_words(n: int) -> str:
     return f"{n} word{'s' * (n != 1)}"
 
 
-def letter_label(letter: str) -> str:
-    return letter.upper()  # DIGITS stays "0-9"
+def range_label(name: str) -> str:
+    return name.upper()  # "0-9" stays as it is
+
+
+def range_start(name: str) -> str:
+    """How a range page's lede names its first characters."""
+    if name == "0-9":
+        return "a digit"
+    return f"{name.upper()}" if len(name) == 1 else f"a letter from {name[0].upper()} to {name[-1].upper()}"
 
 
 def write_glossary(cat: Catalog, home: str, terms: list[Term]) -> list[tuple[Path, str]]:
-    """The glossary: an index of the letters, and one page per letter that has words. The index carries each
-    letter's word ids (data-words) for its own small script, which moves an old /knowledge/glossary/#<word>
-    link to the word's letter page; with scripts off the index is a plain list of the letters."""
+    """The glossary: an index of the ranges, and one page per range (GLOSSARY_RANGES) that has words. The index
+    carries each range's word ids (data-words) for its own small script, which moves an old
+    /knowledge/glossary/#<word> link to the word's range page; with scripts off it is a plain list of ranges."""
     live = [x for x in cat.lessons if x.status == "live"]
     sources = len({t.lesson.slug for t in terms})
-    letters = by_letter(terms)
-    text = (f"{n_words(len(terms))} from {sources} of the {len(live)} live lessons, one page per letter, each word"
-            " with the sentence that defines it and a link to where it is used. A word joins the glossary when a"
-            " lesson marks where it defines it." if terms else "No lesson marks a defined word yet.")
+    ranges = by_range(terms)
+    text = (f"{n_words(len(terms))} from {sources} of the {len(live)} live lessons, a page for each range of"
+            " letters, each word with the sentence that defines it and a link to where it is used. A word joins"
+            " the glossary when a lesson marks where it defines it." if terms else "No lesson marks a defined word yet.")
     items = "".join(f'      <li><a href="{url(f"glossary/{k}")}" data-words="{" ".join(t.slug for t in ts)}">'
-                    f'{letter_label(k)}</a> <span class="kaz__kind">{n_words(len(ts))}</span></li>\n'
-                    for k, ts in letters.items())
+                    f'{range_label(k)}</a> <span class="kaz__kind">{n_words(len(ts))}</span></li>\n'
+                    for k, ts in ranges.items())
     body = f'    <ul class="kaz__list" role="list">\n{items}    </ul>' if terms else ""
     main = (head_block([("/", "Home"), ("/knowledge/", "Knowledge")], "Knowledge · Glossary", "Glossary",
                        LEARNER["glossary"][1]) + section("words-title", "Words, A to Z", text, body)
@@ -837,19 +852,19 @@ def write_glossary(cat: Catalog, home: str, terms: list[Term]) -> list[tuple[Pat
     head = f'  <script src="{JUMP_SCRIPT}" defer></script>\n'
     out = [(KNOWLEDGE / "glossary" / "index.html", shell_page(cat, home, url("glossary"), "Glossary",
                                                                LEARNER["glossary"][1], main, head))]
-    keys = list(letters)
-    for i, (k, ts) in enumerate(letters.items()):
-        name, lessons = f"Glossary: {letter_label(k)}", len({t.lesson.slug for t in ts})
-        start = "a digit" if k == DIGITS else letter_label(k)
+    keys = list(ranges)
+    for i, (k, ts) in enumerate(ranges.items()):
+        name, lessons = f"Glossary: {range_label(k)}", len({t.lesson.slug for t in ts})
+        start = range_start(k)
         lede = f"Every word a lesson defines that starts with {start}, with the sentence that defines it."
-        prev = ((url(f"glossary/{keys[i - 1]}"), "Previous letter", f"Glossary: {letter_label(keys[i - 1])}",
-                 n_words(len(letters[keys[i - 1]]))) if i else (url("glossary"), "Back to the glossary", "Glossary",
-                                                                "Every letter."))
-        nxt = ((url(f"glossary/{keys[i + 1]}"), "Next letter", f"Glossary: {letter_label(keys[i + 1])}",
-                n_words(len(letters[keys[i + 1]]))) if i + 1 < len(keys) else None)
+        prev = ((url(f"glossary/{keys[i - 1]}"), "Previous page", f"Glossary: {range_label(keys[i - 1])}",
+                 n_words(len(ranges[keys[i - 1]]))) if i else (url("glossary"), "Back to the glossary", "Glossary",
+                                                                "Every range of letters."))
+        nxt = ((url(f"glossary/{keys[i + 1]}"), "Next page", f"Glossary: {range_label(keys[i + 1])}",
+                n_words(len(ranges[keys[i + 1]]))) if i + 1 < len(keys) else None)
         main = (head_block([("/", "Home"), ("/knowledge/", "Knowledge"), (url("glossary"), "Glossary")],
                            "Knowledge · Glossary", name, lede)
-                + section("words-title", f"Words, {letter_label(k)}", f"{n_words(len(ts))} from {lessons} lesson"
+                + section("words-title", f"Words, {range_label(k)}", f"{n_words(len(ts))} from {lessons} lesson"
                           f"{'s' * (lessons != 1)}, each with the sentence that defines it and a link to where it"
                           " is used.", term_list(ts, "kgloss", True))
                 + block("end", shell_end(prev, nxt)))
@@ -998,7 +1013,7 @@ def pages() -> list[tuple[Path, str]]:
 
 
 def stale(written: set[Path]) -> list[Path]:
-    """Glossary letter pages this script no longer writes (the letter's last word went)."""
+    """Glossary range pages this script no longer writes (a range's last word went, or the ranges changed)."""
     return sorted(p for p in (KNOWLEDGE / "glossary").glob("*/index.html") if p not in written)
 
 
