@@ -1,0 +1,50 @@
+# The recorded runs behind /knowledge/coding-a-state-machine/ and the pictures drawn from them and from the
+# machine written as data (council record 2026-12-07, C10 and C17). Paths are relative to this folder;
+# see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/coding-a-state-machine
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/coding-a-state-machine --check
+
+inputs = ["crossing.sv", "crossing_tb.sv", "try_tb.sv"]
+outputs = ["crossing.vcd", "try.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "crossing.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "crossing_tb.sv", "crossing.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "try_tb.sv", "crossing.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "crossing.vvp", "crossing.sv", "crossing_tb.sv"],
+  ["vvp", "-n", "crossing.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "try.vvp", "crossing.sv", "try_tb.sv"],
+  ["vvp", "-n", "try.vvp"],
+]
+
+# The central picture: the state diagram, drawn from data (crossing.toml), not from the run ...
+[[picture]]
+out = "crossing-diagram.svg"
+argv = ["fsm", "--spec", "crossing.toml", "--id", "cs-fsm",
+        "--label", "State diagram of the crossing controller, GO first. GO (go 1) moves to STOPPING when req is 1; STOPPING to WALK (walk 1), WALK to ENDING and ENDING to GO when tick is 1. Otherwise each state stays."]
+
+# ... and the recorded run from 20 to 52 ns, every change (walk is not drawn). next, state and go are the predict answer,
+# marked by the drawer, so clk, req and tick stay in view while the reader predicts.
+[[picture]]
+out = "crossing-wave.svg"
+argv = ["wave", "--vcd", "crossing.vcd", "--from", "20", "--to", "52", "--radix", "dec",
+        "--signals", "crossing_tb.clk=clk,crossing_tb.req=req,crossing_tb.tick=tick,crossing_tb.dut.next=next,crossing_tb.dut.state=state,crossing_tb.go=go",
+        "--id", "cs-wave", "--answer", "next", "--answer", "state", "--answer", "go",
+        "--label", "Waveform of the recorded run, 20 to 54 ns, one column per change from 20 to 52 ns. clk rises at 20, 30, 40 and 50 ns. req is 1 from 22 to 32 ns, tick from 42 to 52 ns. next, state and go are in the table below."]
+
+[[picture]]
+out = "crossing-wave.html"
+argv = ["wave", "--vcd", "crossing.vcd", "--from", "20", "--to", "52", "--radix", "dec",
+        "--signals", "crossing_tb.clk=clk,crossing_tb.req=req,crossing_tb.tick=tick,crossing_tb.dut.next=next,crossing_tb.dut.state=state,crossing_tb.go=go",
+        "--id", "cs-wave", "--answer", "next", "--answer", "state", "--answer", "go", "--format", "html",
+        "--label", "The run, change by change"]
+
+# Try it: the same machine as a state machine player over the presses of try_tb.sv (try.toml).
+[[picture]]
+out = "try.svg"
+argv = ["fsm", "--spec", "try.toml", "--id", "cs-try",
+        "--label", "The crossing controller again, with the same states, outputs and arrows as the diagram above."]
+
+[[picture]]
+out = "try.html"
+argv = ["fsm", "--spec", "try.toml", "--id", "cs-try", "--format", "html",
+        "--label", "Try it, clock by clock"]

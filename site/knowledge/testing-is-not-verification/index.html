@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built right, or designed right? Testing is not verification · IP Nirmaan Knowledge</title>
+<meta name="description" content="Verification checks the design once; test checks every chip that is built.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/testing-is-not-verification/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/testing-is-not-verification/">
+<meta property="og:title" content="Built right, or designed right? Testing is not verification">
+<meta property="og:description" content="Verification checks the design once; test checks every chip that is built.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion: the row in use lit, the try-it gate sized. */
+@layer pages {
+  .kpic .kd-tt-bg { pointer-events: all; }
+  .kpic .is-on .kd-tt-bg { fill: var(--line-2); }
+  .kpic svg { max-width: 30rem; }
+  .gates svg { display: block; width: 100%; max-width: 17rem; height: auto; }
+  .kd-table { margin-top: 0.5rem; }
+  .kd-table :is(th, td) { text-align: center; padding: 0.2rem 0.5rem; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/gates.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/gates.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Making chips","item":"https://ip.nirmaan.online/knowledge/making-chips/"},{"@type":"ListItem","position":4,"name":"Built right, or designed right? Testing is not verification","item":"https://ip.nirmaan.online/knowledge/testing-is-not-verification/"}]},{"@type":"LearningResource","name":"Built right, or designed right? Testing is not verification","description":"Verification checks the design once; test checks every chip that is built.","url":"https://ip.nirmaan.online/knowledge/testing-is-not-verification/","educationalLevel":"For anyone","timeRequired":"PT9M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/" aria-current="true">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/making-chips/">Making chips</a></li><li>Testing chips in the factory</li><li aria-current="page">Built right, or designed right? Testing is not verification</li></ol></nav>
+<p class="eyebrow">Lesson 1 of 8 in Testing chips in the factory · About 9 minutes · For anyone</p>
+<p class="kdraft">Draft: this lesson belongs to Testing chips in the factory, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Built right, or designed right? Testing is not verification</h1>
+<p class="lead" id="in-one-line">Verification checks the one design, before any chip is made, that it does what was asked; the factory test checks every chip that is built against that design, so a mistake in the design passes the factory test.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>explain what verification compares (the design against what was asked) and what the factory test compares (each built chip against the design);</li>
+<li>predict whether a built chip passes the factory test by comparing its outputs with the design&#x27;s, row by row;</li>
+<li>compute the tester time for a batch of chips, against verification&#x27;s work, which is done once per design.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> <a href="/knowledge/inside-a-chip/">What is inside a chip?</a> and <a href="/knowledge/wafer-to-chip/">From wafer to finished chip</a>.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (11)</summary><ol><li><a href="#picture">One design, two copies, four rows</a></li><li><a href="#stop-1">Designed right, or built right?</a></li><li><a href="#stop-2">Verification: once, on the design</a></li><li><a href="#stop-3">Patterns in, responses compared</a></li><li><a href="#stop-4">Every copy, every time</a></li><li><a href="#stop-5">A test is only as right as its design</a></li><li><a href="#example">Worked example: four rows, two copies, one batch</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band" id="picture">
+<div class="wrap">
+<h2>One design, two copies, four rows</h2>
+<p>A chip was asked to give A AND B. Its design gives A OR B instead: a mistake. Two chips are built from that design. Each row of the table below is one pattern of the inputs A and B (1 on, 0 off), and the columns say what comes out:</p>
+<ul>
+<li><b>asked</b>: what the chip was asked to do, A AND B;</li>
+<li><b>design</b>: what the design does, A OR B;</li>
+<li><b>copy1</b>: a chip built right, so it does what the design does;</li>
+<li><b>copy2</b>: a chip with a broken wire that holds input A at 0, so it gives B.</li>
+</ul>
+<div class="panel kpic" id="rows" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-tt" id="tt" viewBox="0 0 344 192" role="img" aria-label="Table of outputs for inputs A and B, four columns. asked (A AND B): 0, 0, 0, 1. design (A OR B): 0, 1, 1, 1. copy1, built right: 0, 1, 1, 1. copy2, input A held at 0: 0, 1, 0, 1."><g class="kd-tt-head"><text class="kd-head kd-in" x="32" y="26" text-anchor="middle">A</text><text class="kd-head kd-in" x="88" y="26" text-anchor="middle">B</text><text class="kd-head kd-out" x="144" y="26" text-anchor="middle">asked</text><text class="kd-head kd-out" x="200" y="26" text-anchor="middle">design</text><text class="kd-head kd-out" x="256" y="26" text-anchor="middle">copy1</text><text class="kd-head kd-out" x="312" y="26" text-anchor="middle">copy2</text></g><g class="kd-tt-row" id="tt-r0" data-row="0" data-in="00" data-out="0000" data-kit-at="0"><rect class="kd-tt-bg" x="4" y="40" width="336" height="36"/><text class="kd-cell kd-in" x="32" y="64" text-anchor="middle">0</text><text class="kd-cell kd-in" x="88" y="64" text-anchor="middle">0</text><text class="kd-cell kd-out" x="144" y="64" text-anchor="middle">0</text><text class="kd-cell kd-out" x="200" y="64" text-anchor="middle">0</text><text class="kd-cell kd-out" x="256" y="64" text-anchor="middle">0</text><text class="kd-cell kd-out" x="312" y="64" text-anchor="middle">0</text></g><g class="kd-tt-row" id="tt-r1" data-row="1" data-in="01" data-out="0111" data-kit-at="1"><rect class="kd-tt-bg" x="4" y="76" width="336" height="36"/><text class="kd-cell kd-in" x="32" y="100" text-anchor="middle">0</text><text class="kd-cell kd-in" x="88" y="100" text-anchor="middle">1</text><text class="kd-cell kd-out" x="144" y="100" text-anchor="middle">0</text><text class="kd-cell kd-out" x="200" y="100" text-anchor="middle">1</text><text class="kd-cell kd-out" x="256" y="100" text-anchor="middle">1</text><text class="kd-cell kd-out" x="312" y="100" text-anchor="middle">1</text></g><g class="kd-tt-row" id="tt-r2" data-row="2" data-in="10" data-out="0110" data-kit-at="2"><rect class="kd-tt-bg" x="4" y="112" width="336" height="36"/><text class="kd-cell kd-in" x="32" y="136" text-anchor="middle">1</text><text class="kd-cell kd-in" x="88" y="136" text-anchor="middle">0</text><text class="kd-cell kd-out" x="144" y="136" text-anchor="middle">0</text><text class="kd-cell kd-out" x="200" y="136" text-anchor="middle">1</text><text class="kd-cell kd-out" x="256" y="136" text-anchor="middle">1</text><text class="kd-cell kd-out" x="312" y="136" text-anchor="middle">0</text></g><g class="kd-tt-row" id="tt-r3" data-row="3" data-in="11" data-out="1111" data-kit-at="3"><rect class="kd-tt-bg" x="4" y="148" width="336" height="36"/><text class="kd-cell kd-in" x="32" y="172" text-anchor="middle">1</text><text class="kd-cell kd-in" x="88" y="172" text-anchor="middle">1</text><text class="kd-cell kd-out" x="144" y="172" text-anchor="middle">1</text><text class="kd-cell kd-out" x="200" y="172" text-anchor="middle">1</text><text class="kd-cell kd-out" x="256" y="172" text-anchor="middle">1</text><text class="kd-cell kd-out" x="312" y="172" text-anchor="middle">1</text></g><path class="kd-rule" d="M4 40H340M116 8V188"/></svg>
+<ol data-kit-steps data-kit-answer>
+<li>Row 00: asked 0, design 0, copy1 0, copy2 0. All four agree.</li>
+<li>Row 01: asked 0, but the design gives 1. That is the mistake. copy1 and copy2 both give 1, the same as the design.</li>
+<li>Row 10: asked 0, design 1: the mistake again. copy1 gives 1, the same as the design. copy2 gives 0, not the design's 1.</li>
+<li>Row 11: all four give 1.</li>
+<li>Checking the design, called verification: asked against design. They differ in rows 01 and 10, so the design does not do what was asked. copy1 matches the design in every row, so it does not do what was asked either.</li>
+<li>Testing each chip, the factory test: each copy against design. copy1 passes all four rows. copy2 fails row 10 and is rejected.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the rows">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">Row 00</button>
+<button type="button" data-kit-at="1">Row 01</button>
+<button type="button" data-kit-at="2">Row 10</button>
+<button type="button" data-kit-at="3">Row 11</button>
+<button type="button" data-kit-at="4">Verification</button>
+<button type="button" data-kit-at="5">Factory test</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">copy1 gives the design's output in every row. Predict: does copy1 do what was asked? Then press Next.</p>
+</div>
+</div>
+<p class="cap">Simplified model: one output, four rows. Real tests apply far more patterns to far more pins, and a real broken wire need not read as a steady 0.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Designed right, or built right?</h2>
+<p>A chip starts as a specification: a written description of what it must do. Engineers turn it into a design, which fixes every gate and wire, and a factory then builds many chips from that one design. Each chip is a copy of the design.</p>
+<p>Two different things can go wrong. The design can have a bug: a mistake, so it does not do what the specification asks. Or one chip can have a <dfn id="term-defect">defect</dfn>: a flaw made while that chip was built, such as extra or missing material left by a speck of dust, a short between two wires, or a break in one. A bug sits in the design, so every copy has it. A defect sits in one chip, and the next chip may have none.</p>
+<p>So there are two questions, and two checks. Was the design made right? That is verification. Was this chip built right? That is the factory test.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Verification: once, on the design</h2>
+<p>Verification compares the design with the specification. It runs before any chip is made, on the design itself, by simulation (a program works out what the design would do) or other methods (<a href="/knowledge/checking-a-chip/">Checking a chip</a> shows how). It can take many runs, but they all happen on the one design, so its work does not grow with the number of chips built.</p>
+<p>In the picture, verification compares <b>asked</b> with <b>design</b>. They differ in rows 01 and 10, so verification finds the bug, if it tries those rows.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Patterns in, responses compared</h2>
+<p><dfn id="term-manufacturing-test">Manufacturing test</dfn>, the factory test, checks each built chip against the design. The tester is <dfn id="term-automatic-test-equipment-ate">automatic test equipment (ATE)</dfn>, also called automated test equipment: a machine run by a computer program. It sets the chip's inputs to one <dfn id="term-test-pattern">test pattern</dfn> after another: a set of 0s and 1s for its input pins. It reads what the chip puts out, and compares it with the <dfn id="term-expected-response">expected response</dfn>: what the design gives for that pattern, worked out in advance by simulating the design. Any difference, and the chip fails.</p>
+<p>In the picture, each row is one test pattern, and the <b>design</b> column holds the expected responses. copy2 gives 0 in row 10 where 1 is expected, so it fails.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: what the tester touches</summary>
+<p>On the wafer, a probe card's needles touch the chip's pads; after packing, the chip sits in a socket. A handling machine feeds chips to the tester one after another. The test program, its patterns and the expected responses are made once, from the design's specification and simulation, before the first chip is tested.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Every copy, every time</h2>
+<p>The patterns are written once, but they are applied to every chip made. Each chip is checked while it is still on the wafer (the probe step in <a href="/knowledge/wafer-to-chip/">From wafer to finished chip</a>) and, if it passes and is packed, checked again. Tester time is spent on every chip, so the factory test is kept as short as it can be while still giving the quality wanted.</p>
+<p>That is the difference in cost. Verification's work is paid once per design. The factory test's time is paid again for every chip.</p>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>A test is only as right as its design</h2>
+<p>The expected responses come from the design. If the design has a bug, the bug is in every copy and in the answers too. A copy built right gives the same wrong output as the design, matches its expected response, and passes. That is copy1: it passes all four rows, yet in rows 01 and 10 it does not do what was asked.</p>
+<p>So the factory test finds defects, not design bugs. A design bug has to be caught by verification before the chip is made; checks on the first chips made can also show one. The test run on every chip cannot.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: other jobs for a tester</summary>
+<p>Pass or fail on every chip is detection, and it must be fast. Diagnosis, done on some failing chips only, works out where the chip went wrong and why. Characterisation tests a sample of the first chips across many settings, for example sweeping supply voltage against speed and plotting pass and fail as a shmoo plot; it can show design errors and helps set the limits the factory test uses. Failure analysis looks for the process steps that caused defects.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: four rows, two copies, one batch</h2>
+<ul>
+<li>Verification compares <b>asked</b> with <b>design</b> and flags rows 01 and 10: 0 asked, 1 given.</li>
+<li>copy1 against <b>design</b>: 0, 1, 1, 1 against 0, 1, 1, 1. It passes all 4 rows.</li>
+<li>copy2 against <b>design</b>: 0, 1, 0, 1 against 0, 1, 1, 1. It fails row 10.</li>
+</ul>
+<p>Now the cost. Teaching model, not a real process: a batch of 10,000 chips, each on the tester for 0.5 seconds.</p>
+<p>10,000 &times; 0.5 s = 5,000 s, and 5,000 &divide; 60 = about 83 minutes of tester time. Double the batch and the time doubles. Verification of the design is not repeated for the extra chips.</p>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Move copy2's broken wire from A to B, so B is held at 0 and the chip gives A. That chip is the <b>moved</b> column. Press A and B to step through the four patterns and find the row where <b>moved</b> differs from <b>design</b>.</p>
+<div class="gates" data-kit="gates">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-gate" id="try-or" viewBox="0 0 274 120" role="img" aria-label="The design: an OR gate with inputs A and B"><path class="kd-gate-body" d="M76 20Q96 60 76 100Q124 100 156 60Q124 20 76 20Z"/><text class="kd-name" x="18" y="51.7" text-anchor="end">A</text><text class="kd-v" x="50" y="38.7" text-anchor="middle" data-kit-in="0">0</text><text class="kd-name" x="18" y="78.3" text-anchor="end">B</text><text class="kd-v" x="50" y="65.3" text-anchor="middle" data-kit-in="1">0</text><path class="kd-wire" d="M24 46.7H84.9M24 73.3H84.9M156 60H204"/><text class="kd-name" x="210" y="65" text-anchor="start">design</text><text class="kd-v" x="180" y="52" text-anchor="middle" data-kit-out="0">0</text></svg>
+<table class="kd-table kd-tt-table" id="try-table"><caption>design (A OR B), copy2 (A held at 0) and moved (B held at 0)</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-out">design</th><th scope="col" class="kd-out">copy2</th><th scope="col" class="kd-out">moved</th></tr></thead><tbody><tr data-row="0" data-in="00" data-out="000" data-say="A = 0, B = 0, so design = 0, copy2 = 0, moved = 0"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="1" data-in="01" data-out="110" data-say="A = 0, B = 1, so design = 1, copy2 = 1, moved = 0"><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr data-row="2" data-in="10" data-out="101" data-say="A = 1, B = 0, so design = 1, copy2 = 0, moved = 1"><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr data-row="3" data-in="11" data-out="111" data-say="A = 1, B = 1, so design = 1, copy2 = 1, moved = 1"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="Inputs"><button type="button" data-kit-input aria-pressed="false">A</button><button type="button" data-kit-input aria-pressed="false">B</button></div>
+<p data-kit-readout aria-live="polite">Press A or B to flip it.</p></div>
+</div>
+<div class="quiz kone">
+<details><summary>Show what happens</summary><p>Row 01 now catches it: the design gives 1, the moved chip gives 0. Row 10, which caught copy2, now passes (1 and 1). Where a defect sits decides which pattern finds it.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A design has a bug, so every chip built from it has the bug too. Does the factory test catch it?</legend>
+<label><input type="radio" name="q1" value="a"> Yes: every chip fails</label>
+<label><input type="radio" name="q1" value="b"> No: the expected responses come from the design, so chips built right pass</label>
+<label><input type="radio" name="q1" value="c"> Only on chips that also have a defect</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: a chip fails only when it differs from the expected responses, and those carry the bug.</li>
+<li data-kit-for="b" data-kit-right>Yes. A chip built right matches the design, bug and all, so it passes. Verification has to catch the bug.</li>
+<li data-kit-for="c">Not quite: such a chip may fail, but because of its defect. The bug itself is still not caught.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>The design gives A AND B. A chip gives A in every row. Which test pattern AB makes it fail?</legend>
+<label><input type="radio" name="q2" value="a"> 01</label>
+<label><input type="radio" name="q2" value="b"> 10</label>
+<label><input type="radio" name="q2" value="c"> 11</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: with A = 0 both give 0.</li>
+<li data-kit-for="b" data-kit-right>Yes. A AND B gives 0, the chip gives A = 1. The other three rows match.</li>
+<li data-kit-for="c">Not quite: both give 1.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>2,000 chips, each on the tester for 3 seconds. How much tester time?</legend>
+<label><input type="radio" name="q3" value="a"> 3 seconds, as the patterns are written once</label>
+<label><input type="radio" name="q3" value="b"> 600 seconds, 10 minutes</label>
+<label><input type="radio" name="q3" value="c"> 6,000 seconds, 100 minutes</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: written once, but applied to every chip.</li>
+<li data-kit-for="b">Not quite: 2,000 &times; 3 is 6,000, not 600.</li>
+<li data-kit-for="c" data-kit-right>Yes. 2,000 &times; 3 s = 6,000 s, and 6,000 &divide; 60 = 100 minutes.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Which check is run on every chip made?</legend>
+<label><input type="radio" name="q4" value="a"> The factory test</label>
+<label><input type="radio" name="q4" value="b"> Verification</label>
+<label><input type="radio" name="q4" value="c"> Both</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. Each chip is built separately, so each can have its own defect.</li>
+<li data-kit-for="b">Not quite: verification works on the one design, before any chip is made.</li>
+<li data-kit-for="c">Not quite: only the factory test runs per chip.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From "From wafer to finished chip": which step checks chips while they are still on the wafer?</legend>
+<label><input type="radio" name="q5" value="a"> Final test</label>
+<label><input type="radio" name="q5" value="b"> Saw</label>
+<label><input type="radio" name="q5" value="c"> Probe</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: final test checks chips after they are packed.</li>
+<li data-kit-for="b">Not quite: the saw cuts the wafer into chips; it checks nothing.</li>
+<li data-kit-for="c" data-kit-right>Yes. Needles touch each chip on the wafer, and failing chips are marked on a map.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>Verification asks if the design does what was asked. It works on the one design, before any chip is made.</li>
+<li>The factory test asks if each chip matches the design. It runs on every chip, so it is kept short.</li>
+<li>Expected responses come from the design, so a design bug passes the factory test. It finds defects, not bugs.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-defect">defect</a></li>
+<li><a href="#term-manufacturing-test">Manufacturing test</a></li>
+<li><a href="#term-automatic-test-equipment-ate">automatic test equipment (ATE)</a></li>
+<li><a href="#term-test-pattern">test pattern</a></li>
+<li><a href="#term-expected-response">expected response</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(4)</span></summary>
+<ol>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap1_lect00_testintro.pdf">Introduction (CMPE 418, VLSI Design Verification and Testing)</a>, Chintan Patel, University of Maryland, Baltimore County, Fall 2004. Read on 9 December 2026.</li>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap1_lect01_overview.pdf">Test Process Overview (CMPE 418)</a>, Chintan Patel, University of Maryland, Baltimore County, Fall 2004. Read on 9 December 2026.</li>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap4_lect04_defects_faults.pdf">Defect and Faults (CMPE 418)</a>, Chintan Patel, University of Maryland, Baltimore County, Fall 2004. Read on 9 December 2026.</li>
+<li><a href="https://mooney.gatech.edu/Courses/ECE3170/lectures/18test.pdf">Testing (ECE 3060, VLSI and Advanced Digital Design)</a>, Vincent J. Mooney, Georgia Institute of Technology, 2000 to 2012. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 1 of 8 in Testing chips in the factory</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

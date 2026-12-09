@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State encoding: binary, one-hot, Gray · IP Nirmaan Knowledge</title>
+<meta name="description" content="Same machine, different bits: what each encoding costs.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/state-encoding/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/state-encoding/">
+<meta property="og:title" content="State encoding: binary, one-hot, Gray">
+<meta property="og:description" content="Same machine, different bits: what each encoding costs.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kscroll{overflow-x:auto}.kscroll svg{display:block;width:100%;height:auto}.kwave svg{min-width:40rem;max-width:52rem}.kcode{margin:var(--s2) 0 0;padding:.75rem;overflow-x:auto;border:1px solid var(--line-2);font-size:var(--fs-small);line-height:1.45}.kfig{margin:var(--s2) 0 0}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center;white-space:nowrap;padding-inline:.3rem}main code{font-variant-ligatures:none}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"State encoding: binary, one-hot, Gray","item":"https://ip.nirmaan.online/knowledge/state-encoding/"}]},{"@type":"LearningResource","name":"State encoding: binary, one-hot, Gray","description":"Same machine, different bits: what each encoding costs.","url":"https://ip.nirmaan.online/knowledge/state-encoding/","educationalLevel":"For students","timeRequired":"PT13M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>State machines in RTL</li><li aria-current="page">State encoding: binary, one-hot, Gray</li></ol></nav>
+<p class="eyebrow">Lesson 2 of 4 in State machines in RTL · About 13 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to State machines in RTL, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>State encoding: binary, one-hot, Gray</h1>
+<p class="lead" id="in-one-line">A state machine can store its states as different patterns of bits; the choice changes how many flip-flops it needs and which bits flip, but not what the machine does.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute the flip-flops and illegal codes of a machine with N states in binary, Gray and one-hot encoding;</li>
+<li>trace which state bits change on each move of a machine under each encoding;</li>
+<li>explain why a new encoding leaves the outputs the same cycle by cycle, and why a synthesis tool may choose its own.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> <a href="/knowledge/k-maps/">Simplifying with K-maps</a>, <a href="/knowledge/multiplexers-and-decoders/">Multiplexers, decoders and encoders</a> and Coding a state machine.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (12)</summary><ol><li><a href="#picture">One machine, three encodings, one run</a></li><li><a href="#stop-1">Binary: number the states</a></li><li><a href="#stop-2">Gray: neighbours one bit apart</a></li><li><a href="#stop-3">One-hot: one flip-flop per state</a></li><li><a href="#stop-4">Illegal states and the default branch</a></li><li><a href="#stop-5">Same outputs, different bits</a></li><li><a href="#stop-6">The tool may choose its own encoding</a></li><li><a href="#example">Worked example: what each encoding costs the crossing</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band" id="picture">
+<div class="wrap">
+<h2>One machine, three encodings, one run</h2>
+<p>The crossing controller from Coding a state machine has four states, GO, STOPPING, WALK and ENDING, inputs req and tick, and outputs go (1 in GO) and walk (1 in WALK). Here it is written three times. Apart from the module name, the copies differ in one line, the enum line that gives each state its pattern of bits: its <a href="/knowledge/moore-and-mealy/#term-state-encoding">state encoding</a>, binary, Gray or one-hot (codes in the table further down). One testbench drives all three with the same inputs: the clock rises every 10 ns from 10 ns, req is 1 from 22 to 32 ns, and tick from 42 to 52, 62 to 72 and 82 to 92 ns.</p>
+<figure class="kfig" id="se-player" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
+<div class="kscroll kwave" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="se-wave" viewBox="0 0 764 528" role="img" aria-label="Waveform of the recorded run, one column per rising edge from 10 to 100 ns. req is 1 at the 30 ns edge, tick at 50, 70 and 90 ns. bin.state is 00, then 01 from 30 ns, 10 from 50, 11 from 70, 00 from 90; gray.state 00, 01, 11, 10, 00 at the same edges; in both, go is 1 until 30 ns and from 90 ns, walk from 50 to 70 ns. The one-hot run is in the table."><g class="kd-cycle" id="se-wave-c0" data-cycle="0" data-t0="10" data-t1="20" data-x0="96" data-x1="160" data-time="10 ns" data-values="req=0;tick=0;bin.state=00;bin.go=1;bin.walk=0;gray.state=00;gray.go=1;gray.walk=0;hot.state=0001;hot.go=1;hot.walk=0"><rect class="kd-slot" x="96" y="8" width="64" height="484"/></g><g class="kd-cycle" id="se-wave-c1" data-cycle="1" data-t0="20" data-t1="30" data-x0="160" data-x1="224" data-time="20 ns" data-values="req=0;tick=0;bin.state=00;bin.go=1;bin.walk=0;gray.state=00;gray.go=1;gray.walk=0;hot.state=0001;hot.go=1;hot.walk=0"><rect class="kd-slot" x="160" y="8" width="64" height="484"/></g><g class="kd-cycle" id="se-wave-c2" data-cycle="2" data-t0="30" data-t1="40" data-x0="224" data-x1="288" data-time="30 ns" data-values="req=1;tick=0;bin.state=01;bin.go=0;bin.walk=0;gray.state=01;gray.go=0;gray.walk=0;hot.state=0010;hot.go=0;hot.walk=0"><rect class="kd-slot" x="224" y="8" width="64" height="484"/></g><g class="kd-cycle" id="se-wave-c3" data-cycle="3" data-t0="40" data-t1="50" data-x0="288" data-x1="352" data-time="40 ns" data-values="req=0;tick=0;bin.state=01;bin.go=0;bin.walk=0;gray.state=01;gray.go=0;gray.walk=0;hot.state=0010;hot.go=0;hot.walk=0"><rect class="kd-slot" x="288" y="8" width="64" height="484"/></g><g class="kd-cycle" id="se-wave-c4" data-cycle="4" data-t0="50" data-t1="60" data-x0="352" data-x1="416" data-time="50 ns" data-values="req=0;tick=1;bin.state=10;bin.go=0;bin.walk=1;gray.state=11;gray.go=0;gray.walk=1;hot.state=0100;hot.go=0;hot.walk=1"><rect class="kd-slot" x="352" y="8" width="64" height="484"/></g><g class="kd-cycle" id="se-wave-c5" data-cycle="5" data-t0="60" data-t1="70" data-x0="416" data-x1="480" data-time="60 ns" data-values="req=0;tick=0;bin.state=10;bin.go=0;bin.walk=1;gray.state=11;gray.go=0;gray.walk=1;hot.state=0100;hot.go=0;hot.walk=1"><rect class="kd-slot" x="416" y="8" width="64" height="484"/></g><g class="kd-cycle" id="se-wave-c6" data-cycle="6" data-t0="70" data-t1="80" data-x0="480" data-x1="544" data-time="70 ns" data-values="req=0;tick=1;bin.state=11;bin.go=0;bin.walk=0;gray.state=10;gray.go=0;gray.walk=0;hot.state=1000;hot.go=0;hot.walk=0"><rect class="kd-slot" x="480" y="8" width="64" height="484"/></g><g class="kd-cycle" id="se-wave-c7" data-cycle="7" data-t0="80" data-t1="90" data-x0="544" data-x1="608" data-time="80 ns" data-values="req=0;tick=0;bin.state=11;bin.go=0;bin.walk=0;gray.state=10;gray.go=0;gray.walk=0;hot.state=1000;hot.go=0;hot.walk=0"><rect class="kd-slot" x="544" y="8" width="64" height="484"/></g><g class="kd-cycle" id="se-wave-c8" data-cycle="8" data-t0="90" data-t1="100" data-x0="608" data-x1="672" data-time="90 ns" data-values="req=0;tick=1;bin.state=00;bin.go=1;bin.walk=0;gray.state=00;gray.go=1;gray.walk=0;hot.state=0001;hot.go=1;hot.walk=0"><rect class="kd-slot" x="608" y="8" width="64" height="484"/></g><g class="kd-cycle" id="se-wave-c9" data-cycle="9" data-t0="100" data-t1="110" data-x0="672" data-x1="736" data-time="100 ns" data-values="req=0;tick=0;bin.state=00;bin.go=1;bin.walk=0;gray.state=00;gray.go=1;gray.walk=0;hot.state=0001;hot.go=1;hot.walk=0"><rect class="kd-slot" x="672" y="8" width="64" height="484"/></g><g class="kd-sig kd-sig-bit" data-signal="req"><text class="kd-name" x="84" y="35" text-anchor="end">req</text><path class="kd-line" d="M96 44H172.8"/><path class="kd-line" d="M172.8 16H236.8"/><path class="kd-line kd-edge" d="M172.8 16V44"/><path class="kd-line" d="M236.8 44H736"/><path class="kd-line kd-edge" d="M236.8 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="tick"><text class="kd-name" x="84" y="79" text-anchor="end">tick</text><path class="kd-line" d="M96 88H300.8"/><path class="kd-line" d="M300.8 60H364.8"/><path class="kd-line kd-edge" d="M300.8 60V88"/><path class="kd-line" d="M364.8 88H428.8"/><path class="kd-line kd-edge" d="M364.8 60V88"/><path class="kd-line" d="M428.8 60H492.8"/><path class="kd-line kd-edge" d="M428.8 60V88"/><path class="kd-line" d="M492.8 88H556.8"/><path class="kd-line kd-edge" d="M492.8 60V88"/><path class="kd-line" d="M556.8 60H620.8"/><path class="kd-line kd-edge" d="M556.8 60V88"/><path class="kd-line" d="M620.8 88H736"/><path class="kd-line kd-edge" d="M620.8 60V88"/></g><g class="kd-sig kd-sig-bus" data-signal="bin.state"><text class="kd-name" x="84" y="123" text-anchor="end">bin.state</text><polygon class="kd-bus" points="96,118 100,104 220,104 224,118 220,132 100,132"/><text class="kd-val" x="160" y="123" text-anchor="middle">00</text><polygon class="kd-bus" points="224,118 228,104 348,104 352,118 348,132 228,132"/><text class="kd-val" x="288" y="123" text-anchor="middle">01</text><polygon class="kd-bus" points="352,118 356,104 476,104 480,118 476,132 356,132"/><text class="kd-val" x="416" y="123" text-anchor="middle">10</text><polygon class="kd-bus" points="480,118 484,104 604,104 608,118 604,132 484,132"/><text class="kd-val" x="544" y="123" text-anchor="middle">11</text><polygon class="kd-bus" points="608,118 612,104 732,104 736,118 732,132 612,132"/><text class="kd-val" x="672" y="123" text-anchor="middle">00</text></g><g class="kd-sig kd-sig-bit" data-signal="bin.go"><text class="kd-name" x="84" y="167" text-anchor="end">bin.go</text><path class="kd-line" d="M96 148H224"/><path class="kd-line" d="M224 176H608"/><path class="kd-line kd-edge" d="M224 148V176"/><path class="kd-line" d="M608 148H736"/><path class="kd-line kd-edge" d="M608 148V176"/></g><g class="kd-sig kd-sig-bit" data-signal="bin.walk"><text class="kd-name" x="84" y="211" text-anchor="end">bin.walk</text><path class="kd-line" d="M96 220H352"/><path class="kd-line" d="M352 192H480"/><path class="kd-line kd-edge" d="M352 192V220"/><path class="kd-line" d="M480 220H736"/><path class="kd-line kd-edge" d="M480 192V220"/></g><g class="kd-sig kd-sig-bus" data-signal="gray.state"><text class="kd-name" x="84" y="255" text-anchor="end">gray.state</text><polygon class="kd-bus" points="96,250 100,236 220,236 224,250 220,264 100,264"/><text class="kd-val" x="160" y="255" text-anchor="middle">00</text><polygon class="kd-bus" points="224,250 228,236 348,236 352,250 348,264 228,264"/><text class="kd-val" x="288" y="255" text-anchor="middle">01</text><polygon class="kd-bus" points="352,250 356,236 476,236 480,250 476,264 356,264"/><text class="kd-val" x="416" y="255" text-anchor="middle">11</text><polygon class="kd-bus" points="480,250 484,236 604,236 608,250 604,264 484,264"/><text class="kd-val" x="544" y="255" text-anchor="middle">10</text><polygon class="kd-bus" points="608,250 612,236 732,236 736,250 732,264 612,264"/><text class="kd-val" x="672" y="255" text-anchor="middle">00</text></g><g class="kd-sig kd-sig-bit" data-signal="gray.go"><text class="kd-name" x="84" y="299" text-anchor="end">gray.go</text><path class="kd-line" d="M96 280H224"/><path class="kd-line" d="M224 308H608"/><path class="kd-line kd-edge" d="M224 280V308"/><path class="kd-line" d="M608 280H736"/><path class="kd-line kd-edge" d="M608 280V308"/></g><g class="kd-sig kd-sig-bit" data-signal="gray.walk"><text class="kd-name" x="84" y="343" text-anchor="end">gray.walk</text><path class="kd-line" d="M96 352H352"/><path class="kd-line" d="M352 324H480"/><path class="kd-line kd-edge" d="M352 324V352"/><path class="kd-line" d="M480 352H736"/><path class="kd-line kd-edge" d="M480 324V352"/></g><g class="kd-sig kd-sig-bus" data-signal="hot.state" data-kit-answer=""><text class="kd-name" x="84" y="387" text-anchor="end">hot.state</text><polygon class="kd-bus" points="96,382 100,368 220,368 224,382 220,396 100,396"/><text class="kd-val" x="160" y="387" text-anchor="middle">0001</text><polygon class="kd-bus" points="224,382 228,368 348,368 352,382 348,396 228,396"/><text class="kd-val" x="288" y="387" text-anchor="middle">0010</text><polygon class="kd-bus" points="352,382 356,368 476,368 480,382 476,396 356,396"/><text class="kd-val" x="416" y="387" text-anchor="middle">0100</text><polygon class="kd-bus" points="480,382 484,368 604,368 608,382 604,396 484,396"/><text class="kd-val" x="544" y="387" text-anchor="middle">1000</text><polygon class="kd-bus" points="608,382 612,368 732,368 736,382 732,396 612,396"/><text class="kd-val" x="672" y="387" text-anchor="middle">0001</text></g><g class="kd-sig kd-sig-bit" data-signal="hot.go" data-kit-answer=""><text class="kd-name" x="84" y="431" text-anchor="end">hot.go</text><path class="kd-line" d="M96 412H224"/><path class="kd-line" d="M224 440H608"/><path class="kd-line kd-edge" d="M224 412V440"/><path class="kd-line" d="M608 412H736"/><path class="kd-line kd-edge" d="M608 412V440"/></g><g class="kd-sig kd-sig-bit" data-signal="hot.walk" data-kit-answer=""><text class="kd-name" x="84" y="475" text-anchor="end">hot.walk</text><path class="kd-line" d="M96 484H352"/><path class="kd-line" d="M352 456H480"/><path class="kd-line kd-edge" d="M352 456V484"/><path class="kd-line" d="M480 484H736"/><path class="kd-line kd-edge" d="M480 456V484"/></g><path class="kd-tick" d="M96 492v6M160 492v6M224 492v6M288 492v6M352 492v6M416 492v6M480 492v6M544 492v6M608 492v6M672 492v6M736 492v6"/><text class="kd-time" x="96" y="516" text-anchor="middle">10 ns</text><text class="kd-time" x="160" y="516" text-anchor="middle">20 ns</text><text class="kd-time" x="224" y="516" text-anchor="middle">30 ns</text><text class="kd-time" x="288" y="516" text-anchor="middle">40 ns</text><text class="kd-time" x="352" y="516" text-anchor="middle">50 ns</text><text class="kd-time" x="416" y="516" text-anchor="middle">60 ns</text><text class="kd-time" x="480" y="516" text-anchor="middle">70 ns</text><text class="kd-time" x="544" y="516" text-anchor="middle">80 ns</text><text class="kd-time" x="608" y="516" text-anchor="middle">90 ns</text><text class="kd-time" x="672" y="516" text-anchor="middle">100 ns</text><text class="kd-time" x="736" y="516" text-anchor="middle">110 ns</text><path class="kd-cursor" id="se-wave-cursor" d="M0 8V492"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the run">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">The binary (bin) and Gray (gray) runs are drawn: walk rises at the 50 ns edge in both. Predict: in the one-hot run (hot), does walk rise at the same edge? Then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="se-wave-table"><caption>The three runs, edge by edge</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">req</th><th scope="col">tick</th><th scope="col">bin.state</th><th scope="col">bin.go</th><th scope="col">bin.walk</th><th scope="col">gray.state</th><th scope="col">gray.go</th><th scope="col">gray.walk</th><th scope="col" data-kit-answer="">hot.state</th><th scope="col" data-kit-answer="">hot.go</th><th scope="col" data-kit-answer="">hot.walk</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>10 ns</td><td>0</td><td>0</td><td>00</td><td>1</td><td>0</td><td>00</td><td>1</td><td>0</td><td data-kit-answer="">0001</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>20 ns</td><td>0</td><td>0</td><td>00</td><td>1</td><td>0</td><td>00</td><td>1</td><td>0</td><td data-kit-answer="">0001</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>30 ns</td><td>1</td><td>0</td><td>01</td><td>0</td><td>0</td><td>01</td><td>0</td><td>0</td><td data-kit-answer="">0010</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>40 ns</td><td>0</td><td>0</td><td>01</td><td>0</td><td>0</td><td>01</td><td>0</td><td>0</td><td data-kit-answer="">0010</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>50 ns</td><td>0</td><td>1</td><td>10</td><td>0</td><td>1</td><td>11</td><td>0</td><td>1</td><td data-kit-answer="">0100</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td></tr><tr data-cycle="5"><th scope="row">5</th><td>60 ns</td><td>0</td><td>0</td><td>10</td><td>0</td><td>1</td><td>11</td><td>0</td><td>1</td><td data-kit-answer="">0100</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td></tr><tr data-cycle="6"><th scope="row">6</th><td>70 ns</td><td>0</td><td>1</td><td>11</td><td>0</td><td>0</td><td>10</td><td>0</td><td>0</td><td data-kit-answer="">1000</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td></tr><tr data-cycle="7"><th scope="row">7</th><td>80 ns</td><td>0</td><td>0</td><td>11</td><td>0</td><td>0</td><td>10</td><td>0</td><td>0</td><td data-kit-answer="">1000</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td></tr><tr data-cycle="8"><th scope="row">8</th><td>90 ns</td><td>0</td><td>1</td><td>00</td><td>1</td><td>0</td><td>00</td><td>1</td><td>0</td><td data-kit-answer="">0001</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td></tr><tr data-cycle="9"><th scope="row">9</th><td>100 ns</td><td>0</td><td>0</td><td>00</td><td>1</td><td>0</td><td>00</td><td>1</td><td>0</td><td data-kit-answer="">0001</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td></tr></tbody></table>
+</div>
+</figure>
+<p class="kfig" data-kit-answer="se-player">Yes. In all three runs go is 1 until the 30 ns edge and from 90 ns, and walk from 50 to 70 ns. Only the state bits differ.</p>
+<p class="cap">Drawn from a recorded run of encodings_tb.sv in a Verilog simulator (Icarus Verilog). Each column is one rising edge, 10 to 100 ns: the inputs that edge saw and the state it loaded. At every falling edge the testbench checks that go and walk match in all three copies; it prints PASS. Simplified model: the waveforms show behaviour; the logic each encoding needs is not drawn.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Binary: number the states</h2>
+<p>In <a href="/knowledge/moore-and-mealy/#term-binary-encoding">binary encoding</a> the states are numbered 0, 1, 2 and so on, and the state register holds the number. k <a href="/knowledge/flip-flops/#term-flip-flop">flip-flops</a> hold 2<sup>k</sup> patterns, so N states need the smallest k for which 2<sup>k</sup> is at least N: log<sub>2</sub> N, rounded up. The crossing's 4 states need 2; 5 states would need 3.</p>
+<p>Counting order is not kind to the bits. The move from STOPPING (01) to WALK (10) flips both bits, and so does the move from ENDING (11) back to GO (00).</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Gray: neighbours one bit apart</h2>
+<p>A <a href="/knowledge/k-maps/#term-gray-code">Gray code</a> is an order of bit patterns in which each differs from the one before it in one bit: 00, 01, 11, 10. <dfn id="term-gray-encoding">Gray encoding</dfn> gives the states, in the order the machine usually visits them, the patterns of a Gray code, so each of those moves flips one bit. The crossing visits GO, STOPPING, WALK, ENDING and GO again, so with GO 00, STOPPING 01, WALK 11 and ENDING 10 every move flips exactly one bit, the last one too: 10 back to 00. It needs as many flip-flops as binary: the same 4 patterns, in another order.</p>
+<p>The saving holds only along that order. A move between two states that are not neighbours in the code, such as 00 straight to 11, flips two bits, as it would in binary. Gray encoding suits machines that step round a fixed loop, as counters do.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: why fewer flipping bits can matter</summary>
+<p>The flip-flops of a state register do not all change at exactly the same instant, and the output logic has delays of its own. While two state bits change, the register can show a third pattern for a moment, and output logic that decodes it can make a <a href="/knowledge/delay-and-glitches/#term-glitch">glitch</a>: a short, wrong pulse on an output. A move that flips one bit has no pattern in between. An output that must never glitch is better loaded into a flip-flop of its own, so it changes only at the clock edge.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>One-hot: one flip-flop per state</h2>
+<p>In one-hot encoding the state register has one flip-flop per state, and exactly one of them is 1, the present state's: the bits form a <a href="/knowledge/multiplexers-and-decoders/#term-one-hot">one-hot</a> group. The crossing needs 4 flip-flops instead of 2: GO 0001, STOPPING 0010, WALK 0100, ENDING 1000. Every move between two different states flips exactly 2 bits: the old state's bit falls and the new state's bit rises.</p>
+<p>In return, one bit tells the state. Logic that asks "is the machine in WALK?" can look at one flip-flop instead of decoding the pattern of all of them.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: one-hot and its cousins</summary>
+<p>One-hot encoding is often used in FPGAs, programmable chips with flip-flops to spare. Variants keep its idea: in one-cold a single flip-flop is 0 and the rest are 1; in almost one-hot one state, often the reset state, is all 0s.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Illegal states and the default branch</h2>
+<p>k flip-flops hold 2<sup>k</sup> patterns, and a machine with N states uses N of them. An <dfn id="term-illegal-state">illegal state</dfn> is a pattern the state register can hold that is no state's code: there are 2<sup>k</sup> - N of them. The crossing in binary or Gray uses all 4 patterns of 2 bits, so none is illegal. In one-hot it uses 4 of the 16 patterns of 4 bits: 16 - 4 = 12 are illegal, 0000 and 0101 among them. The machine never steps into one by its own moves, but if something ever put one in the register, the next state should lead somewhere known. Here is the one-hot copy:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="crossing_onehot.sv"><code>`timescale 1ns/1ns
+module crossing_onehot (
+    input  logic clk,
+    input  logic rst_n,
+    input  logic req,
+    input  logic tick,
+    output logic go,
+    output logic walk
+);
+    typedef enum logic [3:0] {GO = 4'b0001, STOPPING = 4'b0010, WALK = 4'b0100, ENDING = 4'b1000} state_t;
+    state_t state, next;
+
+    // 1. State register: flip-flops, loaded at each rising edge
+    always_ff @(posedge clk or negedge rst_n)
+        if (!rst_n) state &lt;= GO;
+        else        state &lt;= next;
+
+    // 2. Next-state logic: stay, unless an arrow is taken
+    always_comb begin
+        next = state;
+        case (state)
+            GO:       if (req)  next = STOPPING;
+            STOPPING: if (tick) next = WALK;
+            WALK:     if (tick) next = ENDING;
+            ENDING:   if (tick) next = GO;
+            default:            next = GO;
+        endcase
+    end
+
+    // 3. Output logic: from the state alone
+    assign go   = (state == GO);
+    assign walk = (state == WALK);
+endmodule</code></pre>
+<p>The case statement's last line, <code>default: next = GO;</code>, covers every pattern no label names, so this code sends an illegal state back to GO at the next edge. crossing_binary.sv and crossing_gray.sv are the same file with their own module name and line 10 giving the 2-bit codes in the table below.</p>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Same outputs, different bits</h2>
+<div class="kscroll" tabindex="0" role="group" aria-label="The codes table; scrolls sideways on a narrow screen">
+<table class="kd-table"><caption>The crossing's states in each copy</caption>
+<thead><tr><th scope="col">State</th><th scope="col">Binary</th><th scope="col">Gray</th><th scope="col">One-hot</th><th scope="col">go</th><th scope="col">walk</th></tr></thead>
+<tbody>
+<tr><th scope="row">GO</th><td>00</td><td>00</td><td>0001</td><td>1</td><td>0</td></tr>
+<tr><th scope="row">STOPPING</th><td>01</td><td>01</td><td>0010</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">WALK</th><td>10</td><td>11</td><td>0100</td><td>0</td><td>1</td></tr>
+<tr><th scope="row">ENDING</th><td>11</td><td>10</td><td>1000</td><td>0</td><td>0</td></tr>
+</tbody></table>
+</div>
+<p>The code never writes a pattern outside the enum line. The next-state logic moves between names, <code>if (tick) next = WALK;</code>, and the outputs compare with names, <code>assign walk = (state == WALK);</code>. Only the enum line maps names to patterns, so in each copy walk is 1 exactly while the machine is in WALK, whatever WALK's pattern. The three copies take the same moves at the same edges, so go and walk match cycle by cycle, as the run shows.</p>
+<p>What changes is inside: the number of flip-flops, which bits flip on each move, the illegal patterns, and the gates the next-state and output logic need.</p>
+</div>
+</section>
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>The tool may choose its own encoding</h2>
+<p>A synthesis tool can find a state machine in the code and give it new patterns. The open synthesis tool Yosys does this in its fsm pass: it looks for a register loaded only from fixed patterns or its own value, and compared only with fixed patterns. In this run it recoded the binary copy as one-hot; part of its recorded log:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="Yosys log, an excerpt"><code>Recoding FSM `$fsm$\state$42' from module `\crossing_binary' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -&gt; ---1
+  10 -&gt; --1-
+  01 -&gt; -1--
+  11 -&gt; 1---</code></pre>
+<p>Each binary code gets a one-hot code (Yosys prints the bits other than the 1 as -), and the log's summary for this machine says Number of state bits: 4. Two flip-flops became four, and go and walk stay the same, for the reason in the stop above. The register you wrote is not always the register you get. Its fsm pass skips a register marked with the attribute <code>(* fsm_encoding = "none" *)</code>.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: illegal states after re-encoding</summary>
+<p>In the recorded run, Yosys also built the one-hot copy into a netlist of gates and flip-flops, onehot_net, and a second testbench wrote illegal patterns into its state register, with req and tick held at 1. From 0000 it stayed in 0000 at every edge, go and walk both 0. From 0101, the two bits that drive go and walk in this netlist, it alternated with 1010 and never came back: go and walk were both 1 at every other edge, a green light for cars and a walk light at once. The default branch was gone. A copy whose state register is marked <code>(* fsm_encoding = "none" *)</code> kept the code's patterns and its default branch: from 0000, and from 0101, it was in GO (0001) after the next edge. This is what this tool did in this run, never a general law.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: what each encoding costs the crossing</h2>
+<ul>
+<li>Flip-flops: binary log<sub>2</sub> 4 = 2; Gray 2; one-hot 4, one per state.</li>
+<li>Illegal codes: binary 2<sup>2</sup> - 4 = 0; Gray 0; one-hot 2<sup>4</sup> - 4 = 12.</li>
+<li>Bits flipped in one round, GO, STOPPING, WALK, ENDING, GO: binary 00 to 01 (1), 01 to 10 (2), 10 to 11 (1), 11 to 00 (2): 1 + 2 + 1 + 2 = 6. Gray 1 + 1 + 1 + 1 = 4. One-hot 2 x 4 = 8.</li>
+<li>Outputs: the same in all three, edge for edge. After Yosys's fsm pass on the binary copy: 4 state bits, so 12 illegal codes.</li>
+</ul>
+<p>With 9 states: binary 4 flip-flops (3 give only 8 patterns) and 16 - 9 = 7 illegal codes; one-hot 9 and 512 - 9 = 503.</p>
+</div>
+</section>
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Step one round of the crossing. Before each step, count the bits that flip in each encoding, then press Next.</p>
+<div class="kfig" data-kit="stepper" data-kit-count="Step {k} of {n}.">
+<ol data-kit-steps>
+<li>GO to STOPPING: binary 00 to 01, 1 bit; Gray 00 to 01, 1 bit; one-hot 0001 to 0010, 2 bits.</li>
+<li>STOPPING to WALK: binary 01 to 10, 2 bits; Gray 01 to 11, 1 bit; one-hot 0010 to 0100, 2 bits.</li>
+<li>WALK to ENDING: binary 10 to 11, 1 bit; Gray 11 to 10, 1 bit; one-hot 0100 to 1000, 2 bits.</li>
+<li>ENDING to GO: binary 11 to 00, 2 bits; Gray 10 to 00, 1 bit; one-hot 1000 to 0001, 2 bits.</li>
+<li>The whole round: binary 6 bits, Gray 4, one-hot 8.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Jump to a move">
+<button type="button" data-kit-at="0">GO to STOPPING</button>
+<button type="button" data-kit-at="1">STOPPING to WALK</button>
+<button type="button" data-kit-at="2">WALK to ENDING</button>
+<button type="button" data-kit-at="3">ENDING to GO</button>
+<button type="button" data-kit-at="4">Round</button>
+</div>
+<div class="kit-btns" role="group" aria-label="Walk through the round">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Press Next for the first move.</p>
+</div>
+</div>
+<p>Then a move the crossing never makes: STOPPING straight to ENDING. How many bits flip in each encoding?</p>
+<div class="quiz kone">
+<details><summary>Show the bits</summary><p>Binary 01 to 11: 1 bit. Gray 01 to 10: 2 bits, because STOPPING and ENDING are not neighbours in the Gray order. One-hot 0010 to 1000: 2 bits, as for every move. Gray encoding saves bits only along the order it was chosen for.</p></details>
+</div>
+</div>
+</section>
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check; nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>1. A state machine has 6 states. How many flip-flops, and how many illegal codes, in binary and in one-hot encoding?</legend>
+<label><input type="radio" name="q1" value="a"> Binary 3 flip-flops and 2 illegal codes; one-hot 6 and 58</label>
+<label><input type="radio" name="q1" value="b"> Binary 3 and 2; one-hot 6 and 0</label>
+<label><input type="radio" name="q1" value="c"> Binary 6 and 0; one-hot 3 and 2</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: 3 bits give 8 patterns, and 8 - 6 = 2 are illegal; 6 bits give 64, and 64 - 6 = 58 are illegal.</li>
+<li data-kit-for="b">Not quite: one-hot uses 6 of the 64 patterns of 6 bits; the other 58 are illegal.</li>
+<li data-kit-for="c">Not quite: that swaps them. One-hot is the encoding with one flip-flop per state.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>2. States A, B, C and D have the Gray codes 00, 01, 11 and 10. The machine jumps from A straight to C. How many state bits change?</legend>
+<label><input type="radio" name="q2" value="a"> 1, because the codes are a Gray code</label>
+<label><input type="radio" name="q2" value="b"> 2</label>
+<label><input type="radio" name="q2" value="c"> 0, because Gray codes never change two bits</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: one bit changes only between neighbours in the code's order, and A and C are not neighbours.</li>
+<li data-kit-for="b" data-kit-right>Yes: 00 to 11 changes both bits. Gray encoding saves bits only along its order.</li>
+<li data-kit-for="c">Not quite: 00 and 11 differ in both bits.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>3. The crossing controller runs in binary and in one-hot encoding with the same inputs. Does walk rise at the same clock edge in both?</legend>
+<label><input type="radio" name="q3" value="a"> No: one-hot is an edge earlier, as one bit tells the state</label>
+<label><input type="radio" name="q3" value="b"> No: one-hot is an edge later, as it has more flip-flops to load</label>
+<label><input type="radio" name="q3" value="c"> Yes</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: fewer bits to decode changes the logic, not the edge at which the register loads the next state.</li>
+<li data-kit-for="b">Not quite: all the flip-flops of the register load at the same rising edge, however many there are.</li>
+<li data-kit-for="c" data-kit-right>Yes: both take the same moves at the same edges, and walk is 1 exactly in WALK, whatever its pattern, as the recorded run shows.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>4. In one-hot encoding, how many state bits change when the machine moves to a different state?</legend>
+<label><input type="radio" name="q4" value="a"> 1</label>
+<label><input type="radio" name="q4" value="b"> 2</label>
+<label><input type="radio" name="q4" value="c"> It depends on which two states</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the old state's bit must fall and the new state's bit must rise.</li>
+<li data-kit-for="b" data-kit-right>Yes: one falls and one rises, for every move between two different states.</li>
+<li data-kit-for="c">Not quite: that is binary. In one-hot every move swaps one 1 for another.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>5. A synthesis log reports that the 4-state crossing controller, written in binary, was recoded to one-hot. How many state flip-flops does the built circuit have, and what happens to go and walk?</legend>
+<label><input type="radio" name="q5" value="a"> 2, and go and walk are unchanged</label>
+<label><input type="radio" name="q5" value="b"> 4, and go and walk are unchanged</label>
+<label><input type="radio" name="q5" value="c"> 4, and go and walk now change an edge earlier</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 2 is what the binary code needed. One-hot needs one flip-flop per state.</li>
+<li data-kit-for="b" data-kit-right>Yes: 4 states, 4 flip-flops, as Yosys's recorded log shows, and the same outputs at the same edges.</li>
+<li data-kit-for="c">Not quite: the encoding changes the bits inside, not when the register loads them.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>6. A lint tool warns that <code>next</code> is not assigned on every path through an always_comb block. If nobody fixes it, what would synthesis build for <code>next</code>?</legend>
+<label><input type="radio" name="q6" value="a"> A latch, which holds the old value on the paths that do not assign it</label>
+<label><input type="radio" name="q6" value="b"> A flip-flop clocked by clk</label>
+<label><input type="radio" name="q6" value="c"> The same logic as with the fix: the warning is about style only</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: a <a href="/knowledge/latches/">latch</a>. The fix, as in the crossing's code: assign <code>next</code> first, then branch.</li>
+<li data-kit-for="b">Not quite: an always_comb block has no clock edge, so nothing in it becomes a flip-flop.</li>
+<li data-kit-for="c">Not quite: a path that does not assign <code>next</code> must keep the old value, and keeping a value needs memory.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>N states need log<sub>2</sub> N flip-flops, rounded up, in binary or Gray encoding, and N in one-hot. The patterns no state uses are illegal states, 2<sup>k</sup> - N of them for k flip-flops: 12 for the 4-state crossing in one-hot.</li>
+<li>Along its order Gray flips one bit per move; one-hot always flips two; binary flips one or more. The code names the states, so every encoding gives the same outputs at the same edges.</li>
+<li>A synthesis tool may re-encode a state machine (Yosys turned 2 bits into 4, one-hot). Whether an illegal state then leads back to reset is up to the tool, so check what it built.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-gray-encoding">Gray encoding</a></li>
+<li><a href="#term-illegal-state">illegal state</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(6)</span></summary>
+<ol>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/">6.1 Annotated Slides (L06: Finite State Machines)</a>, 6.004 Computation Structures, Chris Terman, MIT OpenCourseWare, Spring 2017. Read on 9 December 2026.</li>
+<li><a href="https://people.ece.ubc.ca/~edc/7660.jan2017/lectures/lec9.pdf">State Machine Design</a>, ELEX 7660 Digital System Design, lecture 9, Ed Casas, 2017. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/42a54faab45fe61591730e7846643cc9_l6_fsm.pdf">L6: FSMs and Synchronization</a>, 6.111 Introductory Digital Systems Laboratory, MIT OpenCourseWare, Spring 2006. Read on 9 December 2026.</li>
+<li><a href="https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/synthesis/fsm.html">FSM handling</a>, Yosys documentation (0.71-dev), YosysHQ, 2026. Read on 9 December 2026.</li>
+<li><a href="https://sutherland-hdl.com/papers/2013-SNUG-SV_Synthesizable-SystemVerilog_paper.pdf">Synthesizing SystemVerilog</a>, Stuart Sutherland and Don Mills, SNUG Silicon Valley, 2013. Read on 9 December 2026.</li>
+<li><a href="https://en.wikipedia.org/w/index.php?title=Gray_code&amp;oldid=1390039053">Gray code</a>, Wikipedia, revision 1390039053; background only. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 2 of 4 in State machines in RTL</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

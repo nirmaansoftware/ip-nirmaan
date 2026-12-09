@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "rtl_parts.sv": "cbe042e54825db83e377ea45c187980ce20321625dba91bc5400ff0656133f31",
+    "rtl_parts_reversed.sv": "abb54def36dd58da2b94c197e3a004c44712c5301e21f54fcaa3d92a93ea1b69",
+    "rtl_parts_swapped.sv": "0a20894ac79eee0003ad793fac90e76344dd60da3acffa8b7d7ccb162cdd3209",
+    "rtl_parts_tb.sv": "f097ba6c1aee1253d45586f23128a6a66f2b8cb2dc6fd198b48d10aac40a6caf"
+  },
+  "outputs": {},
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 rtl_parts.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "b61aad238cfd2da72cf78863fb69cc24de06849b2304abc3954f34de986d946a",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.019 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 rtl_parts_swapped.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "533c6c50fb18ce019c95466d542e5b8073fc460a9e66b8448d11b7722efb8c90",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.021 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 rtl_parts_reversed.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "533c6c50fb18ce019c95466d542e5b8073fc460a9e66b8448d11b7722efb8c90",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.021 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing rtl_parts_tb.sv rtl_parts.sv rtl_parts_swapped.sv rtl_parts_reversed.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "8c5255545c35067a813387c7deee0721607c9daa9d2d28519157dcc4cb397d55",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.082 MB sources in 6 modules, into 0.028 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o rtl_parts.vvp rtl_parts.sv rtl_parts_swapped.sv rtl_parts_reversed.sv rtl_parts_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n rtl_parts.vvp",
+      "exit_code": 0,
+      "log_lines": 5,
+      "log_sha256": "da952e5bcc42af20bce3a3913fdd558b65e075cc0dd2571fabe907fcde79bb5f",
+      "output": [
+        "15 ns: clk 1, a 1, b 1, c 0, sel 1; order 1: s 0, y 0, q 0; order 2: s 0, y 0, q 0; order 3: s 0, y 0, q 0",
+        "25 ns: clk 0, a 0, b 1, c 0, sel 1; order 1: s 1, y 1, q 0; order 2: s 1, y 1, q 0; order 3: s 1, y 1, q 0",
+        "35 ns: clk 1, a 0, b 1, c 0, sel 1; order 1: s 1, y 1, q 1; order 2: s 1, y 1, q 1; order 3: s 1, y 1, q 1",
+        "PASS: all three orders give s 0, 1, 1, y 0, 1, 1 and q 0, 0, 1 at 15, 25 and 35 ns",
+        "rtl_parts_tb.sv:44: $finish called at 35 (1ns)"
+      ]
+    },
+    {
+      "command": "yosys -q -p 'read_verilog -sv rtl_parts.sv; synth -top rtl_parts; tee -o /dev/stdout stat'",
+      "exit_code": 0,
+      "log_lines": 18,
+      "log_sha256": "2590d8fa1942c95c8719100f7c73f56eaba8d6e1b1c4aca8e6a9b52f2048c54d",
+      "output": [
+        "",
+        "3. Printing statistics.",
+        "",
+        "=== rtl_parts ===",
+        "",
+        "        +----------Local Count, excluding submodules.",
+        "        |",
+        "        8 wires",
+        "        8 wire bits",
+        "        7 public wires",
+        "        7 public wire bits",
+        "        7 ports",
+        "        7 port bits",
+        "        3 cells",
+        "        1   $_DFF_P_",
+        "        1   $_MUX_",
+        "        1   $_XOR_",
+        ""
+      ]
+    },
+    {
+      "command": "yosys -q -p 'read_verilog -sv rtl_parts_swapped.sv; synth -top rtl_parts_swapped; tee -o /dev/stdout stat'",
+      "exit_code": 0,
+      "log_lines": 18,
+      "log_sha256": "fa4869738a39a924aac3ccd8c13aca2621a9a7ae0490267c573603b3c6dbba69",
+      "output": [
+        "",
+        "3. Printing statistics.",
+        "",
+        "=== rtl_parts_swapped ===",
+        "",
+        "        +----------Local Count, excluding submodules.",
+        "        |",
+        "        8 wires",
+        "        8 wire bits",
+        "        7 public wires",
+        "        7 public wire bits",
+        "        7 ports",
+        "        7 port bits",
+        "        3 cells",
+        "        1   $_DFF_P_",
+        "        1   $_MUX_",
+        "        1   $_XOR_",
+        ""
+      ]
+    },
+    {
+      "command": "yosys -q -p 'read_verilog -sv rtl_parts_reversed.sv; synth -top rtl_parts_reversed; tee -o /dev/stdout stat'",
+      "exit_code": 0,
+      "log_lines": 18,
+      "log_sha256": "c36a704615c865160b02d58d07deb1e72b19d2ca139abe7c34ed3a923a8a5242",
+      "output": [
+        "",
+        "3. Printing statistics.",
+        "",
+        "=== rtl_parts_reversed ===",
+        "",
+        "        +----------Local Count, excluding submodules.",
+        "        |",
+        "        8 wires",
+        "        8 wire bits",
+        "        7 public wires",
+        "        7 public wire bits",
+        "        7 ports",
+        "        7 port bits",
+        "        3 cells",
+        "        1   $_DFF_P_",
+        "        1   $_MUX_",
+        "        1   $_XOR_",
+        ""
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "yosys": {
+      "from": "oss-cad-suite",
+      "version": "Yosys 0.69+154 (git sha1 30d62572e-dirty, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
+    }
+  }
+}
