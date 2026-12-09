@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "count_async.sv": "94a83f45b2e1c0f816d835569aaee91473c9e488ac0185a991e0905394dca039",
+    "count_none.sv": "20bece754d324a38da31476499c97a8d1047ad0becce36fd1199df9cbf23bc89",
+    "count_sync.sv": "057172fba9d2452747e0f17fe1d472fc2f8340c77eaa3886ae375e5325a77b09",
+    "resets_tb.sv": "27e5e1d5a622e19f3ca15f49f1b8313b3582e0b349086d3f47f1d89883c89cba"
+  },
+  "outputs": {
+    "resets.vcd": "e0ef98db3b436663168e220116022f4f4163e31fa1fdc4847e3763f82d918ebf"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 count_sync.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "5050092cab0754b157241d7377a52dc0142f8e56980b726a184821729b9a33a5",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.016 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 count_async.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "d4a883f46695940a6544148e7e10a5c3d745578308e31ba9c9aee9a8db4d98a4",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.017 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 count_none.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "0b5858390ef0db6cffd23b2824a9d850bcf5f68898ade8fa8f28ace372e9c1e0",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.015 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing resets_tb.sv count_sync.sv count_async.sv count_none.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "c4284fa409261c96d679f0d097cd5c099299f77c4d02b444cbe9d92643361d44",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.084 MB sources in 6 modules, into 0.034 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o resets.vvp count_sync.sv count_async.sv count_none.sv resets_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n resets.vvp",
+      "exit_code": 0,
+      "log_lines": 15,
+      "log_sha256": "d1844e3ff3140a8055202d98f936de1bc0e984df74cf8c3238017ad6412e9382",
+      "output": [
+        "VCD info: dumpfile resets.vcd opened for output.",
+        "1 ns: rst_n 1, sync xxxx, async xxxx, none xxxx",
+        "3 ns: rst_n 0, sync xxxx, async 0000, none xxxx",
+        "6 ns: rst_n 0, sync 0000, async 0000, none xxxx",
+        "13 ns: rst_n 1, sync 0000, async 0000, none xxxx",
+        "16 ns: rst_n 1, sync 0001, async 0001, none xxxx",
+        "26 ns: rst_n 1, sync 0010, async 0010, none xxxx",
+        "36 ns: rst_n 1, sync 0011, async 0011, none xxxx",
+        "46 ns: rst_n 1, sync 0100, async 0100, none xxxx",
+        "49 ns: rst_n 0, sync 0100, async 0000, none xxxx",
+        "56 ns: rst_n 0, sync 0000, async 0000, none xxxx",
+        "63 ns: rst_n 1, sync 0000, async 0000, none xxxx",
+        "66 ns: rst_n 1, sync 0001, async 0001, none xxxx",
+        "PASS: async 0 from 2 ns and 48 ns; sync 0 at the edges at 5 ns and 55 ns; both 1 to 4, then 1 at 65 ns; no-reset counter x throughout",
+        "resets_tb.sv:63: $finish called at 68 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}

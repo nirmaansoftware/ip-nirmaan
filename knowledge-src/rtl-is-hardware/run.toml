@@ -1,0 +1,34 @@
+# The recorded run behind /knowledge/rtl-is-hardware/ and the pictures drawn from it (council record
+# 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/rtl-is-hardware
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/rtl-is-hardware --check
+#
+# The same three lines in three orders: each design file is linted on its own, the bench runs all three
+# on the same inputs and checks they agree, and Yosys synthesizes each order and prints its cells.
+
+inputs = ["rtl_parts.sv", "rtl_parts_swapped.sv", "rtl_parts_reversed.sv", "rtl_parts_tb.sv"]
+outputs = []
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "rtl_parts.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "rtl_parts_swapped.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "rtl_parts_reversed.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "rtl_parts_tb.sv", "rtl_parts.sv", "rtl_parts_swapped.sv", "rtl_parts_reversed.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "rtl_parts.vvp", "rtl_parts.sv", "rtl_parts_swapped.sv", "rtl_parts_reversed.sv", "rtl_parts_tb.sv"],
+  ["vvp", "-n", "rtl_parts.vvp"],
+  ["yosys", "-q", "-p", "read_verilog -sv rtl_parts.sv; synth -top rtl_parts; tee -o /dev/stdout stat"],
+  ["yosys", "-q", "-p", "read_verilog -sv rtl_parts_swapped.sv; synth -top rtl_parts_swapped; tee -o /dev/stdout stat"],
+  ["yosys", "-q", "-p", "read_verilog -sv rtl_parts_reversed.sv; synth -top rtl_parts_reversed; tee -o /dev/stdout stat"],
+]
+
+# The central picture: the XOR gate, the multiplexer and the flip-flop, shown with the first row of the
+# run (15 ns). No drawn part answers the predict question, so the drawing carries no --answer.
+[[picture]]
+out = "parts-circuit.svg"
+argv = ["circuit", "--netlist", "parts.toml", "--id", "parts",
+        "--label", "The parts the three lines describe. a and b feed an XOR gate whose output is s. s goes to input 1 of a 2-to-1 multiplexer and c to its input 0; sel chooses, and the multiplexer drives y. y goes to the D input of a flip-flop clocked by clk, whose output is q. Shown with a = 1, b = 1, c = 0, sel = 1 and clk = 1: s = 0, y = 0 and q = 0."]
+
+# The worked example: the three rows of the run as a table.
+[[picture]]
+out = "parts-rows.html"
+argv = ["circuit", "--netlist", "parts.toml", "--id", "parts", "--format", "html",
+        "--label", "The recorded run at 15, 25 and 35 ns"]
