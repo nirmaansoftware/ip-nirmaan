@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final test, burn-in and the bathtub curve · IP Nirmaan Knowledge</title>
+<meta name="description" content="Packed chips are tested again, and weak ones are made to fail early.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/final-test-and-burn-in/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/final-test-and-burn-in/">
+<meta property="og:title" content="Final test, burn-in and the bathtub curve">
+<meta property="og:description" content="Packed chips are tested again, and weak ones are made to fail early.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion: the drawings sized, the shading light, the stored table of burn-in lengths. */
+@layer pages {
+  .kpic .kd-cv-shade { stroke: var(--line-2); stroke-width: 1; }
+  .kpic .kd-cv-state.is-on .kd-cv-shade { stroke: var(--ink-2); }
+  .kscroll { overflow-x: auto; }
+  .kburn { border-collapse: collapse; margin: 0 0 var(--s2); font-variant-numeric: tabular-nums; }
+  .kburn caption { text-align: left; font-size: var(--fs-small); padding-bottom: 0.4rem; }
+  .kburn :is(th, td) { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--line-2); text-align: center; }
+  .kburn tbody th { text-align: left; white-space: nowrap; }
+  .kburn tr.is-on { font-weight: 700; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Making chips","item":"https://ip.nirmaan.online/knowledge/making-chips/"},{"@type":"ListItem","position":4,"name":"Final test, burn-in and the bathtub curve","item":"https://ip.nirmaan.online/knowledge/final-test-and-burn-in/"}]},{"@type":"LearningResource","name":"Final test, burn-in and the bathtub curve","description":"Packed chips are tested again, and weak ones are made to fail early.","url":"https://ip.nirmaan.online/knowledge/final-test-and-burn-in/","educationalLevel":"For anyone","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/" aria-current="true">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/making-chips/">Making chips</a></li><li>Testing chips in the factory</li><li aria-current="page">Final test, burn-in and the bathtub curve</li></ol></nav>
+<p class="eyebrow">Lesson 5 of 8 in Testing chips in the factory · About 12 minutes · For anyone</p>
+<p class="kdraft">Draft: this lesson belongs to Testing chips in the factory, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Final test, burn-in and the bathtub curve</h1>
+<p class="lead" id="in-one-line">After chips are packed, each one is tested again, and some are also run hot for a while, so that weak chips fail in the factory and not after a customer has them.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>explain what final test adds after wafer probe: the package, heat and cold, and full speed;</li>
+<li>trace the three parts of the bathtub curve, and find where burn-in acts on it;</li>
+<li>compute how many weak parts ship when burn-in removes a given share of them.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Wafer probe and the wafer map.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">One curve for a whole life</a></li><li><a href="#stop-1">Handler, socket, tester</a></li><li><a href="#stop-2">Hot, cold, full speed</a></li><li><a href="#stop-3">Failure rate over a life</a></li><li><a href="#stop-4">The bathtub</a></li><li><a href="#stop-5">Burn-in: heat and raised voltage</a></li><li><a href="#stop-6">Its price</a></li><li><a href="#example">Worked example: how many weak parts ship?</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>Wafer probe tests every chip while it is still on the wafer, and a wafer map records which ones passed. Which chips does packing take?</summary><p>Only the chips the wafer map marks as passing. The chips that failed probe are never packed (<a href="/knowledge/wafer-to-chip/">From wafer to finished chip</a>).</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>One curve for a whole life</h2>
+<p>Take a large number of chips and watch them in use for their whole lives. At each age, count how many of the chips still working fail soon after. Plot that against age, and for many products the line has the shape of a bathtub, seen from the side.</p>
+<div class="panel kpic" id="tub" data-kit="stepper" data-kit-predict data-kit-dim data-kit-count="Step {k} of {n}.">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-curve" id="bt" viewBox="0 0 480 410" role="img" aria-label="A bathtub curve: the failure rate against age starts high and falls fast, stays low and flat through the middle, then rises at the end. Drawn to explain; teaching model, not measured data. Shaded: early failures from 0 to 4 (state 1); useful life from 4 to 16 (state 2); wear-out from 16 to 20 (state 3); burn-in from 0 to 2 (state 4)."><text class="kd-cv-formula" x="8" y="18" text-anchor="start">rate = early e^(-t/tau) + base + wear e^((t-life)/tau)</text><text class="kd-cv-formula" x="8" y="36" text-anchor="start">early = 3; base = 1; wear = 3; tau = 1.443; life = 20</text><text class="kd-cv-title" x="8" y="54" text-anchor="start">failure rate (no units)</text><path class="kd-cv-axis" d="M64 134V334H384"/><path class="kd-tick" d="M64 334v6M144 334v6M224 334v6M304 334v6M384 334v6M64 334h-6M64 294h-6M64 254h-6M64 214h-6M64 174h-6M64 134h-6"/><text class="kd-cv-tick" x="64" y="356" text-anchor="middle">0</text><text class="kd-cv-tick" x="144" y="356" text-anchor="middle">5</text><text class="kd-cv-tick" x="224" y="356" text-anchor="middle">10</text><text class="kd-cv-tick" x="304" y="356" text-anchor="middle">15</text><text class="kd-cv-tick" x="384" y="356" text-anchor="middle">20</text><text class="kd-cv-tick" x="54" y="338" text-anchor="end">0</text><text class="kd-cv-tick" x="54" y="298" text-anchor="end">1</text><text class="kd-cv-tick" x="54" y="258" text-anchor="end">2</text><text class="kd-cv-tick" x="54" y="218" text-anchor="end">3</text><text class="kd-cv-tick" x="54" y="178" text-anchor="end">4</text><text class="kd-cv-tick" x="54" y="138" text-anchor="end">5</text><text class="kd-cv-title" x="224" y="378" text-anchor="middle">age (no units: the shape only)</text><polyline class="kd-cv-line" points="64,174 69.3,198.8 74.7,218.4 80,234 85.3,246.4 90.7,256.2 96,264 101.3,270.2 106.7,275.1 112,279 117.3,282.1 122.7,284.5 128,286.5 133.3,288 138.7,289.3 144,290.2 149.3,291 154.7,291.6 160,292.1 165.3,292.5 170.7,292.8 176,293 181.3,293.2 186.7,293.4 192,293.5 197.3,293.6 202.7,293.7 208,293.7 213.3,293.7 218.7,293.8 224,293.8 229.3,293.8 234.7,293.7 240,293.7 245.3,293.7 250.7,293.6 256,293.5 261.3,293.4 266.7,293.2 272,293 277.3,292.8 282.7,292.5 288,292.1 293.3,291.6 298.7,291 304,290.2 309.3,289.3 314.7,288 320,286.5 325.3,284.5 330.7,282.1 336,279 341.3,275.1 346.7,270.2 352,264 357.3,256.2 362.7,246.4 368,234 373.3,218.4 378.7,198.8 384,174"/><g class="kd-cv-state" id="bt-s0" data-state="0" data-kit-at="0"><path class="kd-cv-shade" d="M64 136L66 134M64 146L76 134M64 156L86 134M64 166L96 134M64 176L106 134M64 186L116 134M64 196L126 134M64 206L128 142M64 216L128 152M64 226L128 162M64 236L128 172M64 246L128 182M64 256L128 192M64 266L128 202M64 276L128 212M64 286L128 222M64 296L128 232M64 306L128 242M64 316L128 252M64 326L128 262M66 334L128 272M76 334L128 282M86 334L128 292M96 334L128 302M106 334L128 312M116 334L128 322M126 334L128 332"/><path class="kd-dim" d="M64 62V70M64 66H128M128 62V70"/><text class="kd-cv-ann" x="134" y="70" text-anchor="start">early failures</text></g><g class="kd-cv-state" id="bt-s1" data-state="1" data-kit-at="1"><path class="kd-cv-shade" d="M128 142L136 134M128 152L146 134M128 162L156 134M128 172L166 134M128 182L176 134M128 192L186 134M128 202L196 134M128 212L206 134M128 222L216 134M128 232L226 134M128 242L236 134M128 252L246 134M128 262L256 134M128 272L266 134M128 282L276 134M128 292L286 134M128 302L296 134M128 312L306 134M128 322L316 134M128 332L320 140M136 334L320 150M146 334L320 160M156 334L320 170M166 334L320 180M176 334L320 190M186 334L320 200M196 334L320 210M206 334L320 220M216 334L320 230M226 334L320 240M236 334L320 250M246 334L320 260M256 334L320 270M266 334L320 280M276 334L320 290M286 334L320 300M296 334L320 310M306 334L320 320M316 334L320 330"/><path class="kd-dim" d="M128 80V88M128 84H320M320 80V88"/><text class="kd-cv-ann" x="326" y="88" text-anchor="start">useful life</text></g><g class="kd-cv-state" id="bt-s2" data-state="2" data-kit-at="2"><path class="kd-cv-shade" d="M320 140L326 134M320 150L336 134M320 160L346 134M320 170L356 134M320 180L366 134M320 190L376 134M320 200L384 136M320 210L384 146M320 220L384 156M320 230L384 166M320 240L384 176M320 250L384 186M320 260L384 196M320 270L384 206M320 280L384 216M320 290L384 226M320 300L384 236M320 310L384 246M320 320L384 256M320 330L384 266M326 334L384 276M336 334L384 286M346 334L384 296M356 334L384 306M366 334L384 316M376 334L384 326"/><path class="kd-dim" d="M320 98V106M320 102H384M384 98V106"/><text class="kd-cv-ann" x="390" y="106" text-anchor="start">wear-out</text></g><g class="kd-cv-state" id="bt-s3" data-state="3" data-kit-at="3"><path class="kd-cv-shade" d="M64 136L66 134M64 146L76 134M64 156L86 134M64 166L96 134M64 176L96 144M64 186L96 154M64 196L96 164M64 206L96 174M64 216L96 184M64 226L96 194M64 236L96 204M64 246L96 214M64 256L96 224M64 266L96 234M64 276L96 244M64 286L96 254M64 296L96 264M64 306L96 274M64 316L96 284M64 326L96 294M66 334L96 304M76 334L96 314M86 334L96 324"/><path class="kd-dim" d="M64 116V124M64 120H96M96 116V124"/><text class="kd-cv-ann" x="102" y="124" text-anchor="start">burn-in</text></g><text class="kd-note" x="8" y="400" text-anchor="start">Drawn to explain; teaching model, not measured data</text></svg>
+<ol data-kit-steps data-kit-answer>
+<li>Early failures, ages 0 to 4: the rate starts high and falls fast. Weak chips, which passed every test but carry a hidden flaw, fail here.</li>
+<li>Useful life, ages 4 to 16: the rate is low and flat. Chips still fail now and then, at a steady low rate.</li>
+<li>Wear-out, ages 16 to 20: the rate rises again as the chips wear out.</li>
+<li>Burn-in, ages 0 to 2: the factory spends these ages itself, before any customer has the chip. A customer's chip starts at age 2, three quarters of the way down the early fall: far lower than at the start, but not yet on the flat part.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the curve">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">Early</button>
+<button type="button" data-kit-at="1">Useful life</button>
+<button type="button" data-kit-at="2">Wear-out</button>
+<button type="button" data-kit-at="3">Burn-in</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">The span marked burn-in is spent in the factory. Predict: where on the curve does a customer's chip start? Then press Next.</p>
+</div>
+</div>
+<p class="cap">Drawn to explain; teaching model, not measured data. Age and rate have no units here: only the shape matters. The lines at the top are the formula the drawing is made from (Go deeper in The bathtub explains it). Real products have their own curves, and not every product follows this shape.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Handler, socket, tester</h2>
+<p>Wafer probe tested each chip while it was still part of the wafer, with fine needles touching its pads. Then the wafer was cut into chips, and the good ones were fixed into packages and wired to the package's pins. The package, its wires and its pins did not exist when the chip was probed, so probe could not check them.</p>
+<p>So every packed chip is tested again. <dfn id="term-final-test">Final test</dfn> is that test of the finished, packed chip. A <dfn id="term-handler">handler</dfn> is the machine that carries packed chips to the tester: it puts each one into a socket that touches its pins, holds it at the test temperature, and sorts it by its result. The tester is a machine run by a test program: it sets the chip's input pins to one test pattern (a set of 0s and 1s) after another, and compares what comes out with what the design should give.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Hot, cold, full speed</h2>
+<p>A chip must work wherever it will be used. A chip in a car or a plane must work in great heat and great cold, so final test can hold chips hot or cold while it tests them. It also runs the chip at the full speed it is sold for, because that is the speed it must work at.</p>
+<p>The speed a chip passes at can also decide which model it is sold as. The next lesson, Binning, is about that sorting.</p>
+<p>Like every factory test, final test checks each chip against its design. It finds chips built wrong, not mistakes in the design itself: a mistake in the design is in every chip and in the answers the tester expects.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Failure rate over a life</h2>
+<p>Passing final test says the chip works today. It cannot say how long the chip will keep working. Some chips pass every test and still fail very soon after: they are <b>weak</b>, with a hidden flaw that gives way early in use.</p>
+<p>To talk about when chips fail, engineers use the <dfn id="term-failure-rate">failure rate</dfn>: out of the chips still working at some age, the share that fail in the next stretch of time, for example per hour. Count, month by month, how many chips fail out of those still working at the start of the month, and you have an estimate of the failure rate at each age.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>The bathtub</h2>
+<p>For many products, people who measured the failure rate over whole lives kept finding the same shape. Because of it, a plot of failure rate against age is called a <dfn id="term-bathtub-curve">bathtub curve</dfn>. It has three parts:</p>
+<ul>
+<li>Early failures: the rate starts high and falls fast as the weak parts fail. This part is also called <dfn id="term-infant-mortality">infant mortality</dfn>, a name from the life tables first used to draw such curves.</li>
+<li>Useful life: the rate stays low and roughly constant. Most parts spend most of their lives here.</li>
+<li><dfn id="term-wear-out">Wear-out</dfn>: the rate rises as materials wear and the parts degrade.</li>
+</ul>
+<p>The three parts are a model that helps us think. Not every product follows the shape, and where one part ends and the next begins differs from product to product; the edges at ages 4 and 16 in the picture are this lesson's choice. The picture above is drawn to explain; it is not measured data.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: the flat part, and how the drawing is made</summary>
+<p>A constant failure rate &lambda; is the exponential lifetime model, the only lifetime model with a constant rate: the share of parts still working after time t is e<sup>-&lambda;t</sup>, and the mean time to failure is 1/&lambda;. That is why the exponential model is used for the flat part, and a changing rate can be treated as a run of constant rates, month by month.</p>
+<p>The picture is the sum of a falling part, early &times; e<sup>-t/tau</sup>, a constant base, and a rising part, wear &times; e<sup>(t-life)/tau</sup>, with early = wear = 3, base = 1 and life = 20. tau = 1/ln 2 (about 1.443), so the falling part halves with every unit of age: 3 at age 0, 0.75 at age 2.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Burn-in: heat and raised voltage</h2>
+<p>Burn-in aims to catch weak chips before they ship. <dfn id="term-burn-in">Burn-in</dfn> runs chips at a high temperature and a raised supply voltage for a while in the factory, while all or part of the factory test runs on them, so that weak chips fail there, under watch, and are thrown out. The stress makes weak chips fail sooner than they would in normal use, so a short time in the factory uses up a longer stretch of the early part of the curve.</p>
+<p>Burn-in is a screen, not a cure. It does not make any chip stronger: the weak ones fail and are removed, and the ones that survive are the same chips they were before. Nor does it find mistakes in the design, which every chip shares.</p>
+<p>How hot, how high a voltage and for how long is chosen for each product. This lesson gives no figures.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: short and long burn-in</summary>
+<p>Two kinds of early failure are screened. Infant mortality failures come from weak parts, and a short burn-in catches them. Other parts fail early through the same mechanism by which reliable parts fail, only much sooner; catching those needs a far longer burn-in, which costs a great deal. Because the stress speeds failure, burn-in time counts as more use than the same time in normal conditions.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>Its price</h2>
+<p>Burn-in takes time and equipment for every part it runs, and a long burn-in costs a great deal. Every part that fails it is a part not sold. It also uses up some life. The stress speeds up the same processes that wear chips out in normal use, so time in burn-in counts as more use than the same time in normal conditions: the longer the burn-in, the more of every survivor's life it spends, and the closer wear-out comes.</p>
+<p>The failed parts are useful too: studying them tells the factory about weak spots in its process and in the design.</p>
+</div>
+</section>
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: how many weak parts ship?</h2>
+<p>Teaching model, not a real process: 10,000 parts, of which 40 are weak (each would fail early in use). Burn-in fails 90% of the weak parts.</p>
+<ul>
+<li>Removed: 90% of 40 = 0.9 &times; 40 = 36 weak parts fail in burn-in and are thrown out.</li>
+<li>Shipped: 40 - 36 = 4 weak parts pass burn-in and reach customers.</li>
+<li>Without burn-in: all 40 weak parts reach customers.</li>
+</ul>
+<p>The other 9,960 parts were never weak. Burn-in did not make them stronger, and it did not make the 4 weak parts that shipped any stronger either. It only took 36 weak parts out.</p>
+</div>
+</section>
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Teaching model, not a real process: the same 40 weak parts, and in this model each unit of age spent in burn-in removes half of the weak parts still left. Step through three burn-in lengths and watch the shading, the weak parts shipped and the use left before wear-out, which starts at age 16.</p>
+<div class="panel kpic" data-kit="stepper" data-kit-dim data-kit-count="Length {k} of {n}.">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-curve" id="bt-try" viewBox="0 0 480 392" role="img" aria-label="The same bathtub curve with three burn-in lengths shaded from age 0: short to age 1, medium to age 2, long to age 3. Drawn to explain; teaching model, not measured data. Shaded: short burn-in from 0 to 1 (state 1); medium burn-in from 0 to 2 (state 2); long burn-in from 0 to 3 (state 3)."><text class="kd-cv-formula" x="8" y="18" text-anchor="start">rate = early e^(-t/tau) + base + wear e^((t-life)/tau)</text><text class="kd-cv-formula" x="8" y="36" text-anchor="start">early = 3; base = 1; wear = 3; tau = 1.443; life = 20</text><text class="kd-cv-title" x="8" y="54" text-anchor="start">failure rate (no units)</text><path class="kd-cv-axis" d="M64 116V316H384"/><path class="kd-tick" d="M64 316v6M144 316v6M224 316v6M304 316v6M384 316v6M64 316h-6M64 276h-6M64 236h-6M64 196h-6M64 156h-6M64 116h-6"/><text class="kd-cv-tick" x="64" y="338" text-anchor="middle">0</text><text class="kd-cv-tick" x="144" y="338" text-anchor="middle">5</text><text class="kd-cv-tick" x="224" y="338" text-anchor="middle">10</text><text class="kd-cv-tick" x="304" y="338" text-anchor="middle">15</text><text class="kd-cv-tick" x="384" y="338" text-anchor="middle">20</text><text class="kd-cv-tick" x="54" y="320" text-anchor="end">0</text><text class="kd-cv-tick" x="54" y="280" text-anchor="end">1</text><text class="kd-cv-tick" x="54" y="240" text-anchor="end">2</text><text class="kd-cv-tick" x="54" y="200" text-anchor="end">3</text><text class="kd-cv-tick" x="54" y="160" text-anchor="end">4</text><text class="kd-cv-tick" x="54" y="120" text-anchor="end">5</text><text class="kd-cv-title" x="224" y="360" text-anchor="middle">age (no units: the shape only)</text><polyline class="kd-cv-line" points="64,156 69.3,180.8 74.7,200.4 80,216 85.3,228.4 90.7,238.2 96,246 101.3,252.2 106.7,257.1 112,261 117.3,264.1 122.7,266.5 128,268.5 133.3,270 138.7,271.3 144,272.2 149.3,273 154.7,273.6 160,274.1 165.3,274.5 170.7,274.8 176,275 181.3,275.2 186.7,275.4 192,275.5 197.3,275.6 202.7,275.7 208,275.7 213.3,275.7 218.7,275.8 224,275.8 229.3,275.8 234.7,275.7 240,275.7 245.3,275.7 250.7,275.6 256,275.5 261.3,275.4 266.7,275.2 272,275 277.3,274.8 282.7,274.5 288,274.1 293.3,273.6 298.7,273 304,272.2 309.3,271.3 314.7,270 320,268.5 325.3,266.5 330.7,264.1 336,261 341.3,257.1 346.7,252.2 352,246 357.3,238.2 362.7,228.4 368,216 373.3,200.4 378.7,180.8 384,156"/><g class="kd-cv-state" id="bt-try-s0" data-state="0" data-kit-at="0"><path class="kd-cv-shade" d="M64 126L74 116M64 136L80 120M64 146L80 130M64 156L80 140M64 166L80 150M64 176L80 160M64 186L80 170M64 196L80 180M64 206L80 190M64 216L80 200M64 226L80 210M64 236L80 220M64 246L80 230M64 256L80 240M64 266L80 250M64 276L80 260M64 286L80 270M64 296L80 280M64 306L80 290M64 316L80 300M74 316L80 310"/><path class="kd-dim" d="M64 62V70M64 66H80M80 62V70"/><text class="kd-cv-ann" x="86" y="70" text-anchor="start">short burn-in</text></g><g class="kd-cv-state" id="bt-try-s1" data-state="1" data-kit-at="1"><path class="kd-cv-shade" d="M64 126L74 116M64 136L84 116M64 146L94 116M64 156L96 124M64 166L96 134M64 176L96 144M64 186L96 154M64 196L96 164M64 206L96 174M64 216L96 184M64 226L96 194M64 236L96 204M64 246L96 214M64 256L96 224M64 266L96 234M64 276L96 244M64 286L96 254M64 296L96 264M64 306L96 274M64 316L96 284M74 316L96 294M84 316L96 304M94 316L96 314"/><path class="kd-dim" d="M64 80V88M64 84H96M96 80V88"/><text class="kd-cv-ann" x="102" y="88" text-anchor="start">medium burn-in</text></g><g class="kd-cv-state" id="bt-try-s2" data-state="2" data-kit-at="2"><path class="kd-cv-shade" d="M64 126L74 116M64 136L84 116M64 146L94 116M64 156L104 116M64 166L112 118M64 176L112 128M64 186L112 138M64 196L112 148M64 206L112 158M64 216L112 168M64 226L112 178M64 236L112 188M64 246L112 198M64 256L112 208M64 266L112 218M64 276L112 228M64 286L112 238M64 296L112 248M64 306L112 258M64 316L112 268M74 316L112 278M84 316L112 288M94 316L112 298M104 316L112 308"/><path class="kd-dim" d="M64 98V106M64 102H112M112 98V106"/><text class="kd-cv-ann" x="118" y="106" text-anchor="start">long burn-in</text></g><text class="kd-note" x="8" y="382" text-anchor="start">Drawn to explain; teaching model, not measured data</text></svg>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table of the three burn-in lengths">
+<table class="kburn">
+<caption>40 weak parts; half of those left are removed per unit of age; use left is the age from the end of burn-in to wear-out at 16</caption>
+<thead><tr><th scope="col">Burn-in</th><th scope="col">Removed</th><th scope="col">Shipped</th><th scope="col">Use left</th></tr></thead>
+<tbody>
+<tr data-kit-at="0"><th scope="row">short, 0 to 1</th><td>20</td><td>20</td><td>15</td></tr>
+<tr data-kit-at="1"><th scope="row">medium, 0 to 2</th><td>30</td><td>10</td><td>14</td></tr>
+<tr data-kit-at="2"><th scope="row">long, 0 to 3</th><td>35</td><td>5</td><td>13</td></tr>
+</tbody>
+</table>
+</div>
+<ol data-kit-steps>
+<li>Short burn-in, ages 0 to 1: half of 40, 20 weak parts, are removed and 20 ship. The customer's chip starts at age 1, with 15 units of use before wear-out.</li>
+<li>Medium burn-in, ages 0 to 2: half of the 20 left are removed too, 30 in all, and 10 ship. 14 units of use are left.</li>
+<li>Long burn-in, ages 0 to 3: half of the 10 left go as well, 35 in all, and 5 ship. 13 units of use are left.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Burn-in length">
+<button type="button" data-kit-back>Back</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Press Next to start with the short burn-in.</p>
+</div>
+</div>
+<div class="quiz kone">
+<details><summary>Show what happens</summary><p>Each longer burn-in ships fewer weak parts (20, then 10, then 5), but each step removes fewer than the one before (20, then 10, then 5), while each adds the same unit of factory time and uses one more unit of every survivor's life. That is the trade a factory weighs. In this model no length ships zero: half of what is left is never all of it.</p></details>
+</div>
+</div>
+</section>
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>In which part of the bathtub curve is the failure rate low and flat?</legend>
+<label><input type="radio" name="q1" value="a"> Early failures</label>
+<label><input type="radio" name="q1" value="b"> Useful life</label>
+<label><input type="radio" name="q1" value="c"> Wear-out</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: there the rate starts high and falls fast as weak parts fail.</li>
+<li data-kit-for="b" data-kit-right>Yes: the middle part, where most parts spend most of their lives, has a low, roughly constant rate. A reliability handbook calls it the intrinsic failure period.</li>
+<li data-kit-for="c">Not quite: there the rate rises as parts wear out.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>5,000 parts hold 20 weak ones, and burn-in removes 75% of the weak parts. How many weak parts ship?</legend>
+<label><input type="radio" name="q2" value="a"> 15</label>
+<label><input type="radio" name="q2" value="b"> 1,250</label>
+<label><input type="radio" name="q2" value="c"> 5</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 75% of 20 = 15 is the number removed. The ones that ship are the rest.</li>
+<li data-kit-for="b">Not quite: that is 25% of all 5,000 parts. The share applies to the 20 weak parts only.</li>
+<li data-kit-for="c" data-kit-right>Yes: 0.75 &times; 20 = 15 removed, so 20 - 15 = 5 weak parts ship.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A chip has passed burn-in. Is it stronger than it was before?</legend>
+<label><input type="radio" name="q3" value="a"> Yes: the heat toughened it</label>
+<label><input type="radio" name="q3" value="b"> No: the weak chips were removed, and the survivors gained nothing</label>
+<label><input type="radio" name="q3" value="c"> Yes: it can no longer wear out</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: burn-in is a screen. It makes weak chips fail; it does not change the ones that survive, and the time in burn-in even uses up some of their life.</li>
+<li data-kit-for="b" data-kit-right>Yes: burn-in sorts. The batch shipped holds fewer weak chips, but each surviving chip is the same as before.</li>
+<li data-kit-for="c">Not quite: wear-out still comes, and the time spent in burn-in brings it a little closer.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Which of these does final test check that wafer probe could not?</legend>
+<label><input type="radio" name="q4" value="a"> The chip inside its package, through its pins</label>
+<label><input type="radio" name="q4" value="b"> Whether the design itself does what was asked</label>
+<label><input type="radio" name="q4" value="c"> Which chips the wafer map marks as passing</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: the package did not exist at probe, so final test is the first to check it. Testing hot or cold and at full speed are also part of final test.</li>
+<li data-kit-for="b">Not quite: no factory test checks the design. The tester expects what the design gives, so a design mistake passes.</li>
+<li data-kit-for="c">Not quite: the wafer map is probe's own record, made before packing.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From Wafer probe and the wafer map: probe tests 80 chips on a wafer and 68 pass. What is the probe yield, the share that passed?</legend>
+<label><input type="radio" name="q5" value="a"> 68%</label>
+<label><input type="radio" name="q5" value="b"> 85%</label>
+<label><input type="radio" name="q5" value="c"> 15%</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 68 is the number that passed, not the share. Divide by the 80 tested.</li>
+<li data-kit-for="b" data-kit-right>Yes: 68 / 80 = 0.85, so 85% passed.</li>
+<li data-kit-for="c">Not quite: 15% is the share that failed, 12 of 80.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>Final test checks every packed chip again: the package, hot and cold, and at full speed.</li>
+<li>The bathtub curve is a model of failure rate over a life: early failures, a long flat useful life, then wear-out.</li>
+<li>Burn-in makes weak chips fail in the factory. It removes them; it never makes the survivors stronger, and it costs time, parts and some life.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-final-test">Final test</a></li>
+<li><a href="#term-handler">handler</a></li>
+<li><a href="#term-failure-rate">failure rate</a></li>
+<li><a href="#term-bathtub-curve">bathtub curve</a></li>
+<li><a href="#term-infant-mortality">infant mortality</a></li>
+<li><a href="#term-wear-out">Wear-out</a></li>
+<li><a href="#term-burn-in">Burn-in</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(6)</span></summary>
+<ol>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap1_lect01_overview.pdf">Test Process Overview</a>, lecture slides for CMPE 418, University of Maryland, Baltimore County, Fall 2004. Read on 9 December 2026.</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr124.htm">8.1.2.4. Bathtub curve</a>, NIST/SEMATECH e-Handbook of Statistical Methods, NIST, undated. Read on 9 December 2026.</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr161.htm">8.1.6.1. Exponential</a>, NIST/SEMATECH e-Handbook of Statistical Methods, NIST, undated. Read on 9 December 2026.</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr14.htm">8.1.4. What is physical acceleration and how do we model it?</a>, NIST/SEMATECH e-Handbook of Statistical Methods, NIST, undated. Read on 9 December 2026.</li>
+<li><a href="https://en.wikipedia.org/w/index.php?title=Burn-in&amp;oldid=1366999314">Burn-in</a>, Wikipedia, revision of 31 July 2026 (background only). Read on 9 December 2026.</li>
+<li><a href="https://en.wikipedia.org/w/index.php?title=Bathtub_curve&amp;oldid=1373535765">Bathtub curve</a>, Wikipedia, revision of 6 September 2026 (background only). Read on 9 December 2026.</li>
+</ol>
+<p>Also used: our lesson <a href="/knowledge/wafer-to-chip/">From wafer to finished chip</a> (final test, handlers and test temperatures).</p>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 5 of 8 in Testing chips in the factory</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
