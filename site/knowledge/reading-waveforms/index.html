@@ -48,7 +48,7 @@
 <meta name="robots" content="noindex" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Reading waveforms","item":"https://ip.nirmaan.online/knowledge/reading-waveforms/"}]},{"@type":"LearningResource","name":"Reading waveforms","description":"Cursor, radix and edges: reading what the run did, at the right instant.","url":"https://ip.nirmaan.online/knowledge/reading-waveforms/","educationalLevel":"For students","timeRequired":"PT10M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Reading waveforms","item":"https://ip.nirmaan.online/knowledge/reading-waveforms/"}]},{"@type":"LearningResource","name":"Reading waveforms","description":"Cursor, radix and edges: reading what the run did, at the right instant.","url":"https://ip.nirmaan.online/knowledge/reading-waveforms/","educationalLevel":"For students","timeRequired":"PT11M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -127,7 +127,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Testbenches from zero</li><li aria-current="page">Reading waveforms</li></ol></nav>
-<p class="eyebrow">Lesson 6 of 7 in Testbenches from zero · About 10 minutes · For students</p>
+<p class="eyebrow">Lesson 6 of 7 in Testbenches from zero · About 11 minutes · For students</p>
 <p class="kdraft">Draft: this lesson belongs to Testbenches from zero, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
@@ -138,7 +138,7 @@
 <p><b>You will be able to</b></p>
 <ul>
 <li>predict the value a flip-flop captured at a clock edge by reading its input just before the edge, not at it;</li>
-<li>predict how one value reads in binary, decimal and hex, including a hex digit that reads x when one of its four bits is unknown;</li>
+<li>predict how one value reads in binary, decimal and hex, including a hex digit that these drawings write as x when one of its four bits is unknown;</li>
 <li>trace a failing run back from its first mismatch to the edge where a signal first went wrong.</li>
 </ul>
 </div>
@@ -226,9 +226,9 @@ b1001 %
 <section class="band" id="stop-4">
 <div class="wrap">
 <h2>At the edge, or just before it?</h2>
-<p>With the cursor on the 105 ns edge, the readout gives count = A: count after the edge. The <a href="/knowledge/flip-flops/#term-flip-flop">flip-flops</a> of a register fed by count took what count was just before the edge, 9. prev shows it: 9 at 105 ns, and A only at the next edge.</p>
+<p>With the cursor on the 105 ns edge, the readout gives count = A, the value after the edge. A dump lists each change under its time with the new value, so a viewer's cursor on an edge's time also gives the value after the change. The <a href="/knowledge/flip-flops/#term-flip-flop">flip-flops</a> of a register fed by count took what count was just before the edge, 9. prev shows it: 9 at 105 ns, and A only at the next edge.</p>
 <p>The reason is the order of work in one time step. At the edge, every flip-flop on clk reads its input first; their nonblocking assignments update afterwards, still at 105 ns, and this run's dump keeps the values once the step is done. So at an edge's time, a signal driven by a flip-flop on the same clock, or by a bench that drives with <code>&lt;=</code>, already shows its new value.</p>
-<p>To find what a flip-flop captured at an edge, read its input just before the edge: the value its band had up to the edge line, or the cursor one point back.</p>
+<p>To find what a flip-flop captured at an edge, read its input just before the edge: the value its band had up to the edge line, or, for a signal that changes only at these edges, the cursor one point back. A check reads where nothing it checks is changing: this bench reads count at the falling edge, half a period from the rising edges where count changes.</p>
 </div>
 </section>
 
@@ -238,7 +238,7 @@ b1001 %
 <p>The run printed eleven mismatches. The first two:</p>
 <pre class="kcode" tabindex="0" role="group" aria-label="The first two mismatch lines the run printed">110 ns: count=10 expected=0 MISMATCH (count was 9)
 120 ns: count=0 expected=1 MISMATCH (count was 10)</pre>
-<p>and, last, <code>checks=21 errors=11 FAIL</code>. Start from the first mismatch: later ones can follow from it. After one wrong step, count and expected stay one step apart, so every later check fails; eleven errors, one bug.</p>
+<p>and, last, <code>checks=21 errors=11 FAIL</code>. Start from the first mismatch: later ones can follow from it. In this run, after one wrong step count stays one step behind expected, so every later check fails: eleven errors, one bug.</p>
 <p>Then work back, as the worked example below does: from the check to the rising edge that made the checked value, to the inputs just before that edge. Here that leads to the step from 9 to A, made by the wrap compare in the design:</p>
 <pre class="kcode" tabindex="0" role="group" aria-label="counter.sv, the design with the planted bug"><code>`timescale 1ns/1ns
 // Counts 0 to 9 and back to 0, by the specification.
@@ -262,11 +262,11 @@ endmodule</code></pre>
 <section class="band" id="stop-6">
 <div class="wrap">
 <h2>What a dump leaves out</h2>
-<p>A dump keeps one value per signal per time step: this run's does, and Verilator's manual says the same of its traces (its waveform dumps). A signal can change and change back inside one step: in a second small run, p goes to 1 and back to 0 at 20 ns, and the dump has a line for p at 20 ns that says 0. No waveform of that run shows the 1.</p>
-<p>A dump also holds only signals. count + 1, the value count's flip-flops take in at an edge, is an expression in counter.sv, not a signal, so no row shows it. A signal left out of <code>$dumpvars</code> has no row either.</p>
+<p>This run's dump keeps one value per signal per time step, and Verilator's manual says the same of its traces (its waveform dumps). A signal can change and change back inside one step: in a second small run, p goes to 1 and back to 0 at 20 ns, and the dump has a line for p at 20 ns that says 0. No waveform of that run shows the 1.</p>
+<p>A dump also holds only signals. The value count's flip-flops take in at an edge (count + 1, or 0) comes from an expression in counter.sv, not a signal, so no row shows it. A signal left out of <code>$dumpvars</code> has no row either.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: hidden changes and FST</summary>
-<p>Verilator's toggle coverage counts every change of a bit, brief changes inside a time step included, so it can count more toggles than a trace shows. For long runs, <code>vvp</code> can write FST instead of VCD, which GTKWave loads faster.</p>
+<p>Verilator's toggle coverage counts every change of a bit, brief changes inside a time step included, so it can count more toggles than a trace shows. <code>vvp</code> can also write FST, a format the Icarus manual calls faster and more compact for GTKWave.</p>
 </details>
 </div>
 </section>
@@ -403,7 +403,7 @@ endmodule</code></pre>
 <ul>
 <li data-kit-for="a">Not quite: only if the bench runs first, which is not promised.</li>
 <li data-kit-for="b">Not quite: only if the flip-flop runs first, which is not promised.</li>
-<li data-kit-for="c" data-kit-right>Yes: a race. Drive with <code>&lt;=</code> or away from the edge, and the answer is 0.</li>
+<li data-kit-for="c" data-kit-right>Yes: a race between the bench's write of d and the flip-flop's read of it. Drive d with <code>&lt;=</code> and the flip-flop takes 0 every time.</li>
 </ul>
 </details>
 </fieldset>
@@ -415,7 +415,7 @@ endmodule</code></pre>
 <h2>In one minute</h2>
 <ul class="kmin">
 <li>At a clock edge's time, the dump already shows what the edge did; a flip-flop captured its input as it was just before the edge.</li>
-<li>The radix changes only how bits are written: 1010 is A in hex and 10 in decimal. One unknown bit makes its hex digit x, so read such a value in binary.</li>
+<li>The radix changes only how bits are written: 1010 is A in hex and 10 in decimal. In these drawings one unknown bit makes its hex digit x, so read such a value in binary.</li>
 <li>Work back from the first mismatch: the edge that made the checked value, the inputs just before it, then the logic between.</li>
 </ul>
 </div>
