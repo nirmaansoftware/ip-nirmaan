@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding a state machine · IP Nirmaan Knowledge</title>
+<meta name="description" content="Three parts, two blocks: a state diagram turned into code.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/coding-a-state-machine/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/coding-a-state-machine/">
+<meta property="og:title" content="Coding a state machine">
+<meta property="og:description" content="Three parts, two blocks: a state diagram turned into code.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kfig{margin:var(--s2) 0 0}.kpair{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));align-items:start}.kpair figure{margin:0}.kpair svg,.ktry svg{display:block;width:100%;max-width:22rem;height:auto}.kscroll{overflow-x:auto}.kscroll .kd-wave{display:block;width:100%;min-width:56rem;max-width:70rem;height:auto}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center;white-space:nowrap;padding-inline:.3rem}.kcode{margin:0;padding:var(--s2);border:1px solid var(--line-2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5}main code{font-variant-ligatures:none}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/fsm.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/fsm.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Coding a state machine","item":"https://ip.nirmaan.online/knowledge/coding-a-state-machine/"}]},{"@type":"LearningResource","name":"Coding a state machine","description":"Three parts, two blocks: a state diagram turned into code.","url":"https://ip.nirmaan.online/knowledge/coding-a-state-machine/","educationalLevel":"For students","timeRequired":"PT9M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>State machines in RTL</li><li aria-current="page">Coding a state machine</li></ol></nav>
+<p class="eyebrow">Lesson 1 of 4 in State machines in RTL · About 9 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to State machines in RTL, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Coding a state machine</h1>
+<p class="lead" id="in-one-line">In code, a state machine is a register that holds its present step, logic that picks the next step from the present step and the inputs, and logic that sets the outputs; the step changes only when the clock ticks.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>trace a state machine written in SystemVerilog through an input sequence, cycle by cycle;</li>
+<li>explain which lines become the state register, the next-state logic and the output logic;</li>
+<li>predict when <code>next</code> and <code>state</code> change after an input changes between clock edges.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> <a href="/knowledge/moore-and-mealy/">State machines: Moore and Mealy</a>, Modules, ports and hierarchy, <a href="/knowledge/accidental-latch/">Combinational logic and the accidental latch</a>, <a href="/knowledge/blocking-and-nonblocking/">Sequential logic: blocking and nonblocking</a>, <a href="/knowledge/resets/">Resets</a> and <a href="/knowledge/seeing-your-design/">Seeing your design: a first testbench and waveform</a>.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (11)</summary><ol><li><a href="#picture">A crossing light: diagram, code and run</a></li><li><a href="#stop-1">Naming the states: an enumerated type</a></li><li><a href="#stop-2">The state register</a></li><li><a href="#stop-3">Next-state logic in always_comb</a></li><li><a href="#stop-4">Outputs from the state</a></li><li><a href="#stop-5">Reading the run: logic at once, the register at the edge</a></li><li><a href="#example">Worked example: the whole recorded run</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band" id="picture">
+<div class="wrap">
+<h2>A crossing light: diagram, code and run</h2>
+<p>A crossing light is a <a href="/knowledge/moore-and-mealy/#term-state-machine">state machine</a>. In GO, output <code>go</code> is 1. A press, input <code>req</code>, moves it to STOPPING; then each <code>tick</code>, a one-clock pulse from a timer, moves it on: WALK (output <code>walk</code> is 1), ENDING, GO. Below are its <a href="/knowledge/moore-and-mealy/#term-state-diagram">state diagram</a> (under each name, <code>go</code> then <code>walk</code>; on each arrow, <code>req</code> then <code>tick</code>, - for either) and its whole code: one module, a block of hardware whose ports are its input and output wires.</p>
+<div class="kpair">
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-fsm" id="cs-fsm" viewBox="0 0 377 377" role="img" aria-label="State diagram of the crossing controller, GO first. GO (go 1) moves to STOPPING when req is 1; STOPPING to WALK (walk 1), WALK to ENDING and ENDING to GO when tick is 1. Otherwise each state stays."><g class="kd-arc" id="cs-fsm-t0" data-t="0" data-from="GO" data-to="GO"><path class="kd-edge" d="M67.8 201.9C25.3 234.3 25.3 142.7 67.8 175.1"/><polygon class="kd-head" points="67.8,175.1 56.8,173 62.8,165"/><text class="kd-cond" x="13.1" y="193.5" text-anchor="middle">0-</text></g><g class="kd-arc" id="cs-fsm-t1" data-t="1" data-from="GO" data-to="STOPPING"><path class="kd-edge" d="M112.1 168.7L168.7 112.1"/><polygon class="kd-head" points="168.7,112.1 165.2,122.7 158.1,115.7"/><text class="kd-cond" x="129.1" y="156.7" text-anchor="middle">1-</text></g><g class="kd-arc" id="cs-fsm-t2" data-t="2" data-from="STOPPING" data-to="STOPPING"><path class="kd-edge" d="M175.1 67.8C142.7 25.3 234.3 25.3 201.9 67.8"/><polygon class="kd-head" points="201.9,67.8 204,56.8 212,62.8"/><text class="kd-cond" x="188.5" y="18.1" text-anchor="middle">-0</text></g><g class="kd-arc" id="cs-fsm-t3" data-t="3" data-from="STOPPING" data-to="WALK"><path class="kd-edge" d="M208.3 112.1L264.9 168.7"/><polygon class="kd-head" points="264.9,168.7 254.3,165.2 261.3,158.1"/><text class="kd-cond" x="225.3" y="134.1" text-anchor="middle">-1</text></g><g class="kd-arc" id="cs-fsm-t4" data-t="4" data-from="WALK" data-to="WALK"><path class="kd-edge" d="M309.2 175.1C351.7 142.7 351.7 234.3 309.2 201.9"/><polygon class="kd-head" points="309.2,201.9 320.2,204 314.2,212"/><text class="kd-cond" x="363.9" y="193.5" text-anchor="middle">-0</text></g><g class="kd-arc" id="cs-fsm-t5" data-t="5" data-from="WALK" data-to="ENDING"><path class="kd-edge" d="M264.9 208.3L208.3 264.9"/><polygon class="kd-head" points="208.3,264.9 211.8,254.3 218.9,261.3"/><text class="kd-cond" x="247.9" y="230.3" text-anchor="middle">-1</text></g><g class="kd-arc" id="cs-fsm-t6" data-t="6" data-from="ENDING" data-to="ENDING"><path class="kd-edge" d="M201.9 309.2C234.3 351.7 142.7 351.7 175.1 309.2"/><polygon class="kd-head" points="175.1,309.2 173,320.2 165,314.2"/><text class="kd-cond" x="188.5" y="368.9" text-anchor="middle">-0</text></g><g class="kd-arc" id="cs-fsm-t7" data-t="7" data-from="ENDING" data-to="GO"><path class="kd-edge" d="M168.7 264.9L112.1 208.3"/><polygon class="kd-head" points="112.1,208.3 122.7,211.8 115.7,218.9"/><text class="kd-cond" x="151.7" y="252.9" text-anchor="middle">-1</text></g><g class="kd-init"><path class="kd-edge" d="M71.3 242.6L82.2 214.6"/><polygon class="kd-head" points="82.2,214.6 83.2,225.7 73.9,222.1"/></g><g class="kd-state" id="cs-fsm-s-GO" data-state="GO"><circle class="kd-node" cx="92.3" cy="188.5" r="28"/><text class="kd-sname" x="92.3" y="186.5" text-anchor="middle">GO</text><text class="kd-sout" x="92.3" y="204.5" text-anchor="middle">10</text></g><g class="kd-state" id="cs-fsm-s-STOPPING" data-state="STOPPING"><circle class="kd-node" cx="188.5" cy="92.3" r="28"/><text class="kd-sname" x="188.5" y="90.3" text-anchor="middle">STOPPING</text><text class="kd-sout" x="188.5" y="108.3" text-anchor="middle">00</text></g><g class="kd-state" id="cs-fsm-s-WALK" data-state="WALK"><circle class="kd-node" cx="284.7" cy="188.5" r="28"/><text class="kd-sname" x="284.7" y="186.5" text-anchor="middle">WALK</text><text class="kd-sout" x="284.7" y="204.5" text-anchor="middle">01</text></g><g class="kd-state" id="cs-fsm-s-ENDING" data-state="ENDING"><circle class="kd-node" cx="188.5" cy="284.7" r="28"/><text class="kd-sname" x="188.5" y="282.7" text-anchor="middle">ENDING</text><text class="kd-sout" x="188.5" y="300.7" text-anchor="middle">00</text></g></svg>
+<figcaption class="cap">The crossing controller</figcaption>
+</figure>
+<figure>
+<div class="kscroll" tabindex="0" role="group" aria-label="crossing.sv; scrolls sideways on a narrow screen">
+<pre class="kcode"><code>`timescale 1ns/1ns
+module crossing (
+    input  logic clk,
+    input  logic rst_n,
+    input  logic req,
+    input  logic tick,
+    output logic go,
+    output logic walk
+);
+    typedef enum logic [1:0] {GO, STOPPING, WALK, ENDING} state_t;
+    state_t state, next;
+
+    // 1. State register: flip-flops, loaded at each rising edge
+    always_ff @(posedge clk or negedge rst_n)
+        if (!rst_n) state &lt;= GO;
+        else        state &lt;= next;
+
+    // 2. Next-state logic: stay, unless an arrow is taken
+    always_comb begin
+        next = state;
+        case (state)
+            GO:       if (req)  next = STOPPING;
+            STOPPING: if (tick) next = WALK;
+            WALK:     if (tick) next = ENDING;
+            ENDING:   if (tick) next = GO;
+            default:            next = GO;
+        endcase
+    end
+
+    // 3. Output logic: from the state alone
+    assign go   = (state == GO);
+    assign walk = (state == WALK);
+endmodule
+</code></pre>
+</div>
+<figcaption class="cap">crossing.sv, in SystemVerilog</figcaption>
+</figure>
+</div>
+<p>A testbench drives the inputs and records every change. <code>clk</code> rises every 10 ns from 10 ns; reset ends at 15 ns, in GO.</p>
+<figure class="kfig" id="cs-player" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="cs-wave" viewBox="0 0 828 308" role="img" aria-label="Waveform of the recorded run, 20 to 54 ns, one column per change from 20 to 52 ns. clk rises at 20, 30, 40 and 50 ns. req is 1 from 22 to 32 ns, tick from 42 to 52 ns. next, state and go are in the table below."><g class="kd-cycle" id="cs-wave-c0" data-cycle="0" data-t0="20" data-t1="22" data-x0="96" data-x1="160" data-time="20 ns" data-values="clk=1;req=0;tick=0;next=0;state=0;go=1"><rect class="kd-slot" x="96" y="8" width="64" height="264"/></g><g class="kd-cycle" id="cs-wave-c1" data-cycle="1" data-t0="22" data-t1="25" data-x0="160" data-x1="224" data-time="22 ns" data-values="clk=1;req=1;tick=0;next=1;state=0;go=1"><rect class="kd-slot" x="160" y="8" width="64" height="264"/></g><g class="kd-cycle" id="cs-wave-c2" data-cycle="2" data-t0="25" data-t1="30" data-x0="224" data-x1="288" data-time="25 ns" data-values="clk=0;req=1;tick=0;next=1;state=0;go=1"><rect class="kd-slot" x="224" y="8" width="64" height="264"/></g><g class="kd-cycle" id="cs-wave-c3" data-cycle="3" data-t0="30" data-t1="32" data-x0="288" data-x1="352" data-time="30 ns" data-values="clk=1;req=1;tick=0;next=1;state=1;go=0"><rect class="kd-slot" x="288" y="8" width="64" height="264"/></g><g class="kd-cycle" id="cs-wave-c4" data-cycle="4" data-t0="32" data-t1="35" data-x0="352" data-x1="416" data-time="32 ns" data-values="clk=1;req=0;tick=0;next=1;state=1;go=0"><rect class="kd-slot" x="352" y="8" width="64" height="264"/></g><g class="kd-cycle" id="cs-wave-c5" data-cycle="5" data-t0="35" data-t1="40" data-x0="416" data-x1="480" data-time="35 ns" data-values="clk=0;req=0;tick=0;next=1;state=1;go=0"><rect class="kd-slot" x="416" y="8" width="64" height="264"/></g><g class="kd-cycle" id="cs-wave-c6" data-cycle="6" data-t0="40" data-t1="42" data-x0="480" data-x1="544" data-time="40 ns" data-values="clk=1;req=0;tick=0;next=1;state=1;go=0"><rect class="kd-slot" x="480" y="8" width="64" height="264"/></g><g class="kd-cycle" id="cs-wave-c7" data-cycle="7" data-t0="42" data-t1="45" data-x0="544" data-x1="608" data-time="42 ns" data-values="clk=1;req=0;tick=1;next=2;state=1;go=0"><rect class="kd-slot" x="544" y="8" width="64" height="264"/></g><g class="kd-cycle" id="cs-wave-c8" data-cycle="8" data-t0="45" data-t1="50" data-x0="608" data-x1="672" data-time="45 ns" data-values="clk=0;req=0;tick=1;next=2;state=1;go=0"><rect class="kd-slot" x="608" y="8" width="64" height="264"/></g><g class="kd-cycle" id="cs-wave-c9" data-cycle="9" data-t0="50" data-t1="52" data-x0="672" data-x1="736" data-time="50 ns" data-values="clk=1;req=0;tick=1;next=3;state=2;go=0"><rect class="kd-slot" x="672" y="8" width="64" height="264"/></g><g class="kd-cycle" id="cs-wave-c10" data-cycle="10" data-t0="52" data-t1="54" data-x0="736" data-x1="800" data-time="52 ns" data-values="clk=1;req=0;tick=0;next=2;state=2;go=0"><rect class="kd-slot" x="736" y="8" width="64" height="264"/></g><g class="kd-sig kd-sig-bit" data-signal="clk"><text class="kd-name" x="84" y="35" text-anchor="end">clk</text><path class="kd-line" d="M96 16H224"/><path class="kd-line" d="M224 44H288"/><path class="kd-line kd-edge" d="M224 16V44"/><path class="kd-line" d="M288 16H416"/><path class="kd-line kd-edge" d="M288 16V44"/><path class="kd-line" d="M416 44H480"/><path class="kd-line kd-edge" d="M416 16V44"/><path class="kd-line" d="M480 16H608"/><path class="kd-line kd-edge" d="M480 16V44"/><path class="kd-line" d="M608 44H672"/><path class="kd-line kd-edge" d="M608 16V44"/><path class="kd-line" d="M672 16H800"/><path class="kd-line kd-edge" d="M672 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="req"><text class="kd-name" x="84" y="79" text-anchor="end">req</text><path class="kd-line" d="M96 88H160"/><path class="kd-line" d="M160 60H352"/><path class="kd-line kd-edge" d="M160 60V88"/><path class="kd-line" d="M352 88H800"/><path class="kd-line kd-edge" d="M352 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="tick"><text class="kd-name" x="84" y="123" text-anchor="end">tick</text><path class="kd-line" d="M96 132H544"/><path class="kd-line" d="M544 104H736"/><path class="kd-line kd-edge" d="M544 104V132"/><path class="kd-line" d="M736 132H800"/><path class="kd-line kd-edge" d="M736 104V132"/></g><g class="kd-sig kd-sig-bus" data-signal="next" data-kit-answer=""><text class="kd-name" x="84" y="167" text-anchor="end">next</text><polygon class="kd-bus" points="96,162 100,148 156,148 160,162 156,176 100,176"/><text class="kd-val" x="128" y="167" text-anchor="middle">0</text><polygon class="kd-bus" points="160,162 164,148 540,148 544,162 540,176 164,176"/><text class="kd-val" x="352" y="167" text-anchor="middle">1</text><polygon class="kd-bus" points="544,162 548,148 668,148 672,162 668,176 548,176"/><text class="kd-val" x="608" y="167" text-anchor="middle">2</text><polygon class="kd-bus" points="672,162 676,148 732,148 736,162 732,176 676,176"/><text class="kd-val" x="704" y="167" text-anchor="middle">3</text><polygon class="kd-bus" points="736,162 740,148 796,148 800,162 796,176 740,176"/><text class="kd-val" x="768" y="167" text-anchor="middle">2</text></g><g class="kd-sig kd-sig-bus" data-signal="state" data-kit-answer=""><text class="kd-name" x="84" y="211" text-anchor="end">state</text><polygon class="kd-bus" points="96,206 100,192 284,192 288,206 284,220 100,220"/><text class="kd-val" x="192" y="211" text-anchor="middle">0</text><polygon class="kd-bus" points="288,206 292,192 668,192 672,206 668,220 292,220"/><text class="kd-val" x="480" y="211" text-anchor="middle">1</text><polygon class="kd-bus" points="672,206 676,192 796,192 800,206 796,220 676,220"/><text class="kd-val" x="736" y="211" text-anchor="middle">2</text></g><g class="kd-sig kd-sig-bit" data-signal="go" data-kit-answer=""><text class="kd-name" x="84" y="255" text-anchor="end">go</text><path class="kd-line" d="M96 236H288"/><path class="kd-line" d="M288 264H800"/><path class="kd-line kd-edge" d="M288 236V264"/></g><path class="kd-tick" d="M96 272v6M160 272v6M224 272v6M288 272v6M352 272v6M416 272v6M480 272v6M544 272v6M608 272v6M672 272v6M736 272v6M800 272v6"/><text class="kd-time" x="96" y="296" text-anchor="middle">20 ns</text><text class="kd-time" x="160" y="296" text-anchor="middle">22 ns</text><text class="kd-time" x="224" y="296" text-anchor="middle">25 ns</text><text class="kd-time" x="288" y="296" text-anchor="middle">30 ns</text><text class="kd-time" x="352" y="296" text-anchor="middle">32 ns</text><text class="kd-time" x="416" y="296" text-anchor="middle">35 ns</text><text class="kd-time" x="480" y="296" text-anchor="middle">40 ns</text><text class="kd-time" x="544" y="296" text-anchor="middle">42 ns</text><text class="kd-time" x="608" y="296" text-anchor="middle">45 ns</text><text class="kd-time" x="672" y="296" text-anchor="middle">50 ns</text><text class="kd-time" x="736" y="296" text-anchor="middle">52 ns</text><text class="kd-time" x="800" y="296" text-anchor="middle">54 ns</text><path class="kd-cursor" id="cs-wave-cursor" d="M0 8V272"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the run">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">req rises at 22 ns, between the rising edges at 20 and 30 ns. Predict when next changes and when state changes, then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="cs-wave-table"><caption>The run, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">clk</th><th scope="col">req</th><th scope="col">tick</th><th scope="col" data-kit-answer="">next</th><th scope="col" data-kit-answer="">state</th><th scope="col" data-kit-answer="">go</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>20 ns</td><td>1</td><td>0</td><td>0</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td></tr><tr data-cycle="1"><th scope="row">1</th><td>22 ns</td><td>1</td><td>1</td><td>0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td></tr><tr data-cycle="2"><th scope="row">2</th><td>25 ns</td><td>0</td><td>1</td><td>0</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td><td data-kit-answer="">1</td></tr><tr data-cycle="3"><th scope="row">3</th><td>30 ns</td><td>1</td><td>1</td><td>0</td><td data-kit-answer="">1</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>32 ns</td><td>1</td><td>0</td><td>0</td><td data-kit-answer="">1</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>35 ns</td><td>0</td><td>0</td><td>0</td><td data-kit-answer="">1</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td></tr><tr data-cycle="6"><th scope="row">6</th><td>40 ns</td><td>1</td><td>0</td><td>0</td><td data-kit-answer="">1</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td></tr><tr data-cycle="7"><th scope="row">7</th><td>42 ns</td><td>1</td><td>0</td><td>1</td><td data-kit-answer="">2</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td></tr><tr data-cycle="8"><th scope="row">8</th><td>45 ns</td><td>0</td><td>0</td><td>1</td><td data-kit-answer="">2</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td></tr><tr data-cycle="9"><th scope="row">9</th><td>50 ns</td><td>1</td><td>0</td><td>1</td><td data-kit-answer="">3</td><td data-kit-answer="">2</td><td data-kit-answer="">0</td></tr><tr data-cycle="10"><th scope="row">10</th><td>52 ns</td><td>1</td><td>0</td><td>0</td><td data-kit-answer="">2</td><td data-kit-answer="">2</td><td data-kit-answer="">0</td></tr></tbody></table>
+</div>
+</figure>
+<ul class="kfig" data-kit-answer="cs-player">
+<li>22 ns: <code>next</code> turns 1 (STOPPING) the moment <code>req</code> rises. It is logic.</li>
+<li>30 ns: <code>state</code>, a register, takes it at the rising edge, and <code>go</code> falls with it.</li>
+</ul>
+<p class="cap">Drawn from a recorded run of crossing.sv in Icarus Verilog: 20 to 54 ns of a run from 0 to 95 ns, one column per change, not to scale. <code>state</code> and <code>next</code> show numbers: GO 0, STOPPING 1, WALK 2, ENDING 3. Simplified model: no gate delays, so <code>next</code> changes the instant an input does.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Naming the states: an enumerated type</h2>
+<p>An <dfn id="term-enumerated-type">enumerated type</dfn> is a type whose values are a list of names, each standing for a number: by default the first 0, the next 1, and so on. The line <code>typedef enum logic [1:0] {GO, STOPPING, WALK, ENDING} state_t;</code> makes one called <code>state_t</code>, 2 bits wide, so GO is 0, STOPPING 1, WALK 2 and ENDING 3: <a href="/knowledge/moore-and-mealy/#term-binary-encoding">binary encoding</a>. <code>state</code> and <code>next</code> have this type, and the code says GO, never 0. A tool refuses a plain number there, which catches slips.</p>
+<p>Give the width: without <code>logic [1:0]</code> the type is an <code>int</code>: 32 bits, each only 0 or 1. Style rules ask for <code>logic</code> and <code>$clog2(N)</code> bits (log2 of N, rounded up) for N names.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>The state register</h2>
+<p>The <code>always_ff</code> block (Sequential logic: blocking and nonblocking) is the state register, with an asynchronous active-low reset (Resets): once <code>rst_n</code> is 0, without waiting for an edge, <code>state</code> holds GO; otherwise, at each rising edge, it copies <code>next</code> with a nonblocking assignment, <code>&lt;=</code>. Nothing else happens in it. <code>state</code> is 2 bits, so it describes two flip-flops, the only ones in the file.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Next-state logic in always_comb</h2>
+<p>The <code>always_comb</code> block is the <a href="/knowledge/moore-and-mealy/#term-next-state-logic">next-state logic</a>, worked out again whenever <code>state</code>, <code>req</code> or <code>tick</code> changes. Its first line, <code>next = state;</code>, says "stay"; the <code>case</code> then follows the arrow out of the present state.</p>
+<p>When no arrow is taken, <code>next</code> keeps that value. So every path assigns <code>next</code>, no latch (a store keeping an old value of <code>next</code>) is inferred (Combinational logic and the accidental latch), and no <code>if</code> needs an <code>else</code>. The <code>default</code> line sends a pattern no name uses back to GO; four names use all four 2-bit patterns, so in hardware it is never taken here.</p>
+<p>This is <dfn id="term-two-block-style">two-block style</dfn>: the state register in one <code>always_ff</code> block, the next-state logic in one <code>always_comb</code> block, and the outputs worked out from the state, in that block or, as here, in <code>assign</code> lines.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Outputs from the state</h2>
+<p><code>assign go = (state == GO);</code> and <code>assign walk = (state == WALK);</code> are the output logic: an <code>assign</code> keeps its left side equal to its right side at all times. They read <code>state</code> alone, so this is a <a href="/knowledge/moore-and-mealy/#term-moore-machine">Moore machine</a>: <code>go</code> and <code>walk</code> change only when <code>state</code> does, just after a rising edge. In the run, <code>go</code> falls at 30 ns and <code>walk</code> rises at 50 ns. Mind the case: <code>go</code> is an output, GO a state.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: other layouts, and unique case</summary>
+<p>The outputs can have an <code>always_comb</code> block of their own, or share the one that sets <code>next</code>, each given a default first. They can also be worked out from <code>next</code> and stored in flip-flops in the <code>always_ff</code> block: they then change at the same edge as <code>state</code> and cannot glitch. Writing <code>unique case</code> asks the simulator to report a value that matches no item, or more than one, and lets synthesis assume neither happens.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Reading the run: logic at once, the register at the edge</h2>
+<p><code>next</code> is logic, so it follows the inputs at once; <code>state</code> is a register, so it waits for a rising edge. Between edges, <code>next</code> shows where the machine will go if the inputs stay as they are; only the edge makes it so.</p>
+<p>From 50 to 52 ns <code>next</code> shows 3, ENDING, because <code>tick</code> is still 1 just after the edge that took WALK. <code>tick</code> falls at 52 ns, <code>next</code> goes back to 2, and the edge at 60 ns sees <code>tick</code> at 0: <code>state</code> stays WALK.</p>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: the whole recorded run</h2>
+<p>Reset holds GO from 0 ns, through the edge at 10 ns. req is 1 from 22 to 32 ns; tick from 42 to 52, 62 to 72 and 82 to 92 ns.</p>
+<ul>
+<li>22 ns: req 1, so next is STOPPING; at 30 ns state is STOPPING and go 0.</li>
+<li>40 ns: tick is 0, so it stays. 42 ns: next WALK; at 50 ns state is WALK and walk 1.</li>
+<li>62 ns: next ENDING; at 70 ns state is ENDING and walk 0.</li>
+<li>82 ns: next GO; at 90 ns state is GO and go 1.</li>
+</ul>
+<p>So go is 1 before 30 ns and from 90 ns, walk from 50 to 70 ns: each change at an edge, 8 ns after the input that caused it.</p>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>The same machine, other inputs (<code>req</code>, <code>tick</code>) in clocks 1 to 8: 10, 01, 10, 11, 10, 01, 01, 10. In clocks 3 to 5 someone presses again, during WALK and ENDING. Say each next state before you step.</p>
+<figure class="kfig ktry" data-kit="fsm" data-kit-predict data-kit-say="Clock {k}: in {s} with {i}, so {o}; at the next rising edge it moves to {n}.">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-fsm" id="cs-try" viewBox="0 0 377 377" role="img" aria-label="The crossing controller again, with the same states, outputs and arrows as the diagram above."><g class="kd-arc" id="cs-try-t0" data-t="0" data-from="GO" data-to="GO"><path class="kd-edge" d="M67.8 201.9C25.3 234.3 25.3 142.7 67.8 175.1"/><polygon class="kd-head" points="67.8,175.1 56.8,173 62.8,165"/><text class="kd-cond" x="13.1" y="193.5" text-anchor="middle">0-</text></g><g class="kd-arc" id="cs-try-t1" data-t="1" data-from="GO" data-to="STOPPING"><path class="kd-edge" d="M112.1 168.7L168.7 112.1"/><polygon class="kd-head" points="168.7,112.1 165.2,122.7 158.1,115.7"/><text class="kd-cond" x="129.1" y="156.7" text-anchor="middle">1-</text></g><g class="kd-arc" id="cs-try-t2" data-t="2" data-from="STOPPING" data-to="STOPPING"><path class="kd-edge" d="M175.1 67.8C142.7 25.3 234.3 25.3 201.9 67.8"/><polygon class="kd-head" points="201.9,67.8 204,56.8 212,62.8"/><text class="kd-cond" x="188.5" y="18.1" text-anchor="middle">-0</text></g><g class="kd-arc" id="cs-try-t3" data-t="3" data-from="STOPPING" data-to="WALK"><path class="kd-edge" d="M208.3 112.1L264.9 168.7"/><polygon class="kd-head" points="264.9,168.7 254.3,165.2 261.3,158.1"/><text class="kd-cond" x="225.3" y="134.1" text-anchor="middle">-1</text></g><g class="kd-arc" id="cs-try-t4" data-t="4" data-from="WALK" data-to="WALK"><path class="kd-edge" d="M309.2 175.1C351.7 142.7 351.7 234.3 309.2 201.9"/><polygon class="kd-head" points="309.2,201.9 320.2,204 314.2,212"/><text class="kd-cond" x="363.9" y="193.5" text-anchor="middle">-0</text></g><g class="kd-arc" id="cs-try-t5" data-t="5" data-from="WALK" data-to="ENDING"><path class="kd-edge" d="M264.9 208.3L208.3 264.9"/><polygon class="kd-head" points="208.3,264.9 211.8,254.3 218.9,261.3"/><text class="kd-cond" x="247.9" y="230.3" text-anchor="middle">-1</text></g><g class="kd-arc" id="cs-try-t6" data-t="6" data-from="ENDING" data-to="ENDING"><path class="kd-edge" d="M201.9 309.2C234.3 351.7 142.7 351.7 175.1 309.2"/><polygon class="kd-head" points="175.1,309.2 173,320.2 165,314.2"/><text class="kd-cond" x="188.5" y="368.9" text-anchor="middle">-0</text></g><g class="kd-arc" id="cs-try-t7" data-t="7" data-from="ENDING" data-to="GO"><path class="kd-edge" d="M168.7 264.9L112.1 208.3"/><polygon class="kd-head" points="112.1,208.3 122.7,211.8 115.7,218.9"/><text class="kd-cond" x="151.7" y="252.9" text-anchor="middle">-1</text></g><g class="kd-init"><path class="kd-edge" d="M71.3 242.6L82.2 214.6"/><polygon class="kd-head" points="82.2,214.6 83.2,225.7 73.9,222.1"/></g><g class="kd-state" id="cs-try-s-GO" data-state="GO"><circle class="kd-node" cx="92.3" cy="188.5" r="28"/><text class="kd-sname" x="92.3" y="186.5" text-anchor="middle">GO</text><text class="kd-sout" x="92.3" y="204.5" text-anchor="middle">10</text></g><g class="kd-state" id="cs-try-s-STOPPING" data-state="STOPPING"><circle class="kd-node" cx="188.5" cy="92.3" r="28"/><text class="kd-sname" x="188.5" y="90.3" text-anchor="middle">STOPPING</text><text class="kd-sout" x="188.5" y="108.3" text-anchor="middle">00</text></g><g class="kd-state" id="cs-try-s-WALK" data-state="WALK"><circle class="kd-node" cx="284.7" cy="188.5" r="28"/><text class="kd-sname" x="284.7" y="186.5" text-anchor="middle">WALK</text><text class="kd-sout" x="284.7" y="204.5" text-anchor="middle">01</text></g><g class="kd-state" id="cs-try-s-ENDING" data-state="ENDING"><circle class="kd-node" cx="188.5" cy="284.7" r="28"/><text class="kd-sname" x="188.5" y="282.7" text-anchor="middle">ENDING</text><text class="kd-sout" x="188.5" y="300.7" text-anchor="middle">00</text></g></svg>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Step the machine through the clocks">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">In clock 3 the machine is in WALK and req is 1. Predict whether it leaves WALK at the end of clock 3, then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="Try it as a table; scrolls sideways on a narrow screen" data-kit-answer>
+<table class="kd-table kd-fsm-table" id="cs-try-table"><caption>Try it, clock by clock</caption><thead><tr><th scope="col">Clock</th><th scope="col">State</th><th scope="col">req</th><th scope="col">tick</th><th scope="col">go</th><th scope="col">walk</th><th scope="col">Next state</th></tr></thead><tbody><tr data-step="0" data-clock="1" data-state="GO" data-t="1" data-in="req=1, tick=0" data-out="go=1, walk=0" data-next="STOPPING"><th scope="row">1</th><td>GO</td><td>1</td><td>0</td><td>1</td><td>0</td><td>STOPPING</td></tr><tr data-step="1" data-clock="2" data-state="STOPPING" data-t="3" data-in="req=0, tick=1" data-out="go=0, walk=0" data-next="WALK"><th scope="row">2</th><td>STOPPING</td><td>0</td><td>1</td><td>0</td><td>0</td><td>WALK</td></tr><tr data-step="2" data-clock="3" data-state="WALK" data-t="4" data-in="req=1, tick=0" data-out="go=0, walk=1" data-next="WALK"><th scope="row">3</th><td>WALK</td><td>1</td><td>0</td><td>0</td><td>1</td><td>WALK</td></tr><tr data-step="3" data-clock="4" data-state="WALK" data-t="5" data-in="req=1, tick=1" data-out="go=0, walk=1" data-next="ENDING"><th scope="row">4</th><td>WALK</td><td>1</td><td>1</td><td>0</td><td>1</td><td>ENDING</td></tr><tr data-step="4" data-clock="5" data-state="ENDING" data-t="6" data-in="req=1, tick=0" data-out="go=0, walk=0" data-next="ENDING"><th scope="row">5</th><td>ENDING</td><td>1</td><td>0</td><td>0</td><td>0</td><td>ENDING</td></tr><tr data-step="5" data-clock="6" data-state="ENDING" data-t="7" data-in="req=0, tick=1" data-out="go=0, walk=0" data-next="GO"><th scope="row">6</th><td>ENDING</td><td>0</td><td>1</td><td>0</td><td>0</td><td>GO</td></tr><tr data-step="6" data-clock="7" data-state="GO" data-t="0" data-in="req=0, tick=1" data-out="go=1, walk=0" data-next="GO"><th scope="row">7</th><td>GO</td><td>0</td><td>1</td><td>1</td><td>0</td><td>GO</td></tr><tr data-step="7" data-clock="8" data-state="GO" data-t="1" data-in="req=1, tick=0" data-out="go=1, walk=0" data-next="STOPPING"><th scope="row">8</th><td>GO</td><td>1</td><td>0</td><td>1</td><td>0</td><td>STOPPING</td></tr></tbody></table>
+</div>
+</figure>
+<div class="quiz kone">
+<details><summary>Show what the presses did</summary><p>Nothing: no arrow out of WALK or ENDING reads req. Ticks moved it on in clocks 4 and 6; a tick in GO (clock 7) did nothing.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<fieldset class="kit-q">
+<legend>In GO, req is 1 in the first cycle only and tick is 1 in every cycle. Which states does it take at the next four rising edges?</legend>
+<label><input type="radio" name="q1" value="a"> STOPPING, WALK, ENDING, GO</label>
+<label><input type="radio" name="q1" value="b"> WALK, ENDING, GO, GO</label>
+<label><input type="radio" name="q1" value="c"> STOPPING, STOPPING, WALK, ENDING</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. GO reads only req, so the first edge takes STOPPING; each tick then moves it on.</li>
+<li data-kit-for="b">Not quite: one edge makes one move, and GO does not read tick.</li>
+<li data-kit-for="c">Not quite: tick is 1 in the second cycle, so the second edge takes WALK.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Which part of crossing.sv becomes flip-flops?</legend>
+<label><input type="radio" name="q2" value="a"> The always_comb block, because it holds next</label>
+<label><input type="radio" name="q2" value="b"> The always_ff block; the rest is logic</label>
+<label><input type="radio" name="q2" value="c"> The assign lines, because go and walk stay steady</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: always_comb is logic, worked out again at every change; it stores nothing.</li>
+<li data-kit-for="b" data-kit-right>Yes. It copies next at the rising edge: the flip-flops that hold state.</li>
+<li data-kit-for="c">Not quite: they are steady because state is; they are logic.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Rising edges at 60 and 70 ns. The crossing is in GO, and req rises at 63 ns. When does state leave GO?</legend>
+<label><input type="radio" name="q3" value="a"> At 63 ns, when req rises</label>
+<label><input type="radio" name="q3" value="b"> At 80 ns, two edges later</label>
+<label><input type="radio" name="q3" value="c"> At 70 ns; next changes at 63 ns</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is next, which is logic. state changes only at a rising edge.</li>
+<li data-kit-for="b">Not quite: the edge at 70 ns already sees next at STOPPING.</li>
+<li data-kit-for="c" data-kit-right>Yes. next shows STOPPING from 63 ns; the register takes it at the edge at 70 ns.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Why does the always_comb block start with next = state;?</legend>
+<label><input type="radio" name="q4" value="a"> So every path assigns next: no latch, and staying needs no line</label>
+<label><input type="radio" name="q4" value="b"> So the state register loads at once, without waiting for the edge</label>
+<label><input type="radio" name="q4" value="c"> So the machine goes back to GO in every cycle</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. When no arrow is taken, next keeps that value; it is never left unassigned.</li>
+<li data-kit-for="b">Not quite: it sets next, which is logic; state still waits for the edge.</li>
+<li data-kit-for="c">Not quite: it says "stay in the present state"; only the default line names GO.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From "Seeing your design": which part of a first testbench becomes hardware on the chip?</legend>
+<label><input type="radio" name="q5" value="a"> The clock line becomes the chip's clock</label>
+<label><input type="radio" name="q5" value="b"> The $dumpvars line becomes a recorder</label>
+<label><input type="radio" name="q5" value="c"> None of it: it drives and watches only in simulation</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the bench's clock exists only in the simulator.</li>
+<li data-kit-for="b">Not quite: $dumpvars is an instruction to the simulator; nothing is built.</li>
+<li data-kit-for="c" data-kit-right>Yes. A testbench is never built; only the design it drives is.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>An enumerated type names the states. Three parts: the always_ff block is the state register, the only flip-flops; always_comb is the next-state logic; the outputs come from the state.</li>
+<li>Start always_comb with next = state: every path then assigns next, so there is no latch, and only the arrows taken need a line.</li>
+<li>next is logic and follows the inputs at once; state is a register and takes next only at a rising edge: req at 22 ns, state at 30 ns.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-enumerated-type">enumerated type</a></li>
+<li><a href="#term-two-block-style">two-block style</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(5)</span></summary>
+<ol>
+<li><a href="https://github.com/lowRISC/style-guides/blob/master/VerilogCodingStyle.md">Verilog Coding Style Guide</a>, lowRISC contributors, last changed 25 November 2026. Read on 8 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/resources/l6_fsm/">6.111, L6: FSMs and Synchronization</a>, MIT OpenCourseWare, Spring 2006. Read on 8 December 2026.</li>
+<li><a href="https://sutherland-hdl.com/papers/2013-SNUG-SV_Synthesizable-SystemVerilog_paper.pdf">Synthesizing SystemVerilog</a>, Stuart Sutherland and Don Mills, SNUG Silicon Valley, 2013. Read on 8 December 2026.</li>
+<li><a href="https://people.ece.ubc.ca/~edc/7660.jan2017/lectures/lec9.pdf">ELEX 7660, State Machine Design</a>, Ed Casas, 2017. Read on 8 December 2026.</li>
+<li><a href="https://www.csl.cornell.edu/courses/ece5745/handouts/ece5745-verilog-rules.pdf">ECE 5745 Verilog Usage Rules</a>, Cornell University, revision of 4 March 2021. Read on 8 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 8 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 1 of 4 in State machines in RTL</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

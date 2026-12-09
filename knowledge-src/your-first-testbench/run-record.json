@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "clk_ns.sv": "90c80cb9e047840c43092ad4dd0968b062fdd8d9313ffcce06de8bf862ea3127",
+    "clk_ps.sv": "dfd0bf2be33bb6891f743700e79b417288d10370147f6978b198eb19e28e53ae",
+    "counter.sv": "71020defc5e48bca569c500e06a7cbb25a8c0600ee2847f23e115dc1be5abbc1",
+    "counter_tb.sv": "96080a106efbe7e1c3fefabbc3fa16de95efc36b8651c072223f367c5cc81c41",
+    "round_ns.sv": "23ffa50b64738e91b9ae37e810c2f2c1907bbe29d8f0b035eae97ecbacb5594f"
+  },
+  "outputs": {
+    "counter.vcd": "0fa7d233e93a4d2febcbf9cc49eccc5277dd91c11d26f85272741fa599ec91b1"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing clk_ps.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "c3dec8e237bfd57fb7a460174d5a28a6dfba8eeb178991b50ffc30b2ec63ad1a",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.018 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing clk_ns.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "d4a883f46695940a6544148e7e10a5c3d745578308e31ba9c9aee9a8db4d98a4",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.017 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing round_ns.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "5050092cab0754b157241d7377a52dc0142f8e56980b726a184821729b9a33a5",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.016 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing counter_tb.sv counter.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "d5e7b423b4424a798d249af4207a6d3c28bc6591938e091f60b4022dca9ca822",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.048 MB sources in 4 modules, into 0.021 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o clk_ps.vvp clk_ps.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n clk_ps.vvp",
+      "exit_code": 0,
+      "log_lines": 5,
+      "log_sha256": "14953aa4c2cbfd9c0285cf0e26190bb27193b18d4a2f5cf0b9d6263df9f3497e",
+      "output": [
+        "clk rises at 2.5 ns",
+        "clk rises at 7.5 ns",
+        "clk rises at 12.5 ns",
+        "clk rises at 17.5 ns",
+        "clk_ps.sv:11: $finish called at 20000 (1ps)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o clk_ns.vvp clk_ns.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n clk_ns.vvp",
+      "exit_code": 0,
+      "log_lines": 4,
+      "log_sha256": "b8c820bb5972b03dd525d1589d2975bebb8bbd0526f96acac30a14d9834e42c5",
+      "output": [
+        "clk rises at 3.0 ns",
+        "clk rises at 9.0 ns",
+        "clk rises at 15.0 ns",
+        "clk_ns.sv:11: $finish called at 20 (1ns)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o round_ns.vvp round_ns.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n round_ns.vvp",
+      "exit_code": 0,
+      "log_lines": 4,
+      "log_sha256": "55bd4718b38bfbaec89e0bf2a436960e5b947679c9f1273800d78c6d71cd8b50",
+      "output": [
+        "after #1.4: 1 ns",
+        "after #1.6 more: 3 ns",
+        "PASS: the two delays ended at 1 ns and 3 ns",
+        "round_ns.sv:10: $finish called at 3 (1ns)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o counter.vvp counter.sv counter_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n counter.vvp",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "f51faa2f91eeee5ca87a6ea3b37ed7110d498f89fb20949159961415c9c75dec",
+      "output": [
+        "VCD info: dumpfile counter.vcd opened for output.",
+        "PASS: count is 3 at 60 ns",
+        "counter_tb.sv:34: $finish called at 60 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}

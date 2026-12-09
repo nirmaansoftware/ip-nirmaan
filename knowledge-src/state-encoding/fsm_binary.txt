@@ -1,0 +1,113 @@
+
+4. Executing FSM pass (extract and optimize FSM).
+
+4.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register crossing_binary.state.
+
+4.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\crossing_binary'.
+  found $adff cell for state register: $procdff$41
+  root of input selection tree: \next
+  found reset state: 2'00 (from async reset)
+  found ctrl input: $procmux$33_CMP
+  found ctrl input: $procmux$34_CMP
+  found ctrl input: $procmux$35_CMP
+  found ctrl input: $procmux$36_CMP
+  found ctrl input: $procmux$10_CMP
+  found ctrl input: \tick
+  found ctrl input: $procmux$16_CMP
+  found state code: 2'11
+  found ctrl input: $procmux$23_CMP
+  found state code: 2'10
+  found ctrl input: $procmux$31_CMP
+  found ctrl input: \req
+  found state code: 2'01
+  found ctrl output: \go
+  found ctrl output: \walk
+  found ctrl output: $procmux$10_CMP
+  found ctrl output: $procmux$16_CMP
+  found ctrl output: $procmux$23_CMP
+  found ctrl output: $procmux$31_CMP
+  found ctrl output: $procmux$33_CMP
+  found ctrl output: $procmux$34_CMP
+  found ctrl output: $procmux$35_CMP
+  found ctrl output: $procmux$36_CMP
+  ctrl inputs: { \tick \req }
+  ctrl outputs: { $procmux$36_CMP $procmux$35_CMP $procmux$34_CMP $procmux$33_CMP $procmux$31_CMP $procmux$23_CMP $procmux$16_CMP $procmux$10_CMP \next \walk \go }
+  transition:       2'00 2'-0 ->       2'00 12'100010000001
+  transition:       2'00 2'-1 ->       2'01 12'100010000101
+  transition:       2'10 2'0- ->       2'10 12'001000101010
+  transition:       2'10 2'1- ->       2'11 12'001000101110
+  transition:       2'01 2'0- ->       2'01 12'010001000100
+  transition:       2'01 2'1- ->       2'10 12'010001001000
+  transition:       2'11 2'0- ->       2'11 12'000100011100
+  transition:       2'11 2'1- ->       2'00 12'000100010000
+
+4.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$42' from module `\crossing_binary'.
+
+4.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crossing_binary..
+Removed 20 unused cells and 20 unused wires.
+<suppressed ~21 debug messages>
+
+4.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$42' from module `\crossing_binary'.
+  Removing unused output signal \next [0].
+  Removing unused output signal \next [1].
+  Removing unused output signal $procmux$10_CMP.
+  Removing unused output signal $procmux$16_CMP.
+  Removing unused output signal $procmux$23_CMP.
+  Removing unused output signal $procmux$31_CMP.
+  Removing unused output signal $procmux$33_CMP.
+  Removing unused output signal $procmux$34_CMP.
+  Removing unused output signal $procmux$35_CMP.
+  Removing unused output signal $procmux$36_CMP.
+
+4.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$42' from module `\crossing_binary' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+
+4.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$42' from module `crossing_binary':
+-------------------------------------
+
+  Information on FSM $fsm$\state$42 (\state):
+
+  Number of input signals:    2
+  Number of output signals:   2
+  Number of state bits:       4
+
+  Input signals:
+    0: \req
+    1: \tick
+
+  Output signals:
+    0: \go
+    1: \walk
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 2'-0   ->     0 2'01
+      1:     0 2'-1   ->     2 2'01
+      2:     1 2'0-   ->     1 2'10
+      3:     1 2'1-   ->     3 2'10
+      4:     2 2'1-   ->     1 2'00
+      5:     2 2'0-   ->     2 2'00
+      6:     3 2'1-   ->     0 2'00
+      7:     3 2'0-   ->     3 2'00
+
+-------------------------------------
+
+4.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$42' from module `\crossing_binary'.

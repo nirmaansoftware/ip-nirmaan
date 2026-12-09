@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "and_comb.sv": "322ebebe3ecdc0314fd01eff5fa985ce55b360c001845cccdb490e1b59626231",
+    "mixed.v": "b483069ae3970821daecc7bef45200b60a0383bb3adf7c77491f5432b9942f64",
+    "mixed_tb.sv": "4a1a50c19e57be867498878d8db1eef0746a5fc0a86701bca09a62e4b1bca304",
+    "only_a.v": "147e6844be3a4d64ea48a548244b5289e47735c029caf7e67268a67a2e02559d"
+  },
+  "outputs": {
+    "mixed.vcd": "83384f6445d64230d1e61ba0cffb70c870eb6d44b390efe6a045c4783a8179c1",
+    "mixed_stat.txt": "89f02938a3a4f4e21da41c69170ac3450d4a86a6aa6878a8b53fc3f2d0664e7e",
+    "only_a_net.v": "8caf9337bbe3abc1871cd58bd273b4b76541fc7604fd6ec6c83f6f1b7d353e1e"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing mixed.v",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "ab4123433221c5643a052c731d0269dcd3fa81a61b94d4c28d342f984a112804",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.027 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 only_a.v",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "0b5858390ef0db6cffd23b2824a9d850bcf5f68898ade8fa8f28ace372e9c1e0",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.015 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 and_comb.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "7d6631253ae4d9277fa0f10b05ad3b2a7b4de89e5ce6bdf7436952fb77837aec",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.013 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "yosys -Q -T -p 'read_verilog only_a.v'",
+      "exit_code": 0,
+      "log_lines": 10,
+      "log_sha256": "bb6ec5fa2e18f24d49ff07117866dacc6b304b1bb14dcab769c2cbc37ef08ed6",
+      "output": [
+        "",
+        "-- Running command `read_verilog only_a.v' --",
+        "",
+        "1. Executing Verilog-2005 frontend: only_a.v",
+        "Parsing Verilog input from `only_a.v' to AST representation.",
+        "Generating RTLIL representation for module `\\only_a'.",
+        "Note: Assuming pure combinatorial block at only_a.v:7.5-7.28 in",
+        "compliance with IEC 62142(E):2005 / IEEE Std. 1364.1(E):2002. Recommending",
+        "use of @* instead of @(...) for better match of synthesis and simulation.",
+        "Successfully finished Verilog frontend."
+      ]
+    },
+    {
+      "command": "yosys -q -p 'read_verilog only_a.v; synth -top only_a; rename only_a only_a_net; write_verilog -noattr only_a_net.v'",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "yosys -q -p 'read_verilog mixed.v; synth -top mixed; tee -q -o mixed_stat.txt stat'",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing mixed_tb.sv mixed.v only_a_net.v and_comb.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "493bfe3dfd4be65d4058e8f058b9d62a69be57b6aff47e6e3412b1c300b57933",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.082 MB sources in 6 modules, into 0.049 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o mixed.vvp mixed.v only_a_net.v and_comb.sv mixed_tb.sv",
+      "exit_code": 0,
+      "log_lines": 2,
+      "log_sha256": "547ef9217b1c0a8e8396f0e9e4988d6e96ffa312a86852ea9f98da6dee7359bb",
+      "output": [
+        "only_a_net.v:3: warning: timescale for only_a_net inherited from another file.",
+        "mixed.v:1: ...: The inherited timescale is here."
+      ]
+    },
+    {
+      "command": "vvp -n mixed.vvp",
+      "exit_code": 0,
+      "log_lines": 7,
+      "log_sha256": "c322944d5793a41d8ab6843a58fc634cfd9ac3ee6be242b128be7f8bcb7c3f7f",
+      "output": [
+        "VCD info: dumpfile mixed.vcd opened for output.",
+        "5 ns: q gets 1",
+        "15 ns: q gets 1",
+        "25 ns: q gets 0",
+        "35 ns: q gets 1",
+        "PASS",
+        "mixed_tb.sv:47: $finish called at 40 (1ns)"
+      ]
+    },
+    {
+      "command": "yosys -q -p 'read_verilog mixed.v; synth -top mixed; dfflegalize -cell $_DFF_P_ x'",
+      "exit_code": 1,
+      "log_lines": 1,
+      "log_sha256": "8f3517e03a22ddb04720e3ccb77b1292f5b0239cd86708aa5e0dae6cf681f5f1",
+      "output": [
+        "ERROR: FF mixed.$auto$ff.cc:337:slice$81 (type $_DFF_P_) cannot be legalized: initialized D flip-flops are not supported"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "yosys": {
+      "from": "oss-cad-suite",
+      "version": "Yosys 0.69+154 (git sha1 30d62572e-dirty, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
+    }
+  }
+}

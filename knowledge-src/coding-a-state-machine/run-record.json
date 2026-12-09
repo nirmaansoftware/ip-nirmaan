@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "crossing.sv": "f7b95085cf661349f71a811433b592aa3383cc24fba8c7ec880b5e31f3a1861f",
+    "crossing_tb.sv": "328212806c0995eb76b1c059ca5058e20402021bf5bd9fbc8f311082baee47f1",
+    "try_tb.sv": "87f09c5d1cc442ab2b3b5ed547b35406b96aa19c5913f27e5a2c8f8b11f2c61a"
+  },
+  "outputs": {
+    "crossing.vcd": "dc98a8d61ccc436a31bb399f661653d1faa93338a4afe4266b48c7d848d7466a",
+    "try.vcd": "a915b66740ceb8d44820ab1c507f45492f6595b26980052d3161b4e5233d0564"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 crossing.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "2f4af5a7eb14744a145bae4d66ec9057cb8b4b261f032c9828b21c1417e7f739",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.033 MB sources in 3 modules, into 0.020 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing crossing_tb.sv crossing.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "cd58b84c3c8ced36aba3744d219324f6679a32aa22db148796a4f62d15793645",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.051 MB sources in 4 modules, into 0.066 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing try_tb.sv crossing.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "6cd9775bc0475d7087d39f1deb7b96196fc322a89e434c11341235ad708bf5f0",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.050 MB sources in 4 modules, into 0.028 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o crossing.vvp crossing.sv crossing_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n crossing.vvp",
+      "exit_code": 0,
+      "log_lines": 14,
+      "log_sha256": "854646692224bcb789fcbf027cff5d70edbee3707882b84b7d01e1cf898bd390",
+      "output": [
+        "VCD info: dumpfile crossing.vcd opened for output.",
+        "21 ns: req=0 tick=0 next=0 state=0 go=1 walk=0",
+        "23 ns: req=1 tick=0 next=1 state=0 go=1 walk=0",
+        "31 ns: req=1 tick=0 next=1 state=1 go=0 walk=0",
+        "41 ns: req=0 tick=0 next=1 state=1 go=0 walk=0",
+        "43 ns: req=0 tick=1 next=2 state=1 go=0 walk=0",
+        "51 ns: req=0 tick=1 next=3 state=2 go=0 walk=1",
+        "53 ns: req=0 tick=0 next=2 state=2 go=0 walk=1",
+        "61 ns: req=0 tick=0 next=2 state=2 go=0 walk=1",
+        "71 ns: req=0 tick=1 next=0 state=3 go=0 walk=0",
+        "81 ns: req=0 tick=0 next=3 state=3 go=0 walk=0",
+        "91 ns: req=0 tick=1 next=0 state=0 go=1 walk=0",
+        "PASS: STOPPING at 30 ns, WALK at 50, ENDING at 70, GO at 90",
+        "crossing_tb.sv:58: $finish called at 95 (1ns)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o try.vvp crossing.sv try_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n try.vvp",
+      "exit_code": 0,
+      "log_lines": 11,
+      "log_sha256": "6939af39df2f014f36099827a75ccf6d58a1263a33bc7a30cf28097167f0aee2",
+      "output": [
+        "VCD info: dumpfile try.vcd opened for output.",
+        "clock 1 (19 ns): state 0, req=1 tick=0, next 1",
+        "clock 2 (29 ns): state 1, req=0 tick=1, next 2",
+        "clock 3 (39 ns): state 2, req=1 tick=0, next 2",
+        "clock 4 (49 ns): state 2, req=1 tick=1, next 3",
+        "clock 5 (59 ns): state 3, req=1 tick=0, next 3",
+        "clock 6 (69 ns): state 3, req=0 tick=1, next 0",
+        "clock 7 (79 ns): state 0, req=0 tick=1, next 0",
+        "clock 8 (89 ns): state 0, req=1 tick=0, next 1",
+        "PASS: states after the edges at 20 to 90 ns: 1, 2, 2, 3, 3, 0, 0, 1",
+        "try_tb.sv:56: $finish called at 99 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}
