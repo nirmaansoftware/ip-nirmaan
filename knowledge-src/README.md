@@ -698,7 +698,7 @@ Adding a kind adds one entry and changes nothing else
 
 `plot` draws curves computed from an equation at build time, never by hand, so
 every point, mark and label on the page is worked out (electricity-for-chips,
-ec-03 to ec-05):
+ec-03 to ec-07):
 
 ```
 python3 scripts/knowledge_draw.py plot --spec rc.toml --id ec04-rc --label "The voltage on ..."
@@ -726,6 +726,7 @@ tick = 0.2
 name = "v"                       # letters, digits and _; marks and states name it
 label = "v(t)"                   # optional: drawn at the curve's right end (default: name)
 model = "rc"                     # see the models below; the rest are the model's keys
+hidden = false                   # optional: true computes it, for a sum, but does not draw it
 vf = 1.0
 r = 2000
 c = 50e-15
@@ -742,6 +743,13 @@ label = "halfway"
 [[band]]                         # up to 6: x = [from, to] or y = [from, to]
 x = [1.05e-11, 2.303e-10]
 label = "10% to 90%"
+
+[[read]]                         # up to 4: how a receiver reads the curve at given x, one row each
+series = "v"
+label = "bit"                    # 1 to 8 characters: it heads the row under the plot
+x = [1e-10, 2e-10, 3e-10]        # 1 to 24 samples, rising, at least (max - min) / 40 apart
+vil = 0.35                       # with vih: 0 at or below vil, 1 at or above vih, else not certain
+vih = 0.65                       # or line = 0.5 alone: 1 at or above it, else 0
 
 [[state]]                        # optional: one stored state each, the file's values plus "set"
 name = "R = 4 kΩ"
@@ -763,16 +771,33 @@ The models, with their keys:
 - `steps`: ideal levels: `at` (a rising list of x) and `level` (as many y);
   y is the level of the last step at or before x, and the first level before
   the first step. No inverse.
+- `sines`: `offset` (default 0) plus one term per entry of the lists
+  `amplitude`, `period` (each above 0) and `phase` (in degrees), all the same
+  length: y = offset + the sum of amplitude sin(360 x / period + phase).
+  `phase = [90]` is a cosine. No inverse.
+- `sum`: `of = ["sent", "noise"]`, two other series, added point by point;
+  where either jumps, the sum jumps too, upright. Either may be `hidden`, and
+  a hidden series may leave the y axis (noise centred on 0 V). No inverse.
 
 `rc` is computed in floating point (within 1e-9 of the closed form); `line`
-and `steps` exactly in fractions. Numbers are read as decimal text, as in a
+and `steps` exactly in fractions; `sines` exactly where the sine is 0, ±1/2 or
+±1 (whole twelfths of a turn, so a quarter period lands exactly on a peak) and
+in floating point elsewhere; `sum` exactly when both parts are exact. Numbers are read as decimal text, as in a
 schematic. A `[[mark]]` gives `x` (the curve's y there is computed) or `y` (the
 model's inverse solves for x); a y on a model with no inverse, a y the curve
 never reaches, and an x outside the x axis, given or solved, are refused. A
 curve that leaves the y axis is refused too: pick the axis to fit it. A
 `[[state]]` changes a series' own keys only, never its `name`, `label` or
 `model`; the axes, lines, bands and marks stay, so a mark at a y moves with the
-curve (ec-04's Try it: halfway at 34.7, 69.3 and 139 ps).
+curve (ec-04's Try it: halfway at 34.7, 69.3 and 139 ps). A `hidden` series is
+never drawn, marked or read, and no state may change whether it is hidden;
+at least one series is drawn.
+
+A `[[read]]` samples a drawn series at each `x` and reads the value as a
+receiver would, comparing exactly: with `vil` and `vih` (vil below vih),
+v <= VIL reads 0, v >= VIH reads 1 and anything between is "not certain"; with
+one `line`, v >= line reads 1 and below it 0 (ec-06). It draws no lines of its
+own: show VIL and VIH with `[[hline]]` or a `[[band]]`.
 
 The SVG holds one `g.kd-pl-state` per state, id `<id>-s<n>`, stacked top to
 bottom so every state shows with scripts off, each with its own axes, SI tick
@@ -790,13 +815,29 @@ to the `aria-label` (and to the table's caption) after `--label`. With
 `--format html` the marks are a table, one `tr[data-state][data-mark]` per
 mark and state: the state, the series, the mark, x and y.
 
+Each read is a `g.kd-pl-read` (id `<id>-s<n>-r<k>`, with `data-series`,
+`data-label`, and `data-line` or `data-vil` and `data-vih`) holding one
+`g.kd-pl-sample` per x (`data-at`, `data-value`, and `data-read`: `0`, `1` or
+`not certain`): a guide from the x axis up to a dot on the curve, and the read
+value in a row under the axis, headed by the read's label, `?` for not
+certain. The x tick labels move down one row per read. When any read has VIL
+and VIH, "?: not certain" sits at the right of the caption line. In the html
+table, a plot with reads gains a `read` column (empty for marks) and one
+`tr[data-state][data-read][data-sample]` per sample, named after the read and
+its number (`read 1`); the third column is then headed "Mark or sample".
+
 Models are a registry, `PLOT_MODELS` in `knowledge_draw.py`: name to
 `PlotModel(evaluate, params, inverse, choices, check, jumps)`. `params` maps
 each numeric key to its default (`None` when required, `list` for a list of
-numbers), `choices` each word-valued key to its allowed words. Adding a model
-adds one entry and changes nothing else (`tests/test_knowledge_draw_plot.py`
-adds one). Example: `_example/rc.toml`, ec-04's RC charge with marks at τ and
-0.9 V.
+numbers), `choices` each word-valued key to its allowed words, and `uses` the
+keys whose value is a list of other series' names (as `sum`'s `of`): the core
+resolves them, refusing a name that is not a series or a chain that comes back
+round, and hands the model each named series' `model` and `params`. Adding a
+model adds one entry and changes nothing else (`tests/test_knowledge_draw_plot.py`
+adds one; `tests/test_knowledge_draw_plot_signals.py` adds one over other
+series). Examples: `_example/rc.toml`, ec-04's RC charge with marks at τ and
+0.9 V; `_example/noise.toml`, ec-07's noisy 0, 1, 0, a `sum` of hidden `steps`
+and `sines`, read against VIL and VIH with 0.2 V and then 0.3 V of noise.
 
 ## Classes the drawings use
 
@@ -848,7 +889,10 @@ moves it), and with an overlay `kd-win`, `kd-dim`, `kd-mark`, `kd-ann`, `kd-note
 `data-model`), `kd-pl-curve` (a polyline: give it no fill), `kd-pl-name`,
 `kd-pl-band` (with `data-axis`, `data-from`, `data-to`), `kd-pl-area`,
 `kd-pl-hline` and `kd-pl-vline` (with `data-y` or `data-x`), `kd-pl-rule`,
-`kd-pl-mark`, `kd-pl-guide`, `kd-dot`, `kd-pl-ann`, `kd-note`, and with
+`kd-pl-mark`, `kd-pl-guide`, `kd-dot`, `kd-pl-ann`, `kd-pl-read` (with
+`data-series`, `data-label`, and `data-line` or `data-vil` and `data-vih`),
+`kd-pl-sample` (with `data-at`, `data-value`, `data-read`), `kd-pl-bit`,
+`kd-note`, and with
 `--format html` `kd-pl-table`;
 event queues `kd-eq-box` (a region, with `data-region`),
 `kd-eq-region`, `kd-eq-time`, `kd-eq-pass`, `kd-eq-rule`, `kd-eq-state`,

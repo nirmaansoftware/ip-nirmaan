@@ -1,0 +1,223 @@
+$date <stripped> $end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module counter_tb $end
+$var wire 4 ! count [3:0] $end
+$var reg 1 " clk $end
+$var reg 1 # en $end
+$var reg 4 $ expected [3:0] $end
+$var reg 1 % rst $end
+$var integer 32 & checks [31:0] $end
+$var integer 32 ' errors [31:0] $end
+$scope module dut $end
+$var wire 1 " clk $end
+$var wire 1 # en $end
+$var wire 1 % rst $end
+$var reg 4 ( count [3:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx (
+b0 '
+b0 &
+1%
+bx $
+0#
+0"
+bx !
+$end
+#5
+b0 !
+b0 (
+b0 $
+1"
+#10
+b1 &
+0"
+1#
+0%
+#15
+b1 $
+b1 !
+b1 (
+1"
+#20
+b10 &
+0"
+#25
+b10 !
+b10 (
+b10 $
+1"
+#30
+b11 &
+0"
+#35
+b11 $
+b11 !
+b11 (
+1"
+#40
+b100 &
+0"
+#45
+b100 !
+b100 (
+b100 $
+1"
+#50
+b101 &
+0"
+#55
+b101 $
+b101 !
+b101 (
+1"
+#60
+b110 &
+0"
+#65
+b110 !
+b110 (
+b110 $
+1"
+#70
+b111 &
+0"
+#75
+b111 $
+b111 !
+b111 (
+1"
+#80
+b1000 &
+0"
+#85
+b1000 !
+b1000 (
+b1000 $
+1"
+#90
+b1001 &
+0"
+#95
+b1001 $
+b1001 !
+b1001 (
+1"
+#100
+b1010 &
+0"
+#105
+b1010 !
+b1010 (
+b0 $
+1"
+#110
+b1 '
+b1011 &
+0"
+#115
+b1 $
+b0 !
+b0 (
+1"
+#120
+b10 '
+b1100 &
+0"
+#125
+b1 !
+b1 (
+b10 $
+1"
+#130
+b11 '
+b1101 &
+0"
+#135
+b11 $
+b10 !
+b10 (
+1"
+#140
+b100 '
+b1110 &
+0"
+#145
+b11 !
+b11 (
+b100 $
+1"
+#150
+b101 '
+b1111 &
+0"
+#155
+b101 $
+b100 !
+b100 (
+1"
+#160
+b110 '
+b10000 &
+0"
+#165
+b101 !
+b101 (
+b110 $
+1"
+#170
+b111 '
+b10001 &
+0"
+#175
+b111 $
+b110 !
+b110 (
+1"
+#180
+b1000 '
+b10010 &
+0"
+#185
+b111 !
+b111 (
+b1000 $
+1"
+#190
+b1001 '
+b10011 &
+0"
+#195
+b1001 $
+b1000 !
+b1000 (
+1"
+#200
+b1010 '
+b10100 &
+0"
+#205
+b1001 !
+b1001 (
+b0 $
+1"
+#210
+b1011 '
+b10101 &
+0"
+#215
+b1 $
+b1010 !
+b1010 (
+1"

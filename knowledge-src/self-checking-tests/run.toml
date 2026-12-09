@@ -1,0 +1,37 @@
+# The recorded runs behind /knowledge/self-checking-tests/ and the picture drawn from them (council record
+# 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md and README.md here.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/self-checking-tests
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/self-checking-tests --check
+
+inputs = ["counter.sv", "counter_fixed.sv", "counter_tb.sv", "fixed_tb.sv", "silent_tb.sv", "recall_tb.sv"]
+outputs = ["counter.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "counter.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "counter_fixed.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "counter_tb.sv", "counter.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "fixed_tb.sv", "counter_fixed.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "silent_tb.sv", "counter.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "recall_tb.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "wrap_bug.vvp", "counter.sv", "counter_tb.sv"],
+  ["vvp", "-n", "wrap_bug.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "fixed.vvp", "counter_fixed.sv", "fixed_tb.sv"],
+  ["vvp", "-n", "fixed.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "silent.vvp", "counter.sv", "silent_tb.sv"],
+  ["vvp", "-n", "silent.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "recall.vvp", "recall_tb.sv"],
+  ["vvp", "-n", "recall.vvp"],
+]
+
+# The central picture: the wrap-bug run, every change from 90 to 130 ns. count and errors are the predict
+# answer, marked by the drawer, so clk and expected stay in view while the reader predicts.
+[[picture]]
+out = "wrap-bug-wave.svg"
+argv = ["wave", "--vcd", "counter.vcd", "--signals", "counter_tb.clk=clk,counter_tb.expected=expected,counter_tb.count=count,counter_tb.errors=errors",
+        "--from", "90", "--to", "130", "--radix", "dec", "--id", "wbw", "--answer", "count", "--answer", "errors",
+        "--label", "Waveform of the recorded wrap-bug run, 90 to 130 ns. clk rises at 95, 105, 115 and 125 ns and falls at 90, 100, 110, 120 and 130 ns. expected is 8, then 9 at 95 ns, 0 at 105 ns, 1 at 115 ns and 2 at 125 ns. count and errors are in the table below."]
+
+[[picture]]
+out = "wrap-bug-wave.html"
+argv = ["wave", "--vcd", "counter.vcd", "--signals", "counter_tb.clk=clk,counter_tb.expected=expected,counter_tb.count=count,counter_tb.errors=errors",
+        "--from", "90", "--to", "130", "--radix", "dec", "--id", "wbw", "--answer", "count", "--answer", "errors", "--format", "html",
+        "--label", "The wrap-bug run, change by change"]

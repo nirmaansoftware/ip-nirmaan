@@ -1,0 +1,55 @@
+$date <stripped> $end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module race_tb $end
+$var wire 1 ! q2 $end
+$var wire 1 " q1 $end
+$var reg 1 # clk $end
+$var reg 1 $ d1 $end
+$var reg 1 % d2 $end
+$scope module f1 $end
+$var wire 1 # clk $end
+$var wire 1 $ d $end
+$var reg 1 " q $end
+$upscope $end
+$scope module f2 $end
+$var wire 1 # clk $end
+$var wire 1 % d $end
+$var reg 1 ! q $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+0%
+0$
+0#
+x"
+x!
+$end
+#5
+1"
+1!
+1$
+1%
+1#
+#10
+0#
+#15
+0!
+0$
+1#
+0%
+#20
+0#
+#25
+0"
+1#
+#26

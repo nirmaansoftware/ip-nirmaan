@@ -1,0 +1,66 @@
+# ec-07's central picture (docs/knowledge-blueprints/electricity-for-chips.md): a 0, 1, 0 sent at
+# VOL = 0.1 V and VOH = 0.9 V, plus noise, read by a receiver with VIL = 0.35 V and VIH = 0.65 V.
+# The noise is a fixed sine, not a recording. The received curve is the sum of two hidden series,
+# the sent levels and the noise, so every point is computed; the second state turns the noise up
+# from 0.2 V to 0.3 V and two samples fall into the forbidden zone.
+
+[x]
+quantity = "time"
+unit = "s"
+min = 0
+max = 3e-9
+tick = 5e-10
+
+[y]
+quantity = "voltage"
+unit = "V"
+min = -0.2
+max = 1.2
+tick = 0.2
+
+[[series]]
+name = "sent"
+model = "steps"
+hidden = true
+at = [0, 1e-9, 2e-9]
+level = [0.1, 0.9, 0.1]
+
+[[series]]
+name = "noise"
+model = "sines"
+hidden = true
+amplitude = [0.2]
+period = [1e-9]
+phase = [0]
+
+[[series]]
+name = "rx"
+label = "received"
+model = "sum"
+of = ["sent", "noise"]
+
+[[band]]
+y = [0.35, 0.65]
+label = "forbidden zone"
+
+[[hline]]
+y = 0.35
+label = "VIL"
+
+[[hline]]
+y = 0.65
+label = "VIH"
+
+[[read]]
+series = "rx"
+label = "read"
+x = [2.5e-10, 7.5e-10, 1.25e-9, 1.75e-9, 2.25e-9, 2.75e-9]
+vil = 0.35
+vih = 0.65
+
+[[state]]
+name = "0.2 V of noise"
+
+[[state]]
+name = "0.3 V of noise"
+set = { noise = { amplitude = [0.3] } }

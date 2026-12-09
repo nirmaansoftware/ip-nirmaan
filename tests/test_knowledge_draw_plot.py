@@ -253,7 +253,7 @@ def test_bad_marks_are_refused(extra: str, says: str) -> None:
 # --- refusals ---------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("text, says", [
-    (AXES + series(model="sines"), "unknown model 'sines'; known: line, rc, steps"),
+    (AXES + series(model="sawtooth"), "unknown model 'sawtooth'; known: line, rc, sines, steps, sum"),
     (AXES + series(r=2000, c=50e-15), "v: rc needs vf"),
     (AXES + series(vf=1, r=0, c=50e-15), "v: r must be above 0"),
     (AXES + series(vf=1, r=2000, c=50e-15, colour="red"), "v: unknown key colour"),
@@ -277,9 +277,9 @@ def test_bad_plots_are_refused(text: str, says: str) -> None:
 
 
 def test_the_command_line_reports_a_refusal(tmp_path: Path, capsys) -> None:
-    (tmp_path / "bad.toml").write_text(AXES + series(model="sines"), encoding="utf-8")
+    (tmp_path / "bad.toml").write_text(AXES + series(model="sawtooth"), encoding="utf-8")
     assert kd.main(["plot", "--spec", str(tmp_path / "bad.toml"), "--id", "p", "--label", "x"]) == 2
-    assert "unknown model 'sines'" in capsys.readouterr().err
+    assert "unknown model 'sawtooth'" in capsys.readouterr().err
 
 
 # --- the registry: a new model needs no change to the core ------------------------------------------

@@ -1,0 +1,16 @@
+# The pictures of /knowledge/known-good-die/, drawn by scripts/knowledge_draw.py (no recorded run).
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/known-good-die --check
+# Every number in them is recomputed by the script in README.md (docs/knowledge-factcheck/known-good-die.md, Runs).
+
+# The central picture (a predict stepper): the teaching wafer twice, four dies picked for a stack,
+# untested (step 1) and after wafer test (step 3).
+[[picture]]
+out = "picks.svg"
+argv = ["wafer", "--spec", "picks.toml", "--id", "kg", "--label", "The teaching wafer twice, 60 dies, nine with a defect. Left, untested: four dies in a row picked for a stack; the right one holds a defect. Right, after wafer test: 51 pass, 9 fail, four passing dies picked."]
+
+# The predict moment's answer and Try it's values (the page wraps it in <div data-kit-answer>): stack yield y^n at
+# the blueprint's teaching values y = 0.9 (untested) and y = 0.99 (known good), heights 2, 4 and 8.
+[[picture]]
+out = "curve.svg"
+argv = ["curve", "--model", "stack-yield", "--x", "n=1:8", "--param", "y=0.9", "--mark", "2,4,8", "--state", "y=0.9,at=1", "--state", "y=0.99,at=3", "--x-label", "dies in the stack, n", "--y-label", "stack yield", "--id", "sy", "--label", "Stack yield y^n for 1 to 8 dies at y = 0.9 and y = 0.99: at 2, 4 and 8 dies, 0.81, 0.656 and 0.430 for 0.9; 0.980, 0.961 and 0.923 for 0.99. Teaching values."]
+

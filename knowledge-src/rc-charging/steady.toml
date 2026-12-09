@@ -1,0 +1,29 @@
+# The predict question: if the first 500 uA kept flowing, C1 (50 fF) would gain 1.0 V in
+# C x V / I = 50 fF x 1.0 V / 500 uA = 100 ps, a straight line of slope 10^10 V/s. That is the wrong idea
+# the lesson fixes; the real curve is rc.toml. knowledge_draw.py plot computes the line exactly.
+samples = 2
+
+[x]
+quantity = "time"
+unit = "s"
+min = 0
+max = 1e-10
+tick = 2e-11
+
+[y]
+quantity = "voltage"
+unit = "V"
+min = 0
+max = 1
+tick = 0.2
+
+[[series]]
+name = "s"
+label = "steady"
+model = "line"
+slope = 1e10
+
+[[mark]]
+series = "s"
+label = "100 ps"
+x = 1e-10

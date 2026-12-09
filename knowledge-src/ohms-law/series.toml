@@ -1,0 +1,55 @@
+# ec-02's central picture (docs/knowledge-blueprints/electricity-for-chips.md): 1.0 V across a 1 kohm
+# resistor (top) and a 3 kohm resistor (bottom) in series. knowledge_draw.py schematic solves it at build
+# time: the middle node's voltage and the one current. Nothing here is a simulator run.
+show = ["voltages", "currents"]
+
+[[node]]
+name = "p"
+x = 0
+y = 0
+[[node]]
+name = "top"
+x = 2
+y = 0
+[[node]]
+name = "mid"
+x = 2
+y = 1
+[[node]]
+name = "bot"
+x = 2
+y = 2
+[[node]]
+name = "gnd"
+x = 0
+y = 2
+
+[[part]]
+kind = "source"
+a = "p"
+b = "gnd"
+value = 1.0
+label = "V1"
+[[part]]
+kind = "wire"
+a = "p"
+b = "top"
+[[part]]
+kind = "resistor"
+a = "top"
+b = "mid"
+value = 1000
+label = "R1"
+[[part]]
+kind = "resistor"
+a = "mid"
+b = "bot"
+value = 3000
+label = "R2"
+[[part]]
+kind = "wire"
+a = "bot"
+b = "gnd"
+
+[[state]]
+name = "In series"

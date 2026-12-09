@@ -1,0 +1,26 @@
+# Drawings only: no simulator run (blueprint tcf-05, "Recorded run: none"). Both pictures are the same
+# teaching-model bathtub, drawn by scripts/knowledge_draw.py curve --model bathtub, which always adds the
+# caption "Drawn to explain; teaching model, not measured data". tau = 1 / ln 2, so the early part halves
+# with every unit of age. README.md says why these values, and recomputes every number on the page.
+
+[[picture]]
+out = "bathtub-picture.svg"
+argv = ["curve", "--model", "bathtub", "--x", "t=0:20",
+        "--param", "early=3", "--param", "base=1", "--param", "wear=3",
+        "--param", "tau=1.4426950408889634", "--param", "life=20",
+        "--x-label", "age (no units: the shape only)", "--y-label", "failure rate (no units)",
+        "--state", "shade=0:4:early failures", "--state", "shade=4:16:useful life",
+        "--state", "shade=16:20:wear-out", "--state", "shade=0:2:burn-in",
+        "--id", "bt",
+        "--label", "A bathtub curve: the failure rate against age starts high and falls fast, stays low and flat through the middle, then rises at the end."]
+
+[[picture]]
+out = "bathtub-try.svg"
+argv = ["curve", "--model", "bathtub", "--x", "t=0:20",
+        "--param", "early=3", "--param", "base=1", "--param", "wear=3",
+        "--param", "tau=1.4426950408889634", "--param", "life=20",
+        "--x-label", "age (no units: the shape only)", "--y-label", "failure rate (no units)",
+        "--state", "shade=0:1:short burn-in", "--state", "shade=0:2:medium burn-in",
+        "--state", "shade=0:3:long burn-in",
+        "--id", "bt-try",
+        "--label", "The same bathtub curve with three burn-in lengths shaded from age 0: short to age 1, medium to age 2, long to age 3."]

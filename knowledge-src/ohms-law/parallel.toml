@@ -1,0 +1,68 @@
+# ec-02's second drawing: the same 1.0 V source, 1 kohm and 3 kohm resistors side by side (in parallel),
+# with an ammeter A1 on the wire that carries both currents. knowledge_draw.py schematic solves it at
+# build time. Nothing here is a simulator run.
+show = ["voltages", "currents"]
+
+[[node]]
+name = "p"
+x = 0
+y = 0
+[[node]]
+name = "top1"
+x = 2
+y = 0
+[[node]]
+name = "top2"
+x = 3
+y = 0
+[[node]]
+name = "gnd"
+x = 0
+y = 2
+[[node]]
+name = "bot1"
+x = 2
+y = 2
+[[node]]
+name = "bot2"
+x = 3
+y = 2
+
+[[part]]
+kind = "source"
+a = "p"
+b = "gnd"
+value = 1.0
+label = "V1"
+[[part]]
+kind = "ammeter"
+a = "p"
+b = "top1"
+label = "A1"
+[[part]]
+kind = "resistor"
+a = "top1"
+b = "bot1"
+value = 1000
+label = "R1"
+[[part]]
+kind = "wire"
+a = "top1"
+b = "top2"
+[[part]]
+kind = "resistor"
+a = "top2"
+b = "bot2"
+value = 3000
+label = "R2"
+[[part]]
+kind = "wire"
+a = "bot2"
+b = "bot1"
+[[part]]
+kind = "wire"
+a = "bot1"
+b = "gnd"
+
+[[state]]
+name = "In parallel"
