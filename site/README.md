@@ -516,6 +516,37 @@ analytics, so items 3 to 5, 8, 15 and 17 to 19 are unchanged. What was and was n
 - **Facts:** every claim has a row in `docs/knowledge-factcheck/<slug>.md` for each lesson, with its check
   pass, domain pass decision and browser check recorded there.
 
+State machines in RTL, published 2026-12-09 (the course page `/knowledge/state-machines-in-rtl/`, its notes
+`/knowledge/notes/state-machines-in-rtl/` and lessons fsm-01 to fsm-04, set live in
+`scripts/knowledge_catalog/state-machines-in-rtl.toml` under the founder's per-lesson publishing decision of
+2026-12-07; the course card joins the Chip design track and the route). No forms, cookies, keys or third-party
+loads, and no new favicon, 404 page or analytics, so items 3 to 5, 8, 15 and 17 to 19 are unchanged. What was
+and was not checked:
+
+- **1, 2 Privacy and terms; 9 Sitemap:** all six pages have the site footer and are in `sitemap.xml`, each
+  with its own canonical URL, and none keeps `noindex` (tests check the footer and the sitemap). A script run
+  for this change found no planned or draft lesson in the sitemap and no link to one from any page without
+  `noindex`.
+- **6, 7 Meta and preview:** every page has its own title, description, canonical and `og:` tags, read from
+  the files; they reuse `og-image.png` and its alt text.
+- **10 Alt text:** no `<img>`; the eight drawings are inline `svg` with `role="img"`, drawn in the HTML (a
+  test checks this), and the accessibility run found none without a label.
+- **11, 12 Size and speed:** speed not measured. Own HTML plus script as the tests measure it
+  (`knowledge_nav.live_bytes`): fsm-01 44,889, fsm-02 44,651, fsm-03 44,936, fsm-04 44,948 (52 under the
+  45,000 budget); course page 8,583; notes 13,776 (`own_bytes`). The glossary index grows from 8,195 to 8,370
+  bytes, its A-L page from 25,283 to 26,883 and its M-Z page from 25,685 to 28,212; the A to Z from 27,222 to
+  29,294. No new font or image.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations
+  (contrast it could not determine over gradients and images is listed as not measured); a 360 px run found
+  no sideways page scroll, console errors or off-site requests. Both are recorded in
+  `docs/knowledge-courses/state-machines-in-rtl.md`. Tap target sizes and a keyboard pass not measured.
+- **16 Links:** a script run for this change over the six pages found all 424 internal links and resources
+  (341 `a`, 61 `link`, 22 `script`; 215 with a fragment) resolve to a file and an id in `site/` (no committed
+  test); external links not checked.
+- **20 Single clear CTA:** not separately checked; the lesson pages follow the lesson template.
+- **Facts:** every claim has a row in `docs/knowledge-factcheck/<slug>.md` for each lesson, with its check
+  pass, domain pass decision and browser check recorded there.
+
 ## Deploying
 
 Deploy on Vercel as its own project with **Root Directory** set to `site`

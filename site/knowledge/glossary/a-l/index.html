@@ -149,7 +149,7 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="section__title display" id="words-title">Words, A-L</h2>
-      <p class="section__text">69 words from 29 lessons, each with the sentence that defines it and a link to where it is used.</p>
+      <p class="section__text">74 words from 32 lessons, each with the sentence that defines it and a link to where it is used.</p>
     </div>
     <dl class="kgloss">
       <div class="kgloss__item" id="active-low"><dt>Active-low</dt><dd>The _n says it is active-low: it resets while it is 0 and lets the register work while it is 1. <a href="/knowledge/resets/#term-active-low">From Resets</a></dd></div>
@@ -161,6 +161,7 @@
       <div class="kgloss__item" id="binary"><dt>Binary</dt><dd>Writing numbers with only those two symbols is binary, or base two. <a href="/knowledge/bits-binary-and-hex/#term-binary">From Bits, binary and hex</a></dd></div>
       <div class="kgloss__item" id="binary-encoding"><dt>Binary encoding</dt><dd>In binary encoding the states are numbered 0, 1, 2 and so on, and the register holds the number in binary. <a href="/knowledge/moore-and-mealy/#term-binary-encoding">From State machines: Moore and Mealy</a></dd></div>
       <div class="kgloss__item" id="bit"><dt>Bit</dt><dd>A bit is one binary digit: it is either 0 or 1, never anything in between. <a href="/knowledge/bits-binary-and-hex/#term-bit">From Bits, binary and hex</a></dd></div>
+      <div class="kgloss__item" id="bit-period"><dt>Bit period</dt><dd>With no clock wire, the receiver cannot see where one bit ends and the next begins, so the two ends agree in advance on the bit period, the time each bit holds the line. <a href="/knowledge/serial-receiver/#term-bit-period">From Worked example: a serial receiver</a></dd></div>
       <div class="kgloss__item" id="blocking-assignment"><dt>Blocking assignment</dt><dd>A blocking assignment, written =, is finished before the next line of the block runs: in simulation the variable takes its new value, and a later line that reads it gets the new value. <a href="/knowledge/blocking-and-nonblocking/#term-blocking-assignment">From Sequential logic: blocking and nonblocking</a></dd></div>
       <div class="kgloss__item" id="boolean-algebra"><dt>Boolean algebra</dt><dd>Boolean algebra is algebra in which every variable is 0 or 1 (false or true), with three operations: AND, OR and NOT. <a href="/knowledge/boolean-algebra/#term-boolean-algebra">From Boolean algebra and De Morgan's laws</a></dd></div>
       <div class="kgloss__item" id="byte"><dt>Byte</dt><dd>Eight bits grouped as one value make a byte, so a byte is two hex digits, from 0x00 to 0xFF. <a href="/knowledge/bits-binary-and-hex/#term-byte">From Bits, binary and hex</a></dd></div>
@@ -197,18 +198,22 @@
       <div class="kgloss__item" id="edge-triggered"><dt>Edge-triggered</dt><dd>That is what edge-triggered means: the circuit acts at the instant its clock input changes, not for as long as the input stays at a level. <a href="/knowledge/flip-flops/#term-edge-triggered">From Flip-flops: the edge matters</a></dd></div>
       <div class="kgloss__item" id="enable"><dt>Enable</dt><dd>An enable is an extra input that decides whether a latch listens to its other inputs: while the enable is 1 they act, and while it is 0 they are ignored and the latch holds its value. <a href="/knowledge/latches/#term-enable">From Latches</a></dd></div>
       <div class="kgloss__item" id="encoder"><dt>Encoder</dt><dd>An encoder does the reverse of a decoder: it has 2^n inputs, expects exactly one to be on, and outputs that input's number in n bits. <a href="/knowledge/multiplexers-and-decoders/#term-encoder">From Multiplexers, decoders and encoders</a></dd></div>
+      <div class="kgloss__item" id="enumerated-type"><dt>Enumerated type</dt><dd>An enumerated type is a type whose values are a list of names, each standing for a number: by default the first 0, the next 1, and so on. <a href="/knowledge/coding-a-state-machine/#term-enumerated-type">From Coding a state machine</a></dd></div>
       <div class="kgloss__item" id="feedback"><dt>Feedback</dt><dd>A circuit has feedback when its output is wired back to one of its own inputs, directly or through other gates. <a href="/knowledge/why-circuits-need-memory/#term-feedback">From Why circuits need memory</a></dd></div>
       <div class="kgloss__item" id="flip-flop"><dt>Flip-flop</dt><dd>Q(FF) is the output of a flip-flop (FF for short), a one-bit memory that takes in a new value only at an edge of its clock input. <a href="/knowledge/flip-flops/#term-flip-flop">From Flip-flops: the edge matters</a></dd></div>
       <div class="kgloss__item" id="foundry"><dt>Foundry</dt><dd>A foundry is a chip factory that makes chips from other companies' drawings. <a href="/knowledge/chip-business-map/#term-foundry">From The chip business map</a></dd></div>
       <div class="kgloss__item" id="fpga"><dt>FPGA</dt><dd>An FPGA is different: its wiring can be changed later, again and again, so one chip can become many different circuits. <a href="/knowledge/kinds-of-chips/#term-fpga">From Many kinds of chips</a></dd></div>
+      <div class="kgloss__item" id="framing-error"><dt>Framing error</dt><dd>A stop bit that reads 0 means the frame did not end where the receiver expected: a framing error. <a href="/knowledge/serial-receiver/#term-framing-error">From Worked example: a serial receiver</a></dd></div>
       <div class="kgloss__item" id="full-adder"><dt>Full adder</dt><dd>A full adder adds all three, giving a sum bit s and a carry out, cout: s is 1 when an odd number of the inputs are 1, cout when two or more are. <a href="/knowledge/adders/#term-full-adder">From Adders: half, full and ripple carry</a></dd></div>
       <div class="kgloss__item" id="glitch"><dt>Glitch</dt><dd>A short wrong value like this, seen only while a circuit settles, is a glitch. <a href="/knowledge/delay-and-glitches/#term-glitch">From Delay and glitches</a></dd></div>
       <div class="kgloss__item" id="gray-code"><dt>Gray code</dt><dd>Its columns run 00, 01, 11, 10, a Gray code: an order in which each value differs from the one before it in one bit. <a href="/knowledge/k-maps/#term-gray-code">From Simplifying with K-maps</a></dd></div>
+      <div class="kgloss__item" id="gray-encoding"><dt>Gray encoding</dt><dd>Gray encoding gives the states, in the order the machine usually visits them, the patterns of a Gray code, so each of those moves flips one bit. <a href="/knowledge/state-encoding/#term-gray-encoding">From State encoding: binary, one-hot, Gray</a></dd></div>
       <div class="kgloss__item" id="half-adder"><dt>Half adder</dt><dd>A half adder adds two bits, a and b, giving a sum bit s and a carry c. <a href="/knowledge/adders/#term-half-adder">From Adders: half, full and ripple carry</a></dd></div>
       <div class="kgloss__item" id="hazard"><dt>Hazard</dt><dd>A circuit in which some input change can cause a glitch, because its paths have different delays, has a hazard. <a href="/knowledge/delay-and-glitches/#term-hazard">From Delay and glitches</a></dd></div>
       <div class="kgloss__item" id="hexadecimal"><dt>Hexadecimal</dt><dd>Base sixteen is hexadecimal, or hex. <a href="/knowledge/bits-binary-and-hex/#term-hexadecimal">From Bits, binary and hex</a></dd></div>
       <div class="kgloss__item" id="hold-time"><dt>Hold time</dt><dd>The setup time is how long before the clock edge D must already be steady; the hold time is how long after the edge it must stay steady. <a href="/knowledge/setup-and-hold/#term-hold-time">From Setup time and hold time</a></dd></div>
       <div class="kgloss__item" id="hold-violation"><dt>Hold violation</dt><dd>The new data is 0.10 ns too early: a hold violation. <a href="/knowledge/setup-and-hold/#term-hold-violation">From Setup time and hold time</a></dd></div>
+      <div class="kgloss__item" id="illegal-state"><dt>Illegal state</dt><dd>An illegal state is a pattern the state register can hold that is no state's code: there are 2^k - N of them. <a href="/knowledge/state-encoding/#term-illegal-state">From State encoding: binary, one-hot, Gray</a></dd></div>
       <div class="kgloss__item" id="inferred-latch"><dt>Inferred latch</dt><dd>It is an inferred latch: a latch the tools build because the code needs one, though nobody placed it. <a href="/knowledge/accidental-latch/#term-inferred-latch">From Combinational logic and the accidental latch</a></dd></div>
       <div class="kgloss__item" id="ingot"><dt>Ingot</dt><dd>The cooled crystal is called an ingot. <a href="/knowledge/sand-to-wafer/#term-ingot">From Sand to wafer</a></dd></div>
       <div class="kgloss__item" id="inverter"><dt>Inverter</dt><dd>An inverter, or NOT gate, has one input and gives the opposite: 0 becomes 1 and 1 becomes 0. <a href="/knowledge/gates-and-truth-tables/#term-inverter">From Gates and truth tables</a></dd></div>
@@ -228,7 +233,7 @@
 <div class="wrap kend">
 <nav class="kpager" aria-label="Previous and next">
 <a class="kpager__link kpager__prev" href="/knowledge/glossary/" rel="prev"><span class="kpager__dir">Back to the glossary</span><b class="kpager__name">Glossary</b><span class="kpager__teaser">Every range of letters.</span></a>
-<a class="kpager__link kpager__next" href="/knowledge/glossary/m-z/" rel="next"><span class="kpager__dir">Next page</span><b class="kpager__name">Glossary: M-Z</b><span class="kpager__teaser">69 words</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/glossary/m-z/" rel="next"><span class="kpager__dir">Next page</span><b class="kpager__name">Glossary: M-Z</b><span class="kpager__teaser">76 words</span></a>
 </nav>
 </div>
 <div class="knotice">
