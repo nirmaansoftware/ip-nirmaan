@@ -1,0 +1,33 @@
+# The predict question: signal.toml's voltage and line with no bits read, and one sample marked, at 3 ms.
+samples = 61
+
+[x]
+quantity = "time"
+unit = "s"
+min = 0
+max = 12e-3
+tick = 2e-3
+
+[y]
+quantity = "voltage"
+unit = "V"
+min = 0
+max = 1
+tick = 0.2
+
+[[series]]
+name = "v"
+model = "sines"
+offset = 0.47
+amplitude = [0.42, 0.06]
+period = [12e-3, 6e-3]
+phase = [60, 90]
+
+[[hline]]
+y = 0.5
+label = "line"
+
+[[mark]]
+series = "v"
+label = "?"
+x = 3e-3
