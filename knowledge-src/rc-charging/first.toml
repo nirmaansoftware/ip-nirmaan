@@ -1,0 +1,60 @@
+# ec-04's circuit just after the switch closes (docs/knowledge-blueprints/electricity-for-chips.md): a 1.0 V
+# source V1, switch S1, a 2 kOhm resistor R1 and a 50 fF capacitor C1, empty (stored = 0). knowledge_draw.py
+# schematic treats C1 as a 0 V source at this instant, so it solves I = 1.0 V / 2 kOhm = 500 uA, and node v
+# (C1's top plate) at 0 V. Teaching model, not a real process.
+show = ["voltages", "currents"]
+
+[[node]]
+name = "p"
+x = 0
+y = 0
+[[node]]
+name = "s"
+x = 1
+y = 0
+[[node]]
+name = "v"
+x = 2
+y = 0
+[[node]]
+name = "b"
+x = 2
+y = 2
+[[node]]
+name = "gnd"
+x = 0
+y = 2
+
+[[part]]
+kind = "source"
+a = "p"
+b = "gnd"
+value = 1.0
+label = "V1"
+[[part]]
+kind = "switch"
+a = "p"
+b = "s"
+closed = true
+label = "S1"
+[[part]]
+kind = "resistor"
+a = "s"
+b = "v"
+value = 2000
+label = "R1"
+[[part]]
+kind = "capacitor"
+a = "v"
+b = "b"
+value = 50e-15
+stored = 0
+label = "C1"
+[[part]]
+kind = "wire"
+a = "b"
+b = "gnd"
+
+[[state]]
+name = "Just after S1 closes"
+set = {}

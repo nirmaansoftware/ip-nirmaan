@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RC charging: why every wire is slow · IP Nirmaan Knowledge</title>
+<meta name="description" content="A resistor filling a capacitor: fast at first, then slower and slower.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/rc-charging/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/rc-charging/">
+<meta property="og:title" content="RC charging: why every wire is slow">
+<meta property="og:description" content="A resistor filling a capacitor: fast at first, then slower and slower.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion: the question pair side by side on wide screens; plots keep a readable size and scroll sideways on a phone. */
+@layer pages {
+  .kpair { display: grid; gap: var(--s2); align-items: start; }
+  @media (min-width: 56rem) { .kpair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .kpic svg.kd { display: block; width: 100%; height: auto; font-family: var(--mono); font-size: 12px; }
+  .kpic svg.kd-schematic { max-width: 26rem; font-size: 14px; }
+  .kpic svg.kd-plot { min-width: 22rem; max-width: 36rem; }
+  .kpic .kd text { stroke: var(--paper); stroke-width: 3; paint-order: stroke; }
+  .kpic .kd-pl-guide { stroke-width: 1; stroke-dasharray: 4 3; }
+  .kscroll { overflow-x: auto; max-width: 100%; margin-top: var(--s2); }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"RC charging: why every wire is slow","item":"https://ip.nirmaan.online/knowledge/rc-charging/"}]},{"@type":"LearningResource","name":"RC charging: why every wire is slow","description":"A resistor filling a capacitor: fast at first, then slower and slower.","url":"https://ip.nirmaan.online/knowledge/rc-charging/","educationalLevel":"For students","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Electricity for chips</li><li aria-current="page">RC charging: why every wire is slow</li></ol></nav>
+<p class="eyebrow">Lesson 4 of 7 in Electricity for chips · About 12 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Electricity for chips, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>RC charging: why every wire is slow</h1>
+<p class="lead" id="in-one-line">When a resistor fills a capacitor, the voltage rises fast at first and then slower and slower, so every wire on a chip takes time to change its voltage.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute the time constant &tau; = RC, and the capacitor's voltage at any time from v = V(1 &minus; e<sup>&minus;t/RC</sup>);</li>
+<li>compute the time to reach a level: halfway after 0.69RC, and from 10% to 90% (the rise time) in 2.2RC;</li>
+<li>explain why doubling a wire's length about quadruples the wire's own RC.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Resistance and Ohm's law and Capacitors store charge.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">A resistor fills a capacitor</a></li><li><a href="#stop-1">The first instant</a></li><li><a href="#stop-2">The curve: v = V(1 − e^(−t/RC))</a></li><li><a href="#stop-3">The time constant, τ = RC</a></li><li><a href="#stop-4">Halfway, and the rise time</a></li><li><a href="#stop-5">Discharging is the mirror</a></li><li><a href="#stop-6">A wire is an R and a C</a></li><li><a href="#example">Worked example: the picture, then a chip wire</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>From Resistance and Ohm's law: 0.5 V is across a 2 k&Omega; resistor. What current flows through it?</summary><p>0.25 mA. Ohm's law says the current through a resistor is the voltage across it divided by its resistance: I = V / R = 0.5 V / 2000 &Omega; = 0.25 mA. This lesson uses it at every instant.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="picture">
+<div class="wrap">
+<h2>A resistor fills a capacitor</h2>
+<p>A 1.0 V source, V1, charges a capacitor, C1, through a switch, S1, and a resistor, R1. A capacitor is two conductors with an insulator between them; it holds a charge Q = C &times; V, where C is its capacitance in farads (F). C1 is 50 fF: a femtofarad is 10<sup>&minus;15</sup> F. A resistor holds the current back: R1 is 2 k&Omega;, so by Ohm's law it lets through I = V / R for the voltage across it. C1 starts empty, at 0 V, and S1 closes at time 0. Times here are in picoseconds (ps): 1 ps is 10<sup>&minus;12</sup> s.</p>
+<div class="panel kpic" id="ec04-player" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<div class="kpair">
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-schematic" id="ec04-first" viewBox="0 0 430 412" role="img" aria-label="The circuit just after switch S1 closes: a 1 V source V1, S1, a 2 kilohm resistor R1 and a 50 fF capacitor C1 from R1 to ground. C1 is empty, so its top plate is at 0 V, the whole 1 V is across R1, and 500 microamperes flow round the loop."><g class="kd-sch-state" id="ec04-first-s0" data-state="0"><text class="kd-sch-caption" x="20" y="22" text-anchor="start">Just after S1 closes</text><g class="kd-part kd-part-source" id="ec04-first-s0-p0" data-part="V1" data-kind="source" data-a="p" data-b="gnd"><path class="kd-wire" d="M60 76L60 180"/><path class="kd-wire" d="M60 212L60 316"/><circle class="kd-sym" cx="60" cy="196" r="16"/><path class="kd-sign" d="M56 188L64 188M60 184L60 192M56 204L64 204"/><g class="kd-sch-i"><path class="kd-sch-arrow" d="M36 208L36 184"/><polygon class="kd-head" points="36,184 41,194 31,194"/></g><text class="kd-sch-name" x="80" y="192" text-anchor="start">V1 1 V</text><text class="kd-sch-read" x="80" y="206" text-anchor="start">I = 500 µA</text></g><g class="kd-part kd-part-switch" id="ec04-first-s0-p1" data-part="S1" data-kind="switch" data-a="p" data-b="s" data-closed="true"><path class="kd-wire" d="M60 76L104 76"/><path class="kd-wire" d="M136 76L180 76"/><path class="kd-sym" d="M104 76L136 76"/><circle class="kd-dot" cx="104" cy="76" r="2.5"/><circle class="kd-dot" cx="136" cy="76" r="2.5"/><text class="kd-sch-name" x="120" y="56" text-anchor="middle">S1 closed</text></g><g class="kd-part kd-part-resistor" id="ec04-first-s0-p2" data-part="R1" data-kind="resistor" data-a="s" data-b="v"><path class="kd-wire" d="M180 76L220 76"/><path class="kd-wire" d="M260 76L300 76"/><path class="kd-sym" d="M220 76L223.3 69L230 83L236.7 69L243.3 83L250 69L256.7 83L260 76"/><g class="kd-sch-i"><path class="kd-sch-arrow" d="M228 100L252 100"/><polygon class="kd-head" points="252,100 242,105 242,95"/></g><text class="kd-sch-name" x="240" y="56" text-anchor="middle">R1 2 kΩ</text><text class="kd-sch-read" x="240" y="120" text-anchor="middle">I = 500 µA</text></g><g class="kd-part kd-part-capacitor" id="ec04-first-s0-p3" data-part="C1" data-kind="capacitor" data-a="v" data-b="b"><path class="kd-wire" d="M300 76L300 191"/><path class="kd-wire" d="M300 201L300 316"/><path class="kd-sym" d="M286 191L314 191"/><path class="kd-sym" d="M286 201L314 201"/><g class="kd-sch-i"><path class="kd-sch-arrow" d="M276 184L276 208"/><polygon class="kd-head" points="276,208 271,198 281,198"/></g><text class="kd-sch-name" x="320" y="192" text-anchor="start">C1 50 fF</text><text class="kd-sch-read" x="320" y="206" text-anchor="start">I = 500 µA</text></g><g class="kd-part kd-part-wire" id="ec04-first-s0-p4" data-part="" data-kind="wire" data-a="b" data-b="gnd"><path class="kd-wire" d="M300 316L60 316"/></g><path class="kd-ground" d="M60 316L60 328M48 328L72 328M52 333L68 333M56 338L64 338"/><text class="kd-sch-v" x="66" y="68" text-anchor="start">1 V</text><text class="kd-sch-v" x="306" y="68" text-anchor="start">0 V</text></g></svg>
+</div>
+<div>
+<div class="kscroll kplot" tabindex="0" role="group" aria-label="The steady-rate line; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-plot" id="ec04-steady" viewBox="0 0 533.2 324" role="img" aria-label="A straight line from 0 V at 0 s to 1 V at 100 ps: the voltage C1 would reach if the first 500 microamperes kept flowing at a steady rate. Drawn to explain; not a simulation run."><g class="kd-pl-state" id="ec04-steady-s0" data-state="0"><text class="kd-pl-title" x="4" y="18" text-anchor="start">voltage</text><text class="kd-pl-title" x="276" y="290" text-anchor="middle">time</text><text class="kd-pl-tick" x="76" y="268" text-anchor="middle">0 s</text><text class="kd-pl-tick" x="156" y="268" text-anchor="middle">20 ps</text><text class="kd-pl-tick" x="236" y="268" text-anchor="middle">40 ps</text><text class="kd-pl-tick" x="316" y="268" text-anchor="middle">60 ps</text><text class="kd-pl-tick" x="396" y="268" text-anchor="middle">80 ps</text><text class="kd-pl-tick" x="476" y="268" text-anchor="middle">100 ps</text><text class="kd-pl-tick" x="68" y="254" text-anchor="end">0 V</text><text class="kd-pl-tick" x="68" y="210" text-anchor="end">200 mV</text><text class="kd-pl-tick" x="68" y="166" text-anchor="end">400 mV</text><text class="kd-pl-tick" x="68" y="122" text-anchor="end">600 mV</text><text class="kd-pl-tick" x="68" y="78" text-anchor="end">800 mV</text><text class="kd-pl-tick" x="68" y="34" text-anchor="end">1 V</text><path class="kd-tick" d="M76 250v5M156 250v5M236 250v5M316 250v5M396 250v5M476 250v5M76 250h-5M76 206h-5M76 162h-5M76 118h-5M76 74h-5M76 30h-5"/><path class="kd-pl-axis" d="M76 30V250H476"/><g class="kd-pl-series" data-series="s" data-model="line"><polyline class="kd-pl-curve" points="76,250 476,30"/><text class="kd-pl-name" x="482" y="34" text-anchor="start">steady</text></g><g class="kd-pl-mark" id="ec04-steady-s0-m0" data-series="s" data-label="100 ps" data-at="100 ps" data-value="1 V"><path class="kd-pl-guide" d="M476 250V30H76"/><circle class="kd-dot" cx="476" cy="30" r="3.5"/><text class="kd-pl-ann" x="468" y="22" text-anchor="end">100 ps: 1 V</text></g></g><text class="kd-note" x="4" y="316" text-anchor="start">Drawn to explain; not a simulation run</text></svg>
+</div>
+</div>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the charging curve">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">100 ps</button>
+<button type="button" data-kit-at="1">Halfway</button>
+<button type="button" data-kit-at="2">200 to 400 ps</button>
+<button type="button" data-kit-at="3">500 ps</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Just after S1 closes, 500 &micro;A flows into C1. At that steady rate C1 would reach 1.0 V at 100 ps, the straight line. Predict C1's voltage at 100 ps, then press Next.</p>
+</div>
+<div data-kit-answer>
+<div class="kscroll kplot" tabindex="0" role="group" aria-label="The charging curve; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-plot" id="ec04-rc" viewBox="0 0 518.8 324" role="img" aria-label="The voltage on C1 from 0 to 500 ps: it rises fast at first, then slower and slower, and never quite reaches 1 V. At 100 ps, one time constant, it is at 632 mV; at 200 ps 865 mV; at 300 ps 950 mV; at 400 ps 982 mV; at 500 ps 993 mV. It passes halfway, 500 mV, at 69.3 ps. Drawn to explain; not a simulation run."><g class="kd-pl-state" id="ec04-rc-s0" data-state="0"><text class="kd-pl-title" x="4" y="18" text-anchor="start">voltage</text><text class="kd-pl-title" x="276" y="290" text-anchor="middle">time</text><text class="kd-pl-tick" x="76" y="268" text-anchor="middle">0 s</text><text class="kd-pl-tick" x="156" y="268" text-anchor="middle">100 ps</text><text class="kd-pl-tick" x="236" y="268" text-anchor="middle">200 ps</text><text class="kd-pl-tick" x="316" y="268" text-anchor="middle">300 ps</text><text class="kd-pl-tick" x="396" y="268" text-anchor="middle">400 ps</text><text class="kd-pl-tick" x="476" y="268" text-anchor="middle">500 ps</text><text class="kd-pl-tick" x="68" y="254" text-anchor="end">0 V</text><text class="kd-pl-tick" x="68" y="210" text-anchor="end">200 mV</text><text class="kd-pl-tick" x="68" y="166" text-anchor="end">400 mV</text><text class="kd-pl-tick" x="68" y="122" text-anchor="end">600 mV</text><text class="kd-pl-tick" x="68" y="78" text-anchor="end">800 mV</text><text class="kd-pl-tick" x="68" y="34" text-anchor="end">1 V</text><path class="kd-tick" d="M76 250v5M156 250v5M236 250v5M316 250v5M396 250v5M476 250v5M76 250h-5M76 206h-5M76 162h-5M76 118h-5M76 74h-5M76 30h-5"/><path class="kd-pl-axis" d="M76 30V250H476"/><g class="kd-pl-series" data-series="v" data-model="rc"><polyline class="kd-pl-curve" points="76,250 79.3,241 82.7,232.4 86,224.1 89.3,216.2 92.7,208.6 96,201.3 99.3,194.3 102.7,187.6 106,181.2 109.3,175 112.7,169.1 116,163.4 119.3,158 122.7,152.8 126,147.8 129.3,143 132.7,138.3 136,133.9 139.3,129.7 142.7,125.6 146,121.7 149.3,118 152.7,114.4 156,110.9 159.3,107.6 162.7,104.5 166,101.4 169.3,98.5 172.7,95.7 176,93 179.3,90.5 182.7,88 186,85.6 189.3,83.4 192.7,81.2 196,79.1 199.3,77.1 202.7,75.2 206,73.3 209.3,71.6 212.7,69.9 216,68.2 219.3,66.7 222.7,65.2 226,63.7 229.3,62.4 232.7,61 236,59.8 239.3,58.6 242.7,57.4 246,56.3 249.3,55.2 252.7,54.2 256,53.2 259.3,52.2 262.7,51.3 266,50.5 269.3,49.6 272.7,48.8 276,48.1 279.3,47.3 282.7,46.6 286,45.9 289.3,45.3 292.7,44.7 296,44.1 299.3,43.5 302.7,42.9 306,42.4 309.3,41.9 312.7,41.4 316,41 319.3,40.5 322.7,40.1 326,39.7 329.3,39.3 332.7,38.9 336,38.5 339.3,38.2 342.7,37.8 346,37.5 349.3,37.2 352.7,36.9 356,36.6 359.3,36.4 362.7,36.1 366,35.9 369.3,35.6 372.7,35.4 376,35.2 379.3,35 382.7,34.8 386,34.6 389.3,34.4 392.7,34.2 396,34 399.3,33.9 402.7,33.7 406,33.6 409.3,33.4 412.7,33.3 416,33.1 419.3,33 422.7,32.9 426,32.8 429.3,32.7 432.7,32.5 436,32.4 439.3,32.3 442.7,32.2 446,32.2 449.3,32.1 452.7,32 456,31.9 459.3,31.8 462.7,31.8 466,31.7 469.3,31.6 472.7,31.5 476,31.5"/><text class="kd-pl-name" x="482" y="35.5" text-anchor="start">v(t)</text></g><g class="kd-pl-mark" id="ec04-rc-s0-m0" data-series="v" data-label="τ" data-at="100 ps" data-value="632 mV"><path class="kd-pl-guide" d="M156 250V110.9H76"/><circle class="kd-dot" cx="156" cy="110.9" r="3.5"/><text class="kd-pl-ann" x="164" y="126.9" text-anchor="start">τ: 632 mV</text></g><g class="kd-pl-mark" id="ec04-rc-s0-m1" data-series="v" data-label="2τ" data-at="200 ps" data-value="865 mV"><path class="kd-pl-guide" d="M236 250V59.8H76"/><circle class="kd-dot" cx="236" cy="59.8" r="3.5"/><text class="kd-pl-ann" x="244" y="75.8" text-anchor="start">2τ: 865 mV</text></g><g class="kd-pl-mark" id="ec04-rc-s0-m2" data-series="v" data-label="3τ" data-at="300 ps" data-value="950 mV"><path class="kd-pl-guide" d="M316 250V41H76"/><circle class="kd-dot" cx="316" cy="41" r="3.5"/><text class="kd-pl-ann" x="308" y="19" text-anchor="end">3τ: 950 mV</text></g><g class="kd-pl-mark" id="ec04-rc-s0-m3" data-series="v" data-label="4τ" data-at="400 ps" data-value="982 mV"><path class="kd-pl-guide" d="M396 250V34H76"/><circle class="kd-dot" cx="396" cy="34" r="3.5"/><text class="kd-pl-ann" x="388" y="26" text-anchor="end">4τ: 982 mV</text></g><g class="kd-pl-mark" id="ec04-rc-s0-m4" data-series="v" data-label="5τ" data-at="500 ps" data-value="993 mV"><path class="kd-pl-guide" d="M476 250V31.5H76"/><circle class="kd-dot" cx="476" cy="31.5" r="3.5"/><text class="kd-pl-ann" x="468" y="23.5" text-anchor="end">5τ: 993 mV</text></g><g class="kd-pl-mark" id="ec04-rc-s0-m5" data-series="v" data-label="halfway" data-at="69.3 ps" data-value="500 mV"><path class="kd-pl-guide" d="M131.5 250V140H76"/><circle class="kd-dot" cx="131.5" cy="140" r="3.5"/><text class="kd-pl-ann" x="139.5" y="156" text-anchor="start">halfway: 69.3 ps</text></g></g><text class="kd-note" x="4" y="316" text-anchor="start">Drawn to explain; not a simulation run</text></svg>
+</div>
+</div>
+<ol data-kit-steps data-kit-answer>
+<li>At 100 ps C1 is at 632 mV, not 1.0 V. As C1 charges, the voltage left across R1 shrinks, so the current falls and C1 fills more and more slowly.</li>
+<li>C1 passes halfway, 500 mV, at 69.3 ps. A steady 500 &micro;A would have got there at 50 ps; the falling current takes longer.</li>
+<li>At 200, 300 and 400 ps C1 is at 865, 950 and 982 mV: each 100 ps closes about 63% of the gap still left.</li>
+<li>At 500 ps C1 is at 993 mV, still 7 mV short of 1.0 V. The curve keeps creeping up and never quite gets there.</li>
+</ol>
+</div>
+<p class="cap">Every value is computed from the circuit's equation when the page is built. Simplified model: one ideal resistor and one ideal capacitor, an ideal 1.0 V source and an instant switch; teaching values, not a real process.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>The first instant</h2>
+<p>A resistor feeding a capacitor from a source is an <dfn id="term-rc-circuit">RC circuit</dfn>. A capacitor's voltage changes only as charge flows in or out, and charge arrives only as current over time, so C1's voltage cannot jump. Just after S1 closes, C1 is still at 0 V, so the whole 1.0 V is across R1, and Ohm's law gives the first current: I = 1.0 V / 2 k&Omega; = 0.5 mA, which is 500 &micro;A (a microampere, &micro;A, is 10<sup>&minus;6</sup> A). At that instant the empty capacitor takes current as if it were a plain wire.</p>
+<p>To fill C1 to 1.0 V takes Q = C &times; V = 50 fF &times; 1.0 V = 50 fC. If 500 &micro;A kept flowing, that would take 50 fC / 500 &micro;A = 100 ps: the straight line in the picture. It does not keep flowing.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>The curve: v = V(1 &minus; e<sup>&minus;t/RC</sup>)</h2>
+<p>At any moment, C1 is at some voltage v, so the voltage across R1 is 1.0 V &minus; v, and the current is (1.0 V &minus; v) / R. As C1 fills, v rises, the current falls, and C1 fills more slowly. Solving this gives the voltage of a capacitor charged from 0 V by a sudden step of V volts through R:</p>
+<p class="mono">v = V(1 &minus; e<sup>&minus;t/RC</sup>), and the current i = (V / R) e<sup>&minus;t/RC</sup>.</p>
+<p>Here e is about 2.718. The curve rises steeply at first and flattens as it nears V. It gets closer and closer to V but never reaches it in any finite time; in practice it ends up close enough that the gap no longer matters. A common mistake is to picture the capacitor filling at a steady rate, like the straight line, and being full when that line arrives.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>The time constant, &tau; = RC</h2>
+<p>The product RC sets the pace. It is the circuit's <dfn id="term-time-constant">time constant</dfn>, written &tau; (the Greek letter tau): ohms times farads gives seconds. In the picture &tau; = 2 k&Omega; &times; 50 fF = 100 ps, the same 100 ps the straight line took: the first current, V / R, would fill C &times; V in exactly RC.</p>
+<p>After one &tau; the capacitor has covered 1 &minus; e<sup>&minus;1</sup>, about 63% of its step. Each further &tau; closes about 63% of the gap still left, so after 1, 2, 3, 4 and 5 &tau; it is at about 63%, 86%, 95%, 98% and 99.3%. Even after 5 &tau; it is 0.7% short; calling it full is a choice of how close is close enough. These percentages hold for a sudden step into one resistor and one capacitor; a slowly rising input, or a circuit with more parts, gives a different curve.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Halfway, and the rise time</h2>
+<p>To find when the curve reaches a voltage, solve the equation for t: t = RC ln(V / (V &minus; v)), where ln is the natural logarithm, the reverse of a power of e. Halfway, v = V / 2, gives t = RC ln 2, about 0.69RC: 69.3 ps in the picture. That is the time to reach halfway, from the moment the step starts.</p>
+<p>A rising edge is often measured by its <dfn id="term-rise-time">rise time</dfn>: the time a rising edge takes to go from 10% to 90% of its step. On an RC curve, 10% is reached at RC ln(10/9) and 90% at RC ln 10, so the rise time is RC ln 9, about 2.2RC: 219.7 ps in the picture.</p>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Discharging is the mirror</h2>
+<p>Now let C1 start full, at 1.0 V, and join it to 0 V through R1 instead. The current flows the other way and the voltage falls along the mirror of the charging curve: v = V e<sup>&minus;t/RC</sup>. After one &tau; about 37% is left, 0.37 V; after 2 &tau; about 14%. It passes halfway at the same 0.69RC, and it never quite reaches 0 V either.</p>
+</div>
+</section>
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>A wire is an R and a C</h2>
+<p>A wire on a chip has resistance, R = &rho;L / A, where &rho; is its metal's resistivity, L its length and A its cross-section area: a longer or thinner wire has more resistance. It also has capacitance to the layers around it, which grows with the wire's length, like the plate area of a capacitor. A step at one end of the wire therefore charges the wire through its own resistance, an RC circuit spread along the wire.</p>
+<p>Make the wire twice as long, with the same width and thickness, and its R doubles and its C doubles, so the wire's own RC grows four times. Three times as long gives nine times the RC. That is why long wires on a chip are slow.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: other circuits, other levels, real wires</summary>
+<p>A network of resistors and sources driving one capacitor reduces to one source and one resistor (the Th&eacute;venin equivalent), so the same curve applies with that resistor's R. The same equation, solved for t, gives the time a gate's output takes to reach whatever voltage the next circuit needs, not only halfway. A real wire's R and C are spread along its length, not lumped into one of each. Cut into many small pieces, it reaches its far end sooner than one R feeding one C of the same totals: by the Elmore estimate, about half the lumped figure. The single RC is a model; it still shows the square law, since spreading changes the factor, not how the time grows with length.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: the picture, then a chip wire</h2>
+<ol>
+<li>The picture: &tau; = 2 k&Omega; &times; 50 fF = 2000 &times; 50 &times; 10<sup>&minus;15</sup> s = 100 ps. First current 1.0 V / 2 k&Omega; = 0.5 mA. At &tau;: 1.0 &times; (1 &minus; e<sup>&minus;1</sup>) = 0.632 V. Halfway: 100 ps &times; ln 2 = 69.3 ps. Rise time: 100 ps &times; ln 9 = 219.7 ps.</li>
+<li>A copper wire 1 mm long and 0.1 &micro;m by 0.2 &micro;m across, with copper's resistivity of about 1.68 &times; 10<sup>&minus;8</sup> &Omega;m (bulk copper at 20 &deg;C): R = 1.68 &times; 10<sup>&minus;8</sup> &times; 10<sup>&minus;3</sup> / (2 &times; 10<sup>&minus;14</sup>), about 840 &Omega;. Give it 0.2 pF of capacitance (a teaching value, not a real process): RC = 840 &Omega; &times; 0.2 pF = 168 ps.</li>
+<li>The same wire 2 mm long: 1680 &Omega; and 0.4 pF, so RC = 672 ps, four times 168 ps.</li>
+</ol>
+<p class="cap">Simplified model: one resistor and one capacitor and an instant step; only the wire's own R and C, with no driver resistance and no load at the far end. A real wire spreads its R and C along its length.</p>
+</div>
+</section>
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Keep C1 at 50 fF and the 1.0 V step, and change R1 to 1, 2 and 4 k&Omega;. Step through the three, and watch the time to reach halfway.</p>
+<div class="panel kpic" id="ec04-try" data-kit="stepper" data-kit-count="Resistor {k} of {n}.">
+<div class="kscroll kplot" tabindex="0" role="group" aria-label="Three charging curves; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-plot" id="ec04-try" viewBox="0 0 518.8 324" role="img" aria-label="Three charging curves of the same 50 fF capacitor from a 1 V step, through 1, 2 and 4 kilohms. The larger the resistor, the slower the curve: each reaches halfway, 500 mV, at 34.7, 69.3 and 139 ps. Drawn to explain; not a simulation run."><g class="kd-pl-state" id="ec04-try-s0" data-state="0"><text class="kd-pl-title" x="4" y="18" text-anchor="start">voltage</text><text class="kd-pl-title" x="276" y="290" text-anchor="middle">time</text><text class="kd-pl-tick" x="76" y="268" text-anchor="middle">0 s</text><text class="kd-pl-tick" x="156" y="268" text-anchor="middle">100 ps</text><text class="kd-pl-tick" x="236" y="268" text-anchor="middle">200 ps</text><text class="kd-pl-tick" x="316" y="268" text-anchor="middle">300 ps</text><text class="kd-pl-tick" x="396" y="268" text-anchor="middle">400 ps</text><text class="kd-pl-tick" x="476" y="268" text-anchor="middle">500 ps</text><text class="kd-pl-tick" x="68" y="254" text-anchor="end">0 V</text><text class="kd-pl-tick" x="68" y="144" text-anchor="end">500 mV</text><text class="kd-pl-tick" x="68" y="34" text-anchor="end">1 V</text><path class="kd-tick" d="M76 250v5M156 250v5M236 250v5M316 250v5M396 250v5M476 250v5M76 250h-5M76 140h-5M76 30h-5"/><path class="kd-pl-axis" d="M76 30V250H476"/><g class="kd-pl-series" data-series="r1" data-model="rc"><polyline class="kd-pl-curve" points="76,250 80,229.1 84,210.1 88,193 92,177.5 96,163.4 100,150.7 104,139.2 108,128.9 112,119.4 116,110.9 120,103.2 124,96.3 128,90 132,84.3 136,79.1 140,74.4 144,70.2 148,66.4 152,62.9 156,59.8 160,56.9 164,54.4 168,52.1 172,50 176,48.1 180,46.3 184,44.8 188,43.4 192,42.1 196,41 200,39.9 204,39 208,38.1 212,37.3 216,36.6 220,36 224,35.4 228,34.9 232,34.5 236,34 240,33.6 244,33.3 248,33 252,32.7 256,32.4 260,32.2 264,32 268,31.8 272,31.6 276,31.5 280,31.3 284,31.2 288,31.1 292,31 296,30.9 300,30.8 304,30.7 308,30.7 312,30.6 316,30.5 320,30.5 324,30.4 328,30.4 332,30.4 336,30.3 340,30.3 344,30.3 348,30.2 352,30.2 356,30.2 360,30.2 364,30.2 368,30.1 372,30.1 376,30.1 380,30.1 384,30.1 388,30.1 392,30.1 396,30.1 400,30.1 404,30.1 408,30.1 412,30 416,30 420,30 424,30 428,30 432,30 436,30 440,30 444,30 448,30 452,30 456,30 460,30 464,30 468,30 472,30 476,30"/><text class="kd-pl-name" x="482" y="34" text-anchor="start">1 kΩ</text></g><g class="kd-pl-series" data-series="r2" data-model="rc"><polyline class="kd-pl-curve" points="76,250 80,239.3 84,229.1 88,219.4 92,210.1 96,201.3 100,193 104,185 108,177.5 112,170.3 116,163.4 120,156.9 124,150.7 128,144.9 132,139.2 136,133.9 140,128.9 144,124 148,119.4 152,115.1 156,110.9 160,107 164,103.2 168,99.7 172,96.3 176,93 180,90 184,87 188,84.3 192,81.6 196,79.1 200,76.7 204,74.4 208,72.3 212,70.2 216,68.2 220,66.4 224,64.6 228,62.9 232,61.3 236,59.8 240,58.3 244,56.9 248,55.6 252,54.4 256,53.2 260,52.1 264,51 268,50 272,49 276,48.1 280,47.2 284,46.3 288,45.5 292,44.8 296,44.1 300,43.4 304,42.7 308,42.1 312,41.5 316,41 320,40.4 324,39.9 328,39.4 332,39 336,38.5 340,38.1 344,37.7 348,37.3 352,37 356,36.6 360,36.3 364,36 368,35.7 372,35.4 376,35.2 380,34.9 384,34.7 388,34.5 392,34.2 396,34 400,33.8 404,33.6 408,33.5 412,33.3 416,33.1 420,33 424,32.8 428,32.7 432,32.6 436,32.4 440,32.3 444,32.2 448,32.1 452,32 456,31.9 460,31.8 464,31.7 468,31.6 472,31.6 476,31.5"/><text class="kd-pl-name" x="482" y="48" text-anchor="start">2 kΩ</text></g><g class="kd-pl-series" data-series="r4" data-model="rc"><polyline class="kd-pl-curve" points="76,250 80,244.6 84,239.3 88,234.1 92,229.1 96,224.1 100,219.4 104,214.7 108,210.1 112,205.7 116,201.3 120,197.1 124,193 128,189 132,185 136,181.2 140,177.5 144,173.8 148,170.3 152,166.8 156,163.4 160,160.1 164,156.9 168,153.8 172,150.7 176,147.8 180,144.9 184,142 188,139.2 192,136.6 196,133.9 200,131.4 204,128.9 208,126.4 212,124 216,121.7 220,119.4 224,117.2 228,115.1 232,113 236,110.9 240,108.9 244,107 248,105.1 252,103.2 256,101.4 260,99.7 264,97.9 268,96.3 272,94.6 276,93 280,91.5 284,90 288,88.5 292,87 296,85.6 300,84.3 304,82.9 308,81.6 312,80.3 316,79.1 320,77.9 324,76.7 328,75.5 332,74.4 336,73.3 340,72.3 344,71.2 348,70.2 352,69.2 356,68.2 360,67.3 364,66.4 368,65.5 372,64.6 376,63.7 380,62.9 384,62.1 388,61.3 392,60.5 396,59.8 400,59 404,58.3 408,57.6 412,56.9 416,56.3 420,55.6 424,55 428,54.4 432,53.8 436,53.2 440,52.6 444,52.1 448,51.5 452,51 456,50.5 460,50 464,49.5 468,49 472,48.5 476,48.1"/><text class="kd-pl-name" x="482" y="62" text-anchor="start">4 kΩ</text></g><g class="kd-pl-mark" id="ec04-try-s0-m0" data-series="r1" data-label="1 kΩ" data-at="34.7 ps" data-value="500 mV"><path class="kd-pl-guide" d="M103.7 250V140H76"/><circle class="kd-dot" cx="103.7" cy="140" r="3.5"/><text class="kd-pl-ann" x="171.6" y="132" text-anchor="end">1 kΩ: 34.7 ps</text></g><g class="kd-pl-mark" id="ec04-try-s0-m1" data-series="r2" data-label="2 kΩ" data-at="69.3 ps" data-value="500 mV"><path class="kd-pl-guide" d="M131.5 250V140H76"/><circle class="kd-dot" cx="131.5" cy="140" r="3.5"/><text class="kd-pl-ann" x="139.5" y="156" text-anchor="start">2 kΩ: 69.3 ps</text></g><g class="kd-pl-mark" id="ec04-try-s0-m2" data-series="r4" data-label="4 kΩ" data-at="139 ps" data-value="500 mV"><path class="kd-pl-guide" d="M186.9 250V140H76"/><circle class="kd-dot" cx="186.9" cy="140" r="3.5"/><text class="kd-pl-ann" x="194.9" y="170" text-anchor="start">4 kΩ: 139 ps</text></g></g><text class="kd-note" x="4" y="316" text-anchor="start">Drawn to explain; not a simulation run</text></svg>
+</div>
+<ol data-kit-steps>
+<li>R1 = 1 k&Omega;: &tau; = 50 ps, and C1 reaches halfway at 34.7 ps.</li>
+<li>R1 = 2 k&Omega;: &tau; = 100 ps, and C1 reaches halfway at 69.3 ps.</li>
+<li>R1 = 4 k&Omega;: &tau; = 200 ps, and C1 reaches halfway at about 139 ps.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Choose a resistor">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">1 k&Omega;</button>
+<button type="button" data-kit-at="1">2 k&Omega;</button>
+<button type="button" data-kit-at="2">4 k&Omega;</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Pick a resistor, or press Next.</p>
+</div>
+</div>
+<div class="quiz kone">
+<details><summary>What to look for</summary><p>Each time R1 doubles, the halfway time doubles: it is 0.69RC, so it grows in step with R, and it would grow the same way with C. The curves all have the same shape, stretched along the time axis.</p></details>
+</div>
+</div>
+</section>
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A resistor of 5 k&Omega; charges a capacitor of 20 fF. What is the time constant &tau;?</legend>
+<label><input type="radio" name="q1" value="a"> 100 ps</label>
+<label><input type="radio" name="q1" value="b"> 100 ns</label>
+<label><input type="radio" name="q1" value="c"> 4 &times; 10<sup>&minus;18</sup> s</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. &tau; = RC = 5000 &Omega; &times; 20 &times; 10<sup>&minus;15</sup> F = 10<sup>&minus;10</sup> s = 100 ps.</li>
+<li data-kit-for="b">Not quite: that reads fF as pF. A femtofarad is 10<sup>&minus;15</sup> F, so RC = 10<sup>&minus;10</sup> s = 100 ps.</li>
+<li data-kit-for="c">Not quite: that divides C by R. The time constant is the product, R &times; C.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A capacitor starts at 0 V and is charged towards 1.0 V through a resistor. Is it full after one time constant?</legend>
+<label><input type="radio" name="q2" value="a"> Yes: it is at 1.0 V after one &tau;</label>
+<label><input type="radio" name="q2" value="b"> No: it is at about 0.63 V, and about 0.95 V after 3 &tau;</label>
+<label><input type="radio" name="q2" value="c"> No: it is at 0.5 V, halfway</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is the steady-rate straight line. The current falls as the capacitor fills, so after one &tau; it is only about 63% of the way.</li>
+<li data-kit-for="b" data-kit-right>Yes. v = 1.0 &times; (1 &minus; e<sup>&minus;1</sup>) &asymp; 0.63 V after one &tau;, and 1 &minus; e<sup>&minus;3</sup> &asymp; 0.95 after three. It never quite reaches 1.0 V.</li>
+<li data-kit-for="c">Not quite: halfway comes sooner, at 0.69 &tau;. After one full &tau; it is at about 0.63 V.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>An RC circuit has &tau; = 40 ps. How long after a step does the capacitor reach halfway?</legend>
+<label><input type="radio" name="q3" value="a"> 20 ps</label>
+<label><input type="radio" name="q3" value="b"> 27.7 ps</label>
+<label><input type="radio" name="q3" value="c"> 88 ps</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is half of &tau;. Halfway is reached at &tau; ln 2, about 0.69 &tau;.</li>
+<li data-kit-for="b" data-kit-right>Yes. t = &tau; ln 2 = 40 ps &times; 0.693 = 27.7 ps.</li>
+<li data-kit-for="c">Not quite: 2.2 &tau; = 88 ps is the rise time, from 10% to 90%, not the time to halfway.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A wire's own RC is 30 ps. It is made three times as long, with the same width and thickness. What is its own RC now?</legend>
+<label><input type="radio" name="q4" value="a"> 90 ps</label>
+<label><input type="radio" name="q4" value="b"> 270 ps</label>
+<label><input type="radio" name="q4" value="c"> 30 ps</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that counts only one of the two. Both R and C grow three times, so RC grows 3 &times; 3 = 9 times.</li>
+<li data-kit-for="b" data-kit-right>Yes. R and C each grow three times with the length, so RC grows nine times: 9 &times; 30 ps = 270 ps.</li>
+<li data-kit-for="c">Not quite: a longer wire has more resistance and more capacitance, so its RC grows.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A capacitor at 1.0 V discharges to 0 V through a resistor, with &tau; = 1 ns. What is its voltage after 1 ns?</legend>
+<label><input type="radio" name="q5" value="a"> 0 V</label>
+<label><input type="radio" name="q5" value="b"> 0.37 V</label>
+<label><input type="radio" name="q5" value="c"> 0.63 V</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: a discharge, like a charge, never quite finishes. After one &tau; about 37% is left.</li>
+<li data-kit-for="b" data-kit-right>Yes. v = 1.0 &times; e<sup>&minus;1</sup> &asymp; 0.37 V: one &tau; removes about 63% of the voltage.</li>
+<li data-kit-for="c">Not quite: 0.63 V is how much has gone, not how much is left. 1.0 &minus; 0.63 = 0.37 V remains.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From Resistance and Ohm's law: a wire is made twice as long and half as wide, with the same thickness. What happens to its resistance?</legend>
+<label><input type="radio" name="q6" value="a"> It stays the same</label>
+<label><input type="radio" name="q6" value="b"> It doubles</label>
+<label><input type="radio" name="q6" value="c"> It grows four times</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the two changes do not cancel. Longer raises R, and narrower raises it too.</li>
+<li data-kit-for="b">Not quite: that counts only the length. Half the width also halves the area A, which doubles R again.</li>
+<li data-kit-for="c" data-kit-right>Yes. R = &rho;L / A: L doubles and A halves, so R grows 2 &times; 2 = 4 times.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A resistor filling a capacitor gives v = V(1 &minus; e<sup>&minus;t/RC</sup>): fast at first, then slower and slower, because the current falls as the capacitor's voltage rises.</li>
+<li>The time constant &tau; = RC: about 63% after one &tau;, 99.3% after five, never quite all. Halfway takes 0.69RC; the 10% to 90% rise time is 2.2RC.</li>
+<li>A wire is an R and a C that both grow with its length, so twice the length gives about four times the wire's own RC.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-rc-circuit">RC circuit</a></li>
+<li><a href="#term-time-constant">time constant</a></li>
+<li><a href="#term-rise-time">rise time</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(8)</span></summary>
+<ol>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_16.html">Lessons in Electric Circuits, Volume I (DC), chapter 16: RC and L/R Time Constants</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_2.html">Lessons in Electric Circuits, Volume I (DC), chapter 2: Ohm's Law</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_12.html">Lessons in Electric Circuits, Volume I (DC), chapter 12: Physics of Conductors and Insulators</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_13.html">Lessons in Electric Circuits, Volume I (DC), chapter 13: Capacitors</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/84f4b553fc6a1ddd7007465041c4e213_6002_l12.pdf">6.002 Circuits and Electronics, lecture 12: Capacitors and First-Order Systems</a>, MIT OpenCourseWare, Spring 2007. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/93f7f25de3c5baf4c514b8add531fa3f_6002_l13.pdf">6.002 Circuits and Electronics, lecture 13: Digital Circuit Speed</a>, MIT OpenCourseWare, Spring 2007. Read on 9 December 2026.</li>
+<li><a href="https://users.wpi.edu/~mcneill/handouts/BW-tr.pdf">Bandwidth and risetime relationship (handout)</a>, J. McNeill, Worcester Polytechnic Institute, undated. Read on 9 December 2026.</li>
+<li><a href="https://ocw.ece.cornell.edu/files/2019/06/4740_lecture09-wire-models.pdf">ECE 4740 Digital VLSI Design, lecture 9: Wire models</a>, Christoph Studer, Cornell University, 2018. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 4 of 7 in Electricity for chips</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
