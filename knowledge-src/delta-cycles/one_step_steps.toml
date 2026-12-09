@@ -1,0 +1,37 @@
+# The 10 ns time step of the run with d = 1, in the order drawn (knowledge_draw.py event-queue).
+# Each log line is checked against one_step.log; each NAME=VALUE against the next line that prints NAME.
+# Events 3 and 4 are woken together; the log does not show which of them ran first.
+
+[[event]]
+region = "active"
+pass = 1
+text = "clk rises: the block runs; $display prints q=0"
+log = "10 ns $display in the block: q=0"
+
+[[event]]
+region = "nba"
+pass = 1
+text = "the update from q <= d: q=1"
+
+[[event]]
+region = "active"
+pass = 2
+text = "q changed: its watcher prints"
+log = "10 ns q changed: q=1"
+
+[[event]]
+region = "active"
+pass = 2
+text = "assign y = q ^ d runs: y=0"
+
+[[event]]
+region = "active"
+pass = 2
+text = "y changed: its watcher prints"
+log = "10 ns y changed: y=0"
+
+[[event]]
+region = "end"
+pass = 2
+text = "$strobe prints q and y"
+log = "10 ns $strobe: q=1 y=0"

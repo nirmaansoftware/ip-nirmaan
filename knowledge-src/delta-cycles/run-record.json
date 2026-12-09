@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-09",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "delta_ff.v": "86f733d1b86b11f44bf56c7143773a2235b095f30f1caf3b6ed8b332b098e0f0",
+    "delta_tb.v": "671f4a8625ea8061263c5f21bccc845e33d58ebb7bed80cc8c35c2b07ec806a4"
+  },
+  "outputs": {
+    "no_change.log": "dc8a7303ec02a5ca0ff07dfdd9f110f05095e80b10c2c487605fbfd6823c92dd",
+    "one_step.log": "ce3940b7d4f86007474d3af5e9d8da0cb054dfd28b1af26a2618c1f48bd04111"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 delta_ff.v",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "b61aad238cfd2da72cf78863fb69cc24de06849b2304abc3954f34de986d946a",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.019 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing delta_tb.v delta_ff.v",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "000aef7e43a8532ea14364ba5b8e2f0146eeef491b71960b6587bc1b404d3545",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.048 MB sources in 4 modules, into 0.020 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o one_step.vvp delta_ff.v delta_tb.v",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n -l one_step.log one_step.vvp",
+      "exit_code": 0,
+      "log_lines": 7,
+      "log_sha256": "0f421500f831c7dc3350641709a9082e4ee5463982bd006c0906cad1a6475cef",
+      "output": [
+        "5 ns q changed: q=0",
+        "5 ns y changed: y=1",
+        "10 ns $display in the block: q=0",
+        "10 ns q changed: q=1",
+        "10 ns y changed: y=0",
+        "10 ns $strobe: q=1 y=0",
+        "delta_tb.v:19: $finish called at 11 (1ns)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -Pdelta_tb.D=0 -o no_change.vvp delta_ff.v delta_tb.v",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n -l no_change.log no_change.vvp",
+      "exit_code": 0,
+      "log_lines": 5,
+      "log_sha256": "8c70e497836bf7f3695b5259f721976630c5015b9fec966ff0ccc643bf1a0cf4",
+      "output": [
+        "5 ns q changed: q=0",
+        "5 ns y changed: y=0",
+        "10 ns $display in the block: q=0",
+        "10 ns $strobe: q=0 y=0",
+        "delta_tb.v:19: $finish called at 11 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}
