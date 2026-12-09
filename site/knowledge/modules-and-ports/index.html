@@ -156,7 +156,7 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>add4: one module, four full adders</h2>
-<p>add4 adds two 4-bit numbers, a and b, and a carry in, cin. Its code (stop 2) places a smaller module, full_adder, four times, under the names fa0, fa1, fa2 and fa3.</p>
+<p>add4 adds two 4-bit numbers, a and b, and a carry in, cin. Its code (stop 2) places a smaller block, full_adder, four times, under the names fa0, fa1, fa2 and fa3.</p>
 <div class="panel kpic" id="add4-player" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
 <div data-kit-answer>
 <div class="kscroll kwide" tabindex="0" role="group" aria-label="The drawing of add4; scrolls sideways on a narrow screen">
@@ -202,7 +202,7 @@
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>A module is a box with ports</h2>
-<p>Lesson 1, RTL is hardware, not a program, showed that register-transfer level (RTL) code describes a circuit, not steps to run: a simulator runs a model of that circuit, and synthesis turns the code into a circuit of gates. The code is written in modules. A <dfn id="term-module">module</dfn> is a named block of hardware, written once between the words <code>module</code> and <code>endmodule</code>. From outside it is a box, and the only way in or out is through its <dfn id="term-port">ports</dfn>: the named inputs and outputs listed after its name.</p>
+<p>Lesson 1, RTL is hardware, not a program, showed that register-transfer level (RTL) code describes a circuit, not steps to run: a simulator runs a model of that circuit, and synthesis turns the code into a circuit of gates. The code is written in modules. A <dfn id="term-module">module</dfn> is a named block of hardware, written once between the words <code>module</code> and <code>endmodule</code>. From outside it is a box, and signals go in and out through its <dfn id="term-port">ports</dfn>: the named inputs and outputs listed after its name.</p>
 <p class="kcap">File full_adder.sv.</p>
 <pre class="kcode" tabindex="0" role="group" aria-label="full_adder.sv"><code>`timescale 1ns/1ns
 module full_adder (
@@ -245,7 +245,7 @@ endmodule</code></pre>
 <div class="wrap">
 <h2>Instances: placing copies</h2>
 <p>Each of add4's four lines that start with <code>full_adder</code> places one copy of that module. A placed copy is an <dfn id="term-instance">instance</dfn>. Its line gives the module's name, then a name for this copy (<code>fa0</code>), then its connections.</p>
-<p>Placing a module is not calling a function that runs four times in turn. Four instances are four full adders, built side by side and all working at once, and synthesis keeps each instance as its own hardware. In the recorded run, Yosys, an open synthesis tool, reports that add4 holds 4 submodules, all full_adder, and that one full_adder holds 6 gate cells (2 AND, 1 OR, 3 XOR) before any clean-up: 24 cells for the whole of add4, four times the gates of one.</p>
+<p>Placing a module is not calling a function that runs four times in turn. Four instances are four full adders, built side by side and all working at once, and synthesis builds gates for every one of them. In the recorded run, Yosys, an open synthesis tool, reports that add4 holds 4 submodules, all full_adder, and that one full_adder holds 6 gate cells (2 AND, 1 OR, 3 XOR) before any clean-up: 24 cells for the whole of add4, four times the gates of one.</p>
 </div>
 </section>
 <section class="band" id="stop-4">
@@ -255,7 +255,7 @@ endmodule</code></pre>
 <p>A signal that joins parts is a <dfn id="term-net">net</dfn>: a named connection that carries a value from the part that drives it to every part that reads it. add4 declares three inner nets, <code>logic c1, c2, c3;</code>. c1 runs from fa0's cout to fa1's cin, c2 from fa1 to fa2, and c3 from fa2 to fa3: the carry chain of a <a href="/knowledge/adders/#term-ripple-carry-adder">ripple-carry adder</a>. <code>a[0]</code> picks one bit of a port, so fa0 sees only bit 0 of a and b.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: wire, reg and logic</summary>
-<p>Verilog-2001 code declares nets with <code>wire</code> and signals set inside procedural blocks with <code>reg</code>. SystemVerilog's <code>logic</code> covers both uses, and what a <code>logic</code> signal models, a wire or a register, depends on how it is driven. The Cornell course rules this lesson cites call <code>wire</code> and <code>reg</code> valid for synthesis but ask for <code>logic</code>, as cleaner. Their tutorial adds a style: one connection per line, ports and signals aligned in columns, so a reader sees at a glance what meets what; this page keeps one instance per line instead, to show the four copies side by side.</p>
+<p>Verilog-2001 code declares nets with <code>wire</code> and signals set inside procedural blocks with <code>reg</code>. SystemVerilog's <code>logic</code> covers both uses, and what a <code>logic</code> signal models, a wire or a register, depends on how it is driven. The Cornell course rules this lesson cites call <code>wire</code> and <code>reg</code> valid for synthesis but ask for <code>logic</code>, as cleaner. Their tutorial calls a <code>logic</code> signal a variable, and the MIT lecture declares nets with <code>wire</code>; stop 6's implicit net is a wire. This page says net for any signal that joins parts, whichever word declares it. Their tutorial adds a style: one connection per line, ports and signals aligned in columns, so a reader sees at a glance what meets what; this page keeps one instance per line instead, to show the four copies side by side.</p>
 </details>
 </div>
 </section>
@@ -304,9 +304,9 @@ endmodule</code></pre>
 <pre class="kout" tabindex="0" role="group" aria-label="What the run printed"><code>a=0110 b=0111 cin=0: add4 c1 c2 c3=0 1 1 sum=1101 cout=0; add4_typo c3=1 sum=1x01 cout=0
 a=0011 b=0101 cin=0: add4 c1 c2 c3=1 1 1 sum=1000 cout=0; add4_typo c3=x sum=xx00 cout=0</code></pre>
 <p>Nothing drives cc2, so it holds no 0 or 1 (lesson 6, Widths, signedness and X, names what it holds), and fa2's sum shows <dfn id="term-x">X</dfn>, printed x: the simulator's mark for a value it cannot know. In the first row fa2 still gives carry out 1, because its a and b are both 1, so 1 + 1 + anything carries; fa3 gets that 1, and the sum reads 1x01 where add4 gives 1101.</p>
-<p>Other tools do warn. Asked with its <code>-Wall</code> option, Icarus Verilog prints one line:</p>
+<p>Tools can warn when asked. With its <code>-Wall</code> option, Icarus Verilog prints one line:</p>
 <pre class="kout" tabindex="0" role="group" aria-label="The Icarus Verilog warning"><code>add4_typo.sv:14: warning: implicit definition of wire 'cc2'.</code></pre>
-<p>Verilator reports more. Run as a lint tool, it gives three warnings, one line each here: cc2 made implicitly, c2 never used, cc2 never driven. Its manual marks the last two as off unless asked for; <code>-Wall</code> turns them on.</p>
+<p>Verilator, run as a lint tool with <code>-Wall</code>, gives three warnings, one line each here: cc2 made implicitly (it also suggests c2), c2 never used, cc2 never driven. Its manual marks the last two as off unless asked for, as <code>-Wall</code> does.</p>
 <pre class="kout" tabindex="0" role="group" aria-label="Verilator's three warnings"><code>%Warning-IMPLICIT: add4_typo.sv:14:46: Signal definition not found, creating implicitly: 'cc2'
 %Warning-UNUSEDSIGNAL: add4_typo.sv:10:15: Signal is not used: 'c2'
 %Warning-UNDRIVEN: add4_typo.sv:14:46: Signal is not driven: 'cc2'</code></pre>
@@ -366,7 +366,7 @@ a=0011 b=0101 cin=0: add4 c1 c2 c3=1 1 1 sum=1000 cout=0; add4_typo c3=x sum=xx0
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a">Not quite: an instance is not a function call. Each instance is its own copy of the hardware; the synthesis run counted 4 full_adder submodules and 24 gate cells.</li>
-<li data-kit-for="b">Not quite: hardware does not take turns. All four are built and all react to their inputs at the same time; only the carries take a moment to settle.</li>
+<li data-kit-for="b">Not quite: hardware does not take turns. All four are built and all react to their inputs at the same time; only the carry chain takes a moment to settle.</li>
 <li data-kit-for="c" data-kit-right>Yes. Four instances are four circuits, side by side, all working all the time.</li>
 </ul>
 </details>
@@ -396,7 +396,7 @@ a=0011 b=0101 cin=0: add4 c1 c2 c3=1 1 1 sum=1000 cout=0; add4_typo c3=x sum=xx0
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a">Not quite: that happens only with <code>`default_nettype none</code> at the top of the file. Without it the name quietly becomes an implicit net.</li>
-<li data-kit-for="b" data-kit-right>Yes. carry1 is an implicit net with no driver, so whatever depends on that carry in shows X in simulation, and carry_1 goes nowhere. <code>`default_nettype none</code> would turn this into an error.</li>
+<li data-kit-for="b" data-kit-right>Yes. carry1 is an implicit net with no driver, so results that need that carry can show X in simulation, and carry_1 goes nowhere. <code>`default_nettype none</code> would turn this into an error.</li>
 <li data-kit-for="c">Not quite: a tool may suggest the nearest name in a warning, as Verilator did with c2, but it never connects it.</li>
 </ul>
 </details>
@@ -424,7 +424,7 @@ a=0011 b=0101 cin=0: add4 c1 c2 c3=1 1 1 sum=1000 cout=0; add4_typo c3=x sum=xx0
 <ul class="kmin">
 <li>A module is a box with named ports, each with a direction and a width. It is written once.</li>
 <li>Each instance is a real copy of a module, connected by name; copies inside copies make the hierarchy, and counts multiply down it.</li>
-<li>A misspelled name becomes an implicit net that nothing drives, and the result shows X; <code>`default_nettype none</code> makes it an error.</li>
+<li>A misspelled name in a port connection quietly becomes an implicit net; here nothing drives it, and the sum shows X; <code>`default_nettype none</code> makes it an error.</li>
 </ul>
 </div>
 </section>
