@@ -189,6 +189,16 @@ keeps the same bytes as before them.
   its `g.kd-km-group` in the SVG and its `li` with `--format html`, and so
   does the sum line (`kd-read`), which names every term. The cells stay
   visible. K must be a group given with `--group` (exit 2 otherwise).
+- `schematic --answer PART[,PART]` (repeatable) marks the solved readings of
+  those parts: a meter's reading, the `I =`, `P =` and `Q =` lines and the
+  current arrow (`g.kd-sch-i`). `--answer all` marks every solved value, the
+  node voltages (`kd-sch-v`) too. Names, given values (`500 Ω`, `closed`) and
+  symbols stay visible, so one drawing is the question and, after Next, its
+  answer: no `solve = false` copy beside a solved copy. The SVG needs
+  `--phone` (below, "Schematics"), the only layout that gives each reading a
+  line of its own; with `--format html` the cells holding those readings get
+  the mark. A part with no solved reading in the file, or `solve = false`, is
+  refused (exit 2).
 - `--answer-for ID`, with any `--answer`, writes `data-kit-answer="ID"`
   instead of the bare mark, for a drawing outside the predict player `ID`
   (for example a bit register beside a predict stepper). ID starts with a
@@ -686,6 +696,39 @@ node, never gnd), currents as conventional arrows (`I = 3 mA`), powers
 labelled node and per part (not wires) and state, `tr[data-state][data-item]`,
 the current written with its direction (`3 mA, a to q`).
 
+`--phone` (SVG only; refused with `--format html`) is the layout for a page
+read on a phone. Without it the drawing keeps its bytes, and its text is the
+page's 17 px in drawing units: a 670 unit wide picture, drawn 315 px wide in a
+lesson on a 390 px phone (`.kpic svg` in `explainer.css`), has 8 px text,
+lines 14 units apart overlap, and a node voltage can sit against a part's
+label. With `--phone`:
+
+- every label is a line of its own: over a part on a row its name
+  (`kd-sch-name`) and its value (`kd-sch-val`; a meter's reading is a
+  `kd-sch-read`), under it the current, power and charge (`kd-sch-read`); on a
+  column all of them to its right, the arrow to its left. Lines are 1.45 em
+  apart, and each text carries its `font-size`.
+- the text size grows with the drawing: the least whole size from 17 up for
+  which size x 315 / width is at least 12, so at 390 px the text is at least
+  12 px whatever the drawing's width (about 9.6 px at 320 px, 18.7 px in the
+  480 px desktop column). A state caption wider than the circuit widens the
+  picture and is the one thing that can push it under 12 px.
+- the drawer works out each label's box (1 em over its baseline, 0.3 em under
+  it, a width per character never under what Chromium draws in the site's
+  sans serif) and refuses, naming the label, a layout where one would come
+  within 2 units of another label, a symbol, a wire, an arrow or the ground:
+  spread the nodes or show fewer values. Two parts on columns one grid unit
+  apart, each with labels to its right, are refused; leave two units.
+- a node voltage takes the first clear spot of six: over or under the node, to
+  its right, to its left or centred on it.
+- every state is drawn in one frame, as wide as its widest state.
+
+The example's loop with `--phone --answer all` is
+`_example/loop-phone-schematic.svg` and `.html`: 515 units wide, 20 unit
+text, 12.2 px at 390 px. ec-01's own loop (670 units wide by default) comes out
+615 wide with 24 unit text, 12.3 px. In both no two label boxes meet, nor a
+label and a symbol (measured in headless Chromium at 320 and 390 px).
+
 Part kinds are a registry, `PART_KINDS` in `knowledge_draw.py`: kind to
 `PartKind(draw, stamp, keys, text, reads, farads)`. The stamp says what a part
 is to the solver in one state (open, 0 ohm, a resistance or a source); a kind
@@ -882,7 +925,7 @@ moves it), and with an overlay `kd-win`, `kd-dim`, `kd-mark`, `kd-ann`, `kd-note
 `kd-cv-state`, `kd-cv-shade`, `kd-dim`, `kd-cv-ann`, `kd-note`; schematics `kd-sch-state`, `kd-part` (plus `kd-part-<kind>`),
 `kd-wire`, `kd-sym` (a symbol's outline: give it no fill), `kd-sign`,
 `kd-dot`, `kd-ground`, `kd-sch-m` (a meter's letter), `kd-sch-name`,
-`kd-sch-read`, `kd-sch-v` (a node voltage), `kd-sch-i` (a current arrow:
+`kd-sch-val` (a given value, with `--phone`), `kd-sch-read`, `kd-sch-v` (a node voltage), `kd-sch-i` (a current arrow:
 `kd-sch-arrow` and `kd-head`), `kd-sch-caption`, and with `--format html`
 `kd-sch-table`; plots `kd-pl-state`, `kd-pl-caption`, `kd-pl-title`,
 `kd-pl-tick`, `kd-tick`, `kd-pl-axis`, `kd-pl-series` (with `data-series`,

@@ -172,6 +172,19 @@ out = "loop-schematic.html"
 argv = ["schematic", "--schematic", "loop.toml", "--id", "ec01-loop", "--format", "html",
         "--label", "The loop's values, switch closed and switch open"]
 
+# The same loop in the phone layout (--phone: every label on its own line, none touching, text at least
+# 12 px on a 390 px phone), every solved value marked as the answer of a predict moment (--answer all),
+# so one drawing serves the question and its answer. The table is marked the same way.
+[[picture]]
+out = "loop-phone-schematic.svg"
+argv = ["schematic", "--schematic", "loop.toml", "--id", "ec01-phone", "--phone", "--answer", "all",
+        "--label", "A loop: a 1.5 V source V1, a switch S1, an ammeter A1, a 500 ohm resistor R1, an ammeter A2 after it and an ammeter A3 on the return wire to the minus terminal, which is ground. Drawn twice: switch closed, then switch open, each with its meter readings, currents and node voltages."]
+
+[[picture]]
+out = "loop-phone-schematic.html"
+argv = ["schematic", "--schematic", "loop.toml", "--id", "ec01-phone", "--format", "html", "--answer", "all",
+        "--label", "The loop's values, switch closed and switch open, held back until the prediction"]
+
 # A curve computed from its equation (knowledge_draw.py plot): ec-04's RC charge, marks at tau and 0.9 V.
 [[picture]]
 out = "rc-plot.svg"
