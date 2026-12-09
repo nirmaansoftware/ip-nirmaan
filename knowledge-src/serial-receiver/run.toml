@@ -1,0 +1,45 @@
+# The recorded runs behind /knowledge/serial-receiver/ and the pictures drawn from them and from the
+# machine written as data (council record 2026-12-07, C10 and C17). Paths are relative to this folder;
+# see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/serial-receiver
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/serial-receiver --check
+
+inputs = ["serial_rx.sv", "serial_rx_tb.sv", "serial_rx16_tb.sv"]
+outputs = ["serial_rx.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "serial_rx.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "serial_rx_tb.sv", "serial_rx.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "serial_rx16_tb.sv", "serial_rx.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "serial_rx.vvp", "serial_rx.sv", "serial_rx_tb.sv"],
+  ["vvp", "-n", "serial_rx.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "serial_rx16.vvp", "serial_rx.sv", "serial_rx16_tb.sv"],
+  ["vvp", "-n", "serial_rx16.vvp"],
+]
+
+# The central picture: the good frame from clock 0 (the edge at 100 ns, the first to see rx low) to
+# clock 10 (200 ns), one column per rising edge, so step k is clock k. nbits and data are the predict
+# answer, marked by the drawer, so rx, state and cnt stay in view while the reader predicts.
+[[picture]]
+out = "frame-wave.svg"
+argv = ["wave", "--vcd", "serial_rx.vcd", "--clock", "serial_rx_tb.clk", "--from", "100", "--to", "200", "--radix", "hex",
+        "--signals", "serial_rx_tb.rx=rx,serial_rx_tb.dut.state=state,serial_rx_tb.dut.cnt=cnt,serial_rx_tb.dut.nbits=nbits,serial_rx_tb.data=data",
+        "--id", "sr-wave", "--answer", "nbits", "--answer", "data",
+        "--label", "Waveform of the recorded run, clocks 0 to 10 (100 to 200 ns), one column per rising edge. rx is 0, then 1 from 172 ns. state is 1 at clocks 0 and 1, then 2. cnt counts 1, 0, then 3, 2, 1, 0 again and again. nbits and data are in the table below."]
+
+[[picture]]
+out = "frame-wave.html"
+argv = ["wave", "--vcd", "serial_rx.vcd", "--clock", "serial_rx_tb.clk", "--from", "100", "--to", "200", "--radix", "hex",
+        "--signals", "serial_rx_tb.rx=rx,serial_rx_tb.dut.state=state,serial_rx_tb.dut.cnt=cnt,serial_rx_tb.dut.nbits=nbits,serial_rx_tb.data=data",
+        "--id", "sr-wave", "--answer", "nbits", "--answer", "data", "--format", "html",
+        "--label", "The run, clock by clock: the values just after each rising edge"]
+
+# The machine: its state diagram and, as a player, the run's false start (rx.toml).
+[[picture]]
+out = "rx-fsm.svg"
+argv = ["fsm", "--spec", "rx.toml", "--id", "sr-fsm",
+        "--label", "State diagram of the receiver, IDLE first. IDLE goes to START when rx is 0. At a sample point, START goes to DATA if rx is 0, else back to IDLE; DATA goes to STOP after the last bit; STOP goes to IDLE with done if rx is 1, else to WAIT_HIGH with bad_stop. WAIT_HIGH goes to IDLE when rx is 1. Otherwise each state stays."]
+
+[[picture]]
+out = "rx-fsm.html"
+argv = ["fsm", "--spec", "rx.toml", "--id", "sr-fsm", "--format", "html",
+        "--label", "The false start, edge by edge"]

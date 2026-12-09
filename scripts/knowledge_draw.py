@@ -1,5 +1,5 @@
 """Knowledge drawings: truth tables, K-maps, gates, bit rows, number wheels, waveforms, state
-machines, wafer maps, curves from a model, schematics and plots, drawn at build time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
+machines, wafer maps, curves from a model, schematics, plots and event queues, drawn at build time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
 
     python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \\
         --expect sum=0110 --id ha-tt --label "Truth table of a half adder"
@@ -14,6 +14,7 @@ machines, wafer maps, curves from a model, schematics and plots, drawn at build 
     python3 scripts/knowledge_draw.py fsm --spec machine.toml --id m1 --label "..."
     python3 scripts/knowledge_draw.py wafer --spec wafer.toml --id wf --label "..."
     python3 scripts/knowledge_draw.py curve --model poisson-yield --x A=0:4 --param D=0.2 --mark 1,2 --id y --label "..."
+    python3 scripts/knowledge_draw.py event-queue --steps steps.toml --log run.log --id eq --label "..."
     python3 scripts/knowledge_draw.py schematic --schematic loop.toml --id c1 --label "..."
     python3 scripts/knowledge_draw.py plot --spec rc.toml --id p1 --label "..."
     python3 scripts/knowledge_draw.py folder knowledge-src/<slug> [--check]
@@ -64,6 +65,10 @@ Rules the output keeps, so lessons and the kit can rely on them:
   and count are drawn on the picture. ``curve`` evaluates a model from ``CURVE_MODELS`` (a registry:
   a new model is one entry) and stores every marked value. In both, each ``[[state]]`` or
   ``--state`` is one group with ``data-kit-at`` for the kit's stepper.
+
+- ``event-queue`` reads every value it shows (the time stamp, the printed lines) from a recorded
+  run's log and refuses a steps file that disagrees with it; each event is a stored state
+  (``g.kd-eq-state`` with ``data-kit-at``) for the kit's stepper. Its regions are ``EQ_REGIONS``.
 
 Standard library only. Nothing here imports the product packages.
 """
@@ -3284,8 +3289,11 @@ def schematic_html(sch: Schematic, ident: str, label: str) -> str:
 PLOT_NOTE = "Drawn to explain; not a simulation run"
 PLOT_SAMPLES, MAX_SAMPLES, MAX_SERIES, MAX_MARKS, MAX_RULES, MAX_PLOT_STATES, MAX_TICKS = 241, 2001, 6, 12, 6, 8, 20
 PL_LEFT, PL_W, PL_H, PL_TOP, PL_BOTTOM, PL_CAPTION, PL_NOTE = 76, 400, 220, 30, 50, 24, 24
-PLOT_KEYS = {"x", "y", "samples", "series", "band", "hline", "vline", "mark", "state"}
-FIXED_SERIES_KEYS = {"name", "label", "model"}  # what no [[state]] may change
+MAX_READS, MAX_READ_SAMPLES, READ_LABEL, PL_READ, READ_GAP = 4, 24, 8, 22, 40  # READ_GAP: at least x span / 40 apart
+READ_SHOWN = {"0": "0", "1": "1", "not certain": "?"}  # what a read sample shows in its row
+READ_KEY = "?: not certain"
+PLOT_KEYS = {"x", "y", "samples", "series", "band", "hline", "vline", "mark", "read", "state"}
+FIXED_SERIES_KEYS = {"name", "label", "model", "hidden"}  # what no [[state]] may change
 RC_QUANTITIES = ("voltage", "current", "supply-energy", "stored-energy", "heat")
 
 
@@ -3297,15 +3305,17 @@ class PlotModel:
     y needs one. ``params`` maps each numeric key to its default: None when it is required, ``list``
     for a required list of numbers. ``choices`` maps a word-valued key to its allowed words, the first
     the default. ``check(p)`` refuses bad values with ValueError; ``jumps(p)`` lists each
-    ``(x, y before, y after)`` where the curve jumps, so the drawing is upright there.
+    ``(x, y before, y after)`` where the curve jumps, so the drawing is upright there. ``uses`` names
+    the keys whose value is a list of other series' names: ``check`` sees the names, ``evaluate`` and
+    ``jumps`` see each named series resolved, a dict with its ``model`` and ``params``.
     """
 
     def __init__(self, evaluate: Callable[[Mapping, Fraction], object], params: Mapping[str, object],
                  inverse: Callable[[Mapping, Fraction], Fraction] | None = None,
                  choices: Mapping[str, Sequence[str]] | None = None, check: Callable[[Mapping], None] | None = None,
-                 jumps: Callable[[Mapping], list[tuple]] | None = None):
+                 jumps: Callable[[Mapping], list[tuple]] | None = None, uses: Sequence[str] = ()):
         self.evaluate, self.params, self.inverse = evaluate, dict(params), inverse
-        self.choices, self.check, self.jumps = dict(choices or {}), check, jumps
+        self.choices, self.check, self.jumps, self.uses = dict(choices or {}), check, jumps, tuple(uses)
 
 
 def _rc_volts(p: Mapping, t: Fraction) -> float:
@@ -3391,6 +3401,56 @@ def _steps_check(p: Mapping) -> None:
         raise ValueError("at must rise")
 
 
+# sin at whole twelfths of a turn where it is rational: exact there, so a read on a boundary is exact.
+SINE_EXACT = {Fraction(k, 12): v for k, v in ((0, 0), (1, Fraction(1, 2)), (3, 1), (5, Fraction(1, 2)), (6, 0),
+                                                (7, Fraction(-1, 2)), (9, -1), (11, Fraction(-1, 2)))}
+
+
+def _sine(turns: Fraction) -> object:
+    t = turns % 1
+    return SINE_EXACT[t] if t in SINE_EXACT else math.sin(2 * math.pi * float(t))
+
+
+def _sines(p: Mapping, x: Fraction) -> object:
+    """offset + the sum of amplitude sin(360 x / period + phase), phase in degrees."""
+    return p["offset"] + sum((a * _sine(x / period + phase / 360)
+                              for a, period, phase in zip(p["amplitude"], p["period"], p["phase"])), Fraction(0))
+
+
+def _sines_check(p: Mapping) -> None:
+    if not len(p["amplitude"]) == len(p["period"]) == len(p["phase"]):
+        raise ValueError("amplitude, period and phase are lists of the same length, one entry per term")
+    if any(period <= 0 for period in p["period"]):
+        raise ValueError("every period must be above 0")
+
+
+def _sides(s: Mapping, x: Fraction) -> tuple[object, object]:
+    """A resolved series' value just before and just after x: the same unless it jumps there."""
+    model = PLOT_MODELS[s["model"]]
+    for at, before, after in (model.jumps(s["params"]) if model.jumps else []):
+        if at == x:
+            return before, after
+    v = model.evaluate(s["params"], x)
+    return v, v
+
+
+def _sum_check(p: Mapping) -> None:
+    if len(p["of"]) != 2:
+        raise ValueError("of names two series")
+
+
+def _sum_jumps(p: Mapping) -> list[tuple]:
+    """Where either series jumps, the sum jumps by their total change there."""
+    out = []
+    for x in sorted({j[0] for s in p["of"] if PLOT_MODELS[s["model"]].jumps
+                     for j in PLOT_MODELS[s["model"]].jumps(s["params"])}):
+        sides = [_sides(s, x) for s in p["of"]]
+        before, after = sum((b for b, _ in sides), Fraction(0)), sum((a for _, a in sides), Fraction(0))
+        if before != after:
+            out.append((x, before, after))
+    return out
+
+
 PLOT_MODELS: dict[str, PlotModel] = {
     "rc": PlotModel(_rc, {"v0": Fraction(0), "vf": None, "r": None, "c": None, "t0": Fraction(0)}, _rc_inverse,
                     {"quantity": RC_QUANTITIES}, _rc_check, _rc_jumps),
@@ -3399,6 +3459,10 @@ PLOT_MODELS: dict[str, PlotModel] = {
     "steps": PlotModel(_steps, {"at": list, "level": list}, check=_steps_check,
                        jumps=lambda p: [(a, p["level"][k - 1], p["level"][k]) for k, a in enumerate(p["at"])
                                         if k and p["level"][k - 1] != p["level"][k]]),
+    "sines": PlotModel(_sines, {"offset": Fraction(0), "amplitude": list, "period": list, "phase": list},
+                       check=_sines_check),
+    "sum": PlotModel(lambda p, x: sum((PLOT_MODELS[s["model"]].evaluate(s["params"], x) for s in p["of"]), Fraction(0)),
+                     {}, check=_sum_check, jumps=_sum_jumps, uses=("of",)),
 }
 
 
@@ -3411,10 +3475,17 @@ def _plot_exact(value: object, what: str) -> Fraction:
 def series_params(model: str, given: Mapping, who: str) -> dict:
     """A series' parameters, checked, with the model's defaults filled in."""
     m = PLOT_MODELS[model]
-    unknown = set(given) - set(m.params) - set(m.choices)
+    unknown = set(given) - set(m.params) - set(m.choices) - set(m.uses)
     if unknown:
         raise ValueError(f"{who}: unknown key {', '.join(sorted(unknown))}")
     p: dict = {}
+    for key in m.uses:
+        names = given.get(key)
+        if key not in given:
+            raise ValueError(f"{who}: {model} needs {key}")
+        if not isinstance(names, list) or not names or not all(isinstance(v, str) for v in names):
+            raise ValueError(f"{who}: {key} is a list of series names")
+        p[key] = list(names)
     for key, default in m.params.items():
         if key not in given:
             if default is None or default is list:
@@ -3442,9 +3513,11 @@ class Plot:
     """A checked plot: two axes, series of a model each, bands, lines, marks and stored states."""
 
     def __init__(self, x: dict, y: dict, series: list[dict], bands: list[dict], hlines: list[dict],
-                 vlines: list[dict], marks: list[dict], states: list[tuple[str, dict]], samples: int):
+                 vlines: list[dict], marks: list[dict], states: list[tuple[str, dict]], samples: int,
+                 reads: list[dict] | None = None):
         self.x, self.y, self.series, self.bands, self.hlines = x, y, series, bands, hlines
         self.vlines, self.marks, self.states, self.samples = vlines, marks, states, samples
+        self.reads = reads or []
 
 
 def _plot_axis(spec: Mapping, name: str) -> dict:
@@ -3510,10 +3583,15 @@ def load_plot(spec: Mapping) -> Plot:
         if model not in PLOT_MODELS:
             raise ValueError(f"{name}: unknown model {model!r}; known: {', '.join(sorted(PLOT_MODELS))}")
         label = _plot_label(item, name) if "label" in item else name
-        series.append({"name": name, "label": label, "model": model,
+        hidden = item.get("hidden", False)
+        if not isinstance(hidden, bool):
+            raise ValueError(f"{name}: hidden is true or false")
+        series.append({"name": name, "label": label, "model": model, "hidden": hidden,
                        "given": {k2: v for k2, v in item.items() if k2 not in FIXED_SERIES_KEYS}})
     if not 1 <= len(series) <= MAX_SERIES:
         raise ValueError(f"give 1 to {MAX_SERIES} [[series]]")
+    if all(s["hidden"] for s in series):
+        raise ValueError("every series is hidden: draw at least one")
     by_name = {s["name"]: s for s in series}
     hlines = _plot_items(spec, "hline", {"y", "label"}, MAX_RULES)
     vlines = _plot_items(spec, "vline", {"x", "label"}, MAX_RULES)
@@ -3542,6 +3620,8 @@ def load_plot(spec: Mapping) -> Plot:
             raise ValueError(f"{label}: give x or y, not both")
         if item.get("series") not in by_name:
             raise ValueError(f"{label}: no series named {item.get('series')}")
+        if by_name[item["series"]]["hidden"]:
+            raise ValueError(f"{label}: {item['series']} is hidden; mark or read a drawn series")
         key = "x" if "x" in item else "y"
         item[key] = _plot_exact(item[key], f"{label}: {key}")
         axis = x if key == "x" else y
@@ -3550,6 +3630,7 @@ def load_plot(spec: Mapping) -> Plot:
         model = by_name[item["series"]]["model"]
         if key == "y" and PLOT_MODELS[model].inverse is None:
             raise ValueError(f"{label}: {model} has no inverse, so it cannot solve for a y; give x")
+    reads = _plot_reads(spec, x, by_name)
     states = []
     for n, entry in enumerate(spec.get("state", [{}]) or [{}]):
         sets = entry.get("set", {}) if isinstance(entry, dict) else None
@@ -3566,12 +3647,48 @@ def load_plot(spec: Mapping) -> Plot:
         states.append((entry.get("name", ""), sets))
     if len(states) > MAX_PLOT_STATES:
         raise ValueError(f"at most {MAX_PLOT_STATES} states")
-    plot = Plot(x, y, series, bands, hlines, vlines, marks, states, samples)
+    plot = Plot(x, y, series, bands, hlines, vlines, marks, states, samples, reads)
     for n in range(len(states)):  # every state is worked out once here, so errors come early
         for s in plot_series(plot, n):
-            plot_curve(plot, s)
+            if not s["hidden"]:
+                plot_curve(plot, s)
         plot_marks(plot, n)
     return plot
+
+
+def _plot_reads(spec: Mapping, x: dict, by_name: Mapping[str, dict]) -> list[dict]:
+    """The [[read]] entries, checked: a drawn series, line or vil and vih, and rising x samples far
+    enough apart that their values, one row under the plot, never overlap."""
+    reads = _plot_items(spec, "read", {"series", "label", "x", "line", "vil", "vih"}, MAX_READS)
+    for item in reads:
+        label = _plot_label(item, "read")
+        if len(label) > READ_LABEL:
+            raise ValueError(f"{label}: a read's label is at most {READ_LABEL} characters (it heads a row)")
+        if item.get("series") not in by_name:
+            raise ValueError(f"{label}: no series named {item.get('series')}")
+        if by_name[item["series"]]["hidden"]:
+            raise ValueError(f"{label}: {item['series']} is hidden; mark or read a drawn series")
+        levels = set(item) & {"line", "vil", "vih"}
+        if levels not in ({"line"}, {"vil", "vih"}):
+            raise ValueError(f"{label}: give line, or vil and vih")
+        for key in sorted(levels):
+            item[key] = _plot_exact(item[key], f"{label}: {key}")
+        if "vil" in item and item["vil"] >= item["vih"]:
+            raise ValueError(f"{label}: vil must be below vih")
+        xs = item.get("x")
+        if not isinstance(xs, list) or not 1 <= len(xs) <= MAX_READ_SAMPLES:
+            raise ValueError(f"{label}: x is a list of 1 to {MAX_READ_SAMPLES} numbers")
+        item["x"] = [_plot_exact(v, f"{label}: x") for v in xs]
+        for v in item["x"]:
+            if not _inside(x, v):
+                raise ValueError(f"{label}: x = {si(v, x['unit'])} is outside the x axis")
+        gap = (x["max"] - x["min"]) / READ_GAP
+        for a, b in zip(item["x"], item["x"][1:]):
+            if b <= a:
+                raise ValueError(f"{label}: x must rise")
+            if b - a < gap:
+                raise ValueError(f"{label}: samples at least {si(gap, x['unit'])} apart, so their values do not overlap")
+    return reads
 
 
 def plot_from_toml(text: str) -> Plot:
@@ -3584,9 +3701,28 @@ def plot_series(plot: Plot, n: int) -> list[dict]:
     """The series in state ``n``: name, label, model and checked parameters, that state's values over
     the file's."""
     sets = plot.states[n][1]
-    return [{"name": s["name"], "label": s["label"], "model": s["model"],
-             "params": series_params(s["model"], {**s["given"], **sets.get(s["name"], {})}, s["name"])}
-            for s in plot.series]
+    out = {s["name"]: {"name": s["name"], "label": s["label"], "model": s["model"], "hidden": s["hidden"],
+                       "params": series_params(s["model"], {**s["given"], **sets.get(s["name"], {})}, s["name"])}
+           for s in plot.series}
+    done: set[str] = set()
+
+    def resolve(name: str, chain: tuple[str, ...]) -> dict:
+        """Replace the names under a model's ``uses`` keys by the series they name, resolved too."""
+        s = out[name]
+        if name not in done:
+            for key in PLOT_MODELS[s["model"]].uses:
+                named = []
+                for other in s["params"][key]:
+                    if other not in out:
+                        raise ValueError(f"{name}: no series named {other}")
+                    if other in chain:
+                        raise ValueError(f"{name}: {key} goes round in a circle through {other}")
+                    named.append(resolve(other, chain + (other,)))
+                s["params"][key] = named
+            done.add(name)
+        return s
+
+    return [resolve(name, (name,)) for name in out]
 
 
 def plot_curve(plot: Plot, s: Mapping) -> list[tuple[Fraction, object]]:
@@ -3628,6 +3764,26 @@ def plot_marks(plot: Plot, n: int) -> list[tuple[dict, object, object]]:
             raise ValueError(f"{m['label']}: solves to x = {si(Fraction(x), plot.x['unit'])}, outside the x axis"
                              + (f" in state {n}" if n else ""))
         out.append((m, x, m["y"]))
+    return out
+
+
+def read_level(value: object, item: Mapping) -> str:
+    """How a receiver reads ``value``: with one line, 1 at or above it, else 0; with VIL and VIH,
+    0 at or below VIL, 1 at or above VIH, and between them "not certain". Compared exactly."""
+    v = Fraction(value)  # type: ignore[arg-type]
+    if "line" in item:
+        return "1" if v >= item["line"] else "0"
+    return "0" if v <= item["vil"] else "1" if v >= item["vih"] else "not certain"
+
+
+def plot_reads(plot: Plot, n: int) -> list[tuple[dict, list[tuple[Fraction, object, str]]]]:
+    """Each [[read]] in state ``n`` with its samples: x, the curve's value there and how it is read."""
+    by_name = {s["name"]: s for s in plot_series(plot, n)}
+    out = []
+    for item in plot.reads:
+        s = by_name[item["series"]]
+        values = [(x, PLOT_MODELS[s["model"]].evaluate(s["params"], x)) for x in item["x"]]
+        out.append((item, [(x, v, read_level(v, item)) for x, v in values]))
     return out
 
 
@@ -3678,11 +3834,12 @@ class _Room:
 
 def plot_svg(plot: Plot, ident: str, label: str) -> str:
     xu, yu = plot.x["unit"], plot.y["unit"]
-    longest = max(len(s["label"]) for s in plot.series)
+    longest = max(len(s["label"]) for s in plot.series if not s["hidden"])
     right = max(30.0, 14 + CHAR_W * longest)
     width = PL_LEFT + PL_W + right
     caption = PL_CAPTION if any(name for name, _ in plot.states) else 0
-    panel = caption + PL_TOP + PL_H + PL_BOTTOM
+    rows = PL_READ * len(plot.reads)  # one row of read values per [[read]], between the axis and its ticks
+    panel = caption + PL_TOP + PL_H + PL_BOTTOM + rows
     height = panel * len(plot.states) + PL_NOTE
     left, end = PL_LEFT, PL_LEFT + PL_W
     xlo, xspan = float(plot.x["min"]), float(plot.x["max"] - plot.x["min"])
@@ -3704,26 +3861,31 @@ def plot_svg(plot: Plot, ident: str, label: str) -> str:
         if name:
             body.append(_text(4, n * panel + 16, "kd-pl-caption", name, "start"))
         body.append(_text(4, top - 12, "kd-pl-title", plot.y["quantity"], "start"))
-        body.append(_text(left + PL_W / 2, bottom + 40, "kd-pl-title", plot.x["quantity"]))
+        body.append(_text(left + PL_W / 2, bottom + 40 + rows, "kd-pl-title", plot.x["quantity"]))
         ticks = []
         for axis, along in ((plot.x, True), (plot.y, False)):
             for k in range(int((axis["max"] - axis["min"]) / axis["tick"]) + 1):
                 v = axis["min"] + k * axis["tick"]
                 if along:
                     ticks.append(f"M{_num(px(v))} {_num(bottom)}v5")
-                    body.append(_text(px(v), bottom + 18, "kd-pl-tick", si(v, axis["unit"])))
+                    body.append(_text(px(v), bottom + 18 + rows, "kd-pl-tick", si(v, axis["unit"])))
                 else:
                     ticks.append(f"M{_num(left)} {_num(py(v))}h-5")
                     body.append(_text(left - 8, py(v) + 4, "kd-pl-tick", si(v, axis["unit"]), "end"))
         body.append(f'<path class="kd-tick" d="{"".join(ticks)}"/>')
         body.append(f'<path class="kd-pl-axis" d="M{_num(left)} {_num(top)}V{_num(bottom)}H{_num(end)}"/>')
-        series = plot_series(plot, n)
+        series = [s for s in plot_series(plot, n) if not s["hidden"]]
         curves = [[(px(x), py(v)) for x, v in plot_curve(plot, s)] for s in series]
         for pts in curves:
             room.trace(pts)
         marks = plot_marks(plot, n)
         for _, mx, my in marks:
             room.trace([(px(mx), bottom), (px(mx), py(my)), (left, py(my))])
+        got = plot_reads(plot, n)
+        for _, samples in got:
+            for sx, sv, _ in samples:
+                room.trace([(px(sx), bottom), (px(sx), py(sv))])
+                room.block(px(sx) - 4, py(sv) - 4, px(sx) + 4, py(sv) + 4)
         for item in plot.hlines:
             room.trace([(left, py(item["y"])), (end, py(item["y"]))])
         for item in plot.vlines:
@@ -3784,24 +3946,259 @@ def plot_svg(plot: Plot, ident: str, label: str) -> str:
                         f'<path class="kd-pl-guide" d="M{_num(x)} {_num(bottom)}V{_num(y)}H{_num(left)}"/>'
                         f'<circle class="kd-dot" cx="{_num(x)}" cy="{_num(y)}" r="3.5"/>'
                         f'{_text(tx, ty, "kd-pl-ann", words, anchor)}</g>')
+        for k, (item, samples) in enumerate(got):
+            row = bottom + PL_READ * (k + 1)
+            levels = (f'data-line="{si(item["line"], yu)}"' if "line" in item
+                      else f'data-vil="{si(item["vil"], yu)}" data-vih="{si(item["vih"], yu)}"')
+            body.append(f'<g class="kd-pl-read" id="{ident}-s{n}-r{k}" data-series="{item["series"]}" '
+                        f'data-label="{_esc(item["label"])}" {levels}>'
+                        + _text(left - 8, row, "kd-pl-title", item["label"], "end"))
+            for sx, sv, word in samples:
+                x, y = px(sx), py(sv)
+                body.append(f'<g class="kd-pl-sample" data-at="{si(sx, xu)}" data-value="{si(Fraction(sv), yu)}" '  # type: ignore[arg-type]
+                            f'data-read="{word}"><path class="kd-pl-guide" d="M{_num(x)} {_num(bottom)}V{_num(y)}"/>'
+                            f'<circle class="kd-dot" cx="{_num(x)}" cy="{_num(y)}" r="3.5"/>'
+                            f'{_text(x, row, "kd-pl-bit", READ_SHOWN[word])}</g>')
+            body.append("</g>")
         body.append("</g>")
         out.extend(body)
     out.append(_text(4, height - 8, "kd-note", PLOT_NOTE, "start"))
+    if any("vil" in item for item in plot.reads):
+        out.append(_text(width - 4, height - 8, "kd-note", READ_KEY, "end"))
     out.append("</svg>")
     return "".join(out) + "\n"
 
 
 def plot_html(plot: Plot, ident: str, label: str) -> str:
-    head = ('<th scope="col">State</th><th scope="col">Series</th><th scope="col">Mark</th>'
-            f'<th scope="col">{_esc(plot.x["quantity"])}</th><th scope="col">{_esc(plot.y["quantity"])}</th>')
+    xu, yu = plot.x["unit"], plot.y["unit"]
+    head = (f'<th scope="col">State</th><th scope="col">Series</th>'
+            f'<th scope="col">{"Mark or sample" if plot.reads else "Mark"}</th>'
+            f'<th scope="col">{_esc(plot.x["quantity"])}</th><th scope="col">{_esc(plot.y["quantity"])}</th>'
+            + ('<th scope="col">read</th>' if plot.reads else ""))
     body = ""
     for n, (name, _) in enumerate(plot.states):
         labels = {s["name"]: s["label"] for s in plot.series}
         for k, (m, x, y) in enumerate(plot_marks(plot, n)):
             body += (f'<tr data-state="{n}" data-mark="{k}"><td>{_esc(name or str(n))}</td>'
                      f'<td>{_esc(labels[m["series"]])}</td><th scope="row">{_esc(m["label"])}</th>'
-                     f'<td>{si(Fraction(x), plot.x["unit"])}</td><td>{si(Fraction(y), plot.y["unit"])}</td></tr>')
+                     f'<td>{si(Fraction(x), xu)}</td><td>{si(Fraction(y), yu)}</td>'
+                     + ("<td></td>" if plot.reads else "") + "</tr>")
+        for k, (item, samples) in enumerate(plot_reads(plot, n)):
+            for j, (x, v, word) in enumerate(samples):
+                body += (f'<tr data-state="{n}" data-read="{k}" data-sample="{j}"><td>{_esc(name or str(n))}</td>'
+                         f'<td>{_esc(labels[item["series"]])}</td><th scope="row">{_esc(item["label"])} {j + 1}</th>'
+                         f'<td>{si(x, xu)}</td><td>{si(Fraction(v), yu)}</td><td>{word}</td></tr>')  # type: ignore[arg-type]
     return (f'<table class="kd-table kd-pl-table" id="{ident}-table"><caption>{_esc(_plot_words(label))}</caption>'
+            f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
+
+
+# --- the event queue of one time step ---------------------------------------------------------------
+
+class Region:
+    """One region of a time step, a box of the event-queue drawing. ``EQ_REGIONS`` maps the steps
+    file's ``region`` to it, so a new region (the inactive region of ``#0``) is one new entry and no
+    change to the code that checks or draws a step. ``rank`` orders the regions within one pass;
+    ``last`` marks the region that ends the step: exactly one event, the last one."""
+    def __init__(self, title: str, rank: int, last: bool = False):
+        self.title, self.rank, self.last = title, rank, last
+
+
+EQ_REGIONS = {"active": Region("Active region", 0), "nba": Region("NBA region", 1),
+              "end": Region("End of step", 2, last=True)}
+MAX_EVENTS = 12
+MAX_EVENT_TEXT = 60
+_EVENT_KEYS = {"region", "pass", "text", "log"}
+_STAMP = re.compile(r"(\d+) ?(fs|ps|ns|us|ms|s)\b")
+_VALUE = re.compile(r"(?<![A-Za-z0-9_])([A-Za-z_][A-Za-z0-9_]*)=([A-Za-z0-9_']+)")
+
+
+class Event:
+    """One checked event: its region, pass (delta cycle, from 1), words, and the log line it names
+    with that line's index among the step's log lines (None when it names none)."""
+    def __init__(self, region: str, pass_: int, text: str, log: str | None, line: int | None):
+        self.region, self.pass_, self.text, self.log, self.line = region, pass_, text, log, line
+
+
+class EventQueue:
+    """One time step: its time and the log lines printed at it (both read from the log), and the
+    events in the order shown."""
+    def __init__(self, time: str, lines: list[str], events: list[Event]):
+        self.time, self.lines, self.events = time, lines, events
+
+
+def _stamp(line: str) -> str | None:
+    match = _STAMP.match(line)
+    return f"{match.group(1)} {match.group(2)}" if match else None
+
+
+def _events(spec: Mapping) -> list[tuple[str, int, str, str | None]]:
+    """The steps file's events, each with its own keys checked, then the order of regions and passes."""
+    if set(spec) - {"event"}:
+        raise ValueError(f"the steps file holds only [[event]] entries, not {sorted(set(spec) - {'event'})}")
+    entries = spec.get("event", [])
+    if not isinstance(entries, list) or not 1 <= len(entries) <= MAX_EVENTS:
+        raise ValueError(f"give 1 to {MAX_EVENTS} events as [[event]] entries")
+    events = []
+    for k, e in enumerate(entries, start=1):
+        if not isinstance(e, dict):
+            raise ValueError(f"event {k}: an [[event]] table")
+        if set(e) - _EVENT_KEYS:
+            raise ValueError(f"event {k}: unknown key {sorted(set(e) - _EVENT_KEYS)[0]!r}; "
+                             f"keys are {', '.join(sorted(_EVENT_KEYS))}")
+        if e.get("region") not in EQ_REGIONS:
+            raise ValueError(f"event {k}: region is one of {', '.join(EQ_REGIONS)}")
+        p = e.get("pass")
+        if not isinstance(p, int) or isinstance(p, bool) or p < 1:
+            raise ValueError(f"event {k}: pass is a whole number from 1 (the delta cycle)")
+        text, log = e.get("text"), e.get("log")
+        if not isinstance(text, str) or not 1 <= len(text.strip()) <= MAX_EVENT_TEXT or not text.isprintable():
+            raise ValueError(f"event {k}: text of 1 to {MAX_EVENT_TEXT} characters")
+        if log is not None and (not isinstance(log, str) or not log.strip()):
+            raise ValueError(f"event {k}: log is one line the bench printed")
+        events.append((e["region"], p, text.strip(), log.rstrip() if log is not None else None))
+    for k, (region, p, _, _) in enumerate(events, start=1):
+        if k == 1:
+            if p != 1:
+                raise ValueError("event 1: the first event is pass 1")
+            continue
+        before, q = events[k - 2][0], events[k - 2][1]
+        if EQ_REGIONS[before].last:
+            raise ValueError(f"event {k}: {before} comes last, once")
+        if p < q:
+            raise ValueError(f"event {k}: pass never decreases (pass {p} after pass {q})")
+        if p > q + 1:
+            raise ValueError(f"event {k}: pass goes up by one at a time (pass {p} after pass {q})")
+        if p == q and EQ_REGIONS[region].rank < EQ_REGIONS[before].rank:
+            raise ValueError(f"event {k}: {region} comes before {before} within a pass")
+    for name, region in EQ_REGIONS.items():
+        if region.last and sum(e[0] == name for e in events) != 1:
+            raise ValueError(f"{name} comes last, once: give exactly one {name} event, the last")
+    return events
+
+
+def load_event_queue(spec: Mapping, log_text: str) -> EventQueue:
+    """Check a steps file (see knowledge-src/README.md) against a recorded run's log and return the step.
+
+    The time is read from the log: every ``log`` line starts with the same time stamp, and the lines,
+    in order, are a subsequence of the log's lines at that stamp. Each ``NAME=VALUE`` in an event's
+    words must be the value the log prints next for NAME (from the event's own log line, or else
+    from the line after the last one named before it); no other number may appear in the words.
+    """
+    events = _events(spec)
+    stamps = [(k, _stamp(log), log) for k, (_, _, _, log) in enumerate(events, start=1) if log is not None]
+    if not stamps:
+        raise ValueError("at least one event needs a log line: the time step is read from the log")
+    for k, stamp, log in stamps:
+        if stamp is None:
+            raise ValueError(f"event {k}: log line {log!r} starts with no time stamp (such as '10 ns')")
+    time = stamps[0][1]
+    lines = [line.rstrip() for line in log_text.splitlines() if _stamp(line) == time]
+    checked, after = [], 0
+    for k, (region, p, text, log) in enumerate(events, start=1):
+        line = None
+        if log is not None:
+            if _stamp(log) != time:
+                raise ValueError(f"event {k}: log line {log!r} is at {_stamp(log)}, but the steps are one "
+                                 f"time step, {time}")
+            if log in lines[after:]:
+                line = lines.index(log, after)
+                after = line + 1
+            elif log in lines:
+                raise ValueError(f"event {k}: log line {log!r} is out of the log's order")
+            else:
+                raise ValueError(f"event {k}: log line {log!r} is not in the log at {time}")
+        rest = _VALUE.sub("", text)
+        if re.search(r"\d", rest):
+            raise ValueError(f"event {k}: {text!r} has a value outside NAME=VALUE; write values as NAME=VALUE "
+                             "so they are checked against the log")
+        start = after if line is None else line
+        for name, value in _VALUE.findall(text):
+            pattern = re.compile(rf"(?<![A-Za-z0-9_]){re.escape(name)}=([A-Za-z0-9_']+)")
+            printed = next((m.group(1) for m in map(pattern.search, lines[start:]) if m), None)
+            if printed is None:
+                raise ValueError(f"event {k}: {name}={value}, but no log line at {time} from here on prints {name}")
+            if printed != value:
+                raise ValueError(f"event {k}: {name}={value}, but the log prints {name}={printed} next")
+        checked.append(Event(region, p, text, log, line))
+    return EventQueue(time, lines, checked)
+
+
+EQ_W, EQ_PAD, EQ_GUT, EQ_CHAR = 480, 8, 64, 8  # width, margin, pass column, text advance (17 px body text)
+
+
+def event_queue_svg(eq: EventQueue, ident: str, label: str) -> str:
+    """Region boxes side by side, one row per event in order, the log lines under them. Every event
+    is a stored state (``g.kd-eq-state``, ``data-kit-at`` k) for the kit's stepper; state 0, the
+    time stamp, is the empty step."""
+    order = sorted(EQ_REGIONS, key=lambda n: EQ_REGIONS[n].rank)
+    cw = (EQ_W - EQ_PAD - EQ_GUT) / len(order)
+    col = {name: EQ_GUT + i * cw for i, name in enumerate(order)}
+    chars = max(8, int((cw - 28) / EQ_CHAR))
+    top, y, chips, rows = 36, 74.0, [], []
+    for k, e in enumerate(eq.events, start=1):
+        words = textwrap.wrap(f"{k}. {e.text}", chars)
+        height = 22 * len(words) + 10
+        chips.append((col[e.region] + 6, y, cw - 12, height))
+        rows.append(words)
+        y += height + 22
+    bottom = y - 12
+    parts = []
+    for name in order:
+        x = col[name]
+        parts.append(f'<rect class="kd-eq-box" data-region="{name}" x="{_num(x + 2)}" y="{top}" '
+                     f'width="{_num(cw - 4)}" height="{_num(bottom - top)}"/>'
+                     + _text(x + cw / 2, top + 22, "kd-eq-region", EQ_REGIONS[name].title))
+    seen_pass = 0
+    for e, (x, cy, _, _) in zip(eq.events, chips):
+        if e.pass_ != seen_pass:
+            seen_pass = e.pass_
+            if e.pass_ > 1:
+                parts.append(f'<path class="kd-eq-rule" d="M{EQ_PAD} {_num(cy - 11)}H{_num(EQ_W - EQ_PAD)}"/>')
+            parts.append(_text(EQ_PAD, cy + 22, "kd-eq-pass", f"pass {e.pass_}", "start"))
+    log_top = bottom + 34
+    parts.append(_text(EQ_PAD, log_top, "kd-eq-logtitle", f"Log lines at {eq.time}", "start"))
+    line_y, ly = [], log_top + 28
+    for line in eq.lines:
+        wrapped = textwrap.wrap(line, int((EQ_W - EQ_PAD - 38) / EQ_CHAR)) or [""]
+        line_y.append(ly)
+        for i, piece in enumerate(wrapped):
+            parts.append(_text(EQ_PAD + 34, ly + 26 * i, "kd-eq-line", piece, "start"))
+        ly += 26 * len(wrapped)
+    height = ly - 8
+    states = [f'<g class="kd-eq-state" id="{ident}-s0" data-state="0" data-region="" data-pass="0" '
+              f'data-text="{_esc(f"{eq.time}: the time step starts; no event has run yet")}" data-kit-at="0">'
+              + _text(EQ_PAD, 22, "kd-eq-time", f"One time step: {eq.time}", "start") + "</g>"]
+    for k, (e, (x, cy, w, h), words) in enumerate(zip(eq.events, chips, rows), start=1):
+        body = [f'<rect class="kd-eq-event" x="{_num(x)}" y="{_num(cy)}" width="{_num(w)}" height="{h}"/>']
+        body += [_text(x + 8, cy + 22 + 22 * i, "kd-eq-text", piece, "start") for i, piece in enumerate(words)]
+        if k > 1:
+            px, py, pw, ph = chips[k - 2]
+            mid = x + w / 2
+            back = EQ_REGIONS[e.region].rank < EQ_REGIONS[eq.events[k - 2].region].rank
+            if px == x:
+                d = f"M{_num(mid)} {_num(py + ph)}V{_num(cy)}"
+            else:
+                d = f"M{_num(px + pw if px < x else px)} {_num(py + ph / 2)}H{_num(mid)}V{_num(cy)}"
+            body.append(f'<path class="kd-eq-flow{" kd-eq-return" if back else ""}" d="{d}"/>'
+                        + _head((mid, cy), 0.0, 1.0))
+        if e.line is not None:
+            my = line_y[e.line]
+            body.append(f'<rect class="kd-eq-mark" x="{EQ_PAD}" y="{_num(my - 17)}" width="26" height="23"/>'
+                        + _text(EQ_PAD + 13, my, "kd-eq-num", str(k)))
+        states.append(f'<g class="kd-eq-state" id="{ident}-s{k}" data-state="{k}" data-region="{e.region}" '
+                      f'data-pass="{e.pass_}" data-text="{_esc(e.text)}" data-kit-at="{k}">{"".join(body)}</g>')
+    return _svg_open("event-queue", ident, label, EQ_W, height) + "".join(parts + states) + "</svg>\n"
+
+
+def event_queue_html(eq: EventQueue, ident: str, label: str) -> str:
+    head = "".join(f'<th scope="col">{h}</th>' for h in ("Step", "Time", "Pass", "Region", "Event", "Log line"))
+    body = ""
+    for k, e in enumerate(eq.events, start=1):
+        body += (f'<tr data-state="{k}" data-region="{e.region}" data-pass="{e.pass_}" data-text="{_esc(e.text)}">'
+                 f'<th scope="row">{k}</th><td>{_esc(eq.time)}</td><td>{e.pass_}</td>'
+                 f'<td>{_esc(EQ_REGIONS[e.region].title)}</td><td>{_esc(e.text)}</td>'
+                 f'<td>{_esc(e.log or "")}</td></tr>')
+    return (f'<table class="kd-table kd-eq-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
 
 
@@ -3975,10 +4372,17 @@ def parser() -> argparse.ArgumentParser:
     schematic.add_argument("--schematic", required=True, help="a TOML file: nodes, parts, states, show "
                            "(knowledge-src/README.md, \"Schematics\")")
     common(schematic)
-    plot = sub.add_parser("plot", help="curves computed from an equation (svg), or its marks (html)")
-    plot.add_argument("--spec", required=True, help="a TOML file: axes, series, bands, lines, marks, states "
+    plot = sub.add_parser("plot", help="curves computed from an equation (svg), or its marks and reads (html)")
+    plot.add_argument("--spec", required=True, help="a TOML file: axes, series, bands, lines, marks, reads, states "
                       "(knowledge-src/README.md, \"Plots\")")
     common(plot)
+    queue = sub.add_parser("event-queue", help="the events of one time step, region by region, checked against "
+                           "a recorded run's log")
+    queue.add_argument("--steps", dest="steps_file", required=True, metavar="FILE",
+                       help="TOML file: one [[event]] per event, in the order shown, with region, pass, text "
+                       "and an optional log line (knowledge-src/README.md)")
+    queue.add_argument("--log", required=True, help="the text the recorded run printed (a kept output)")
+    common(queue)
     folder = sub.add_parser("folder", help="regenerate every [[picture]] in FOLDER/run.toml")
     folder.add_argument("folder")
     folder.add_argument("--check", action="store_true", help="write nothing; exit 1 if a picture differs")
@@ -4104,6 +4508,12 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
     if args.command == "plot":
         plot = plot_from_toml((base / args.spec).read_text(encoding="utf-8"))
         return (plot_svg if args.format == "svg" else plot_html)(plot, args.id, args.label)
+    if args.command == "event-queue":
+        import tomllib
+
+        eq = load_event_queue(tomllib.loads((base / args.steps_file).read_text(encoding="utf-8")),
+                              (base / args.log).read_text(encoding="utf-8"))
+        return (event_queue_svg if args.format == "svg" else event_queue_html)(eq, args.id, args.label)
     vcd = parse_vcd((base / args.vcd).read_text(encoding="utf-8"))
     names = [s.strip() for s in args.signals.split(",") if s.strip()]
     draw = wave_svg if args.format == "svg" else wave_html

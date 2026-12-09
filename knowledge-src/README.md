@@ -16,8 +16,10 @@ A folder holds:
   pictures drawn from them by `scripts/knowledge_draw.py`.
 
 `_example/` is a worked example: a half adder with a self-checking testbench,
-a state machine drawn from data (`detector.toml`), a wafer map
-(`teaching-wafer.toml`) and a yield curve.
+a flip-flop and a gate whose 10 ns time step is drawn as an event queue
+(`delta_ff.v`, `delta_tb.v`, `delta_steps.toml`), a state machine drawn
+from data (`detector.toml`), a wafer map (`teaching-wafer.toml`) and a
+yield curve.
 The leading underscore keeps it out of the lesson namespace.
 
 ## run.toml
@@ -76,10 +78,9 @@ picture differs from what the script draws now. Neither writes anything.
 A record made on one machine verifies only where the same tool versions are
 installed. Record a lesson's run with the versions CI uses, and copy the
 record's tools and the output hash into the lesson's fact-check file. The
-`_example` record is the exception for now: it was made with local tools
-(Icarus Verilog 13.0, Verilator 5.052), CI checks it by its hashes only, and a
-later pull request re-records it with CI's versions and adds a `--verify` step
-to CI.
+`_example` record was made with the OSS CAD Suite (`--suite ~/oss-cad-suite`:
+Icarus Verilog 14.0 devel, Verilator 5.053 devel); CI checks it by its hashes
+only, and a later pull request adds a `--verify` step to CI.
 
 ## Drawing without a run
 
@@ -288,6 +289,59 @@ the input, the output (a Moore output from the state, a Mealy output from the
 transition) and the state after the clock edge. The kit's `data-kit="fsm"`
 player (`site/README.md`, "Knowledge kit") steps through those rows; a page
 using it links `fsm.css` after `kit.css` and `fsm.js` after `core.js`.
+
+## The event queue of one time step
+
+`event-queue` draws the events of one time step in the order a simulator runs
+them, region by region (tb-01's picture), and checks every value it shows
+against the text a recorded run printed:
+
+```
+python3 scripts/knowledge_draw.py event-queue --steps delta_steps.toml --log delta.log \
+    --id eq --label "One time step at 10 ns ..." [--format svg|html]
+```
+
+The log is a kept output of the run: `vvp -n -l delta.log delta.vvp` writes
+everything the bench prints (its `$display` and `$strobe` lines) to a file as
+well as to the record, so it is hashed in `run-record.json` and never typed.
+Each printed line starts with its time stamp (`$display("%0t ns ...", $time)`
+under `timescale 1ns/1ns`). The steps file lists the events, in the order shown
+(`_example/delta_steps.toml`):
+
+```toml
+[[event]]                        # 1 to 12 events
+region = "active"                # active, nba or end
+pass = 1                         # the delta cycle, from 1
+text = "clk rises: the block runs and prints q=0"   # 1 to 60 characters
+log = "10 ns block runs: q=0"    # optional: a line the bench printed
+```
+
+The command draws nothing, says why and exits 2 unless:
+
+- every `log` line is a whole line of the log, all with one time stamp (the
+  time drawn), and in the log's order among its lines at that stamp; at least
+  one event has a `log`, since the time is read from the log;
+- every value in `text` is written `NAME=VALUE`, and is the value the log
+  prints next for NAME: on the event's own log line, or else on the lines
+  after the last one named before it (so "q updates to q=1" after the block
+  printed q=0 is checked against the next line that prints q). No other number
+  may appear in the words;
+- the first event is pass 1; a pass never decreases and goes up by one at a
+  time; within a pass `active` comes before `nba`; `end` is the last event, once.
+
+The SVG (at most 480 units wide, so it fits a phone) puts the regions side by
+side as boxes, one row per event, the pass on the left, and the log's lines at
+that time stamp under them; an event with a `log` marks its line with its
+number. An `active` event after an `nba` one, in the next pass, is drawn with
+an arrow back to the active box (`kd-eq-return`). Each event is a stored
+state, `g.kd-eq-state` with `data-state`, `data-region`, `data-pass`,
+`data-text` and `data-kit-at`, so the kit's stepper shows state k on Next;
+state 0, the time stamp, is the empty step, so a stepper over it has events +
+1 items. `--format html` writes a table: step, time, pass, region, event and
+log line, its rows `tr[data-state]` with the same data. The regions are one
+table, `EQ_REGIONS` in `scripts/knowledge_draw.py` (title, order within a pass,
+and whether it ends the step): a new region, such as the inactive region of
+`#0`, is one new entry there.
 
 ## Circuits of gates
 
@@ -644,7 +698,7 @@ Adding a kind adds one entry and changes nothing else
 
 `plot` draws curves computed from an equation at build time, never by hand, so
 every point, mark and label on the page is worked out (electricity-for-chips,
-ec-03 to ec-05):
+ec-03 to ec-07):
 
 ```
 python3 scripts/knowledge_draw.py plot --spec rc.toml --id ec04-rc --label "The voltage on ..."
@@ -672,6 +726,7 @@ tick = 0.2
 name = "v"                       # letters, digits and _; marks and states name it
 label = "v(t)"                   # optional: drawn at the curve's right end (default: name)
 model = "rc"                     # see the models below; the rest are the model's keys
+hidden = false                   # optional: true computes it, for a sum, but does not draw it
 vf = 1.0
 r = 2000
 c = 50e-15
@@ -688,6 +743,13 @@ label = "halfway"
 [[band]]                         # up to 6: x = [from, to] or y = [from, to]
 x = [1.05e-11, 2.303e-10]
 label = "10% to 90%"
+
+[[read]]                         # up to 4: how a receiver reads the curve at given x, one row each
+series = "v"
+label = "bit"                    # 1 to 8 characters: it heads the row under the plot
+x = [1e-10, 2e-10, 3e-10]        # 1 to 24 samples, rising, at least (max - min) / 40 apart
+vil = 0.35                       # with vih: 0 at or below vil, 1 at or above vih, else not certain
+vih = 0.65                       # or line = 0.5 alone: 1 at or above it, else 0
 
 [[state]]                        # optional: one stored state each, the file's values plus "set"
 name = "R = 4 kΩ"
@@ -709,16 +771,33 @@ The models, with their keys:
 - `steps`: ideal levels: `at` (a rising list of x) and `level` (as many y);
   y is the level of the last step at or before x, and the first level before
   the first step. No inverse.
+- `sines`: `offset` (default 0) plus one term per entry of the lists
+  `amplitude`, `period` (each above 0) and `phase` (in degrees), all the same
+  length: y = offset + the sum of amplitude sin(360 x / period + phase).
+  `phase = [90]` is a cosine. No inverse.
+- `sum`: `of = ["sent", "noise"]`, two other series, added point by point;
+  where either jumps, the sum jumps too, upright. Either may be `hidden`, and
+  a hidden series may leave the y axis (noise centred on 0 V). No inverse.
 
 `rc` is computed in floating point (within 1e-9 of the closed form); `line`
-and `steps` exactly in fractions. Numbers are read as decimal text, as in a
+and `steps` exactly in fractions; `sines` exactly where the sine is 0, ±1/2 or
+±1 (whole twelfths of a turn, so a quarter period lands exactly on a peak) and
+in floating point elsewhere; `sum` exactly when both parts are exact. Numbers are read as decimal text, as in a
 schematic. A `[[mark]]` gives `x` (the curve's y there is computed) or `y` (the
 model's inverse solves for x); a y on a model with no inverse, a y the curve
 never reaches, and an x outside the x axis, given or solved, are refused. A
 curve that leaves the y axis is refused too: pick the axis to fit it. A
 `[[state]]` changes a series' own keys only, never its `name`, `label` or
 `model`; the axes, lines, bands and marks stay, so a mark at a y moves with the
-curve (ec-04's Try it: halfway at 34.7, 69.3 and 139 ps).
+curve (ec-04's Try it: halfway at 34.7, 69.3 and 139 ps). A `hidden` series is
+never drawn, marked or read, and no state may change whether it is hidden;
+at least one series is drawn.
+
+A `[[read]]` samples a drawn series at each `x` and reads the value as a
+receiver would, comparing exactly: with `vil` and `vih` (vil below vih),
+v <= VIL reads 0, v >= VIH reads 1 and anything between is "not certain"; with
+one `line`, v >= line reads 1 and below it 0 (ec-06). It draws no lines of its
+own: show VIL and VIH with `[[hline]]` or a `[[band]]`.
 
 The SVG holds one `g.kd-pl-state` per state, id `<id>-s<n>`, stacked top to
 bottom so every state shows with scripts off, each with its own axes, SI tick
@@ -736,13 +815,29 @@ to the `aria-label` (and to the table's caption) after `--label`. With
 `--format html` the marks are a table, one `tr[data-state][data-mark]` per
 mark and state: the state, the series, the mark, x and y.
 
+Each read is a `g.kd-pl-read` (id `<id>-s<n>-r<k>`, with `data-series`,
+`data-label`, and `data-line` or `data-vil` and `data-vih`) holding one
+`g.kd-pl-sample` per x (`data-at`, `data-value`, and `data-read`: `0`, `1` or
+`not certain`): a guide from the x axis up to a dot on the curve, and the read
+value in a row under the axis, headed by the read's label, `?` for not
+certain. The x tick labels move down one row per read. When any read has VIL
+and VIH, "?: not certain" sits at the right of the caption line. In the html
+table, a plot with reads gains a `read` column (empty for marks) and one
+`tr[data-state][data-read][data-sample]` per sample, named after the read and
+its number (`read 1`); the third column is then headed "Mark or sample".
+
 Models are a registry, `PLOT_MODELS` in `knowledge_draw.py`: name to
 `PlotModel(evaluate, params, inverse, choices, check, jumps)`. `params` maps
 each numeric key to its default (`None` when required, `list` for a list of
-numbers), `choices` each word-valued key to its allowed words. Adding a model
-adds one entry and changes nothing else (`tests/test_knowledge_draw_plot.py`
-adds one). Example: `_example/rc.toml`, ec-04's RC charge with marks at τ and
-0.9 V.
+numbers), `choices` each word-valued key to its allowed words, and `uses` the
+keys whose value is a list of other series' names (as `sum`'s `of`): the core
+resolves them, refusing a name that is not a series or a chain that comes back
+round, and hands the model each named series' `model` and `params`. Adding a
+model adds one entry and changes nothing else (`tests/test_knowledge_draw_plot.py`
+adds one; `tests/test_knowledge_draw_plot_signals.py` adds one over other
+series). Examples: `_example/rc.toml`, ec-04's RC charge with marks at τ and
+0.9 V; `_example/noise.toml`, ec-07's noisy 0, 1, 0, a `sum` of hidden `steps`
+and `sines`, read against VIL and VIH with 0.2 V and then 0.3 V of noise.
 
 ## Classes the drawings use
 
@@ -751,7 +846,7 @@ site's custom properties (in a player, lines and text in the text colour,
 shapes unfilled; `kd-wave` in `site/knowledge/kit/v1/wave.css`, `kd-fsm` in
 `fsm.css`).
 Classes: `kd` on every drawing, then `kd-tt`, `kd-kmap`, `kd-gate`, `kd-circuit`,
-`kd-bits`, `kd-wheel`, `kd-wave`, `kd-fsm`, `kd-wafer`, `kd-curve`, `kd-schematic` or `kd-plot`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
+`kd-bits`, `kd-wheel`, `kd-wave`, `kd-fsm`, `kd-wafer`, `kd-curve`, `kd-schematic`, `kd-plot` or `kd-event-queue`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
 `kd-tt-bg`, `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; K-maps `kd-km-head`,
 `kd-km-rows`, `kd-km-cols`, `kd-km-code` (a Gray code), `kd-km-cell` (with
 `data-row`, `data-in`, `data-value`), `kd-km-box`, `kd-km-m` (the row, `m3`),
@@ -794,8 +889,16 @@ moves it), and with an overlay `kd-win`, `kd-dim`, `kd-mark`, `kd-ann`, `kd-note
 `data-model`), `kd-pl-curve` (a polyline: give it no fill), `kd-pl-name`,
 `kd-pl-band` (with `data-axis`, `data-from`, `data-to`), `kd-pl-area`,
 `kd-pl-hline` and `kd-pl-vline` (with `data-y` or `data-x`), `kd-pl-rule`,
-`kd-pl-mark`, `kd-pl-guide`, `kd-dot`, `kd-pl-ann`, `kd-note`, and with
-`--format html` `kd-pl-table`; tables `kd-table`, with `tr[data-cycle]` rows.
+`kd-pl-mark`, `kd-pl-guide`, `kd-dot`, `kd-pl-ann`, `kd-pl-read` (with
+`data-series`, `data-label`, and `data-line` or `data-vil` and `data-vih`),
+`kd-pl-sample` (with `data-at`, `data-value`, `data-read`), `kd-pl-bit`,
+`kd-note`, and with
+`--format html` `kd-pl-table`;
+event queues `kd-eq-box` (a region, with `data-region`),
+`kd-eq-region`, `kd-eq-time`, `kd-eq-pass`, `kd-eq-rule`, `kd-eq-state`,
+`kd-eq-event`, `kd-eq-text`, `kd-eq-flow` (plus `kd-eq-return`), `kd-head`,
+`kd-eq-logtitle`, `kd-eq-line`, `kd-eq-mark`, `kd-eq-num`, and `kd-eq-table`;
+tables `kd-table`, with `tr[data-cycle]` rows.
 
 A waveform becomes a cursor with the kit's `data-kit="wave"` (`site/README.md`,
 "Knowledge kit"): put the drawn SVG and its `--format html` table inside one
