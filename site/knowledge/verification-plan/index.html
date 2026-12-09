@@ -47,7 +47,7 @@
 <meta name="robots" content="noindex" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"The verification plan","item":"https://ip.nirmaan.online/knowledge/verification-plan/"}]},{"@type":"LearningResource","name":"The verification plan","description":"Before writing tests, write down what must be shown to work, and how you will know.","url":"https://ip.nirmaan.online/knowledge/verification-plan/","educationalLevel":"For students","timeRequired":"PT15M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"The verification plan","item":"https://ip.nirmaan.online/knowledge/verification-plan/"}]},{"@type":"LearningResource","name":"The verification plan","description":"Before writing tests, write down what must be shown to work, and how you will know.","url":"https://ip.nirmaan.online/knowledge/verification-plan/","educationalLevel":"For students","timeRequired":"PT16M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -126,12 +126,12 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Testbenches from zero</li><li aria-current="page">The verification plan</li></ol></nav>
-<p class="eyebrow">Lesson 5 of 7 in Testbenches from zero · About 15 minutes · For students</p>
+<p class="eyebrow">Lesson 5 of 7 in Testbenches from zero · About 16 minutes · For students</p>
 <p class="kdraft">Draft: this lesson belongs to Testbenches from zero, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>The verification plan</h1>
-<p class="lead" id="in-one-line">A verification plan is a list, written from what a design must do before any test is written, of every behaviour that must be shown to work, the test that shows it, and whether that test has passed.</p>
+<p class="lead" id="in-one-line">A verification plan is a list, written from what a design must do before any test is written, of every behaviour that must be shown to work, the tests that show it, and whether they have passed.</p>
 </div>
 <div class="kgoals" id="goals">
 <p><b>You will be able to</b></p>
@@ -164,7 +164,7 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>The counter's plan, row by row</h2>
-<p>The <a href="/knowledge/seeing-your-design/#term-design-under-test-dut">design under test</a> is the 4-bit <a href="/knowledge/registers-and-counters/#term-counter">counter</a> of this course: at each rising edge of <code>clk</code> it goes up by one while its enable input <code>en</code> is 1, its reset input <code>rst</code> puts it back to 0, and after 9 it should go back to 0. One version has a planted bug: it goes on to 10 first. The table is its verification plan, the list of everything the counter must be shown to do. Each row is one such thing; the last two columns say, for each version, whether passing tests have shown it (closed) or not yet (open).</p>
+<p>The <a href="/knowledge/seeing-your-design/#term-design-under-test-dut">design under test</a> is the 4-bit <a href="/knowledge/registers-and-counters/#term-counter">counter</a> of this course: at each rising edge of <code>clk</code> it goes up by one while its enable input <code>en</code> is 1, its reset input <code>rst</code> puts it back to 0, and after 9 it should go back to 0. One version has a planted bug: it goes on to 10 first. The table is its verification plan, the list of everything the counter must be shown to do. Each row is one such thing; the last two columns say, for each version, whether every test linked to it has passed (closed) or not yet (open).</p>
 <figure class="kfig">
 <div class="kscroll" tabindex="0" role="group" aria-label="The plan table; scrolls sideways on a narrow screen">
 <table class="kplan">
@@ -173,7 +173,7 @@
 <tbody>
 <tr><th scope="row">RST-01</th><td>Reset gives 0</td><td>count is 0 after a reset edge</td><td>t_reset</td><td class="s0" data-kit-answer="pp">closed: t_reset PASS</td><td class="s1">closed: t_reset PASS</td></tr>
 <tr><th scope="row">EN-01</th><td>Holds while en is 0</td><td>count does not change</td><td>t_hold</td><td class="s0" data-kit-answer="pp">closed: t_hold PASS</td><td class="s2">closed: t_hold PASS</td></tr>
-<tr><th scope="row">UP-01</th><td>Counts up by one</td><td>one more after each enabled edge</td><td>t_count20, t_reset_mid</td><td class="s0" data-kit-answer="pp">closed: t_reset_mid PASS</td><td class="s3">closed: t_count20 PASS</td></tr>
+<tr><th scope="row">UP-01</th><td>Counts up by one</td><td>one more after each enabled edge</td><td>t_count20, t_reset_mid</td><td class="s0" data-kit-answer="pp">open: t_count20 FAIL</td><td class="s4">closed: t_count20, t_reset_mid PASS</td></tr>
 <tr><th scope="row">WRAP-01</th><td>9 goes to 0</td><td>after 9 comes 0, never 10</td><td>t_count20</td><td class="s0" data-kit-answer="pp">open: t_count20 FAIL</td><td class="s3">closed: t_count20 PASS</td></tr>
 <tr><th scope="row">RST-02</th><td>Reset during a count</td><td>count is 0 after a reset with en still 1</td><td>t_reset_mid</td><td class="s0" data-kit-answer="pp">closed: t_reset_mid PASS</td><td class="s4">closed: t_reset_mid PASS</td></tr>
 </tbody>
@@ -181,11 +181,11 @@
 </div>
 <div class="panel kpic" id="pp" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
 <ol data-kit-steps>
-<li>The design with the wrap bug. t_reset, t_hold and t_reset_mid print PASS; t_count20 prints checks=21 errors=11 FAIL, its first mismatch at the wrap. WRAP-01 stays open. UP-01 still closes, through t_reset_mid, which never gets past 6.</li>
+<li>The design with the wrap bug. t_reset, t_hold and t_reset_mid print PASS; t_count20 prints checks=21 errors=11 FAIL, its first mismatch at the wrap. WRAP-01 and UP-01 stay open: t_count20 is linked to both, and t_reset_mid passing does not close UP-01 while t_count20 fails.</li>
 <li>The bug is fixed and the same bench runs again. t_reset: checks=3 errors=0 PASS, so RST-01 closes.</li>
 <li>t_hold: checks=8 errors=0 PASS, so EN-01 closes.</li>
-<li>t_count20: checks=21 errors=0 PASS. One test closes two rows, UP-01 and WRAP-01.</li>
-<li>t_reset_mid: checks=10 errors=0 PASS. RST-02 closes, and UP-01 gets a second passing test. Every row is closed.</li>
+<li>t_count20: checks=21 errors=0 PASS. WRAP-01 closes; UP-01 waits for its other test.</li>
+<li>t_reset_mid: checks=10 errors=0 PASS. RST-02 closes, and so does UP-01, now that both its tests have passed. Every row is closed.</li>
 </ol>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Read the plan run by run">
@@ -229,7 +229,7 @@
 <li><b>Feature.</b> 9 goes to 0, from specification line 4.</li>
 <li><b>What the check must see.</b> After 9 comes 0, never 10. Here the testbench's reference model, a second description of the counter written for the bench, counts from 0 to 9 and back to 0, and the bench compares <code>count</code> with it once every clock cycle.</li>
 <li><b>Tests.</b> t_count20, which runs 20 enabled edges and so passes 9 twice.</li>
-<li><b>Status.</b> Open until a test linked to the row has passed, then closed.</li>
+<li><b>Status.</b> Open until every test linked to the row has passed, then closed.</li>
 </ul>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: plans in real projects</summary>
@@ -319,14 +319,14 @@ module plan_tb;
 endmodule
 </code></pre>
 <p>The task <code>cycle</code> sets <code>rst</code> and <code>en</code>, waits 10 ns, one rising edge and on to the next falling edge (clk going from 1 to 0), and there works out the expected value and compares. Inputs change only at the start and at falling edges, and the counter moves at rising edges, so each check sees steady values. <code>!==</code> also counts an unknown value, written x, as a difference; lesson 7 of this course comes back to it. <code>report</code> prints one line per test: PASS only when <code>checks</code> is above 0 and <code>errors</code> is 0. The <code>if (FIXED)</code> picks which version of the counter the bench holds; the second run sets <code>FIXED</code> to 1 from the command line.</p>
-<p>One test can close several rows: t_count20 passes through the middle values and the wrap, so the plan links it to UP-01 and WRAP-01. One row can have several tests: UP-01 lists t_count20 and t_reset_mid, which both count up. The comment over each test names its rows, so the plan and the code point at each other.</p>
+<p>One test can serve several rows: t_count20 passes through the middle values and the wrap, so the plan links it to UP-01 and WRAP-01. One row can have several tests: UP-01 lists t_count20 and t_reset_mid, which both count up. The comment over each test names its rows, so the plan and the code point at each other.</p>
 </div>
 </section>
 
 <section class="band alt" id="stop-5">
 <div class="wrap">
 <h2>When a row is closed</h2>
-<p>The rule on this page: a row is closed when a test linked to it ran with <code>checks</code> above 0 and <code>errors</code> equal to 0. A test that ran but compared nothing closes nothing, whatever else it printed. A failing test keeps its row open, and its first mismatch says where to look.</p>
+<p>The rule on this page: a row is closed when every test linked to it ran with <code>checks</code> above 0 and <code>errors</code> equal to 0. A test that ran but compared nothing closes nothing, whatever else it printed. A failing test keeps every row it is linked to open, even a row whose other tests passed: until the cause is found, the fault could be in any feature the test checks. Its first mismatch says where to look.</p>
 <p>The plan follows the specification, not the tests: when the specification changes, the plan changes with it, and the tests follow the plan. When every row is closed, the plan says that every listed feature passed its checks in these runs. It does not say the design has no bugs: a feature missing from the specification, or a corner nobody listed, has no row to stay open.</p>
 </div>
 </section>
@@ -338,8 +338,8 @@ endmodule
 <ol>
 <li>t_reset: reset, then two cycles with <code>en</code> = 0. count is 0 at all three checks: <code>checks=3 errors=0 PASS</code>. RST-01 closes.</li>
 <li>t_hold: reset, four enabled edges (1, 2, 3, 4), then <code>en</code> = 0 for three cycles: 4, 4, 4. 1 + 4 + 3 = 8 checks, no errors. EN-01 closes.</li>
-<li>t_count20: reset, then 20 enabled edges. On the fixed design 9 goes to 0 at the 10th and the 20th edge: 1 + 20 = 21 checks, no errors. UP-01 and WRAP-01 close.</li>
-<li>t_reset_mid: reset, six enabled edges up to 6, a reset with <code>en</code> still 1, so 0 at the next check, then 1 and 2. 1 + 6 + 1 + 2 = 10 checks, no errors. RST-02 closes; UP-01 had closed already.</li>
+<li>t_count20: reset, then 20 enabled edges. On the fixed design 9 goes to 0 at the 10th and the 20th edge: 1 + 20 = 21 checks, no errors. WRAP-01 closes; UP-01 waits for its second test.</li>
+<li>t_reset_mid: reset, six enabled edges up to 6, a reset with <code>en</code> still 1, so 0 at the next check, then 1 and 2. 1 + 6 + 1 + 2 = 10 checks, no errors. RST-02 closes, and UP-01 with it: both its tests have passed.</li>
 <li>On the design with the bug, the same bench printed this:</li>
 </ol>
 <pre class="kcode" tabindex="0" role="group" aria-label="The wrap-bug run's output"><code>t_reset checks=3 errors=0 PASS
@@ -359,18 +359,18 @@ t_count20 checks=21 errors=11 FAIL
 t_reset_mid checks=10 errors=0 PASS
 plan_tb.sv:55: $finish called at 420 (1ns)
 </code></pre>
-<p>t_count20 starts after the 3 + 8 = 11 cycles of the first two tests, at 110 ns, so its tenth enabled edge, the one from 9, is checked at 220 ns: 10 where the model expects 0. The first mismatch is at the wrap, and from there the counter runs one step behind the model, so the 10 checks after it differ too: 11 errors. WRAP-01 stays open. The checks before the wrap matched, and t_reset_mid passed, so UP-01 is closed. All four tests together took 3 + 8 + 21 + 10 = 42 cycles, 420 ns.</p>
+<p>t_count20 starts after the 3 + 8 = 11 cycles of the first two tests, at 110 ns, so its tenth enabled edge, the one from 9, is checked at 220 ns: 10 where the model expects 0. The first mismatch is at the wrap, and from there the counter runs one step behind the model, so the 10 checks after it differ too: 11 errors. WRAP-01 stays open, and so does UP-01: t_reset_mid passed, but t_count20, its other test, failed. The checks before the wrap matched, so the first mismatch points at the wrap; once it is fixed and t_count20 passes, both rows can close. All four tests together took 3 + 8 + 21 + 10 = 42 cycles, 420 ns.</p>
 </div>
 </section>
 
 <section class="band alt" id="try-it">
 <div class="wrap">
 <h2>Try it</h2>
-<p>Delete the WRAP-01 row from the plan and read it again for the design with the wrap bug. The result lines stay the same.</p>
+<p>Delete the WRAP-01 row from the plan, and t_count20, the test written to reach it, then read the plan again for the design with the wrap bug. The other result lines stay the same.</p>
 <div class="panel kpic" data-kit="stepper" data-kit-count="Plan {k} of {n}.">
 <ol data-kit-steps>
-<li>Plan as written: RST-01, EN-01, UP-01 and RST-02 closed, WRAP-01 open. The plan says the work is not done, and points at the wrap.</li>
-<li>WRAP-01 deleted: t_reset, t_hold and t_reset_mid pass and close every row that is left. No row asks for a test that reaches 9, so t_count20 need never have been written. The plan reads all closed while the counter still goes to 10.</li>
+<li>Plan as written: RST-01, EN-01 and RST-02 closed; UP-01 and WRAP-01 open, both held by t_count20. The plan says the work is not done, and points at the wrap.</li>
+<li>WRAP-01 deleted: no row asks for a test that reaches 9, so t_count20 need never have been written, and UP-01 keeps only t_reset_mid. t_reset, t_hold and t_reset_mid pass and close every row that is left. The plan reads all closed while the counter still goes to 10.</li>
 </ol>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Choose a plan">
@@ -473,7 +473,7 @@ plan_tb.sv:55: $finish called at 420 (1ns)
 <ul class="kmin">
 <li>A verification plan is written from the specification before the testbench: one row per feature, with an ID, what the check must see, the tests and a status.</li>
 <li>Corner cases get rows of their own: smallest and largest values, the value where behaviour turns, and events at awkward moments such as a reset mid-count.</li>
-<li>A row closes when a linked test ran with checks above 0 and no errors. All rows closed means every listed feature passed its checks, not that the design has no bugs.</li>
+<li>A row closes when every linked test ran with checks above 0 and no errors; one failing test keeps all its rows open. All rows closed means every listed feature passed its checks, not that the design has no bugs.</li>
 </ul>
 </div>
 </section>
@@ -496,7 +496,7 @@ plan_tb.sv:55: $finish called at 420 (1ns)
 <details class="srcs">
 <summary><h2>Sources and dates</h2> <span class="srcs__count">(5)</span></summary>
 <ol>
-<li><a href="https://users.ece.utexas.edu/~gerstl/ece382m_f26/lectures/Hardware_Verification_-_Guest_Lecture_By_Vikash_Kumar.pdf">Hardware Verification in Practice, guest lecture for ECE 382M</a>, Vikash Kumar, University of Texas at Austin, 19 November 2026. Read on 9 December 2026.</li>
+<li><a href="https://users.ece.utexas.edu/~gerstl/ece382m_f26/lectures/Hardware_Verification_-_Guest_Lecture_By_Vikash_Kumar.pdf">Hardware Verification in Practice, guest lecture for ECE 382M</a>, Vikash Kumar, slides hosted on users.ece.utexas.edu, 19 November 2026. Read on 9 December 2026.</li>
 <li><a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">Design Verification Methodology within OpenTitan</a>, OpenTitan documentation, undated. Read on 9 December 2026.</li>
 <li><a href="https://people.ece.ubc.ca/~edc/2117.jan2023/lec4.pdf">ELEX 2117 Digital Techniques 2, lecture 4: Simulation</a>, Ed Casas, course notes hosted on people.ece.ubc.ca, 2023. Read on 9 December 2026.</li>
 <li><a href="https://en.wikipedia.org/w/index.php?title=Functional_verification&amp;oldid=1374145528">Functional verification</a>, Wikipedia, revision of 10 September 2026; background only. Read on 9 December 2026.</li>
