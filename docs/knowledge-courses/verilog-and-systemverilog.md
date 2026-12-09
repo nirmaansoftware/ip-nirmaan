@@ -15,7 +15,7 @@ Findings:
    - Pager: rtl-03's Previous is the course page; rtl-05's Next is rtl-09; rtl-10's Next is the course page. The eyebrow keeps the planned numbering (Lesson 9 of 10 after Lesson 5 of 10), as C20 intends.
    - The course page's outcomes sentence (catalog `outcomes`) promises "trace how module instances connect into a design" (rtl-02) and "predict when code ... loses bits" (rtl-06), which no live lesson teaches yet. Rating: nit while the page says 5 of 10 lessons live.
 
-2. rtl-09, Check yourself question 5. Rating: should fix soon. "From Parameters and generate: what is $clog2(20)?" No live page mentions $clog2, so a learner cannot have met it; the explanations ("the base-2 log rounded up") teach it only after a guess. rtl-07's page merged as a draft (pull request #660) after this branch's base and is not live. Fix: ask a question from a live lesson two back on the live route (rtl-04 or rtl-05), or publish rtl-07 first.
+2. rtl-09, Check yourself question 5. Rating: should fix soon. "From Parameters and generate: what is $clog2(20)?" No live page mentions $clog2, so a learner cannot have met it; the explanations ("the base-2 log rounded up") teach it only after a guess. rtl-07's page merged as a draft (pull request #660) after this branch's base and is not live. Fix: ask a question from an earlier live lesson on the route (rtl-04, two back, or rtl-05, one back), or publish rtl-07 first.
 
 3. rtl-09, warm-up. Rating: should fix soon, or closed when rtl-08 is live. "Synthesis ignores # delays, as What synthesis ignores showed" tells the learner a lesson showed them something; the pager brings them here straight from rtl-05, and that lesson is not on the site. The answer itself stands on its own.
 
