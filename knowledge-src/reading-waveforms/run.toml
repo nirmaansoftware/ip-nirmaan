@@ -1,0 +1,55 @@
+# The recorded runs behind /knowledge/reading-waveforms/ and the pictures drawn from them (council record
+# 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md and README.md here.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/reading-waveforms
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/reading-waveforms --check
+
+inputs = ["counter.sv", "counter_tb.sv", "partial_tb.sv"]
+outputs = ["counter.vcd", "partial.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "counter.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "counter_tb.sv", "counter.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "partial_tb.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "wrap_bug.vvp", "counter.sv", "counter_tb.sv"],
+  ["vvp", "-n", "wrap_bug.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "partial.vvp", "partial_tb.sv"],
+  ["vvp", "-n", "partial.vvp"],
+]
+
+# The central picture: the wrap-bug run in hex, one cursor point per rising edge of clk from 15 to 115 ns.
+# count and prev are the predict answer, marked by the drawer, so clk, en and expected stay in view.
+[[picture]]
+out = "wave-hex.svg"
+argv = ["wave", "--vcd", "counter.vcd", "--signals", "counter_tb.clk=clk,counter_tb.en=en,counter_tb.count=count,counter_tb.prev=prev,counter_tb.expected=expected",
+        "--clock", "counter_tb.clk", "--from", "15", "--to", "115", "--radix", "hex", "--id", "wh", "--answer", "count", "--answer", "prev",
+        "--label", "The wrap-bug run, a point at each rising edge of clk from 15 to 115 ns. en is 1 throughout; expected counts 1 to 9, then 0 at 105 ns and 1 at 115 ns. count and prev are in the table."]
+
+[[picture]]
+out = "wave-hex.html"
+argv = ["wave", "--vcd", "counter.vcd", "--signals", "counter_tb.clk=clk,counter_tb.en=en,counter_tb.count=count,counter_tb.prev=prev,counter_tb.expected=expected",
+        "--clock", "counter_tb.clk", "--from", "15", "--to", "115", "--radix", "hex", "--id", "wh", "--answer", "count", "--answer", "prev", "--format", "html",
+        "--label", "The run at each rising edge, in hex"]
+
+# Try it: the same run around the 105 ns edge, count in decimal and in binary, as the drawer's tables
+# (two more waveforms would not fit the page's 45,000 bytes; fact-check builder notes).
+[[picture]]
+out = "wave-dec.html"
+argv = ["wave", "--vcd", "counter.vcd", "--signals", "counter_tb.count=count",
+        "--clock", "counter_tb.clk", "--from", "95", "--to", "115", "--radix", "dec", "--id", "wd", "--format", "html",
+        "--label", "count at three rising edges, in decimal"]
+
+[[picture]]
+out = "wave-bin.html"
+argv = ["wave", "--vcd", "counter.vcd", "--signals", "counter_tb.count=count",
+        "--clock", "counter_tb.clk", "--from", "95", "--to", "115", "--radix", "bin", "--id", "wb", "--format", "html",
+        "--label", "count at three rising edges, in binary"]
+
+# Try it: a 4-bit value with one unknown bit, in binary, and its table in hex.
+[[picture]]
+out = "partial-bin.svg"
+argv = ["wave", "--vcd", "partial.vcd", "--signals", "partial_tb.v=v,partial_tb.p=p", "--radix", "bin", "--id", "pb",
+        "--label", "v in binary: 0100 from 0 ns, 01x0 from 10 ns, 0110 from 30 ns to the end at 40 ns. p is 0 at every point, 20 ns included, where the dump has a line for it."]
+
+[[picture]]
+out = "partial-hex.html"
+argv = ["wave", "--vcd", "partial.vcd", "--signals", "partial_tb.v=v,partial_tb.p=p", "--radix", "hex", "--id", "ph", "--format", "html",
+        "--label", "The same run, change by change, v in hex"]
