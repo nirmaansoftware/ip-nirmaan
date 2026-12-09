@@ -1,0 +1,18 @@
+# The 10 ns time step of the run with d = 0 (Try it), checked against no_change.log.
+
+[[event]]
+region = "active"
+pass = 1
+text = "clk rises: the block runs; $display prints q=0"
+log = "10 ns $display in the block: q=0"
+
+[[event]]
+region = "nba"
+pass = 1
+text = "the update from q <= d: q stays q=0"
+
+[[event]]
+region = "end"
+pass = 1
+text = "$strobe prints q and y"
+log = "10 ns $strobe: q=0 y=0"
