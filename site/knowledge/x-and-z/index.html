@@ -195,7 +195,7 @@
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>Where X and Z come from</h2>
-<p>Three ways, in a run:</p>
+<p>Three of the ways, in a run:</p>
 <ul>
 <li><b>No reset.</b> A <a href="/knowledge/flip-flops/#term-flip-flop">flip-flop</a> that nothing has set holds x. In a chip its flip-flops power up as 0s and 1s that nobody can predict, which is why they get a reset.</li>
 <li><b>No driver.</b> A wire that nothing drives is z, high impedance: nothing connects it to a 0 or a 1.</li>
@@ -242,7 +242,7 @@ endmodule</code></pre>
 <div class="kscroll" tabindex="0" role="group" aria-label="The x-table run as a table">
 <table class="kd-table kd-wave-table" id="xt-table"><caption>The x-table run, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">s</th><th scope="col">y</th><th scope="col">w_one</th><th scope="col">w_two</th><th scope="col">w_none</th><th scope="col">g</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>0</td><td>0100</td><td>1</td><td>x</td><td>z</td><td>x</td></tr><tr data-cycle="1"><th scope="row">1</th><td>10 ns</td><td>1</td><td>0110</td><td>1</td><td>x</td><td>z</td><td>x</td></tr><tr data-cycle="2"><th scope="row">2</th><td>20 ns</td><td>x</td><td>01x0</td><td>1</td><td>x</td><td>z</td><td>x</td></tr></tbody></table>
 </div>
-<p>w_none is z, and w_two, with its two drivers, is x. g shows what a gate does with a z input: it cannot tell 0 from 1, so its output is x. Here Verilator's lint reported the undriven wire and said nothing about the two drivers. The bench printed these lines at 30 ns:</p>
+<p>w_none is z, and w_two, with its two drivers, is x. g reads its z input as unknown, since it cannot tell 0 from 1; with its other input at 1, g is x. Here Verilator's lint reported the undriven wire and said nothing about the two drivers. The bench printed these lines at 30 ns:</p>
 <pre class="kcode" tabindex="0" role="group" aria-label="The lines the x-table run printed">y=01x0 w_one=1 w_two=x w_none=z g=x
 x &amp; 0 = 0, x | 1 = 1
 0x11 != 0111 is x, 0x11 !== 0111 is 1
@@ -329,7 +329,7 @@ endmodule</code></pre>
 <section class="band alt" id="stop-5">
 <div class="wrap">
 <h2>A simulator that keeps only 0 and 1</h2>
-<p>Verilator, for the most part, keeps only 0 and 1, as its manual says, and gives a variable with no start value one of its own; under its default settings that value is 0. So in Verilator this counter starts at 0 and counts 1, 2, 3 in step with expected, and both checks find no error. The run passes, and the missing reset is hidden.</p>
+<p>Verilator, for the most part, keeps only 0 and 1, as its manual says, and gives a variable with no start value one of its own; under its default settings that value is 0. So in Verilator this counter would start at 0 and count 1, 2, 3 in step with expected, and both checks would find no error: the run would pass, with the missing reset hidden.</p>
 <p>The Icarus run, which keeps x, shows the real problem: the counter has no defined start. In a chip it would start from whatever its flip-flops powered up as. The same can happen inside one simulator: a variable declared to hold only 0 and 1 also turns x and z into 0, without a word.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: start values in Verilator</summary>
@@ -341,7 +341,7 @@ endmodule</code></pre>
 <section class="band" id="stop-6">
 <div class="wrap">
 <h2>X means the simulator does not know</h2>
-<p>X is not a third voltage. A real wire is always at some voltage; x says only that the simulator cannot tell whether it is a 0 or a 1. Nor does X reach the chip: synthesis builds gates, and each gate output is some 0 or 1. What a run shows is what this simulator did in this run.</p>
+<p>X is not a third voltage. A real wire is always at some voltage; x says only that the simulator cannot tell whether it is a 0 or a 1. Nor does X reach the chip: synthesis treats an x written in the code as a free choice of 0 or 1. What a run shows is what this simulator did in this run.</p>
 </div>
 </section>
 
@@ -423,16 +423,16 @@ endmodule</code></pre>
 </details>
 </fieldset>
 <fieldset class="kit-q">
-<legend>The no-reset counter passes in Verilator and fails in Icarus with <code>!==</code>. Which run shows the real problem?</legend>
-<label><input type="radio" name="q4" value="a"> Verilator: it passes</label>
+<legend>Under its default settings Verilator would pass the no-reset counter; Icarus fails it with <code>!==</code>. Which shows the real problem?</legend>
+<label><input type="radio" name="q4" value="a"> Verilator: it would pass</label>
 <label><input type="radio" name="q4" value="b"> Icarus: the counter has no defined start</label>
 <label><input type="radio" name="q4" value="c"> Neither: two simulators disagree only by chance</label>
 <div class="kit-ctl"><button type="button" data-kit-check>Check</button>
 <p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
-<li data-kit-for="a">Not quite: Verilator started count at 0 under its default settings; the design never set it.</li>
-<li data-kit-for="b" data-kit-right>Yes: nothing gives count a value, and Icarus keeps it x; Verilator started it at 0 under its default settings.</li>
+<li data-kit-for="a">Not quite: Verilator starts count at 0 under its default settings; the design never set it.</li>
+<li data-kit-for="b" data-kit-right>Yes: nothing gives count a value, and Icarus keeps it x; Verilator starts it at 0 under its default settings.</li>
 <li data-kit-for="c">Not quite: they differ because one keeps x and the other gives count a start value.</li>
 </ul>
 </details>
@@ -473,7 +473,7 @@ endmodule</code></pre>
 <div class="wrap">
 <h2>In one minute</h2>
 <ul class="kmin">
-<li>x means the simulator does not know a value; z means nothing drives the wire. They come from flip-flops never reset, wires with no driver and wires whose drivers disagree.</li>
+<li>x means the simulator does not know a value; z means nothing drives the wire. They can come from flip-flops never reset, wires with no driver and wires whose drivers disagree.</li>
 <li>With an x select, <code>?:</code> keeps the bits where both inputs agree and makes the rest x. <code>!=</code> can give x, and an <code>if</code> treats x as false, so write checks with <code>!==</code>.</li>
 <li>A simulator that keeps only 0 and 1 gives a missing reset a start value, and the run can pass; a four-state run shows the x.</li>
 </ul>
