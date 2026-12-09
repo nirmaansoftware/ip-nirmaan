@@ -59,10 +59,10 @@
 <script src="/knowledge/kit/v1/quiz.js" defer></script>
 <!-- /knav:kit -->
 <!-- knav:head -->
-<meta name="robots" content="noindex" />
+<link rel="prefetch" href="/knowledge/resets/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Sequential logic: blocking and nonblocking","item":"https://ip.nirmaan.online/knowledge/blocking-and-nonblocking/"}]},{"@type":"LearningResource","name":"Sequential logic: blocking and nonblocking","description":"Why every register in an always_ff block uses \u003c=.","url":"https://ip.nirmaan.online/knowledge/blocking-and-nonblocking/","educationalLevel":"For students","timeRequired":"PT11M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Writing hardware in Verilog and SystemVerilog","item":"https://ip.nirmaan.online/knowledge/verilog-and-systemverilog/"},{"@type":"ListItem","position":5,"name":"Sequential logic: blocking and nonblocking","item":"https://ip.nirmaan.online/knowledge/blocking-and-nonblocking/"}]},{"@type":"LearningResource","name":"Sequential logic: blocking and nonblocking","description":"Why every register in an always_ff block uses \u003c=.","url":"https://ip.nirmaan.online/knowledge/blocking-and-nonblocking/","educationalLevel":"For students","timeRequired":"PT11M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Writing hardware in Verilog and SystemVerilog","url":"https://ip.nirmaan.online/knowledge/verilog-and-systemverilog/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -140,9 +140,8 @@
 <header class="band hero">
 <div class="wrap">
 <!-- knav:crumbs -->
-<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Writing hardware in Verilog and SystemVerilog</li><li aria-current="page">Sequential logic: blocking and nonblocking</li></ol></nav>
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/verilog-and-systemverilog/">Writing hardware in Verilog and SystemVerilog</a></li><li aria-current="page">Sequential logic: blocking and nonblocking</li></ol></nav>
 <p class="eyebrow">Lesson 4 of 10 in Writing hardware in Verilog and SystemVerilog · About 11 minutes · For students</p>
-<p class="kdraft">Draft: this lesson belongs to Writing hardware in Verilog and SystemVerilog, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Sequential logic: blocking and nonblocking</h1>
@@ -158,7 +157,7 @@
 </div>
 <div class="kbefore" id="before">
 <!-- knav:before -->
-<p><b>Before this:</b> Combinational logic and the accidental latch and <a href="/knowledge/registers-and-counters/">Registers, counters and shift registers</a>.</p>
+<p><b>Before this:</b> <a href="/knowledge/accidental-latch/">Combinational logic and the accidental latch</a> and <a href="/knowledge/registers-and-counters/">Registers, counters and shift registers</a>.</p>
 <!-- /knav:before -->
 </div>
 </div>
@@ -473,9 +472,10 @@ endmodule
 </div>
 <nav class="pager" aria-label="Previous and next lesson">
 <div class="wrap">
-<p class="pager__where">Lesson 4 of 10 in Writing hardware in Verilog and SystemVerilog</p>
+<p class="pager__where">Lesson 4 of 10 in <a href="/knowledge/verilog-and-systemverilog/">Writing hardware in Verilog and SystemVerilog</a></p>
 <div class="kpager">
-<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+<a class="kpager__link kpager__prev" href="/knowledge/accidental-latch/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">Combinational logic and the accidental latch</b><span class="kpager__teaser">Forget one branch, and the tool builds memory you never asked for.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/resets/" rel="next"><span class="kpager__dir">Next</span><b class="kpager__name">Resets</b><span class="kpager__teaser">Giving every register a known first value, with or without the clock.</span></a>
 </div>
 </div>
 </nav>
