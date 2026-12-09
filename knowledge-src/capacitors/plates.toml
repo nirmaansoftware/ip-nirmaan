@@ -1,0 +1,59 @@
+# ec-03's Try it (docs/knowledge-blueprints/electricity-for-chips.md): a 1.0 V source V1 across one
+# capacitor C1 whose value the drawer computes from its plates, C = kappa x 8.85e-12 x area / gap (K13).
+# Teaching model, not a real process: plates 100 square micrometres (1e-10 m2), 0.1 micrometre (1e-7 m)
+# apart. Four states: kappa 1, then twice the area, then half the gap, then fused quartz (kappa 3.8, K13's
+# table), each from the base values. knowledge_draw.py schematic computes C and Q = C x V for each state.
+
+show = ["charges"]
+
+[[node]]
+name = "p"
+x = 0
+y = 0
+[[node]]
+name = "c"
+x = 1
+y = 0
+[[node]]
+name = "b"
+x = 1
+y = 1
+[[node]]
+name = "gnd"
+x = 0
+y = 1
+
+[[part]]
+kind = "source"
+a = "p"
+b = "gnd"
+value = 1.0
+label = "V1"
+[[part]]
+kind = "wire"
+a = "p"
+b = "c"
+[[part]]
+kind = "capacitor"
+a = "c"
+b = "b"
+kappa = 1
+area = 1e-10
+gap = 1e-7
+label = "C1"
+[[part]]
+kind = "wire"
+a = "b"
+b = "gnd"
+
+[[state]]
+name = "1. κ = 1, area 100 µm², gap 0.1 µm"
+[[state]]
+name = "2. Twice the area"
+set = { C1 = { area = 2e-10 } }
+[[state]]
+name = "3. Half the gap"
+set = { C1 = { gap = 5e-8 } }
+[[state]]
+name = "4. Fused quartz, κ = 3.8"
+set = { C1 = { kappa = 3.8 } }
