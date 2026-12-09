@@ -1,0 +1,29 @@
+# Drawings only: no simulator run applies to this lesson (blueprint row ec-04, "Recorded run: none").
+# Every value is computed at build time by knowledge_draw.py schematic and plot. See knowledge-src/README.md,
+# "Schematics" and "Plots". Check: python3 scripts/knowledge_draw.py folder knowledge-src/rc-charging --check
+
+# The predict question: the circuit just after S1 closes, and the straight line C1 would follow if the
+# first current kept flowing.
+[[picture]]
+out = "first-schematic.svg"
+argv = ["schematic", "--schematic", "first.toml", "--id", "ec04-first",
+        "--label", "The circuit just after switch S1 closes: a 1 V source V1, S1, a 2 kilohm resistor R1 and a 50 fF capacitor C1 from R1 to ground. C1 is empty, so its top plate is at 0 V, the whole 1 V is across R1, and 500 microamperes flow round the loop."]
+
+[[picture]]
+out = "steady-plot.svg"
+argv = ["plot", "--spec", "steady.toml", "--id", "ec04-steady",
+        "--label", "A straight line from 0 V at 0 s to 1 V at 100 ps: the voltage C1 would reach if the first 500 microamperes kept flowing at a steady rate"]
+
+# The answer: the real curve, marks at one to five time constants and halfway. Hidden until the first Next.
+[[picture]]
+out = "rc-plot.svg"
+argv = ["plot", "--spec", "rc.toml", "--id", "ec04-rc",
+        "--label", "The voltage on C1 from 0 to 500 ps: it rises fast at first, then slower and slower, and never quite reaches 1 V. At 100 ps, one time constant, it is at 632 mV; at 200 ps 865 mV; at 300 ps 950 mV; at 400 ps 982 mV; at 500 ps 993 mV. It passes halfway, 500 mV, at 69.3 ps."]
+
+
+# Try it: three resistors, one capacitor, the halfway time of each.
+[[picture]]
+out = "try-plot.svg"
+argv = ["plot", "--spec", "try.toml", "--id", "ec04-try",
+        "--label", "Three charging curves of the same 50 fF capacitor from a 1 V step, through 1, 2 and 4 kilohms. The larger the resistor, the slower the curve: each reaches halfway, 500 mV, at 34.7, 69.3 and 139 ps."]
+

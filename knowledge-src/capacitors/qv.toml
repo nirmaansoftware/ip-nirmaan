@@ -1,0 +1,42 @@
+# ec-03's plot (docs/knowledge-blueprints/electricity-for-chips.md): charge against voltage, Q = C x V, for
+# 2 fF and 4 fF. knowledge_draw.py plot computes every point and mark from the line model (exact fractions).
+# The marks answer the predict question: 1 fC at 0.5 V and 2 fC at 1 V on the 2 fF line; the 4 fF line is
+# twice as steep. Drawn to explain; not a simulation run, and the drawing says so.
+
+samples = 2
+
+[x]
+quantity = "voltage"
+unit = "V"
+min = 0
+max = 1
+tick = 0.25
+
+[y]
+quantity = "charge"
+unit = "C"
+min = 0
+max = 4e-15
+tick = 1e-15
+
+[[series]]
+name = "c2"
+label = "2 fF"
+model = "line"
+slope = 2e-15
+
+[[series]]
+name = "c4"
+label = "4 fF"
+model = "line"
+slope = 4e-15
+
+[[mark]]
+series = "c2"
+label = "0.5 V"
+x = 0.5
+
+[[mark]]
+series = "c2"
+label = "1 V"
+x = 1.0
