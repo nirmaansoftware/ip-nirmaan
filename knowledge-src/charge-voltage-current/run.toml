@@ -1,0 +1,21 @@
+# Drawings only: no simulator run applies to this lesson (blueprint row ec-01, "Recorded run: none").
+# Every value is solved at build time by knowledge_draw.py schematic. See knowledge-src/README.md, "Schematics".
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/charge-voltage-current --check
+
+# The predict question: the loop with no readings, switch closed.
+[[picture]]
+out = "loop-blank-schematic.svg"
+argv = ["schematic", "--schematic", "loop-blank.toml", "--id", "ec01-q",
+        "--label", "The loop before any reading: a 1.5 V source V1, switch S1 closed, ammeter A1, a 500 ohm resistor R1, ammeter A2 after R1 and ammeter A3 on the return wire to the source's minus terminal, which is marked as ground."]
+
+# The answer: the same loop solved, switch closed and switch open. Hidden until the first Next.
+[[picture]]
+out = "loop-schematic.svg"
+argv = ["schematic", "--schematic", "loop.toml", "--id", "ec01-loop",
+        "--label", "The loop solved. Switch closed: the wire from the plus terminal through S1 and A1 to R1 is 1.5 V above ground and A1, A2 and A3 each read 3 mA; arrows show conventional current out of the plus terminal, through R1 and back to the minus terminal. Switch open: every meter reads 0 A; the wire before S1 is 1.5 V above ground and the wire after it 0 V, so the whole 1.5 V is across the open switch."]
+
+# Try it: the same values as a table, both states.
+[[picture]]
+out = "loop-schematic.html"
+argv = ["schematic", "--schematic", "loop.toml", "--id", "ec01-loop", "--format", "html",
+        "--label", "Every value in the loop, switch closed and switch open"]
