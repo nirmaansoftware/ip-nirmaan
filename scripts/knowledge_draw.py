@@ -3667,13 +3667,13 @@ def _plot_reads(spec: Mapping, x: dict, by_name: Mapping[str, dict]) -> list[dic
         if levels not in ({"line"}, {"vil", "vih"}):
             raise ValueError(f"{label}: give line, or vil and vih")
         for key in sorted(levels):
-            item[key] = _exact(item[key], f"{label}: {key}")
+            item[key] = _plot_exact(item[key], f"{label}: {key}")
         if "vil" in item and item["vil"] >= item["vih"]:
             raise ValueError(f"{label}: vil must be below vih")
         xs = item.get("x")
         if not isinstance(xs, list) or not 1 <= len(xs) <= MAX_READ_SAMPLES:
             raise ValueError(f"{label}: x is a list of 1 to {MAX_READ_SAMPLES} numbers")
-        item["x"] = [_exact(v, f"{label}: x") for v in xs]
+        item["x"] = [_plot_exact(v, f"{label}: x") for v in xs]
         for v in item["x"]:
             if not _inside(x, v):
                 raise ValueError(f"{label}: x = {si(v, x['unit'])} is outside the x axis")
