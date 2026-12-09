@@ -12,7 +12,7 @@ argv = ["schematic", "--schematic", "loop-blank.toml", "--id", "ec01-q",
 [[picture]]
 out = "loop-schematic.svg"
 argv = ["schematic", "--schematic", "loop.toml", "--id", "ec01-loop",
-        "--label", "The loop solved. Switch closed: the top wire is 1.5 V above ground and A1, A2 and A3 each read 3 mA; arrows show conventional current out of the plus terminal, through R1 and back to the minus terminal. Switch open: every meter reads 0 A; the wire before S1 is 1.5 V above ground and the wire after it 0 V, so the whole 1.5 V is across the open switch."]
+        "--label", "The loop solved. Switch closed: the wire from the plus terminal through S1 and A1 to R1 is 1.5 V above ground and A1, A2 and A3 each read 3 mA; arrows show conventional current out of the plus terminal, through R1 and back to the minus terminal. Switch open: every meter reads 0 A; the wire before S1 is 1.5 V above ground and the wire after it 0 V, so the whole 1.5 V is across the open switch."]
 
 # Try it: the same values as a table, both states.
 [[picture]]
