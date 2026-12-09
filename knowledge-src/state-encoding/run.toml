@@ -1,0 +1,48 @@
+# The recorded runs behind /knowledge/state-encoding/ and the picture drawn from them (council record
+# 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/state-encoding
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/state-encoding --check
+#
+# crossing_binary.sv, crossing_gray.sv and crossing_onehot.sv are Coding a state machine's crossing.sv
+# with only the module name and the enum line changed; crossing_onehot.sv is on the page. crossing_keep.sv
+# is crossing_onehot.sv with its state register marked fsm_encoding = "none" (Go deeper; not on the page).
+# encodings_tb.sv runs the three side by side. Yosys's fsm pass on the binary copy writes its log to
+# fsm_binary.txt (kept). Yosys synthesizes the one-hot copy and the marked copy into onehot_net.v and
+# keep_net.v (kept), and net_tb.sv writes illegal codes into both. The netlists are Yosys output, so
+# their lint step uses -Wno-fatal (one UNUSEDSIGNAL warning in keep_net.v, in the record's log), and
+# Yosys writes no timescale line, so iverilog reports that both netlists inherit 1ns/1ns: expected.
+
+inputs = ["crossing_binary.sv", "crossing_gray.sv", "crossing_onehot.sv", "crossing_keep.sv", "encodings_tb.sv", "net_tb.sv"]
+outputs = ["encodings.vcd", "fsm_binary.txt", "onehot_net.v", "keep_net.v"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "crossing_binary.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "crossing_gray.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "crossing_onehot.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "crossing_keep.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "encodings_tb.sv", "crossing_binary.sv", "crossing_gray.sv", "crossing_onehot.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "encodings.vvp", "crossing_binary.sv", "crossing_gray.sv", "crossing_onehot.sv", "encodings_tb.sv"],
+  ["vvp", "-n", "encodings.vvp"],
+  ["yosys", "-q", "-p", "read_verilog -sv crossing_binary.sv; proc; opt_clean; tee -q -o fsm_binary.txt fsm"],
+  ["yosys", "-q", "-p", "read_verilog -sv crossing_onehot.sv; synth -top crossing_onehot; rename crossing_onehot onehot_net; write_verilog -noattr onehot_net.v"],
+  ["yosys", "-q", "-p", "read_verilog -sv crossing_keep.sv; synth -top crossing_keep; rename crossing_keep keep_net; write_verilog -noattr keep_net.v"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "--timing", "net_tb.sv", "onehot_net.v", "keep_net.v"],
+  ["iverilog", "-g2012", "-Wall", "-o", "net.vvp", "onehot_net.v", "keep_net.v", "net_tb.sv"],
+  ["vvp", "-n", "net.vvp"],
+]
+
+# The central picture: the three runs, one column per rising edge (the inputs that edge saw, the state it
+# loaded). The one-hot run is the predict answer, marked by the drawer, so the inputs and the binary and
+# Gray runs stay in view while the reader predicts.
+[[picture]]
+out = "encodings-wave.svg"
+argv = ["wave", "--vcd", "encodings.vcd", "--clock", "encodings_tb.clk", "--from", "10", "--to", "100", "--radix", "bin",
+        "--signals", "encodings_tb.req=req,encodings_tb.tick=tick,encodings_tb.bin.state=bin.state,encodings_tb.go_b=bin.go,encodings_tb.walk_b=bin.walk,encodings_tb.gray.state=gray.state,encodings_tb.go_g=gray.go,encodings_tb.walk_g=gray.walk,encodings_tb.hot.state=hot.state,encodings_tb.go_h=hot.go,encodings_tb.walk_h=hot.walk",
+        "--id", "se-wave", "--answer", "hot.state", "--answer", "hot.go", "--answer", "hot.walk",
+        "--label", "Waveform of the recorded run, one column per rising edge from 10 to 100 ns. req is 1 at the 30 ns edge, tick at 50, 70 and 90 ns. bin.state is 00, then 01 from 30 ns, 10 from 50, 11 from 70, 00 from 90; gray.state 00, 01, 11, 10, 00 at the same edges; in both, go is 1 until 30 ns and from 90 ns, walk from 50 to 70 ns. The one-hot run is in the table."]
+
+[[picture]]
+out = "encodings-wave.html"
+argv = ["wave", "--vcd", "encodings.vcd", "--clock", "encodings_tb.clk", "--from", "10", "--to", "100", "--radix", "bin",
+        "--signals", "encodings_tb.req=req,encodings_tb.tick=tick,encodings_tb.bin.state=bin.state,encodings_tb.go_b=bin.go,encodings_tb.walk_b=bin.walk,encodings_tb.gray.state=gray.state,encodings_tb.go_g=gray.go,encodings_tb.walk_g=gray.walk,encodings_tb.hot.state=hot.state,encodings_tb.go_h=hot.go,encodings_tb.walk_h=hot.walk",
+        "--id", "se-wave", "--answer", "hot.state", "--answer", "hot.go", "--answer", "hot.walk", "--format", "html",
+        "--label", "The three runs, edge by edge"]

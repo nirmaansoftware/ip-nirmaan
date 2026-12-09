@@ -168,3 +168,14 @@ argv = ["schematic", "--schematic", "loop.toml", "--id", "ec01-loop",
 out = "loop-schematic.html"
 argv = ["schematic", "--schematic", "loop.toml", "--id", "ec01-loop", "--format", "html",
         "--label", "The loop's values, switch closed and switch open"]
+
+# A curve computed from its equation (knowledge_draw.py plot): ec-04's RC charge, marks at tau and 0.9 V.
+[[picture]]
+out = "rc-plot.svg"
+argv = ["plot", "--spec", "rc.toml", "--id", "ec04-rc",
+        "--label", "The voltage on a 50 fF capacitor charged through 2 kilohms by a 1.0 V step, from 0 to 500 ps. It rises fast at first, then slower and slower. At one time constant, 100 ps, it is at 632 mV; it reaches 0.9 V at 230 ps."]
+
+[[picture]]
+out = "rc-plot.html"
+argv = ["plot", "--spec", "rc.toml", "--id", "ec04-rc", "--format", "html",
+        "--label", "The RC charge's marks"]
