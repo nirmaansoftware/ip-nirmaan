@@ -185,13 +185,13 @@
 <li>Clock 6: <code>cnt</code> has counted down to 0, a sample point, so the receiver takes in <code>rx</code>, a 0, as data bit 0. <code>nbits</code> becomes 1; <code>data</code> stays 00, because the new bit, a 0, went into bit 7.</li>
 <li>The line did not change at clock 6. It rises at 172 ns, and that 1 is taken in at clock 10: <code>data</code> 80.</li>
 </ul>
-<p class="cap">Drawn from a recorded run of serial_rx.sv in Icarus Verilog: clocks 0 to 10 (100 to 200 ns), one column per rising edge, showing the values just after it; <code>data</code> in hex. <code>state</code> shows numbers: IDLE 0, START 1, DATA 2, STOP 3, WAIT_HIGH 4. Simplified model: 4 clocks per bit (a real receiver may use 16); the two ends' clocks match exactly; rx already in step with this clock; no extra check bit.</p>
+<p class="cap">Drawn from a recorded run of serial_rx.sv in Icarus Verilog: clocks 0 to 10 (100 to 200 ns), one column per rising edge, showing the values just after it; <code>data</code> in hex. <code>state</code> shows numbers: IDLE 0, START 1, DATA 2, STOP 3, WAIT_HIGH 4. Simplified model: 4 clocks per bit (a real receiver may use 16); the two ends' clocks match exactly; rx already in step with this clock (hardware adds two flip-flops on rx: Go deeper); no extra check bit.</p>
 </div>
 </section>
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>The frame</h2>
-<p>A byte travels in a frame of ten bits. While nothing is sent the line rests at 1, so the frame begins with a <dfn id="term-start-bit">start bit</dfn>: a 0 lasting one bit, whose falling edge tells the receiver a frame has begun. Eight data bits follow, least significant first, then a <dfn id="term-stop-bit">stop bit</dfn>: a 1 lasting one bit, which leaves the line at rest, ready for the next start bit.</p>
+<p>Here a byte travels in a frame of ten bits. While nothing is sent the line rests at 1, so the frame begins with a <dfn id="term-start-bit">start bit</dfn>: a 0 lasting one bit, whose falling edge tells the receiver a frame has begun. Eight data bits follow, least significant first, then a <dfn id="term-stop-bit">stop bit</dfn>: a 1 lasting one bit, which leaves the line at rest, ready for the next start bit.</p>
 <p>So 0xB2, 1011 0010, goes out as 0, 1, 0, 0, 1, 1, 0, 1. This frame sends the least significant bit first; both ends must agree on how a frame is built. The frame here is simplified for learning.</p>
 </div>
 </section>
@@ -313,11 +313,11 @@ endmodule
 <section class="band alt" id="stop-5">
 <div class="wrap">
 <h2>Going wrong: a false start, a bad stop bit</h2>
-<p>A short low pulse also moves IDLE to START. At the start check, two clocks later, <code>rx</code> is back at 1, so START returns to IDLE: in the player above, START from 1060 ns, IDLE at 1080 ns.</p>
+<p>A short low pulse also moves IDLE to START. At the start check, two clocks later, <code>rx</code> is back at 1, so START returns to IDLE, as the player above shows.</p>
 <p>A stop bit that reads 0 means the frame did not end where the receiver expected: a <dfn id="term-framing-error">framing error</dfn>. The arrow from STOP to WAIT_HIGH sets <code>bad_stop</code>, so <code>frame_error</code> is 1 for a clock and <code>valid</code> stays 0: the byte is not passed on. WAIT_HIGH then waits for <code>rx</code> to be 1, because in IDLE a low line looks like a new start bit. Waiting is this receiver's choice.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: the line is not timed to this clock</summary>
-<p>A real <code>rx</code> can change at any moment, including inside a flip-flop's <a href="/knowledge/setup-and-hold/#term-setup-time">setup</a> or hold window, so the flip-flop that catches it can go <a href="/knowledge/setup-and-hold/#term-metastability">metastable</a>. A receiver passes <code>rx</code> through two flip-flops in a row before using it, which gives a metastable value a clock to settle and delays everything by two clocks. This page's bench changes <code>rx</code> 2 ns after an edge, so the run never shows it.</p>
+<p>A real <code>rx</code> can change at any moment, including inside a flip-flop's <a href="/knowledge/setup-and-hold/#term-setup-time">setup</a> or hold window, so the flip-flop that catches it can go <a href="/knowledge/setup-and-hold/#term-metastability">metastable</a>. A receiver passes <code>rx</code> through two flip-flops in a row before using it, which gives a metastable value a clock to settle and delays everything by two clocks; serial_rx.sv has none, so hardware needs them. The run cannot show metastability: its simulated flip-flops have no setup or hold window.</p>
 <p>The two ends' clocks never match exactly, and the error grows with every bit; once it reaches half a bit, a sample lands in the wrong bit. The stop bit is sampled about 9.5 bit periods after the fall, so the mismatch must stay under 0.5 / 9.5, about 5%, less the late start. Some receivers take several samples in each bit and keep the majority.</p>
 <p>This is, in outline, how the serial port most microcontrollers have, the UART, receives.</p>
 </details>
@@ -337,7 +337,7 @@ endmodule
 <section class="band alt" id="try-it">
 <div class="wrap">
 <h2>Try it</h2>
-<p>Change one thing: send 0xB2 with a stop bit of 0, the run's second frame (clock 0 at 600 ns; <code>rx</code> low until 1012 ns). With the diagram, predict the state after clock 38 and what makes it leave.</p>
+<p>Change one thing: send 0xB2 with a stop bit of 0, the run's second frame (clock 0 at 600 ns; <code>rx</code> high again at 1012 ns). With the diagram, predict the state after clock 38 and what makes it leave.</p>
 <div class="quiz kone">
 <details><summary>Show what the run did</summary><p>At clock 38, 980 ns, STOP reads 0 at the sample point: <code>bad_stop</code>, WAIT_HIGH, <code>frame_error</code> 1 from 980 to 990 ns, <code>valid</code> 0. WAIT_HIGH holds while <code>rx</code> is low; the edge at 1020 ns sees it high, and the receiver is back in IDLE. In IDLE, the edge at 990 ns would have taken the low line for a start bit.</p></details>
 </div>
