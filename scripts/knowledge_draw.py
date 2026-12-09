@@ -1,5 +1,5 @@
 """Knowledge drawings: truth tables, K-maps, gates, bit rows, number wheels, waveforms, state
-machines, wafer maps and curves from a model, drawn at build time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
+machines, wafer maps, curves from a model, schematics and plots, drawn at build time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
 
     python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \\
         --expect sum=0110 --id ha-tt --label "Truth table of a half adder"
@@ -14,6 +14,8 @@ machines, wafer maps and curves from a model, drawn at build time (council/recor
     python3 scripts/knowledge_draw.py fsm --spec machine.toml --id m1 --label "..."
     python3 scripts/knowledge_draw.py wafer --spec wafer.toml --id wf --label "..."
     python3 scripts/knowledge_draw.py curve --model poisson-yield --x A=0:4 --param D=0.2 --mark 1,2 --id y --label "..."
+    python3 scripts/knowledge_draw.py schematic --schematic loop.toml --id c1 --label "..."
+    python3 scripts/knowledge_draw.py plot --spec rc.toml --id p1 --label "..."
     python3 scripts/knowledge_draw.py folder knowledge-src/<slug> [--check]
 
 Every command writes SVG (``--format svg``, the default) or the same data as a plain HTML table
@@ -46,6 +48,13 @@ Rules the output keeps, so lessons and the kit can rely on them:
 - ``--steps`` (``truth-table`` and ``kmap``, SVG only) numbers the parts for the kit's stepper with
   ``data-kit-at``: truth table row k and the K-map cell of row k at step k, then K-map group g at
   step 2 ** inputs + g. Without it nothing changes.
+- a schematic is solved here, exactly, by modified nodal analysis in fractions: every voltage,
+  current, power and charge it labels, for every stored state (one ``g.kd-sch-state`` each, id
+  ``<id>-s<n>``), is worked out before the page is built. Part kinds are a registry (``PART_KINDS``).
+- a plot's curves are computed from their equations here, never drawn by hand: a fixed number of
+  samples (241 by default), every mark's x or y worked out (a y through the model's inverse), one
+  ``g.kd-pl-state`` per stored state, and the caption "Drawn to explain; not a simulation run" in
+  the picture and its text alternative. Models are a registry (``PLOT_MODELS``).
 - ``wave --window START:END:LABEL`` and ``--mark TIME:LABEL`` (repeatable, VCD time units) lay shaded
   windows and arrows over a recorded run from stored numbers, not simulated; ``--note`` is the visible
   caption line saying so, required with them. The windows, marks and caption are also in the text
@@ -186,13 +195,26 @@ def step_attr(k: int, steps: bool) -> str:
     return f' data-kit-at="{k}"' if steps else ""
 
 
+def with_words(label: str, words: str) -> str:
+    """The label, then a sentence the drawer adds for the text alternative (a fault, marked rows)."""
+    return f"{label.rstrip('.')}. {words}"
+
+
+def marked_label(label: str, rows: Sequence[tuple[str, str]], marked: Sequence[int]) -> str:
+    """``--mark`` in words: the marked rows by their input bits, after the label."""
+    if not marked:
+        return label
+    return with_words(label, f"Marked rows: {', '.join(rows[r][0] for r in sorted(marked))}.")
+
+
 def truth_table_svg(inputs: Sequence[str], outputs: Sequence[str], rows: Sequence[tuple[str, str]],
-                    ident: str, label: str, steps: bool = False) -> str:
-    col, head, row_h = 56, 40, 36
+                    ident: str, label: str, steps: bool = False, marked: Sequence[int] = ()) -> str:
+    """With ``marked``, those rows get ``kd-marked`` and the word "marked" in a column of its own."""
+    col, head, row_h, cue = 56, 40, 36, 72
     names = [*inputs, *outputs]
-    width, height = col * len(names) + 8, head + row_h * len(rows) + 8
+    width, height = col * len(names) + 8 + (cue if marked else 0), head + row_h * len(rows) + 8
     split = 4 + col * len(inputs)
-    parts = [_svg_open("tt", ident, label, width, height)]
+    parts = [_svg_open("tt", ident, marked_label(label, rows, marked), width, height)]
     parts.append('<g class="kd-tt-head">')
     for i, name in enumerate(names):
         cls = "kd-head kd-in" if i < len(inputs) else "kd-head kd-out"
@@ -200,12 +222,15 @@ def truth_table_svg(inputs: Sequence[str], outputs: Sequence[str], rows: Sequenc
     parts.append("</g>")
     for r, (ins, outs) in enumerate(rows):
         top = head + row_h * r
-        parts.append(f'<g class="kd-tt-row" id="{ident}-r{r}" data-row="{r}" data-in="{ins}" data-out="{outs}"'
+        mark = " kd-marked" if r in marked else ""
+        parts.append(f'<g class="kd-tt-row{mark}" id="{ident}-r{r}" data-row="{r}" data-in="{ins}" data-out="{outs}"'
                      f'{step_attr(r, steps)}>'
                      f'<rect class="kd-tt-bg" x="4" y="{top}" width="{width - 8}" height="{row_h}"/>')
         for i, bit in enumerate(ins + outs):
             cls = "kd-cell kd-in" if i < len(ins) else "kd-cell kd-out"
             parts.append(_text(4 + col * i + col / 2, top + 24, cls, bit))
+        if mark:
+            parts.append(_text(4 + col * len(names) + cue / 2, top + 24, "kd-cell kd-mark-cue", "marked"))
         parts.append("</g>")
     parts.append(f'<path class="kd-rule" d="M4 {head}H{width - 4}M{split} 8V{height - 4}"/>')
     parts.append("</svg>")
@@ -220,14 +245,23 @@ def row_words(inputs: Sequence[str], outputs: Sequence[str], ins: str, outs: str
 
 
 def truth_table_html(inputs: Sequence[str], outputs: Sequence[str], rows: Sequence[tuple[str, str]],
-                     ident: str, label: str) -> str:
-    """The table; each row carries ``data-in``, ``data-out`` and ``data-say`` for the kit's gates player."""
+                     ident: str, label: str, marked: Sequence[int] = ()) -> str:
+    """The table; each row carries ``data-in``, ``data-out`` and ``data-say`` for the kit's gates player.
+    With ``marked``, those rows get ``kd-marked`` and a last column says "yes" or "no"."""
     head = "".join(f'<th scope="col" class="kd-in">{_esc(n)}</th>' for n in inputs)
     head += "".join(f'<th scope="col" class="kd-out">{_esc(n)}</th>' for n in outputs)
-    body = "".join(f'<tr data-row="{r}" data-in="{ins}" data-out="{outs}" '
+    head += '<th scope="col">marked</th>' if marked else ""
+
+    def mark(r: int) -> tuple[str, str]:
+        if not marked:
+            return "", ""
+        return (' class="kd-marked"', "<td>yes</td>") if r in marked else ("", "<td>no</td>")
+
+    body = "".join(f'<tr{mark(r)[0]} data-row="{r}" data-in="{ins}" data-out="{outs}" '
                    f'data-say="{_esc(row_words(inputs, outputs, ins, outs))}">'
-                   + "".join(f"<td>{b}</td>" for b in ins + outs) + "</tr>"
+                   + "".join(f"<td>{b}</td>" for b in ins + outs) + mark(r)[1] + "</tr>"
                    for r, (ins, outs) in enumerate(rows))
+    label = marked_label(label, rows, marked)
     return (f'<table class="kd-table kd-tt-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
 
@@ -688,9 +722,12 @@ def _state_rows(inputs: list[str], outputs: list[str], gates: list[Gate], states
     return [Row(ins, outs, {n: seen[i][n] for n in nets}, sorted(came[i])) for i, (ins, outs) in enumerate(listed)]
 
 
-def _evaluator(inputs: list[str], gates: list[Gate], nets: list[str]) -> Callable[[Mapping[str, int]], dict[str, int]]:
+def _evaluator(inputs: list[str], gates: list[Gate], nets: list[str],
+               forced: Mapping[str, int] | None = None) -> Callable[[Mapping[str, int]], dict[str, int]]:
     """Every net from the inputs (and the values each row gives), the worked-out parts in an order
-    where each part's inputs are known first."""
+    where each part's inputs are known first. A ``forced`` net keeps its value whatever drives it
+    (a stuck-at fault)."""
+    forced = forced or {}
     known = set(inputs) | {n for g in gates if g.func is None for n in g.outs}
     order: list[Gate] = []
     todo = [g for g in gates if g.func is not None]
@@ -698,9 +735,9 @@ def _evaluator(inputs: list[str], gates: list[Gate], nets: list[str]) -> Callabl
         order += [g for g in todo if g not in order and all(n in known or n in {h.id for h in order} for n in g.ins)]
 
     def evaluate(env: Mapping[str, int]) -> dict[str, int]:
-        values = dict(env)
+        values = {**env, **forced}
         for g in order:
-            values[g.id] = g.func(**values)
+            values[g.id] = forced[g.id] if g.id in forced else g.func(**values)
         return {n: values[n] for n in nets}
 
     return evaluate
@@ -835,6 +872,27 @@ def circuit_from_toml(text: str) -> Circuit:
     import tomllib
 
     return parse_circuit(tomllib.loads(text))
+
+
+def stuck_rows(c: Circuit, net: str, value: int) -> list[Row]:
+    """Every row of the circuit with one net stuck at ``value``: the same evaluator, that net forced
+    (the whole net, every branch of it), for the same input rows."""
+    if c.looped or c.listed:
+        raise ValueError("--stuck needs a circuit without a loop, a dff or a block, so that every row is "
+                         "worked out from its inputs")
+    nets = list(c.rows[0].nets)
+    if net not in nets:
+        raise ValueError(f"--stuck {net}: not a net of this circuit; its nets are {', '.join(nets)}")
+    evaluate = _evaluator(c.inputs, c.gates, nets, {net: value})
+    out = []
+    for row in c.rows:
+        values = evaluate({n: int(b) for n, b in zip(c.inputs, row.ins)})
+        out.append(Row(row.ins, "".join(str(values[o]) for o in c.outputs), values, None))
+    return out
+
+
+def stuck_words(stuck: tuple[str, int]) -> str:
+    return f"{stuck[0]} stuck at {stuck[1]}"
 
 
 # Layout, in SVG units: pin pitch, gap between stacked gates, wire track pitch, room before a column,
@@ -1213,12 +1271,41 @@ def circuit_layout(c: Circuit) -> Layout:
     return lay
 
 
-def circuit_svg(c: Circuit, ident: str, label: str) -> str:
+def _cross(x: float, y: float) -> str:
+    return (f'<path class="kd-fault-x" d="M{_num(x - 5)} {_num(y - 5)}L{_num(x + 5)} {_num(y + 5)}'
+            f'M{_num(x - 5)} {_num(y + 5)}L{_num(x + 5)} {_num(y - 5)}"/>')
+
+
+def fault_marker(lay: Layout, stuck: tuple[str, int]) -> str:
+    """A cross on the stuck net's wire, and under the circuit the same cross as a key beside the fault
+    in words. The cross sits in the middle of the net's longest level wire; on a net that branches,
+    on its stem, just after the point it leaves its source, since the fault holds every branch."""
+    net = stuck[0]
+    hs = lay.wires[net][0]
+    if lay.dots[net]:
+        sx, sy = lay.outs[net] if net in lay.outs else min((a, y) for y, a, _ in hs)
+        end = next(b for y, a, b in hs if y == sy and a <= sx < b)
+        x = sx + min(22, (end - sx) / 2)
+    else:
+        sy, a, b = max(hs, key=lambda h: h[2] - h[1])
+        x = (a + b) / 2
+    words_y = lay.height + 12
+    return (f'<g class="kd-fault" data-fault="{net}" data-stuck="{stuck[1]}">{_cross(x, sy)}{_cross(13, words_y - 5)}'
+            f'{_text(24, words_y, "kd-fault-note", stuck_words(stuck), "start")}</g>')
+
+
+def circuit_svg(c: Circuit, ident: str, label: str, stuck: tuple[str, int] | None = None) -> str:
     """The circuit showing its first row. Every net's value slot carries ``data-kit-net``, and its
-    wire and branch dots ``data-kit-wire`` (with ``is-on`` while it carries 1), for the gates player."""
+    wire and branch dots ``data-kit-wire`` (with ``is-on`` while it carries 1), for the gates player.
+    With ``stuck`` (net, value), the circuit drawn is the faulty one: its first row, and a marker on
+    the net with the fault in words under the circuit."""
     lay = circuit_layout(c)
-    first = c.rows[0].nets
-    parts = [_svg_open("circuit", ident, label, lay.width, lay.height), *lay.shapes]
+    first = c.rows[0].nets if stuck is None else stuck_rows(c, *stuck)[0].nets
+    width, height = lay.width, lay.height
+    if stuck is not None:
+        label = with_words(label, f"Fault: {stuck_words(stuck)}.")
+        width, height = max(width, 32 + _CH * len(stuck_words(stuck))), height + 20
+    parts = [_svg_open("circuit", ident, label, width, height), *lay.shapes]
     for net, (hs, vs) in lay.wires.items():
         on = " is-on" if first[net] else ""
         d = "".join(f"M{_num(a)} {_num(y)}H{_num(b)}" for y, a, b in hs)
@@ -1226,6 +1313,8 @@ def circuit_svg(c: Circuit, ident: str, label: str) -> str:
         parts.append(f'<path class="kd-wire{on}" data-kit-wire="{net}" d="{d}"/>')
         parts += [f'<circle class="kd-dot{on}" data-kit-wire="{net}" cx="{_num(x)}" cy="{_num(y)}" r="3"/>'
                   for x, y in lay.dots[net]]
+    if stuck is not None:
+        parts.append(fault_marker(lay, stuck))
     parts += [_text(x, y, cls, body, anchor) for cls, x, y, anchor, body in lay.texts]
     for net, (x, y, anchor) in lay.slots.items():
         parts.append(f'<text class="kd-v" x="{_num(x)}" y="{_num(y)}" text-anchor="{anchor}" '
@@ -1234,9 +1323,37 @@ def circuit_svg(c: Circuit, ident: str, label: str) -> str:
     return "".join(parts) + "\n"
 
 
-def circuit_html(c: Circuit, ident: str, label: str) -> str:
+def _stuck_html(c: Circuit, ident: str, label: str, stuck: tuple[str, int]) -> str:
+    """The truth table of a circuit with a stuck net: the good outputs, the faulty outputs and whether
+    the row detects the fault (an output differs). Such a row gets ``kd-detect``; ``data-nets`` are
+    the faulty circuit's, as drawn."""
+    head = "".join(f'<th scope="col" class="kd-in">{_esc(n)}</th>' for n in c.inputs)
+    head += "".join(f'<th scope="col" class="kd-out">{_esc(n)} good</th>' for n in c.outputs)
+    head += "".join(f'<th scope="col" class="kd-out kd-fault">{_esc(n)} faulty</th>' for n in c.outputs)
+    head += '<th scope="col">detects</th>'
+    fault = stuck_words(stuck)
+    body = []
+    for r, (row, bad) in enumerate(zip(c.rows, stuck_rows(c, *stuck))):
+        differ = row.outs != bad.outs
+        said = (f"{row_words(c.inputs, c.outputs, row.ins, row.outs)}; with {fault}, "
+                + ", ".join(f"{o} = {b}" for o, b in zip(c.outputs, bad.outs))
+                + (": the outputs differ, so this row detects the fault" if differ
+                   else ": the outputs match, so this row does not detect it"))
+        nets = " ".join(f"{n}={v}" for n, v in bad.nets.items())
+        cls = ' class="kd-detect"' if differ else ""
+        body.append(f'<tr{cls} data-row="{r}" data-in="{row.ins}" '
+                    f'data-out="{row.outs}" data-faulty="{bad.outs}" data-nets="{nets}" data-say="{_esc(said)}">'
+                    + "".join(f"<td>{b}</td>" for b in row.ins + row.outs + bad.outs)
+                    + f"<td>{'yes' if differ else 'no'}</td></tr>")
+    return (f'<table class="kd-table kd-tt-table" id="{ident}-table"><caption>{_esc(with_words(label, f"Fault: {fault}."))}'
+            f"</caption><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table>\n")
+
+
+def circuit_html(c: Circuit, ident: str, label: str, stuck: tuple[str, int] | None = None) -> str:
     """The truth table (or, with a loop, the table of states), each row with the player's hooks and
     ``data-nets``, every net's value; a state's ``data-from`` names the rows one press away."""
+    if stuck is not None:
+        return _stuck_html(c, ident, label, stuck)
     head = "".join(f'<th scope="col" class="kd-in">{_esc(n)}</th>' for n in c.inputs)
     head += "".join(f'<th scope="col" class="kd-out">{_esc(n)}</th>' for n in c.outputs)
     body = []
@@ -2636,6 +2753,1058 @@ def curve_html(cv: Curve, ident: str, label: str) -> str:
             f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
 
 
+# --- schematics: a small circuit, solved at build time -----------------------------------------------
+
+EPS0 = Fraction("8.85e-12")  # F/m, to 3 significant figures, the course's teaching value (K13)
+MAX_NODES = 12
+MAX_SCH_STATES = 8
+SHOW = ("voltages", "currents", "powers", "charges")
+LAYOUT_KEYS = {"kind", "a", "b", "label", "bend"}  # what no [[state]] may change: the topology
+SCH_GRID, SCH_LEFT, SCH_RIGHT, SCH_TOP, SCH_BOTTOM, SCH_CAPTION = 120, 60, 130, 50, 96, 26
+PREFIXES = {-18: "a", -15: "f", -12: "p", -9: "n", -6: "µ", -3: "m", 0: "", 3: "k", 6: "M", 9: "G", 12: "T"}
+
+
+def si(value: Fraction | int, unit: str) -> str:
+    """``value`` to 3 significant figures (half away from zero) with an SI prefix: 1.33 mA, 750 mV."""
+    x = abs(Fraction(value))
+    if not x:
+        return f"0 {unit}"
+    e = math.floor(math.log10(x.numerator) - math.log10(x.denominator))
+    while Fraction(10) ** e > x:
+        e -= 1
+    while Fraction(10) ** (e + 1) <= x:
+        e += 1
+    q = math.floor(x / Fraction(10) ** (e - 2) + Fraction(1, 2))
+    if q == 1000:
+        q, e = 100, e + 1
+    p = max(min(PREFIXES), min(max(PREFIXES), 3 * (e // 3)))
+    shift = e - 2 - p  # the shown number is q x 10 ** shift
+    if shift >= 0:
+        text = str(q * 10 ** shift)
+    else:
+        whole, frac = divmod(q, 10 ** -shift)
+        text = f"{whole}.{frac:0{-shift}d}".rstrip("0").rstrip(".")
+    return f"{'-' if value < 0 else ''}{text} {PREFIXES[p]}{unit}"
+
+
+def number(part: Mapping, key: str) -> Fraction:
+    """A part's number, exact: TOML floats arrive as their decimal text, read into a Fraction."""
+    value = part.get(key)
+    if isinstance(value, bool) or not isinstance(value, (int, Fraction, str)):
+        raise ValueError(f"{part['label']}: give {key} as a number")
+    try:
+        return Fraction(value)
+    except (ValueError, ZeroDivisionError):
+        raise ValueError(f"{part['label']}: {key} is not a number: {value!r}") from None
+
+
+def positive(part: Mapping, key: str) -> Fraction:
+    value = number(part, key)
+    if value <= 0:
+        raise ValueError(f"{part['label']}: {key} must be above 0")
+    return value
+
+
+def capacitance(part: Mapping) -> Fraction:
+    """``value`` in farads, or C = kappa x 8.85e-12 x area / gap (area in m², gap in m)."""
+    plates = [k for k in ("kappa", "area", "gap") if k in part]
+    if ("value" in part) == bool(plates) or plates and len(plates) != 3:
+        raise ValueError(f"{part['label']}: give value, or kappa, area and gap")
+    if "value" in part:
+        return positive(part, "value")
+    return positive(part, "kappa") * EPS0 * positive(part, "area") / positive(part, "gap")
+
+
+def closed(part: Mapping) -> bool:
+    if not isinstance(part.get("closed"), bool):
+        raise ValueError(f"{part['label']}: give closed = true or false")
+    return part["closed"]
+
+
+class Seg:
+    """Where a part is drawn: from node a to node b, ``u`` along it from its middle (towards b) and ``v``
+    across it (down for a part on a row, right for one on a column). A wire may bend once."""
+
+    def __init__(self, a: tuple[float, float], b: tuple[float, float], bend: str = "x"):
+        self.a, self.b = a, b
+        self.corner = (b[0], a[1]) if bend == "x" else (a[0], b[1])
+        self.mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+        self.length = abs(b[0] - a[0]) + abs(b[1] - a[1])
+        self.across = a[0] == b[0]  # a part on a column
+        self.d = _unit(b[0] - a[0], b[1] - a[1])
+        self.n = (1.0, 0.0) if self.across else (0.0, 1.0)
+
+    def pt(self, u: float, v: float) -> tuple[float, float]:
+        return (self.mid[0] + u * self.d[0] + v * self.n[0], self.mid[1] + u * self.d[1] + v * self.n[1])
+
+    def path(self, *uv: tuple[float, float], cls: str = "kd-sym") -> str:
+        pts = [self.pt(u, v) for u, v in uv]
+        return f'<path class="{cls}" d="M' + "L".join(f"{_num(x)} {_num(y)}" for x, y in pts) + '"/>'
+
+    def leads(self, half: float) -> str:
+        """The two wires from the nodes to a symbol ``2 * half`` long."""
+        return (self.path((-self.length / 2, 0), (-half, 0), cls="kd-wire")
+                + self.path((half, 0), (self.length / 2, 0), cls="kd-wire"))
+
+    def circle(self, r: float, u: float = 0, cls: str = "kd-sym") -> str:
+        x, y = self.pt(u, 0)
+        return f'<circle class="{cls}" cx="{_num(x)}" cy="{_num(y)}" r="{_num(r)}"/>'
+
+
+def _draw_wire(s: Seg, p: Mapping) -> str:
+    pts = [s.a, s.corner, s.b] if s.corner not in (s.a, s.b) else [s.a, s.b]
+    return '<path class="kd-wire" d="M' + "L".join(f"{_num(x)} {_num(y)}" for x, y in pts) + '"/>'
+
+
+def _draw_resistor(s: Seg, p: Mapping) -> str:
+    zig = [(-20.0, 0.0)] + [(-20 + 40 * (2 * k + 1) / 12, 7.0 if k % 2 else -7.0) for k in range(6)] + [(20.0, 0.0)]
+    return s.leads(20) + s.path(*zig)
+
+
+def _draw_capacitor(s: Seg, p: Mapping) -> str:
+    return s.leads(5) + s.path((-5, -14), (-5, 14)) + s.path((5, -14), (5, 14))
+
+
+def _draw_source(s: Seg, p: Mapping) -> str:
+    (px, py), (mx, my) = s.pt(-8, 0), s.pt(8, 0)  # + towards a, - towards b, upright whatever the axis
+    signs = (f'<path class="kd-sign" d="M{_num(px - 4)} {_num(py)}L{_num(px + 4)} {_num(py)}'
+             f'M{_num(px)} {_num(py - 4)}L{_num(px)} {_num(py + 4)}M{_num(mx - 4)} {_num(my)}L{_num(mx + 4)} {_num(my)}"/>')
+    return s.leads(16) + s.circle(16) + signs
+
+
+def _draw_switch(s: Seg, p: Mapping) -> str:
+    blade = s.path((-16, 0), (16, 0)) if p["closed"] else s.path((-16, 0), (12, -14))
+    return s.leads(16) + blade + s.circle(2.5, -16, "kd-dot") + s.circle(2.5, 16, "kd-dot")
+
+
+def _meter(letter: str) -> Callable[[Seg, Mapping], str]:
+    def draw(s: Seg, p: Mapping) -> str:
+        return s.leads(14) + s.circle(14) + _text(s.mid[0], s.mid[1] + 4.5, "kd-sch-m", letter)
+    return draw
+
+
+class PartKind:
+    """One kind of schematic part: its symbol drawer and, when it can be solved, its stamp.
+
+    ``draw(seg, part)`` returns the symbol and its leads. ``stamp(part)`` says what the part is to the
+    solver in one state: ``("open",)``, ``("short",)`` (0 ohm: its nodes merge), ``("resistance", R)`` or
+    ``("source", V)`` (V(a) - V(b) = V). A kind without a stamp is drawn only, in a file with
+    ``solve = false``. ``keys`` are the part's own TOML keys; ``text(part)`` its value line; ``reads`` what
+    a meter shows ("current" or "voltage"); ``farads(part)`` its capacitance, for Q = CV.
+    """
+
+    def __init__(self, draw: Callable[[Seg, Mapping], str], stamp: Callable[[Mapping], tuple] | None = None,
+                 keys: Sequence[str] = (), text: Callable[[Mapping], str] | None = None, reads: str = "",
+                 farads: Callable[[Mapping], Fraction] | None = None):
+        self.draw, self.stamp, self.keys, self.text = draw, stamp, frozenset(keys), text
+        self.reads, self.farads = reads, farads
+
+
+def _capacitor_stamp(p: Mapping) -> tuple:
+    capacitance(p)
+    return ("source", number(p, "stored")) if "stored" in p else ("open",)
+
+
+PART_KINDS: dict[str, PartKind] = {
+    "source": PartKind(_draw_source, lambda p: ("source", number(p, "value")), {"value"},
+                       lambda p: si(number(p, "value"), "V")),
+    "resistor": PartKind(_draw_resistor, lambda p: ("resistance", positive(p, "value")), {"value"},
+                         lambda p: si(positive(p, "value"), "Ω")),
+    "capacitor": PartKind(_draw_capacitor, _capacitor_stamp, {"value", "kappa", "area", "gap", "stored"},
+                          lambda p: si(capacitance(p), "F"), farads=capacitance),
+    "switch": PartKind(_draw_switch, lambda p: ("short",) if closed(p) else ("open",), {"closed"},
+                       lambda p: "closed" if closed(p) else "open"),
+    "ammeter": PartKind(_meter("A"), lambda p: ("short",), reads="current"),
+    "voltmeter": PartKind(_meter("V"), lambda p: ("open",), reads="voltage"),
+    "wire": PartKind(_draw_wire, lambda p: ("short",), {"bend"}),
+}
+
+
+class Schematic:
+    """A checked circuit: nodes on a grid, parts between them, the stored states and what to label."""
+
+    def __init__(self, nodes: list[tuple[str, int, int]], parts: list[dict], states: list[tuple[str, dict]],
+                 show: tuple[str, ...], solve: bool):
+        self.nodes, self.parts, self.states, self.show, self.solve = nodes, parts, states, show, solve
+
+    def state_parts(self, n: int) -> list[dict]:
+        """The parts in state ``n``: each part with that state's values over its own."""
+        sets = self.states[n][1]
+        return [{**p, **sets.get(p.get("label"), {})} for p in self.parts]
+
+
+class Solution:
+    """One state solved: each node's voltage, each part's current from a to b through it, each element,
+    and each capacitor's charge (by part index)."""
+
+    def __init__(self, volts: dict[str, Fraction], amps: list[Fraction], elements: list[tuple],
+                 coulombs: dict[int, Fraction]):
+        self.volts, self.amps, self.elements, self.coulombs = volts, amps, elements, coulombs
+
+
+def _schematic_part(item: object, k: int, names: dict[str, tuple[int, int]]) -> dict:
+    if not isinstance(item, dict):
+        raise ValueError(f"part {k} is not a table")
+    kind = PART_KINDS.get(item["kind"]) if isinstance(item.get("kind"), str) else None
+    if kind is None:
+        raise ValueError(f"part {k}: unknown kind {item.get('kind')!r}; known: {', '.join(sorted(PART_KINDS))}")
+    label = item.get("label", "")
+    if not isinstance(label, str) or item["kind"] != "wire" and not label or label and not NAME.match(label):
+        raise ValueError(f"part {k}: give a label of letters, digits and _ (R1)")
+    who = label or f"wire {k}"
+    unknown = set(item) - {"kind", "a", "b", "label"} - kind.keys
+    if unknown:
+        raise ValueError(f"{who}: unknown key {', '.join(sorted(unknown))}")
+    a, b = item.get("a"), item.get("b")
+    if a not in names or b not in names or a == b:
+        raise ValueError(f"{who}: a and b name two different nodes")
+    if item.get("bend", "x") not in ("x", "y"):
+        raise ValueError(f"{who}: bend is 'x' (along the row first) or 'y'")
+    (ax, ay), (bx, by) = names[a], names[b]
+    if item["kind"] != "wire":
+        if ax != bx and ay != by:
+            raise ValueError(f"{who} joins {a} and {b}, which are not on one row or column")
+        for name, (x, y) in names.items():
+            if name not in (a, b) and (x == ax == bx and min(ay, by) < y < max(ay, by)
+                                       or y == ay == by and min(ax, bx) < x < max(ax, bx)):
+                raise ValueError(f"{who} passes over node {name}")
+    return {**item, "label": label}
+
+
+def load_schematic(spec: Mapping) -> Schematic:
+    """Check a schematic given as data (knowledge-src/README.md, "Schematics") and return it."""
+    unknown = set(spec) - {"node", "part", "state", "show", "solve"}
+    if unknown:
+        raise ValueError(f"unknown key {', '.join(sorted(unknown))}")
+    nodes, names, places = [], {}, {}
+    for item in spec.get("node", []):
+        if not isinstance(item, dict):
+            raise ValueError(f"a node is a table of name, x and y; got {item!r}")
+        name, x, y = item.get("name"), item.get("x"), item.get("y")
+        if not isinstance(name, str) or not NAME.match(name) or set(item) - {"name", "x", "y"}:
+            raise ValueError(f"a node is name, x and y; got {item!r}")
+        if not all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 12 for v in (x, y)):
+            raise ValueError(f"node {name}: x and y are whole numbers 0 to 12")
+        if name in names:
+            raise ValueError(f"two nodes named {name}")
+        if (x, y) in places:
+            raise ValueError(f"nodes {places[(x, y)]} and {name} share the place {x}, {y}")
+        names[name], places[(x, y)] = (x, y), name
+        nodes.append((name, x, y))
+    if len(nodes) > MAX_NODES:
+        raise ValueError(f"at most {MAX_NODES} nodes; this has {len(nodes)}")
+    if "gnd" not in names:
+        raise ValueError("give a node named gnd: the ground, the shared zero of every voltage")
+    parts = [_schematic_part(item, k, names) for k, item in enumerate(spec.get("part", []))]
+    labels = [p["label"] for p in parts if p["label"]]
+    if len(set(labels)) != len(labels):
+        raise ValueError("two parts share a label")
+    by_label = {p["label"]: p for p in parts if p["label"]}
+    states = []
+    for n, entry in enumerate(spec.get("state", [{}]) or [{}]):
+        sets = entry.get("set", {}) if isinstance(entry, dict) else None
+        if (not isinstance(sets, dict) or set(entry) - {"name", "set"} or not isinstance(entry.get("name", ""), str)
+                or not all(isinstance(v, dict) for v in sets.values())):
+            raise ValueError(f"state {n} is name (its caption) and set (part labels to tables of values)")
+        for label, values in sets.items():
+            if label not in by_label:
+                raise ValueError(f"state {n} sets {label}, which is not a part")
+            fixed = set(values) & LAYOUT_KEYS
+            if fixed:
+                raise ValueError(f"state {n}: {label}'s {', '.join(sorted(fixed))} cannot change; "
+                                 "a different circuit is its own picture")
+            unknown = set(values) - PART_KINDS[by_label[label]["kind"]].keys
+            if unknown:
+                raise ValueError(f"state {n}: {label}: unknown key {', '.join(sorted(unknown))}")
+        states.append((entry.get("name", ""), sets))
+    if len(states) > MAX_SCH_STATES:
+        raise ValueError(f"at most {MAX_SCH_STATES} states")
+    show = spec.get("show", [])
+    if not isinstance(show, list) or set(show) - set(SHOW) or len(set(show)) != len(show):
+        raise ValueError(f"show lists some of {', '.join(SHOW)}")
+    solve = spec.get("solve", True)
+    if not isinstance(solve, bool):
+        raise ValueError("solve is true or false")
+    if show and not solve:
+        raise ValueError("show needs solve = true: nothing is solved to label")
+    sch = Schematic(nodes, parts, states, tuple(s for s in SHOW if s in show), solve)
+    for n in range(len(states)):  # every value of every state is read once here, so errors come early
+        for p in sch.state_parts(n):
+            kind = PART_KINDS[p["kind"]]
+            if kind.text:
+                kind.text(p)
+            if solve and kind.stamp is None:
+                raise ValueError(f"{p['label'] or p['kind']}: a {p['kind']} is drawn only: give solve = false")
+    return sch
+
+
+def schematic_from_toml(text: str) -> Schematic:
+    import tomllib
+
+    return load_schematic(tomllib.loads(text, parse_float=Fraction))
+
+
+def _find(parent: dict[str, str], x: str) -> str:
+    while parent[x] != x:
+        x = parent[x]
+    return x
+
+
+def _solve_linear(rows: list[list[Fraction]]) -> list[Fraction]:
+    """Gauss-Jordan elimination in fractions on an augmented matrix; exact, the first pivot found."""
+    n = len(rows)
+    for c in range(n):
+        pivot = next((r for r in range(c, n) if rows[r][c]), None)
+        if pivot is None:
+            raise ValueError("the circuit has no single solution")
+        rows[c], rows[pivot] = rows[pivot], rows[c]
+        for r in range(n):
+            if r != c and rows[r][c]:
+                f = rows[r][c] / rows[c][c]
+                rows[r] = [x - f * y for x, y in zip(rows[r], rows[c])]
+    return [rows[r][n] / rows[r][r] for r in range(n)]
+
+
+def solve_state(sch: Schematic, n: int) -> Solution:
+    """Modified nodal analysis of state ``n``: 0 ohm parts merge their nodes first; open parts carry
+    nothing; resistors stamp a conductance and sources (a charged capacitor too) a voltage."""
+    parts = sch.state_parts(n)
+    elements = [PART_KINDS[p["kind"]].stamp(p) for p in parts]  # type: ignore[misc]
+    order = [name for name, _, _ in sch.nodes]
+    parent = {name: name for name in order}
+    loop = {name: name for name in order}  # shorts and sources: a cycle among them is a loop of sources
+    for want in ("short", "source"):
+        for p, el in zip(parts, elements):
+            if el[0] == want:
+                ra, rb = _find(loop, p["a"]), _find(loop, p["b"])
+                if ra == rb:
+                    raise ValueError(f"state {n}: {p['label'] or 'a wire'} closes a loop of sources and 0 ohm "
+                                     "parts (closed switch, ammeter, wire); its current would have no single value")
+                loop[max(ra, rb, key=order.index)] = min(ra, rb, key=order.index)
+                if want == "short":
+                    ga, gb = _find(parent, p["a"]), _find(parent, p["b"])
+                    parent[max(ga, gb, key=order.index)] = min(ga, gb, key=order.index)
+    group = {name: _find(parent, name) for name in order}
+    ground = group["gnd"]
+    reach = {g: g for g in set(group.values())}
+    for p, el in zip(parts, elements):
+        if el[0] in ("resistance", "source"):
+            ra, rb = _find(reach, group[p["a"]]), _find(reach, group[p["b"]])
+            reach[max(ra, rb, key=order.index)] = min(ra, rb, key=order.index)
+    for name in order:
+        if _find(reach, group[name]) != _find(reach, ground):
+            raise ValueError(f"state {n}: node {name} is floating: no path to gnd through a source, a resistor "
+                             "or a capacitor with a stored voltage")
+    unknowns = [g for g in order if group[g] == g and g != ground]
+    sources = [k for k, el in enumerate(elements) if el[0] == "source"]
+    index = {g: i for i, g in enumerate(unknowns)}
+    size = len(unknowns) + len(sources)
+    rows = [[Fraction(0)] * (size + 1) for _ in range(size)]
+    for p, el in zip(parts, elements):
+        if el[0] == "resistance":
+            ga, gb, g = group[p["a"]], group[p["b"]], 1 / el[1]
+            for x, y in ((ga, gb), (gb, ga)):
+                if x in index:
+                    rows[index[x]][index[x]] += g
+                    if y in index:
+                        rows[index[x]][index[y]] -= g
+    for j, k in enumerate(sources):
+        row = len(unknowns) + j
+        for end, sign in ((parts[k]["a"], 1), (parts[k]["b"], -1)):
+            if group[end] in index:
+                rows[index[group[end]]][row] += sign  # the source's current leaves a, enters b
+                rows[row][index[group[end]]] += sign
+        rows[row][size] = elements[k][1]
+    answer = _solve_linear(rows) if size else []
+    volts = {name: answer[index[group[name]]] if group[name] in index else Fraction(0) for name in order}
+    amps = [Fraction(0)] * len(parts)
+    for k, (p, el) in enumerate(zip(parts, elements)):
+        if el[0] == "resistance":
+            amps[k] = (volts[p["a"]] - volts[p["b"]]) / el[1]
+    for j, k in enumerate(sources):
+        amps[k] = answer[len(unknowns) + j]
+    # The 0 ohm parts form trees inside each merged node: peel them from the leaves, by KCL.
+    leaving = {name: Fraction(0) for name in order}
+    for p, i, el in zip(parts, amps, elements):
+        if el[0] != "short":
+            leaving[p["a"]] += i
+            leaving[p["b"]] -= i
+    shorts = [k for k, el in enumerate(elements) if el[0] == "short"]
+    while shorts:
+        name, k = next((m, ks[0]) for m in order for ks in [[k for k in shorts if m in (parts[k]["a"], parts[k]["b"])]]
+                       if len(ks) == 1)
+        out = -leaving[name]
+        other = parts[k]["b"] if parts[k]["a"] == name else parts[k]["a"]
+        amps[k] = out if parts[k]["a"] == name else -out
+        leaving[name] += out
+        leaving[other] -= out
+        shorts.remove(k)
+    coulombs = {k: PART_KINDS[p["kind"]].farads(p) * (volts[p["a"]] - volts[p["b"]])  # type: ignore[misc]
+                for k, p in enumerate(parts) if PART_KINDS[p["kind"]].farads}
+    return Solution(volts, amps, elements, coulombs)
+
+
+def solve_schematic(sch: Schematic) -> list[Solution]:
+    """Every state solved, or none when the file says ``solve = false``."""
+    return [solve_state(sch, n) for n in range(len(sch.states))] if sch.solve else []
+
+
+def _current_text(p: Mapping, i: Fraction) -> str:
+    if not i:
+        return "0 A"
+    return f"{si(abs(i), 'A')}, {p['a']} to {p['b']}" if i > 0 else f"{si(abs(i), 'A')}, {p['b']} to {p['a']}"
+
+
+def _part_lines(p: Mapping, sol: Solution | None, k: int, show: Sequence[str]) -> dict[str, str]:
+    """What is written beside one part: its value (a meter: its reading), current, power and charge."""
+    kind, out = PART_KINDS[p["kind"]], {}
+    value = kind.text(p) if kind.text else ""
+    if sol is not None and kind.reads == "current":
+        value = si(sol.amps[k], "A")
+    elif sol is not None and kind.reads == "voltage":
+        value = si(sol.volts[p["a"]] - sol.volts[p["b"]], "V")
+    out["value"] = value
+    if sol is None:
+        return out
+    el, i, v = sol.elements[k], sol.amps[k], sol.volts[p["a"]] - sol.volts[p["b"]]
+    if "currents" in show and el[0] in ("resistance", "source"):
+        out["current"] = _current_text(p, i)
+    if "powers" in show and el[0] in ("resistance", "source"):
+        given = -v * i  # what a source (or a charged capacitor) gives the rest of the circuit
+        out["power"] = (si(v * i, "W") if el[0] == "resistance"
+                        else f"gives {si(given, 'W')}" if given >= 0 else f"takes {si(-given, 'W')}")
+    if "charges" in show and k in sol.coulombs:
+        out["charge"] = si(sol.coulombs[k], "C")
+    return out
+
+
+def _labelled_nodes(sch: Schematic, n: int, sol: Solution) -> list[str]:
+    parent = {name: name for name, _, _ in sch.nodes}
+    order = list(parent)
+    for p, el in zip(sch.state_parts(n), sol.elements):
+        if el[0] == "short":
+            ga, gb = _find(parent, p["a"]), _find(parent, p["b"])
+            parent[max(ga, gb, key=order.index)] = min(ga, gb, key=order.index)
+    ground = _find(parent, "gnd")
+    return [name for name in order if _find(parent, name) == name and name != ground]
+
+
+def schematic_svg(sch: Schematic, ident: str, label: str) -> str:
+    solutions = solve_schematic(sch)
+    xs, ys = [x for _, x, _ in sch.nodes], [y for _, _, y in sch.nodes]
+    caption = SCH_CAPTION if any(name for name, _ in sch.states) else 0
+    panel = SCH_TOP + caption + (max(ys) - min(ys)) * SCH_GRID + SCH_BOTTOM
+    width = SCH_LEFT + (max(xs) - min(xs)) * SCH_GRID + SCH_RIGHT
+    parts_out = [_svg_open("schematic", ident, label, width, panel * len(sch.states))]
+    for n, (name, _) in enumerate(sch.states):
+        top = n * panel + SCH_TOP + caption
+        at = {node: (SCH_LEFT + (x - min(xs)) * SCH_GRID, top + (y - min(ys)) * SCH_GRID) for node, x, y in sch.nodes}
+        sol = solutions[n] if solutions else None
+        body = [f'<g class="kd-sch-state" id="{ident}-s{n}" data-state="{n}">']
+        if name:
+            body.append(_text(SCH_LEFT - 40, n * panel + 22, "kd-sch-caption", name, "start"))
+        ends: dict[str, int] = {}
+        for k, p in enumerate(sch.state_parts(n)):
+            ends[p["a"]] = ends.get(p["a"], 0) + 1
+            ends[p["b"]] = ends.get(p["b"], 0) + 1
+            seg = Seg(at[p["a"]], at[p["b"]], p.get("bend", "x"))
+            extra = f' data-closed="{"true" if p["closed"] else "false"}"' if p["kind"] == "switch" else ""
+            body.append(f'<g class="kd-part kd-part-{p["kind"]}" id="{ident}-s{n}-p{k}" data-part="{p["label"]}" '
+                        f'data-kind="{p["kind"]}" data-a="{p["a"]}" data-b="{p["b"]}"{extra}>')
+            body.append(PART_KINDS[p["kind"]].draw(seg, p))
+            if p["kind"] != "wire":
+                lines = _part_lines(p, sol, k, sch.show)
+                first = f'{p["label"]} {lines["value"]}'.strip()
+                rest = []
+                if "current" in lines:
+                    i = sol.amps[k]  # type: ignore[union-attr]
+                    rest.append(f"I = {lines['current'].split(',')[0]}")
+                    if i:
+                        sign = 1 if i > 0 else -1
+                        side = -24 if seg.across else 24  # clear of every symbol, on the side away from the text
+                        tail, tip = seg.pt(-12 * sign, side), seg.pt(12 * sign, side)
+                        body.append(f'<g class="kd-sch-i"><path class="kd-sch-arrow" d="M{_num(tail[0])} {_num(tail[1])}'
+                                    f'L{_num(tip[0])} {_num(tip[1])}"/>'
+                                    f'{_head(tip, seg.d[0] * sign, seg.d[1] * sign)}</g>')
+                if "power" in lines:
+                    rest.append(lines["power"] if lines["power"][0].isalpha() else f"P = {lines['power']}")
+                if "charge" in lines:
+                    rest.append(f"Q = {lines['charge']}")
+                if seg.across:
+                    x, y = seg.mid[0] + 20, seg.mid[1] - 4
+                    body.append(_text(x, y, "kd-sch-name", first, "start"))
+                    body.extend(_text(x, y + 14 * (j + 1), "kd-sch-read", t, "start") for j, t in enumerate(rest))
+                else:
+                    body.append(_text(seg.mid[0], seg.mid[1] - 20, "kd-sch-name", first))
+                    body.extend(_text(seg.mid[0], seg.mid[1] + 44 + 14 * j, "kd-sch-read", t) for j, t in enumerate(rest))
+            body.append("</g>")
+        for node, count in ends.items():
+            if count >= 3:
+                body.append(f'<circle class="kd-dot" cx="{_num(at[node][0])}" cy="{_num(at[node][1])}" r="3"/>')
+        gx, gy = at["gnd"]
+        body.append(f'<path class="kd-ground" d="M{_num(gx)} {_num(gy)}L{_num(gx)} {_num(gy + 12)}'
+                    f'M{_num(gx - 12)} {_num(gy + 12)}L{_num(gx + 12)} {_num(gy + 12)}'
+                    f'M{_num(gx - 8)} {_num(gy + 17)}L{_num(gx + 8)} {_num(gy + 17)}'
+                    f'M{_num(gx - 4)} {_num(gy + 22)}L{_num(gx + 4)} {_num(gy + 22)}"/>')
+        if sol is not None and "voltages" in sch.show:
+            for node in _labelled_nodes(sch, n, sol):
+                body.append(_text(at[node][0] + 6, at[node][1] - 8, "kd-sch-v", si(sol.volts[node], "V"), "start"))
+        body.append("</g>")
+        parts_out.extend(body)
+    parts_out.append("</svg>")
+    return "".join(parts_out) + "\n"
+
+
+def schematic_html(sch: Schematic, ident: str, label: str) -> str:
+    solutions = solve_schematic(sch)
+    cols = [c for c, s in (("current", "currents"), ("power", "powers"), ("charge", "charges")) if s in sch.show]
+    head = ('<th scope="col">State</th><th scope="col">Part or node</th><th scope="col">Value</th>'
+            + "".join(f'<th scope="col">{c.capitalize()}</th>' for c in cols))
+    body = ""
+    for n, (name, _) in enumerate(sch.states):
+        sol = solutions[n] if solutions else None
+        state = _esc(name or str(n))
+        if sol is not None and "voltages" in sch.show:
+            for node in _labelled_nodes(sch, n, sol):
+                body += (f'<tr data-state="{n}" data-item="node {node}"><td>{state}</td><th scope="row">node {node}</th>'
+                         f'<td>{si(sol.volts[node], "V")}</td>' + "<td></td>" * len(cols) + "</tr>")
+        for k, p in enumerate(sch.state_parts(n)):
+            if p["kind"] == "wire":
+                continue
+            lines = _part_lines(p, sol, k, sch.show)
+            body += (f'<tr data-state="{n}" data-item="{p["label"]}"><td>{state}</td>'
+                     f'<th scope="row">{p["label"]}, {p["kind"]}</th><td>{_esc(lines["value"])}</td>'
+                     + "".join(f"<td>{_esc(lines.get(c, ''))}</td>" for c in cols) + "</tr>")
+    return (f'<table class="kd-table kd-sch-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
+            f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
+
+
+# --- plots: curves computed from an equation, never hand-drawn ---------------------------------------
+
+PLOT_NOTE = "Drawn to explain; not a simulation run"
+PLOT_SAMPLES, MAX_SAMPLES, MAX_SERIES, MAX_MARKS, MAX_RULES, MAX_PLOT_STATES, MAX_TICKS = 241, 2001, 6, 12, 6, 8, 20
+PL_LEFT, PL_W, PL_H, PL_TOP, PL_BOTTOM, PL_CAPTION, PL_NOTE = 76, 400, 220, 30, 50, 24, 24
+PLOT_KEYS = {"x", "y", "samples", "series", "band", "hline", "vline", "mark", "state"}
+FIXED_SERIES_KEYS = {"name", "label", "model"}  # what no [[state]] may change
+RC_QUANTITIES = ("voltage", "current", "supply-energy", "stored-energy", "heat")
+
+
+class PlotModel:
+    """One kind of curve, evaluated in Python, never random.
+
+    ``evaluate(p, x)`` is y at x for a series' parameters ``p``. ``inverse(p, y)``, optional, is the
+    first x at which the curve reaches y; it raises ValueError when it never does. A ``[[mark]]`` at a
+    y needs one. ``params`` maps each numeric key to its default: None when it is required, ``list``
+    for a required list of numbers. ``choices`` maps a word-valued key to its allowed words, the first
+    the default. ``check(p)`` refuses bad values with ValueError; ``jumps(p)`` lists each
+    ``(x, y before, y after)`` where the curve jumps, so the drawing is upright there.
+    """
+
+    def __init__(self, evaluate: Callable[[Mapping, Fraction], object], params: Mapping[str, object],
+                 inverse: Callable[[Mapping, Fraction], Fraction] | None = None,
+                 choices: Mapping[str, Sequence[str]] | None = None, check: Callable[[Mapping], None] | None = None,
+                 jumps: Callable[[Mapping], list[tuple]] | None = None):
+        self.evaluate, self.params, self.inverse = evaluate, dict(params), inverse
+        self.choices, self.check, self.jumps = dict(choices or {}), check, jumps
+
+
+def _rc_volts(p: Mapping, t: Fraction) -> float:
+    """v = vf + (v0 - vf) e^(-(t - t0)/rc) from t0; v0 before it."""
+    if t <= p["t0"]:
+        return float(p["v0"])
+    return float(p["vf"]) + float(p["v0"] - p["vf"]) * math.exp(-float(t - p["t0"]) / float(p["r"] * p["c"]))
+
+
+def _rc(p: Mapping, t: Fraction) -> float:
+    """The rc quantities from t0, the step: current i = (vf - v0)/r e^(-(t - t0)/rc), supply energy
+    vf c (v - v0), stored energy c (v^2 - v0^2)/2, and heat, their difference."""
+    v0, vf, c = float(p["v0"]), float(p["vf"]), float(p["c"])
+    if p["quantity"] == "current":
+        if t < p["t0"]:
+            return 0.0
+        return (vf - v0) / float(p["r"]) * math.exp(-float(t - p["t0"]) / float(p["r"] * p["c"]))
+    v = _rc_volts(p, t)
+    return {"voltage": v, "supply-energy": vf * c * (v - v0), "stored-energy": c * (v * v - v0 * v0) / 2,
+            "heat": c * (v - v0) * (vf - (v + v0) / 2)}[p["quantity"]]
+
+
+def _rc_inverse(p: Mapping, y: Fraction) -> Fraction:
+    """t = t0 + rc ln((v0 - vf)/(v - vf)), after finding the voltage v at which the quantity is y."""
+    q, target = p["quantity"], float(y)
+    v0, vf, c, tau = float(p["v0"]), float(p["vf"]), float(p["c"]), float(p["r"] * p["c"])
+    d = vf - v0
+    if q == "current":
+        i0 = d / float(p["r"])
+        if not i0 or not 0 < target / i0 <= 1:
+            raise ValueError("never reaches")
+        return p["t0"] + Fraction(tau * math.log(i0 / target))
+    if q == "voltage":
+        v = target
+    elif q == "supply-energy":
+        if not vf:
+            raise ValueError("never reaches")
+        v = v0 + target / (vf * c)
+    else:
+        if q == "stored-energy":
+            square = v0 * v0 + 2 * target / c
+            roots = [] if square < 0 else [math.sqrt(square), -math.sqrt(square)]
+        else:  # heat = c u (d - u/2), u = v - v0
+            disc = d * d - 2 * target / c
+            roots = [] if disc < 0 else [v0 + d - math.sqrt(disc), v0 + d + math.sqrt(disc)]
+        roots = [r for r in roots if min(v0, vf) <= r <= max(v0, vf)]
+        if not roots:
+            raise ValueError("never reaches")
+        v = min(roots, key=lambda r: abs(r - v0))  # the first one passed on the way from v0
+    if v == v0:
+        return p["t0"]
+    if not d or not 0 < (v - v0) / d < 1:
+        raise ValueError("never reaches")
+    return p["t0"] + Fraction(tau * math.log(d / (vf - v)))
+
+
+def _rc_check(p: Mapping) -> None:
+    for key in ("r", "c"):
+        if p[key] <= 0:
+            raise ValueError(f"{key} must be above 0")
+
+
+def _rc_jumps(p: Mapping) -> list[tuple]:
+    i0 = float(p["vf"] - p["v0"]) / float(p["r"])
+    return [(p["t0"], 0.0, i0)] if p["quantity"] == "current" and i0 else []
+
+
+def _line_inverse(p: Mapping, y: Fraction) -> Fraction:
+    if not p["slope"]:
+        raise ValueError("never reaches")
+    return (y - p["intercept"]) / p["slope"]
+
+
+def _steps(p: Mapping, x: Fraction) -> Fraction:
+    """The level of the last step at or before x; before the first step, its level."""
+    return next((lv for at, lv in zip(reversed(p["at"]), reversed(p["level"])) if at <= x), p["level"][0])
+
+
+def _steps_check(p: Mapping) -> None:
+    if len(p["at"]) != len(p["level"]):
+        raise ValueError("at and level are lists of the same length")
+    if any(a >= b for a, b in zip(p["at"], p["at"][1:])):
+        raise ValueError("at must rise")
+
+
+PLOT_MODELS: dict[str, PlotModel] = {
+    "rc": PlotModel(_rc, {"v0": Fraction(0), "vf": None, "r": None, "c": None, "t0": Fraction(0)}, _rc_inverse,
+                    {"quantity": RC_QUANTITIES}, _rc_check, _rc_jumps),
+    "line": PlotModel(lambda p, x: p["intercept"] + p["slope"] * x, {"slope": None, "intercept": Fraction(0)},
+                      _line_inverse),
+    "steps": PlotModel(_steps, {"at": list, "level": list}, check=_steps_check,
+                       jumps=lambda p: [(a, p["level"][k - 1], p["level"][k]) for k, a in enumerate(p["at"])
+                                        if k and p["level"][k - 1] != p["level"][k]]),
+}
+
+
+def _plot_exact(value: object, what: str) -> Fraction:
+    if isinstance(value, bool) or not isinstance(value, (int, Fraction)):
+        raise ValueError(f"{what} must be a number; got {value!r}")
+    return Fraction(value)
+
+
+def series_params(model: str, given: Mapping, who: str) -> dict:
+    """A series' parameters, checked, with the model's defaults filled in."""
+    m = PLOT_MODELS[model]
+    unknown = set(given) - set(m.params) - set(m.choices)
+    if unknown:
+        raise ValueError(f"{who}: unknown key {', '.join(sorted(unknown))}")
+    p: dict = {}
+    for key, default in m.params.items():
+        if key not in given:
+            if default is None or default is list:
+                raise ValueError(f"{who}: {model} needs {key}")
+            p[key] = default
+        elif default is list:
+            if not isinstance(given[key], list) or not given[key]:
+                raise ValueError(f"{who}: {key} is a list of numbers")
+            p[key] = [_plot_exact(v, f"{who}: {key}") for v in given[key]]
+        else:
+            p[key] = _plot_exact(given[key], f"{who}: {key}")
+    for key, allowed in m.choices.items():
+        p[key] = given.get(key, allowed[0])
+        if p[key] not in allowed:
+            raise ValueError(f"{who}: {key} is one of {', '.join(allowed)}")
+    if m.check:
+        try:
+            m.check(p)
+        except ValueError as exc:
+            raise ValueError(f"{who}: {exc}") from None
+    return p
+
+
+class Plot:
+    """A checked plot: two axes, series of a model each, bands, lines, marks and stored states."""
+
+    def __init__(self, x: dict, y: dict, series: list[dict], bands: list[dict], hlines: list[dict],
+                 vlines: list[dict], marks: list[dict], states: list[tuple[str, dict]], samples: int):
+        self.x, self.y, self.series, self.bands, self.hlines = x, y, series, bands, hlines
+        self.vlines, self.marks, self.states, self.samples = vlines, marks, states, samples
+
+
+def _plot_axis(spec: Mapping, name: str) -> dict:
+    what = f"the {name} axis"
+    table = spec.get(name)
+    if not isinstance(table, dict):
+        raise ValueError(f"give {what}: [{name}] with quantity, unit, min, max and tick")
+    if set(table) != {"quantity", "unit", "min", "max", "tick"}:
+        raise ValueError(f"{what} is quantity, unit, min, max and tick")
+    if not all(isinstance(table[k], str) and table[k].strip() for k in ("quantity", "unit")):
+        raise ValueError(f"{what}: quantity and unit are words, such as time and s")
+    lo, hi, tick = (_plot_exact(table[k], f"{what}: {k}") for k in ("min", "max", "tick"))
+    if hi <= lo:
+        raise ValueError(f"{what}: max must be above min")
+    if tick <= 0 or ((hi - lo) / tick).denominator != 1:
+        raise ValueError(f"{what}: tick must divide max - min")
+    if (hi - lo) / tick > MAX_TICKS:
+        raise ValueError(f"{what}: at most {MAX_TICKS} ticks")
+    return {"quantity": table["quantity"], "unit": table["unit"], "min": lo, "max": hi, "tick": tick}
+
+
+def _plot_label(item: Mapping, what: str) -> str:
+    label = item.get("label")
+    if not isinstance(label, str) or not 1 <= len(label) <= OVERLAY_LABEL or label != label.strip():
+        raise ValueError(f"{what}: give a label of 1 to {OVERLAY_LABEL} characters")
+    return label
+
+
+def _plot_items(spec: Mapping, key: str, keys: set[str], most: int) -> list[dict]:
+    items = spec.get(key, [])
+    if not isinstance(items, list) or not all(isinstance(i, dict) for i in items):
+        raise ValueError(f"[[{key}]] entries are tables")
+    if len(items) > most:
+        raise ValueError(f"at most {most} [[{key}]] entries")
+    for k, item in enumerate(items):
+        unknown = set(item) - keys
+        if unknown:
+            raise ValueError(f"{key} {k}: unknown key {', '.join(sorted(unknown))}")
+    return items
+
+
+def _inside(plot_axis: dict, value: Fraction) -> bool:
+    return plot_axis["min"] <= value <= plot_axis["max"]
+
+
+def load_plot(spec: Mapping) -> Plot:
+    """Check a plot given as data (knowledge-src/README.md, "Plots") and return it."""
+    unknown = set(spec) - PLOT_KEYS
+    if unknown:
+        raise ValueError(f"unknown key {', '.join(sorted(unknown))}")
+    x, y = _plot_axis(spec, "x"), _plot_axis(spec, "y")
+    samples = spec.get("samples", PLOT_SAMPLES)
+    if isinstance(samples, bool) or not isinstance(samples, int) or not 2 <= samples <= MAX_SAMPLES:
+        raise ValueError(f"samples is a whole number from 2 to {MAX_SAMPLES}")
+    series = []
+    for k, item in enumerate(spec.get("series", [])):
+        name = item.get("name") if isinstance(item, dict) else None
+        if not isinstance(name, str) or not NAME.match(name):
+            raise ValueError(f"series {k}: give a name of letters, digits and _")
+        if name in (s["name"] for s in series):
+            raise ValueError(f"two series named {name}")
+        model = item.get("model")
+        if model not in PLOT_MODELS:
+            raise ValueError(f"{name}: unknown model {model!r}; known: {', '.join(sorted(PLOT_MODELS))}")
+        label = _plot_label(item, name) if "label" in item else name
+        series.append({"name": name, "label": label, "model": model,
+                       "given": {k2: v for k2, v in item.items() if k2 not in FIXED_SERIES_KEYS}})
+    if not 1 <= len(series) <= MAX_SERIES:
+        raise ValueError(f"give 1 to {MAX_SERIES} [[series]]")
+    by_name = {s["name"]: s for s in series}
+    hlines = _plot_items(spec, "hline", {"y", "label"}, MAX_RULES)
+    vlines = _plot_items(spec, "vline", {"x", "label"}, MAX_RULES)
+    for items, axis, key in ((hlines, y, "y"), (vlines, x, "x")):
+        for item in items:
+            label = _plot_label(item, f"{'h' if key == 'y' else 'v'}line")
+            item[key] = _plot_exact(item.get(key), f"{label}: {key}")
+            if not _inside(axis, item[key]):
+                raise ValueError(f"{label}: {key} = {si(item[key], axis['unit'])} is outside the {key} axis")
+    bands = _plot_items(spec, "band", {"x", "y", "label"}, MAX_RULES)
+    for item in bands:
+        label = _plot_label(item, "band")
+        key = "x" if "x" in item else "y"
+        span = item.get(key)
+        axis = x if key == "x" else y
+        if (("x" in item) == ("y" in item) or not isinstance(span, list) or len(span) != 2
+                or _plot_exact(span[0], label) >= _plot_exact(span[1], label)):
+            raise ValueError(f"{label}: give {key} as [from, to], from below to")
+        item[key] = [Fraction(span[0]), Fraction(span[1])]
+        if not all(_inside(axis, v) for v in item[key]):
+            raise ValueError(f"{label}: {key} runs outside the {key} axis")
+    marks = _plot_items(spec, "mark", {"series", "x", "y", "label"}, MAX_MARKS)
+    for item in marks:
+        label = _plot_label(item, "mark")
+        if ("x" in item) == ("y" in item):
+            raise ValueError(f"{label}: give x or y, not both")
+        if item.get("series") not in by_name:
+            raise ValueError(f"{label}: no series named {item.get('series')}")
+        key = "x" if "x" in item else "y"
+        item[key] = _plot_exact(item[key], f"{label}: {key}")
+        axis = x if key == "x" else y
+        if not _inside(axis, item[key]):
+            raise ValueError(f"{label}: {key} = {si(item[key], axis['unit'])} is outside the {key} axis")
+        model = by_name[item["series"]]["model"]
+        if key == "y" and PLOT_MODELS[model].inverse is None:
+            raise ValueError(f"{label}: {model} has no inverse, so it cannot solve for a y; give x")
+    states = []
+    for n, entry in enumerate(spec.get("state", [{}]) or [{}]):
+        sets = entry.get("set", {}) if isinstance(entry, dict) else None
+        if (not isinstance(sets, dict) or set(entry) - {"name", "set"} or not isinstance(entry.get("name", ""), str)
+                or not all(isinstance(v, dict) for v in sets.values())):
+            raise ValueError(f"state {n} is name (its caption) and set (series names to tables of values)")
+        for name, values in sets.items():
+            if name not in by_name:
+                raise ValueError(f"state {n} sets {name}, which is not a series")
+            fixed = set(values) & FIXED_SERIES_KEYS
+            if fixed:
+                raise ValueError(f"state {n}: {name}'s {', '.join(sorted(fixed))} cannot change; "
+                                 "a different curve is its own series")
+        states.append((entry.get("name", ""), sets))
+    if len(states) > MAX_PLOT_STATES:
+        raise ValueError(f"at most {MAX_PLOT_STATES} states")
+    plot = Plot(x, y, series, bands, hlines, vlines, marks, states, samples)
+    for n in range(len(states)):  # every state is worked out once here, so errors come early
+        for s in plot_series(plot, n):
+            plot_curve(plot, s)
+        plot_marks(plot, n)
+    return plot
+
+
+def plot_from_toml(text: str) -> Plot:
+    import tomllib
+
+    return load_plot(tomllib.loads(text, parse_float=Fraction))
+
+
+def plot_series(plot: Plot, n: int) -> list[dict]:
+    """The series in state ``n``: name, label, model and checked parameters, that state's values over
+    the file's."""
+    sets = plot.states[n][1]
+    return [{"name": s["name"], "label": s["label"], "model": s["model"],
+             "params": series_params(s["model"], {**s["given"], **sets.get(s["name"], {})}, s["name"])}
+            for s in plot.series]
+
+
+def plot_curve(plot: Plot, s: Mapping) -> list[tuple[Fraction, object]]:
+    """``plot.samples`` evenly spaced points from x min to x max, plus two points at each jump (the
+    sample there gives way to them), checked to stay on the y axis."""
+    model, p = PLOT_MODELS[s["model"]], s["params"]
+    lo, hi = plot.x["min"], plot.x["max"]
+    jumps = [j for j in (model.jumps(p) if model.jumps else []) if lo < j[0] <= hi]
+    at_jump = {j[0] for j in jumps}
+    pts = [(x, 0, model.evaluate(p, x)) for x in (lo + (hi - lo) * k / (plot.samples - 1) for k in range(plot.samples))
+           if x not in at_jump]
+    pts += [(x, 0, before) for x, before, _ in jumps] + [(x, 1, after) for x, _, after in jumps]
+    out = [(x, v) for x, _, v in sorted(pts, key=lambda e: (e[0], e[1]))]
+    bottom, top = plot.y["min"], plot.y["max"]
+    slack = float(top - bottom) * 1e-9
+    for x, v in out:
+        if not float(bottom) - slack <= float(v) <= float(top) + slack:
+            raise ValueError(f"{s['name']} leaves the y axis ({si(bottom, plot.y['unit'])} to "
+                             f"{si(top, plot.y['unit'])}) near x = {si(x, plot.x['unit'])}")
+    return out
+
+
+def plot_marks(plot: Plot, n: int) -> list[tuple[dict, object, object]]:
+    """Each mark in state ``n`` with its x and y: an x given is evaluated, a y given is solved for."""
+    by_name = {s["name"]: s for s in plot_series(plot, n)}
+    out = []
+    for m in plot.marks:
+        s = by_name[m["series"]]
+        model = PLOT_MODELS[s["model"]]
+        if "x" in m:
+            out.append((m, m["x"], model.evaluate(s["params"], m["x"])))
+            continue
+        try:
+            x = model.inverse(s["params"], m["y"])  # type: ignore[misc]
+        except ValueError:
+            raise ValueError(f"{m['label']}: {s['model']} never reaches {si(m['y'], plot.y['unit'])}"
+                             + (f" in state {n}" if n else "")) from None
+        if not _inside(plot.x, Fraction(x)):
+            raise ValueError(f"{m['label']}: solves to x = {si(Fraction(x), plot.x['unit'])}, outside the x axis"
+                             + (f" in state {n}" if n else ""))
+        out.append((m, x, m["y"]))
+    return out
+
+
+def _plot_words(label: str) -> str:
+    return f"{label.rstrip('.')}. {PLOT_NOTE}."
+
+
+class _Room:
+    """Where labels may go in one panel: inside ``bounds``, clear of what is already ``taken``."""
+
+    def __init__(self, bounds: tuple[float, float, float, float]):
+        self.bounds, self.taken = bounds, []
+
+    def block(self, x0: float, y0: float, x1: float, y1: float) -> None:
+        self.taken.append((min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)))
+
+    def trace(self, pts: Sequence[tuple[float, float]]) -> None:
+        """Block a drawn line, every 3 units along it."""
+        for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
+            steps = max(1, math.ceil(math.hypot(xb - xa, yb - ya) / 3))
+            for j in range(steps + 1):
+                x, y = xa + (xb - xa) * j / steps, ya + (yb - ya) * j / steps
+                self.block(x - 1, y - 1, x + 1, y + 1)
+
+    def place(self, text: str, candidates: Sequence[tuple[float, float, str]]) -> tuple[float, float, str]:
+        """The first candidate (x, baseline y, anchor), slid sideways into the bounds when it sticks out,
+        whose box is clear; when none is, the one crossing the fewest things."""
+        w = CHAR_W * len(text)
+        x0, y0, x1, y1 = self.bounds
+        best: tuple[int, tuple[float, float, str], tuple[float, float, float, float]] | None = None
+        for x, y, anchor in candidates:
+            start = x - w if anchor == "end" else x
+            x += max(0.0, x0 - start) - max(0.0, start + w - x1)
+            box = (x - w if anchor == "end" else x, y - 10, x if anchor == "end" else x + w, y + 3)
+            if box[1] < y0 or box[3] > y1:
+                continue
+            hits = sum(box[0] < t[2] and t[0] < box[2] and box[1] < t[3] and t[1] < box[3] for t in self.taken)
+            if best is None or hits < best[0]:
+                best = (hits, (x, y, anchor), box)
+            if not hits:
+                break
+        if best is None:
+            x, y, anchor = candidates[0]
+            best = (0, candidates[0], (x - w if anchor == "end" else x, y - 10, x if anchor == "end" else x + w, y + 3))
+        self.taken.append(best[2])
+        return best[1]
+
+
+def plot_svg(plot: Plot, ident: str, label: str) -> str:
+    xu, yu = plot.x["unit"], plot.y["unit"]
+    longest = max(len(s["label"]) for s in plot.series)
+    right = max(30.0, 14 + CHAR_W * longest)
+    width = PL_LEFT + PL_W + right
+    caption = PL_CAPTION if any(name for name, _ in plot.states) else 0
+    panel = caption + PL_TOP + PL_H + PL_BOTTOM
+    height = panel * len(plot.states) + PL_NOTE
+    left, end = PL_LEFT, PL_LEFT + PL_W
+    xlo, xspan = float(plot.x["min"]), float(plot.x["max"] - plot.x["min"])
+    ylo, yspan = float(plot.y["min"]), float(plot.y["max"] - plot.y["min"])
+
+    def px(x: object) -> float:
+        return left + (float(x) - xlo) / xspan * PL_W  # type: ignore[arg-type]
+
+    out = [_svg_open("plot", ident, _plot_words(label), width, height)]
+    for n, (name, _) in enumerate(plot.states):
+        top = n * panel + caption + PL_TOP
+        bottom = top + PL_H
+
+        def py(y: object) -> float:
+            return bottom - (float(y) - ylo) / yspan * PL_H  # type: ignore[arg-type]
+
+        room = _Room((left + 2, top - 22, width - 2, bottom - 2))
+        body = [f'<g class="kd-pl-state" id="{ident}-s{n}" data-state="{n}">']
+        if name:
+            body.append(_text(4, n * panel + 16, "kd-pl-caption", name, "start"))
+        body.append(_text(4, top - 12, "kd-pl-title", plot.y["quantity"], "start"))
+        body.append(_text(left + PL_W / 2, bottom + 40, "kd-pl-title", plot.x["quantity"]))
+        ticks = []
+        for axis, along in ((plot.x, True), (plot.y, False)):
+            for k in range(int((axis["max"] - axis["min"]) / axis["tick"]) + 1):
+                v = axis["min"] + k * axis["tick"]
+                if along:
+                    ticks.append(f"M{_num(px(v))} {_num(bottom)}v5")
+                    body.append(_text(px(v), bottom + 18, "kd-pl-tick", si(v, axis["unit"])))
+                else:
+                    ticks.append(f"M{_num(left)} {_num(py(v))}h-5")
+                    body.append(_text(left - 8, py(v) + 4, "kd-pl-tick", si(v, axis["unit"]), "end"))
+        body.append(f'<path class="kd-tick" d="{"".join(ticks)}"/>')
+        body.append(f'<path class="kd-pl-axis" d="M{_num(left)} {_num(top)}V{_num(bottom)}H{_num(end)}"/>')
+        series = plot_series(plot, n)
+        curves = [[(px(x), py(v)) for x, v in plot_curve(plot, s)] for s in series]
+        for pts in curves:
+            room.trace(pts)
+        marks = plot_marks(plot, n)
+        for _, mx, my in marks:
+            room.trace([(px(mx), bottom), (px(mx), py(my)), (left, py(my))])
+        for item in plot.hlines:
+            room.trace([(left, py(item["y"])), (end, py(item["y"]))])
+        for item in plot.vlines:
+            room.trace([(px(item["x"]), top), (px(item["x"]), bottom)])
+        for item in plot.bands:
+            xa, xb = (px(item["x"][0]), px(item["x"][1])) if "x" in item else (left, end)
+            ya, yb = (py(item["y"][1]), py(item["y"][0])) if "y" in item else (top, bottom)
+            room.trace([(xa, ya), (xb, ya), (xb, yb), (xa, yb), (xa, ya)])
+        # Series names at the right end of their curves, pushed apart so none overlap.
+        ends = sorted(range(len(series)), key=lambda j: curves[j][-1][1])
+        name_y: dict[int, float] = {}
+        for j in ends:
+            name_y[j] = max(curves[j][-1][1] + 4, max(name_y.values(), default=-1e9) + 14)
+        for j, y in name_y.items():
+            room.block(end + 6, y - 10, end + 6 + CHAR_W * len(series[j]["label"]), y + 3)
+        for item in plot.bands:
+            if "x" in item:
+                xa, xb, ya, yb = px(item["x"][0]), px(item["x"][1]), top, bottom
+                spot = [(xa + 5, top + 14, "start"), (xa + 5, bottom - 6, "start"), (xb - 5, top + 14, "end")]
+                lo_hi = f'data-axis="x" data-from="{si(item["x"][0], xu)}" data-to="{si(item["x"][1], xu)}"'
+            else:
+                xa, xb, ya, yb = left, end, py(item["y"][1]), py(item["y"][0])
+                spot = [(left + 6, ya + 14, "start"), (end - 4, ya + 14, "end"), (left + 6, yb - 6, "start")]
+                lo_hi = f'data-axis="y" data-from="{si(item["y"][0], yu)}" data-to="{si(item["y"][1], yu)}"'
+            tx, ty, anchor = room.place(item["label"], spot)
+            body.append(f'<g class="kd-pl-band" {lo_hi}><rect class="kd-pl-area" x="{_num(xa)}" y="{_num(ya)}" '
+                        f'width="{_num(xb - xa)}" height="{_num(yb - ya)}"/>'
+                        f'{_text(tx, ty, "kd-pl-ann", item["label"], anchor)}</g>')
+        for item in plot.hlines:
+            y, words = py(item["y"]), f'{item["label"]}, {si(item["y"], yu)}'
+            tx, ty, anchor = room.place(words, [(end - 4, y - 5, "end"), (end - 4, y + 15, "end"),
+                                                (left + 6, y - 5, "start"), (left + 6, y + 15, "start")])
+            body.append(f'<g class="kd-pl-hline" data-y="{si(item["y"], yu)}"><path class="kd-pl-rule" '
+                        f'd="M{_num(left)} {_num(y)}H{_num(end)}"/>{_text(tx, ty, "kd-pl-ann", words, anchor)}</g>')
+        for item in plot.vlines:
+            x, words = px(item["x"]), f'{item["label"]}, {si(item["x"], xu)}'
+            tx, ty, anchor = room.place(words, [(x + 5, top + 14, "start"), (x - 5, top + 14, "end"),
+                                                (x + 5, bottom - 6, "start"), (x - 5, bottom - 6, "end")])
+            body.append(f'<g class="kd-pl-vline" data-x="{si(item["x"], xu)}"><path class="kd-pl-rule" '
+                        f'd="M{_num(x)} {_num(top)}V{_num(bottom)}"/>{_text(tx, ty, "kd-pl-ann", words, anchor)}</g>')
+        for j, (s, pts) in enumerate(zip(series, curves)):
+            body.append(f'<g class="kd-pl-series" data-series="{s["name"]}" data-model="{s["model"]}">'
+                        '<polyline class="kd-pl-curve" points="'
+                        + " ".join(f"{_num(x)},{_num(y)}" for x, y in pts) + '"/>'
+                        + _text(end + 6, name_y[j], "kd-pl-name", s["label"], "start") + "</g>")
+        by_name = {s["name"]: s for s in series}
+        for k, (m, mx, my) in enumerate(marks):
+            x, y = px(mx), py(my)
+            s = by_name[m["series"]]
+            ahead = PLOT_MODELS[s["model"]].evaluate(s["params"], Fraction(mx) + plot.x["tick"] / 100)
+            rising = py(ahead) < y - 0.01
+            words = f'{m["label"]}: {si(my, yu)}' if "x" in m else f'{m["label"]}: {si(Fraction(mx), xu)}'
+            below, above = [(x + 8, y + 16, "start"), (x - 8, y - 8, "end")], [(x + 8, y - 8, "start"), (x - 8, y + 16, "end")]
+            more = [(x + 8, y + 30, "start"), (x - 8, y - 22, "end"), (x + 8, y - 22, "start"), (x - 8, y + 30, "end")]
+            tx, ty, anchor = room.place(words, (below + above if rising else above + below) + more)
+            body.append(f'<g class="kd-pl-mark" id="{ident}-s{n}-m{k}" data-series="{m["series"]}" '
+                        f'data-label="{_esc(m["label"])}" data-at="{si(Fraction(mx), xu)}" data-value="{si(my, yu)}">'
+                        f'<path class="kd-pl-guide" d="M{_num(x)} {_num(bottom)}V{_num(y)}H{_num(left)}"/>'
+                        f'<circle class="kd-dot" cx="{_num(x)}" cy="{_num(y)}" r="3.5"/>'
+                        f'{_text(tx, ty, "kd-pl-ann", words, anchor)}</g>')
+        body.append("</g>")
+        out.extend(body)
+    out.append(_text(4, height - 8, "kd-note", PLOT_NOTE, "start"))
+    out.append("</svg>")
+    return "".join(out) + "\n"
+
+
+def plot_html(plot: Plot, ident: str, label: str) -> str:
+    head = ('<th scope="col">State</th><th scope="col">Series</th><th scope="col">Mark</th>'
+            f'<th scope="col">{_esc(plot.x["quantity"])}</th><th scope="col">{_esc(plot.y["quantity"])}</th>')
+    body = ""
+    for n, (name, _) in enumerate(plot.states):
+        labels = {s["name"]: s["label"] for s in plot.series}
+        for k, (m, x, y) in enumerate(plot_marks(plot, n)):
+            body += (f'<tr data-state="{n}" data-mark="{k}"><td>{_esc(name or str(n))}</td>'
+                     f'<td>{_esc(labels[m["series"]])}</td><th scope="row">{_esc(m["label"])}</th>'
+                     f'<td>{si(Fraction(x), plot.x["unit"])}</td><td>{si(Fraction(y), plot.y["unit"])}</td></tr>')
+    return (f'<table class="kd-table kd-pl-table" id="{ident}-table"><caption>{_esc(_plot_words(label))}</caption>'
+            f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
+
+
 # --- command line -----------------------------------------------------------------------------------
 
 def _pairs(items: Sequence[str], what: str) -> dict[str, str]:
@@ -2653,6 +3822,30 @@ def _rows_arg(text: str) -> list[int]:
         return [int(m) for m in text.split(",") if m.strip()]
     except ValueError:
         raise ValueError(f"--group lists truth table rows as whole numbers, comma separated: {text!r}") from None
+
+
+def _marked_arg(text: str, count: int) -> list[int]:
+    """``--mark ROWS``: distinct truth table rows, 0 to count - 1."""
+    try:
+        rows = [int(m) for m in text.split(",") if m.strip()]
+    except ValueError:
+        rows = []
+    if not rows:
+        raise ValueError(f"--mark lists truth table rows as whole numbers, comma separated: {text!r}")
+    for r in rows:
+        if not 0 <= r < count:
+            raise ValueError(f"--mark {r}: not a row; give 0 to {count - 1}")
+        if rows.count(r) > 1:
+            raise ValueError(f"--mark names row {r} twice")
+    return rows
+
+
+def stuck_arg(text: str) -> tuple[str, int]:
+    """``--stuck NET=0|1``: one net held at 0 or 1."""
+    match = re.fullmatch(r"([A-Za-z_][A-Za-z0-9_]*)=([01])", text)
+    if not match:
+        raise argparse.ArgumentTypeError(f"give NET=0 or NET=1: {text!r}")
+    return match.group(1), int(match.group(2))
 
 
 def _int(text: str) -> int:
@@ -2680,6 +3873,8 @@ def parser() -> argparse.ArgumentParser:
     tt.add_argument("--out", action="append", required=True, help="NAME=EXPRESSION, for example 'y=a & ~b'")
     tt.add_argument("--expect", action="append", default=[], help="NAME=BITS: the column you expect, row 0 first")
     tt.add_argument("--steps", action="store_true", help="svg only: row k is the stepper's part at step k")
+    tt.add_argument("--mark", metavar="ROWS", help="mark these rows (numbered from 0, comma separated) with a "
+                    "class and the word 'marked'")
     common(tt)
     gate = sub.add_parser("gate", help="a gate symbol (svg) or its truth table (html), for the kit's gates player")
     gate.add_argument("--type", dest="kind", required=True, choices=sorted(GATE_BASE))
@@ -2710,6 +3905,9 @@ def parser() -> argparse.ArgumentParser:
 
     circuit = sub.add_parser("circuit", help="a small circuit of gates (svg) or its table of rows (html)")
     circuit.add_argument("--netlist", required=True, help="a TOML netlist; see knowledge-src/README.md")
+    circuit.add_argument("--stuck", type=stuck_arg, metavar="NET=0|1",
+                         help="draw the circuit with this net stuck at 0 or 1, and (html) the good and faulty "
+                         "outputs with the rows that detect it marked")
     common(circuit)
 
     bits = sub.add_parser("bits", help="a row of bits with weights, read unsigned, signed and hex")
@@ -2772,6 +3970,15 @@ def parser() -> argparse.ArgumentParser:
     cv.add_argument("--x-label", help="the x axis title (default the variable's name)")
     cv.add_argument("--y-label", help="the y axis title (default the model's)")
     common(cv)
+    schematic = sub.add_parser("schematic", help="a small electrical circuit, solved at build time (svg), "
+                               "or its values (html)")
+    schematic.add_argument("--schematic", required=True, help="a TOML file: nodes, parts, states, show "
+                           "(knowledge-src/README.md, \"Schematics\")")
+    common(schematic)
+    plot = sub.add_parser("plot", help="curves computed from an equation (svg), or its marks (html)")
+    plot.add_argument("--spec", required=True, help="a TOML file: axes, series, bands, lines, marks, states "
+                      "(knowledge-src/README.md, \"Plots\")")
+    common(plot)
     folder = sub.add_parser("folder", help="regenerate every [[picture]] in FOLDER/run.toml")
     folder.add_argument("folder")
     folder.add_argument("--check", action="store_true", help="write nothing; exit 1 if a picture differs")
@@ -2844,9 +4051,10 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
         inputs = [s.strip() for s in args.inputs.split(",") if s.strip()]
         outputs = _pairs(args.out, "--out")
         rows = truth_rows(inputs, outputs, _pairs(args.expect, "--expect"))
+        marked = _marked_arg(args.mark, len(rows)) if args.mark is not None else []
         if args.format == "svg":
-            return truth_table_svg(inputs, list(outputs), rows, args.id, args.label, args.steps)
-        return truth_table_html(inputs, list(outputs), rows, args.id, args.label)
+            return truth_table_svg(inputs, list(outputs), rows, args.id, args.label, args.steps, marked)
+        return truth_table_html(inputs, list(outputs), rows, args.id, args.label, marked)
     if args.command == "kmap":
         inputs = [s.strip() for s in args.inputs.split(",") if s.strip()]
         output = _pairs([args.out], "--out")
@@ -2867,7 +4075,7 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
                                answer_attr(args.answer_for) if args.answer else "")
     if args.command == "circuit":
         c = circuit_from_toml((base / args.netlist).read_text(encoding="utf-8"))
-        return (circuit_svg if args.format == "svg" else circuit_html)(c, args.id, args.label)
+        return (circuit_svg if args.format == "svg" else circuit_html)(c, args.id, args.label, args.stuck)
     if args.command == "bits":
         draw = bits_svg if args.format == "svg" else bits_html
         return draw(args.value, args.width, args.signed, args.id, args.label, args.readings,
@@ -2890,6 +4098,12 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
     if args.command == "curve":
         cv = Curve(args.model, args.x, args.param, args.samples, args.mark, args.state, args.x_label, args.y_label)
         return (curve_svg if args.format == "svg" else curve_html)(cv, args.id, args.label)
+    if args.command == "schematic":
+        sch = schematic_from_toml((base / args.schematic).read_text(encoding="utf-8"))
+        return (schematic_svg if args.format == "svg" else schematic_html)(sch, args.id, args.label)
+    if args.command == "plot":
+        plot = plot_from_toml((base / args.spec).read_text(encoding="utf-8"))
+        return (plot_svg if args.format == "svg" else plot_html)(plot, args.id, args.label)
     vcd = parse_vcd((base / args.vcd).read_text(encoding="utf-8"))
     names = [s.strip() for s in args.signals.split(",") if s.strip()]
     draw = wave_svg if args.format == "svg" else wave_html

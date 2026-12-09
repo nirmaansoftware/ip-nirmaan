@@ -1,0 +1,38 @@
+# ec-04's curve (docs/knowledge-blueprints/electricity-for-chips.md): a 1.0 V step charging 50 fF
+# through 2 kOhm, so tau = RC = 100 ps. knowledge_draw.py plot computes every point from
+# v = vf + (v0 - vf) e^(-(t - t0)/RC); the mark at 0.9 V is solved through the inverse. Nothing here
+# is a simulator run, and the drawing says so.
+
+[x]
+quantity = "time"
+unit = "s"
+min = 0
+max = 5e-10
+tick = 1e-10
+
+[y]
+quantity = "voltage"
+unit = "V"
+min = 0
+max = 1
+tick = 0.2
+
+[[series]]
+name = "v"
+label = "v(t)"
+model = "rc"
+quantity = "voltage"
+v0 = 0
+vf = 1.0
+r = 2000
+c = 50e-15
+
+[[mark]]
+series = "v"
+label = "τ"
+x = 1e-10
+
+[[mark]]
+series = "v"
+label = "0.9"
+y = 0.9

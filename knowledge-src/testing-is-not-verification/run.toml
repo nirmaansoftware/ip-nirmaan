@@ -1,0 +1,16 @@
+# The pictures of /knowledge/testing-is-not-verification/, drawn by scripts/knowledge_draw.py (no recorded run).
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/testing-is-not-verification --check
+# Every column is drawn with --expect: the drawer evaluates each expression for all four rows and fails on
+# any row that disagrees with the column written here by hand.
+
+[[picture]]
+out = "four-columns.svg"
+argv = ["truth-table", "--in", "A,B", "--out", "asked=A & B", "--out", "design=A | B", "--out", "copy1=A | B", "--out", "copy2=B", "--expect", "asked=0001", "--expect", "design=0111", "--expect", "copy1=0111", "--expect", "copy2=0101", "--steps", "--id", "tt", "--label", "Table of outputs for inputs A and B, four columns. asked (A AND B): 0, 0, 0, 1. design (A OR B): 0, 1, 1, 1. copy1, built right: 0, 1, 1, 1. copy2, input A held at 0: 0, 1, 0, 1."]
+
+[[picture]]
+out = "try-gate.svg"
+argv = ["gate", "--type", "or", "--in", "A,B", "--out", "design", "--expect", "design=0111", "--id", "try-or", "--label", "The design: an OR gate with inputs A and B"]
+
+[[picture]]
+out = "try-table.html"
+argv = ["truth-table", "--in", "A,B", "--out", "design=A | B", "--out", "copy2=B", "--out", "moved=A", "--expect", "design=0111", "--expect", "copy2=0101", "--expect", "moved=0011", "--id", "try", "--label", "design (A OR B), copy2 (A held at 0) and moved (B held at 0)", "--format", "html"]
