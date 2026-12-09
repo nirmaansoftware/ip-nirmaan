@@ -1,0 +1,32 @@
+# The recorded runs behind /knowledge/lint-and-coding-style/ (council record 2026-12-07, C17). Paths are
+# relative to this folder; see knowledge-src/README.md and this folder's README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/lint-and-coding-style
+# Check:  python3 scripts/knowledge_record.py --suite ~/oss-cad-suite --verify knowledge-src/lint-and-coding-style
+#
+# Wrong on purpose (blueprint builder rules): count_planted.sv, count_fix1.sv to count_fix3.sv and
+# nibble_bare.sv, quiz_latch.sv and quiz_width.sv only warn, so they are linted with -Wno-fatal (exit 0); the warning names each run must
+# report are listed in docs/knowledge-factcheck/lint-and-coding-style.md, "Runs". sens_list.sv is wrong on
+# purpose and lints clean, which is what the page says. count_none.sv is an error: the last step.
+
+inputs = ["count_planted.sv", "count_fix1.sv", "count_fix2.sv", "count_fix3.sv", "count10.sv", "count_right.sv",
+          "count10_tb.sv", "low_nibble.sv", "nibble_bare.sv", "sens_list.sv", "quiz_latch.sv",
+          "quiz_width.sv", "count_none.sv"]
+outputs = []
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "count_planted.sv"],
+  ["iverilog", "-g2012", "-o", "planted.vvp", "count_planted.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "planted.vvp", "count_planted.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "count_fix1.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "count_fix2.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "count_fix3.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "count10.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "count10_tb.sv", "count10.sv", "count_right.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "count10.vvp", "count10.sv", "count_right.sv", "count10_tb.sv"],
+  ["vvp", "-n", "count10.vvp"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "low_nibble.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "nibble_bare.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "sens_list.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "quiz_latch.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "quiz_width.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "none.vvp", "count_none.sv"],
+]

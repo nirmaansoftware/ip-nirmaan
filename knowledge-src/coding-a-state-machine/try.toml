@@ -1,0 +1,25 @@
+# Try it on /knowledge/coding-a-state-machine/: the same machine as crossing.toml, with the
+# stimulus of try_tb.sv sampled at the rising edges at 20, 30, ..., 90 ns (clocks 1 to 8). Inputs
+# in order req, tick; "-" is either value. Moore outputs in order go, walk. The presses in WALK
+# and ENDING (clocks 3 to 5) are on no arrow out of those states.
+kind = "moore"
+inputs = ["req", "tick"]
+outputs = ["go", "walk"]
+reset = "GO"
+sequence = ["10", "01", "10", "11", "10", "01", "01", "10"]
+states = [
+  { name = "GO", out = "10" },
+  { name = "STOPPING", out = "00" },
+  { name = "WALK", out = "01" },
+  { name = "ENDING", out = "00" },
+]
+transitions = [
+  { from = "GO", to = "GO", on = "0-" },
+  { from = "GO", to = "STOPPING", on = "1-" },
+  { from = "STOPPING", to = "STOPPING", on = "-0" },
+  { from = "STOPPING", to = "WALK", on = "-1" },
+  { from = "WALK", to = "WALK", on = "-0" },
+  { from = "WALK", to = "ENDING", on = "-1" },
+  { from = "ENDING", to = "ENDING", on = "-0" },
+  { from = "ENDING", to = "GO", on = "-1" },
+]

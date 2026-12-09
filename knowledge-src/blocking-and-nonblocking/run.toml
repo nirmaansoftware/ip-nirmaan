@@ -1,0 +1,43 @@
+# The recorded run behind /knowledge/blocking-and-nonblocking/ and the picture drawn from it (council
+# record 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/blocking-and-nonblocking
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/blocking-and-nonblocking --check
+#
+# The files written with = are wrong on purpose (the page labels its one shown snippet "Wrong on
+# purpose: lint reports BLKSEQ"): they are linted with -Wno-fatal and their logs must name BLKSEQ (two
+# warnings in shift_blocking.sv, four in swap_blocking.sv, three in chain_blocking.sv). The bench steps
+# lint every file with every warning on except BLKSEQ, which only those three files raise.
+
+inputs = ["shift_nonblocking.sv", "shift_blocking.sv", "swap_nonblocking.sv", "swap_blocking.sv", "blocking_tb.sv",
+          "chain_nonblocking.sv", "chain_blocking.sv", "chain_tb.sv"]
+outputs = ["blocking.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "shift_nonblocking.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "swap_nonblocking.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "chain_nonblocking.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "shift_blocking.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "swap_blocking.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "chain_blocking.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-BLKSEQ", "-j", "1", "--timing", "blocking_tb.sv", "shift_nonblocking.sv", "shift_blocking.sv", "swap_nonblocking.sv", "swap_blocking.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "blocking.vvp", "shift_nonblocking.sv", "shift_blocking.sv", "swap_nonblocking.sv", "swap_blocking.sv", "blocking_tb.sv"],
+  ["vvp", "-n", "blocking.vvp"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-BLKSEQ", "-j", "1", "--timing", "chain_tb.sv", "chain_nonblocking.sv", "chain_blocking.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "chain.vvp", "chain_nonblocking.sv", "chain_blocking.sv", "chain_tb.sv"],
+  ["vvp", "-n", "chain.vvp"],
+  ["yosys", "-q", "-p", "read_verilog -sv shift_nonblocking.sv; synth -top shift_nonblocking; tee -o /dev/stdout stat"],
+  ["yosys", "-q", "-p", "read_verilog -sv shift_blocking.sv; synth -top shift_blocking; tee -o /dev/stdout stat"],
+]
+
+# The central picture: both shift registers, every change from 0 to 40 ns. q2 and q2b are the predict
+# answer, marked by the drawer, so clk, d, q1 and q1b stay in view while the reader predicts.
+[[picture]]
+out = "shift-wave.svg"
+argv = ["wave", "--vcd", "blocking.vcd", "--signals", "blocking_tb.clk=clk,blocking_tb.d=d,blocking_tb.q1=q1,blocking_tb.q2=q2,blocking_tb.q1b=q1b,blocking_tb.q2b=q2b",
+        "--to", "40", "--id", "bnw", "--answer", "q2", "--answer", "q2b",
+        "--label", "Waveform of the recorded run, 0 to 40 ns. clk rises at 5, 15, 25 and 35 ns; d is 1 from 12 to 22 ns. q1 and q1b are the first stages; the second stages, q2 and q2b, are in the table below."]
+
+[[picture]]
+out = "shift-wave.html"
+argv = ["wave", "--vcd", "blocking.vcd", "--signals", "blocking_tb.clk=clk,blocking_tb.d=d,blocking_tb.q1=q1,blocking_tb.q2=q2,blocking_tb.q1b=q1b,blocking_tb.q2b=q2b",
+        "--to", "40", "--id", "bnw", "--answer", "q2", "--answer", "q2b", "--format", "html",
+        "--label", "The run, change by change"]

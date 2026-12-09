@@ -1,0 +1,64 @@
+# The recorded runs behind /knowledge/parameters-and-generate/ and the pictures drawn for it (council
+# record 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/parameters-and-generate
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/parameters-and-generate --check
+
+inputs = ["full_adder.sv", "addn.sv", "add_pair.sv", "count_to.sv", "opt_reg.sv", "pick.sv",
+          "addn_tb.sv", "count_to_tb.sv", "clog2_tb.sv", "clog2_elab.sv", "pick_tb.sv"]
+outputs = []
+steps = [
+  # Lint: every snippet on the page, then the runs behind them (benches with --timing).
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "addn.sv", "full_adder.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "add_pair.sv", "addn.sv", "full_adder.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "count_to.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "opt_reg.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "addn_tb.sv", "addn.sv", "full_adder.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "count_to_tb.sv", "count_to.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "clog2_tb.sv"],
+  # Verilator prints $clog2(N) for N = 0 to 256 while it elaborates (the $info lines).
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "clog2_elab.sv"],
+  # Icarus: every sum for N = 2, 4, 6 and 8, and the worked example; count_to reaching 64; $clog2(0 to 256).
+  ["iverilog", "-g2012", "-Wall", "-o", "addn.vvp", "full_adder.sv", "addn.sv", "addn_tb.sv"],
+  ["vvp", "-n", "addn.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "count_to.vvp", "count_to.sv", "count_to_tb.sv"],
+  ["vvp", "-n", "count_to.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "clog2.vvp", "clog2_tb.sv"],
+  ["vvp", "-n", "clog2.vvp"],
+  # Yosys: what elaboration makes of addn for N = 2, 4, 6 and 8 (the central picture), of add_pair,
+  # count_to and opt_reg with REG = 1 and REG = 0.
+  ["yosys", "-q", "-p", "read_verilog -sv full_adder.sv addn.sv; chparam -set N 2 addn; hierarchy -check -top addn; tee -o /dev/stdout stat; tee -o /dev/stdout select -list addn/t:full_adder"],
+  ["yosys", "-q", "-p", "read_verilog -sv full_adder.sv addn.sv; chparam -set N 4 addn; hierarchy -check -top addn; tee -o /dev/stdout stat; tee -o /dev/stdout select -list addn/t:full_adder"],
+  ["yosys", "-q", "-p", "read_verilog -sv full_adder.sv addn.sv; chparam -set N 6 addn; hierarchy -check -top addn; tee -o /dev/stdout stat; tee -o /dev/stdout select -list addn/t:full_adder"],
+  ["yosys", "-q", "-p", "read_verilog -sv full_adder.sv addn.sv; chparam -set N 8 addn; hierarchy -check -top addn; tee -o /dev/stdout stat; tee -o /dev/stdout select -list addn/t:full_adder"],
+  ["yosys", "-q", "-p", "read_verilog -sv full_adder.sv addn.sv add_pair.sv; hierarchy -check -top add_pair; tee -o /dev/stdout select -list */t:full_adder"],
+  ["yosys", "-q", "-p", "read_verilog -sv count_to.sv; hierarchy -check -top count_to; proc; tee -o /dev/stdout stat -width"],
+  ["yosys", "-q", "-p", "read_verilog -sv opt_reg.sv; hierarchy -check -top opt_reg; proc; tee -o /dev/stdout stat -width"],
+  ["yosys", "-q", "-p", "read_verilog -sv opt_reg.sv; chparam -set REG 0 opt_reg; hierarchy -check -top opt_reg; proc; tee -o /dev/stdout stat -width"],
+  # Go deeper, wrong on purpose: pick with N = 1 declares sel as [-1:0]. Lint warns (ASCRANGE,
+  # WIDTHTRUNC, UNUSEDSIGNAL; -Wno-fatal, exit 0); Icarus shows that sel has 2 bits.
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "--timing", "pick_tb.sv", "pick.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "pick.vvp", "pick.sv", "pick_tb.sv"],
+  ["vvp", "-n", "pick.vvp"],
+]
+
+# The bit register of stop 3: three address bits, every pattern read unsigned (0 to 7).
+[[picture]]
+out = "addr3-bits.svg"
+argv = ["bits", "--value", "5", "--width", "3", "--readings", "unsigned", "--id", "ab",
+        "--label", "Three address bits, 101, read as unsigned 5"]
+
+[[picture]]
+out = "addr3-states.html"
+argv = ["bit-states", "--width", "3", "--readings", "unsigned", "--id", "ab",
+        "--label", "Every pattern of three address bits"]
+
+# The worked example: the operands of addn with N = 6, as the run applies them.
+[[picture]]
+out = "a45-bits.svg"
+argv = ["bits", "--value", "45", "--width", "6", "--readings", "unsigned", "--id", "wa",
+        "--label", "a, six bits: 101101, unsigned 45"]
+
+[[picture]]
+out = "b30-bits.svg"
+argv = ["bits", "--value", "30", "--width", "6", "--readings", "unsigned", "--id", "wb",
+        "--label", "b, six bits: 011110, unsigned 30"]

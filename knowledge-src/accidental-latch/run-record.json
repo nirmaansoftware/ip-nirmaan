@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "en_latch.sv": "f0425e2f2f21a045d87d2802765d8fbe339c3938afd5c316581d7a3945fdae78",
+    "unit_empty.sv": "54936071233ff356a7ac3aa128737d54f09d18b06e1ec582b85720afc6f3ae0f",
+    "unit_first.sv": "46dd94e6d4793eb3f84d549c08331336fb7fbc7c910781721e2788658b8e7309",
+    "unit_fixed.sv": "4f0c47fb9746d44d9beb1ab5a7cc112bce7e40dcbf6b02bcf03bc49d7f56f7dd",
+    "unit_latch.sv": "70d2106a167732d1f910a0e05cbba645e82150cc75be227473659696956ecb0f",
+    "unit_tb.sv": "0d044dc6012f6d62fb30e90c1b28bdc9806c4c15fa28063d3816bcaaed8469d7"
+  },
+  "outputs": {
+    "unit.vcd": "ff0d8abd215b0ffdb0f97b4f442c7d45cfe14da143cd66e14370c36c43417222"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 unit_latch.sv",
+      "exit_code": 0,
+      "log_lines": 14,
+      "log_sha256": "07aa5efa931429af250e7fd6542a900e4273f278099d90545e1e0ea43595e4a6",
+      "output": [
+        "%Warning-CASEINCOMPLETE: unit_latch.sv:10:9: Case values incompletely covered (example pattern 0x3)",
+        "   10 |         case (op)",
+        "      |         ^~~~",
+        "                         ... For warning description see https:/<path>/CASEINCOMPLETE?v=5.053",
+        "                         ... Use \"/* verilator lint_off CASEINCOMPLETE */\" and lint_on around source to disable this message.",
+        "%Warning-LATCH: unit_latch.sv:9:5: Latch inferred for signal 'y' (not all control paths of combinational always assign a value)",
+        "                                 : ... Suggest use of always_latch for intentional latches",
+        "    9 |     always_comb begin",
+        "      |     ^~~~~~~~~~~",
+        "                ... For warning description see https:/<path>/LATCH?v=5.053",
+        "                ... Use \"/* verilator lint_off LATCH */\" and lint_on around source to disable this message.",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.014 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 unit_fixed.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "ec04b40f04d6798d90ceb55fc51ba7a997dca4aa6a0c979e46e72f6612d4a870",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.014 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 unit_first.sv",
+      "exit_code": 0,
+      "log_lines": 8,
+      "log_sha256": "888ab3260e1bb18679cd411b37d12a5a446dd71c162eed3b5986dc0d0d0f970f",
+      "output": [
+        "%Warning-CASEINCOMPLETE: unit_first.sv:13:9: Case values incompletely covered (example pattern 0x3)",
+        "   13 |         case (op)",
+        "      |         ^~~~",
+        "                         ... For warning description see https:/<path>/CASEINCOMPLETE?v=5.053",
+        "                         ... Use \"/* verilator lint_off CASEINCOMPLETE */\" and lint_on around source to disable this message.",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.014 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 unit_empty.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "ec04b40f04d6798d90ceb55fc51ba7a997dca4aa6a0c979e46e72f6612d4a870",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.014 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 en_latch.sv",
+      "exit_code": 0,
+      "log_lines": 9,
+      "log_sha256": "1a04a337445ae7c4d9e98afaf63e8dd3b80731d569938e22d4064e7ec28ac5e7",
+      "output": [
+        "%Warning-LATCH: en_latch.sv:8:5: Latch inferred for signal 'q' (not all control paths of combinational always assign a value)",
+        "                               : ... Suggest use of always_latch for intentional latches",
+        "    8 |     always_comb begin",
+        "      |     ^~~~~~~~~~~",
+        "                ... For warning description see https:/<path>/LATCH?v=5.053",
+        "                ... Use \"/* verilator lint_off LATCH */\" and lint_on around source to disable this message.",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.013 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 --timing unit_tb.sv unit_latch.sv unit_fixed.sv unit_first.sv unit_empty.sv en_latch.sv",
+      "exit_code": 0,
+      "log_lines": 29,
+      "log_sha256": "5647a587c3149dacc2f11b1850481a6ace210609afe96716a00a6546ebcd3f68",
+      "output": [
+        "%Warning-CASEINCOMPLETE: unit_latch.sv:10:9: Case values incompletely covered (example pattern 0x3)",
+        "   10 |         case (op)",
+        "      |         ^~~~",
+        "                         ... For warning description see https:/<path>/CASEINCOMPLETE?v=5.053",
+        "                         ... Use \"/* verilator lint_off CASEINCOMPLETE */\" and lint_on around source to disable this message.",
+        "%Warning-CASEINCOMPLETE: unit_first.sv:13:9: Case values incompletely covered (example pattern 0x3)",
+        "   13 |         case (op)",
+        "      |         ^~~~",
+        "%Warning-LATCH: unit_latch.sv:9:5: Latch inferred for signal 'unit_tb.yl_b' (not all control paths of combinational always assign a value)",
+        "                                 : ... Suggest use of always_latch for intentional latches",
+        "    9 |     always_comb begin",
+        "      |     ^~~~~~~~~~~",
+        "                ... For warning description see https:/<path>/LATCH?v=5.053",
+        "                ... Use \"/* verilator lint_off LATCH */\" and lint_on around source to disable this message.",
+        "%Warning-LATCH: unit_latch.sv:9:5: Latch inferred for signal 'unit_tb.yl_a' (not all control paths of combinational always assign a value)",
+        "                                 : ... Suggest use of always_latch for intentional latches",
+        "    9 |     always_comb begin",
+        "      |     ^~~~~~~~~~~",
+        "%Warning-LATCH: unit_latch.sv:9:5: Latch inferred for signal 'unit_tb.y_latch' (not all control paths of combinational always assign a value)",
+        "                                 : ... Suggest use of always_latch for intentional latches",
+        "    9 |     always_comb begin",
+        "      |     ^~~~~~~~~~~",
+        "%Warning-LATCH: en_latch.sv:8:5: Latch inferred for signal 'unit_tb.q' (not all control paths of combinational always assign a value)",
+        "                               : ... Suggest use of always_latch for intentional latches",
+        "    8 |     always_comb begin",
+        "      |     ^~~~~~~~~~~",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.122 MB sources in 8 modules, into 0.036 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o unit.vvp unit_latch.sv unit_fixed.sv unit_first.sv unit_empty.sv en_latch.sv unit_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n unit.vvp",
+      "exit_code": 0,
+      "log_lines": 9,
+      "log_sha256": "0312cc307281282d842c31eb19eea046f24dee668113e7985a1f0ac5eb2ada1c",
+      "output": [
+        "VCD info: dumpfile unit.vcd opened for output.",
+        "5 ns: op 00 a 1 b 1: y_latch 1 y_fixed 1 y_first 1 y_empty 1; A 1 1; B 0 0; en 1 d 1 q 1",
+        "15 ns: op 01 a 0 b 0: y_latch 0 y_fixed 0 y_first 0 y_empty 0; A 1 0; B 0 0; en 1 d 0 q 0",
+        "25 ns: op 10 a 1 b 0: y_latch 1 y_fixed 1 y_first 1 y_empty 1; A 1 0; B 0 0; en 0 d 0 q 0",
+        "35 ns: op 11 a 1 b 0: y_latch 1 y_fixed 0 y_first 0 y_empty 1; A 1 0; B 0 0; en 0 d 1 q 0",
+        "45 ns: op 11 a 0 b 0: y_latch 1 y_fixed 0 y_first 0 y_empty 1; A 1 0; B 0 0; en 1 d 1 q 1",
+        "55 ns: op 00 a 0 b 1: y_latch 0 y_fixed 0 y_first 0 y_empty 0; A 1 0; B 0 0; en 1 d 1 q 1",
+        "PASS: y_latch and y_empty 1 0 1 1 1 0, y_fixed and y_first 1 0 1 0 0 0; A 1 1 1 against 1 0 0; B 0 0 0 against 0 0 0; q follows d while en is 1, holds while en is 0",
+        "unit_tb.sv:74: $finish called at 60 (1ns)"
+      ]
+    },
+    {
+      "command": "yosys -q -p 'read_verilog -sv unit_fixed.sv unit_first.sv; proc; select -assert-none t:$dlatch'",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "yosys -q -p 'read_verilog -sv unit_latch.sv; proc'",
+      "exit_code": 1,
+      "log_lines": 1,
+      "log_sha256": "6384546b5bd6a0054e0da09e88201c404caace73c38e28ebae9e4b4cb9a16bac",
+      "output": [
+        "ERROR: Latch inferred for signal `\\unit_latch.\\y' from always_comb process `\\unit_latch.$proc$unit_latch.sv:9$1'."
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "yosys": {
+      "from": "oss-cad-suite",
+      "version": "Yosys 0.69+154 (git sha1 30d62572e-dirty, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
+    }
+  }
+}
