@@ -132,6 +132,7 @@ def test_sitemap_is_exactly_the_live_pages() -> None:
         if course.published:
             live += [f"/knowledge/{course.slug}/", *(lesson.url for lesson in course.live)]
     live += ["/knowledge/a-z/", "/knowledge/glossary/"]
+    live += [f"/knowledge/glossary/{p.parent.name}/" for p in sorted((SITE / "knowledge" / "glossary").glob("*/index.html"))]
     live += [f"/knowledge/notes/{c.slug}/" for c in CAT.courses.values() if c.published]
     assert _sitemap_urls() == live
     for url in live[1:]:
