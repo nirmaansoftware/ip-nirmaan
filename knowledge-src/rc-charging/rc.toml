@@ -1,0 +1,52 @@
+# ec-04's central curve: a 1.0 V step charging C1 = 50 fF through R1 = 2 kOhm, so tau = RC = 100 ps.
+# knowledge_draw.py plot computes every point from v = vf + (v0 - vf) e^(-(t - t0)/RC); the marks at
+# tau to 5 tau are evaluated, the halfway mark is solved through the inverse. Not a simulator run.
+samples = 121
+
+[x]
+quantity = "time"
+unit = "s"
+min = 0
+max = 5e-10
+tick = 1e-10
+
+[y]
+quantity = "voltage"
+unit = "V"
+min = 0
+max = 1
+tick = 0.2
+
+[[series]]
+name = "v"
+label = "v(t)"
+model = "rc"
+v0 = 0
+vf = 1.0
+r = 2000
+c = 50e-15
+
+[[mark]]
+series = "v"
+label = "τ"
+x = 1e-10
+[[mark]]
+series = "v"
+label = "2τ"
+x = 2e-10
+[[mark]]
+series = "v"
+label = "3τ"
+x = 3e-10
+[[mark]]
+series = "v"
+label = "4τ"
+x = 4e-10
+[[mark]]
+series = "v"
+label = "5τ"
+x = 5e-10
+[[mark]]
+series = "v"
+label = "halfway"
+y = 0.5
