@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "crossing_binary.sv": "dacd955f593f6d1b0313d4f509d37e94c5c7b122e2981f428369e34cf8e03a61",
+    "crossing_gray.sv": "7fe9a22ddb67fd781c34b65f7a2d6f3dbb2e03e5e37719183d34d63e602526da",
+    "crossing_keep.sv": "0a2e5c54e9e798067a27de9a40fe9ce4bcc2cb17b8e1b6d218cd3b14adf21094",
+    "crossing_onehot.sv": "d7bf2ff27d867f46bea9168a2d8c87659f8942759d46bb88cf7273e7caefc060",
+    "encodings_tb.sv": "a6e829d4d2107caf271545f76f192db23d71bd938a8482dc3ba7b26dabf57352",
+    "net_tb.sv": "e5b369308a6cc7702abc1375731a73fb96d5df3b83aa25a6907e8396736ea142"
+  },
+  "outputs": {
+    "encodings.vcd": "6ef7606483189745e454fa16023f5726bbb5aedc189b0df8d921abb998a02690",
+    "fsm_binary.txt": "f498ed474a58dcb614bfb47a8ea49d676b4587e06fd03df35e6fa36f3c37c803",
+    "keep_net.v": "de6fce143534dceeab9cb0cf16b1dff1a6f6341e9838baad6c5d91045998ca0d",
+    "onehot_net.v": "a3e87eecc2acb719f181ae00f3bd6f9bb8aa4c2a47a78cd5ac6059c20b2a7e8f"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 crossing_binary.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "060c12404e44274ad07bf47bb12491a6c968a25efe81473b753ad766451d99a2",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.033 MB sources in 3 modules, into 0.022 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 crossing_gray.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "f041f841fe4f4af412220ab5d94f02eb89da8a4af446c4b4c4ceb5b4e06a7e22",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.033 MB sources in 3 modules, into 0.021 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 crossing_onehot.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "edf767707a0566b91825ba2feeef426d6eb5a20f1b667b25b9c4128bbb20a156",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.033 MB sources in 3 modules, into 0.023 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 crossing_keep.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "edf767707a0566b91825ba2feeef426d6eb5a20f1b667b25b9c4128bbb20a156",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.033 MB sources in 3 modules, into 0.023 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing encodings_tb.sv crossing_binary.sv crossing_gray.sv crossing_onehot.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "c868b5ca98fac6cf129a874ec8f2faa947638dc761a95cddbb412edf24d65da9",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.088 MB sources in 6 modules, into 0.033 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o encodings.vvp crossing_binary.sv crossing_gray.sv crossing_onehot.sv encodings_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n encodings.vvp",
+      "exit_code": 0,
+      "log_lines": 12,
+      "log_sha256": "f5965393bb930105c530a4a296e79660e583700c155e3dfaab1188d13163abe8",
+      "output": [
+        "VCD info: dumpfile encodings.vcd opened for output.",
+        "15 ns: binary 00, Gray 00, one-hot 0001; go 1 1 1, walk 0 0 0",
+        "25 ns: binary 00, Gray 00, one-hot 0001; go 1 1 1, walk 0 0 0",
+        "35 ns: binary 01, Gray 01, one-hot 0010; go 0 0 0, walk 0 0 0",
+        "45 ns: binary 01, Gray 01, one-hot 0010; go 0 0 0, walk 0 0 0",
+        "55 ns: binary 10, Gray 11, one-hot 0100; go 0 0 0, walk 1 1 1",
+        "65 ns: binary 10, Gray 11, one-hot 0100; go 0 0 0, walk 1 1 1",
+        "75 ns: binary 11, Gray 10, one-hot 1000; go 0 0 0, walk 0 0 0",
+        "85 ns: binary 11, Gray 10, one-hot 1000; go 0 0 0, walk 0 0 0",
+        "95 ns: binary 00, Gray 00, one-hot 0001; go 1 1 1, walk 0 0 0",
+        "PASS: go and walk are the same in all three encodings",
+        "encodings_tb.sv:57: $finish called at 105 (1ns)"
+      ]
+    },
+    {
+      "command": "yosys -q -p 'read_verilog -sv crossing_binary.sv; proc; opt_clean; tee -q -o fsm_binary.txt fsm'",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "yosys -q -p 'read_verilog -sv crossing_onehot.sv; synth -top crossing_onehot; rename crossing_onehot onehot_net; write_verilog -noattr onehot_net.v'",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "yosys -q -p 'read_verilog -sv crossing_keep.sv; synth -top crossing_keep; rename crossing_keep keep_net; write_verilog -noattr keep_net.v'",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 --timing net_tb.sv onehot_net.v keep_net.v",
+      "exit_code": 0,
+      "log_lines": 9,
+      "log_sha256": "8113dc129507014906a59307d35a43777391bf00236c0260b09f848f7a9733bb",
+      "output": [
+        "%Warning-UNUSEDSIGNAL: keep_net.v:29:14: Bits of signal are not used: 'next'[3,1]",
+        "                                       : ... note: In instance 'net_tb.kp'",
+        "   29 |   wire [3:0] next;",
+        "      |              ^~~~",
+        "                       ... For warning description see https:/<path>/UNUSEDSIGNAL?v=5.053",
+        "                       ... Use \"/* verilator lint_off UNUSEDSIGNAL */\" and lint_on around source to disable this message.",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.069 MB sources in 5 modules, into 0.032 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o net.vvp onehot_net.v keep_net.v net_tb.sv",
+      "exit_code": 0,
+      "log_lines": 5,
+      "log_sha256": "06d30af32780ca5575f648e7f054b9acf11fe780c71d559e8dffba719c6ef425",
+      "output": [
+        "warning: Some design elements have no explicit time unit and/or",
+        "       : time precision. This may cause confusing timing results.",
+        "       : Affected design elements are:",
+        "       :   -- module keep_net declared here: keep_net.v:3",
+        "       :   -- module onehot_net declared here: onehot_net.v:3"
+      ]
+    },
+    {
+      "command": "vvp -n net.vvp",
+      "exit_code": 0,
+      "log_lines": 9,
+      "log_sha256": "ed43ebc54b826df7261aa1af612f752533193c9e0dbde7c35433a720436d11ee",
+      "output": [
+        "41 ns: onehot_net 0000 (go 0, walk 0); keep_net 0001 (go 1, walk 0)",
+        "51 ns: onehot_net 0000 (go 0, walk 0); keep_net 0010 (go 0, walk 0)",
+        "61 ns: onehot_net 0000 (go 0, walk 0); keep_net 0100 (go 0, walk 1)",
+        "71 ns: onehot_net 1010 (go 0, walk 0); keep_net 0001 (go 1, walk 0)",
+        "81 ns: onehot_net 0101 (go 1, walk 1); keep_net 0010 (go 0, walk 0)",
+        "91 ns: onehot_net 1010 (go 0, walk 0); keep_net 0100 (go 0, walk 1)",
+        "101 ns: onehot_net 0101 (go 1, walk 1); keep_net 1000 (go 0, walk 0)",
+        "PASS: onehot_net stays illegal; keep_net returns to GO at the next edge",
+        "net_tb.sv:49: $finish called at 101 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "yosys": {
+      "from": "oss-cad-suite",
+      "version": "Yosys 0.69+154 (git sha1 30d62572e-dirty, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
+    }
+  }
+}

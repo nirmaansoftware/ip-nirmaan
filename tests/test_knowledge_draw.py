@@ -614,3 +614,21 @@ def test_example_runs_on_the_real_tools(tmp_path, monkeypatch):
     assert "PASS: all 4 rows match a + b" in record["steps"][-1]["output"]
     assert not any(str(tmp_path) in line for s in record["steps"] for line in s["output"])
     assert kr.main(["--verify", str(folder)]) == 0
+
+
+def test_no_two_drawers_share_a_top_level_name() -> None:
+    """Each drawer is added in its own pull request, so a helper named like another drawer's
+    would silently replace it (the plot drawer's ``_exact`` once shadowed the wafer drawer's)."""
+    import ast
+    from collections import Counter
+
+    tree = ast.parse((ROOT / "scripts" / "knowledge_draw.py").read_text(encoding="utf-8"))
+    names = Counter()
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+            names[node.name] += 1
+        elif isinstance(node, ast.Assign):
+            names.update(t.id for t in node.targets if isinstance(t, ast.Name))
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            names[node.target.id] += 1
+    assert [n for n, k in names.items() if k > 1] == []
