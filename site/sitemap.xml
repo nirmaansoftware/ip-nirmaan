@@ -121,6 +121,12 @@
     <loc>https://ip.nirmaan.online/knowledge/verilog-and-systemverilog/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/rtl-is-hardware/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/modules-and-ports/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/accidental-latch/</loc>
   </url>
   <url>
@@ -128,6 +134,15 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/resets/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/widths-signedness-and-x/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/parameters-and-generate/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/what-synthesis-ignores/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/seeing-your-design/</loc>

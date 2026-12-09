@@ -136,7 +136,7 @@
           <li aria-current="page">Course notes</li>
         </ol>
       </nav>
-      <p class="eyebrow">Course notes · 5 lessons</p>
+      <p class="eyebrow">Course notes · 10 lessons</p>
       <h1 class="page-head__title display" id="page-title">
         <span class="line"><span class="accent">Course notes</span></span>
       </h1>
@@ -149,9 +149,49 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="section__title display" id="notes-title">Writing hardware in Verilog and SystemVerilog</h2>
-      <p class="section__text">5 of 5 lessons have an "In one minute" section and 5 of 5 mark their words. Lessons written before these sections show only their title and link here.</p>
+      <p class="section__text">10 of 10 lessons have an "In one minute" section and 10 of 10 mark their words. Lessons written before these sections show only their title and link here.</p>
     </div>
     <div class="knotes">
+    <article class="knotes__lesson" aria-labelledby="n-rtl-is-hardware">
+      <h2 class="kroute__course" id="n-rtl-is-hardware">1. <a href="/knowledge/rtl-is-hardware/">RTL is hardware, not a program</a></h2>
+      <p class="kroute__tag">Every line describes a piece of circuit, and all the pieces work at once.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Each <code>assign</code> line describes a piece of logic, and each <code>always_ff @(posedge clk)</code> block flip-flops that copy at each rising edge.</li>
+<li>All the parts work at once, so the order of <code>assign</code> lines changes neither the circuit nor its outputs.</li>
+<li>One description, two uses: simulation runs a model of it to check what it does; synthesis turns it into a netlist of parts and wires.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Continuous assignment</dt><dd>A line that starts with assign is a continuous assignment: the wire on its left always carries the value of the expression on its right. <a href="/knowledge/rtl-is-hardware/#term-continuous-assignment">From RTL is hardware, not a program</a></dd></div>
+      <div class="kgloss__item"><dt>Hardware description language</dt><dd>A hardware description language (HDL) describes a circuit instead: which parts it has and which wires join them. <a href="/knowledge/rtl-is-hardware/#term-hardware-description-language">From RTL is hardware, not a program</a></dd></div>
+      <div class="kgloss__item"><dt>Netlist</dt><dd>A synthesis tool reads the file and writes a netlist: a list of parts, such as gates and flip-flops, and of the wires that join them. <a href="/knowledge/rtl-is-hardware/#term-netlist">From RTL is hardware, not a program</a></dd></div>
+      <div class="kgloss__item"><dt>Register-transfer level (RTL)</dt><dd>This course writes at the register-transfer level (RTL): a design is described as registers, rows of flip-flops on one clock, and the logic between them that works out what each register takes next. <a href="/knowledge/rtl-is-hardware/#term-register-transfer-level">From RTL is hardware, not a program</a></dd></div>
+      <div class="kgloss__item"><dt>Simulation</dt><dd>The first use is simulation: a computer runs a model of the description. <a href="/knowledge/rtl-is-hardware/#term-simulation">From RTL is hardware, not a program</a></dd></div>
+      <div class="kgloss__item"><dt>Synthesis</dt><dd>The second is synthesis: turning the description into a circuit. <a href="/knowledge/rtl-is-hardware/#term-synthesis">From RTL is hardware, not a program</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-modules-and-ports">
+      <h2 class="kroute__course" id="n-modules-and-ports">2. <a href="/knowledge/modules-and-ports/">Modules, ports and hierarchy</a></h2>
+      <p class="kroute__tag">Describe a block once, then wire copies of it together.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A module is a box with named ports, each with a direction and a width. It is written once.</li>
+<li>Each instance is a real copy of a module, connected by name; copies inside copies make the hierarchy, and counts multiply down it.</li>
+<li>A misspelled name in a port connection quietly becomes an implicit net; here nothing drives it, and the sum shows X; <code>`default_nettype none</code> makes it an error.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Hierarchy</dt><dd>Modules inside modules make a tree, the design's hierarchy: add4 holds four full_adder instances, and a larger design can place add4 in turn. <a href="/knowledge/modules-and-ports/#term-hierarchy">From Modules, ports and hierarchy</a></dd></div>
+      <div class="kgloss__item"><dt>Implicit net</dt><dd>A name used in a port connection without a declaration becomes a new 1-bit net of that name: an implicit net. <a href="/knowledge/modules-and-ports/#term-implicit-net">From Modules, ports and hierarchy</a></dd></div>
+      <div class="kgloss__item"><dt>Instance</dt><dd>A placed copy is an instance. <a href="/knowledge/modules-and-ports/#term-instance">From Modules, ports and hierarchy</a></dd></div>
+      <div class="kgloss__item"><dt>Module</dt><dd>A module is a named block of hardware, written once between the words module and endmodule. <a href="/knowledge/modules-and-ports/#term-module">From Modules, ports and hierarchy</a></dd></div>
+      <div class="kgloss__item"><dt>Net</dt><dd>A signal that joins parts is a net: a named connection that carries a value from the part that drives it to every part that reads it. add4 declares three inner nets, logic c1, c2, c3;. c1 runs from fa0's cout to fa1's cin, c2 from fa1 to fa2, and c3 from fa2 to fa3: the carry chain of a ripple-carry adder. a[0] picks one bit of a port, so fa0 sees only bit 0 of a and b. <a href="/knowledge/modules-and-ports/#term-net">From Modules, ports and hierarchy</a></dd></div>
+      <div class="kgloss__item"><dt>Ports</dt><dd>From outside it is a box, and signals go in and out through its ports: the named inputs and outputs listed after its name. <a href="/knowledge/modules-and-ports/#term-port">From Modules, ports and hierarchy</a></dd></div>
+      <div class="kgloss__item"><dt>Top-level module</dt><dd>The top-level module is the root of that tree: the module no other module places. <a href="/knowledge/modules-and-ports/#term-top-level-module">From Modules, ports and hierarchy</a></dd></div>
+      <div class="kgloss__item"><dt>X</dt><dd>Nothing drives cc2, so it holds no 0 or 1 (lesson 6, Widths, signedness and X, names what it holds), and fa2's sum shows X, printed x: the simulator's mark for a value it cannot know. <a href="/knowledge/modules-and-ports/#term-x">From Modules, ports and hierarchy</a></dd></div>
+    </dl>
+    </article>
     <article class="knotes__lesson" aria-labelledby="n-accidental-latch">
       <h2 class="kroute__course" id="n-accidental-latch">3. <a href="/knowledge/accidental-latch/">Combinational logic and the accidental latch</a></h2>
       <p class="kroute__tag">Forget one branch, and the tool builds memory you never asked for.</p>
@@ -202,6 +242,63 @@
       <div class="kgloss__item"><dt>Reset</dt><dd>A reset is an input that puts a register into a value chosen in advance. <a href="/knowledge/resets/#term-reset">From Resets</a></dd></div>
       <div class="kgloss__item"><dt>Reset value</dt><dd>The value a reset puts in is the register's reset value. <a href="/knowledge/resets/#term-reset-value">From Resets</a></dd></div>
       <div class="kgloss__item"><dt>Synchronous reset</dt><dd>A synchronous reset is read only at a clock edge, like any other input of the register. <a href="/knowledge/resets/#term-synchronous-reset">From Resets</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-widths-signedness-and-x">
+      <h2 class="kroute__course" id="n-widths-signedness-and-x">6. <a href="/knowledge/widths-signedness-and-x/">Widths, signedness and X</a></h2>
+      <p class="kroute__tag">Bits that fall off the top, numbers that lose their sign, and values nobody knows.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A result keeps only as many bits as the signal it goes into: the top bits are dropped without an error (200 + 100 in 8 bits is 44), and lint warns only when the widths differ.</li>
+<li>Widening adds zeros to an unsigned value and copies of the sign bit to a signed one; one unsigned operand makes the whole expression unsigned, so a negative number can turn into a large positive one.</li>
+<li>X means the simulator does not know. It spreads through logic unless another input settles the result, and an <code>if</code> on X takes the <code>else</code> branch, hiding it (X-optimism).</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Bit width</dt><dd>The bit width of a signal is its number of bits, fixed where it is declared: logic [7:0] a; is 8 bits, numbered 7 down to 0, so read unsigned it holds 0 to 255. <a href="/knowledge/widths-signedness-and-x/#term-bit-width">From Widths, signedness and X</a></dd></div>
+      <div class="kgloss__item"><dt>Four-state value</dt><dd>A simulator needs a way to say what it does not know, so a logic signal holds a four-state value: each bit is 0, 1, X or Z. <a href="/knowledge/widths-signedness-and-x/#term-four-state-value">From Widths, signedness and X</a></dd></div>
+      <div class="kgloss__item"><dt>Sign extension</dt><dd>It gets copies of its sign bit: sign extension, which keeps its value too. <a href="/knowledge/widths-signedness-and-x/#term-sign-extension">From Widths, signedness and X</a></dd></div>
+      <div class="kgloss__item"><dt>Sized literal</dt><dd>A sized literal writes a constant with its width in front: 8'd200 is 200 in 8 bits (d for decimal), 4'b1010 is four bits written in binary, and 9'h12C is 300 in 9 bits written in hex. <a href="/knowledge/widths-signedness-and-x/#term-sized-literal">From Widths, signedness and X</a></dd></div>
+      <div class="kgloss__item"><dt>Truncation</dt><dd>When a result is wider than the signal it goes into, its extra top bits are cut off and the low bits kept: truncation. <a href="/knowledge/widths-signedness-and-x/#term-truncation">From Widths, signedness and X</a></dd></div>
+      <div class="kgloss__item"><dt>X propagation</dt><dd>This passing on of unknowns is X propagation. <a href="/knowledge/widths-signedness-and-x/#term-x-propagation">From Widths, signedness and X</a></dd></div>
+      <div class="kgloss__item"><dt>X-optimism</dt><dd>Turning an unknown into a known value like this is X-optimism. <a href="/knowledge/widths-signedness-and-x/#term-x-optimism">From Widths, signedness and X</a></dd></div>
+      <div class="kgloss__item"><dt>Z (high impedance)</dt><dd>Z (high impedance) is the value of a wire that nothing drives, as when a module's input port is left unconnected. <a href="/knowledge/widths-signedness-and-x/#term-z">From Widths, signedness and X</a></dd></div>
+      <div class="kgloss__item"><dt>Zero extension</dt><dd>An unsigned value gets zeros: zero extension, which keeps its value (1010 is 10, and 0000 1010 is still 10). <a href="/knowledge/widths-signedness-and-x/#term-zero-extension">From Widths, signedness and X</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-parameters-and-generate">
+      <h2 class="kroute__course" id="n-parameters-and-generate">7. <a href="/knowledge/parameters-and-generate/">Parameters and generate</a></h2>
+      <p class="kroute__tag">One description, any width: the tool makes the copies.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A parameter is a constant fixed when a module is placed, <code>#(.N(8))</code>; a <code>localparam</code> is worked out inside the module and cannot be overridden.</li>
+<li>A generate <code>for</code> or <code>if</code> is worked out once, at elaboration, into named copies that all exist at once; it never runs while the circuit simulates.</li>
+<li><code>$clog2(N)</code> bits number 0 to N - 1: N entries need <code>$clog2(N)</code> address bits, a counter that reaches N needs <code>$clog2(N + 1)</code>, and <code>$clog2(1)</code> is 0.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Elaboration</dt><dd>Before a simulator or a synthesis tool can use the description, it works out what the description builds for the chosen N: that step is elaboration. <a href="/knowledge/parameters-and-generate/#term-elaboration">From Parameters and generate</a></dd></div>
+      <div class="kgloss__item"><dt>Generate block</dt><dd>Each copy is a generate block: hardware that a generate loop or a generate if makes or chooses, named by its label. <a href="/knowledge/parameters-and-generate/#term-generate-block">From Parameters and generate</a></dd></div>
+      <div class="kgloss__item"><dt>Local parameter</dt><dd>A local parameter (localparam) is a constant worked out inside the module, often from its parameters. <a href="/knowledge/parameters-and-generate/#term-local-parameter">From Parameters and generate</a></dd></div>
+      <div class="kgloss__item"><dt>Parameter</dt><dd>Its width is a parameter, N: a constant number fixed when the module is placed, before any circuit exists. <a href="/knowledge/parameters-and-generate/#term-parameter">From Parameters and generate</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-what-synthesis-ignores">
+      <h2 class="kroute__course" id="n-what-synthesis-ignores">8. <a href="/knowledge/what-synthesis-ignores/">What synthesis ignores</a></h2>
+      <p class="kroute__tag">Delays, start values and sensitivity lists: things that simulate but never become hardware.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>The simulator runs the whole language; synthesis builds only the synthesizable subset, so one file can simulate one way and be built another.</li>
+<li><code>#</code> delays, <code>$display</code> and <code>initial</code> never become hardware in an ASIC: the delay comes from the gates, the message is for the simulator, and a start value comes from a reset.</li>
+<li>A combinational block's sensitivity list changes only the simulation; write <code>always_comb</code> (or <code>@*</code>) so the simulation matches the gates.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Delay control</dt><dd>Before a statement inside a block it is a delay control: the block pauses there. <a href="/knowledge/what-synthesis-ignores/#term-delay-control">From What synthesis ignores</a></dd></div>
+      <div class="kgloss__item"><dt>Initial block</dt><dd>An initial block runs once, at 0 ns, when the simulation starts. <a href="/knowledge/what-synthesis-ignores/#term-initial-block">From What synthesis ignores</a></dd></div>
+      <div class="kgloss__item"><dt>Simulation-synthesis mismatch</dt><dd>When the simulator and the hardware behave differently for the same code, that is a simulation-synthesis mismatch: a design can pass every simulation and still be built to do something else. <a href="/knowledge/what-synthesis-ignores/#term-simulation-synthesis-mismatch">From What synthesis ignores</a></dd></div>
+      <div class="kgloss__item"><dt>Synthesizable subset</dt><dd>Synthesis turns the description into a netlist, the list of gates and wires a chip is built from (RTL is hardware, not a program), and it can use only the synthesizable subset: the parts of the language that describe gates, flip-flops and the wires between them. <a href="/knowledge/what-synthesis-ignores/#term-synthesizable-subset">From What synthesis ignores</a></dd></div>
+      <div class="kgloss__item"><dt>System task</dt><dd>$display is a system task: a built-in command whose name starts with $ and that asks the simulator to do something, here print a line. <a href="/knowledge/what-synthesis-ignores/#term-system-task">From What synthesis ignores</a></dd></div>
     </dl>
     </article>
     <article class="knotes__lesson" aria-labelledby="n-seeing-your-design">
