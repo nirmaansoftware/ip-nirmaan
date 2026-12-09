@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resistance and Ohm's law · IP Nirmaan Knowledge</title>
+<meta name="description" content="The push, the flow, and what holds it back, wires included.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/ohms-law/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/ohms-law/">
+<meta property="og:title" content="Resistance and Ohm's law">
+<meta property="og:description" content="The push, the flow, and what holds it back, wires included.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion: the question beside its answer on wide screens, and tables that scroll sideways. */
+@layer pages {
+  .kpair { display: grid; gap: var(--s2); align-items: start; }
+  @media (min-width: 56rem) { .kpair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .kpair svg { max-width: 26rem; }
+  .kwide svg { max-width: 34rem; }
+  .kscroll { overflow-x: auto; max-width: 100%; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Resistance and Ohm's law","item":"https://ip.nirmaan.online/knowledge/ohms-law/"}]},{"@type":"LearningResource","name":"Resistance and Ohm's law","description":"The push, the flow, and what holds it back, wires included.","url":"https://ip.nirmaan.online/knowledge/ohms-law/","educationalLevel":"For anyone","timeRequired":"PT13M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Electricity for chips</li><li aria-current="page">Resistance and Ohm's law</li></ol></nav>
+<p class="eyebrow">Lesson 2 of 7 in Electricity for chips · About 13 minutes · For anyone</p>
+<p class="kdraft">Draft: this lesson belongs to Electricity for chips, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Resistance and Ohm's law</h1>
+<p class="lead" id="in-one-line">A resistor holds back the current that a voltage pushes through it: the current is the voltage divided by the resistance, and even a thin wire on a chip has some resistance.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute a current, a voltage or a resistance with Ohm's law, V = I &times; R;</li>
+<li>compute the resistance of resistors in series and in parallel, and the middle voltage of a voltage divider;</li>
+<li>explain with R = &rho;L / A why a longer or thinner wire has more resistance.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Charge, voltage and current.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (11)</summary><ol><li><a href="#picture">Two resistors, in series and in parallel</a></li><li><a href="#stop-1">Resistance, the ohm, and Ohm's law</a></li><li><a href="#stop-2">Series: one current, and the voltages add up</a></li><li><a href="#stop-3">The voltage divider</a></li><li><a href="#stop-4">Parallel: one voltage, and the currents add</a></li><li><a href="#stop-5">Resistivity: wires have resistance too</a></li><li><a href="#example">Worked example: series, parallel, and a wire on a chip</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Two resistors, in series and in parallel</h2>
+<p>Three words from lesson 1 of this course, Charge, voltage and current: <b>current</b> is the charge flowing past a point each second, in amperes (A; 1 mA is a thousandth of an ampere, 1 &micro;A a millionth); <b>voltage</b> is the push that drives it, always measured between two points, in volts (V); and <b>ground</b> is the point every voltage is measured from, 0 V by choice.</p>
+<p>Here a 1.0 V source, V1, has its minus side at ground and pushes current through two resistors, parts made to hold current back: R1, 1 k&Omega; (1,000 ohms), and R2, 3 k&Omega;. On the left they sit one after the other (in series, stop 2), and the wire between them is the middle node (a node is a point where parts join). On the right the same parts sit side by side (in parallel, stop 4), and an ammeter, A1, a meter that reads the current through it, sits on the wire both currents share.</p>
+<div class="panel kpic" id="ec02-player" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<div class="kpair">
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-schematic" id="ec02-q" viewBox="0 0 430 412" role="img" aria-label="The series circuit before solving: a 1.0 V source V1, its minus side marked as ground; from its plus side a wire runs to R1, 1 kilohm, at the top right, then R2, 3 kilohm, below it, then a wire back to ground. The middle node sits between R1 and R2."><g class="kd-sch-state" id="ec02-q-s0" data-state="0"><text class="kd-sch-caption" x="20" y="22" text-anchor="start">In series</text><g class="kd-part kd-part-source" id="ec02-q-s0-p0" data-part="V1" data-kind="source" data-a="p" data-b="gnd"><path class="kd-wire" d="M60 76L60 180"/><path class="kd-wire" d="M60 212L60 316"/><circle class="kd-sym" cx="60" cy="196" r="16"/><path class="kd-sign" d="M56 188L64 188M60 184L60 192M56 204L64 204"/><text class="kd-sch-name" x="80" y="192" text-anchor="start">V1 1 V</text></g><g class="kd-part kd-part-wire" id="ec02-q-s0-p1" data-part="" data-kind="wire" data-a="p" data-b="top"><path class="kd-wire" d="M60 76L300 76"/></g><g class="kd-part kd-part-resistor" id="ec02-q-s0-p2" data-part="R1" data-kind="resistor" data-a="top" data-b="mid"><path class="kd-wire" d="M300 76L300 116"/><path class="kd-wire" d="M300 156L300 196"/><path class="kd-sym" d="M300 116L293 119.3L307 126L293 132.7L307 139.3L293 146L307 152.7L300 156"/><text class="kd-sch-name" x="320" y="132" text-anchor="start">R1 1 kΩ</text></g><g class="kd-part kd-part-resistor" id="ec02-q-s0-p3" data-part="R2" data-kind="resistor" data-a="mid" data-b="bot"><path class="kd-wire" d="M300 196L300 236"/><path class="kd-wire" d="M300 276L300 316"/><path class="kd-sym" d="M300 236L293 239.3L307 246L293 252.7L307 259.3L293 266L307 272.7L300 276"/><text class="kd-sch-name" x="320" y="252" text-anchor="start">R2 3 kΩ</text></g><g class="kd-part kd-part-wire" id="ec02-q-s0-p4" data-part="" data-kind="wire" data-a="bot" data-b="gnd"><path class="kd-wire" d="M300 316L60 316"/></g><path class="kd-ground" d="M60 316L60 328M48 328L72 328M52 333L68 333M56 338L64 338"/></g></svg>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the two circuits">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">Middle</button>
+<button type="button" data-kit-at="1">Current</button>
+<button type="button" data-kit-at="2">Add up</button>
+<button type="button" data-kit-at="3">Parallel</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">R1, 1 k&Omega;, is on top and R2, 3 k&Omega;, below it, on 1.0 V. Predict the middle node's voltage, then press Next.</p>
+</div>
+</div>
+<div class="kans" data-kit-answer>
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-schematic" id="ec02-series" viewBox="0 0 430 412" role="img" aria-label="The series circuit solved: the top wire is 1 V above ground and the middle node, between R1 and R2, is 750 mV, that is 0.75 V; V1, R1 and R2 each carry 250 microamps, 0.25 mA; arrows show conventional current out of V1&#x27;s plus side, down through R1 and R2 and back to ground."><g class="kd-sch-state" id="ec02-series-s0" data-state="0"><text class="kd-sch-caption" x="20" y="22" text-anchor="start">In series</text><g class="kd-part kd-part-source" id="ec02-series-s0-p0" data-part="V1" data-kind="source" data-a="p" data-b="gnd"><path class="kd-wire" d="M60 76L60 180"/><path class="kd-wire" d="M60 212L60 316"/><circle class="kd-sym" cx="60" cy="196" r="16"/><path class="kd-sign" d="M56 188L64 188M60 184L60 192M56 204L64 204"/><g class="kd-sch-i"><path class="kd-sch-arrow" d="M36 208L36 184"/><polygon class="kd-head" points="36,184 41,194 31,194"/></g><text class="kd-sch-name" x="80" y="192" text-anchor="start">V1 1 V</text><text class="kd-sch-read" x="80" y="206" text-anchor="start">I = 250 µA</text></g><g class="kd-part kd-part-wire" id="ec02-series-s0-p1" data-part="" data-kind="wire" data-a="p" data-b="top"><path class="kd-wire" d="M60 76L300 76"/></g><g class="kd-part kd-part-resistor" id="ec02-series-s0-p2" data-part="R1" data-kind="resistor" data-a="top" data-b="mid"><path class="kd-wire" d="M300 76L300 116"/><path class="kd-wire" d="M300 156L300 196"/><path class="kd-sym" d="M300 116L293 119.3L307 126L293 132.7L307 139.3L293 146L307 152.7L300 156"/><g class="kd-sch-i"><path class="kd-sch-arrow" d="M276 124L276 148"/><polygon class="kd-head" points="276,148 271,138 281,138"/></g><text class="kd-sch-name" x="320" y="132" text-anchor="start">R1 1 kΩ</text><text class="kd-sch-read" x="320" y="146" text-anchor="start">I = 250 µA</text></g><g class="kd-part kd-part-resistor" id="ec02-series-s0-p3" data-part="R2" data-kind="resistor" data-a="mid" data-b="bot"><path class="kd-wire" d="M300 196L300 236"/><path class="kd-wire" d="M300 276L300 316"/><path class="kd-sym" d="M300 236L293 239.3L307 246L293 252.7L307 259.3L293 266L307 272.7L300 276"/><g class="kd-sch-i"><path class="kd-sch-arrow" d="M276 244L276 268"/><polygon class="kd-head" points="276,268 271,258 281,258"/></g><text class="kd-sch-name" x="320" y="252" text-anchor="start">R2 3 kΩ</text><text class="kd-sch-read" x="320" y="266" text-anchor="start">I = 250 µA</text></g><g class="kd-part kd-part-wire" id="ec02-series-s0-p4" data-part="" data-kind="wire" data-a="bot" data-b="gnd"><path class="kd-wire" d="M300 316L60 316"/></g><path class="kd-ground" d="M60 316L60 328M48 328L72 328M52 333L68 333M56 338L64 338"/><text class="kd-sch-v" x="66" y="68" text-anchor="start">1 V</text><text class="kd-sch-v" x="306" y="188" text-anchor="start">750 mV</text></g></svg>
+</div>
+</div>
+<ol data-kit-steps data-kit-answer>
+<li>The middle node is 0.75 V above ground (the drawing writes 750 mV). R2 is 3 k&Omega; of the 4 k&Omega; in the loop, three quarters, so it takes three quarters of the 1.0 V.</li>
+<li>One current, 0.25 mA (250 &micro;A), flows through V1, R1 and R2 alike: 1.0 V / (1 k&Omega; + 3 k&Omega;) = 0.25 mA.</li>
+<li>Across R1: 0.25 mA &times; 1 k&Omega; = 0.25 V. Across R2: 0.25 mA &times; 3 k&Omega; = 0.75 V. Together 0.25 + 0.75 = 1.0 V, the source's voltage.</li>
+<li>In parallel, each resistor has the whole 1.0 V across it: R1 carries 1.0 V / 1 k&Omega; = 1 mA and R2 1.0 V / 3 k&Omega; = 0.333 mA. A1 reads their sum, 1.33 mA.</li>
+</ol>
+<div class="kwide">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-schematic" id="ec02-par" viewBox="0 0 550 412" role="img" aria-label="The same parts in parallel, solved: V1, 1.0 V, feeds ammeter A1, then the top wire splits into R1, 1 kilohm, and R2, 3 kilohm, side by side, both back to ground. The top wire is 1 V above ground; R1 carries 1 mA, R2 333 microamps, and A1 reads their sum, 1.33 mA."><g class="kd-sch-state" id="ec02-par-s0" data-state="0"><text class="kd-sch-caption" x="20" y="22" text-anchor="start">In parallel</text><g class="kd-part kd-part-source" id="ec02-par-s0-p0" data-part="V1" data-kind="source" data-a="p" data-b="gnd"><path class="kd-wire" d="M60 76L60 180"/><path class="kd-wire" d="M60 212L60 316"/><circle class="kd-sym" cx="60" cy="196" r="16"/><path class="kd-sign" d="M56 188L64 188M60 184L60 192M56 204L64 204"/><g class="kd-sch-i"><path class="kd-sch-arrow" d="M36 208L36 184"/><polygon class="kd-head" points="36,184 41,194 31,194"/></g><text class="kd-sch-name" x="80" y="192" text-anchor="start">V1 1 V</text><text class="kd-sch-read" x="80" y="206" text-anchor="start">I = 1.33 mA</text></g><g class="kd-part kd-part-ammeter" id="ec02-par-s0-p1" data-part="A1" data-kind="ammeter" data-a="p" data-b="top1"><path class="kd-wire" d="M60 76L166 76"/><path class="kd-wire" d="M194 76L300 76"/><circle class="kd-sym" cx="180" cy="76" r="14"/><text class="kd-sch-m" x="180" y="80.5" text-anchor="middle">A</text><text class="kd-sch-name" x="180" y="56" text-anchor="middle">A1 1.33 mA</text></g><g class="kd-part kd-part-resistor" id="ec02-par-s0-p2" data-part="R1" data-kind="resistor" data-a="top1" data-b="bot1"><path class="kd-wire" d="M300 76L300 176"/><path class="kd-wire" d="M300 216L300 316"/><path class="kd-sym" d="M300 176L293 179.3L307 186L293 192.7L307 199.3L293 206L307 212.7L300 216"/><g class="kd-sch-i"><path class="kd-sch-arrow" d="M276 184L276 208"/><polygon class="kd-head" points="276,208 271,198 281,198"/></g><text class="kd-sch-name" x="320" y="192" text-anchor="start">R1 1 kΩ</text><text class="kd-sch-read" x="320" y="206" text-anchor="start">I = 1 mA</text></g><g class="kd-part kd-part-wire" id="ec02-par-s0-p3" data-part="" data-kind="wire" data-a="top1" data-b="top2"><path class="kd-wire" d="M300 76L420 76"/></g><g class="kd-part kd-part-resistor" id="ec02-par-s0-p4" data-part="R2" data-kind="resistor" data-a="top2" data-b="bot2"><path class="kd-wire" d="M420 76L420 176"/><path class="kd-wire" d="M420 216L420 316"/><path class="kd-sym" d="M420 176L413 179.3L427 186L413 192.7L427 199.3L413 206L427 212.7L420 216"/><g class="kd-sch-i"><path class="kd-sch-arrow" d="M396 184L396 208"/><polygon class="kd-head" points="396,208 391,198 401,198"/></g><text class="kd-sch-name" x="440" y="192" text-anchor="start">R2 3 kΩ</text><text class="kd-sch-read" x="440" y="206" text-anchor="start">I = 333 µA</text></g><g class="kd-part kd-part-wire" id="ec02-par-s0-p5" data-part="" data-kind="wire" data-a="bot2" data-b="bot1"><path class="kd-wire" d="M420 316L300 316"/></g><g class="kd-part kd-part-wire" id="ec02-par-s0-p6" data-part="" data-kind="wire" data-a="bot1" data-b="gnd"><path class="kd-wire" d="M300 316L60 316"/></g><circle class="kd-dot" cx="300" cy="76" r="3"/><circle class="kd-dot" cx="300" cy="316" r="3"/><path class="kd-ground" d="M60 316L60 328M48 328L72 328M52 333L68 333M56 338L64 338"/><text class="kd-sch-v" x="66" y="68" text-anchor="start">1 V</text></g></svg>
+</div>
+</div>
+<p class="cap">Every value is solved from the circuit when the page is built, not measured. Arrows show conventional current, counted from V1's plus side round to its minus side. The wires and A1 are drawn with no resistance. Simplified model: ideal source, ohmic resistors, bulk copper at 20 &deg;C.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Resistance, the ohm, and Ohm's law</h2>
+<p>Anything a current flows through holds it back to some degree, as a narrow pipe holds back water. How much a part holds back current is its <dfn id="term-resistance">resistance</dfn>, R: the voltage across the part divided by the current through it. Resistance is measured in the <dfn id="term-ohm">ohm</dfn> (&Omega;): a part has 1 &Omega; when 1 V across it drives 1 A through it, and 1 k&Omega; is 1,000 &Omega;. A <dfn id="term-resistor">resistor</dfn> is a part made to have a set resistance, as R1 and R2 are.</p>
+<p>For a resistor the current is proportional to the voltage across it: double the voltage and the current doubles. That is <dfn id="term-ohms-law">Ohm's law</dfn>:</p>
+<p class="mono">V = I &times; R, so I = V / R and R = V / I.</p>
+<p>Two things to watch. V is the voltage across that resistor, between its two ends, and I is the current through it. In the series circuit, 1.0 V / 1 k&Omega; = 1 mA is not R1's current, because the 1.0 V is across R1 and R2 together, not across R1. And Ohm's law holds for parts whose resistance stays the same at any voltage, such as resistors and metal wires at a steady temperature, which are called ohmic; it does not hold for every part.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: parts that do not obey Ohm's law</summary>
+<p>V / I can be worked out for any part at one voltage, but for many parts the answer changes with the voltage, so it is no fixed resistance. A lamp's thin metal filament heats up as more current flows and its resistance rises, so doubling the voltage less than doubles the current. Air passes almost no current until the voltage across a gap is high enough to ionize it, then a large one. Some semiconductor diodes even pass less current as the voltage rises, over part of their range.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Series: one current, and the voltages add up</h2>
+<p>Parts joined end to end, so that the current has only one path through them, are in <dfn id="term-series">series</dfn>, as R1 and R2 are on the left. Three things follow.</p>
+<ul>
+<li>One current: the same current flows through each part, 0.25 mA in the picture.</li>
+<li>Resistances add: R1 + R2 = 1 k&Omega; + 3 k&Omega; = 4 k&Omega;, so I = 1.0 V / 4 k&Omega; = 0.25 mA.</li>
+<li>The voltages across the parts add up to the source's: 0.25 V + 0.75 V = 1.0 V.</li>
+</ul>
+<p>The last is one case of <dfn id="term-kirchhoffs-voltage-law">Kirchhoff's voltage law</dfn> (KVL): go round any closed loop, add each voltage rise and subtract each drop, and the total is zero. Round the picture's loop, up through V1 and down through R1 and R2: +1.0 &minus; 0.25 &minus; 0.75 = 0.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>The voltage divider</h2>
+<p>Two resistors in series across a source share its voltage in proportion to their resistances, because the same current flows through both. Such a pair, with the middle node as its output, is a <dfn id="term-voltage-divider">voltage divider</dfn>. With a source V across R1 on top and R2 below it, down to ground:</p>
+<p class="mono">V<sub>mid</sub> = V &times; R2 / (R1 + R2).</p>
+<p>In the picture: 1.0 V &times; 3 k&Omega; / 4 k&Omega; = 0.75 V. Swap the two resistors and the middle node drops to 1.0 V &times; 1 k&Omega; / 4 k&Omega; = 0.25 V. The ratio of the resistances, not the size of the source, sets the share: on 2.0 V the same pair gives 1.5 V.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Parallel: one voltage, and the currents add</h2>
+<p>Parts joined across the same two nodes, so that each one is its own path, are in <dfn id="term-parallel">parallel</dfn>, as R1 and R2 are on the right. Again three things follow.</p>
+<ul>
+<li>One voltage: every part has the same voltage across it, here the whole 1.0 V.</li>
+<li>Currents add at a junction: A1's 1.33 mA splits into R1's 1 mA and R2's 0.333 mA.</li>
+<li>The total resistance is below the smallest one: each extra path lets more current through.</li>
+</ul>
+<p>The second is <dfn id="term-kirchhoffs-current-law">Kirchhoff's current law</dfn> (KCL): no charge piles up at a node, so the currents flowing into a node add up to the currents flowing out of it. For the third, the total R of parallel resistors follows 1 / R = 1 / R1 + 1 / R2, which for two resistors is</p>
+<p class="mono">R = R1 &times; R2 / (R1 + R2) = 1 k&Omega; &times; 3 k&Omega; / 4 k&Omega; = 750 &Omega;,</p>
+<p>less than R1's 1 k&Omega;. Check: 1.0 V / 750 &Omega; = 1.33 mA, A1's reading.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: the current divider</summary>
+<p>A parallel pair divides the total current in inverse proportion to the resistances: I1 = I &times; R / R1, where R is the pair's total resistance. In the picture R1 takes 1.33 mA &times; 750 &Omega; / 1 k&Omega; = 1 mA and R2 takes 1.33 mA &times; 750 &Omega; / 3 k&Omega; = 0.333 mA. The smaller resistor takes the larger current. Compare the voltage divider, whose ratio is R2 / (R1 + R2): each ratio is below 1.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Resistivity: wires have resistance too</h2>
+<p>A wire's resistance depends on its material, its length L and the area A of its cross-section (here A is an area, not the ampere):</p>
+<p class="mono">R = &rho; &times; L / A.</p>
+<p>&rho; (rho) is the material's <dfn id="term-resistivity">resistivity</dfn>, also called specific resistance: a constant for the material, in ohm-metres (&Omega;&middot;m) when L is in metres and A in square metres. Copper's is about 1.68 &times; 10<sup>-8</sup> &Omega;&middot;m at 20 &deg;C. Twice as long, twice the resistance: the current has twice as far to go. Twice the area, half the resistance: the current has twice as much room.</p>
+<p>A common mistake is to think a wire is a perfect conductor with no resistance. Circuit drawings, like the picture, treat wires as ideal, and a short, thick wire beside a 1 k&Omega; resistor is close to that. But R = &rho;L / A grows as the cross-section shrinks. In this course's teaching model a chip wire is 0.1 &micro;m wide and 0.2 &micro;m thick (not a real process), and a copper wire 1 mm long of that size has 840 &Omega;, almost as much as R1 (the worked example below). A wire's resistance is small, but never zero.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: resistivity rises with temperature</summary>
+<p>Resistivity tables give values at one temperature, usually 20 &deg;C or 25 &deg;C, because a metal's resistance rises as it warms. For copper the rise is about 0.004 of the 20 &deg;C value per degree Celsius, so at 70 &deg;C a copper wire has about 20% more resistance than at 20 &deg;C: R = R<sub>20</sub> &times; (1 + 0.004041 &times; 50) = 1.20 &times; R<sub>20</sub>.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: series, parallel, and a wire on a chip</h2>
+<p>The picture's two circuits, then one wire.</p>
+<ol>
+<li>Series: R = 1 k&Omega; + 3 k&Omega; = 4 k&Omega;; I = 1.0 V / 4 k&Omega; = 0.25 mA; across R1, 0.25 mA &times; 1 k&Omega; = 0.25 V; across R2, 0.25 mA &times; 3 k&Omega; = 0.75 V, the middle node's voltage.</li>
+<li>Parallel: R = 1 k&Omega; &times; 3 k&Omega; / 4 k&Omega; = 750 &Omega;; I = 1.0 V / 750 &Omega; = 1.33 mA, which is R1's 1 mA plus R2's 0.333 mA.</li>
+<li>A copper wire 1 mm long, 0.1 &micro;m wide and 0.2 &micro;m thick (teaching model, not a real process; bulk copper at 20 &deg;C): A = 0.1 &times; 10<sup>-6</sup> m &times; 0.2 &times; 10<sup>-6</sup> m = 2 &times; 10<sup>-14</sup> m&sup2;, so R = 1.68 &times; 10<sup>-8</sup> &Omega;&middot;m &times; 10<sup>-3</sup> m / (2 &times; 10<sup>-14</sup> m&sup2;) = 840 &Omega;.</li>
+</ol>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Step between the series and the parallel circuit and compare the currents. Step through the six stored currents, or pick one.</p>
+<div class="panel kpic" id="ec02-try" data-kit="stepper" data-kit-count="Current {k} of {n}.">
+<ol data-kit-steps>
+<li>In series. V1 carries 0.25 mA (250 &micro;A).</li>
+<li>In series. R1 carries 0.25 mA.</li>
+<li>In series. R2 carries 0.25 mA.</li>
+<li>In parallel. V1 carries 1.33 mA, and A1 reads it.</li>
+<li>In parallel. R1 carries 1 mA.</li>
+<li>In parallel. R2 carries 0.333 mA (333 &micro;A).</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Choose a circuit and a part">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">Series, V1</button>
+<button type="button" data-kit-at="1">Series, R1</button>
+<button type="button" data-kit-at="2">Series, R2</button>
+<button type="button" data-kit-at="3">Parallel, V1</button>
+<button type="button" data-kit-at="4">Parallel, R1</button>
+<button type="button" data-kit-at="5">Parallel, R2</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Pick a current, or press Next.</p>
+</div>
+</div>
+<p>Every value in both circuits, as solved, is in these tables. In them p names V1's plus side and the top wire, mid the middle node, and gnd ground; top and bot are R1's upper end and R2's lower end in series, and top1, bot1, top2 and bot2 the upper and lower ends of R1 and R2 in parallel. "250 &micro;A, top to mid" is conventional current through R1, from its upper end to the middle node.</p>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table of the series circuit's values; scrolls sideways on a narrow screen">
+<table class="kd-table kd-sch-table" id="ec02-series-table"><caption>Every value in the series circuit</caption><thead><tr><th scope="col">State</th><th scope="col">Part or node</th><th scope="col">Value</th><th scope="col">Current</th></tr></thead><tbody><tr data-state="0" data-item="node p"><td>In series</td><th scope="row">node p</th><td>1 V</td><td></td></tr><tr data-state="0" data-item="node mid"><td>In series</td><th scope="row">node mid</th><td>750 mV</td><td></td></tr><tr data-state="0" data-item="V1"><td>In series</td><th scope="row">V1, source</th><td>1 V</td><td>250 µA, gnd to p</td></tr><tr data-state="0" data-item="R1"><td>In series</td><th scope="row">R1, resistor</th><td>1 kΩ</td><td>250 µA, top to mid</td></tr><tr data-state="0" data-item="R2"><td>In series</td><th scope="row">R2, resistor</th><td>3 kΩ</td><td>250 µA, mid to bot</td></tr></tbody></table>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table of the parallel circuit's values; scrolls sideways on a narrow screen">
+<table class="kd-table kd-sch-table" id="ec02-par-table"><caption>Every value in the parallel circuit</caption><thead><tr><th scope="col">State</th><th scope="col">Part or node</th><th scope="col">Value</th><th scope="col">Current</th></tr></thead><tbody><tr data-state="0" data-item="node p"><td>In parallel</td><th scope="row">node p</th><td>1 V</td><td></td></tr><tr data-state="0" data-item="V1"><td>In parallel</td><th scope="row">V1, source</th><td>1 V</td><td>1.33 mA, gnd to p</td></tr><tr data-state="0" data-item="A1"><td>In parallel</td><th scope="row">A1, ammeter</th><td>1.33 mA</td><td></td></tr><tr data-state="0" data-item="R1"><td>In parallel</td><th scope="row">R1, resistor</th><td>1 kΩ</td><td>1 mA, top1 to bot1</td></tr><tr data-state="0" data-item="R2"><td>In parallel</td><th scope="row">R2, resistor</th><td>3 kΩ</td><td>333 µA, top2 to bot2</td></tr></tbody></table>
+</div>
+<div class="quiz kone">
+<details><summary>What to look for</summary><p>In series every part carries the same 0.25 mA. In parallel each resistor's current is set by its own resistance and the whole 1.0 V, and the source carries their sum, 1.33 mA: more than five times the series current, because the same two resistors now give the current two paths instead of one long one.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A resistor of 500 &Omega; has 2 V across it. What current flows through it?</legend>
+<label><input type="radio" name="q1" value="a"> 4 mA</label>
+<label><input type="radio" name="q1" value="b"> 250 mA</label>
+<label><input type="radio" name="q1" value="c"> 4 A</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. I = V / R = 2 V / 500 &Omega; = 0.004 A = 4 mA.</li>
+<li data-kit-for="b">Not quite: that divides the resistance by the voltage. The current is the voltage divided by the resistance.</li>
+<li data-kit-for="c">Not quite: 2 / 500 is 0.004, so the current is 0.004 A, that is 4 mA, not 4 A.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A voltage of 0.6 V across a resistor drives 0.2 mA through it. What is its resistance?</legend>
+<label><input type="radio" name="q2" value="a"> 3 &Omega;</label>
+<label><input type="radio" name="q2" value="b"> 3 k&Omega;</label>
+<label><input type="radio" name="q2" value="c"> 0.12 &Omega;</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that treats 0.2 mA as 0.2 A. The current is a thousand times smaller, so the resistance is a thousand times larger.</li>
+<li data-kit-for="b" data-kit-right>Yes. R = V / I = 0.6 V / 0.0002 A = 3,000 &Omega; = 3 k&Omega;.</li>
+<li data-kit-for="c">Not quite: that multiplies the voltage by the current. Resistance is the voltage divided by the current.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Two 2 k&Omega; resistors are joined in parallel. What is their total resistance?</legend>
+<label><input type="radio" name="q3" value="a"> 4 k&Omega;</label>
+<label><input type="radio" name="q3" value="b"> 2 k&Omega;</label>
+<label><input type="radio" name="q3" value="c"> 1 k&Omega;</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 4 k&Omega; is the two in series. In parallel the total is below the smallest one.</li>
+<li data-kit-for="b">Not quite: a second path lets more current through, so the total drops below 2 k&Omega;.</li>
+<li data-kit-for="c" data-kit-right>Yes. R = 2 k&Omega; &times; 2 k&Omega; / (2 k&Omega; + 2 k&Omega;) = 1 k&Omega;: two equal paths, half the resistance.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A 2 k&Omega; resistor on top and a 2 k&Omega; resistor below it, down to ground, are in series across 1.2 V. What is the middle node's voltage?</legend>
+<label><input type="radio" name="q4" value="a"> 1.2 V</label>
+<label><input type="radio" name="q4" value="b"> 0.6 V</label>
+<label><input type="radio" name="q4" value="c"> 0.3 V</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 1.2 V is the top of the upper resistor. The upper resistor takes part of the voltage, so the middle node is lower.</li>
+<li data-kit-for="b" data-kit-right>Yes. V<sub>mid</sub> = 1.2 V &times; 2 k&Omega; / 4 k&Omega; = 0.6 V: equal resistors share the voltage equally.</li>
+<li data-kit-for="c">Not quite: 0.3 is the current in mA, 1.2 V / 4 k&Omega;. The lower resistor's voltage is 0.3 mA &times; 2 k&Omega; = 0.6 V.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A copper wire on a chip is 0.5 mm long, 0.1 &micro;m wide and 0.2 &micro;m thick, in this course's teaching model. Is its resistance close to 0 &Omega;?</legend>
+<label><input type="radio" name="q5" value="a"> Yes: a wire is a perfect conductor</label>
+<label><input type="radio" name="q5" value="b"> No: about 420 &Omega;</label>
+<label><input type="radio" name="q5" value="c"> No: about 840 &Omega;</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: every ordinary wire has resistance, R = &rho;L / A, and a wire this thin has a lot of it.</li>
+<li data-kit-for="b" data-kit-right>Yes. R = 1.68 &times; 10<sup>-8</sup> &times; 0.5 &times; 10<sup>-3</sup> / (2 &times; 10<sup>-14</sup>) = 420 &Omega;: half the length of the worked example's wire, half its 840 &Omega;.</li>
+<li data-kit-for="c">Not quite: 840 &Omega; is the 1 mm wire. Half the length gives half the resistance.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From "What is inside a chip?": in the OR circuit, the lamp's two switches sit side by side, and either one is enough. Are the switches in series or in parallel?</legend>
+<label><input type="radio" name="q6" value="a"> In series</label>
+<label><input type="radio" name="q6" value="b"> In parallel</label>
+<label><input type="radio" name="q6" value="c"> Neither</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: switches in series, one after the other, make the AND circuit, where both must be on.</li>
+<li data-kit-for="b" data-kit-right>Yes. Side by side, each switch is its own path between the same two points, so current reaches the lamp through either one.</li>
+<li data-kit-for="c">Not quite: both switches join the same two points, which is what parallel means.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>Ohm's law, V = I &times; R, links the voltage across a resistor, the current through it and its resistance in ohms. It holds for resistors, not for every part.</li>
+<li>In series: one current, resistances add, voltages add up to the source (KVL); a divider's middle node is at V &times; R2 / (R1 + R2). In parallel: one voltage, currents add at a junction (KCL), total resistance below the smallest.</li>
+<li>A wire's resistance is R = &rho;L / A: longer or thinner means more. A wire is never a perfect conductor; in this course's teaching model 1 mm of chip wire has 840 &Omega;.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-resistance">resistance</a></li>
+<li><a href="#term-ohm">ohm</a></li>
+<li><a href="#term-resistor">resistor</a></li>
+<li><a href="#term-ohms-law">Ohm's law</a></li>
+<li><a href="#term-series">series</a></li>
+<li><a href="#term-kirchhoffs-voltage-law">Kirchhoff's voltage law</a></li>
+<li><a href="#term-voltage-divider">voltage divider</a></li>
+<li><a href="#term-parallel">parallel</a></li>
+<li><a href="#term-kirchhoffs-current-law">Kirchhoff's current law</a></li>
+<li><a href="#term-resistivity">resistivity</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(7)</span></summary>
+<ol>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_1.html">Lessons in Electric Circuits, Volume I (DC), chapter 1: Basic Concepts of Electricity</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_2.html">Lessons in Electric Circuits, Volume I (DC), chapter 2: Ohm's Law</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_5.html">Lessons in Electric Circuits, Volume I (DC), chapter 5: Series and Parallel Circuits</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_6.html">Lessons in Electric Circuits, Volume I (DC), chapter 6: Divider Circuits and Kirchhoff's Laws</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_12.html">Lessons in Electric Circuits, Volume I (DC), chapter 12: Physics of Conductors and Insulators</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_8.html">Lessons in Electric Circuits, Volume I (DC), chapter 8: DC Metering Circuits</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/99b2a662083d1b1f487c55ea0f0d0220_6002_l2.pdf">6.002 Circuits and Electronics, lecture 2: Basic Circuit Analysis Method</a>, MIT OpenCourseWare, Spring 2007. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 2 of 7 in Electricity for chips</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
