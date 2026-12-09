@@ -171,7 +171,7 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Filling a capacitor from 1.0 V</h2>
-<p>When the switch S1 closes, charge flows from the 1.0 V source V1 through R1 into C1, a capacitor: two plates kept apart by an insulator (stop 1), drawn as two short parallel lines, of 2 fF (femtofarads, stop 2). R1 is a resistor, a part that limits the current: 10 k&Omega;, ten thousand ohms. Three moments are drawn, one under the other; ground is the zero every voltage is measured from.</p>
+<p>When the switch S1 closes, charge flows from the 1.0 V source V1 through R1 into C1, a capacitor: two plates kept apart by an insulator (stop 1), drawn as two short parallel lines, of 2 fF (femtofarads, stop 2). R1 is a resistor, a part that limits the current: 10 k&Omega;, ten thousand ohms. Three moments are drawn, one under the other; ground is the zero its labelled voltages are measured from.</p>
 <div class="panel kpic" id="ec03-player" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
 <div class="kpair">
 <div>
@@ -212,9 +212,9 @@
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Q = C &times; V, and the farad</h2>
-<p>The charge a capacitor holds grows in step with the voltage across it: double the voltage and the charge doubles. The fixed ratio between them is the capacitor's <dfn id="term-capacitance">capacitance</dfn>, C: how much charge it holds for each volt.</p>
+<p>The charge a capacitor holds grows in step with the voltage across it: double the voltage and the charge doubles. The fixed ratio between them is the capacitor's <dfn id="term-capacitance">capacitance</dfn>, C: how much charge it holds for each volt. For the ideal capacitors of this course, C is set by how the capacitor is built (stop 3), not by its charge or voltage.</p>
 <p class="mono">Q = C &times; V, and so C = Q / V.</p>
-<p>Capacitance is measured in the <dfn id="term-farad">farad</dfn> (F): 1 F holds 1 coulomb for each volt. One farad is enormous. Parts on a chip are tiny, so their capacitances are tiny too and are counted in femtofarads: 1 fF = 10<sup>-15</sup> F. The charges then come in femtocoulombs, 1 fC = 10<sup>-15</sup> C: C1's 2 fF at 1 V holds 2 fC. Try it, below, works one out: plates 100 &micro;m<sup>2</sup> in area and 0.1 &micro;m apart come to 8.85 fF.</p>
+<p>Capacitance is measured in the <dfn id="term-farad">farad</dfn> (F): 1 F holds 1 coulomb for each volt. One farad is enormous. Parts on a chip are tiny, so their capacitances are tiny too and are counted in femtofarads: 1 fF = 10<sup>-15</sup> F. The charges then come in femtocoulombs, 1 fC = 10<sup>-15</sup> C: C1's 2 fF at 1 V holds 2 fC.</p>
 <p>Two labels look alike: C in a formula is a capacitance, but C after a number is the coulomb (2 fC); V in a formula is a voltage, but V after a number is the volt.</p>
 </div>
 </section>
@@ -223,7 +223,7 @@
 <h2>Plate area, gap and dielectric</h2>
 <p>For an ideal parallel-plate capacitor, two flat plates facing each other across a gap much smaller than the plates, the capacitance is</p>
 <p class="mono">C = &kappa; &times; &epsilon;<sub>0</sub> &times; area / gap.</p>
-<p>Here &epsilon;<sub>0</sub> = 8.85 &times; 10<sup>-12</sup> F/m is the permittivity of a vacuum, and &kappa; (kappa) is the dielectric constant of the insulator, also called its relative permittivity: how many times more readily an electric field forms in it than in a vacuum. A vacuum has &kappa; = 1, air 1.0006, fused quartz 3.8 and glass 4.9 to 7.5. So twice the plate area gives twice the capacitance, half the gap gives twice the capacitance, and a dielectric with three times the &kappa; gives three times the capacitance. A smaller gap helps because the same voltage across a shorter distance pushes harder. &kappa; is not a measure of how well a material insulates; it says how strongly the field forms in it.</p>
+<p>Here &epsilon;<sub>0</sub>, about 8.85 &times; 10<sup>-12</sup> F/m, is the permittivity of a vacuum, and &kappa; (kappa) is the dielectric constant of the insulator, also called its relative permittivity: with it in the gap, the plates hold &kappa; times the charge they would hold across a vacuum at the same voltage. A vacuum has &kappa; = 1, air 1.0006, fused quartz 3.8 and glass 4.9 to 7.5. So twice the plate area gives twice the capacitance, half the gap gives twice the capacitance, and a dielectric with three times the &kappa; gives three times the capacitance. A smaller gap helps because the same voltage across a shorter distance pushes harder. &kappa; is not a measure of how well a material insulates.</p>
 <p>The formula ignores the field at the plates' edges, so it is an approximation; a chip's narrow wires need more than this formula.</p>
 </div>
 </section>
@@ -243,7 +243,7 @@
 <div class="wrap">
 <h2>Load capacitance: what a gate's output must fill</h2>
 <p>On a chip, the output of a <a href="/knowledge/gates-and-truth-tables/">logic gate</a> is joined by a wire to the inputs of the next gates. Each of those inputs is, inside, the control terminal of transistors: a conductor over a thin insulator, so a small capacitor. The wire is a conductor with insulator between it and the silicon below, so it is a capacitor too, and the gate's own output adds its share. Everything a gate's output drives is capacitance it must fill or empty to change its output; together this is the gate's <dfn id="term-load-capacitance">load capacitance</dfn>, often written C<sub>L</sub>.</p>
-<p>To raise its output from 0 V to the chip's supply voltage, VDD, the gate must push the charge C<sub>L</sub> &times; VDD in through its transistors, which can deliver only a limited current. By &Delta;t = C &times; &Delta;V / I, more load capacitance with the same current means a slower change. A gate that drives four inputs fills more capacitance than one that drives one, so its output changes more slowly, and a longer wire adds capacitance too. This course draws the whole load as one capacitor to ground, a simplification: part of a wire's capacitance is to the wires beside it.</p>
+<p>To raise its output from 0 V to its supply voltage, VDD, the gate must push the charge C<sub>L</sub> &times; VDD in through its transistors, which can deliver only a limited current. By &Delta;t = C &times; &Delta;V / I, more load capacitance with the same current means a slower change. A gate that drives four inputs fills more capacitance than one that drives one, so its output changes more slowly, and a longer wire adds capacitance too. This course draws the whole load as one capacitor to ground, a simplification: part of a wire's capacitance is to the wires beside it.</p>
 </div>
 </section>
 <section class="band" id="example">
@@ -253,7 +253,7 @@
 <li>Charge: C1, 2 fF at 1.0 V, holds Q = C &times; V = 2 &times; 10<sup>-15</sup> F &times; 1.0 V = 2 &times; 10<sup>-15</sup> C = 2 fC.</li>
 <li>Electrons: one electron carries about 1.6 &times; 10<sup>-19</sup> C, so 2 &times; 10<sup>-15</sup> / (1.6 &times; 10<sup>-19</sup>) = 12,500. The negative plate holds about 12,500 extra electrons, and the other plate is short of as many.</li>
 <li>Time: to raise C1 by 1.0 V in 20 ps (1 ps = 10<sup>-12</sup> s), the average current must be I = C &times; &Delta;V / &Delta;t = 2 &times; 10<sup>-15</sup> &times; 1.0 / (20 &times; 10<sup>-12</sup>) = 10<sup>-4</sup> A = 0.1 mA.</li>
-<li>Plates: 1 mm<sup>2</sup> (10<sup>-6</sup> m<sup>2</sup>) with a 1 &micro;m (10<sup>-6</sup> m) gap of air, &kappa; = 1.0006: C = 1.0006 &times; 8.85 &times; 10<sup>-12</sup> &times; 10<sup>-6</sup> / 10<sup>-6</sup> = 8.855 &times; 10<sup>-12</sup> F, about 8.86 pF (1 pF = 10<sup>-12</sup> F). Taking air as a vacuum, &kappa; = 1, gives 8.85 pF, under 0.1% less.</li>
+<li>Plates: 1 mm<sup>2</sup> (10<sup>-6</sup> m<sup>2</sup>) with a 1 &micro;m (10<sup>-6</sup> m) gap of air, &kappa; = 1.0006: C = 1.0006 &times; 8.85 &times; 10<sup>-12</sup> &times; 10<sup>-6</sup> / 10<sup>-6</sup> = 8.85531 &times; 10<sup>-12</sup> F, about 8.86 pF (1 pF = 10<sup>-12</sup> F). Taking air as a vacuum, &kappa; = 1, gives 8.85 pF, under 0.1% less.</li>
 <li>Half the gap, 0.5 &micro;m: twice the capacitance, about 17.7 pF.</li>
 </ol>
 <p>These numbers are a teaching model, not a real process.</p>
@@ -268,8 +268,8 @@
 <ol data-kit-steps>
 <li>&kappa; = 1, area 100 &micro;m<sup>2</sup>, gap 0.1 &micro;m: C1 is 8.85 fF and holds 8.85 fC at 1 V.</li>
 <li>Twice the area, 200 &micro;m<sup>2</sup>: 17.7 fF, holding 17.7 fC. Twice the capacitance.</li>
-<li>Back to 100 &micro;m<sup>2</sup>, with half the gap, 0.05 &micro;m: 17.7 fF and 17.7 fC. Twice again.</li>
-<li>Back to the 0.1 &micro;m gap, filled with fused quartz, &kappa; = 3.8: 33.6 fF and 33.6 fC, 3.8 times as much.</li>
+<li>Back to 100 &micro;m<sup>2</sup>, with half the gap, 0.05 &micro;m: 17.7 fF and 17.7 fC, also twice the first.</li>
+<li>Back to the 0.1 &micro;m gap, filled with fused quartz, &kappa; = 3.8: about 33.6 fF and 33.6 fC, 3.8 times as much.</li>
 </ol>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Choose a pair of plates">
@@ -335,7 +335,7 @@
 </details>
 </fieldset>
 <fieldset class="kit-q">
-<legend>A wire of 10 fF must rise by 1 V, and the gate driving it gives at most 0.1 mA. What is the shortest time the rise can take?</legend>
+<legend>In a teaching model, a wire of 10 fF must rise by 1 V, and the gate driving it gives at most 0.1 mA. What is the shortest time the rise can take?</legend>
 <label><input type="radio" name="q4" value="a"> No time: the voltage can jump at once.</label>
 <label><input type="radio" name="q4" value="b"> 100 ps</label>
 <label><input type="radio" name="q4" value="c"> 1 ps</label>
@@ -387,7 +387,7 @@
 <ul class="kmin">
 <li>A capacitor is two conductors with an insulator, the dielectric, between them. It holds +Q on one and &minus;Q on the other, and Q = C &times; V, with C in farads; on chips, femtofarads.</li>
 <li>Capacitance grows with plate area and with the dielectric constant, and falls as the gap widens: C = &kappa; &times; &epsilon;<sub>0</sub> &times; area / gap for ideal parallel plates.</li>
-<li>A capacitor's voltage cannot jump: charge arrives only as a current, so a change takes &Delta;t = C &times; &Delta;V / I. More load capacitance on a gate means a slower change.</li>
+<li>A capacitor's voltage cannot jump: charge arrives only as a current, so a change takes &Delta;t = C &times; &Delta;V / I at an average current I. More load capacitance on a gate means a slower change.</li>
 </ul>
 </div>
 </section>

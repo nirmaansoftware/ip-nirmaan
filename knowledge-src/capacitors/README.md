@@ -98,9 +98,9 @@ for n, (p, w) in enumerate(zip(plates, want)):
     holds(f"Try it state {n + 1}: C (to 3 figures)", shown, w, w)
     holds(f"drawer, Try it state {n + 1}: C and Q", ("C1 " + w in drawn[n], "Q = " + w.replace("F", "C") in drawn[n]), (True, True),
           w.replace("F", "C"))
-holds("Try it state 1, exact (F)", F(1) * EPS0 * F("1e-10") / F("1e-7"), F("8.85e-15"), "come to 8.85 fF")
+holds("Try it state 1, exact (F)", F(1) * EPS0 * F("1e-10") / F("1e-7"), F("8.85e-15"), "C1 is 8.85 fF")
 holds("area 100 µm^2 in m^2", F(10) ** -6 * F(10) ** -6 * 100, F("1e-10"), "100 µm^2")
-holds("Try it state 4 over state 1", F("3.8"), F("3.8"), "3.8 times as much")
+holds("Try it state 4 over state 1", F("3.8"), F("3.8"), "about 33.6 fF and 33.6 fC, 3.8 times as much")
 
 # Stop 4 and the worked example.
 holds("worked example electrons, 2 fC / 1.6e-19 C", q / E, F(12500), "= 12,500", "about 12,500 extra electrons")
@@ -108,8 +108,8 @@ i = C1 * F("1.0") / F("20e-12")
 holds("worked example current, 2 fF x 1.0 V / 20 ps (A)", i, F(1, 10**4), "= 10^-4 A = 0.1 mA")
 c_air = F("1.0006") * EPS0 * F("1e-6") / F("1e-6")
 holds("worked example plates, air (F)", c_air, F("8.85531e-12"))
-holds("printed as 8.855 pF, about 8.86 pF", (format(float(c_air * 10**12), ".4g"), format(float(c_air * 10**12), ".3g")),
-      ("8.855", "8.86"), "8.855 x 10^-12 F, about 8.86 pF")
+holds("printed exactly, then about 8.86 pF", (c_air * 10**12, format(float(c_air * 10**12), ".3g")),
+      (F("8.85531"), "8.86"), "= 8.85531 x 10^-12 F, about 8.86 pF")
 holds("K13's practical form, 0.0885 x K x A(cm^2) / d(cm) (pF)", F("0.0885") * F("1.0006") * F("0.01") / F("1e-4"), c_air * 10**12)
 c_vac = EPS0 * F("1e-6") / F("1e-6")
 holds("plates in a vacuum (F)", c_vac, F("8.85e-12"), "gives 8.85 pF")
