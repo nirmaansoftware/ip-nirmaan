@@ -1,0 +1,22 @@
+# The pictures of /knowledge/yield-and-die-size/, drawn by scripts/knowledge_draw.py (no recorded run).
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/yield-and-die-size --check
+# Every number in them is recomputed by the script in README.md (docs/knowledge-factcheck/yield-and-die-size.md, Runs).
+
+# The central picture (a predict stepper): the teaching wafer cut two ways, and the Poisson yield curve.
+# The 2 x 2 cut and the curve are the predict moment's answers: the page wraps each in <div data-kit-answer>.
+[[picture]]
+out = "cut-1x1.svg"
+argv = ["wafer", "--spec", "cut-1x1.toml", "--id", "w1", "--label", "The teaching wafer, radius 5 cm, with nine defects, cut into dies of 1 x 1 cm: 60 whole dies fit, 9 hold a defect and 51 are good, 85%."]
+
+[[picture]]
+out = "cut-2x2.svg"
+argv = ["wafer", "--spec", "cut-2x2.toml", "--id", "w2", "--label", "The same wafer and the same nine defects, cut into dies of 2 x 2 cm: 12 whole dies fit, 5 hold a defect and 7 are good, 58.3%. Two defects fall in edge pieces that are not whole dies."]
+
+# Teaching model, D = 0.2 defects per cm2 (blueprint row tcf-04, worked example and Try it).
+[[picture]]
+out = "curve.svg"
+argv = ["curve", "--model", "poisson-yield", "--x", "A=0:4", "--param", "D=0.2", "--mark", "0.5,1,2,4", "--x-label", "die area A (cm²)", "--y-label", "yield Y", "--id", "py", "--label", "Yield Y = e^(-AD) against die area A from 0 to 4 cm², at D = 0.2 defects per cm²: 0.905 at 0.5 cm², 0.819 at 1, 0.670 at 2 and 0.449 at 4. Teaching model."]
+
+[[picture]]
+out = "curve-table.html"
+argv = ["curve", "--model", "poisson-yield", "--x", "A=0:4", "--param", "D=0.2", "--mark", "0.5,1,2,4", "--x-label", "die area A (cm²)", "--y-label", "yield Y", "--id", "py", "--label", "Yield at the marked die areas, D = 0.2 defects per cm²", "--format", "html"]
