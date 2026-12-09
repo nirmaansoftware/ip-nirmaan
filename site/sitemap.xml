@@ -118,6 +118,24 @@
     <loc>https://ip.nirmaan.online/knowledge/moore-and-mealy/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/verilog-and-systemverilog/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/accidental-latch/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/blocking-and-nonblocking/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/resets/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/seeing-your-design/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/lint-and-coding-style/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/a-z/</loc>
   </url>
   <url>
@@ -197,5 +215,8 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/clocks-flip-flops-and-timing/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/verilog-and-systemverilog/</loc>
   </url>
 </urlset>

@@ -61,8 +61,13 @@ def test_the_first_release_courses_are_seeded() -> None:
         "inside-a-chip", "kinds-of-chips", "sand-to-wafer", "india-sand-to-chips", "how-chips-get-printed",
         "wafer-to-chip", "what-is-chip-ip", "how-chips-talk", "idea-to-tape-out", "checking-a-chip",
         "chip-business-map", "india-chip-companies"]
-    # Every lesson published since is a Wave 1 lesson.
-    assert {lesson.course for lesson in live[12:]} <= {"digital-logic", "clocks-flip-flops-and-timing"}
+    # Every lesson published since belongs to a Wave 1 or Wave 2 course
+    # (council/records/2026-12-07-knowledge-courses.md, C23).
+    wave_1 = {"digital-logic", "clocks-flip-flops-and-timing"}
+    wave_2 = {"verilog-and-systemverilog", "testbenches-from-zero", "electricity-for-chips",
+              "state-machines-in-rtl", "testing-chips-in-the-factory"}
+    assert wave_2 <= set(CAT.courses)
+    assert {lesson.course for lesson in live[12:]} <= wave_1 | wave_2
     assert len(CAT.courses["digital-logic"].lessons) == 8
     assert len(CAT.courses["clocks-flip-flops-and-timing"].lessons) == 9
 
