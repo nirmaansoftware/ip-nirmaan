@@ -29,7 +29,7 @@
   @media (min-width: 56rem) { .kpair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
   .kpic svg.kd { display: block; width: 100%; height: auto; font-family: var(--mono); font-size: 12px; }
   .kpic svg.kd-schematic { max-width: 26rem; font-size: 14px; }
-  .kpic svg.kd-plot { min-width: 22rem; max-width: 36rem; }
+  .kpic svg.kd-plot { min-width: 28rem; max-width: 36rem; }
   .kpic .kd text { stroke: var(--paper); stroke-width: 3; paint-order: stroke; }
   .kpic .kd-pl-guide { stroke-width: 1; stroke-dasharray: 4 3; }
   .kscroll { overflow-x: auto; max-width: 100%; margin-top: var(--s2); }
@@ -149,7 +149,7 @@
 <p><b>You will be able to</b></p>
 <ul>
 <li>compute the time constant &tau; = RC, and the capacitor's voltage at any time from v = V(1 &minus; e<sup>&minus;t/RC</sup>);</li>
-<li>compute the time to reach a level: halfway after 0.69RC, and from 10% to 90% (the rise time) in 2.2RC;</li>
+<li>compute the time to reach a level: halfway after about 0.69RC, and from 10% to 90% (the rise time) in about 2.2RC;</li>
 <li>explain why doubling a wire's length about quadruples the wire's own RC.</li>
 </ul>
 </div>
@@ -251,10 +251,10 @@
 <div class="wrap">
 <h2>A wire is an R and a C</h2>
 <p>A wire on a chip has resistance, R = &rho;L / A, where &rho; is its metal's resistivity, L its length and A its cross-section area: a longer or thinner wire has more resistance. It also has capacitance to the layers around it, which grows with the wire's length, like the plate area of a capacitor. A step at one end of the wire therefore charges the wire through its own resistance, an RC circuit spread along the wire.</p>
-<p>Make the wire twice as long, with the same width and thickness, and its R doubles and its C doubles, so the wire's own RC grows four times. Three times as long gives nine times the RC. That is why long wires on a chip are slow.</p>
+<p>Make the wire twice as long, with the same width, thickness and surroundings, and its R doubles and its C doubles, so the wire's own RC grows four times. Three times as long gives nine times the RC. That is why long wires on a chip are slow.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: other circuits, other levels, real wires</summary>
-<p>A network of resistors and sources driving one capacitor reduces to one source and one resistor (the Th&eacute;venin equivalent), so the same curve applies with that resistor's R. The same equation, solved for t, gives the time a gate's output takes to reach whatever voltage the next circuit needs, not only halfway. A real wire's R and C are spread along its length, not lumped into one of each. Cut into many small pieces, it reaches its far end sooner than one R feeding one C of the same totals: by the Elmore estimate, about half the lumped figure. The single RC is a model; it still shows the square law, since spreading changes the factor, not how the time grows with length.</p>
+<p>A network of resistors and sources driving one capacitor reduces to one source and one resistor (the Th&eacute;venin equivalent), so the same curve applies with that resistor's R. Model a gate's output as a source and a resistor, and the same equation, solved for t, gives the time it takes to reach whatever voltage the next circuit needs, not only halfway. A real wire's R and C are spread along its length, not lumped into one of each. Cut it into many small pieces and its Elmore estimate at the far end (a first-order time constant, not the halfway time) comes to about RC/2: half the RC of one R feeding one C of the same totals. The single RC is a model; spreading changes the factor, not how the time grows with length.</p>
 </details>
 </div>
 </section>
@@ -262,8 +262,8 @@
 <div class="wrap">
 <h2>Worked example: the picture, then a chip wire</h2>
 <ol>
-<li>The picture: &tau; = 2 k&Omega; &times; 50 fF = 2000 &times; 50 &times; 10<sup>&minus;15</sup> s = 100 ps. First current 1.0 V / 2 k&Omega; = 0.5 mA. At &tau;: 1.0 &times; (1 &minus; e<sup>&minus;1</sup>) = 0.632 V. Halfway: 100 ps &times; ln 2 = 69.3 ps. Rise time: 100 ps &times; ln 9 = 219.7 ps.</li>
-<li>A copper wire 1 mm long and 0.1 &micro;m by 0.2 &micro;m across, with copper's resistivity of about 1.68 &times; 10<sup>&minus;8</sup> &Omega;m (bulk copper at 20 &deg;C): R = 1.68 &times; 10<sup>&minus;8</sup> &times; 10<sup>&minus;3</sup> / (2 &times; 10<sup>&minus;14</sup>), about 840 &Omega;. Give it 0.2 pF of capacitance (a teaching value, not a real process): RC = 840 &Omega; &times; 0.2 pF = 168 ps.</li>
+<li>The picture: &tau; = 2 k&Omega; &times; 50 fF = 2000 &times; 50 &times; 10<sup>&minus;15</sup> s = 100 ps. First current 1.0 V / 2 k&Omega; = 0.5 mA. At &tau;: 1.0 &times; (1 &minus; e<sup>&minus;1</sup>) ≈ 0.632 V. Halfway: 100 ps &times; ln 2 ≈ 69.3 ps. Rise time: 100 ps &times; ln 9 ≈ 219.7 ps.</li>
+<li>A copper wire (teaching model, not a real process) 1 mm long and 0.1 &micro;m by 0.2 &micro;m across, with copper's resistivity of about 1.68 &times; 10<sup>&minus;8</sup> &Omega;m (bulk copper at 20 &deg;C): R = 1.68 &times; 10<sup>&minus;8</sup> &times; 10<sup>&minus;3</sup> / (2 &times; 10<sup>&minus;14</sup>), about 840 &Omega;. With 0.2 pF of capacitance, RC = 840 &Omega; &times; 0.2 pF = 168 ps.</li>
 <li>The same wire 2 mm long: 1680 &Omega; and 0.4 pF, so RC = 672 ps, four times 168 ps.</li>
 </ol>
 <p class="cap">Simplified model: one resistor and one capacitor and an instant step; only the wire's own R and C, with no driver resistance and no load at the far end. A real wire spreads its R and C along its length.</p>
@@ -273,7 +273,7 @@
 <div class="wrap">
 <h2>Try it</h2>
 <p>Keep C1 at 50 fF and the 1.0 V step, and change R1 to 1, 2 and 4 k&Omega;. Step through the three, and watch the time to reach halfway.</p>
-<div class="panel kpic" id="ec04-try" data-kit="stepper" data-kit-count="Resistor {k} of {n}.">
+<div class="panel kpic" data-kit="stepper" data-kit-count="Resistor {k} of {n}.">
 <div class="kscroll kplot" tabindex="0" role="group" aria-label="Three charging curves; scrolls sideways on a narrow screen">
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-plot" id="ec04-try" viewBox="0 0 518.8 324" role="img" aria-label="Three charging curves of the same 50 fF capacitor from a 1 V step, through 1, 2 and 4 kilohms. The larger the resistor, the slower the curve: each reaches halfway, 500 mV, at 34.7, 69.3 and 139 ps. Drawn to explain; not a simulation run."><g class="kd-pl-state" id="ec04-try-s0" data-state="0"><text class="kd-pl-title" x="4" y="18" text-anchor="start">voltage</text><text class="kd-pl-title" x="276" y="290" text-anchor="middle">time</text><text class="kd-pl-tick" x="76" y="268" text-anchor="middle">0 s</text><text class="kd-pl-tick" x="156" y="268" text-anchor="middle">100 ps</text><text class="kd-pl-tick" x="236" y="268" text-anchor="middle">200 ps</text><text class="kd-pl-tick" x="316" y="268" text-anchor="middle">300 ps</text><text class="kd-pl-tick" x="396" y="268" text-anchor="middle">400 ps</text><text class="kd-pl-tick" x="476" y="268" text-anchor="middle">500 ps</text><text class="kd-pl-tick" x="68" y="254" text-anchor="end">0 V</text><text class="kd-pl-tick" x="68" y="144" text-anchor="end">500 mV</text><text class="kd-pl-tick" x="68" y="34" text-anchor="end">1 V</text><path class="kd-tick" d="M76 250v5M156 250v5M236 250v5M316 250v5M396 250v5M476 250v5M76 250h-5M76 140h-5M76 30h-5"/><path class="kd-pl-axis" d="M76 30V250H476"/><g class="kd-pl-series" data-series="r1" data-model="rc"><polyline class="kd-pl-curve" points="76,250 80,229.1 84,210.1 88,193 92,177.5 96,163.4 100,150.7 104,139.2 108,128.9 112,119.4 116,110.9 120,103.2 124,96.3 128,90 132,84.3 136,79.1 140,74.4 144,70.2 148,66.4 152,62.9 156,59.8 160,56.9 164,54.4 168,52.1 172,50 176,48.1 180,46.3 184,44.8 188,43.4 192,42.1 196,41 200,39.9 204,39 208,38.1 212,37.3 216,36.6 220,36 224,35.4 228,34.9 232,34.5 236,34 240,33.6 244,33.3 248,33 252,32.7 256,32.4 260,32.2 264,32 268,31.8 272,31.6 276,31.5 280,31.3 284,31.2 288,31.1 292,31 296,30.9 300,30.8 304,30.7 308,30.7 312,30.6 316,30.5 320,30.5 324,30.4 328,30.4 332,30.4 336,30.3 340,30.3 344,30.3 348,30.2 352,30.2 356,30.2 360,30.2 364,30.2 368,30.1 372,30.1 376,30.1 380,30.1 384,30.1 388,30.1 392,30.1 396,30.1 400,30.1 404,30.1 408,30.1 412,30 416,30 420,30 424,30 428,30 432,30 436,30 440,30 444,30 448,30 452,30 456,30 460,30 464,30 468,30 472,30 476,30"/><text class="kd-pl-name" x="482" y="34" text-anchor="start">1 kΩ</text></g><g class="kd-pl-series" data-series="r2" data-model="rc"><polyline class="kd-pl-curve" points="76,250 80,239.3 84,229.1 88,219.4 92,210.1 96,201.3 100,193 104,185 108,177.5 112,170.3 116,163.4 120,156.9 124,150.7 128,144.9 132,139.2 136,133.9 140,128.9 144,124 148,119.4 152,115.1 156,110.9 160,107 164,103.2 168,99.7 172,96.3 176,93 180,90 184,87 188,84.3 192,81.6 196,79.1 200,76.7 204,74.4 208,72.3 212,70.2 216,68.2 220,66.4 224,64.6 228,62.9 232,61.3 236,59.8 240,58.3 244,56.9 248,55.6 252,54.4 256,53.2 260,52.1 264,51 268,50 272,49 276,48.1 280,47.2 284,46.3 288,45.5 292,44.8 296,44.1 300,43.4 304,42.7 308,42.1 312,41.5 316,41 320,40.4 324,39.9 328,39.4 332,39 336,38.5 340,38.1 344,37.7 348,37.3 352,37 356,36.6 360,36.3 364,36 368,35.7 372,35.4 376,35.2 380,34.9 384,34.7 388,34.5 392,34.2 396,34 400,33.8 404,33.6 408,33.5 412,33.3 416,33.1 420,33 424,32.8 428,32.7 432,32.6 436,32.4 440,32.3 444,32.2 448,32.1 452,32 456,31.9 460,31.8 464,31.7 468,31.6 472,31.6 476,31.5"/><text class="kd-pl-name" x="482" y="48" text-anchor="start">2 kΩ</text></g><g class="kd-pl-series" data-series="r4" data-model="rc"><polyline class="kd-pl-curve" points="76,250 80,244.6 84,239.3 88,234.1 92,229.1 96,224.1 100,219.4 104,214.7 108,210.1 112,205.7 116,201.3 120,197.1 124,193 128,189 132,185 136,181.2 140,177.5 144,173.8 148,170.3 152,166.8 156,163.4 160,160.1 164,156.9 168,153.8 172,150.7 176,147.8 180,144.9 184,142 188,139.2 192,136.6 196,133.9 200,131.4 204,128.9 208,126.4 212,124 216,121.7 220,119.4 224,117.2 228,115.1 232,113 236,110.9 240,108.9 244,107 248,105.1 252,103.2 256,101.4 260,99.7 264,97.9 268,96.3 272,94.6 276,93 280,91.5 284,90 288,88.5 292,87 296,85.6 300,84.3 304,82.9 308,81.6 312,80.3 316,79.1 320,77.9 324,76.7 328,75.5 332,74.4 336,73.3 340,72.3 344,71.2 348,70.2 352,69.2 356,68.2 360,67.3 364,66.4 368,65.5 372,64.6 376,63.7 380,62.9 384,62.1 388,61.3 392,60.5 396,59.8 400,59 404,58.3 408,57.6 412,56.9 416,56.3 420,55.6 424,55 428,54.4 432,53.8 436,53.2 440,52.6 444,52.1 448,51.5 452,51 456,50.5 460,50 464,49.5 468,49 472,48.5 476,48.1"/><text class="kd-pl-name" x="482" y="62" text-anchor="start">4 kΩ</text></g><g class="kd-pl-mark" id="ec04-try-s0-m0" data-series="r1" data-label="1 kΩ" data-at="34.7 ps" data-value="500 mV"><path class="kd-pl-guide" d="M103.7 250V140H76"/><circle class="kd-dot" cx="103.7" cy="140" r="3.5"/><text class="kd-pl-ann" x="171.6" y="132" text-anchor="end">1 kΩ: 34.7 ps</text></g><g class="kd-pl-mark" id="ec04-try-s0-m1" data-series="r2" data-label="2 kΩ" data-at="69.3 ps" data-value="500 mV"><path class="kd-pl-guide" d="M131.5 250V140H76"/><circle class="kd-dot" cx="131.5" cy="140" r="3.5"/><text class="kd-pl-ann" x="139.5" y="156" text-anchor="start">2 kΩ: 69.3 ps</text></g><g class="kd-pl-mark" id="ec04-try-s0-m2" data-series="r4" data-label="4 kΩ" data-at="139 ps" data-value="500 mV"><path class="kd-pl-guide" d="M186.9 250V140H76"/><circle class="kd-dot" cx="186.9" cy="140" r="3.5"/><text class="kd-pl-ann" x="194.9" y="170" text-anchor="start">4 kΩ: 139 ps</text></g></g><text class="kd-note" x="4" y="316" text-anchor="start">Drawn to explain; not a simulation run</text></svg>
 </div>
@@ -342,7 +342,7 @@
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a">Not quite: that is half of &tau;. Halfway is reached at &tau; ln 2, about 0.69 &tau;.</li>
-<li data-kit-for="b" data-kit-right>Yes. t = &tau; ln 2 = 40 ps &times; 0.693 = 27.7 ps.</li>
+<li data-kit-for="b" data-kit-right>Yes. t = &tau; ln 2 ≈ 40 ps &times; 0.693 ≈ 27.7 ps.</li>
 <li data-kit-for="c">Not quite: 2.2 &tau; = 88 ps is the rise time, from 10% to 90%, not the time to halfway.</li>
 </ul>
 </details>
@@ -399,7 +399,7 @@
 <h2>In one minute</h2>
 <ul class="kmin">
 <li>A resistor filling a capacitor gives v = V(1 &minus; e<sup>&minus;t/RC</sup>): fast at first, then slower and slower, because the current falls as the capacitor's voltage rises.</li>
-<li>The time constant &tau; = RC: about 63% after one &tau;, 99.3% after five, never quite all. Halfway takes 0.69RC; the 10% to 90% rise time is 2.2RC.</li>
+<li>The time constant &tau; = RC: about 63% after one &tau;, 99.3% after five, never quite all. Halfway takes about 0.69RC; the 10% to 90% rise time is about 2.2RC.</li>
 <li>A wire is an R and a C that both grow with its length, so twice the length gives about four times the wire's own RC.</li>
 </ul>
 </div>

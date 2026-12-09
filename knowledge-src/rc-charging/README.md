@@ -86,7 +86,7 @@ holds("tau = 2 kOhm x 50 fF (ps)", TAU * 10**12, F(100), "τ = 2 kΩ x 50 fF = 1
       "2000 x 50 x 10^-15 s = 100 ps")
 holds("steady line arrives at exactly RC", C * V / (V / R), TAU)
 v = {k: 1 - exp(-k) for k in range(1, 6)}
-holds("v at tau (mV)", r(1000 * v[1], 0), "632", "At 100 ps C1 is at 632 mV", "= 0.632 V")
+holds("v at tau (mV)", r(1000 * v[1], 0), "632", "At 100 ps C1 is at 632 mV", "≈ 0.632 V")
 holds("v at 2, 3, 4 tau (mV)", [r(1000 * v[k], 0) for k in (2, 3, 4)], ["865", "950", "982"],
       "C1 is at 865, 950 and 982 mV")
 holds("v at 5 tau (mV), and what is left", (r(1000 * v[5], 0), r(1000 * (1 - v[5]), 0)), ("993", "7"),
@@ -102,7 +102,7 @@ holds("drawer: marks tau to 5 tau", [m[k] for k in ("τ", "2τ", "3τ", "4τ", "
       [("100 ps", "632 mV"), ("200 ps", "865 mV"), ("300 ps", "950 mV"), ("400 ps", "982 mV"), ("500 ps", "993 mV")])
 half = log(2)
 holds("ln 2, halfway as a multiple of RC", (r(half, 2), r(half, 3)), ("0.69", "0.693"), "0.69RC", "0.693")
-holds("halfway at tau = 100 ps (ps)", r(100 * half, 1), "69.3", "500 mV, at 69.3 ps", "x ln 2 = 69.3 ps")
+holds("halfway at tau = 100 ps (ps)", r(100 * half, 1), "69.3", "500 mV, at 69.3 ps", "x ln 2 ≈ 69.3 ps")
 holds("drawer: halfway mark", m["halfway"], ("69.3 ps", "500 mV"))
 holds("steady 500 uA reaches 0.5 V at (ps)", F("0.5") * C / (V / R) * 10**12, F(50), "got there at 50 ps")
 holds("10% and 90% times as multiples of RC", (r(log(10 / 9), 3), r(log(10), 3)), ("0.105", "2.303"),
@@ -129,7 +129,7 @@ holds("Q1 tau, 5 kOhm x 20 fF (ps)", 5000 * F(20, 10**15) * 10**12, F(100), "500
 holds("Q1 wrong b, 5 kOhm x 20 pF (ns)", 5000 * F(20, 10**12) * 10**9, F(100), "100 ns")
 holds("Q1 wrong c, 20 fF / 5 kOhm (s)", F(20, 10**15) / 5000, F(4, 10**18), "4 x 10^-18 s")
 holds("Q2 after 1 and 3 tau (V)", (r(v[1], 2), r(v[3], 2)), ("0.63", "0.95"), "about 0.63 V, and about 0.95 V after 3 τ")
-holds("Q3 halfway at tau = 40 ps (ps)", r(40 * half, 1), "27.7", "40 ps x 0.693 = 27.7 ps")
+holds("Q3 halfway at tau = 40 ps (ps)", r(40 * half, 1), "27.7", "40 ps x 0.693 ≈ 27.7 ps")
 holds("Q3 wrong a, tau / 2 (ps)", F(40) / 2, 20, "20 ps")
 holds("Q3 wrong c, 2.2 tau (ps)", F("2.2") * 40, 88, "2.2 τ = 88 ps")
 holds("Q4 30 ps x 9 (ps), wrong a 30 x 3", (30 * 9, 30 * 3), (270, 90), "9 x 30 ps = 270 ps", "90 ps")
