@@ -45,13 +45,16 @@ Rules the output keeps, so lessons and the kit can rely on them:
   (``data-kit-answer="ID"`` with ``--answer-for ID``), the kit's predict mode (``NKit.hold`` in
   ``site/knowledge/kit/v1/core.js``): ``wave --answer NAME`` marks a signal's row and its table
   column, ``bits``/``bit-states --answer read`` mark the reading only, ``kmap --answer K`` marks
-  group K and the sum line. Without it nothing changes.
+  group K and the sum line, ``schematic --answer PART`` (with ``--phone`` in the svg) a part's solved
+  readings (``all``: every solved value). Without it nothing changes.
 - ``--steps`` (``truth-table`` and ``kmap``, SVG only) numbers the parts for the kit's stepper with
   ``data-kit-at``: truth table row k and the K-map cell of row k at step k, then K-map group g at
   step 2 ** inputs + g. Without it nothing changes.
 - a schematic is solved here, exactly, by modified nodal analysis in fractions: every voltage,
   current, power and charge it labels, for every stored state (one ``g.kd-sch-state`` each, id
   ``<id>-s<n>``), is worked out before the page is built. Part kinds are a registry (``PART_KINDS``).
+  ``schematic --phone`` gives every label a line of its own, sizes the text from the drawing's width and
+  refuses a layout where a label would touch another or a symbol. Without it nothing changes.
 - a plot's curves are computed from their equations here, never drawn by hand: a fixed number of
   samples (241 by default), every mark's x or y worked out (a y through the model's inverse), one
   ``g.kd-pl-state`` per stored state, and the caption "Drawn to explain; not a simulation run" in
@@ -3194,7 +3197,12 @@ def _labelled_nodes(sch: Schematic, n: int, sol: Solution) -> list[str]:
     return [name for name in order if _find(parent, name) == name and name != ground]
 
 
-def schematic_svg(sch: Schematic, ident: str, label: str) -> str:
+def schematic_svg(sch: Schematic, ident: str, label: str, phone: bool = False, answers: Sequence[str] = (),
+                  answer_for: str | None = None) -> str:
+    """The circuit, one panel per state. ``phone`` lays the labels out for a phone (``_phone_svg``);
+    ``answers`` (phone only) marks those parts' readings, or every solved value with ``all``."""
+    if phone:
+        return _phone_svg(sch, ident, label, answers, answer_for)
     solutions = solve_schematic(sch)
     xs, ys = [x for _, x, _ in sch.nodes], [y for _, _, y in sch.nodes]
     caption = SCH_CAPTION if any(name for name, _ in sch.states) else 0
@@ -3260,8 +3268,182 @@ def schematic_svg(sch: Schematic, ident: str, label: str) -> str:
     return "".join(parts_out) + "\n"
 
 
-def schematic_html(sch: Schematic, ident: str, label: str) -> str:
-    solutions = solve_schematic(sch)
+# The phone layout (``schematic --phone``): every label line on its own, at a pitch that keeps their boxes
+# apart, the text sized from the drawing's width so that at SCH_PHONE_PX, the width explainer.css gives a
+# lesson picture on a 390 px wide phone, it is at least SCH_PHONE_TEXT px; no label touches another label,
+# a symbol, a wire, a current arrow or the ground, and a node's voltage takes the first clear spot of six.
+SCH_PHONE_PX, SCH_PHONE_TEXT, SCH_PHONE_MIN, SCH_PAD, SCH_PITCH = 315, 12, 17, 10, 1.45
+
+
+def _label_width(text: str, size: float) -> float:
+    """A label's width, never under what Chromium draws in the site's sans serif (Hanken Grotesk,
+    measured per character): m and w 0.96 em, capitals and other symbols 0.78, narrow letters, the
+    space and stops 0.35, every other character 0.6."""
+    return size * sum(0.96 if c in "mwMW" else 0.35 if c in " .,:;'ijlftI" else
+                      0.78 if c.isupper() or not c.isascii() else 0.6 for c in text)
+
+
+def _text_box(x: float, y: float, anchor: str, text: str, size: float) -> tuple[float, float, float, float]:
+    """The box Chromium gives a text: 1 em above its baseline, 0.3 em below it."""
+    w = _label_width(text, size)
+    x0 = x - w / 2 if anchor == "middle" else x - w if anchor == "end" else x
+    return (x0, y - size, x0 + w, y + 0.3 * size)
+
+
+def _touch(a: tuple[float, ...], b: tuple[float, ...], gap: float = 2.0) -> bool:
+    return a[0] < b[2] + gap and b[0] < a[2] + gap and a[1] < b[3] + gap and b[1] < a[3] + gap
+
+
+def _around(*pts: tuple[float, float], pad: float = 1.5) -> tuple[float, float, float, float]:
+    return (min(p[0] for p in pts) - pad, min(p[1] for p in pts) - pad,
+            max(p[0] for p in pts) + pad, max(p[1] for p in pts) + pad)
+
+
+def _phone_state(sch: Schematic, ident: str, n: int, sol: Solution | None, size: int,
+                 at: Mapping[str, tuple[float, float]], answers: Sequence[str], mark: str) -> tuple[list[str], list[tuple[float, ...]]]:
+    """State ``n`` in the phone layout with the nodes at ``at``: its markup and the box of everything it
+    draws. A part's name and value (a meter: its reading) sit over a part on a row, its current, power
+    and charge under it; on a column every line is to its right. Refuses a layout where labels touch."""
+    pitch, ink, words, body = SCH_PITCH * size, [], [], []
+
+    def text(x: float, y: float, cls: str, line: str, anchor: str, who: str, held: str = "") -> str:
+        words.append((_text_box(x, y, anchor, line, size), f"{who}'s {line!r}"))
+        return (f'<text class="{cls}" x="{_num(x)}" y="{_num(y)}" text-anchor="{anchor}" font-size="{size}"'
+                f'{held}>{_esc(line)}</text>')
+
+    ends: dict[str, int] = {}
+    for k, p in enumerate(sch.state_parts(n)):
+        ends[p["a"]] = ends.get(p["a"], 0) + 1
+        ends[p["b"]] = ends.get(p["b"], 0) + 1
+        seg, kind = Seg(at[p["a"]], at[p["b"]], p.get("bend", "x")), PART_KINDS[p["kind"]]
+        pts = [seg.a, seg.corner, seg.b] if p["kind"] == "wire" and seg.corner not in (seg.a, seg.b) else [seg.a, seg.b]
+        ink.extend(_around(u, v) for u, v in zip(pts, pts[1:]))
+        held = mark if p["label"] and ("all" in answers or p["label"] in answers) else ""
+        extra = f' data-closed="{"true" if p["closed"] else "false"}"' if p["kind"] == "switch" else ""
+        body.append(f'<g class="kd-part kd-part-{p["kind"]}" id="{ident}-s{n}-p{k}" data-part="{p["label"]}" '
+                    f'data-kind="{p["kind"]}" data-a="{p["a"]}" data-b="{p["b"]}"{extra}>')
+        body.append(kind.draw(seg, p))
+        if p["kind"] != "wire":
+            ink.append(_around(*(seg.pt(u, v) for u in (-20, 20) for v in (-16, 16)), pad=0))
+            lines = _part_lines(p, sol, k, sch.show)
+            top = [("kd-sch-name", p["label"])]
+            if lines["value"]:
+                top.append(("kd-sch-read" if sol is not None and kind.reads else "kd-sch-val", lines["value"]))
+            reads = []
+            if "current" in lines:
+                i = sol.amps[k]  # type: ignore[union-attr]
+                reads.append(f"I = {lines['current'].split(',')[0]}")
+                if i:
+                    sign, side = (1 if i > 0 else -1), (-24 if seg.across else 24)
+                    tail, tip = seg.pt(-12 * sign, side), seg.pt(12 * sign, side)
+                    ink.append(_around(seg.pt(-12, side - 5), seg.pt(12, side + 5), pad=0))
+                    body.append(f'<g class="kd-sch-i"{held}><path class="kd-sch-arrow" d="M{_num(tail[0])} '
+                                f'{_num(tail[1])}L{_num(tip[0])} {_num(tip[1])}"/>'
+                                f'{_head(tip, seg.d[0] * sign, seg.d[1] * sign)}</g>')
+            if "power" in lines:
+                reads.append(lines["power"] if lines["power"][0].isalpha() else f"P = {lines['power']}")
+            if "charge" in lines:
+                reads.append(f"Q = {lines['charge']}")
+            mine = [(cls, t, held if cls == "kd-sch-read" else "") for cls, t in top]
+            mine += [("kd-sch-read", t, held) for t in reads]
+            if seg.across:
+                first = seg.mid[1] - ((len(mine) - 1) * pitch + 1.3 * size) / 2 + size
+                body.extend(text(seg.mid[0] + 22, first + j * pitch, cls, t, "start", p["label"], h)
+                            for j, (cls, t, h) in enumerate(mine))
+            else:
+                last = seg.mid[1] - 20 - 0.3 * size
+                body.extend(text(seg.mid[0], last - (len(top) - 1 - j) * pitch, cls, t, "middle", p["label"], h)
+                            for j, (cls, t, h) in enumerate(mine[:len(top)]))
+                body.extend(text(seg.mid[0], seg.mid[1] + 32 + size + j * pitch, cls, t, "middle", p["label"], h)
+                            for j, (cls, t, h) in enumerate(mine[len(top):]))
+        body.append("</g>")
+    for node, count in ends.items():
+        if count >= 3:
+            body.append(f'<circle class="kd-dot" cx="{_num(at[node][0])}" cy="{_num(at[node][1])}" r="3"/>')
+    gx, gy = at["gnd"]
+    ink.append((gx - 12, gy, gx + 12, gy + 22))
+    body.append(f'<path class="kd-ground" d="M{_num(gx)} {_num(gy)}L{_num(gx)} {_num(gy + 12)}'
+                f'M{_num(gx - 12)} {_num(gy + 12)}L{_num(gx + 12)} {_num(gy + 12)}'
+                f'M{_num(gx - 8)} {_num(gy + 17)}L{_num(gx + 8)} {_num(gy + 17)}'
+                f'M{_num(gx - 4)} {_num(gy + 22)}L{_num(gx + 4)} {_num(gy + 22)}"/>')
+    room = "spread the nodes (a longer part) or show fewer values"
+    for j, (box, who) in enumerate(words):
+        hit = next((w for b, w in words[:j] if _touch(box, b)), None) or next(
+            ("a symbol, a wire or an arrow" for b in ink if _touch(box, b)), None)
+        if hit:
+            raise ValueError(f"state {n}: in the phone layout {who} touches {hit}; {room}")
+    if sol is not None and "voltages" in sch.show:
+        for node in _labelled_nodes(sch, n, sol):
+            (x, y), volts = at[node], si(sol.volts[node], "V")
+            over, under = y - 4 - 0.3 * size, y + 4 + size
+            for sx, sy, anchor in ((x + 6, over, "start"), (x + 6, under, "start"), (x - 6, over, "end"),
+                                   (x - 6, under, "end"), (x, over, "middle"), (x, under, "middle")):
+                box = _text_box(sx, sy, anchor, volts, size)
+                if not any(_touch(box, b) for b in ink + [b for b, _ in words]):
+                    break
+            else:
+                raise ValueError(f"state {n}: in the phone layout node {node}'s voltage has no clear spot; {room}")
+            body.append(text(sx, sy, "kd-sch-v", volts, anchor, f"node {node}", mark if "all" in answers else ""))
+    return body, ink + [b for b, _ in words]
+
+
+def _phone_svg(sch: Schematic, ident: str, label: str, answers: Sequence[str], answer_for: str | None) -> str:
+    """The phone layout: the text size grows with the drawing until size x SCH_PHONE_PX / width is at
+    least SCH_PHONE_TEXT (17 units at least); every state is drawn in the same frame, one under another."""
+    sols = solve_schematic(sch) or [None] * len(sch.states)
+    mark = answer_attr(answer_for)
+    xs, ys = [x for _, x, _ in sch.nodes], [y for _, _, y in sch.nodes]
+    local = {node: ((x - min(xs)) * SCH_GRID, (y - min(ys)) * SCH_GRID) for node, x, y in sch.nodes}
+    size = SCH_PHONE_MIN
+    for _ in range(40):  # the width grows slower than the size, so this settles in a few rounds
+        boxes = [b for n in range(len(sch.states)) for b in _phone_state(sch, ident, n, sols[n], size, local, answers, "")[1]]
+        x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
+        x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
+        want = max(SCH_PHONE_MIN, math.ceil(SCH_PHONE_TEXT * (x1 - x0 + 2 * SCH_PAD) / SCH_PHONE_PX))
+        if want <= size:
+            break
+        size = want
+    else:
+        raise ValueError("the phone layout finds no text size: a label is too long for the drawing")
+    names = [name for name, _ in sch.states]
+    width = max([x1 - x0] + [_label_width(s, size) for s in names]) + 2 * SCH_PAD  # a long caption widens it
+    caption = SCH_PITCH * size if any(names) else 0
+    panel = caption + (y1 - y0) + 2 * SCH_PAD
+    out = [_svg_open("schematic", ident, label, width, panel * len(sch.states))]
+    for n, name in enumerate(names):
+        dx, dy = SCH_PAD - x0, n * panel + SCH_PAD + caption - y0
+        at = {node: (x + dx, y + dy) for node, (x, y) in local.items()}
+        out.append(f'<g class="kd-sch-state" id="{ident}-s{n}" data-state="{n}">')
+        if name:
+            out.append(f'<text class="kd-sch-caption" x="{SCH_PAD}" y="{_num(n * panel + SCH_PAD + size)}" '
+                       f'text-anchor="start" font-size="{size}">{_esc(name)}</text>')
+        out.extend(_phone_state(sch, ident, n, sols[n], size, at, answers, mark)[0])
+        out.append("</g>")
+    out.append("</svg>")
+    return "".join(out) + "\n"
+
+
+def schematic_answers(sch: Schematic, answers: Sequence[str]) -> None:
+    """Refuse an ``--answer`` that names no part with a solved reading (``all``: every solved value)."""
+    if not answers:
+        return
+    if not sch.solve:
+        raise ValueError("--answer holds back solved values; this file says solve = false")
+    sols = solve_schematic(sch)
+    reading = sorted({p["label"] for n, sol in enumerate(sols) for k, p in enumerate(sch.state_parts(n))
+                      if p["label"] and (PART_KINDS[p["kind"]].reads or len(_part_lines(p, sol, k, sch.show)) > 1)})
+    bad = [a for a in answers if a != "all" and a not in reading]
+    if bad:
+        raise ValueError(f"--answer {', '.join(bad)}: not a part with a solved reading; "
+                         f"these have one: {', '.join(reading) or 'none'}")
+    if not reading and "voltages" not in sch.show:
+        raise ValueError("--answer all: nothing solved is drawn")
+
+
+def schematic_html(sch: Schematic, ident: str, label: str, answers: Sequence[str] = (),
+                   answer_for: str | None = None) -> str:
+    """The values as a table; ``answers`` marks those parts' solved cells (``all``: node voltages too)."""
+    solutions, mark = solve_schematic(sch), answer_attr(answer_for)
     cols = [c for c, s in (("current", "currents"), ("power", "powers"), ("charge", "charges")) if s in sch.show]
     head = ('<th scope="col">State</th><th scope="col">Part or node</th><th scope="col">Value</th>'
             + "".join(f'<th scope="col">{c.capitalize()}</th>' for c in cols))
@@ -3272,14 +3454,18 @@ def schematic_html(sch: Schematic, ident: str, label: str) -> str:
         if sol is not None and "voltages" in sch.show:
             for node in _labelled_nodes(sch, n, sol):
                 body += (f'<tr data-state="{n}" data-item="node {node}"><td>{state}</td><th scope="row">node {node}</th>'
-                         f'<td>{si(sol.volts[node], "V")}</td>' + "<td></td>" * len(cols) + "</tr>")
+                         f'<td{mark if "all" in answers else ""}>{si(sol.volts[node], "V")}</td>'
+                         + "<td></td>" * len(cols) + "</tr>")
         for k, p in enumerate(sch.state_parts(n)):
             if p["kind"] == "wire":
                 continue
             lines = _part_lines(p, sol, k, sch.show)
+            held = mark if "all" in answers or p["label"] in answers else ""
+            read = held if sol is not None and PART_KINDS[p["kind"]].reads else ""
             body += (f'<tr data-state="{n}" data-item="{p["label"]}"><td>{state}</td>'
-                     f'<th scope="row">{p["label"]}, {p["kind"]}</th><td>{_esc(lines["value"])}</td>'
-                     + "".join(f"<td>{_esc(lines.get(c, ''))}</td>" for c in cols) + "</tr>")
+                     f'<th scope="row">{p["label"]}, {p["kind"]}</th><td{read}>{_esc(lines["value"])}</td>'
+                     + "".join(f"<td{held if c in lines else ''}>{_esc(lines.get(c, ''))}</td>" for c in cols)
+                     + "</tr>")
     return (f'<table class="kd-table kd-sch-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
 
@@ -4371,6 +4557,12 @@ def parser() -> argparse.ArgumentParser:
                                "or its values (html)")
     schematic.add_argument("--schematic", required=True, help="a TOML file: nodes, parts, states, show "
                            "(knowledge-src/README.md, \"Schematics\")")
+    schematic.add_argument("--phone", action="store_true", help="svg only: every label on its own line, "
+                           "none touching, the text at least 12 px on a 390 px phone")
+    schematic.add_argument("--answer", action="append", default=[], metavar="PART[,PART]",
+                           help="mark these parts' solved readings (all: every solved value) as the predict "
+                           "answer; the svg needs --phone")
+    answer_for(schematic)
     common(schematic)
     plot = sub.add_parser("plot", help="curves computed from an equation (svg), or its marks and reads (html)")
     plot.add_argument("--spec", required=True, help="a TOML file: axes, series, bands, lines, marks, reads, states "
@@ -4438,6 +4630,12 @@ def parse(argv: Sequence[str] | None = None) -> argparse.Namespace:
         for given, what in ((args.window, "windows"), (args.mark, "marks")):
             if len(given) > MAX_OVERLAY:
                 top.error(f"at most {MAX_OVERLAY} {what}")
+    if args.command == "schematic":
+        if args.phone and args.format != "svg":
+            top.error("--phone lays out the svg picture; the table needs no layout")
+        if args.answer and args.format == "svg" and not args.phone:
+            top.error("--answer needs --phone: only the phone layout gives each reading a line of its own")
+        args.answer = [a.strip() for given in args.answer for a in given.split(",") if a.strip()]
     if args.command == "wave" and args.answer:
         names = [s.strip() for s in args.signals.split(",") if s.strip()]
         try:
@@ -4504,7 +4702,10 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
         return (curve_svg if args.format == "svg" else curve_html)(cv, args.id, args.label)
     if args.command == "schematic":
         sch = schematic_from_toml((base / args.schematic).read_text(encoding="utf-8"))
-        return (schematic_svg if args.format == "svg" else schematic_html)(sch, args.id, args.label)
+        schematic_answers(sch, args.answer)
+        if args.format == "svg":
+            return schematic_svg(sch, args.id, args.label, args.phone, args.answer, args.answer_for)
+        return schematic_html(sch, args.id, args.label, args.answer, args.answer_for)
     if args.command == "plot":
         plot = plot_from_toml((base / args.spec).read_text(encoding="utf-8"))
         return (plot_svg if args.format == "svg" else plot_html)(plot, args.id, args.label)
