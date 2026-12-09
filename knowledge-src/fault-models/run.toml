@@ -1,0 +1,35 @@
+# The pictures of /knowledge/fault-models/, drawn by scripts/knowledge_draw.py (no recorded run).
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/fault-models --check
+
+# The central picture: F = (A AND B) OR C with n1 stuck at 0, and its table of good and faulty outputs.
+[[picture]]
+out = "stuck-n1-0.svg"
+argv = ["circuit", "--netlist", "fault_models.toml", "--stuck", "n1=0", "--id", "fm",
+        "--label", "F = (A AND B) OR C: an AND gate drives the wire n1 from A and B, and an OR gate joins n1 and C into F. A cross on n1 marks the fault"]
+
+[[picture]]
+out = "stuck-n1-0.html"
+argv = ["circuit", "--netlist", "fault_models.toml", "--stuck", "n1=0", "--id", "fm", "--format", "html",
+        "--label", "Every input row of F = (A AND B) OR C, the good output beside the faulty one"]
+
+# The worked example: every single stuck-at fault of the five lines, one column each, with the
+# four-pattern test set 001, 010, 100, 110 (rows 1, 2, 4, 6) marked. Each column is the circuit's
+# equation with that line replaced by 0 or 1, checked by --expect.
+[[picture]]
+out = "all-faults.html"
+argv = ["truth-table", "--in", "A,B,C",
+        "--out", "F=(A & B) | C",
+        "--out", "A_sa0=(0 & B) | C", "--out", "A_sa1=(1 & B) | C",
+        "--out", "B_sa0=(A & 0) | C", "--out", "B_sa1=(A & 1) | C",
+        "--out", "C_sa0=(A & B) | 0", "--out", "C_sa1=(A & B) | 1",
+        "--out", "n1_sa0=0 | C", "--out", "n1_sa1=1 | C",
+        "--out", "F_sa0=0", "--out", "F_sa1=1",
+        "--expect", "F=01010111",
+        "--expect", "A_sa0=01010101", "--expect", "A_sa1=01110111",
+        "--expect", "B_sa0=01010101", "--expect", "B_sa1=01011111",
+        "--expect", "C_sa0=00000011", "--expect", "C_sa1=11111111",
+        "--expect", "n1_sa0=01010101", "--expect", "n1_sa1=11111111",
+        "--expect", "F_sa0=00000000", "--expect", "F_sa1=11111111",
+        "--mark", "1,2,4,6",
+        "--id", "fm-all", "--format", "html",
+        "--label", "F = (A AND B) OR C, good (column F) and with each of the ten single stuck-at faults (column A_sa0 is F with A stuck at 0, and so on)"]

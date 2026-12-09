@@ -1,0 +1,22 @@
+# Drawings only: no simulator run applies to this lesson (blueprint row ec-03, "Recorded run: none").
+# Every value is solved or computed at build time by knowledge_draw.py schematic and plot. See
+# knowledge-src/README.md, "Schematics" and "Plots".
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/capacitors --check
+
+# The central picture's question: the circuit in three states, voltages and currents only (no charge).
+[[picture]]
+out = "fill-schematic.svg"
+argv = ["schematic", "--schematic", "fill.toml", "--id", "ec03-fill",
+        "--label", "A 1.0 V source V1, a switch S1, a 10 kΩ resistor R1 and a 2 fF capacitor C1 to ground, in three states. 1, the moment S1 closes: C1 still at 0 V, the whole 1 V across R1, 100 µA flowing through R1 into C1. 2, much later: C1 at 1 V, no current. 3, S1 open again: C1 stays at 1 V, no current."]
+
+# The central picture's answer: charge against voltage. Hidden until the first Next.
+[[picture]]
+out = "qv-plot.svg"
+argv = ["plot", "--spec", "qv.toml", "--id", "ec03-qv",
+        "--label", "Charge against voltage for two capacitors, 2 fF and 4 fF: straight lines from zero, the 4 fF line twice as steep. Marked on the 2 fF line: 1 fC at 0.5 V and 2 fC at 1 V. The 4 fF line reaches 4 fC at 1 V."]
+
+# Try it: one capacitor's plates changed state by state; the drawer computes C and Q.
+[[picture]]
+out = "plates-schematic.svg"
+argv = ["schematic", "--schematic", "plates.toml", "--id", "ec03-plates",
+        "--label", "A 1.0 V source V1 across a capacitor C1 whose plates set its capacitance, in four states. 1, κ = 1, area 100 µm², gap 0.1 µm: 8.85 fF holding 8.85 fC. 2, twice the area: 17.7 fF, 17.7 fC. 3, half the gap: 17.7 fF, 17.7 fC. 4, fused quartz, κ = 3.8: 33.6 fF, 33.6 fC."]

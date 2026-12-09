@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "det.sv": "9c6b29cd9f634ed4c23b63b936e031e88eb08d6e83a3af1729c7f7fd6d1e51d9",
+    "det_tb.sv": "c8478a1a6e7c69a9f6c67fa609240bbc9e986859657062ad23e5a479f7cf3d88"
+  },
+  "outputs": {
+    "det.vcd": "df0c4f4bb2ea21eb888e5e01720d3e2ed223761a5c612b62b1edf76e52919a95"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 det.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "edf767707a0566b91825ba2feeef426d6eb5a20f1b667b25b9c4128bbb20a156",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.033 MB sources in 3 modules, into 0.023 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing det_tb.sv det.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "90d4b9360f5c7261224777cb6e98fadf3ff409774bb7ec21e36d3f7309103aae",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.052 MB sources in 4 modules, into 0.038 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o det.vvp det.sv det_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n det.vvp",
+      "exit_code": 0,
+      "log_lines": 47,
+      "log_sha256": "6db1a7b481dadfc160d4e6bc36f71f1da0532a2dce114201cf04716a317c81aa",
+      "output": [
+        "VCD info: dumpfile det.vcd opened for output.",
+        "2 ns: x=0 ov 0 found 0, non 0 found 0",
+        "12 ns: x=1 ov 0 found 0, non 0 found 0",
+        "22 ns: x=1 ov 1 found 0, non 1 found 0",
+        "32 ns: x=0 ov 2 found 0, non 2 found 0",
+        "42 ns: x=1 ov 3 found 0, non 3 found 0",
+        "52 ns: x=1 ov 4 found 1, non 4 found 1",
+        "62 ns: x=0 ov 2 found 0, non 1 found 0",
+        "72 ns: x=1 ov 3 found 0, non 0 found 0",
+        "82 ns: x=0 ov 4 found 1, non 1 found 0",
+        "92 ns: x=0 ov 0 found 0, non 0 found 0",
+        "102 ns: x=0 ov 0 found 0, non 0 found 0",
+        "112 ns: x=0 ov 0 found 0, non 0 found 0",
+        "122 ns: x=1 ov 0 found 0, non 0 found 0",
+        "132 ns: x=1 ov 1 found 0, non 1 found 0",
+        "142 ns: x=1 ov 2 found 0, non 2 found 0",
+        "152 ns: x=0 ov 2 found 0, non 2 found 0",
+        "162 ns: x=1 ov 3 found 0, non 3 found 0",
+        "172 ns: x=1 ov 4 found 1, non 4 found 1",
+        "182 ns: x=0 ov 2 found 0, non 1 found 0",
+        "192 ns: x=1 ov 3 found 0, non 0 found 0",
+        "202 ns: x=0 ov 4 found 1, non 1 found 0",
+        "212 ns: x=0 ov 0 found 0, non 0 found 0",
+        "222 ns: x=0 ov 0 found 0, non 0 found 0",
+        "232 ns: x=1 ov 0 found 0, non 0 found 0",
+        "242 ns: x=1 ov 1 found 0, non 1 found 0",
+        "252 ns: x=0 ov 2 found 0, non 2 found 0",
+        "262 ns: x=1 ov 3 found 0, non 3 found 0",
+        "272 ns: x=1 ov 4 found 1, non 4 found 1",
+        "282 ns: x=1 ov 2 found 0, non 1 found 0",
+        "292 ns: x=0 ov 2 found 0, non 2 found 0",
+        "302 ns: x=1 ov 3 found 0, non 3 found 0",
+        "312 ns: x=0 ov 4 found 1, non 4 found 1",
+        "322 ns: x=0 ov 0 found 0, non 0 found 0",
+        "332 ns: x=0 ov 0 found 0, non 0 found 0",
+        "342 ns: x=1 ov 0 found 0, non 0 found 0",
+        "352 ns: x=1 ov 1 found 0, non 1 found 0",
+        "362 ns: x=0 ov 2 found 0, non 2 found 0",
+        "372 ns: x=0 ov 3 found 0, non 3 found 0",
+        "382 ns: x=1 ov 0 found 0, non 0 found 0",
+        "392 ns: x=1 ov 1 found 0, non 1 found 0",
+        "402 ns: x=0 ov 2 found 0, non 2 found 0",
+        "412 ns: x=1 ov 3 found 0, non 3 found 0",
+        "422 ns: x=0 ov 4 found 1, non 4 found 1",
+        "432 ns: x=0 ov 0 found 0, non 0 found 0",
+        "PASS: ov finds 1101 7 times, non 5 times; found_q equals found in every column",
+        "det_tb.sv:74: $finish called at 440 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}
