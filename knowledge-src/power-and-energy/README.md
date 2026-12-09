@@ -79,8 +79,8 @@ for r in (R, 2 * R):  # the heat as written is the supply less the stored, at ev
         assert abs(supply(t, r) - stored(t, r) - heat(t, r)) < 1e-30
 print("holds: heat = given - stored, closed forms agree at 0 to 100 ps for both R1")
 t9 = float(R * C) / 2 * math.log(10)  # heat = 0.9 fJ: 1 - e^(-2t/RC) = 0.9
-near("heat reaches 0.9 fJ, R1 = 5 kOhm (s)", t9, 11.51e-12, 1e-3, "not 11.5 ps")
-near("heat reaches 0.9 fJ, R1 = 10 kOhm (s)", 2 * t9, 23.03e-12, 1e-3, "0.9 fJ at 23 ps")
+near("heat reaches 0.9 fJ, R1 = 5 kOhm (s)", t9, 11.51e-12, 1e-3, "not about 11.5 ps")
+near("heat reaches 0.9 fJ, R1 = 10 kOhm (s)", 2 * t9, 23.03e-12, 1e-3, "0.9 fJ at about 23 ps")
 near("heat at 100 ps, 10 kOhm, rounds to 1 fJ (J)", heat(100e-12, 2 * R), 1e-15, 1e-4, "Still 1 fJ")
 near("given at 100 ps, 10 kOhm, still heading for 2 fJ (J)", supply(100e-12, 2 * R), 1.9865e-15, 1e-4)
 

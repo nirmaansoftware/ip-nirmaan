@@ -57,7 +57,7 @@ readable size and scroll sideways. */
 <meta name="robots" content="noindex" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Power and energy: where the heat comes from","item":"https://ip.nirmaan.online/knowledge/power-and-energy/"}]},{"@type":"LearningResource","name":"Power and energy: where the heat comes from","description":"Every switch fills and empties a capacitor, and half the energy turns to heat each way.","url":"https://ip.nirmaan.online/knowledge/power-and-energy/","educationalLevel":"For students","timeRequired":"PT13M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Power and energy: where the heat comes from","item":"https://ip.nirmaan.online/knowledge/power-and-energy/"}]},{"@type":"LearningResource","name":"Power and energy: where the heat comes from","description":"Every switch fills and empties a capacitor, and half the energy turns to heat each way.","url":"https://ip.nirmaan.online/knowledge/power-and-energy/","educationalLevel":"For students","timeRequired":"PT14M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -136,7 +136,7 @@ readable size and scroll sideways. */
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Electricity for chips</li><li aria-current="page">Power and energy: where the heat comes from</li></ol></nav>
-<p class="eyebrow">Lesson 5 of 7 in Electricity for chips · About 13 minutes · For students</p>
+<p class="eyebrow">Lesson 5 of 7 in Electricity for chips · About 14 minutes · For students</p>
 <p class="kdraft">Draft: this lesson belongs to Electricity for chips, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
@@ -190,7 +190,7 @@ readable size and scroll sideways. */
 </div>
 </div>
 <ol data-kit-steps data-kit-answer>
-<li>Still 1 fJ. Doubling R1 doubles &tau; to 20 ps, so every curve rises half as fast: the heat reaches 0.9 fJ at 23 ps, not 11.5 ps. The totals do not change. R1 sets how fast, not how much.</li>
+<li>Still 1 fJ. Doubling R1 doubles &tau; to 20 ps, so every curve rises half as fast: the heat reaches 0.9 fJ at about 23 ps, not about 11.5 ps. The totals do not change. R1 sets how fast, not how much.</li>
 <li>Why: whatever R1 is, the same charge, Q = C &times; V = 2 fC, leaves V1 at its full 1 V, so V1 gives Q &times; V = 2 fJ. C1 keeps 1 fJ of it; the other 1 fJ can only have become heat in R1.</li>
 <li>Now S1 opens and S2 closes. C1 empties through R2, and the 1 fJ it stored becomes heat in R2, whatever R2 is. V1 gives nothing.</li>
 <li>One full cycle, empty to full to empty, took 2 fJ from V1 and turned all of it into heat: 1 fJ in R1 and 1 fJ in R2. C1 is back where it started.</li>
@@ -207,7 +207,7 @@ readable size and scroll sideways. */
 <p data-kit-readout aria-live="polite">With R1 = 5 k&Omega;, V1 gives 2 fJ: C1 stores 1 fJ and R1 gives off 1 fJ as heat. Predict how much heat R1 gives off in all if R1 is doubled to 10 k&Omega;, then press Next.</p>
 </div>
 </div>
-<p class="cap">Every curve and mark is computed from the RC charging equations when the page is built. Simplified model: full charge and discharge, no current through both switches at once.</p>
+<p class="cap">Every curve and mark is computed from the RC charging equations when the page is built. The values are a teaching model, not a real process. Simplified model: full charge and discharge, no current through both switches at once.</p>
 </div>
 </section>
 <section class="band alt" id="stop-1">
@@ -233,9 +233,9 @@ readable size and scroll sideways. */
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Filling a capacitor takes C &times; V<sup>2</sup> from the supply</h2>
-<p>Fill an empty capacitor C to a voltage V through a resistor. The charge that moves is Q = C &times; V, and all of it leaves the source at the source's full voltage V, so the source gives</p>
+<p>Fill an empty capacitor C through a resistor from a source that holds a fixed voltage V, and wait until the capacitor is full, at V. The charge that moves is Q = C &times; V, and all of it leaves the source at the source's full voltage V, so the source gives</p>
 <p class="mono">E = Q &times; V = C &times; V<sup>2</sup>.</p>
-<p>The capacitor keeps only half. As charge arrives its voltage climbs from 0 to V, so on average the charge was lifted through only V / 2, and the stored energy is Q &times; V / 2 = C &times; V<sup>2</sup> / 2. The other half, C &times; V<sup>2</sup> / 2, became heat in the resistor on the way. The resistance is in neither answer: a bigger R makes the filling slower (&tau; = R &times; C), not cheaper, as the picture showed.</p>
+<p>The capacitor keeps only half. As charge arrives its voltage climbs from 0 to V, so on average the charge was lifted through only V / 2, and the stored energy is Q &times; V / 2 = C &times; V<sup>2</sup> / 2. The other half, C &times; V<sup>2</sup> / 2, became heat in the resistor on the way. The resistance is in neither answer, as long as the capacitor has time to fill: a bigger R makes the filling slower (&tau; = R &times; C), not cheaper, as the picture showed.</p>
 </div>
 </section>
 <section class="band" id="stop-4">
@@ -264,7 +264,7 @@ readable size and scroll sideways. */
 <p>Stop every node and the dynamic power is zero, but the chip still draws power. A transistor that is off is not a perfect open switch: a small current, <dfn id="term-leakage">leakage</dfn>, still flows through it. Leakage flows whether or not anything switches, and the power it draws, V &times; I, is the chip's <dfn id="term-static-power">static power</dfn>: power drawn while nothing switches. It does not depend on f, and it too becomes heat. In this lesson's model, a chip's power is its dynamic power plus its static power.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: where leakage flows, and heat</summary>
-<p>Leakage has more than one path, named here only: a small current through the transistor itself while it is off, a current through the very thin insulator inside it, and a current from its terminals into the silicon beneath. All of them rise steeply with temperature, so a hot chip leaks more, and the extra heat warms it further; heat removal matters for that reason too. This lesson treats leakage as one fixed number.</p>
+<p>Leakage has more than one path, named here only: a small current through the transistor itself while it is off, a current through the very thin insulator inside it, and a current from its terminals into the silicon beneath. Leakage, above all the current through the transistor while it is off, rises steeply with temperature, so a hot chip leaks more, and the extra heat warms it further; heat removal matters for that reason too. This lesson treats leakage as one fixed number.</p>
 </details>
 </div>
 </section>
@@ -284,7 +284,7 @@ readable size and scroll sideways. */
 <section class="band" id="try-it">
 <div class="wrap">
 <h2>Try it</h2>
-<p>Change the supply voltage and the rate for the worked example's nodes (&alpha; = 0.1, C = 2 fF, 10<sup>8</sup> of them), and compare the power. Step through the four stored settings, or pick one.</p>
+<p>Change the supply voltage and the rate for the worked example's nodes (&alpha; = 0.1, C = 2 fF, 10<sup>8</sup> of them; a teaching model, not a real process), and compare the power. Step through the four stored settings, or pick one.</p>
 <div class="panel kpic" id="ec05-try" data-kit="stepper" data-kit-count="Setting {k} of {n}.">
 <ol data-kit-steps>
 <li>1.0 V, 1 GHz: 0.2 &micro;W per node, 20 W in all.</li>
@@ -312,7 +312,7 @@ readable size and scroll sideways. */
 <section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
 <div class="wrap">
 <h2 id="check-title">Check yourself</h2>
-<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<p>Pick an answer and press Check. Nothing is counted or kept. The numbers are a teaching model, not a real process.</p>
 <fieldset class="kit-q">
 <legend>A current of 3 mA flows through a 200 &Omega; resistor. What power does it turn into heat?</legend>
 <label><input type="radio" name="q1" value="a"> 0.6 mW</label>
@@ -410,7 +410,7 @@ readable size and scroll sideways. */
 <h2>In one minute</h2>
 <ul class="kmin">
 <li>Power is energy per second, in watts: P = V &times; I for any part, and E = P &times; t. For a resistor, P = I<sup>2</sup> &times; R = V<sup>2</sup> / R, and all of it becomes heat.</li>
-<li>Filling a capacitor takes C &times; V<sup>2</sup> from the supply and stores half; the other half heats the resistor, whatever its size. Emptying it turns the stored half into heat.</li>
+<li>Filling a capacitor fully from a fixed supply takes C &times; V<sup>2</sup> and stores half; the other half heats the resistor, whatever its size. Emptying it turns the stored half into heat.</li>
 <li>Dynamic power, &alpha; &times; C &times; V<sup>2</sup> &times; f, goes with V<sup>2</sup>: half the voltage, a quarter of the power. Static power, from leakage, flows even when nothing switches.</li>
 </ul>
 </div>
