@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "serial_rx.sv": "a7335f24967d63676ee1cda3d6e9f123cbf766a547d4a222bc222a2bc31d91e9",
+    "serial_rx16_tb.sv": "40e3d131c0061374cd80ed3ed7a78012400865360ee43879f0cf137a3edcf3c5",
+    "serial_rx_tb.sv": "bd4a189d47cb184a796ccc43d4a86a0dffad17b855cc8284ce52aa04ccb02a4f"
+  },
+  "outputs": {
+    "serial_rx.vcd": "998c52999fcdca423e9b84f04b67847613adabff7ec4f1096d1983ccd1b6ddd2"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 serial_rx.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "2a0cd1b07cfbd690f2c97373332508b4b7ed4c2f7481f7de9fc452d7c5b315f3",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.034 MB sources in 3 modules, into 0.025 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing serial_rx_tb.sv serial_rx.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "6fdb2f81f2311eae052619c1bde5abe692d19790e61d148ed3ef0452bac46c95",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.055 MB sources in 4 modules, into 0.059 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing serial_rx16_tb.sv serial_rx.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "c82c140eed4399bcf84e4f4ea2593d073f6c03b2fe888fcc808fa7eb8eeb553b",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.052 MB sources in 4 modules, into 0.039 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o serial_rx.vvp serial_rx.sv serial_rx_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n serial_rx.vvp",
+      "exit_code": 0,
+      "log_lines": 35,
+      "log_sha256": "46894d7e83c39d705d38289215677f1bd0024cb9fe08e85fc1b46de11e78e693",
+      "output": [
+        "VCD info: dumpfile serial_rx.vcd opened for output.",
+        "101 ns: rx=0 state=1 cnt=1 nbits=0 data=00 valid=0 frame_error=0",
+        "121 ns: rx=0 state=2 cnt=3 nbits=0 data=00 valid=0 frame_error=0",
+        "160 ns: data bit sampled, rx=0",
+        "200 ns: data bit sampled, rx=1",
+        "221 ns: rx=0 state=2 cnt=1 nbits=2 data=80 valid=0 frame_error=0",
+        "240 ns: data bit sampled, rx=0",
+        "261 ns: rx=0 state=2 cnt=1 nbits=3 data=40 valid=0 frame_error=0",
+        "280 ns: data bit sampled, rx=0",
+        "320 ns: data bit sampled, rx=1",
+        "360 ns: data bit sampled, rx=1",
+        "400 ns: data bit sampled, rx=0",
+        "440 ns: data bit sampled, rx=1",
+        "441 ns: rx=1 state=3 cnt=3 nbits=0 data=b2 valid=0 frame_error=0",
+        "475 ns: rx=1 state=3 cnt=0 nbits=0 data=b2 valid=0 frame_error=0",
+        "481 ns: rx=1 state=0 cnt=3 nbits=0 data=b2 valid=1 frame_error=0",
+        "491 ns: rx=1 state=0 cnt=1 nbits=0 data=b2 valid=0 frame_error=0",
+        "660 ns: data bit sampled, rx=0",
+        "700 ns: data bit sampled, rx=1",
+        "740 ns: data bit sampled, rx=0",
+        "780 ns: data bit sampled, rx=0",
+        "820 ns: data bit sampled, rx=1",
+        "860 ns: data bit sampled, rx=1",
+        "900 ns: data bit sampled, rx=0",
+        "940 ns: data bit sampled, rx=1",
+        "981 ns: rx=0 state=4 cnt=3 nbits=0 data=b2 valid=0 frame_error=1",
+        "991 ns: rx=0 state=4 cnt=2 nbits=0 data=b2 valid=0 frame_error=0",
+        "1011 ns: rx=0 state=4 cnt=0 nbits=0 data=b2 valid=0 frame_error=0",
+        "1021 ns: rx=1 state=0 cnt=3 nbits=0 data=b2 valid=0 frame_error=0",
+        "1061 ns: rx=0 state=1 cnt=1 nbits=0 data=b2 valid=0 frame_error=0",
+        "1071 ns: rx=1 state=1 cnt=0 nbits=0 data=b2 valid=0 frame_error=0",
+        "1081 ns: rx=1 state=0 cnt=3 nbits=0 data=b2 valid=0 frame_error=0",
+        "1090 ns: rx=1 state=0 cnt=3 nbits=0 data=b2 valid=0 frame_error=0",
+        "PASS: samples at clocks 6 + 4k, valid with b2, frame error, false start",
+        "serial_rx_tb.sv:89: $finish called at 1090 (1ns)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o serial_rx16.vvp serial_rx.sv serial_rx16_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n serial_rx16.vvp",
+      "exit_code": 0,
+      "log_lines": 13,
+      "log_sha256": "0e11c46cd1925ae75f8a95baa5c5edff5b176a2352293b8a0e49c0d2d06cbca0",
+      "output": [
+        "clock 8: start bit checked",
+        "clock 24: data bit sampled",
+        "clock 40: data bit sampled",
+        "clock 56: data bit sampled",
+        "clock 72: data bit sampled",
+        "clock 88: data bit sampled",
+        "clock 104: data bit sampled",
+        "clock 120: data bit sampled",
+        "clock 136: data bit sampled",
+        "clock 152: stop bit checked",
+        "clock 153: valid, b2",
+        "PASS: start at clock 8, bit k at 24 + 16k, stop at 152",
+        "serial_rx16_tb.sv:54: $finish called at 1630 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}

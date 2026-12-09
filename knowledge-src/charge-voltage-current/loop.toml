@@ -1,0 +1,78 @@
+# ec-01's central picture and Try it (docs/knowledge-blueprints/electricity-for-chips.md): a 1.5 V source,
+# a switch S1 and a 500 ohm resistor R1, with ammeter A1 before R1, A2 after it and A3 on the return wire.
+# knowledge_draw.py schematic solves both states exactly; nothing here is a simulator run.
+show = ["voltages", "currents"]
+
+[[node]]
+name = "p"
+x = 0
+y = 0
+[[node]]
+name = "s"
+x = 2
+y = 0
+[[node]]
+name = "a"
+x = 3
+y = 0
+[[node]]
+name = "q"
+x = 4
+y = 0
+[[node]]
+name = "c"
+x = 4
+y = 2
+[[node]]
+name = "e"
+x = 3
+y = 2
+[[node]]
+name = "gnd"
+x = 0
+y = 2
+
+[[part]]
+kind = "source"
+a = "p"
+b = "gnd"
+value = 1.5
+label = "V1"
+[[part]]
+kind = "switch"
+a = "p"
+b = "s"
+closed = true
+label = "S1"
+[[part]]
+kind = "ammeter"
+a = "s"
+b = "a"
+label = "A1"
+[[part]]
+kind = "resistor"
+a = "a"
+b = "q"
+value = 500
+label = "R1"
+[[part]]
+kind = "ammeter"
+a = "q"
+b = "c"
+label = "A2"
+[[part]]
+kind = "ammeter"
+a = "c"
+b = "e"
+label = "A3"
+[[part]]
+kind = "wire"
+a = "e"
+b = "gnd"
+
+[[state]]
+name = "Switch closed"
+
+[[state]]
+name = "Switch open"
+set = { S1 = { closed = false } }

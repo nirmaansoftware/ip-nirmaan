@@ -1,5 +1,5 @@
 """Knowledge drawings: truth tables, K-maps, gates, bit rows, number wheels, waveforms, state
-machines, wafer maps, curves from a model, schematics and plots, drawn at build time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
+machines, wafer maps, curves from a model, schematics, plots and event queues, drawn at build time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
 
     python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \\
         --expect sum=0110 --id ha-tt --label "Truth table of a half adder"
@@ -14,6 +14,7 @@ machines, wafer maps, curves from a model, schematics and plots, drawn at build 
     python3 scripts/knowledge_draw.py fsm --spec machine.toml --id m1 --label "..."
     python3 scripts/knowledge_draw.py wafer --spec wafer.toml --id wf --label "..."
     python3 scripts/knowledge_draw.py curve --model poisson-yield --x A=0:4 --param D=0.2 --mark 1,2 --id y --label "..."
+    python3 scripts/knowledge_draw.py event-queue --steps steps.toml --log run.log --id eq --label "..."
     python3 scripts/knowledge_draw.py schematic --schematic loop.toml --id c1 --label "..."
     python3 scripts/knowledge_draw.py plot --spec rc.toml --id p1 --label "..."
     python3 scripts/knowledge_draw.py folder knowledge-src/<slug> [--check]
@@ -64,6 +65,10 @@ Rules the output keeps, so lessons and the kit can rely on them:
   and count are drawn on the picture. ``curve`` evaluates a model from ``CURVE_MODELS`` (a registry:
   a new model is one entry) and stores every marked value. In both, each ``[[state]]`` or
   ``--state`` is one group with ``data-kit-at`` for the kit's stepper.
+
+- ``event-queue`` reads every value it shows (the time stamp, the printed lines) from a recorded
+  run's log and refuses a steps file that disagrees with it; each event is a stored state
+  (``g.kd-eq-state`` with ``data-kit-at``) for the kit's stepper. Its regions are ``EQ_REGIONS``.
 
 Standard library only. Nothing here imports the product packages.
 """
@@ -3987,6 +3992,216 @@ def plot_html(plot: Plot, ident: str, label: str) -> str:
             f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
 
 
+# --- the event queue of one time step ---------------------------------------------------------------
+
+class Region:
+    """One region of a time step, a box of the event-queue drawing. ``EQ_REGIONS`` maps the steps
+    file's ``region`` to it, so a new region (the inactive region of ``#0``) is one new entry and no
+    change to the code that checks or draws a step. ``rank`` orders the regions within one pass;
+    ``last`` marks the region that ends the step: exactly one event, the last one."""
+    def __init__(self, title: str, rank: int, last: bool = False):
+        self.title, self.rank, self.last = title, rank, last
+
+
+EQ_REGIONS = {"active": Region("Active region", 0), "nba": Region("NBA region", 1),
+              "end": Region("End of step", 2, last=True)}
+MAX_EVENTS = 12
+MAX_EVENT_TEXT = 60
+_EVENT_KEYS = {"region", "pass", "text", "log"}
+_STAMP = re.compile(r"(\d+) ?(fs|ps|ns|us|ms|s)\b")
+_VALUE = re.compile(r"(?<![A-Za-z0-9_])([A-Za-z_][A-Za-z0-9_]*)=([A-Za-z0-9_']+)")
+
+
+class Event:
+    """One checked event: its region, pass (delta cycle, from 1), words, and the log line it names
+    with that line's index among the step's log lines (None when it names none)."""
+    def __init__(self, region: str, pass_: int, text: str, log: str | None, line: int | None):
+        self.region, self.pass_, self.text, self.log, self.line = region, pass_, text, log, line
+
+
+class EventQueue:
+    """One time step: its time and the log lines printed at it (both read from the log), and the
+    events in the order shown."""
+    def __init__(self, time: str, lines: list[str], events: list[Event]):
+        self.time, self.lines, self.events = time, lines, events
+
+
+def _stamp(line: str) -> str | None:
+    match = _STAMP.match(line)
+    return f"{match.group(1)} {match.group(2)}" if match else None
+
+
+def _events(spec: Mapping) -> list[tuple[str, int, str, str | None]]:
+    """The steps file's events, each with its own keys checked, then the order of regions and passes."""
+    if set(spec) - {"event"}:
+        raise ValueError(f"the steps file holds only [[event]] entries, not {sorted(set(spec) - {'event'})}")
+    entries = spec.get("event", [])
+    if not isinstance(entries, list) or not 1 <= len(entries) <= MAX_EVENTS:
+        raise ValueError(f"give 1 to {MAX_EVENTS} events as [[event]] entries")
+    events = []
+    for k, e in enumerate(entries, start=1):
+        if not isinstance(e, dict):
+            raise ValueError(f"event {k}: an [[event]] table")
+        if set(e) - _EVENT_KEYS:
+            raise ValueError(f"event {k}: unknown key {sorted(set(e) - _EVENT_KEYS)[0]!r}; "
+                             f"keys are {', '.join(sorted(_EVENT_KEYS))}")
+        if e.get("region") not in EQ_REGIONS:
+            raise ValueError(f"event {k}: region is one of {', '.join(EQ_REGIONS)}")
+        p = e.get("pass")
+        if not isinstance(p, int) or isinstance(p, bool) or p < 1:
+            raise ValueError(f"event {k}: pass is a whole number from 1 (the delta cycle)")
+        text, log = e.get("text"), e.get("log")
+        if not isinstance(text, str) or not 1 <= len(text.strip()) <= MAX_EVENT_TEXT or not text.isprintable():
+            raise ValueError(f"event {k}: text of 1 to {MAX_EVENT_TEXT} characters")
+        if log is not None and (not isinstance(log, str) or not log.strip()):
+            raise ValueError(f"event {k}: log is one line the bench printed")
+        events.append((e["region"], p, text.strip(), log.rstrip() if log is not None else None))
+    for k, (region, p, _, _) in enumerate(events, start=1):
+        if k == 1:
+            if p != 1:
+                raise ValueError("event 1: the first event is pass 1")
+            continue
+        before, q = events[k - 2][0], events[k - 2][1]
+        if EQ_REGIONS[before].last:
+            raise ValueError(f"event {k}: {before} comes last, once")
+        if p < q:
+            raise ValueError(f"event {k}: pass never decreases (pass {p} after pass {q})")
+        if p > q + 1:
+            raise ValueError(f"event {k}: pass goes up by one at a time (pass {p} after pass {q})")
+        if p == q and EQ_REGIONS[region].rank < EQ_REGIONS[before].rank:
+            raise ValueError(f"event {k}: {region} comes before {before} within a pass")
+    for name, region in EQ_REGIONS.items():
+        if region.last and sum(e[0] == name for e in events) != 1:
+            raise ValueError(f"{name} comes last, once: give exactly one {name} event, the last")
+    return events
+
+
+def load_event_queue(spec: Mapping, log_text: str) -> EventQueue:
+    """Check a steps file (see knowledge-src/README.md) against a recorded run's log and return the step.
+
+    The time is read from the log: every ``log`` line starts with the same time stamp, and the lines,
+    in order, are a subsequence of the log's lines at that stamp. Each ``NAME=VALUE`` in an event's
+    words must be the value the log prints next for NAME (from the event's own log line, or else
+    from the line after the last one named before it); no other number may appear in the words.
+    """
+    events = _events(spec)
+    stamps = [(k, _stamp(log), log) for k, (_, _, _, log) in enumerate(events, start=1) if log is not None]
+    if not stamps:
+        raise ValueError("at least one event needs a log line: the time step is read from the log")
+    for k, stamp, log in stamps:
+        if stamp is None:
+            raise ValueError(f"event {k}: log line {log!r} starts with no time stamp (such as '10 ns')")
+    time = stamps[0][1]
+    lines = [line.rstrip() for line in log_text.splitlines() if _stamp(line) == time]
+    checked, after = [], 0
+    for k, (region, p, text, log) in enumerate(events, start=1):
+        line = None
+        if log is not None:
+            if _stamp(log) != time:
+                raise ValueError(f"event {k}: log line {log!r} is at {_stamp(log)}, but the steps are one "
+                                 f"time step, {time}")
+            if log in lines[after:]:
+                line = lines.index(log, after)
+                after = line + 1
+            elif log in lines:
+                raise ValueError(f"event {k}: log line {log!r} is out of the log's order")
+            else:
+                raise ValueError(f"event {k}: log line {log!r} is not in the log at {time}")
+        rest = _VALUE.sub("", text)
+        if re.search(r"\d", rest):
+            raise ValueError(f"event {k}: {text!r} has a value outside NAME=VALUE; write values as NAME=VALUE "
+                             "so they are checked against the log")
+        start = after if line is None else line
+        for name, value in _VALUE.findall(text):
+            pattern = re.compile(rf"(?<![A-Za-z0-9_]){re.escape(name)}=([A-Za-z0-9_']+)")
+            printed = next((m.group(1) for m in map(pattern.search, lines[start:]) if m), None)
+            if printed is None:
+                raise ValueError(f"event {k}: {name}={value}, but no log line at {time} from here on prints {name}")
+            if printed != value:
+                raise ValueError(f"event {k}: {name}={value}, but the log prints {name}={printed} next")
+        checked.append(Event(region, p, text, log, line))
+    return EventQueue(time, lines, checked)
+
+
+EQ_W, EQ_PAD, EQ_GUT, EQ_CHAR = 480, 8, 64, 8  # width, margin, pass column, text advance (17 px body text)
+
+
+def event_queue_svg(eq: EventQueue, ident: str, label: str) -> str:
+    """Region boxes side by side, one row per event in order, the log lines under them. Every event
+    is a stored state (``g.kd-eq-state``, ``data-kit-at`` k) for the kit's stepper; state 0, the
+    time stamp, is the empty step."""
+    order = sorted(EQ_REGIONS, key=lambda n: EQ_REGIONS[n].rank)
+    cw = (EQ_W - EQ_PAD - EQ_GUT) / len(order)
+    col = {name: EQ_GUT + i * cw for i, name in enumerate(order)}
+    chars = max(8, int((cw - 28) / EQ_CHAR))
+    top, y, chips, rows = 36, 74.0, [], []
+    for k, e in enumerate(eq.events, start=1):
+        words = textwrap.wrap(f"{k}. {e.text}", chars)
+        height = 22 * len(words) + 10
+        chips.append((col[e.region] + 6, y, cw - 12, height))
+        rows.append(words)
+        y += height + 22
+    bottom = y - 12
+    parts = []
+    for name in order:
+        x = col[name]
+        parts.append(f'<rect class="kd-eq-box" data-region="{name}" x="{_num(x + 2)}" y="{top}" '
+                     f'width="{_num(cw - 4)}" height="{_num(bottom - top)}"/>'
+                     + _text(x + cw / 2, top + 22, "kd-eq-region", EQ_REGIONS[name].title))
+    seen_pass = 0
+    for e, (x, cy, _, _) in zip(eq.events, chips):
+        if e.pass_ != seen_pass:
+            seen_pass = e.pass_
+            if e.pass_ > 1:
+                parts.append(f'<path class="kd-eq-rule" d="M{EQ_PAD} {_num(cy - 11)}H{_num(EQ_W - EQ_PAD)}"/>')
+            parts.append(_text(EQ_PAD, cy + 22, "kd-eq-pass", f"pass {e.pass_}", "start"))
+    log_top = bottom + 34
+    parts.append(_text(EQ_PAD, log_top, "kd-eq-logtitle", f"Log lines at {eq.time}", "start"))
+    line_y, ly = [], log_top + 28
+    for line in eq.lines:
+        wrapped = textwrap.wrap(line, int((EQ_W - EQ_PAD - 38) / EQ_CHAR)) or [""]
+        line_y.append(ly)
+        for i, piece in enumerate(wrapped):
+            parts.append(_text(EQ_PAD + 34, ly + 26 * i, "kd-eq-line", piece, "start"))
+        ly += 26 * len(wrapped)
+    height = ly - 8
+    states = [f'<g class="kd-eq-state" id="{ident}-s0" data-state="0" data-region="" data-pass="0" '
+              f'data-text="{_esc(f"{eq.time}: the time step starts; no event has run yet")}" data-kit-at="0">'
+              + _text(EQ_PAD, 22, "kd-eq-time", f"One time step: {eq.time}", "start") + "</g>"]
+    for k, (e, (x, cy, w, h), words) in enumerate(zip(eq.events, chips, rows), start=1):
+        body = [f'<rect class="kd-eq-event" x="{_num(x)}" y="{_num(cy)}" width="{_num(w)}" height="{h}"/>']
+        body += [_text(x + 8, cy + 22 + 22 * i, "kd-eq-text", piece, "start") for i, piece in enumerate(words)]
+        if k > 1:
+            px, py, pw, ph = chips[k - 2]
+            mid = x + w / 2
+            back = EQ_REGIONS[e.region].rank < EQ_REGIONS[eq.events[k - 2].region].rank
+            if px == x:
+                d = f"M{_num(mid)} {_num(py + ph)}V{_num(cy)}"
+            else:
+                d = f"M{_num(px + pw if px < x else px)} {_num(py + ph / 2)}H{_num(mid)}V{_num(cy)}"
+            body.append(f'<path class="kd-eq-flow{" kd-eq-return" if back else ""}" d="{d}"/>'
+                        + _head((mid, cy), 0.0, 1.0))
+        if e.line is not None:
+            my = line_y[e.line]
+            body.append(f'<rect class="kd-eq-mark" x="{EQ_PAD}" y="{_num(my - 17)}" width="26" height="23"/>'
+                        + _text(EQ_PAD + 13, my, "kd-eq-num", str(k)))
+        states.append(f'<g class="kd-eq-state" id="{ident}-s{k}" data-state="{k}" data-region="{e.region}" '
+                      f'data-pass="{e.pass_}" data-text="{_esc(e.text)}" data-kit-at="{k}">{"".join(body)}</g>')
+    return _svg_open("event-queue", ident, label, EQ_W, height) + "".join(parts + states) + "</svg>\n"
+
+
+def event_queue_html(eq: EventQueue, ident: str, label: str) -> str:
+    head = "".join(f'<th scope="col">{h}</th>' for h in ("Step", "Time", "Pass", "Region", "Event", "Log line"))
+    body = ""
+    for k, e in enumerate(eq.events, start=1):
+        body += (f'<tr data-state="{k}" data-region="{e.region}" data-pass="{e.pass_}" data-text="{_esc(e.text)}">'
+                 f'<th scope="row">{k}</th><td>{_esc(eq.time)}</td><td>{e.pass_}</td>'
+                 f'<td>{_esc(EQ_REGIONS[e.region].title)}</td><td>{_esc(e.text)}</td>'
+                 f'<td>{_esc(e.log or "")}</td></tr>')
+    return (f'<table class="kd-table kd-eq-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
+            f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
+
+
 # --- command line -----------------------------------------------------------------------------------
 
 def _pairs(items: Sequence[str], what: str) -> dict[str, str]:
@@ -4161,6 +4376,13 @@ def parser() -> argparse.ArgumentParser:
     plot.add_argument("--spec", required=True, help="a TOML file: axes, series, bands, lines, marks, reads, states "
                       "(knowledge-src/README.md, \"Plots\")")
     common(plot)
+    queue = sub.add_parser("event-queue", help="the events of one time step, region by region, checked against "
+                           "a recorded run's log")
+    queue.add_argument("--steps", dest="steps_file", required=True, metavar="FILE",
+                       help="TOML file: one [[event]] per event, in the order shown, with region, pass, text "
+                       "and an optional log line (knowledge-src/README.md)")
+    queue.add_argument("--log", required=True, help="the text the recorded run printed (a kept output)")
+    common(queue)
     folder = sub.add_parser("folder", help="regenerate every [[picture]] in FOLDER/run.toml")
     folder.add_argument("folder")
     folder.add_argument("--check", action="store_true", help="write nothing; exit 1 if a picture differs")
@@ -4286,6 +4508,12 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
     if args.command == "plot":
         plot = plot_from_toml((base / args.spec).read_text(encoding="utf-8"))
         return (plot_svg if args.format == "svg" else plot_html)(plot, args.id, args.label)
+    if args.command == "event-queue":
+        import tomllib
+
+        eq = load_event_queue(tomllib.loads((base / args.steps_file).read_text(encoding="utf-8")),
+                              (base / args.log).read_text(encoding="utf-8"))
+        return (event_queue_svg if args.format == "svg" else event_queue_html)(eq, args.id, args.label)
     vcd = parse_vcd((base / args.vcd).read_text(encoding="utf-8"))
     names = [s.strip() for s in args.signals.split(",") if s.strip()]
     draw = wave_svg if args.format == "svg" else wave_html

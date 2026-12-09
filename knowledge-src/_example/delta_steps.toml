@@ -1,0 +1,37 @@
+# The 10 ns time step of the delta_ff example, in the order shown (knowledge_draw.py event-queue).
+# Each log line is checked against delta.log, the recorded run's output, and each NAME=VALUE in
+# the words against the next line of the log that prints NAME. See knowledge-src/README.md.
+
+[[event]]
+region = "active"
+pass = 1
+text = "clk rises: the block runs and prints q=0"
+log = "10 ns block runs: q=0"
+
+[[event]]
+region = "nba"
+pass = 1
+text = "q <= d: q updates to q=1"
+
+[[event]]
+region = "active"
+pass = 2
+text = "q's change wakes a print"
+log = "10 ns q changed: q=1"
+
+[[event]]
+region = "active"
+pass = 2
+text = "the assign gives y=0"
+
+[[event]]
+region = "active"
+pass = 2
+text = "y's change wakes a print"
+log = "10 ns y changed: y=0"
+
+[[event]]
+region = "end"
+pass = 2
+text = "$strobe prints q and y"
+log = "10 ns end of step: q=1 y=0"

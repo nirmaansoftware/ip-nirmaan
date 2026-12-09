@@ -1,0 +1,24 @@
+# The receiver of serial_rx.sv as data, for knowledge_draw.py fsm (a Mealy machine: the outputs
+# done and bad_stop are on the arrows). Inputs: rx, the line; mid, 1 when cnt is 0 (a sample point);
+# last, 1 when nbits is 7 (the next sample is data bit 7). The sequence is the run's false start,
+# rx, mid and last sampled just before each rising edge at 1060, 1070 and 1080 ns of serial_rx.vcd.
+kind = "mealy"
+inputs = ["rx", "mid", "last"]
+outputs = ["done", "bad_stop"]
+reset = "IDLE"
+sequence = ["000", "100", "110"]
+states = [{ name = "IDLE" }, { name = "START" }, { name = "DATA" }, { name = "STOP" }, { name = "WAIT_HIGH" }]
+transitions = [
+  { from = "IDLE", to = "IDLE", on = "1--", out = "00" },
+  { from = "IDLE", to = "START", on = "0--", out = "00" },
+  { from = "START", to = "START", on = "-0-", out = "00" },
+  { from = "START", to = "DATA", on = "01-", out = "00" },
+  { from = "START", to = "IDLE", on = "11-", out = "00" },
+  { from = "DATA", to = "DATA", on = ["-0-", "-10"], out = "00" },
+  { from = "DATA", to = "STOP", on = "-11", out = "00" },
+  { from = "STOP", to = "STOP", on = "-0-", out = "00" },
+  { from = "STOP", to = "IDLE", on = "11-", out = "10" },
+  { from = "STOP", to = "WAIT_HIGH", on = "01-", out = "01" },
+  { from = "WAIT_HIGH", to = "WAIT_HIGH", on = "0--", out = "00" },
+  { from = "WAIT_HIGH", to = "IDLE", on = "1--", out = "00" },
+]
