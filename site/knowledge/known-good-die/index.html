@@ -156,7 +156,7 @@
 <div class="wrap">
 <h2>Warm-up</h2>
 <div class="quiz kone">
-<details><summary>A die has a yield of 0.8. A die three times larger, on the same process: what is its yield?</summary><p>0.8 × 0.8 × 0.8 = 0.512: three times the area raises the yield to the third power.</p></details>
+<details><summary>A die has a yield of 0.8. A die three times larger, on the same process: what is its yield?</summary><p>0.8 × 0.8 × 0.8 = 0.512: if defects land independently, three times the area raises the yield to the third power.</p></details>
 </div>
 </div>
 </section>
@@ -209,7 +209,7 @@
 <div class="wrap">
 <h2>Test before stacking</h2>
 <p>So each die is tested on its wafer before stacking: wafer test, or wafer probe, where needles touch each die's pads. Only passing dies are stacked. A <dfn id="term-known-good-die">known good die</dfn> is a die that has passed such a test before it is joined to others.</p>
-<p>How far it was tested is a choice, and a supplier of bare dies states the level: from basic electrical and function checks, to tests at full speed and temperature, to burn-in, where parts run hot so weak ones fail early.</p>
+<p>How far a die is tested is a choice: a cheaper test that checks less lets more bad dies into stacks.</p>
 </div>
 </section>
 <section class="band alt" id="stop-5">
@@ -226,10 +226,10 @@
 <section class="band" id="example">
 <div class="wrap">
 <h2>Worked example: 100 stacks of four</h2>
-<p>Teaching model: 100 stacks of 4 dies, 400 dies in all.</p>
+<p>Teaching model: 100 stacks of 4 dies, 400 dies in all, failing independently.</p>
 <ul>
-<li>Untested, each die good with chance 0.9: 0.9<sup>4</sup> = 0.656, so about 65.6 stacks are good and 34.4 fail. 360 dies are good; good stacks hold 65.6 × 4 = 262.4. So 360 - 262.4 = 97.6 good dies are lost in bad stacks.</li>
-<li>Known good, 0.99: 0.99<sup>4</sup> = 0.961, so 96.1 stacks are good and 3.9 fail. 396 - 384.2 = 11.8 good dies lost.</li>
+<li>Untested, each die good with chance 0.9: 0.9<sup>4</sup> = 0.6561, so on average 65.61 stacks are good and 34.39 fail. 360 dies are good; good stacks hold 65.61 × 4 = 262.44. So 360 - 262.44 = 97.56 good dies are lost in bad stacks.</li>
+<li>Known good, 0.99: 0.99<sup>4</sup> = 0.9606, so 96.06 stacks are good and 3.94 fail. 396 dies are good; good stacks hold 96.06 × 4 = 384.24. So 396 - 384.24 = 11.76 good dies lost.</li>
 </ul>
 </div>
 </section>
@@ -238,7 +238,7 @@
 <h2>Try it</h2>
 <p>Step the stack height through 2, 4 and 8 dies, at 0.9 (untested) and 0.99 (known good). Work out each y<sup>n</sup>, then check.</p>
 <div class="quiz kone">
-<details><summary>Show the values</summary><p>At 0.9: 0.81, 0.656 and 0.430 for 2, 4 and 8 dies. At 0.99: 0.980, 0.961 and 0.923. Eight untested dies make a good stack less than half the time; known good, 92%. The curve marks the same values.</p></details>
+<details><summary>Show the values</summary><p>At 0.9: 0.81, 0.656 and 0.430 for 2, 4 and 8 dies. At 0.99: 0.980, 0.961 and 0.923. Eight untested dies make a good stack less than half the time; known good, 92%. The curve shows them to four places.</p></details>
 </div>
 </div>
 </section>
@@ -261,7 +261,7 @@
 </details>
 </fieldset>
 <fieldset class="kit-q">
-<legend>100 stacks of 2 untested dies, each good with chance 0.9. On average, how many good dies are lost in bad stacks?</legend>
+<legend>100 stacks of 2 untested dies, each good with chance 0.9, independently. On average, how many good dies are lost in bad stacks?</legend>
 <label><input type="radio" name="q2" value="a"> 19</label>
 <label><input type="radio" name="q2" value="b"> 18</label>
 <label><input type="radio" name="q2" value="c"> 20</label>
@@ -348,11 +348,10 @@
 <section class="band alt sources" id="sources">
 <div class="wrap">
 <details class="srcs">
-<summary><h2>Sources and dates</h2> <span class="srcs__count">(6)</span></summary>
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(5)</span></summary>
 <ol>
 <li><a href="https://ipsj.ixsq.nii.ac.jp/records/102565">Test and Design-for-Testability Solutions for 3D Integrated Circuits</a>, Krishnendu Chakrabarty and five others, Duke University, IPSJ Transactions on System LSI Design Methodology, volume 7, 2014. Read on 9 December 2026.</li>
 <li><a href="https://sites.cc.gatech.edu/systems/architecture/arch-beer/fall2007/dean.pdf">A Scan-Island Based Design Enabling Pre-bond Testability in Die-Stacked Microprocessors</a>, Dean L. Lewis and Hsien-Hsin S. Lee, Georgia Tech, International Test Conference, 2007. Read on 9 December 2026.</li>
-<li><a href="https://ntrs.nasa.gov/citations/19980218688">Chip-On-Board Technology 1996 Year-End Report</a>, Binh Q. Le and four others, Johns Hopkins University Applied Physics Laboratory, 1996. Read on 9 December 2026.</li>
 <li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap3_lect03_economics.pdf">CMPE 418 lecture: Test Economics</a>, Chintan Patel, University of Maryland, Baltimore County, 2004. Read on 9 December 2026.</li>
 <li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap1_lect01_overview.pdf">CMPE 418 lecture: Test Process Overview</a>, Chintan Patel, University of Maryland, Baltimore County, 2004. Read on 9 December 2026.</li>
 <li><a href="https://en.wikipedia.org/w/index.php?title=Chiplet&amp;oldid=1382246450">Chiplet</a>, Wikipedia, revision of 27 October 2026 (background only). Read on 9 December 2026.</li>

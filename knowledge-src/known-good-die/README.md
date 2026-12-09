@@ -34,7 +34,7 @@ teaching values, not any real product's or process's.
 Every number on the page is worked out again by the script below, independently of the drawer: its own
 whole-die test in integer arithmetic, its own defect count, the products by plain multiplication and
 exactly in fractions, and the expected counts of the worked example both from the formula and by summing
-over every way a stack can turn out (binomial counts). It then reads the drawn files and checks that the
+over every way a stack can turn out (binomial counts), at the places the page shows them. It then reads the drawn files and checks that the
 drawer stored the same dies, marks and values. Run it from the repository root with `python3 -I` (any
 Python 3; it imports only `math`, `re`, `fractions` and `pathlib`); it prints each result and exits 0
 only when every check holds. Its output is recorded in the fact-check file (Runs).
@@ -101,12 +101,12 @@ def example(y, n=4, stacks=100):
     return good_stacks, stacks - good_stacks, good_dies, good_stacks * n, lost, by_cases
 
 g, f, gd, ins, lost, cases = example(0.9)
-check("example 0.9: good stacks, failing", (round(g, 1), round(f, 1)), (65.6, 34.4))
-check("example 0.9: good dies, in good stacks, lost", (round(gd), round(ins, 1), round(lost, 1)), (360, 262.4, 97.6))
+check("example 0.9: good stacks, failing", (round(g, 2), round(f, 2)), (65.61, 34.39))
+check("example 0.9: good dies, in good stacks, lost", (round(gd), round(ins, 2), round(lost, 2)), (360, 262.44, 97.56))
 check("example 0.9: lost, summed over cases", cases, lost, 1e-9)
 g, f, gd, ins, lost, cases = example(0.99)
-check("example 0.99: good stacks, failing", (round(g, 1), round(f, 1)), (96.1, 3.9))
-check("example 0.99: good dies, in good stacks, lost", (round(gd), round(ins, 1), round(lost, 1)), (396, 384.2, 11.8))
+check("example 0.99: 0.99^4 to four places, good stacks, failing", (round(0.99 ** 4, 4), round(g, 2), round(f, 2)), (0.9606, 96.06, 3.94))
+check("example 0.99: good dies, in good stacks (96.06 x 4), lost", (round(gd), round(ins, 2), round(96.06 * 4, 2), round(lost, 2)), (396, 384.24, 384.24, 11.76))
 check("example 0.99: lost, summed over cases", cases, lost, 1e-9)
 check("stop 3: 1 - 0.9^4 as a percentage", round(100 * (1 - 0.9 ** 4)), 34)
 check("stop 5: 1 in 100 passing dies bad, as per million", 1_000_000 // 100, 10_000)
@@ -139,6 +139,8 @@ check("curve.svg: marked points", len(pts), 6)
 for k, (x, yv) in enumerate(pts):
     y = (0.9, 0.99)[k // 3]
     check(f"curve.svg: {y}^{x}", float(yv), y ** int(x), 1e-11)
+check("curve.svg: value labels, four places", re.findall(r'class="kd-cv-val"[^>]*>([\d.]+)<', cv),
+      [f"{round(y ** n, 4):g}" for y in (0.9, 0.99) for n in (2, 4, 8)])
 
 print("all hold" if not bad else f"{len(bad)} FAIL")
 raise SystemExit(1 if bad else 0)
