@@ -608,8 +608,10 @@ def test_example_runs_on_the_real_tools(tmp_path, monkeypatch):
     for name in ("half_adder.v", "half_adder_tb.v", "delta_ff.v", "delta_tb.v", "run.toml"):
         shutil.copyfile(EXAMPLE / name, folder / name)
     monkeypatch.setattr(kr, "suite_bin", lambda explicit: None)
-    assert kr.main([str(folder)]) == 0
+    code = kr.main([str(folder)])
     record = json.loads((folder / "run-record.json").read_text(encoding="utf-8"))
+    # A failing step's own output says why (another tool version may warn where the pinned one does not).
+    assert code == 0, [(s["command"], s["output"]) for s in record["steps"] if s["exit_code"]]
     assert [s["exit_code"] for s in record["steps"]] == [0] * 6
     assert "PASS: all 4 rows match a + b" in record["steps"][2]["output"]
     assert "10 ns end of step: q=1 y=0" in record["steps"][-1]["output"]
