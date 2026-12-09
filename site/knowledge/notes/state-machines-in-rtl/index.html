@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <title>Course notes: State machines in RTL · IP Nirmaan Knowledge</title>
+  <meta name="description" content="Every lesson of State machines in RTL on one page, to read or print." />
+  <link rel="canonical" href="https://ip.nirmaan.online/knowledge/notes/state-machines-in-rtl/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="IP Nirmaan" />
+  <meta property="og:url" content="https://ip.nirmaan.online/knowledge/notes/state-machines-in-rtl/" />
+  <meta property="og:title" content="Course notes: State machines in RTL · IP Nirmaan Knowledge" />
+  <meta property="og:description" content="Every lesson of State machines in RTL on one page, to read or print." />
+  <meta property="og:image" content="https://ip.nirmaan.online/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Nirmaansoftware" />
+
+
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/nirmaan.css" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"State machines in RTL","item":"https://ip.nirmaan.online/knowledge/state-machines-in-rtl/"},{"@type":"ListItem","position":4,"name":"Course notes","item":"https://ip.nirmaan.online/knowledge/notes/state-machines-in-rtl/"}]}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/" aria-current="true">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<section class="page-head" aria-labelledby="page-title">
+  <div class="page-head__grid" aria-hidden="true"></div>
+  <div class="wrap page-head__inner">
+    <div class="page-head__copy">
+      <nav aria-label="Breadcrumb" class="crumbs mono">
+        <ol role="list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+          <li><a href="/knowledge/state-machines-in-rtl/">State machines in RTL</a></li>
+          <li aria-current="page">Course notes</li>
+        </ol>
+      </nav>
+      <p class="eyebrow">Course notes · 4 lessons</p>
+      <h1 class="page-head__title display" id="page-title">
+        <span class="line"><span class="accent">Course notes</span></span>
+      </h1>
+      <p class="lede">Every lesson of State machines in RTL on one page, to read or print.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="notes-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title display" id="notes-title">State machines in RTL</h2>
+      <p class="section__text">4 of 4 lessons have an "In one minute" section and 4 of 4 mark their words. Lessons written before these sections show only their title and link here.</p>
+    </div>
+    <div class="knotes">
+    <article class="knotes__lesson" aria-labelledby="n-coding-a-state-machine">
+      <h2 class="kroute__course" id="n-coding-a-state-machine">1. <a href="/knowledge/coding-a-state-machine/">Coding a state machine</a></h2>
+      <p class="kroute__tag">Three parts, two blocks: a state diagram turned into code.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>An enumerated type names the states. Three parts: the always_ff block is the state register, the only flip-flops; always_comb is the next-state logic; the outputs come from the state.</li>
+<li>Start always_comb with next = state: every path then assigns next, so there is no latch, and only the arrows taken need a line.</li>
+<li>next is logic and follows the inputs at once; state is a register and takes next only at a rising edge: req at 22 ns, state at 30 ns.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Enumerated type</dt><dd>An enumerated type is a type whose values are a list of names, each standing for a number: by default the first 0, the next 1, and so on. <a href="/knowledge/coding-a-state-machine/#term-enumerated-type">From Coding a state machine</a></dd></div>
+      <div class="kgloss__item"><dt>Two-block style</dt><dd>This is two-block style: the state register in one always_ff block, the next-state logic in one always_comb block, and the outputs worked out from the state, in that block or, as here, in assign lines. <a href="/knowledge/coding-a-state-machine/#term-two-block-style">From Coding a state machine</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-state-encoding">
+      <h2 class="kroute__course" id="n-state-encoding">2. <a href="/knowledge/state-encoding/">State encoding: binary, one-hot, Gray</a></h2>
+      <p class="kroute__tag">Same machine, different bits: what each encoding costs.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>N states need log<sub>2</sub> N flip-flops, rounded up, in binary or Gray encoding, and N in one-hot. The patterns no state uses are illegal states, 2<sup>k</sup> - N of them for k flip-flops: 12 for the 4-state crossing in one-hot.</li>
+<li>Along its order Gray flips one bit per move; one-hot always flips two; binary flips one or more. The code names the states, so every encoding gives the same outputs at the same edges.</li>
+<li>A synthesis tool may re-encode a state machine (Yosys turned 2 bits into 4, one-hot). Whether an illegal state then leads back to reset is up to the tool, so check what it built.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Gray encoding</dt><dd>Gray encoding gives the states, in the order the machine usually visits them, the patterns of a Gray code, so each of those moves flips one bit. <a href="/knowledge/state-encoding/#term-gray-encoding">From State encoding: binary, one-hot, Gray</a></dd></div>
+      <div class="kgloss__item"><dt>Illegal state</dt><dd>An illegal state is a pattern the state register can hold that is no state's code: there are 2^k - N of them. <a href="/knowledge/state-encoding/#term-illegal-state">From State encoding: binary, one-hot, Gray</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-sequence-detector">
+      <h2 class="kroute__course" id="n-sequence-detector">3. <a href="/knowledge/sequence-detector/">Worked example: a sequence detector</a></h2>
+      <p class="kroute__tag">One state for each part of the pattern matched so far.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A Moore sequence detector has one state for each part of the pattern matched so far: n + 1 states for n bits, so 5 for 1101, in 3 flip-flops in binary encoding.</li>
+<li>After a wrong bit it goes to the longest beginning of the pattern that the latest bits still end with, not always to the start: in S11 a third 1 keeps it in S11.</li>
+<li>Overlapping detection lets one match's last bits start the next (S1101 on 1 goes to S11, not S1). found, decoded from the state, rises in the clock after the last bit.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Overlapping detection</dt><dd>A detector with overlapping detection lets the last bits of one match count as the first bits of the next, so it finds both. <a href="/knowledge/sequence-detector/#term-overlapping-detection">From Worked example: a sequence detector</a></dd></div>
+      <div class="kgloss__item"><dt>Registered output</dt><dd>A registered output comes straight from a flip-flop, loaded at each edge with what the output should be in the coming cycle: found_q takes whether next is S1101 (a flip-flop fed by found would be a clock late). <a href="/knowledge/sequence-detector/#term-registered-output">From Worked example: a sequence detector</a></dd></div>
+      <div class="kgloss__item"><dt>Sequence detector</dt><dd>A sequence detector is a state machine that takes one input bit in each clock cycle and sets its output to 1 when the latest bits match a fixed pattern. <a href="/knowledge/sequence-detector/#term-sequence-detector">From Worked example: a sequence detector</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-serial-receiver">
+      <h2 class="kroute__course" id="n-serial-receiver">4. <a href="/knowledge/serial-receiver/">Worked example: a serial receiver</a></h2>
+      <p class="kroute__tag">No clock on the wire: count from the start bit, sample in the middle.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A frame: a start bit (0), eight data bits, least significant first, a stop bit (1). No clock travels with it; both ends agree on the bit period.</li>
+<li>The receiver counts its own clocks from the start bit's falling edge: start check half a bit in, then one sample per bit period, at 6 + 4k for 4 clocks per bit, 24 + 16k for 16.</li>
+<li>It reads a bit at each sample point, not at each change of the line. A false start returns to IDLE; a stop bit of 0 is a framing error.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Bit period</dt><dd>With no clock wire, the receiver cannot see where one bit ends and the next begins, so the two ends agree in advance on the bit period, the time each bit holds the line. <a href="/knowledge/serial-receiver/#term-bit-period">From Worked example: a serial receiver</a></dd></div>
+      <div class="kgloss__item"><dt>Framing error</dt><dd>A stop bit that reads 0 means the frame did not end where the receiver expected: a framing error. <a href="/knowledge/serial-receiver/#term-framing-error">From Worked example: a serial receiver</a></dd></div>
+      <div class="kgloss__item"><dt>Oversampling</dt><dd>Running the receiver's clock several times per bit period is oversampling: the receiver finds the falling edge to within one clock and can pick a point near the middle of each bit. <a href="/knowledge/serial-receiver/#term-oversampling">From Worked example: a serial receiver</a></dd></div>
+      <div class="kgloss__item"><dt>Start bit</dt><dd>While nothing is sent the line rests at 1, so the frame begins with a start bit: a 0 lasting one bit, whose falling edge tells the receiver a frame has begun. <a href="/knowledge/serial-receiver/#term-start-bit">From Worked example: a serial receiver</a></dd></div>
+      <div class="kgloss__item"><dt>Stop bit</dt><dd>Eight data bits follow, least significant first, then a stop bit: a 1 lasting one bit, which leaves the line at rest, ready for the next start bit. <a href="/knowledge/serial-receiver/#term-stop-bit">From Worked example: a serial receiver</a></dd></div>
+    </dl>
+    </article>
+    </div>
+  </div>
+</section>
+<!-- knav:end -->
+<div class="wrap kend">
+<nav class="kpager" aria-label="Previous and next">
+<a class="kpager__link kpager__prev" href="/knowledge/state-machines-in-rtl/" rel="prev"><span class="kpager__dir">Back to the course</span><b class="kpager__name">State machines in RTL</b><span class="kpager__teaser">From a state diagram to RTL that simulates: coding, encoding and two worked machines.</span></a>
+</nav>
+</div>
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<!-- /knav:end -->
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -136,6 +136,21 @@
     <loc>https://ip.nirmaan.online/knowledge/lint-and-coding-style/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/state-machines-in-rtl/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/coding-a-state-machine/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/state-encoding/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/sequence-detector/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/serial-receiver/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/a-z/</loc>
   </url>
   <url>
@@ -158,5 +173,8 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/verilog-and-systemverilog/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/state-machines-in-rtl/</loc>
   </url>
 </urlset>
