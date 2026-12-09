@@ -1,0 +1,343 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "count10.sv": "a6ebf628dd579b9d9b524509b62a593004e0e302770c6fcdb9c0b40120de7ea9",
+    "count10_tb.sv": "ce845a61a7cd562dc4554ac5b725559352601d1d33f360720556c09e553ae1a1",
+    "count_fix1.sv": "cb354ddf60c0edacb0ef23f0dff081097dc27b228e93a32c2eb2a4a8f1ef5ffa",
+    "count_fix2.sv": "cdb656b59d464cf42d08d4ec4fa706d73119e712db336ac40384f590a5529d98",
+    "count_fix3.sv": "e6687ffab07062cafd287ea579e0d20b5233dd83618fe398e4b1571e4452e688",
+    "count_none.sv": "5476e358b6902c2ea34d68ad983af9aa628032252ed7fba50b883a6c70559d2c",
+    "count_planted.sv": "64fe4b2ef26a1433ab362b5ea003bc088349f4aa42f30ec0612e81a6d4a4ee79",
+    "count_right.sv": "681349d0688e2f84db2bf028ab5c3681cc580c1e298f88e42b4786c47be6943e",
+    "low_nibble.sv": "9cf12258906bf3b652c887109356ecfdfa3d339bd8830e5d66d7376615694727",
+    "nibble_bare.sv": "a3fb85d5183595766b651016c2279c962338a931d952d3a39c0b842a6641f023",
+    "quiz_latch.sv": "b1a552959e8877a3c2bf303629f7c73ff71291eca31beea4ceb85a3719c63f7b",
+    "quiz_width.sv": "f8e596b7f65ceffd16fc6f2eea331688b15bf6cba81575d4b9b000252f7d1d2b",
+    "sens_list.sv": "2315cab4a6c9134373375af6b0c24e9d5b51be8b1ffcf27edc52f4b8e24f4791"
+  },
+  "outputs": {},
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 count_planted.sv",
+      "exit_code": 0,
+      "log_lines": 51,
+      "log_sha256": "80252bc1d6f8a876a3a99d2d2a138e393044011aad65e60e194dfe9a3df21392",
+      "output": [
+        "%Warning-IMPLICIT: count_planted.sv:11:10: Signal definition not found, creating implicitly: 'lsat'",
+        "                                         : ... Suggested alternative: 'last'",
+        "   11 |   assign lsat = (count == 4'd9);",
+        "      |          ^~~~",
+        "                   ... For warning description see https:/<path>/IMPLICIT?v=5.053",
+        "                   ... Use \"/* verilator lint_off IMPLICIT */\" and lint_on around source to disable this message.",
+        "%Warning-WIDTHTRUNC: count_planted.sv:14:18: Operator ASSIGN expects 3 bits on the Assign RHS, but Assign RHS's COND generates 4 bits.",
+        "                                           : ... note: In instance 'count_planted'",
+        "   14 |     if (en) next = (count == 4'd10) ? 4'd0 : count + 4'd1;",
+        "      |                  ^",
+        "                     ... For warning description see https:/<path>/WIDTHTRUNC?v=5.053",
+        "                     ... Use \"/* verilator lint_off WIDTHTRUNC */\" and lint_on around source to disable this message.",
+        "%Warning-WIDTHEXPAND: count_planted.sv:19:23: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's VARREF 'next' generates 3 bits.",
+        "                                            : ... note: In instance 'count_planted'",
+        "   19 |     else        count = next;",
+        "      |                       ^",
+        "                      ... For warning description see https:/<path>/WIDTHEXPAND?v=5.053",
+        "                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.",
+        "%Warning-BLKSEQ: count_planted.sv:18:23: Blocking assignment '=' in sequential logic process",
+        "                                       : ... note: In instance 'count_planted'",
+        "                                       : ... Suggest using delayed assignment '<='",
+        "   18 |     if (!rst_n) count = 4'd0;",
+        "      |                       ^",
+        "                 ... For warning description see https:/<path>/BLKSEQ?v=5.053",
+        "                 ... Use \"/* verilator lint_off BLKSEQ */\" and lint_on around source to disable this message.",
+        "%Warning-BLKSEQ: count_planted.sv:19:23: Blocking assignment '=' in sequential logic process",
+        "                                       : ... note: In instance 'count_planted'",
+        "                                       : ... Suggest using delayed assignment '<='",
+        "   19 |     else        count = next;",
+        "      |                       ^",
+        "%Warning-UNDRIVEN: count_planted.sv:7:22: Signal is not driven: 'last'",
+        "                                        : ... note: In instance 'count_planted'",
+        "    7 |   output logic       last",
+        "      |                      ^~~~",
+        "                   ... For warning description see https:/<path>/UNDRIVEN?v=5.053",
+        "                   ... Use \"/* verilator lint_off UNDRIVEN */\" and lint_on around source to disable this message.",
+        "%Warning-UNUSEDSIGNAL: count_planted.sv:11:10: Signal is not used: 'lsat'",
+        "                                             : ... note: In instance 'count_planted'",
+        "   11 |   assign lsat = (count == 4'd9);",
+        "      |          ^~~~",
+        "                       ... For warning description see https:/<path>/UNUSEDSIGNAL?v=5.053",
+        "                       ... Use \"/* verilator lint_off UNUSEDSIGNAL */\" and lint_on around source to disable this message.",
+        "%Warning-LATCH: count_planted.sv:13:3: Latch inferred for signal 'count_planted.next' (not all control paths of combinational always assign a value)",
+        "                                     : ... Suggest use of always_latch for intentional latches",
+        "   13 |   always_comb begin",
+        "      |   ^~~~~~~~~~~",
+        "                ... For warning description see https:/<path>/LATCH?v=5.053",
+        "                ... Use \"/* verilator lint_off LATCH */\" and lint_on around source to disable this message.",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.033 MB sources in 3 modules, into 0.021 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -o planted.vvp count_planted.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o planted.vvp count_planted.sv",
+      "exit_code": 0,
+      "log_lines": 1,
+      "log_sha256": "b576a046dea2cd39301210808df0d95d51e269508f724c539571311f6b718224",
+      "output": [
+        "count_planted.sv:11: warning: implicit definition of wire 'lsat'."
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 count_fix1.sv",
+      "exit_code": 0,
+      "log_lines": 33,
+      "log_sha256": "a1976b814d3a3ec9f87029e06c9f0d57563de917793cf1edd51172c86717527c",
+      "output": [
+        "%Warning-WIDTHTRUNC: count_fix1.sv:14:18: Operator ASSIGN expects 3 bits on the Assign RHS, but Assign RHS's COND generates 4 bits.",
+        "                                        : ... note: In instance 'count_fix1'",
+        "   14 |     if (en) next = (count == 4'd10) ? 4'd0 : count + 4'd1;",
+        "      |                  ^",
+        "                     ... For warning description see https:/<path>/WIDTHTRUNC?v=5.053",
+        "                     ... Use \"/* verilator lint_off WIDTHTRUNC */\" and lint_on around source to disable this message.",
+        "%Warning-WIDTHEXPAND: count_fix1.sv:19:23: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's VARREF 'next' generates 3 bits.",
+        "                                         : ... note: In instance 'count_fix1'",
+        "   19 |     else        count = next;",
+        "      |                       ^",
+        "                      ... For warning description see https:/<path>/WIDTHEXPAND?v=5.053",
+        "                      ... Use \"/* verilator lint_off WIDTHEXPAND */\" and lint_on around source to disable this message.",
+        "%Warning-BLKSEQ: count_fix1.sv:18:23: Blocking assignment '=' in sequential logic process",
+        "                                    : ... note: In instance 'count_fix1'",
+        "                                    : ... Suggest using delayed assignment '<='",
+        "   18 |     if (!rst_n) count = 4'd0;",
+        "      |                       ^",
+        "                 ... For warning description see https:/<path>/BLKSEQ?v=5.053",
+        "                 ... Use \"/* verilator lint_off BLKSEQ */\" and lint_on around source to disable this message.",
+        "%Warning-BLKSEQ: count_fix1.sv:19:23: Blocking assignment '=' in sequential logic process",
+        "                                    : ... note: In instance 'count_fix1'",
+        "                                    : ... Suggest using delayed assignment '<='",
+        "   19 |     else        count = next;",
+        "      |                       ^",
+        "%Warning-LATCH: count_fix1.sv:13:3: Latch inferred for signal 'count_fix1.next' (not all control paths of combinational always assign a value)",
+        "                                  : ... Suggest use of always_latch for intentional latches",
+        "   13 |   always_comb begin",
+        "      |   ^~~~~~~~~~~",
+        "                ... For warning description see https:/<path>/LATCH?v=5.053",
+        "                ... Use \"/* verilator lint_off LATCH */\" and lint_on around source to disable this message.",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.021 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 count_fix2.sv",
+      "exit_code": 0,
+      "log_lines": 21,
+      "log_sha256": "43cdf2e5e9050924cc9bdca02d6bb008574f2083db4faf22f472104859528090",
+      "output": [
+        "%Warning-BLKSEQ: count_fix2.sv:18:23: Blocking assignment '=' in sequential logic process",
+        "                                    : ... note: In instance 'count_fix2'",
+        "                                    : ... Suggest using delayed assignment '<='",
+        "   18 |     if (!rst_n) count = 4'd0;",
+        "      |                       ^",
+        "                 ... For warning description see https:/<path>/BLKSEQ?v=5.053",
+        "                 ... Use \"/* verilator lint_off BLKSEQ */\" and lint_on around source to disable this message.",
+        "%Warning-BLKSEQ: count_fix2.sv:19:23: Blocking assignment '=' in sequential logic process",
+        "                                    : ... note: In instance 'count_fix2'",
+        "                                    : ... Suggest using delayed assignment '<='",
+        "   19 |     else        count = next;",
+        "      |                       ^",
+        "%Warning-LATCH: count_fix2.sv:13:3: Latch inferred for signal 'count_fix2.next' (not all control paths of combinational always assign a value)",
+        "                                  : ... Suggest use of always_latch for intentional latches",
+        "   13 |   always_comb begin",
+        "      |   ^~~~~~~~~~~",
+        "                ... For warning description see https:/<path>/LATCH?v=5.053",
+        "                ... Use \"/* verilator lint_off LATCH */\" and lint_on around source to disable this message.",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.020 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 count_fix3.sv",
+      "exit_code": 0,
+      "log_lines": 15,
+      "log_sha256": "0a30c71b39213a6749a65e1535882e0ae6c5a6a5a58a5c1948dbedbbb4d229b8",
+      "output": [
+        "%Warning-BLKSEQ: count_fix3.sv:19:23: Blocking assignment '=' in sequential logic process",
+        "                                    : ... note: In instance 'count_fix3'",
+        "                                    : ... Suggest using delayed assignment '<='",
+        "   19 |     if (!rst_n) count = 4'd0;",
+        "      |                       ^",
+        "                 ... For warning description see https:/<path>/BLKSEQ?v=5.053",
+        "                 ... Use \"/* verilator lint_off BLKSEQ */\" and lint_on around source to disable this message.",
+        "%Warning-BLKSEQ: count_fix3.sv:20:23: Blocking assignment '=' in sequential logic process",
+        "                                    : ... note: In instance 'count_fix3'",
+        "                                    : ... Suggest using delayed assignment '<='",
+        "   20 |     else        count = next;",
+        "      |                       ^",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.033 MB sources in 3 modules, into 0.019 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 count10.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "c3dec8e237bfd57fb7a460174d5a28a6dfba8eeb178991b50ffc30b2ec63ad1a",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.018 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing count10_tb.sv count10.sv count_right.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "e9d327318b6bc6a6fb9c58ac1b8c6fed500002da4a1770cd85e172c0da4fa1ed",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.064 MB sources in 5 modules, into 0.025 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o count10.vvp count10.sv count_right.sv count10_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n count10.vvp",
+      "exit_code": 0,
+      "log_lines": 14,
+      "log_sha256": "5f1991a53699a668fac00755ea9df130d7a2310c1aa2014a443f7d23553190f0",
+      "output": [
+        "2 ns: count 0, last 0",
+        "6 ns: count 1, last 0",
+        "16 ns: count 2, last 0",
+        "26 ns: count 3, last 0",
+        "36 ns: count 4, last 0",
+        "46 ns: count 5, last 0",
+        "56 ns: count 6, last 0",
+        "66 ns: count 7, last 0",
+        "76 ns: count 8, last 0",
+        "86 ns: count 9, last 1",
+        "96 ns: count 10, last 0",
+        "106 ns: count 0, last 0",
+        "PASS: count10 went 0 to 10, then 0; count_right went 0 to 9, then 0",
+        "count10_tb.sv:24: $finish called at 116 (1ns)"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 low_nibble.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "5460dbfe024d8c2b37868633f528b47652e815eb38ca4265d757011a1b63c6d6",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.012 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 nibble_bare.sv",
+      "exit_code": 0,
+      "log_lines": 9,
+      "log_sha256": "74297229a5baea73336b8d33fb9f44d622ae9c78aeb2dcb1085b2504a2d26055",
+      "output": [
+        "%Warning-UNUSEDSIGNAL: nibble_bare.sv:3:22: Bits of signal are not used: 'data'[7:4]",
+        "                                          : ... note: In instance 'nibble_bare'",
+        "    3 |   input  logic [7:0] data,",
+        "      |                      ^~~~",
+        "                       ... For warning description see https:/<path>/UNUSEDSIGNAL?v=5.053",
+        "                       ... Use \"/* verilator lint_off UNUSEDSIGNAL */\" and lint_on around source to disable this message.",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.013 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 sens_list.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "5050092cab0754b157241d7377a52dc0142f8e56980b726a184821729b9a33a5",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.016 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 quiz_latch.sv",
+      "exit_code": 0,
+      "log_lines": 9,
+      "log_sha256": "f97ab35fe17c8fac76d906356f96344f4865d849a9e5dae5df816ad96556fa4e",
+      "output": [
+        "%Warning-LATCH: quiz_latch.sv:7:3: Latch inferred for signal 'r' (not all control paths of combinational always assign a value)",
+        "                                 : ... Suggest use of always_latch for intentional latches",
+        "    7 |   always_comb if (load) r = d;",
+        "      |   ^~~~~~~~~~~",
+        "                ... For warning description see https:/<path>/LATCH?v=5.053",
+        "                ... Use \"/* verilator lint_off LATCH */\" and lint_on around source to disable this message.",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.013 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 quiz_width.sv",
+      "exit_code": 0,
+      "log_lines": 9,
+      "log_sha256": "9f2daa51cca5033c0a3ebd5931cce5cec826ef9eed01ffe69d7dc186fb0fe896",
+      "output": [
+        "%Warning-WIDTHTRUNC: quiz_width.sv:7:12: Operator ASSIGNW expects 4 bits on the Assign RHS, but Assign RHS's ADD generates 8 bits.",
+        "                                       : ... note: In instance 'quiz_width'",
+        "    7 |   assign s = a + b;",
+        "      |            ^",
+        "                     ... For warning description see https:/<path>/WIDTHTRUNC?v=5.053",
+        "                     ... Use \"/* verilator lint_off WIDTHTRUNC */\" and lint_on around source to disable this message.",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.013 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o none.vvp count_none.sv",
+      "exit_code": 1,
+      "log_lines": 2,
+      "log_sha256": "8e0b476b6ce2789bd2af4844c123134976880326c4dca5da4c272b7889140ae2",
+      "output": [
+        "count_none.sv:12: error: Net lsat is not defined in this context.",
+        "1 error(s) during elaboration."
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}

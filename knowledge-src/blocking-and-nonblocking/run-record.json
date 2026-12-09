@@ -1,0 +1,276 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "blocking_tb.sv": "818e42031e9171c3dd00692d2ddc351181a8cd1d7061a17f20c2ca530d9d7bfe",
+    "chain_blocking.sv": "b62d19c25184efb9e735b4d3b710047d5325c69dad038d7ec0106fb6ab143877",
+    "chain_nonblocking.sv": "2c786538bad65ad60ee4c2e6002849b5bf4623a02ffe57d86fa3ee9189eff4a3",
+    "chain_tb.sv": "e142b68d52d9ed8ea8b88900a141eecbf2c345c50a90b2ebd03352ab0b0d3a6c",
+    "shift_blocking.sv": "f8938e243a5856ae45ed5e9c5f09195e6321a826a0f11083abe07cad49e9aff4",
+    "shift_nonblocking.sv": "cfab54e28485acce367f07447bd817156071f457ab833e5d759f9a8d2714752c",
+    "swap_blocking.sv": "0c053ee0243cd5cf806dd40aa5fedf6fe51a918e77ca3a86df1a8bcc95886e94",
+    "swap_nonblocking.sv": "a1753dd1a7a49656319952d03190e33fd91e2783d9298b5019a50740a9e53875"
+  },
+  "outputs": {
+    "blocking.vcd": "ef1968caf8f866d8bf858e142bb50ab6a99b4415444e4379a21dfae6aec8fc4b"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 shift_nonblocking.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "d4a883f46695940a6544148e7e10a5c3d745578308e31ba9c9aee9a8db4d98a4",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.017 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 swap_nonblocking.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "d4a883f46695940a6544148e7e10a5c3d745578308e31ba9c9aee9a8db4d98a4",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.017 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 chain_nonblocking.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "d4a883f46695940a6544148e7e10a5c3d745578308e31ba9c9aee9a8db4d98a4",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.017 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 shift_blocking.sv",
+      "exit_code": 0,
+      "log_lines": 15,
+      "log_sha256": "7a3045769d39719d47bde4a9f73621effb8956e5c12451840459dd4516c4f82d",
+      "output": [
+        "%Warning-BLKSEQ: shift_blocking.sv:9:12: Blocking assignment '=' in sequential logic process",
+        "                                       : ... note: In instance 'shift_blocking'",
+        "                                       : ... Suggest using delayed assignment '<='",
+        "    9 |         q1 = d;",
+        "      |            ^",
+        "                 ... For warning description see https:/<path>/BLKSEQ?v=5.053",
+        "                 ... Use \"/* verilator lint_off BLKSEQ */\" and lint_on around source to disable this message.",
+        "%Warning-BLKSEQ: shift_blocking.sv:10:12: Blocking assignment '=' in sequential logic process",
+        "                                        : ... note: In instance 'shift_blocking'",
+        "                                        : ... Suggest using delayed assignment '<='",
+        "   10 |         q2 = q1;",
+        "      |            ^",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.016 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 swap_blocking.sv",
+      "exit_code": 0,
+      "log_lines": 25,
+      "log_sha256": "f367b741670d2ca11a293426cea62324fcdd883f555ece03c4f5bed9f8508e0d",
+      "output": [
+        "%Warning-BLKSEQ: swap_blocking.sv:10:15: Blocking assignment '=' in sequential logic process",
+        "                                       : ... note: In instance 'swap_blocking'",
+        "                                       : ... Suggest using delayed assignment '<='",
+        "   10 |             a = 4'd3;",
+        "      |               ^",
+        "                 ... For warning description see https:/<path>/BLKSEQ?v=5.053",
+        "                 ... Use \"/* verilator lint_off BLKSEQ */\" and lint_on around source to disable this message.",
+        "%Warning-BLKSEQ: swap_blocking.sv:11:15: Blocking assignment '=' in sequential logic process",
+        "                                       : ... note: In instance 'swap_blocking'",
+        "                                       : ... Suggest using delayed assignment '<='",
+        "   11 |             b = 4'd5;",
+        "      |               ^",
+        "%Warning-BLKSEQ: swap_blocking.sv:13:15: Blocking assignment '=' in sequential logic process",
+        "                                       : ... note: In instance 'swap_blocking'",
+        "                                       : ... Suggest using delayed assignment '<='",
+        "   13 |             a = b;",
+        "      |               ^",
+        "%Warning-BLKSEQ: swap_blocking.sv:14:15: Blocking assignment '=' in sequential logic process",
+        "                                       : ... note: In instance 'swap_blocking'",
+        "                                       : ... Suggest using delayed assignment '<='",
+        "   14 |             b = a;",
+        "      |               ^",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.016 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-fatal -j 1 chain_blocking.sv",
+      "exit_code": 0,
+      "log_lines": 20,
+      "log_sha256": "f6375bf15b5dc2fc790db189d66c9378cf8410e0bf6a1987f5b80b2e6ba142e9",
+      "output": [
+        "%Warning-BLKSEQ: chain_blocking.sv:11:12: Blocking assignment '=' in sequential logic process",
+        "                                        : ... note: In instance 'chain_blocking'",
+        "                                        : ... Suggest using delayed assignment '<='",
+        "   11 |         q1 = d;",
+        "      |            ^",
+        "                 ... For warning description see https:/<path>/BLKSEQ?v=5.053",
+        "                 ... Use \"/* verilator lint_off BLKSEQ */\" and lint_on around source to disable this message.",
+        "%Warning-BLKSEQ: chain_blocking.sv:12:12: Blocking assignment '=' in sequential logic process",
+        "                                        : ... note: In instance 'chain_blocking'",
+        "                                        : ... Suggest using delayed assignment '<='",
+        "   12 |         q2 = q1;",
+        "      |            ^",
+        "%Warning-BLKSEQ: chain_blocking.sv:13:12: Blocking assignment '=' in sequential logic process",
+        "                                        : ... note: In instance 'chain_blocking'",
+        "                                        : ... Suggest using delayed assignment '<='",
+        "   13 |         q3 = q2;",
+        "      |            ^",
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.016 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-BLKSEQ -j 1 --timing blocking_tb.sv shift_nonblocking.sv shift_blocking.sv swap_nonblocking.sv swap_blocking.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "7aadf564513b94698c435e1227ce29e281cd299031dda80c6320c3bfe3ecbe75",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.104 MB sources in 7 modules, into 0.040 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o blocking.vvp shift_nonblocking.sv shift_blocking.sv swap_nonblocking.sv swap_blocking.sv blocking_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n blocking.vvp",
+      "exit_code": 0,
+      "log_lines": 11,
+      "log_sha256": "cd09045806b165f0391f010870109833880e7d4fa789b9c8d96eb0cbd9ac00d1",
+      "output": [
+        "VCD info: dumpfile blocking.vcd opened for output.",
+        "4 ns, before the edge: d 0, q1 x, q2 x, q1b x, q2b x; a x, b x, ab x, bb x",
+        "6 ns, after the edge: d 0, q1 0, q2 x, q1b 0, q2b 0; a 3, b 5, ab 3, bb 5",
+        "14 ns, before the edge: d 1, q1 0, q2 x, q1b 0, q2b 0; a 3, b 5, ab 3, bb 5",
+        "16 ns, after the edge: d 1, q1 1, q2 0, q1b 1, q2b 1; a 5, b 3, ab 5, bb 5",
+        "24 ns, before the edge: d 0, q1 1, q2 0, q1b 1, q2b 1; a 5, b 3, ab 5, bb 5",
+        "26 ns, after the edge: d 0, q1 0, q2 1, q1b 0, q2b 0; a 3, b 5, ab 5, bb 5",
+        "34 ns, before the edge: d 0, q1 0, q2 1, q1b 0, q2b 0; a 3, b 5, ab 5, bb 5",
+        "36 ns, after the edge: d 0, q1 0, q2 0, q1b 0, q2b 0; a 5, b 3, ab 5, bb 5",
+        "PASS: <= gives q2 0 then 1 and swaps 3, 5 to 5, 3; = gives q2b the new q1b and 5, 5",
+        "blocking_tb.sv:76: $finish called at 40 (1ns)"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -Wno-BLKSEQ -j 1 --timing chain_tb.sv chain_nonblocking.sv chain_blocking.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "cf4b09d21e6520d1cdf156ca6fdcff16cbed79b334ea0a85b87431408a9e4442",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.065 MB sources in 5 modules, into 0.027 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o chain.vvp chain_nonblocking.sv chain_blocking.sv chain_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n chain.vvp",
+      "exit_code": 0,
+      "log_lines": 6,
+      "log_sha256": "df3d6aaca40375f6554aef6600e4328137a9ce3641a72ee573dcc61b1e95dc55",
+      "output": [
+        "34 ns: <= chain 000, = chain 000",
+        "36 ns: <= chain 100, = chain 111",
+        "46 ns: <= chain 010, = chain 000",
+        "56 ns: <= chain 001, = chain 000",
+        "PASS: <= chain 100, 010, 001; = chain 111 after the first edge",
+        "chain_tb.sv:40: $finish called at 56 (1ns)"
+      ]
+    },
+    {
+      "command": "yosys -q -p 'read_verilog -sv shift_nonblocking.sv; synth -top shift_nonblocking; tee -o /dev/stdout stat'",
+      "exit_code": 0,
+      "log_lines": 16,
+      "log_sha256": "cce3af66181693153adde148597a620d39cb7df99d97dc264c255a62671ecbdc",
+      "output": [
+        "",
+        "3. Printing statistics.",
+        "",
+        "=== shift_nonblocking ===",
+        "",
+        "        +----------Local Count, excluding submodules.",
+        "        |",
+        "        4 wires",
+        "        4 wire bits",
+        "        4 public wires",
+        "        4 public wire bits",
+        "        4 ports",
+        "        4 port bits",
+        "        2 cells",
+        "        2   $_DFF_P_",
+        ""
+      ]
+    },
+    {
+      "command": "yosys -q -p 'read_verilog -sv shift_blocking.sv; synth -top shift_blocking; tee -o /dev/stdout stat'",
+      "exit_code": 0,
+      "log_lines": 16,
+      "log_sha256": "48d9c3dff38828e0dfe9e822da65d452e15e97bf1e3673933b34535dcc350523",
+      "output": [
+        "",
+        "3. Printing statistics.",
+        "",
+        "=== shift_blocking ===",
+        "",
+        "        +----------Local Count, excluding submodules.",
+        "        |",
+        "        4 wires",
+        "        4 wire bits",
+        "        4 public wires",
+        "        4 public wire bits",
+        "        4 ports",
+        "        4 port bits",
+        "        1 cells",
+        "        1   $_DFF_P_",
+        ""
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "yosys": {
+      "from": "oss-cad-suite",
+      "version": "Yosys 0.69+154 (git sha1 30d62572e-dirty, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)"
+    }
+  }
+}
