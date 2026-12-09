@@ -1,0 +1,30 @@
+# tcf-06's wafer map (knowledge-src/README.md, "Wafer maps"): the teaching wafer of tcf-03, radius 5, dies of
+# 1 x 1, a die corner at the centre, so 60 whole dies; the same nine failing dies, here sorted by the reason
+# each failed (its soft bin): 2 continuity, 3 leakage, 4 function. The bin names are this example's, not a
+# standard's. No hard bins in the drawing: the soft-to-hard map is the page's table, the answer of the
+# predict moment. Teaching model, not real data.
+radius = 5
+die = [1, 1]
+
+[[bin]]
+name = "pass"
+
+[[bin]]
+name = "continuity"
+
+[[bin]]
+name = "leakage"
+
+[[bin]]
+name = "function"
+
+[assign]
+"-3,2" = "continuity"
+"1,3" = "continuity"
+"3,-3" = "leakage"
+"3,-2" = "leakage"
+"3,-1" = "leakage"
+"3,0" = "function"
+"3,1" = "function"
+"-1,-1" = "function"
+"-4,-1" = "function"
