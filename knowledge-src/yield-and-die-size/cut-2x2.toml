@@ -1,0 +1,6 @@
+# The same teaching wafer and the same nine defects as cut-1x1.toml, cut into 2 x 2 dies. A separate
+# drawing, so the page can hold it back as the predict moment's answer (the wafer drawer has no --answer).
+radius = 5
+die = [2, 2]
+defects = [[3.5, -2.5], [3.5, -1.5], [3.5, -0.5], [3.5, 0.5], [3.5, 1.5],
+           [-2.5, 2.5], [-0.5, -0.5], [1.5, 3.5], [-3.5, -0.5]]

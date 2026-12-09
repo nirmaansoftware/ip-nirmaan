@@ -1,0 +1,6 @@
+# Drawings only (knowledge-src/README.md, "Drawing without a run"): the wafer map of the central picture,
+# pasted into the page byte for byte.
+[[picture]]
+out = "probe-map.svg"
+argv = ["wafer", "--spec", "probe-map.toml", "--id", "pm",
+        "--label", "Wafer map of the teaching wafer: 60 whole dies, each marked pass or fail. 51 pass and 9 fail, 85% pass. Five of the nine failing dies sit together in the right-hand column, along the edge; the other four are scattered."]

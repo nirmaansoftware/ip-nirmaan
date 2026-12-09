@@ -1,0 +1,30 @@
+# The overlapping 1101 detector of /knowledge/sequence-detector/ (det.sv with OVERLAP = 1), written as
+# data for the picture's state machine player. Moore: found is written in each state. The sequence is
+# the recorded stimulus of det_tb.sv sampled at the rising edges at 20, 30, ..., 90 ns (clocks 1 to 8,
+# the columns at 10 to 80 ns); scripts/knowledge_draw.py checks that every state has exactly one arrow
+# for each input value. The states are listed in the order that keeps the arrows' labels apart on
+# the drawn circle (S1101 before S110).
+kind = "moore"
+inputs = ["x"]
+outputs = ["found"]
+reset = "S0"
+sequence = ["1", "1", "0", "1", "1", "0", "1", "0"]
+states = [
+  { name = "S0", out = "0" },
+  { name = "S1", out = "0" },
+  { name = "S11", out = "0" },
+  { name = "S1101", out = "1" },
+  { name = "S110", out = "0" },
+]
+transitions = [
+  { from = "S0", to = "S0", on = "0" },
+  { from = "S0", to = "S1", on = "1" },
+  { from = "S1", to = "S0", on = "0" },
+  { from = "S1", to = "S11", on = "1" },
+  { from = "S11", to = "S11", on = "1" },
+  { from = "S11", to = "S110", on = "0" },
+  { from = "S110", to = "S0", on = "0" },
+  { from = "S110", to = "S1101", on = "1" },
+  { from = "S1101", to = "S0", on = "0" },
+  { from = "S1101", to = "S11", on = "1" },
+]

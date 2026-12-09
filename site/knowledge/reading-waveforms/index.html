@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading waveforms · IP Nirmaan Knowledge</title>
+<meta name="description" content="Cursor, radix and edges: reading what the run did, at the right instant.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/reading-waveforms/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/reading-waveforms/">
+<meta property="og:title" content="Reading waveforms">
+<meta property="og:description" content="Cursor, radix and edges: reading what the run did, at the right instant.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kscroll{overflow-x:auto}.kscroll svg{display:block;width:100%;height:auto}.kwave svg{min-width:52rem}.ksmall svg{max-width:26rem}.kcode{margin:var(--s2) 0 0;padding:.75rem;overflow-x:auto;border:1px solid var(--line-2);font-size:var(--fs-small);line-height:1.45}.kcode,main code{font-variant-ligatures:none}.kfig{margin:var(--s2) 0 0}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center;white-space:nowrap}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Reading waveforms","item":"https://ip.nirmaan.online/knowledge/reading-waveforms/"}]},{"@type":"LearningResource","name":"Reading waveforms","description":"Cursor, radix and edges: reading what the run did, at the right instant.","url":"https://ip.nirmaan.online/knowledge/reading-waveforms/","educationalLevel":"For students","timeRequired":"PT11M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Testbenches from zero</li><li aria-current="page">Reading waveforms</li></ol></nav>
+<p class="eyebrow">Lesson 6 of 7 in Testbenches from zero · About 11 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Testbenches from zero, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Reading waveforms</h1>
+<p class="lead" id="in-one-line">A waveform is a record of every signal over time. Reading it well means picking the right instant, writing values in a handy number base, and remembering that a flip-flop takes what its input was just before the clock edge.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>predict the value a flip-flop captured at a clock edge by reading its input just before the edge, not at it;</li>
+<li>predict how one value reads in binary, decimal and hex, including a hex digit that these drawings write as x when one of its four bits is unknown;</li>
+<li>trace a failing run back from its first mismatch to the edge where a signal first went wrong.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> What a simulator does: time, events and delta cycles, Self-checking tests and reference models, <a href="/knowledge/bits-binary-and-hex/">Bits, binary and hex</a> and <a href="/knowledge/flip-flops/">Flip-flops: the edge matters</a>.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">The wrap-bug run, edge by edge</a></li><li><a href="#stop-1">A dump is a list of value changes</a></li><li><a href="#stop-2">The cursor: one instant, every value</a></li><li><a href="#stop-3">Radix: the same bits, written three ways</a></li><li><a href="#stop-4">At the edge, or just before it?</a></li><li><a href="#stop-5">Working back from the first mismatch</a></li><li><a href="#stop-6">What a dump leaves out</a></li><li><a href="#example">Worked example: from 110 ns back to the bug</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>From <a href="/knowledge/bits-binary-and-hex/">Bits, binary and hex</a>: write the bits 1010 in hex and in decimal.</summary><p>Hex A: four bits make one hex digit, and 1010 is ten. Decimal 10: 8 + 2.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>The wrap-bug run, edge by edge</h2>
+<p>The course's 4-bit <a href="/knowledge/registers-and-counters/#term-counter">counter</a> should count 0 to 9 and start again at 0; a planted bug makes it wrap after 10. Its self-checking testbench holds en at 1 from 10 ns, keeps a reference model, expected, and compares count with it at every falling edge of clk. The bench also has prev, a <a href="/knowledge/registers-and-counters/#term-register">register</a> of its own fed by count on the same clock: <code>always @(posedge clk) prev &lt;= count;</code>. The cursor below stops at each <a href="/knowledge/flip-flops/#term-rising-edge">rising edge</a> of clk; values are in hex.</p>
+<figure class="kfig" id="wh-player" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
+<div class="kscroll kwave" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="wh" viewBox="0 0 828 264" role="img" aria-label="The wrap-bug run, a point at each rising edge of clk from 15 to 115 ns. en is 1 throughout; expected counts 1 to 9, then 0 at 105 ns and 1 at 115 ns. count and prev are in the table."><g class="kd-cycle" id="wh-c0" data-cycle="0" data-t0="15" data-t1="25" data-x0="96" data-x1="160" data-time="15 ns" data-values="clk=1;en=1;count=1;prev=0;expected=1"><rect class="kd-slot" x="96" y="8" width="64" height="220"/></g><g class="kd-cycle" id="wh-c1" data-cycle="1" data-t0="25" data-t1="35" data-x0="160" data-x1="224" data-time="25 ns" data-values="clk=1;en=1;count=2;prev=1;expected=2"><rect class="kd-slot" x="160" y="8" width="64" height="220"/></g><g class="kd-cycle" id="wh-c2" data-cycle="2" data-t0="35" data-t1="45" data-x0="224" data-x1="288" data-time="35 ns" data-values="clk=1;en=1;count=3;prev=2;expected=3"><rect class="kd-slot" x="224" y="8" width="64" height="220"/></g><g class="kd-cycle" id="wh-c3" data-cycle="3" data-t0="45" data-t1="55" data-x0="288" data-x1="352" data-time="45 ns" data-values="clk=1;en=1;count=4;prev=3;expected=4"><rect class="kd-slot" x="288" y="8" width="64" height="220"/></g><g class="kd-cycle" id="wh-c4" data-cycle="4" data-t0="55" data-t1="65" data-x0="352" data-x1="416" data-time="55 ns" data-values="clk=1;en=1;count=5;prev=4;expected=5"><rect class="kd-slot" x="352" y="8" width="64" height="220"/></g><g class="kd-cycle" id="wh-c5" data-cycle="5" data-t0="65" data-t1="75" data-x0="416" data-x1="480" data-time="65 ns" data-values="clk=1;en=1;count=6;prev=5;expected=6"><rect class="kd-slot" x="416" y="8" width="64" height="220"/></g><g class="kd-cycle" id="wh-c6" data-cycle="6" data-t0="75" data-t1="85" data-x0="480" data-x1="544" data-time="75 ns" data-values="clk=1;en=1;count=7;prev=6;expected=7"><rect class="kd-slot" x="480" y="8" width="64" height="220"/></g><g class="kd-cycle" id="wh-c7" data-cycle="7" data-t0="85" data-t1="95" data-x0="544" data-x1="608" data-time="85 ns" data-values="clk=1;en=1;count=8;prev=7;expected=8"><rect class="kd-slot" x="544" y="8" width="64" height="220"/></g><g class="kd-cycle" id="wh-c8" data-cycle="8" data-t0="95" data-t1="105" data-x0="608" data-x1="672" data-time="95 ns" data-values="clk=1;en=1;count=9;prev=8;expected=9"><rect class="kd-slot" x="608" y="8" width="64" height="220"/></g><g class="kd-cycle" id="wh-c9" data-cycle="9" data-t0="105" data-t1="115" data-x0="672" data-x1="736" data-time="105 ns" data-values="clk=1;en=1;count=A;prev=9;expected=0"><rect class="kd-slot" x="672" y="8" width="64" height="220"/></g><g class="kd-cycle" id="wh-c10" data-cycle="10" data-t0="115" data-t1="125" data-x0="736" data-x1="800" data-time="115 ns" data-values="clk=1;en=1;count=0;prev=A;expected=1"><rect class="kd-slot" x="736" y="8" width="64" height="220"/></g><g class="kd-sig kd-clk" data-signal="clk"><text class="kd-name" x="84" y="35" text-anchor="end">clk</text><path class="kd-line" d="M96 16H128"/><path class="kd-line" d="M128 44H160"/><path class="kd-line kd-edge" d="M128 16V44"/><path class="kd-line" d="M160 16H192"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M192 44H224"/><path class="kd-line kd-edge" d="M192 16V44"/><path class="kd-line" d="M224 16H256"/><path class="kd-line kd-edge" d="M224 16V44"/><path class="kd-line" d="M256 44H288"/><path class="kd-line kd-edge" d="M256 16V44"/><path class="kd-line" d="M288 16H320"/><path class="kd-line kd-edge" d="M288 16V44"/><path class="kd-line" d="M320 44H352"/><path class="kd-line kd-edge" d="M320 16V44"/><path class="kd-line" d="M352 16H384"/><path class="kd-line kd-edge" d="M352 16V44"/><path class="kd-line" d="M384 44H416"/><path class="kd-line kd-edge" d="M384 16V44"/><path class="kd-line" d="M416 16H448"/><path class="kd-line kd-edge" d="M416 16V44"/><path class="kd-line" d="M448 44H480"/><path class="kd-line kd-edge" d="M448 16V44"/><path class="kd-line" d="M480 16H512"/><path class="kd-line kd-edge" d="M480 16V44"/><path class="kd-line" d="M512 44H544"/><path class="kd-line kd-edge" d="M512 16V44"/><path class="kd-line" d="M544 16H576"/><path class="kd-line kd-edge" d="M544 16V44"/><path class="kd-line" d="M576 44H608"/><path class="kd-line kd-edge" d="M576 16V44"/><path class="kd-line" d="M608 16H640"/><path class="kd-line kd-edge" d="M608 16V44"/><path class="kd-line" d="M640 44H672"/><path class="kd-line kd-edge" d="M640 16V44"/><path class="kd-line" d="M672 16H704"/><path class="kd-line kd-edge" d="M672 16V44"/><path class="kd-line" d="M704 44H736"/><path class="kd-line kd-edge" d="M704 16V44"/><path class="kd-line" d="M736 16H768"/><path class="kd-line kd-edge" d="M736 16V44"/><path class="kd-line" d="M768 44H800"/><path class="kd-line kd-edge" d="M768 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="en"><text class="kd-name" x="84" y="79" text-anchor="end">en</text><path class="kd-line" d="M96 60H800"/></g><g class="kd-sig kd-sig-bus" data-signal="count" data-kit-answer=""><text class="kd-name" x="84" y="123" text-anchor="end">count</text><polygon class="kd-bus" points="96,118 100,104 156,104 160,118 156,132 100,132"/><text class="kd-val" x="128" y="123" text-anchor="middle">1</text><polygon class="kd-bus" points="160,118 164,104 220,104 224,118 220,132 164,132"/><text class="kd-val" x="192" y="123" text-anchor="middle">2</text><polygon class="kd-bus" points="224,118 228,104 284,104 288,118 284,132 228,132"/><text class="kd-val" x="256" y="123" text-anchor="middle">3</text><polygon class="kd-bus" points="288,118 292,104 348,104 352,118 348,132 292,132"/><text class="kd-val" x="320" y="123" text-anchor="middle">4</text><polygon class="kd-bus" points="352,118 356,104 412,104 416,118 412,132 356,132"/><text class="kd-val" x="384" y="123" text-anchor="middle">5</text><polygon class="kd-bus" points="416,118 420,104 476,104 480,118 476,132 420,132"/><text class="kd-val" x="448" y="123" text-anchor="middle">6</text><polygon class="kd-bus" points="480,118 484,104 540,104 544,118 540,132 484,132"/><text class="kd-val" x="512" y="123" text-anchor="middle">7</text><polygon class="kd-bus" points="544,118 548,104 604,104 608,118 604,132 548,132"/><text class="kd-val" x="576" y="123" text-anchor="middle">8</text><polygon class="kd-bus" points="608,118 612,104 668,104 672,118 668,132 612,132"/><text class="kd-val" x="640" y="123" text-anchor="middle">9</text><polygon class="kd-bus" points="672,118 676,104 732,104 736,118 732,132 676,132"/><text class="kd-val" x="704" y="123" text-anchor="middle">A</text><polygon class="kd-bus" points="736,118 740,104 796,104 800,118 796,132 740,132"/><text class="kd-val" x="768" y="123" text-anchor="middle">0</text></g><g class="kd-sig kd-sig-bus" data-signal="prev" data-kit-answer=""><text class="kd-name" x="84" y="167" text-anchor="end">prev</text><polygon class="kd-bus" points="96,162 100,148 156,148 160,162 156,176 100,176"/><text class="kd-val" x="128" y="167" text-anchor="middle">0</text><polygon class="kd-bus" points="160,162 164,148 220,148 224,162 220,176 164,176"/><text class="kd-val" x="192" y="167" text-anchor="middle">1</text><polygon class="kd-bus" points="224,162 228,148 284,148 288,162 284,176 228,176"/><text class="kd-val" x="256" y="167" text-anchor="middle">2</text><polygon class="kd-bus" points="288,162 292,148 348,148 352,162 348,176 292,176"/><text class="kd-val" x="320" y="167" text-anchor="middle">3</text><polygon class="kd-bus" points="352,162 356,148 412,148 416,162 412,176 356,176"/><text class="kd-val" x="384" y="167" text-anchor="middle">4</text><polygon class="kd-bus" points="416,162 420,148 476,148 480,162 476,176 420,176"/><text class="kd-val" x="448" y="167" text-anchor="middle">5</text><polygon class="kd-bus" points="480,162 484,148 540,148 544,162 540,176 484,176"/><text class="kd-val" x="512" y="167" text-anchor="middle">6</text><polygon class="kd-bus" points="544,162 548,148 604,148 608,162 604,176 548,176"/><text class="kd-val" x="576" y="167" text-anchor="middle">7</text><polygon class="kd-bus" points="608,162 612,148 668,148 672,162 668,176 612,176"/><text class="kd-val" x="640" y="167" text-anchor="middle">8</text><polygon class="kd-bus" points="672,162 676,148 732,148 736,162 732,176 676,176"/><text class="kd-val" x="704" y="167" text-anchor="middle">9</text><polygon class="kd-bus" points="736,162 740,148 796,148 800,162 796,176 740,176"/><text class="kd-val" x="768" y="167" text-anchor="middle">A</text></g><g class="kd-sig kd-sig-bus" data-signal="expected"><text class="kd-name" x="84" y="211" text-anchor="end">expected</text><polygon class="kd-bus" points="96,206 100,192 156,192 160,206 156,220 100,220"/><text class="kd-val" x="128" y="211" text-anchor="middle">1</text><polygon class="kd-bus" points="160,206 164,192 220,192 224,206 220,220 164,220"/><text class="kd-val" x="192" y="211" text-anchor="middle">2</text><polygon class="kd-bus" points="224,206 228,192 284,192 288,206 284,220 228,220"/><text class="kd-val" x="256" y="211" text-anchor="middle">3</text><polygon class="kd-bus" points="288,206 292,192 348,192 352,206 348,220 292,220"/><text class="kd-val" x="320" y="211" text-anchor="middle">4</text><polygon class="kd-bus" points="352,206 356,192 412,192 416,206 412,220 356,220"/><text class="kd-val" x="384" y="211" text-anchor="middle">5</text><polygon class="kd-bus" points="416,206 420,192 476,192 480,206 476,220 420,220"/><text class="kd-val" x="448" y="211" text-anchor="middle">6</text><polygon class="kd-bus" points="480,206 484,192 540,192 544,206 540,220 484,220"/><text class="kd-val" x="512" y="211" text-anchor="middle">7</text><polygon class="kd-bus" points="544,206 548,192 604,192 608,206 604,220 548,220"/><text class="kd-val" x="576" y="211" text-anchor="middle">8</text><polygon class="kd-bus" points="608,206 612,192 668,192 672,206 668,220 612,220"/><text class="kd-val" x="640" y="211" text-anchor="middle">9</text><polygon class="kd-bus" points="672,206 676,192 732,192 736,206 732,220 676,220"/><text class="kd-val" x="704" y="211" text-anchor="middle">0</text><polygon class="kd-bus" points="736,206 740,192 796,192 800,206 796,220 740,220"/><text class="kd-val" x="768" y="211" text-anchor="middle">1</text></g><path class="kd-tick" d="M96 228v6M160 228v6M224 228v6M288 228v6M352 228v6M416 228v6M480 228v6M544 228v6M608 228v6M672 228v6M736 228v6M800 228v6"/><text class="kd-time" x="96" y="252" text-anchor="middle">15 ns</text><text class="kd-time" x="160" y="252" text-anchor="middle">25 ns</text><text class="kd-time" x="224" y="252" text-anchor="middle">35 ns</text><text class="kd-time" x="288" y="252" text-anchor="middle">45 ns</text><text class="kd-time" x="352" y="252" text-anchor="middle">55 ns</text><text class="kd-time" x="416" y="252" text-anchor="middle">65 ns</text><text class="kd-time" x="480" y="252" text-anchor="middle">75 ns</text><text class="kd-time" x="544" y="252" text-anchor="middle">85 ns</text><text class="kd-time" x="608" y="252" text-anchor="middle">95 ns</text><text class="kd-time" x="672" y="252" text-anchor="middle">105 ns</text><text class="kd-time" x="736" y="252" text-anchor="middle">115 ns</text><text class="kd-time" x="800" y="252" text-anchor="middle">125 ns</text><path class="kd-cursor" id="wh-cursor" d="M0 8V228"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the run">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Predict whether the readout gives count as 9 or as A with the cursor on the rising edge at 105 ns, then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="wh-table"><caption>The run at each rising edge, in hex</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">clk</th><th scope="col">en</th><th scope="col" data-kit-answer="">count</th><th scope="col" data-kit-answer="">prev</th><th scope="col">expected</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>15 ns</td><td>1</td><td>1</td><td data-kit-answer="">1</td><td data-kit-answer="">0</td><td>1</td></tr><tr data-cycle="1"><th scope="row">1</th><td>25 ns</td><td>1</td><td>1</td><td data-kit-answer="">2</td><td data-kit-answer="">1</td><td>2</td></tr><tr data-cycle="2"><th scope="row">2</th><td>35 ns</td><td>1</td><td>1</td><td data-kit-answer="">3</td><td data-kit-answer="">2</td><td>3</td></tr><tr data-cycle="3"><th scope="row">3</th><td>45 ns</td><td>1</td><td>1</td><td data-kit-answer="">4</td><td data-kit-answer="">3</td><td>4</td></tr><tr data-cycle="4"><th scope="row">4</th><td>55 ns</td><td>1</td><td>1</td><td data-kit-answer="">5</td><td data-kit-answer="">4</td><td>5</td></tr><tr data-cycle="5"><th scope="row">5</th><td>65 ns</td><td>1</td><td>1</td><td data-kit-answer="">6</td><td data-kit-answer="">5</td><td>6</td></tr><tr data-cycle="6"><th scope="row">6</th><td>75 ns</td><td>1</td><td>1</td><td data-kit-answer="">7</td><td data-kit-answer="">6</td><td>7</td></tr><tr data-cycle="7"><th scope="row">7</th><td>85 ns</td><td>1</td><td>1</td><td data-kit-answer="">8</td><td data-kit-answer="">7</td><td>8</td></tr><tr data-cycle="8"><th scope="row">8</th><td>95 ns</td><td>1</td><td>1</td><td data-kit-answer="">9</td><td data-kit-answer="">8</td><td>9</td></tr><tr data-cycle="9"><th scope="row">9</th><td>105 ns</td><td>1</td><td>1</td><td data-kit-answer="">A</td><td data-kit-answer="">9</td><td>0</td></tr><tr data-cycle="10"><th scope="row">10</th><td>115 ns</td><td>1</td><td>1</td><td data-kit-answer="">0</td><td data-kit-answer="">A</td><td>1</td></tr></tbody></table>
+</div>
+</figure>
+<ul class="kfig" data-kit-answer="wh-player">
+<li>At 105 ns the readout gives count = A: at the edge's own time, the dump already holds what the edge did.</li>
+<li>9 is count just before 105 ns; prev, fed by count, captured that 9.</li>
+</ul>
+<p class="cap">Drawn from a recorded run of this counter and bench in a Verilog simulator (Icarus Verilog): 15 to 125 ns of a run that lasted 215 ns. Each column starts at a rising edge of clk, with its time under it. Simplified model: RTL with no delays inside the design; outputs change at the clock edge.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>A dump is a list of value changes</h2>
+<p>The run writes a value change dump (VCD): a time, then each signal that changed and its new value, then the next time. Everything it wrote at 105 ns:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="The lines at 105 ns in counter.vcd">#105
+b1010 !
+b1010 )
+b0 $
+b1001 %
+1"</pre>
+<p>Each signal has a short code: <code>!</code> is count in the bench, <code>)</code> count inside the design, <code>$</code> expected, <code>%</code> prev and <code>"</code> clk; <code>b1010</code> is a value in binary. clk rose, and count, expected and prev took new values, all at one time stamp: 105 ns. A viewer reads this list and draws each signal against time, a line for one bit and a band with its value written in it for several bits.</p>
+</div>
+</section>
+
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>The cursor: one instant, every value</h2>
+<p>A <dfn id="term-cursor">cursor</dfn> is a line placed at one instant of a waveform; the viewer then gives every signal's value at that instant. The cursor above stops only at rising edges; a viewer lets you place it anywhere.</p>
+<p>To measure a time, read the times at two cursor positions and subtract. From the edge at 25 ns to the edge at 65 ns is 40 ns: four <a href="/knowledge/clock-signal/#term-clock-period">clock periods</a> of 10 ns.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: markers in a viewer</summary>
+<p>GTKWave calls its cursor the primary marker; its values column follows it. A second marker, the baseline, measures time from the primary one, and 26 named markers, A to Z, hold points of interest.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Radix: the same bits, written three ways</h2>
+<p>The <dfn id="term-radix">radix</dfn> of a reading is the number base it is written in: 2 for binary, 10 for decimal, 16 for <a href="/knowledge/bits-binary-and-hex/#term-hexadecimal">hex</a>. Changing it changes only how the viewer writes the bits, never the bits. count at 105 ns holds 1010: hex A, decimal 10, binary 1010. Hex is short, one digit per four bits; binary shows every bit.</p>
+<p>One hex digit stands for four bits together. When one of the four is x (unknown), no digit from 0 to F is right, so this page's drawings write that digit as x, and a decimal reading as x too; a z bit (undriven) among known bits does the same. Binary shows which bit is unknown: read such a value in binary.</p>
+</div>
+</section>
+
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>At the edge, or just before it?</h2>
+<p>With the cursor on the 105 ns edge, the readout gives count = A, the value after the edge. A dump lists each change under its time with the new value, so a viewer's cursor on an edge's time also gives the value after the change. The <a href="/knowledge/flip-flops/#term-flip-flop">flip-flops</a> of a register fed by count took what count was just before the edge, 9. prev shows it: 9 at 105 ns, and A only at the next edge.</p>
+<p>The reason is the order of work in one time step. At the edge, every flip-flop on clk reads its input first; their nonblocking assignments update afterwards, still at 105 ns, and this run's dump keeps the values once the step is done. So at an edge's time, a signal driven by a flip-flop on the same clock, or by a bench that drives with <code>&lt;=</code>, already shows its new value.</p>
+<p>To find what a flip-flop captured at an edge, read its input just before the edge: the value its band had up to the edge line, or, for a signal that changes only at these edges, the cursor one point back. A check reads where nothing it checks is changing: this bench reads count at the falling edge, half a period from the rising edges where count changes.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Working back from the first mismatch</h2>
+<p>The run printed eleven mismatches. The first two:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="The first two mismatch lines the run printed">110 ns: count=10 expected=0 MISMATCH (count was 9)
+120 ns: count=0 expected=1 MISMATCH (count was 10)</pre>
+<p>and, last, <code>checks=21 errors=11 FAIL</code>. Start from the first mismatch: later ones can follow from it. In this run, after one wrong step count stays one step behind expected, so every later check fails: eleven errors, one bug.</p>
+<p>Then work back, as the worked example below does: from the check to the rising edge that made the checked value, to the inputs just before that edge. Here that leads to the step from 9 to A, made by the wrap compare in the design:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="counter.sv, the design with the planted bug"><code>`timescale 1ns/1ns
+// Counts 0 to 9 and back to 0, by the specification.
+// Planted bug: the wrap compare says 10, so it counts 0 to 10.
+module counter (
+  input  logic       clk,
+  input  logic       rst,
+  input  logic       en,
+  output logic [3:0] count
+);
+  always_ff @(posedge clk) begin
+    if (rst)
+      count &lt;= 4'd0;
+    else if (en)
+      count &lt;= (count == 4'd10) ? 4'd0 : count + 4'd1;
+  end
+endmodule</code></pre>
+</div>
+</section>
+
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>What a dump leaves out</h2>
+<p>This run's dump keeps one value per signal per time step, and Verilator's manual says the same of its traces (its waveform dumps). A signal can change and change back inside one step: in a second small run, p goes to 1 and back to 0 at 20 ns, and the dump has a line for p at 20 ns that says 0. No waveform of that run shows the 1.</p>
+<p>A dump also holds only signals. The value count's flip-flops take in at an edge (count + 1, or 0) comes from an expression in counter.sv, not a signal, so no row shows it. A signal left out of <code>$dumpvars</code> has no row either.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: hidden changes and FST</summary>
+<p>Verilator's toggle coverage counts every change of a bit, brief changes inside a time step included, so it can count more toggles than a trace shows. <code>vvp</code> can also write FST, a format the Icarus manual calls faster and more compact for GTKWave.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: from 110 ns back to the bug</h2>
+<ol>
+<li>First mismatch: 110 ns, count = 10 (hex A), expected = 0.</li>
+<li>The check is at a falling edge; count changes at rising edges. The value checked was made at the edge before, 105 ns.</li>
+<li>Just before 105 ns: count = 9, en = 1, rst = 0. The edge should give 0, as expected did. It gave A, because count == 10 was false at 9, so count + 1 was taken.</li>
+<li>Time from the first counting edge, 15 ns (count 0 to 1), to the wrong one: 105 - 15 = 90 ns, 9 periods of 10 ns. So 105 ns is the tenth counting edge, the first that should wrap.</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Switch the radix. Say what count reads at 105 ns in decimal and in binary, then open each table.</p>
+<div class="quiz kone">
+<details><summary>count in decimal</summary>
+<div class="kscroll" tabindex="0" role="group" aria-label="count in decimal">
+<table class="kd-table kd-wave-table" id="wd-table"><caption>count at three rising edges, in decimal</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">count</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>95 ns</td><td>9</td></tr><tr data-cycle="1"><th scope="row">1</th><td>105 ns</td><td>10</td></tr><tr data-cycle="2"><th scope="row">2</th><td>115 ns</td><td>0</td></tr></tbody></table>
+</div>
+<p>10 at 105 ns, between 9 and 0.</p></details>
+<details><summary>count in binary</summary>
+<div class="kscroll" tabindex="0" role="group" aria-label="count in binary">
+<table class="kd-table kd-wave-table" id="wb-table"><caption>count at three rising edges, in binary</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">count</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>95 ns</td><td>1001</td></tr><tr data-cycle="1"><th scope="row">1</th><td>105 ns</td><td>1010</td></tr><tr data-cycle="2"><th scope="row">2</th><td>115 ns</td><td>0000</td></tr></tbody></table>
+</div>
+<p>1010 at 105 ns: the same bits as A and 10.</p></details>
+</div>
+<p>Now a 4-bit value v that holds 0100, then has bit 1 set to x at 10 ns. Say what binary and hex show from 10 ns, then open it.</p>
+<div class="quiz kone">
+<details><summary>v in binary, then in hex</summary>
+<div class="kscroll ksmall" tabindex="0" role="group" aria-label="v in binary">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="pb" viewBox="0 0 380 132" role="img" aria-label="v in binary: 0100 from 0 ns, 01x0 from 10 ns, 0110 from 30 ns to the end at 40 ns. p is 0 at every point, 20 ns included, where the dump has a line for it."><g class="kd-cycle" id="pb-c0" data-cycle="0" data-t0="0" data-t1="10" data-x0="96" data-x1="160" data-time="0 ns" data-values="v=0100;p=0"><rect class="kd-slot" x="96" y="8" width="64" height="88"/></g><g class="kd-cycle" id="pb-c1" data-cycle="1" data-t0="10" data-t1="20" data-x0="160" data-x1="224" data-time="10 ns" data-values="v=01x0;p=0"><rect class="kd-slot" x="160" y="8" width="64" height="88"/></g><g class="kd-cycle" id="pb-c2" data-cycle="2" data-t0="20" data-t1="30" data-x0="224" data-x1="288" data-time="20 ns" data-values="v=01x0;p=0"><rect class="kd-slot" x="224" y="8" width="64" height="88"/></g><g class="kd-cycle" id="pb-c3" data-cycle="3" data-t0="30" data-t1="40" data-x0="288" data-x1="352" data-time="30 ns" data-values="v=0110;p=0"><rect class="kd-slot" x="288" y="8" width="64" height="88"/></g><g class="kd-sig kd-sig-bus" data-signal="v"><text class="kd-name" x="84" y="35" text-anchor="end">v</text><polygon class="kd-bus" points="96,30 100,16 156,16 160,30 156,44 100,44"/><text class="kd-val" x="128" y="35" text-anchor="middle">0100</text><polygon class="kd-bus" points="160,30 164,16 284,16 288,30 284,44 164,44"/><text class="kd-val" x="224" y="35" text-anchor="middle">01x0</text><polygon class="kd-bus" points="288,30 292,16 348,16 352,30 348,44 292,44"/><text class="kd-val" x="320" y="35" text-anchor="middle">0110</text></g><g class="kd-sig kd-sig-bit" data-signal="p"><text class="kd-name" x="84" y="79" text-anchor="end">p</text><path class="kd-line" d="M96 88H352"/></g><path class="kd-tick" d="M96 96v6M160 96v6M224 96v6M288 96v6M352 96v6"/><text class="kd-time" x="96" y="120" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="120" text-anchor="middle">10 ns</text><text class="kd-time" x="224" y="120" text-anchor="middle">20 ns</text><text class="kd-time" x="288" y="120" text-anchor="middle">30 ns</text><text class="kd-time" x="352" y="120" text-anchor="middle">40 ns</text><path class="kd-cursor" id="pb-cursor" d="M0 8V96"/></svg>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="v in hex as a table">
+<table class="kd-table kd-wave-table" id="ph-table"><caption>The same run, change by change, v in hex</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">v</th><th scope="col">p</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>4</td><td>0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>10 ns</td><td>x</td><td>0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>20 ns</td><td>x</td><td>0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>30 ns</td><td>6</td><td>0</td></tr></tbody></table>
+</div>
+<p>Binary shows 01x0, the unknown bit in place; hex shows only x. p reads 0 at 20 ns, though the bench set it to 1 there for no time at all.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check; nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>d comes from another flip-flop on the same clock. The dump shows d going 0 to 1 at 40 ns, exactly at a rising edge. What did this flip-flop capture at 40 ns?</legend>
+<label><input type="radio" name="q1" value="a"> 1, the value the cursor gives at 40 ns</label>
+<label><input type="radio" name="q1" value="b"> 0</label>
+<label><input type="radio" name="q1" value="c"> x</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: at 40 ns the dump already holds the edge's updates. The 1 is what the other flip-flop gave at this edge.</li>
+<li data-kit-for="b" data-kit-right>Yes: it took d as it was just before the edge, 0.</li>
+<li data-kit-for="c">Not quite: d is known on both sides of the edge.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A 4-bit signal holds 01x0. What do binary and hex show in this page's drawings?</legend>
+<label><input type="radio" name="q2" value="a"> 01x0 and x</label>
+<label><input type="radio" name="q2" value="b"> 0100 and 4</label>
+<label><input type="radio" name="q2" value="c"> 01x0 and 4</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: binary keeps each bit; the hex digit stands for all four, so one unknown bit makes it x.</li>
+<li data-kit-for="b">Not quite: bit 1 is unknown, not 0.</li>
+<li data-kit-for="c">Not quite: 4 would mean bit 1 is 0, which nobody knows.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>An 8-bit signal reads 9F in hex. What are its binary and decimal readings?</legend>
+<label><input type="radio" name="q3" value="a"> 1001 1111 and 159</label>
+<label><input type="radio" name="q3" value="b"> 1111 1001 and 249</label>
+<label><input type="radio" name="q3" value="c"> 1001 1111 and 915</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: 9 is 1001 and F is 1111; 9 x 16 + 15 = 159.</li>
+<li data-kit-for="b">Not quite: those are the digits swapped, F9.</li>
+<li data-kit-for="c">Not quite: hex digits weigh 16 and 1, not 100, 10 and 1.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Clock edges rise every 10 ns from 5 ns, and a falling-edge check reports the first mismatch at 110 ns. Which rising edge do you inspect first?</legend>
+<label><input type="radio" name="q4" value="a"> 115 ns</label>
+<label><input type="radio" name="q4" value="b"> 105 ns</label>
+<label><input type="radio" name="q4" value="c"> 5 ns</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 115 ns comes after the check.</li>
+<li data-kit-for="b" data-kit-right>Yes: the value checked at 110 ns was made at the rising edge just before it.</li>
+<li data-kit-for="c">Not quite: start at the edge that made the wrong value.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A run prints eleven mismatches. Why start from the first, not the last?</legend>
+<label><input type="radio" name="q5" value="a"> The last is nearer the end of the run</label>
+<label><input type="radio" name="q5" value="b"> Later mismatches can follow from the first</label>
+<label><input type="radio" name="q5" value="c"> The first always names the wrong line of code</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: nearness to the end says nothing about the cause.</li>
+<li data-kit-for="b" data-kit-right>Yes: in the run, one wrong wrap left count a step behind, and every later check failed.</li>
+<li data-kit-for="c">Not quite: it gives a time and a signal; you still work back to the line.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From Driving at the right time: a bench sets d = 1 with a blocking assignment exactly at the rising edge where a flip-flop samples d, which was 0. What does the flip-flop capture?</legend>
+<label><input type="radio" name="q6" value="a"> Always 1</label>
+<label><input type="radio" name="q6" value="b"> Always 0</label>
+<label><input type="radio" name="q6" value="c"> Either: it depends on which block the simulator runs first</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: only if the bench runs first, which is not promised.</li>
+<li data-kit-for="b">Not quite: only if the flip-flop runs first, which is not promised.</li>
+<li data-kit-for="c" data-kit-right>Yes: a race between the bench's write of d and the flip-flop's read of it. Drive d with <code>&lt;=</code> and the flip-flop takes 0 every time.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>At a clock edge's time, the dump already shows what the edge did; a flip-flop captured its input as it was just before the edge.</li>
+<li>The radix changes only how bits are written: 1010 is A in hex and 10 in decimal. In these drawings one unknown bit makes its hex digit x, so read such a value in binary.</li>
+<li>Work back from the first mismatch: the edge that made the checked value, the inputs just before it, then the logic between.</li>
+</ul>
+</div>
+</section>
+
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-cursor">cursor</a></li>
+<li><a href="#term-radix">radix</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(8)</span></summary>
+<ol>
+<li><a href="https://steveicarus.github.io/iverilog/usage/waveform_viewer.html">Viewing Waveforms</a>, Icarus Verilog documentation, Stephen Williams, 2024-2026. Read on 9 December 2026.</li>
+<li><a href="https://gtkwave.github.io/gtkwave/ui/mainwindow.html">Main Window</a>, GTKWave documentation, GTKWave Authors, 2023. Read on 9 December 2026.</li>
+<li><a href="https://verilator.org/guide/latest/simulating.html">Simulating (Verilated-Model Runtime)</a>, Verilator manual, Wilson Snyder, 2026. Read on 9 December 2026.</li>
+<li><a href="https://people.ece.ubc.ca/~edc/2117.jan2023/lec4.pdf">Simulation</a>, ELEX 2117 Digital Techniques 2 lecture notes, E. Casas, 2023. Read on 9 December 2026.</li>
+<li><a href="https://arxiv.org/abs/2502.19348">The Simulation Semantics of Synthesisable Verilog</a>, Andreas L&ouml;&ouml;w, arXiv 2502.19348 version 2, 2025. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c1/c1s1/">Basics of Information, annotated slides</a>, 6.004 Computation Structures, Chris Terman, MIT OpenCourseWare, Spring 2017. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_1.html">Numeration Systems</a>, Lessons in Electric Circuits, Volume IV, Tony R. Kuphaldt, 2000-2023. Read on 9 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Value_change_dump">Value change dump</a>, Wikipedia, last edited 11 August 2025; background only. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 6 of 7 in Testbenches from zero</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

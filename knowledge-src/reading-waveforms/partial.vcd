@@ -1,0 +1,27 @@
+$date <stripped> $end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module partial_tb $end
+$var reg 1 ! p $end
+$var reg 4 " v [3:0] $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b100 "
+0!
+$end
+#10
+b1x0 "
+#20
+0!
+#30
+b110 "
+#40

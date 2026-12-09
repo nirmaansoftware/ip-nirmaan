@@ -1,12 +1,15 @@
 # What scripts/knowledge_record.py runs for this folder, and what scripts/knowledge_draw.py draws
 # from the kept output. Paths are relative to this folder. See knowledge-src/README.md.
 
-inputs = ["half_adder.v", "half_adder_tb.v"]
-outputs = ["half_adder.vcd"]
+inputs = ["half_adder.v", "half_adder_tb.v", "delta_ff.v", "delta_tb.v"]
+outputs = ["half_adder.vcd", "delta.log"]
 steps = [
   ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "half_adder_tb.v", "half_adder.v"],
   ["iverilog", "-g2012", "-Wall", "-o", "half_adder.vvp", "half_adder.v", "half_adder_tb.v"],
   ["vvp", "-n", "half_adder.vvp"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "delta_tb.v", "delta_ff.v"],
+  ["iverilog", "-g2012", "-Wall", "-o", "delta.vvp", "delta_ff.v", "delta_tb.v"],
+  ["vvp", "-n", "-l", "delta.log", "delta.vvp"],
 ]
 
 [[picture]]
@@ -179,3 +182,15 @@ argv = ["plot", "--spec", "rc.toml", "--id", "ec04-rc",
 out = "rc-plot.html"
 argv = ["plot", "--spec", "rc.toml", "--id", "ec04-rc", "--format", "html",
         "--label", "The RC charge's marks"]
+
+# One time step of a flip-flop and a gate (tb-01's picture): the events in delta_steps.toml, checked
+# against delta.log, the text the run printed (vvp -l keeps a copy of it as an output).
+[[picture]]
+out = "delta-event-queue.svg"
+argv = ["event-queue", "--steps", "delta_steps.toml", "--log", "delta.log", "--id", "eq",
+        "--label", "One time step at 10 ns, in three region boxes: active, NBA and end of step. Pass 1: clk rises, the block runs and prints q=0 (active), then q updates to 1 (NBA). Pass 2, back in the active region: q's change wakes a print, the assign gives y=0, and y's change wakes a print. Last, at the end of the step, $strobe prints q=1 y=0. Simulated time stays at 10 ns throughout."]
+
+[[picture]]
+out = "delta-event-queue.html"
+argv = ["event-queue", "--steps", "delta_steps.toml", "--log", "delta.log", "--id", "eq", "--format", "html",
+        "--label", "The 10 ns time step, event by event"]
