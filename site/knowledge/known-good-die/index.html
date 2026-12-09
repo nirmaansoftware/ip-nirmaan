@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Known good die: testing chiplets before stacking · IP Nirmaan Knowledge</title>
+<meta name="description" content="One bad die spoils a whole stack, so every die is tested first.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/known-good-die/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/known-good-die/">
+<meta property="og:title" content="Known good die: testing chiplets before stacking">
+<meta property="og:description" content="One bad die spoils a whole stack, so every die is tested first.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kwaf svg,.kcv svg{display:block;width:100%;height:auto;margin:0}.kwaf{max-width:36rem}.kcv{max-width:28rem;margin:var(--s2) 0}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Making chips","item":"https://ip.nirmaan.online/knowledge/making-chips/"},{"@type":"ListItem","position":4,"name":"Known good die: testing chiplets before stacking","item":"https://ip.nirmaan.online/knowledge/known-good-die/"}]},{"@type":"LearningResource","name":"Known good die: testing chiplets before stacking","description":"One bad die spoils a whole stack, so every die is tested first.","url":"https://ip.nirmaan.online/knowledge/known-good-die/","educationalLevel":"For students","timeRequired":"PT8M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/" aria-current="true">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/making-chips/">Making chips</a></li><li>Testing chips in the factory</li><li aria-current="page">Known good die: testing chiplets before stacking</li></ol></nav>
+<p class="eyebrow">Lesson 8 of 8 in Testing chips in the factory · About 8 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Testing chips in the factory, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Known good die: testing chiplets before stacking</h1>
+<p class="lead" id="in-one-line">When several chips are joined into one part, one bad chip spoils them all, so each chip is tested before it is joined, and even then it is only very probably good.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute the yield of a stack as the product of its dies' chances of being good;</li>
+<li>compute how many good dies are lost in bad stacks, with untested dies and with dies that passed wafer test;</li>
+<li>explain why a known good die is a probability, not a promise.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Yield: why big chips fail more often and Test quality: coverage, escapes and defect level.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (12)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Four dies, one stack</a></li><li><a href="#stop-1">Chiplets and stacks</a></li><li><a href="#stop-2">Stack yield: multiply</a></li><li><a href="#stop-3">Good dies lost with a bad one</a></li><li><a href="#stop-4">Test before stacking</a></li><li><a href="#stop-5">Known good is not certain</a></li><li><a href="#example">Worked example: 100 stacks of four</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>A die has a yield of 0.8. A die three times larger, on the same process: what is its yield?</summary><p>0.8 × 0.8 × 0.8 = 0.512: three times the area raises the yield to the third power.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Four dies, one stack</h2>
+<div class="panel kpic" id="stack" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<p>A die is one chip's square on a wafer. This teaching wafer has 60 dies; nine hold a <a href="/knowledge/testing-is-not-verification/">defect</a>, the dots. Join four dies into one part: it works only if all four are good.</p>
+<div class="kwaf"><svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wafer" id="kg" viewBox="0 0 480 404" role="img" aria-label="The teaching wafer twice, 60 dies, nine with a defect. Left, untested: four dies in a row picked for a stack; the right one holds a defect. Right, after wafer test: 51 pass, 9 fail, four passing dies picked."><g class="kd-wf-state" id="kg-s0" data-state="0" data-kit-at="0" data-dies="60" data-good="0" data-die="1x1"><circle class="kd-wf-edge" cx="120" cy="116" r="100"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-3_3" data-die="-3,3" data-bin="pass" x="65" y="41" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-2_3" data-die="-2,3" data-bin="pass" x="85" y="41" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-1_3" data-die="-1,3" data-bin="pass" x="105" y="41" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d0_3" data-die="0,3" data-bin="pass" x="125" y="41" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d1_3" data-die="1,3" data-bin="fail" x="145" y="41" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d2_3" data-die="2,3" data-bin="pass" x="165" y="41" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d3_2" data-die="3,2" data-bin="pass" x="185" y="61" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d2_2" data-die="2,2" data-bin="pass" x="165" y="61" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d1_2" data-die="1,2" data-bin="pass" x="145" y="61" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d0_2" data-die="0,2" data-bin="pass" x="125" y="61" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-1_2" data-die="-1,2" data-bin="pass" x="105" y="61" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-2_2" data-die="-2,2" data-bin="pass" x="85" y="61" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-3_2" data-die="-3,2" data-bin="fail" x="65" y="61" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-4_2" data-die="-4,2" data-bin="pass" x="45" y="61" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-4_1" data-die="-4,1" data-bin="pass" x="45" y="81" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-3_1" data-die="-3,1" data-bin="pass" x="65" y="81" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-2_1" data-die="-2,1" data-bin="pass" x="85" y="81" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-1_1" data-die="-1,1" data-bin="pass" x="105" y="81" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d0_1" data-die="0,1" data-bin="pass" x="125" y="81" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d1_1" data-die="1,1" data-bin="pass" x="145" y="81" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d2_1" data-die="2,1" data-bin="pass" x="165" y="81" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d3_1" data-die="3,1" data-bin="fail" x="185" y="81" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d3_0" data-die="3,0" data-bin="fail" x="185" y="101" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d2_0" data-die="2,0" data-bin="pass" x="165" y="101" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d1_0" data-die="1,0" data-bin="pass" x="145" y="101" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d0_0" data-die="0,0" data-bin="pass" x="125" y="101" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-1_0" data-die="-1,0" data-bin="pass" x="105" y="101" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-2_0" data-die="-2,0" data-bin="pass" x="85" y="101" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-3_0" data-die="-3,0" data-bin="pass" x="65" y="101" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-4_0" data-die="-4,0" data-bin="pass" x="45" y="101" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-4_-1" data-die="-4,-1" data-bin="fail" x="45" y="121" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-3_-1" data-die="-3,-1" data-bin="pass" x="65" y="121" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-2_-1" data-die="-2,-1" data-bin="pass" x="85" y="121" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-1_-1" data-die="-1,-1" data-bin="fail" x="105" y="121" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d0_-1" data-die="0,-1" data-bin="pass" x="125" y="121" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d1_-1" data-die="1,-1" data-bin="pass" x="145" y="121" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d2_-1" data-die="2,-1" data-bin="pass" x="165" y="121" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d3_-1" data-die="3,-1" data-bin="fail" x="185" y="121" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d3_-2" data-die="3,-2" data-bin="fail" x="185" y="141" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d2_-2" data-die="2,-2" data-bin="pass" x="165" y="141" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d1_-2" data-die="1,-2" data-bin="pass" x="145" y="141" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d0_-2" data-die="0,-2" data-bin="pass" x="125" y="141" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-1_-2" data-die="-1,-2" data-bin="pass" x="105" y="141" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-2_-2" data-die="-2,-2" data-bin="pass" x="85" y="141" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-3_-2" data-die="-3,-2" data-bin="pass" x="65" y="141" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-4_-2" data-die="-4,-2" data-bin="pass" x="45" y="141" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-4_-3" data-die="-4,-3" data-bin="pass" x="45" y="161" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-3_-3" data-die="-3,-3" data-bin="pass" x="65" y="161" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-2_-3" data-die="-2,-3" data-bin="pass" x="85" y="161" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-1_-3" data-die="-1,-3" data-bin="pass" x="105" y="161" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d0_-3" data-die="0,-3" data-bin="pass" x="125" y="161" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d1_-3" data-die="1,-3" data-bin="pass" x="145" y="161" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d2_-3" data-die="2,-3" data-bin="pass" x="165" y="161" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d3_-3" data-die="3,-3" data-bin="fail" x="185" y="161" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d2_-4" data-die="2,-4" data-bin="pass" x="165" y="181" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d1_-4" data-die="1,-4" data-bin="pass" x="145" y="181" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d0_-4" data-die="0,-4" data-bin="pass" x="125" y="181" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-1_-4" data-die="-1,-4" data-bin="pass" x="105" y="181" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-2_-4" data-die="-2,-4" data-bin="pass" x="85" y="181" width="10" height="10"/><rect class="kd-wf-die kd-wf-todo" id="kg-s0-d-3_-4" data-die="-3,-4" data-bin="pass" x="65" y="181" width="10" height="10"/><rect class="kd-wf-mark" data-die="0,1" x="123" y="79" width="14" height="14"/><rect class="kd-wf-mark" data-die="1,1" x="143" y="79" width="14" height="14"/><rect class="kd-wf-mark" data-die="2,1" x="163" y="79" width="14" height="14"/><rect class="kd-wf-mark" data-die="3,1" x="183" y="79" width="14" height="14"/><circle class="kd-wf-defect" cx="190" cy="166" r="2" data-x="3.5" data-y="-2.5"/><circle class="kd-wf-defect" cx="190" cy="146" r="2" data-x="3.5" data-y="-1.5"/><circle class="kd-wf-defect" cx="190" cy="126" r="2" data-x="3.5" data-y="-0.5"/><circle class="kd-wf-defect" cx="190" cy="106" r="2" data-x="3.5" data-y="0.5"/><circle class="kd-wf-defect" cx="190" cy="86" r="2" data-x="3.5" data-y="1.5"/><circle class="kd-wf-defect" cx="70" cy="66" r="2" data-x="-2.5" data-y="2.5"/><circle class="kd-wf-defect" cx="110" cy="126" r="2" data-x="-0.5" data-y="-0.5"/><circle class="kd-wf-defect" cx="150" cy="46" r="2" data-x="1.5" data-y="3.5"/><circle class="kd-wf-defect" cx="50" cy="126" r="2" data-x="-3.5" data-y="-0.5"/><text class="kd-wf-cap" x="120" y="240" text-anchor="middle">60 dies of 1 x 1</text><text class="kd-wf-cap" x="120" y="258" text-anchor="middle">probed 0 of 60</text></g><g class="kd-wf-state" id="kg-s1" data-state="1" data-kit-at="2" data-dies="60" data-good="51" data-die="1x1"><circle class="kd-wf-edge" cx="360" cy="116" r="100"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-3_3" data-die="-3,3" data-bin="pass" x="300" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-2_3" data-die="-2,3" data-bin="pass" x="320" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-1_3" data-die="-1,3" data-bin="pass" x="340" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d0_3" data-die="0,3" data-bin="pass" x="360" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="kg-s1-d1_3" data-die="1,3" data-bin="fail" x="380" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d2_3" data-die="2,3" data-bin="pass" x="400" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d3_2" data-die="3,2" data-bin="pass" x="420" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d2_2" data-die="2,2" data-bin="pass" x="400" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d1_2" data-die="1,2" data-bin="pass" x="380" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d0_2" data-die="0,2" data-bin="pass" x="360" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-1_2" data-die="-1,2" data-bin="pass" x="340" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-2_2" data-die="-2,2" data-bin="pass" x="320" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="kg-s1-d-3_2" data-die="-3,2" data-bin="fail" x="300" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-4_2" data-die="-4,2" data-bin="pass" x="280" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-4_1" data-die="-4,1" data-bin="pass" x="280" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-3_1" data-die="-3,1" data-bin="pass" x="300" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-2_1" data-die="-2,1" data-bin="pass" x="320" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-1_1" data-die="-1,1" data-bin="pass" x="340" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d0_1" data-die="0,1" data-bin="pass" x="360" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d1_1" data-die="1,1" data-bin="pass" x="380" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d2_1" data-die="2,1" data-bin="pass" x="400" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="kg-s1-d3_1" data-die="3,1" data-bin="fail" x="420" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="kg-s1-d3_0" data-die="3,0" data-bin="fail" x="420" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d2_0" data-die="2,0" data-bin="pass" x="400" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d1_0" data-die="1,0" data-bin="pass" x="380" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d0_0" data-die="0,0" data-bin="pass" x="360" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-1_0" data-die="-1,0" data-bin="pass" x="340" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-2_0" data-die="-2,0" data-bin="pass" x="320" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-3_0" data-die="-3,0" data-bin="pass" x="300" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-4_0" data-die="-4,0" data-bin="pass" x="280" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="kg-s1-d-4_-1" data-die="-4,-1" data-bin="fail" x="280" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-3_-1" data-die="-3,-1" data-bin="pass" x="300" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-2_-1" data-die="-2,-1" data-bin="pass" x="320" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="kg-s1-d-1_-1" data-die="-1,-1" data-bin="fail" x="340" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d0_-1" data-die="0,-1" data-bin="pass" x="360" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d1_-1" data-die="1,-1" data-bin="pass" x="380" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d2_-1" data-die="2,-1" data-bin="pass" x="400" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="kg-s1-d3_-1" data-die="3,-1" data-bin="fail" x="420" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="kg-s1-d3_-2" data-die="3,-2" data-bin="fail" x="420" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d2_-2" data-die="2,-2" data-bin="pass" x="400" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d1_-2" data-die="1,-2" data-bin="pass" x="380" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d0_-2" data-die="0,-2" data-bin="pass" x="360" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-1_-2" data-die="-1,-2" data-bin="pass" x="340" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-2_-2" data-die="-2,-2" data-bin="pass" x="320" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-3_-2" data-die="-3,-2" data-bin="pass" x="300" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-4_-2" data-die="-4,-2" data-bin="pass" x="280" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-4_-3" data-die="-4,-3" data-bin="pass" x="280" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-3_-3" data-die="-3,-3" data-bin="pass" x="300" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-2_-3" data-die="-2,-3" data-bin="pass" x="320" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-1_-3" data-die="-1,-3" data-bin="pass" x="340" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d0_-3" data-die="0,-3" data-bin="pass" x="360" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d1_-3" data-die="1,-3" data-bin="pass" x="380" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d2_-3" data-die="2,-3" data-bin="pass" x="400" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="kg-s1-d3_-3" data-die="3,-3" data-bin="fail" x="420" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d2_-4" data-die="2,-4" data-bin="pass" x="400" y="176" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d1_-4" data-die="1,-4" data-bin="pass" x="380" y="176" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d0_-4" data-die="0,-4" data-bin="pass" x="360" y="176" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-1_-4" data-die="-1,-4" data-bin="pass" x="340" y="176" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-2_-4" data-die="-2,-4" data-bin="pass" x="320" y="176" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="kg-s1-d-3_-4" data-die="-3,-4" data-bin="pass" x="300" y="176" width="20" height="20"/><path class="kd-wf-hatch kd-wf-b1" d="M380 40L384 36M380 46L390 36M380 52L396 36M382 56L400 38M388 56L400 44M394 56L400 50M300 60L304 56M300 66L310 56M300 72L316 56M302 76L320 58M308 76L320 64M314 76L320 70M420 78L422 76M420 84L428 76M420 90L434 76M420 96L440 76M426 96L440 82M432 96L440 88M438 96L440 94M420 102L426 96M420 108L432 96M420 114L438 96M424 116L440 100M430 116L440 106M436 116L440 112M280 122L286 116M280 128L292 116M280 134L298 116M284 136L300 120M290 136L300 126M296 136L300 132M340 122L346 116M340 128L352 116M340 134L358 116M344 136L360 120M350 136L360 126M356 136L360 132M420 120L424 116M420 126L430 116M420 132L436 116M422 136L440 118M428 136L440 124M434 136L440 130M420 138L422 136M420 144L428 136M420 150L434 136M420 156L440 136M426 156L440 142M432 156L440 148M438 156L440 154M420 162L426 156M420 168L432 156M420 174L438 156M424 176L440 160M430 176L440 166M436 176L440 172"/><rect class="kd-wf-mark" data-die="0,2" x="363" y="59" width="14" height="14"/><rect class="kd-wf-mark" data-die="1,2" x="383" y="59" width="14" height="14"/><rect class="kd-wf-mark" data-die="2,2" x="403" y="59" width="14" height="14"/><rect class="kd-wf-mark" data-die="3,2" x="423" y="59" width="14" height="14"/><circle class="kd-wf-defect" cx="430" cy="166" r="2" data-x="3.5" data-y="-2.5"/><circle class="kd-wf-defect" cx="430" cy="146" r="2" data-x="3.5" data-y="-1.5"/><circle class="kd-wf-defect" cx="430" cy="126" r="2" data-x="3.5" data-y="-0.5"/><circle class="kd-wf-defect" cx="430" cy="106" r="2" data-x="3.5" data-y="0.5"/><circle class="kd-wf-defect" cx="430" cy="86" r="2" data-x="3.5" data-y="1.5"/><circle class="kd-wf-defect" cx="310" cy="66" r="2" data-x="-2.5" data-y="2.5"/><circle class="kd-wf-defect" cx="350" cy="126" r="2" data-x="-0.5" data-y="-0.5"/><circle class="kd-wf-defect" cx="390" cy="46" r="2" data-x="1.5" data-y="3.5"/><circle class="kd-wf-defect" cx="290" cy="126" r="2" data-x="-3.5" data-y="-0.5"/><text class="kd-wf-cap" x="360" y="240" text-anchor="middle">60 dies of 1 x 1</text><text class="kd-wf-cap" x="360" y="258" text-anchor="middle">pass: 51 of 60, 85%</text><text class="kd-wf-cap" x="360" y="276" text-anchor="middle">fail: 9 of 60, 15%</text></g><rect class="kd-wf-swatch kd-wf-b0" x="20" y="290" width="14" height="14"/><text class="kd-wf-key" x="44" y="302" text-anchor="start">pass</text><rect class="kd-wf-swatch kd-wf-b1" x="20" y="312" width="14" height="14"/><path class="kd-wf-hatch kd-wf-b1" d="M20 316L24 312M20 322L30 312M22 326L34 314M28 326L34 320"/><text class="kd-wf-key" x="44" y="324" text-anchor="start">fail</text><circle class="kd-wf-swatch kd-wf-defect" cx="27" cy="341" r="2"/><text class="kd-wf-key" x="44" y="346" text-anchor="start">defect</text><rect class="kd-wf-swatch kd-wf-todo" x="23.5" y="359.5" width="7" height="7"/><text class="kd-wf-key" x="44" y="368" text-anchor="start">not probed yet</text><rect class="kd-wf-swatch" x="20" y="378" width="14" height="14"/><rect class="kd-wf-swatch kd-wf-mark" x="23" y="381" width="8" height="8"/><text class="kd-wf-key" x="44" y="390" text-anchor="start">marked</text></svg></div>
+<div class="kcv" data-kit-answer><svg xmlns="http://www.w3.org/2000/svg" class="kd kd-curve" id="sy" viewBox="0 0 480 296" role="img" aria-label="Stack yield y^n for 1 to 8 dies at y = 0.9 and y = 0.99: at 2, 4 and 8 dies, 0.81, 0.656 and 0.430 for 0.9; 0.980, 0.961 and 0.923 for 0.99. Teaching values."><text class="kd-cv-formula" x="8" y="18" text-anchor="start">stack yield = y^n</text><text class="kd-cv-title" x="8" y="36" text-anchor="start">stack yield</text><path class="kd-cv-axis" d="M64 44V244H384"/><path class="kd-tick" d="M124 244v6M204 244v6M284 244v6M364 244v6M64 244h-6M64 204h-6M64 164h-6M64 124h-6M64 84h-6M64 44h-6"/><text class="kd-cv-tick" x="124" y="266" text-anchor="middle">2</text><text class="kd-cv-tick" x="204" y="266" text-anchor="middle">4</text><text class="kd-cv-tick" x="284" y="266" text-anchor="middle">6</text><text class="kd-cv-tick" x="364" y="266" text-anchor="middle">8</text><text class="kd-cv-tick" x="54" y="248" text-anchor="end">0</text><text class="kd-cv-tick" x="54" y="208" text-anchor="end">0.2</text><text class="kd-cv-tick" x="54" y="168" text-anchor="end">0.4</text><text class="kd-cv-tick" x="54" y="128" text-anchor="end">0.6</text><text class="kd-cv-tick" x="54" y="88" text-anchor="end">0.8</text><text class="kd-cv-tick" x="54" y="48" text-anchor="end">1</text><text class="kd-cv-title" x="224" y="288" text-anchor="middle">dies in the stack, n</text><g class="kd-cv-state" id="sy-s0" data-state="0" data-kit-at="1" data-params="y=0.9"><circle class="kd-cv-pt" cx="84" cy="64" r="3" data-x="1" data-y="0.9"/><circle class="kd-cv-pt kd-cv-mark" cx="124" cy="82" r="3" data-x="2" data-y="0.81"/><text class="kd-cv-val" x="130" y="76" text-anchor="start">0.81</text><circle class="kd-cv-pt" cx="164" cy="98.2" r="3" data-x="3" data-y="0.729"/><circle class="kd-cv-pt kd-cv-mark" cx="204" cy="112.8" r="3" data-x="4" data-y="0.6561"/><text class="kd-cv-val" x="210" y="106.8" text-anchor="start">0.6561</text><circle class="kd-cv-pt" cx="244" cy="125.9" r="3" data-x="5" data-y="0.59049"/><circle class="kd-cv-pt" cx="284" cy="137.7" r="3" data-x="6" data-y="0.531441"/><circle class="kd-cv-pt" cx="324" cy="148.3" r="3" data-x="7" data-y="0.4782969"/><circle class="kd-cv-pt kd-cv-mark" cx="364" cy="157.9" r="3" data-x="8" data-y="0.43046721"/><text class="kd-cv-val" x="370" y="151.9" text-anchor="start">0.4305</text><text class="kd-cv-key" x="372" y="175.9" text-anchor="start">y = 0.9</text></g><g class="kd-cv-state" id="sy-s1" data-state="1" data-kit-at="3" data-params="y=0.99"><circle class="kd-cv-pt" cx="84" cy="46" r="3" data-x="1" data-y="0.99"/><circle class="kd-cv-pt kd-cv-mark" cx="124" cy="48" r="3" data-x="2" data-y="0.9801"/><text class="kd-cv-val" x="130" y="42" text-anchor="start">0.9801</text><circle class="kd-cv-pt" cx="164" cy="49.9" r="3" data-x="3" data-y="0.970299"/><circle class="kd-cv-pt kd-cv-mark" cx="204" cy="51.9" r="3" data-x="4" data-y="0.96059601"/><text class="kd-cv-val" x="210" y="45.9" text-anchor="start">0.9606</text><circle class="kd-cv-pt" cx="244" cy="53.8" r="3" data-x="5" data-y="0.9509900499"/><circle class="kd-cv-pt" cx="284" cy="55.7" r="3" data-x="6" data-y="0.941480149401"/><circle class="kd-cv-pt" cx="324" cy="57.6" r="3" data-x="7" data-y="0.932065347907"/><circle class="kd-cv-pt kd-cv-mark" cx="364" cy="59.5" r="3" data-x="8" data-y="0.922744694428"/><text class="kd-cv-val" x="370" y="53.5" text-anchor="start">0.9227</text><text class="kd-cv-key" x="372" y="77.5" text-anchor="start">y = 0.99</text></g></svg></div>
+<ol data-kit-steps data-kit-answer>
+<li>Untested, left map: four dies picked blind. The right one holds a defect, so the stack fails and its three good dies go with it.</li>
+<li>Each die good with chance 0.9: all four are good with 0.9 × 0.9 × 0.9 × 0.9 = 0.656, less than 70%. The lower points: 2 dies give 0.81, 8 give 0.430.</li>
+<li>Known good, right map: after wafer test only passing dies are picked.</li>
+<li>The upper points: if each passing die is good with chance 0.99, 4 give 0.961 and 8 give 0.923.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the stack">
+<button type="button" data-kit-back>Back</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Four dies, each good with chance 0.9. Predict: is the stack good more or less than 70% of the time? Then press Next.</p>
+</div>
+</div>
+<p class="cap">Simplified model: dies fail independently, joining them never fails, and a stack with a bad die is scrapped whole. Teaching wafer, defects placed by hand (51 of 60 dies good, 85%); 0.9 and 0.99 are teaching values.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Chiplets and stacks</h2>
+<p>A <dfn id="term-chiplet">chiplet</dfn> is a small die that holds one part of a system's function, made to be joined with other dies in one package. Chiplets can sit side by side on a thin shared base, an interposer, or be piled one on another and bonded into a <dfn id="term-die-stack">die stack</dfn>. You met both in <a href="/knowledge/wafer-to-chip/">From wafer to finished chip</a>. Each die is made on its own wafer, so each can use the process that suits its job.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Stack yield: multiply</h2>
+<p>The <dfn id="term-stack-yield">stack yield</dfn> is the share of stacks in which every die is good. If each die is good with chance y, and dies go bad independently of each other, a stack of n dies is good with chance y × y × … × y = y<sup>n</sup>. Dies with different chances multiply the same way: 0.9 and 0.8 give 0.72. The same rule holds for dies side by side in one package, since every one must work.</p>
+<p>So stack yield falls fast as dies are added, as yield fell with die area in lesson 4, Yield. The product needs independence: if dies can go bad from a shared cause, multiplying gives only an estimate.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Good dies lost with a bad one</h2>
+<p>Bonded dies cannot be taken apart again, so one bad die makes the whole stack bad and every good die in it is lost. Untested dies at 0.9 make a stack of four fail 34% of the time.</p>
+<p>Testing only the finished stack finds bad stacks too late: their good dies are already joined to bad ones.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Test before stacking</h2>
+<p>So each die is tested on its wafer before stacking: wafer test, or wafer probe, where needles touch each die's pads. Only passing dies are stacked. A <dfn id="term-known-good-die">known good die</dfn> is a die that has passed such a test before it is joined to others.</p>
+<p>How far it was tested is a choice, and a supplier of bare dies states the level: from basic electrical and function checks, to tests at full speed and temperature, to burn-in, where parts run hot so weak ones fail early.</p>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Known good is not certain</h2>
+<p>Known good means tested, not perfect. A test can pass a bad die, a test escape (lesson 7, Test quality). The share of passing dies still bad is the defect level, so a known good die is good with chance 1 minus the defect level: 0.99 if 1 passing die in 100 is bad, 10,000 per million.</p>
+<p>Wafer test also reaches less of a die than a test of a finished part: needles cannot touch the many tiny connections of a die made for stacking, so the tester has fewer pins to work with. And stacking adds defects of its own as dies are thinned, lined up and bonded, so stacks are tested again.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: testing the stack as it grows</summary>
+<p>A flow can test dies on the wafer, after each die is added, then the finished known good stack and the packaged product. Which tests pay depends on yields and test costs; no one rule fits all. How a tester reaches each die inside a stack is left to the course Self-test, boundary scan and diagnosis.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: 100 stacks of four</h2>
+<p>Teaching model: 100 stacks of 4 dies, 400 dies in all.</p>
+<ul>
+<li>Untested, each die good with chance 0.9: 0.9<sup>4</sup> = 0.656, so about 65.6 stacks are good and 34.4 fail. 360 dies are good; good stacks hold 65.6 × 4 = 262.4. So 360 - 262.4 = 97.6 good dies are lost in bad stacks.</li>
+<li>Known good, 0.99: 0.99<sup>4</sup> = 0.961, so 96.1 stacks are good and 3.9 fail. 396 - 384.2 = 11.8 good dies lost.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Step the stack height through 2, 4 and 8 dies, at 0.9 (untested) and 0.99 (known good). Work out each y<sup>n</sup>, then check.</p>
+<div class="quiz kone">
+<details><summary>Show the values</summary><p>At 0.9: 0.81, 0.656 and 0.430 for 2, 4 and 8 dies. At 0.99: 0.980, 0.961 and 0.923. Eight untested dies make a good stack less than half the time; known good, 92%. The curve marks the same values.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<fieldset class="kit-q">
+<legend>A stack of three dies, each good with chance 0.92, independently. What is the stack yield?</legend>
+<label><input type="radio" name="q1" value="a"> 0.779</label>
+<label><input type="radio" name="q1" value="b"> 0.92</label>
+<label><input type="radio" name="q1" value="c"> 0.76</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: all three must be good, 0.92 × 0.92 × 0.92 = 0.779.</li>
+<li data-kit-for="b">Not quite: 0.92 is one die; chances multiply.</li>
+<li data-kit-for="c">Not quite: 0.76 subtracts 0.08 three times; chances multiply.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>100 stacks of 2 untested dies, each good with chance 0.9. On average, how many good dies are lost in bad stacks?</legend>
+<label><input type="radio" name="q2" value="a"> 19</label>
+<label><input type="radio" name="q2" value="b"> 18</label>
+<label><input type="radio" name="q2" value="c"> 20</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 19 is the number of bad stacks, 100 - 81. Count good dies instead.</li>
+<li data-kit-for="b" data-kit-right>Yes: 200 × 0.9 = 180 good dies; 0.9<sup>2</sup> = 0.81, so 81 good stacks hold 162. 180 - 162 = 18.</li>
+<li data-kit-for="c">Not quite: 20 is the number of bad dies, not good dies lost.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A factory skips testing dies and tests only finished stacks. Why does that waste good dies?</legend>
+<label><input type="radio" name="q3" value="a"> A stack test is less accurate than a die test</label>
+<label><input type="radio" name="q3" value="b"> It does not: the stack test finds every bad stack</label>
+<label><input type="radio" name="q3" value="c"> A bad stack takes its good dies with it</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: even a perfect stack test comes too late, after the good dies are bonded.</li>
+<li data-kit-for="b">Not quite: finding a bad stack does not save its good dies.</li>
+<li data-kit-for="c" data-kit-right>Yes: bonded dies cannot be taken apart, so one bad die scraps the good dies with it.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A die passed wafer test and is sold as a known good die. Is it certainly good?</legend>
+<label><input type="radio" name="q4" value="a"> Yes: that is what known good means</label>
+<label><input type="radio" name="q4" value="b"> No: a test can pass a bad die, and wafer test reaches less than a test of the finished part</label>
+<label><input type="radio" name="q4" value="c"> Only if it was made on a good wafer</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: known good means it passed a stated test, and escapes still happen.</li>
+<li data-kit-for="b" data-kit-right>Yes: very probably good, not certainly. Escapes happen, and stacking can add defects.</li>
+<li data-kit-for="c">Not quite: one wafer holds good and bad dies, and a die's own test can still miss a defect.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>In lesson 6, Binning, tested chips of one design are sorted into fast and slow groups (speed bins). What decides a chip's group?</legend>
+<label><input type="radio" name="q5" value="a"> The speed at which it passed its test</label>
+<label><input type="radio" name="q5" value="b"> Which wafer it came from</label>
+<label><input type="radio" name="q5" value="c"> Its design</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: tests run at different clock speeds, and the fastest it passes decides.</li>
+<li data-kit-for="b">Not quite: chips from one wafer land in different groups.</li>
+<li data-kit-for="c">Not quite: the chips share one design; they differ in the speed each passed.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A stack is good only if every die is: with dies failing independently, stack yield = y<sup>n</sup>; four dies at 0.9 give 0.656.</li>
+<li>Bonded dies cannot be taken apart, so a bad die scraps the good dies joined to it. Test first; stack only known good dies.</li>
+<li>Known good means passed a stated test, not perfect: escapes and stacking itself still leave some bad stacks.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-chiplet">chiplet</a></li>
+<li><a href="#term-die-stack">die stack</a></li>
+<li><a href="#term-stack-yield">stack yield</a></li>
+<li><a href="#term-known-good-die">known good die</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(6)</span></summary>
+<ol>
+<li><a href="https://ipsj.ixsq.nii.ac.jp/records/102565">Test and Design-for-Testability Solutions for 3D Integrated Circuits</a>, Krishnendu Chakrabarty and five others, Duke University, IPSJ Transactions on System LSI Design Methodology, volume 7, 2014. Read on 9 December 2026.</li>
+<li><a href="https://sites.cc.gatech.edu/systems/architecture/arch-beer/fall2007/dean.pdf">A Scan-Island Based Design Enabling Pre-bond Testability in Die-Stacked Microprocessors</a>, Dean L. Lewis and Hsien-Hsin S. Lee, Georgia Tech, International Test Conference, 2007. Read on 9 December 2026.</li>
+<li><a href="https://ntrs.nasa.gov/citations/19980218688">Chip-On-Board Technology 1996 Year-End Report</a>, Binh Q. Le and four others, Johns Hopkins University Applied Physics Laboratory, 1996. Read on 9 December 2026.</li>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap3_lect03_economics.pdf">CMPE 418 lecture: Test Economics</a>, Chintan Patel, University of Maryland, Baltimore County, 2004. Read on 9 December 2026.</li>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap1_lect01_overview.pdf">CMPE 418 lecture: Test Process Overview</a>, Chintan Patel, University of Maryland, Baltimore County, 2004. Read on 9 December 2026.</li>
+<li><a href="https://en.wikipedia.org/w/index.php?title=Chiplet&amp;oldid=1382246450">Chiplet</a>, Wikipedia, revision of 27 October 2026 (background only). Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 8 of 8 in Testing chips in the factory</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
