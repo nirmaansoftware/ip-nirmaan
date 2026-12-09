@@ -207,7 +207,7 @@
 <div class="wrap">
 <h2>A wrong bit: back to the longest part still matched</h2>
 <p>In S11 the detector waits for a 0. Suppose a third 1 comes. The latest bits, 111, still end in 11, the first two bits of 1101, so it stays in S11; going back to S0 would lose a match already begun.</p>
-<p>The rule for every arrow: after each bit, go to the longest beginning of the pattern that the latest bits end with. In S110 a 0 gives 1100; none of its endings 0, 00 or 100 begins 1101, so it goes to S0. In S1 a 0 (10) also leads to S0, and in S0 a 0 stays. Each state has one arrow for each value of x.</p>
+<p>The rule for every arrow but one (next stop): after each bit, go to the longest beginning of the pattern that the latest bits end with. In S110 a 0 gives 1100; none of its endings 0, 00 or 100 begins 1101, so it goes to S0. In S1 a 0 (10) also leads to S0, and in S0 a 0 stays. Each state has one arrow for each value of x.</p>
 </div>
 </section>
 
@@ -272,7 +272,7 @@ endmodule</code></pre>
 <li><code>OVERLAP</code> is a parameter, a constant chosen where the module is used. It picks the arrow out of S1101 on a 1.</li>
 <li><code>assign found</code> decodes the output from the state; the last block registers it as <code>found_q</code> (next stop).</li>
 </ul>
-<p>The bench, det_tb.sv, is simulation-only code that places two copies on one clock and input: ov with <code>OVERLAP</code> = 1, non with 0. It drives four stored runs, each after a reset, checks both states and outputs in every cycle, and printed <code>PASS: ov finds 1101 7 times, non 5 times; found_q equals found in every column</code>. Verilator, run with <code>-Wall</code>, reported nothing on either file.</p>
+<p>The bench, det_tb.sv, is simulation-only code that places two copies on one clock and input: ov with <code>OVERLAP</code> = 1, non with 0. It drives four stored runs, each after a reset, checks both states and outputs in every cycle, and printed <code>PASS: ov finds 1101 7 times, non 5 times; found_q equals found in every column</code>. Verilator, a code checker, run with all warnings on (<code>-Wall</code>), reported nothing on either file.</p>
 </div>
 </section>
 
@@ -280,7 +280,7 @@ endmodule</code></pre>
 <div class="wrap">
 <h2>The output: decoded or registered</h2>
 <p>found is decoded from the state: logic compares it with S1101. The state changes at a rising edge, so found rises in the clock after the one in which a match's last bit arrives. No arrow leads from S1101 to itself, so found is 1 for one clock at a time.</p>
-<p>In real gates the state bits may not all change at the same instant, so logic that decodes several of them can show a <a href="/knowledge/delay-and-glitches/#term-glitch">glitch</a>, a brief false pulse, just after an edge. A <dfn id="term-registered-output">registered output</dfn> comes straight from a flip-flop, loaded at each edge with what the output should be in the coming cycle: <code>found_q</code> takes whether <code>next</code> is S1101. It changes only at the edge, with no logic after it to glitch; in the zero-delay run it equals found in every cycle, as the bench checked.</p>
+<p>In real gates the state bits may not all change at the same instant, so logic that decodes several of them can show a <a href="/knowledge/delay-and-glitches/#term-glitch">glitch</a>, a brief false pulse, just after an edge. Whether it does depends on the codes and the gates, and a zero-delay run never shows one. A <dfn id="term-registered-output">registered output</dfn> comes straight from a flip-flop, loaded at each edge with what the output should be in the coming cycle: <code>found_q</code> takes whether <code>next</code> is S1101 (a flip-flop fed by found would be a clock late). It changes only at an edge or a reset, with no logic after it to glitch; in the zero-delay run it equals found in every cycle, as the bench checked.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: a Mealy detector, one clock sooner</summary>
 <p>A <a href="/knowledge/moore-and-mealy/#term-mealy-machine">Mealy</a> 1101 detector writes its output on the arrows: found is 1 on the arrow out of S110 for x = 1, during the clock in which the last bit arrives, one clock before the Moore detector. It needs no S1101 state, so four states, but its output now depends on x directly, so a glitch on x can reach it.</p>
@@ -318,14 +318,14 @@ endmodule</code></pre>
 <table class="kd-table kd-wave-table" id="sd-wave-table"><caption>The run, one clock cycle per row; step 0 is the reset cycle, step k is clock k</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">x</th><th scope="col">found(ov)</th><th scope="col">found(non)</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>10 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>20 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>30 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>40 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>50 ns</td><td>1</td><td>1</td><td>1</td></tr><tr data-cycle="6"><th scope="row">6</th><td>60 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="7"><th scope="row">7</th><td>70 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="8"><th scope="row">8</th><td>80 ns</td><td>0</td><td>1</td><td>0</td></tr></tbody></table>
 </div>
 </figure>
-<p class="cap">Drawn from the recorded run of det_tb.sv in a Verilog simulator (Icarus Verilog). Each column is one clock cycle from its rising edge (the clock is not drawn); step 0 is the reset cycle, step k is clock k.</p>
+<p class="cap">Drawn from the recorded run of det_tb.sv in a Verilog simulator (Icarus Verilog). Each column is one clock cycle; the clock is not drawn.</p>
 </div>
 </section>
 
 <section class="band alt" id="try-it">
 <div class="wrap">
 <h2>Try it</h2>
-<p>The run holds three more inputs. Pick one, trace both detectors on the diagram above, and predict in which clocks each found is 1. Then open it: step 0 is the reset cycle and step k is clock k.</p>
+<p>The run holds three more inputs. Pick one, trace both detectors on the diagram above, and predict in which clocks each found is 1. Then open it.</p>
 <div class="quiz kone">
 <details><summary>Run 1: 0, 1, 1, 1, 0, 1, 1, 0, 1, 0</summary>
 <div class="kscroll" tabindex="0" role="group" aria-label="Run 1 as a table; scrolls sideways on a narrow screen">
@@ -446,7 +446,7 @@ endmodule</code></pre>
 <div class="wrap">
 <h2>In one minute</h2>
 <ul class="kmin">
-<li>A Moore sequence detector has one state for each part of the pattern matched so far: n + 1 states for n bits, so 5 for 1101, in 3 flip-flops.</li>
+<li>A Moore sequence detector has one state for each part of the pattern matched so far: n + 1 states for n bits, so 5 for 1101, in 3 flip-flops in binary encoding.</li>
 <li>After a wrong bit it goes to the longest beginning of the pattern that the latest bits still end with, not always to the start: in S11 a third 1 keeps it in S11.</li>
 <li>Overlapping detection lets one match's last bits start the next (S1101 on 1 goes to S11, not S1). found, decoded from the state, rises in the clock after the last bit.</li>
 </ul>
