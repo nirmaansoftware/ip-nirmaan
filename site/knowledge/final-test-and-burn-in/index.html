@@ -143,7 +143,7 @@
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Final test, burn-in and the bathtub curve</h1>
-<p class="lead" id="in-one-line">After chips are packed, each one is tested again; some are first run hot for a while, so that weak chips fail in the factory and not after a customer has them.</p>
+<p class="lead" id="in-one-line">After chips are packed, each one is tested again, and some are also run hot for a while, so that weak chips fail in the factory and not after a customer has them.</p>
 </div>
 <div class="kgoals" id="goals">
 <p><b>You will be able to</b></p>
@@ -167,7 +167,7 @@
 <div class="wrap">
 <h2>Warm-up</h2>
 <div class="quiz kone">
-<details><summary>Wafer probe tests every chip while it is still on the wafer, and a wafer map records which ones passed. Which chips does packing take?</summary><p>Only the chips the wafer map marks as passing. The machine that fixes chips into packages reads the map and picks up good chips only (<a href="/knowledge/wafer-to-chip/">From wafer to finished chip</a>).</p></details>
+<details><summary>Wafer probe tests every chip while it is still on the wafer, and a wafer map records which ones passed. Which chips does packing take?</summary><p>Only the chips the wafer map marks as passing. The chips that failed probe are never packed (<a href="/knowledge/wafer-to-chip/">From wafer to finished chip</a>).</p></details>
 </div>
 </div>
 </section>
@@ -182,7 +182,7 @@
 <li>Early failures, ages 0 to 4: the rate starts high and falls fast. Weak chips, which passed every test but carry a hidden flaw, fail here.</li>
 <li>Useful life, ages 4 to 16: the rate is low and flat. Chips still fail now and then, at a steady low rate.</li>
 <li>Wear-out, ages 16 to 20: the rate rises again as the chips wear out.</li>
-<li>Burn-in, ages 0 to 2: the factory spends these ages itself, before any customer has the chip. A customer's chip starts at age 2, three quarters of the way down the early fall, near the flat part.</li>
+<li>Burn-in, ages 0 to 2: the factory spends these ages itself, before any customer has the chip. A customer's chip starts at age 2, three quarters of the way down the early fall: far lower than at the start, but not yet on the flat part.</li>
 </ol>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the curve">
@@ -202,7 +202,7 @@
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>Handler, socket, tester</h2>
-<p>Wafer probe tested each chip while it was still part of the wafer, with fine needles touching its pads. Then the good chips were cut out, fixed into packages and wired to the package's pins. The package, its wires and its pins did not exist when the chip was probed, so probe could not check them.</p>
+<p>Wafer probe tested each chip while it was still part of the wafer, with fine needles touching its pads. Then the wafer was cut into chips, and the good ones were fixed into packages and wired to the package's pins. The package, its wires and its pins did not exist when the chip was probed, so probe could not check them.</p>
 <p>So every packed chip is tested again. <dfn id="term-final-test">Final test</dfn> is that test of the finished, packed chip. A <dfn id="term-handler">handler</dfn> is the machine that carries packed chips to the tester: it puts each one into a socket that touches its pins, holds it at the test temperature, and sorts it by its result. The tester is a machine run by a test program: it sets the chip's input pins to one test pattern (a set of 0s and 1s) after another, and compares what comes out with what the design should give.</p>
 </div>
 </section>
@@ -230,7 +230,7 @@
 <li>Useful life: the rate stays low and roughly constant. Most parts spend most of their lives here.</li>
 <li><dfn id="term-wear-out">Wear-out</dfn>: the rate rises as materials wear and the parts degrade.</li>
 </ul>
-<p>The three parts are a model that helps us think. Not every product follows the shape, and where one part ends and the next begins differs from product to product. The picture above is drawn to explain; it is not measured data.</p>
+<p>The three parts are a model that helps us think. Not every product follows the shape, and where one part ends and the next begins differs from product to product; the edges at ages 4 and 16 in the picture are this lesson's choice. The picture above is drawn to explain; it is not measured data.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: the flat part, and how the drawing is made</summary>
 <p>A constant failure rate &lambda; is the exponential lifetime model, the only lifetime model with a constant rate: the share of parts still working after time t is e<sup>-&lambda;t</sup>, and the mean time to failure is 1/&lambda;. That is why the exponential model is used for the flat part, and a changing rate can be treated as a run of constant rates, month by month.</p>
@@ -241,7 +241,7 @@
 <section class="band alt" id="stop-5">
 <div class="wrap">
 <h2>Burn-in: heat and raised voltage</h2>
-<p>Burn-in aims to catch weak chips before they ship. <dfn id="term-burn-in">Burn-in</dfn> runs chips at a high temperature and a raised supply voltage for a while in the factory, with all or part of the factory test run on them during burn-in or at its end, so that weak chips fail there, under watch, and are thrown out. The stress makes weak chips fail sooner than they would in normal use, so a short time in the factory uses up a longer stretch of the early part of the curve.</p>
+<p>Burn-in aims to catch weak chips before they ship. <dfn id="term-burn-in">Burn-in</dfn> runs chips at a high temperature and a raised supply voltage for a while in the factory, while all or part of the factory test runs on them, so that weak chips fail there, under watch, and are thrown out. The stress makes weak chips fail sooner than they would in normal use, so a short time in the factory uses up a longer stretch of the early part of the curve.</p>
 <p>Burn-in is a screen, not a cure. It does not make any chip stronger: the weak ones fail and are removed, and the ones that survive are the same chips they were before. Nor does it find mistakes in the design, which every chip shares.</p>
 <p>How hot, how high a voltage and for how long is chosen for each product. This lesson gives no figures.</p>
 <details class="deeper">
@@ -253,8 +253,8 @@
 <section class="band" id="stop-6">
 <div class="wrap">
 <h2>Its price</h2>
-<p>Burn-in takes time and equipment for every part it runs, and a long burn-in costs a great deal. Every part that fails it is a part not sold. It also uses up life. The time in burn-in counts as use, so a burn-in that runs too long eats into the survivors' useful life and brings wear-out closer.</p>
-<p>So where it can, a factory finds what makes parts weak and fixes that in the process. The failed parts help: studying them shows what went wrong. A product whose process has been fixed may need less burn-in, or none.</p>
+<p>Burn-in takes time and equipment for every part it runs, and a long burn-in costs a great deal. Every part that fails it is a part not sold. It also uses up some life. The stress speeds up the same processes that wear chips out in normal use, so time in burn-in counts as more use than the same time in normal conditions: the longer the burn-in, the more of every survivor's life it spends, and the closer wear-out comes.</p>
+<p>The failed parts are useful too: studying them tells the factory about weak spots in its process and in the design.</p>
 </div>
 </section>
 <section class="band alt" id="example">
@@ -347,7 +347,7 @@
 <p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
-<li data-kit-for="a">Not quite: burn-in is a screen. It makes weak chips fail; it does not change the ones that survive, and a long burn-in even uses up some of their life.</li>
+<li data-kit-for="a">Not quite: burn-in is a screen. It makes weak chips fail; it does not change the ones that survive, and the time in burn-in even uses up some of their life.</li>
 <li data-kit-for="b" data-kit-right>Yes: burn-in sorts. The batch shipped holds fewer weak chips, but each surviving chip is the same as before.</li>
 <li data-kit-for="c">Not quite: wear-out still comes, and the time spent in burn-in brings it a little closer.</li>
 </ul>
@@ -414,11 +414,12 @@
 <section class="band alt sources" id="sources">
 <div class="wrap">
 <details class="srcs">
-<summary><h2>Sources and dates</h2> <span class="srcs__count">(5)</span></summary>
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(6)</span></summary>
 <ol>
 <li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap1_lect01_overview.pdf">Test Process Overview</a>, lecture slides for CMPE 418, University of Maryland, Baltimore County, Fall 2004. Read on 9 December 2026.</li>
 <li><a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr124.htm">8.1.2.4. Bathtub curve</a>, NIST/SEMATECH e-Handbook of Statistical Methods, NIST, undated. Read on 9 December 2026.</li>
 <li><a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr161.htm">8.1.6.1. Exponential</a>, NIST/SEMATECH e-Handbook of Statistical Methods, NIST, undated. Read on 9 December 2026.</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr14.htm">8.1.4. What is physical acceleration and how do we model it?</a>, NIST/SEMATECH e-Handbook of Statistical Methods, NIST, undated. Read on 9 December 2026.</li>
 <li><a href="https://en.wikipedia.org/w/index.php?title=Burn-in&amp;oldid=1366999314">Burn-in</a>, Wikipedia, revision of 31 July 2026 (background only). Read on 9 December 2026.</li>
 <li><a href="https://en.wikipedia.org/w/index.php?title=Bathtub_curve&amp;oldid=1373535765">Bathtub curve</a>, Wikipedia, revision of 6 September 2026 (background only). Read on 9 December 2026.</li>
 </ol>
