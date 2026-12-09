@@ -1,0 +1,96 @@
+$date <stripped> $end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module unit_tb $end
+$var wire 1 ! yl_b $end
+$var wire 1 " yl_a $end
+$var wire 1 # yf_b $end
+$var wire 1 $ yf_a $end
+$var wire 1 % y_latch $end
+$var wire 1 & y_fixed $end
+$var wire 1 ' y_first $end
+$var wire 1 ( y_empty $end
+$var wire 1 ) q $end
+$var reg 1 * a $end
+$var reg 1 + a_a $end
+$var reg 1 , a_b $end
+$var reg 1 - b $end
+$var reg 1 . b_a $end
+$var reg 1 / b_b $end
+$var reg 1 0 d $end
+$var reg 1 1 en $end
+$var reg 2 2 op [1:0] $end
+$var reg 2 3 op_a [1:0] $end
+$var reg 2 4 op_b [1:0] $end
+$var integer 32 5 errors [31:0] $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 5
+b0 4
+b1 3
+b0 2
+11
+10
+0/
+0.
+1-
+1,
+1+
+1*
+1)
+1(
+1'
+1&
+1%
+1$
+0#
+1"
+0!
+$end
+#10
+0)
+0$
+0%
+0&
+0'
+0(
+00
+b11 4
+b11 3
+0-
+0*
+b1 2
+#20
+1%
+1&
+1'
+1(
+01
+1/
+1.
+1*
+b10 2
+#30
+0&
+0'
+10
+b11 2
+#40
+1)
+11
+0*
+#50
+0%
+0(
+1-
+b0 2
+#60

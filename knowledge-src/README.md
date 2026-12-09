@@ -16,7 +16,8 @@ A folder holds:
   pictures drawn from them by `scripts/knowledge_draw.py`.
 
 `_example/` is a worked example: a half adder with a self-checking testbench,
-and a state machine drawn from data (`detector.toml`).
+a state machine drawn from data (`detector.toml`), a wafer map
+(`teaching-wafer.toml`) and a yield curve.
 The leading underscore keeps it out of the lesson namespace.
 
 ## run.toml
@@ -412,6 +413,233 @@ The types live in one table, `SYMBOLS` in `scripts/knowledge_draw.py`: each
 says how its `[[gate]]` entry is read, how tall it is, how it is drawn and
 whether its value is worked out or given. A new type is one new entry there.
 
+### Stuck-at faults
+
+`circuit --stuck NET=0|1` draws the circuit with one net held at 0 or 1, a
+single stuck-at fault (tcf-02):
+
+```
+python3 scripts/knowledge_draw.py circuit --netlist fault_models.toml --stuck n1=0 --id fm --label "..."
+python3 scripts/knowledge_draw.py circuit --netlist fault_models.toml --stuck n1=0 --id fm --label "..." --format html
+```
+
+The faulty circuit is worked out by the same evaluator as the good one, with
+that net forced for every input row. The whole net is held, every branch of it
+(a fault on one branch only is not drawn). NET is an input or a net a gate
+drives; a name that is not a net of the circuit is refused (exit 2), and so is
+a circuit with a loop, a `dff` or a `block`, whose rows are not all worked out
+from its inputs.
+
+The picture is the faulty circuit: its first row in the value slots, a cross
+(`kd-fault-x`) on the net's wire, in the middle of its longest level wire (on
+a net that branches, on its stem near its source), and under the circuit the
+same cross beside the fault in words, `n1 stuck at 0` (`kd-fault-note`); the
+three sit in `g.kd-fault` with `data-fault` (the net) and `data-stuck` (0 or 1).
+The `aria-label` is the `--label`, then "Fault: n1 stuck at 0.".
+
+With `--format html` the table has the inputs, each output good (`F good`),
+each output with the fault (`F faulty`, class `kd-fault`) and a `detects`
+column saying `yes` or `no`, so the mark is not colour alone. A row where any
+output differs detects the fault and gets the class `kd-detect`. Each row
+carries `data-out` (good), `data-faulty` and `data-nets` (the faulty
+circuit's, as drawn), and its `data-say` ends with the fault, the faulty
+outputs and whether the row detects it. The caption is the label, then the
+fault. `_example/fault_models.toml` is tcf-02's circuit, F = AB + C, drawn
+with n1 stuck at 0: only row 110 detects it. One picture shows one fault; a
+page that walks through several draws each one.
+
+## Marking truth table rows
+
+`truth-table --mark ROWS` marks rows of the table, numbered from 0 as in
+`kmap --group` (tcf-07 marks its test set {110, 010} as `--mark 6,2`). In the
+SVG a marked row's `g.kd-tt-row` also gets `kd-marked` and the word `marked`
+in a column of its own (`kd-mark-cue`); with `--format html` its `tr` gets
+`kd-marked` and a last column, `marked`, says `yes` or `no`. The `aria-label`
+(or caption) is the label, then "Marked rows: 010, 110." A row out of range,
+a row named twice or a list that is not whole numbers is refused (exit 2).
+It works with `--steps`. `_example/run.toml` draws tcf-07's marked table.
+
+In a `[[picture]]`, `--stuck` and `--mark` go in `argv` like any other
+option. Without them every drawing keeps the same bytes as before them.
+
+## Wafer maps
+
+`wafer` draws a wafer cut into dies, with defects and bins, from a small TOML
+file (`_example/teaching-wafer.toml`, the teaching wafer of "Testing chips in
+the factory"):
+
+```toml
+radius = 5                      # the wafer's radius, in die units
+die = [1, 1]                    # die width and height
+offset = [0, 0]                 # optional: where a die corner sits (default the centre)
+defects = [[3.5, -2.5], ...]    # defect points (x, y); or instead:
+# seed = 7                      # count points from Python's random.Random(seed),
+# count = 9                     # drawn on the picture as "9 defects placed by ..."
+[[bin]]                         # optional, 1 to 6; default two bins, pass and fail
+name = "pass"                   # the first bin is the passing one, drawn plain
+label = "pass"                  # optional, default the name
+hard = "good"                   # optional: its hard bin (give every bin one, or none)
+[assign]                        # optional: a die's bin, by its grid column and row
+"3,-3" = "continuity"
+[[state]]                       # optional, at most 4: one panel and one stepper state each
+die = [2, 2]                    # any of die, offset, probed, mark, and at
+probed = 20                     # the first 20 dies in probe order show their bin
+mark = ["0,3"]                  # dies outlined twice (the probe card, a picked die)
+at = 2                          # the stepper step (default the state's index)
+```
+
+```
+python3 scripts/knowledge_draw.py wafer --spec teaching-wafer.toml --id wf --label "..."
+python3 scripts/knowledge_draw.py wafer --spec teaching-wafer.toml --id wf --label "..." --format html
+```
+
+Numbers are read exactly (a TOML `1.5` is 3/2). Die (i, j) has its lower-left
+corner at (offset x + i w, offset y + j h); a die is drawn only when it is
+whole, its four corners inside the circle or on it (x^2 + y^2 <= r^2, in
+exact arithmetic). A defect lies in the die that holds it, a die's lower and
+left edges included. A die's bin is its `assign` entry, otherwise `fail` when
+it holds a defect and `pass` when not; a die whose bin is not listed is
+refused. `assign` names dies of the top-level cut, so a state with `assign`
+cannot change `die` or `offset`. Probe order is row by row from the top, the
+first row left to right, turning at each end; a die not yet probed is drawn as
+a smaller box with no bin. Seeded points take each coordinate as
+`(2 * random() - 1) * radius` to two decimal places, x then y, and a point
+outside the circle is drawn again.
+
+The SVG has one rect per die (`rect.kd-wf-die`, with `id`, `data-die="i,j"`
+and `data-bin`), one hatching path per failing bin (`path.kd-wf-hatch`), the
+defects (`circle.kd-wf-defect`, with exact `data-x`, `data-y`), under each
+panel its die count and each bin's count and share, and a legend. Bins carry
+`kd-wf-b0` to `kd-wf-b5` and are told apart without colour: the first bin is
+plain, the others hatched `/`, `\`, crossed, `-` and `|`, the same in the legend,
+in light and dark themes and in print. With states, each panel is a
+`g.kd-wf-state` with `data-state`, `data-kit-at`, `data-dies`, `data-good` (the
+first bin's count) and `data-die`. With `--format html` the counts are a
+table, one row per cut and bin (`tr` with `data-state`, `data-bin`,
+`data-count`, `data-total`), and a second table of hard bins when bins have
+them (`data-hard`).
+
+## Curves from a model
+
+`curve` evaluates a model at build time and draws it with marked values:
+
+```
+python3 scripts/knowledge_draw.py curve --model poisson-yield --x A=0:4 --param D=0.2 \
+    --mark 0.5,1,2,4 --x-label "die area A (cm2)" --id py --label "..."
+```
+
+| Model | Variables | Formula |
+|---|---|---|
+| `poisson-yield` | A, D | Y = e^(-AD) |
+| `negbin-yield` | A, D, alpha | Y = (1 + AD/alpha)^(-alpha) |
+| `defect-level` | Y, T | DL = 1 - Y^(1-T) |
+| `stack-yield` | y, n (whole) | y^n |
+| `bathtub` | t, early, base, wear, tau, life | early e^(-t/tau) + base + wear e^((t-life)/tau) |
+
+`--x NAME=START:END` picks the variable along the x axis; `--param NAME=VALUE`
+gives every other one. `--samples N` is the number of intervals along x
+(default 60, 2 to 400; named so because `--steps` already means stepper
+numbering); a whole-number variable (`n`) is drawn as a point at every whole
+value, never a line, and refuses `--samples`. `--mark` lists x values; each is
+a point (`circle.kd-cv-pt kd-cv-mark`, with `data-x` and `data-y` to 12
+significant digits) with its value beside it, and with `--format html` the
+table lists the marked values (every point when none are marked).
+`--x-label` and `--y-label` name the axes. `bathtub` always carries the
+visible caption "Drawn to explain; teaching model, not measured data", also
+in the text alternative.
+
+`--state KEY=VALUE,...` (repeatable, at most 6) is one stepper state, a
+`g.kd-cv-state` with `data-state` and `data-kit-at`. A state may change
+parameters (`Y=0.5`): then every state draws its own curve, labelled with its
+values, and the base curve is not drawn. It may shade a span,
+`shade=START:END:LABEL`: hatching over the plot and a bracket with its label
+above it, also listed in the text alternative. `at=K` puts it at stepper step
+K (default its index). tcf-07's picture is `--x T=0.9:1 --param Y=0.8 --mark
+0.9,0.99,0.999 --state Y=0.5 --state Y=0.8 --state Y=0.9`.
+
+Models are a registry, `CURVE_MODELS` in `scripts/knowledge_draw.py`: a new
+model is one `CurveModel(variables, evaluate, y, formula, whole=(),
+caption="")` entry and needs no other change.
+
+## Schematics
+
+`schematic` draws a small electrical circuit and solves it at build time, so
+every voltage, current, power and charge on the page is worked out, never
+typed (electricity-for-chips, ec-01 to ec-05):
+
+```
+python3 scripts/knowledge_draw.py schematic --schematic loop.toml --id ec01-loop --label "A loop ..."
+python3 scripts/knowledge_draw.py schematic --schematic loop.toml --id ec01-loop --label "Its values" --format html
+```
+
+```toml
+show = ["voltages", "currents"]  # optional, any of: voltages, currents, powers, charges
+solve = true                     # optional; false draws and labels without solving
+
+[[node]]                         # 1 to 12 nodes on a coarse grid; one is named gnd
+name = "p"
+x = 0                            # whole numbers 0 to 12; one unit is 120 drawing units
+y = 0
+
+[[part]]
+kind = "source"                  # see the kinds below
+a = "p"                          # a source's a end is its + terminal
+b = "gnd"
+value = 1.5
+label = "V1"                     # letters, digits and _; every part but a wire needs one
+
+[[state]]                        # optional: one stored state each, the file's values plus "set"
+name = "Switch open"             # optional caption, drawn over the state
+set = { S1 = { closed = false } }
+```
+
+The kinds, with their own keys:
+
+- `source`: `value` in volts; V(a) - V(b) = value.
+- `resistor`: `value` in ohms, above 0.
+- `capacitor`: `value` in farads, or `kappa`, `area` (m²) and `gap` (m) instead,
+  and the drawer computes C = kappa x 8.85 x 10^-12 x area / gap (K13); optional
+  `stored`, its voltage V(a) - V(b). Q = CV.
+- `switch`: `closed = true` or `false`.
+- `ammeter` and `voltmeter`: no keys; each shows its reading, the current from
+  a to b or V(a) - V(b).
+- `wire`: optional `bend = "x"` (the default: along the row first) or `"y"`.
+
+Numbers are exact: TOML floats are read as their decimal text into fractions,
+so 1.68e-8 is 168/10^10, not the nearest binary float.
+
+Layout: a part joins two nodes on one row or column and may not pass over
+another node; a wire may bend once. Solving, state by state: closed switches,
+ammeters and wires are 0 ohm and merge their nodes; open switches and
+voltmeters are open; a capacitor is open, or a source at its `stored` voltage;
+then modified nodal analysis in fractions. The command refuses, saying why: a
+floating node (no path to gnd through a source, a resistor or a charged
+capacitor; an empty capacitor behind an open switch is one, so give it a
+`stored` voltage), a loop of sources and 0 ohm parts (a source shorted by a
+wire is one), more than 12 nodes, a part off its row or column, and unknown
+kinds or keys. A `[[state]]` changes values and switch positions only, never
+`kind`, `a`, `b`, `label` or `bend`: a different circuit is its own
+`[[picture]]`, and the stepper steps between drawings.
+
+Values are SI to 3 significant figures (`750 mV`, `1.33 mA`, `8.85 pF`). The
+SVG holds one `g.kd-sch-state` per state, id `<id>-s<n>`, stacked top to
+bottom so every state shows with scripts off. Each part is a `g.kd-part` with
+`data-part`, `data-kind`, `data-a` and `data-b` (a switch also `data-closed`),
+its label and value beside it; `show` adds the node voltages (once per merged
+node, never gnd), currents as conventional arrows (`I = 3 mA`), powers
+(`P = 250 µW` for a resistor, `gives` or `takes` for a source) and charges
+(`Q = 2 fC`). With `--format html` the same values are a table: one row per
+labelled node and per part (not wires) and state, `tr[data-state][data-item]`,
+the current written with its direction (`3 mA, a to q`).
+
+Part kinds are a registry, `PART_KINDS` in `knowledge_draw.py`: kind to
+`PartKind(draw, stamp, keys, text, reads, farads)`. The stamp says what a part
+is to the solver in one state (open, 0 ohm, a resistance or a source); a kind
+without one (a diode, say) is drawn only, in a file with `solve = false`.
+Adding a kind adds one entry and changes nothing else
+(`tests/test_knowledge_draw_schematic.py` adds one). Example:
+`_example/loop.toml`, ec-01's loop, closed and open.
+
 ## Classes the drawings use
 
 The drawings carry no colours. The kit's stylesheets colour them with the
@@ -419,7 +647,7 @@ site's custom properties (in a player, lines and text in the text colour,
 shapes unfilled; `kd-wave` in `site/knowledge/kit/v1/wave.css`, `kd-fsm` in
 `fsm.css`).
 Classes: `kd` on every drawing, then `kd-tt`, `kd-kmap`, `kd-gate`, `kd-circuit`,
-`kd-bits`, `kd-wheel`, `kd-wave` or `kd-fsm`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
+`kd-bits`, `kd-wheel`, `kd-wave`, `kd-fsm`, `kd-wafer`, `kd-curve` or `kd-schematic`; truth tables `kd-tt-row` (with `data-in`, `data-out`),
 `kd-tt-bg`, `kd-head`, `kd-cell`, `kd-in`, `kd-out`, `kd-rule`; K-maps `kd-km-head`,
 `kd-km-rows`, `kd-km-cols`, `kd-km-code` (a Gray code), `kd-km-cell` (with
 `data-row`, `data-in`, `data-value`), `kd-km-box`, `kd-km-m` (the row, `m3`),
@@ -430,7 +658,10 @@ line), and with `--format html` `kd-km-table` and `kd-km-groups`; gates `kd-gate
 `kd-name`, `kd-v`; circuits also `kd-g` (one gate, with `data-gate`), `kd-dot`
 (a branch), `kd-net` (an inner net's name), `kd-pin` (a pin's name inside a
 part), `kd-clock` (a flip-flop's clock triangle), `kd-part-name` (a block's
-label), `kd-state-table`, `kd-row-table`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
+label), `kd-state-table`, `kd-row-table`, and with `--stuck` `kd-fault` (the
+marker's group, and the faulty columns' heads), `kd-fault-x` (a cross),
+`kd-fault-note` (the fault in words), `kd-detect` (a row that detects it);
+truth tables with `--mark` `kd-marked` and `kd-mark-cue`; bit rows `kd-bitrow`, `kd-bit`, `kd-sign`, `kd-bit-box`,
 `kd-bit-v`, `kd-idx`, `kd-w`, `kd-read`; number wheels `kd-wh-ring` (a
 circle: give it no fill), `kd-wh-pos` (plus `kd-wh-on`, `kd-wh-from`,
 `kd-wh-to`), `kd-wh-dot`, `kd-wh-b`, `kd-wh-u`, `kd-wh-s`, `kd-wh-key`,
@@ -445,7 +676,16 @@ moves it), and with an overlay `kd-win`, `kd-dim`, `kd-mark`, `kd-ann`, `kd-note
 `kd-sname`, `kd-sout`, `kd-arc` (with `data-t`, `data-from`, `data-to`),
 `kd-edge`, `kd-head`, `kd-cond`, `kd-init`, and table rows `tr[data-step]`
 (with `data-clock`, `data-state`, `data-in`, `data-out`, `data-t`,
-`data-next`); tables `kd-table`, with `tr[data-cycle]` rows.
+`data-next`); wafer maps `kd-wf-edge`, `kd-wf-die`, `kd-wf-b0` to `kd-wf-b5`, `kd-wf-todo`,
+`kd-wf-hatch`, `kd-wf-mark`, `kd-wf-defect`, `kd-wf-cap`, `kd-wf-swatch`, `kd-wf-key`,
+`kd-wf-state`, `kd-note`; curves `kd-cv-formula`, `kd-cv-title`, `kd-cv-axis`, `kd-tick`,
+`kd-cv-tick`, `kd-cv-line`, `kd-cv-pt`, `kd-cv-mark`, `kd-cv-val`, `kd-cv-key`,
+`kd-cv-state`, `kd-cv-shade`, `kd-dim`, `kd-cv-ann`, `kd-note`; schematics `kd-sch-state`, `kd-part` (plus `kd-part-<kind>`),
+`kd-wire`, `kd-sym` (a symbol's outline: give it no fill), `kd-sign`,
+`kd-dot`, `kd-ground`, `kd-sch-m` (a meter's letter), `kd-sch-name`,
+`kd-sch-read`, `kd-sch-v` (a node voltage), `kd-sch-i` (a current arrow:
+`kd-sch-arrow` and `kd-head`), `kd-sch-caption`, and with `--format html`
+`kd-sch-table`; tables `kd-table`, with `tr[data-cycle]` rows.
 
 A waveform becomes a cursor with the kit's `data-kit="wave"` (`site/README.md`,
 "Knowledge kit"): put the drawn SVG and its `--format html` table inside one

@@ -1,0 +1,53 @@
+$date <stripped> $end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module add8_tb $end
+$var wire 9 ! sum9 [8:0] $end
+$var wire 8 " sum8 [7:0] $end
+$var reg 8 # a [7:0] $end
+$var reg 8 $ b [7:0] $end
+$var integer 32 % errors [31:0] $end
+$scope module dut $end
+$var wire 8 & a [7:0] $end
+$var wire 8 ' b [7:0] $end
+$var wire 9 ( sum9 [8:0] $end
+$var wire 8 ) sum8 [7:0] $end
+$upscope $end
+$scope task check $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b11011100 )
+b11011100 (
+b10100 '
+b11001000 &
+b0 %
+b10100 $
+b11001000 #
+b11011100 "
+b11011100 !
+$end
+#10
+b100000000 !
+b100000000 (
+b0 "
+b0 )
+b111000 $
+b111000 '
+#20
+b100101100 !
+b100101100 (
+b101100 "
+b101100 )
+b1100100 $
+b1100100 '
+#30
