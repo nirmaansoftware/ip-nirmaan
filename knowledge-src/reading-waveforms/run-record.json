@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "counter.sv": "2741314421d89ada110d035611ad7ea02fba3f703351ce51bb4e6fbd48026503",
+    "counter_tb.sv": "b4f2f968f003abd3d76afb5f84ed7393e5ac906457a96a8e97444b4dc35ca467",
+    "partial_tb.sv": "2e4ea5027d30f8e697d5d110fa9b83d7f21ee53fc060c0a273f63d925797fc25"
+  },
+  "outputs": {
+    "counter.vcd": "afba1e154b4ba3c561436350ef062be32daf914cc27c61d621c85a633861c7f4",
+    "partial.vcd": "085cf93d2ef8f5581827715572dfa5ec371add86844d9c85c26b0901e17a3d39"
+  },
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 counter.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "5050092cab0754b157241d7377a52dc0142f8e56980b726a184821729b9a33a5",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.016 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing counter_tb.sv counter.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "063cb255e35930d0f0273c43301f02be351695eeb7255a52dbd6faef70ae2033",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.049 MB sources in 4 modules, into 0.023 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing partial_tb.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "d4a883f46695940a6544148e7e10a5c3d745578308e31ba9c9aee9a8db4d98a4",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.017 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o wrap_bug.vvp counter.sv counter_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n wrap_bug.vvp",
+      "exit_code": 0,
+      "log_lines": 14,
+      "log_sha256": "66a650689fac7350c4ea2f8d65a4ad35ddc327386f1226c2bb2629e0bcdd7d50",
+      "output": [
+        "VCD info: dumpfile counter.vcd opened for output.",
+        "110 ns: count=10 expected=0 MISMATCH (count was 9)",
+        "120 ns: count=0 expected=1 MISMATCH (count was 10)",
+        "130 ns: count=1 expected=2 MISMATCH (count was 0)",
+        "140 ns: count=2 expected=3 MISMATCH (count was 1)",
+        "150 ns: count=3 expected=4 MISMATCH (count was 2)",
+        "160 ns: count=4 expected=5 MISMATCH (count was 3)",
+        "170 ns: count=5 expected=6 MISMATCH (count was 4)",
+        "180 ns: count=6 expected=7 MISMATCH (count was 5)",
+        "190 ns: count=7 expected=8 MISMATCH (count was 6)",
+        "200 ns: count=8 expected=9 MISMATCH (count was 7)",
+        "210 ns: count=9 expected=0 MISMATCH (count was 8)",
+        "checks=21 errors=11 FAIL",
+        "counter_tb.sv:40: $finish called at 215 (1ns)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o partial.vvp partial_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n partial.vvp",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "11f35e8d183b949be584559a6685d12963f962c347db48b95ff5a77cdee517de",
+      "output": [
+        "VCD info: dumpfile partial.vcd opened for output.",
+        "PASS: v=0110 p=0",
+        "partial_tb.sv:15: $finish called at 40 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}

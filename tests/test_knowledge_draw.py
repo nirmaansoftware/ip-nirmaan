@@ -596,8 +596,8 @@ def test_committed_example_matches_its_record_without_tools():
     recipe = kr.load_recipe(EXAMPLE)
     record = json.loads((EXAMPLE / "run-record.json").read_text(encoding="utf-8"))
     assert kr.check_files(EXAMPLE, recipe, record) == []
-    assert [s["exit_code"] for s in record["steps"]] == [0, 0, 0]
-    assert "PASS: all 4 rows match a + b" in record["steps"][-1]["output"]
+    assert [s["exit_code"] for s in record["steps"]] == [0] * 6
+    assert "PASS: all 4 rows match a + b" in record["steps"][2]["output"]
     assert set(record["tools"]) == {"iverilog", "vvp", "verilator"}
 
 
@@ -605,12 +605,33 @@ def test_committed_example_matches_its_record_without_tools():
 def test_example_runs_on_the_real_tools(tmp_path, monkeypatch):
     folder = tmp_path / "example"
     folder.mkdir()
-    for name in ("half_adder.v", "half_adder_tb.v", "run.toml"):
+    for name in ("half_adder.v", "half_adder_tb.v", "delta_ff.v", "delta_tb.v", "run.toml"):
         shutil.copyfile(EXAMPLE / name, folder / name)
     monkeypatch.setattr(kr, "suite_bin", lambda explicit: None)
-    assert kr.main([str(folder)]) == 0
+    code = kr.main([str(folder)])
     record = json.loads((folder / "run-record.json").read_text(encoding="utf-8"))
-    assert [s["exit_code"] for s in record["steps"]] == [0, 0, 0]
-    assert "PASS: all 4 rows match a + b" in record["steps"][-1]["output"]
+    # A failing step's own output says why (another tool version may warn where the pinned one does not).
+    assert code == 0, [(s["command"], s["output"]) for s in record["steps"] if s["exit_code"]]
+    assert [s["exit_code"] for s in record["steps"]] == [0] * 6
+    assert "PASS: all 4 rows match a + b" in record["steps"][2]["output"]
+    assert "10 ns end of step: q=1 y=0" in record["steps"][-1]["output"]
     assert not any(str(tmp_path) in line for s in record["steps"] for line in s["output"])
     assert kr.main(["--verify", str(folder)]) == 0
+
+
+def test_no_two_drawers_share_a_top_level_name() -> None:
+    """Each drawer is added in its own pull request, so a helper named like another drawer's
+    would silently replace it (the plot drawer's ``_exact`` once shadowed the wafer drawer's)."""
+    import ast
+    from collections import Counter
+
+    tree = ast.parse((ROOT / "scripts" / "knowledge_draw.py").read_text(encoding="utf-8"))
+    names = Counter()
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+            names[node.name] += 1
+        elif isinstance(node, ast.Assign):
+            names.update(t.id for t in node.targets if isinstance(t, ast.Name))
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            names[node.target.id] += 1
+    assert [n for n, k in names.items() if k > 1] == []

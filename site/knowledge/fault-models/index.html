@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a defect looks to a tester: fault models · IP Nirmaan Knowledge</title>
+<meta name="description" content="A real defect is messy; a fault model turns it into a wire stuck at 0 or 1.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/fault-models/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/fault-models/">
+<meta property="og:title" content="How a defect looks to a tester: fault models">
+<meta property="og:description" content="A real defect is messy; a fault model turns it into a wire stuck at 0 or 1.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion: drawings sized, wide tables scroll, the yes of a detecting or marked row in bold. */
+@layer pages {
+  .kscroll { overflow-x: auto; }
+  .kcirc svg { display: block; width: 100%; max-width: 24rem; height: auto; margin-top: var(--s2); }
+  .kstates { margin-top: var(--s2); }
+  .kd-table { margin-top: 0.5rem; }
+  .kd-table caption { font-size: var(--fs-small); }
+  .kd-table :is(th, td) { text-align: center; padding: 0.2rem 0.5rem; }
+  .kd-detect td:last-child, .kd-marked td:last-child { font-weight: 700; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/gates.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/gates.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Making chips","item":"https://ip.nirmaan.online/knowledge/making-chips/"},{"@type":"ListItem","position":4,"name":"How a defect looks to a tester: fault models","item":"https://ip.nirmaan.online/knowledge/fault-models/"}]},{"@type":"LearningResource","name":"How a defect looks to a tester: fault models","description":"A real defect is messy; a fault model turns it into a wire stuck at 0 or 1.","url":"https://ip.nirmaan.online/knowledge/fault-models/","educationalLevel":"For students","timeRequired":"PT13M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/" aria-current="true">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/making-chips/">Making chips</a></li><li>Testing chips in the factory</li><li aria-current="page">How a defect looks to a tester: fault models</li></ol></nav>
+<p class="eyebrow">Lesson 2 of 8 in Testing chips in the factory · About 13 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Testing chips in the factory, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>How a defect looks to a tester: fault models</h1>
+<p class="lead" id="in-one-line">A tester cannot look inside a chip, so engineers stand in for its flaws with a simple model, such as one wire stuck at 0 or at 1, and then choose inputs that make the output come out wrong if that flaw is there.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>explain why factory tests aim at fault models, and why a fault model is not the defect itself;</li>
+<li>trace which input rows expose a stuck-at fault, by comparing the good and the faulty outputs;</li>
+<li>compute how many single stuck-at faults a circuit has: two for each line.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Built right, or designed right? Testing is not verification and <a href="/knowledge/gates-and-truth-tables/">Gates and truth tables</a>.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (12)</summary><ol><li><a href="#picture">One wire held at 0: which rows notice?</a></li><li><a href="#stop-1">What goes wrong when a chip is built</a></li><li><a href="#stop-2">A fault model: the defect as the logic sees it</a></li><li><a href="#stop-3">Stuck at 0 and stuck at 1, one at a time</a></li><li><a href="#stop-4">Detection: the outputs must differ</a></li><li><a href="#stop-5">Two faults per line</a></li><li><a href="#stop-6">Bridges and stuck-open transistors</a></li><li><a href="#example">Worked example: all ten faults of F = (A AND B) OR C</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band" id="picture">
+<div class="wrap">
+<h2>One wire held at 0: which rows notice?</h2>
+<p>The circuit has three inputs, A, B and C, and one output, F = (A AND B) OR C. The wire from the AND gate to the OR gate is called n1. Suppose a flaw in one chip holds n1 at 0, whatever A and B are. Test engineers call this a fault, n1 stuck at 0 (stop 2 says exactly what a fault is). The tester can set A, B and C and read F, but it cannot see n1.</p>
+<div class="panel kpic" id="fm-steps" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<ol data-kit-steps data-kit-answer>
+<li>Rows where A and B are not both 1 (000, 001, 010, 011, 100, 101): a good n1 is 0 there too, so the held 0 changes nothing and F is right.</li>
+<li>Row 111: a good n1 is 1, but the faulty one is 0. C = 1 makes F = 1 either way, so the wrong n1 never reaches F.</li>
+<li>Row 110: n1 should be 1 and is 0, and C = 0 lets that through, so F should be 1 but is 0. Only this row exposes the fault.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the rows">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">Step 1</button>
+<button type="button" data-kit-at="1">Step 2</button>
+<button type="button" data-kit-at="2">Step 3</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">n1 is held at 0. Predict which input rows ABC give a wrong F, then press Next.</p>
+</div>
+</div>
+<div class="gates kcirc" data-kit="gates">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-circuit" id="fm" viewBox="0 0 299 152" role="img" aria-label="F = (A AND B) OR C: an AND gate drives the wire n1 from A and B, and an OR gate joins n1 and C into F. A cross on n1 marks the fault. Fault: n1 stuck at 0."><g class="kd-g" data-gate="n1"><path class="kd-gate-body" d="M59 26H79A36 36 0 0 1 79 98H59Z"/></g><g class="kd-g" data-gate="F"><path class="kd-gate-body" d="M180 26Q190 62 180 98Q213.6 98 236 62Q213.6 26 180 26Z"/></g><path class="kd-wire" data-kit-wire="A" d="M23 50H59"/><path class="kd-wire" data-kit-wire="B" d="M23 74H59"/><path class="kd-wire" data-kit-wire="C" d="M166 74H184.4M23 118H166M166 74V118"/><path class="kd-wire" data-kit-wire="n1" d="M154 50H184.4M115 62H154M154 50V62"/><path class="kd-wire" data-kit-wire="F" d="M236 62H276"/><g class="kd-fault" data-fault="n1" data-stuck="0"><path class="kd-fault-x" d="M129.5 57L139.5 67M129.5 67L139.5 57"/><path class="kd-fault-x" d="M8 134L18 144M8 144L18 134"/><text class="kd-fault-note" x="24" y="144" text-anchor="start">n1 stuck at 0</text></g><text class="kd-name" x="17" y="55" text-anchor="end">A</text><text class="kd-name" x="17" y="79" text-anchor="end">B</text><text class="kd-name" x="17" y="123" text-anchor="end">C</text><text class="kd-net" x="119" y="56" text-anchor="start">n1</text><text class="kd-name" x="282" y="67" text-anchor="start">F</text><text class="kd-v" x="33" y="44" text-anchor="middle" data-kit-net="A">0</text><text class="kd-v" x="33" y="68" text-anchor="middle" data-kit-net="B">0</text><text class="kd-v" x="33" y="112" text-anchor="middle" data-kit-net="C">0</text><text class="kd-v" x="141" y="56" text-anchor="start" data-kit-net="n1">0</text><text class="kd-v" x="264" y="56" text-anchor="middle" data-kit-net="F">0</text></svg>
+<details class="kstates" data-kit-answer="fm-steps"><summary>Every row, good and faulty: 8</summary>
+<div class="kscroll" tabindex="0" role="group" aria-label="Good and faulty outputs">
+<table class="kd-table kd-tt-table" id="fm-table"><caption>Every input row of F = (A AND B) OR C, the good output beside the faulty one. Fault: n1 stuck at 0.</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-in">C</th><th scope="col" class="kd-out">F good</th><th scope="col" class="kd-out kd-fault">F faulty</th><th scope="col">detects</th></tr></thead><tbody><tr data-row="0" data-in="000" data-out="0" data-faulty="0" data-nets="A=0 B=0 C=0 n1=0 F=0" data-say="A = 0, B = 0, C = 0, so F = 0; with n1 stuck at 0, F = 0: the outputs match, so this row does not detect it"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>no</td></tr><tr data-row="1" data-in="001" data-out="1" data-faulty="1" data-nets="A=0 B=0 C=1 n1=0 F=1" data-say="A = 0, B = 0, C = 1, so F = 1; with n1 stuck at 0, F = 1: the outputs match, so this row does not detect it"><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>no</td></tr><tr data-row="2" data-in="010" data-out="0" data-faulty="0" data-nets="A=0 B=1 C=0 n1=0 F=0" data-say="A = 0, B = 1, C = 0, so F = 0; with n1 stuck at 0, F = 0: the outputs match, so this row does not detect it"><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>no</td></tr><tr data-row="3" data-in="011" data-out="1" data-faulty="1" data-nets="A=0 B=1 C=1 n1=0 F=1" data-say="A = 0, B = 1, C = 1, so F = 1; with n1 stuck at 0, F = 1: the outputs match, so this row does not detect it"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>no</td></tr><tr data-row="4" data-in="100" data-out="0" data-faulty="0" data-nets="A=1 B=0 C=0 n1=0 F=0" data-say="A = 1, B = 0, C = 0, so F = 0; with n1 stuck at 0, F = 0: the outputs match, so this row does not detect it"><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>no</td></tr><tr data-row="5" data-in="101" data-out="1" data-faulty="1" data-nets="A=1 B=0 C=1 n1=0 F=1" data-say="A = 1, B = 0, C = 1, so F = 1; with n1 stuck at 0, F = 1: the outputs match, so this row does not detect it"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>no</td></tr><tr class="kd-detect" data-row="6" data-in="110" data-out="1" data-faulty="0" data-nets="A=1 B=1 C=0 n1=0 F=0" data-say="A = 1, B = 1, C = 0, so F = 1; with n1 stuck at 0, F = 0: the outputs differ, so this row detects the fault"><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>yes</td></tr><tr data-row="7" data-in="111" data-out="1" data-faulty="1" data-nets="A=1 B=1 C=1 n1=0 F=1" data-say="A = 1, B = 1, C = 1, so F = 1; with n1 stuck at 0, F = 1: the outputs match, so this row does not detect it"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>no</td></tr></tbody></table>
+</div>
+</details>
+<div class="kit-ctl"><div class="kit-btns" role="group" aria-label="Circuit inputs"><button type="button" data-kit-input aria-pressed="false">A</button><button type="button" data-kit-input aria-pressed="false">B</button><button type="button" data-kit-input aria-pressed="false">C</button></div>
+<p data-kit-readout aria-live="polite">Press A, B or C to flip it.</p></div>
+</div>
+<p class="cap">Next and Back walk the rows. A, B and C drive the drawing, which shows the faulty circuit, n1 held at 0 under the cross; the table sets F good beside F faulty. Simplified model: one fault at a time, and outputs change at once. Real defects can act like several faults, or like none.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>What goes wrong when a chip is built</h2>
+<p>The lesson before this one, Built right, or designed right? Testing is not verification, separates two kinds of trouble. A bug is a mistake in the design, so every chip has it. A defect is a flaw made while one chip was built, so the next chip may have none. The factory test looks for defects. It sets the chip's inputs to a test pattern, a set of 0s and 1s, and compares what comes out with the expected response, the output the design gives for that pattern.</p>
+<p>Defects come from small, random variations while chips are made. A speck of dust on the wafer or in a chemical can leave extra material where there should be none, or take material away. The result can be a short, where two wires that should be apart are joined, or a wire is joined to the power supply or to ground. Or it can be an open: a wire that is broken.</p>
+<p>There are far too many possible defects, in far too many places, to aim a test at each one, and many are too complex to work out in detail.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>A fault model: the defect as the logic sees it</h2>
+<p>A tester only sets 0s and 1s and reads 0s and 1s, so what matters is how a defect changes the logic. A <dfn id="term-fault">fault</dfn> is that change, described at the level of gates and wires: not the speck of dust, but what it does to the 0s and 1s. A <dfn id="term-fault-model">fault model</dfn> is a set of faults that all rest on the same assumption about how defects behave, for example, that a wire reads a fixed value.</p>
+<p>A fault model turns an endless list of possible defects into a short list of targets. Tests are chosen to catch each fault on the list, and how many of them a test catches can be counted.</p>
+<p>A fault is a model, not the defect. One fault can stand for many different defects, and one defect can act like one fault, like several, or like none on the list. So a chip can pass every pattern aimed at a fault model and still hold a defect.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Stuck at 0 and stuck at 1, one at a time</h2>
+<p>In the <dfn id="term-stuck-at-fault">stuck-at fault</dfn> model, one line of the circuit reads 0 (stuck at 0) or 1 (stuck at 1) all the time, whatever drives it. A line is one wire of the gate diagram: a circuit input, a gate's output, or one branch of a wire that splits to feed two gates. Short names: A/0 is A stuck at 0, A/1 is A stuck at 1.</p>
+<p>It fits many defects, because shorts and opens often leave a wire at one fixed level. A short from a wire to the supply can act as stuck at 1, and a short to ground as stuck at 0.</p>
+<p>Stuck at 1 does not mean a wire that is physically stuck. It is a stand-in. Any defect whose only effect is to make the line read 1 in every row gives the same outputs at the pins, whatever it really is, so the same patterns catch it. The model describes what the logic sees, not what a microscope sees.</p>
+<p>Tests are worked out under the <dfn id="term-single-fault-assumption">single fault assumption</dfn>: one faulty line at a time. Allowing every mix would be far too many cases. Each of n lines can be good, stuck at 0 or stuck at 1, which gives 3<sup>n</sup> - 1 mixes with at least one fault; this lesson's 5 lines already give 3<sup>5</sup> - 1 = 242. Patterns made for single faults usually catch multiple faults as well.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Detection: the outputs must differ</h2>
+<p>A pattern detects a fault only when the good circuit and the faulty circuit give different outputs for it. Inside the circuit, two things must both happen:</p>
+<ul>
+<li><b>Activate:</b> the pattern drives the faulty line to the opposite of its stuck value, so there is a wrong value there. For n1 stuck at 0, the good n1 must be 1: A = B = 1.</li>
+<li><b>Propagate:</b> the wrong value travels to an output the tester reads. Along a single path like this one, each gate on the way needs its other inputs at the value that does not decide its output alone: 1 for an AND, 0 for an OR. For n1, the OR gate needs C = 0.</li>
+</ul>
+<p>Together they give ABC = 110, the one row in the picture. Row 111 activates the fault, but C = 1 blocks it: the error stays inside the chip, where the tester cannot see it.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: sensitized paths and redundancy</summary>
+<p>A line is sensitized to a fault when the fault changes its value, and detection needs a sensitized path from the fault site to an observation point: a primary output, or a scan cell the tester reads out. A fault that no pattern can both activate and propagate is undetectable, and a combinational circuit holding one is called redundant. Scan belongs to the Design for test course.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Two faults per line</h2>
+<p>Every line can be stuck at 0 or at 1, so a circuit with n lines has 2n single stuck-at faults. This circuit has five lines, the three inputs A, B and C and the two gate outputs n1 and F, so it has 10. A wire that splits to feed two gates counts its stem and each branch as separate lines.</p>
+<p>Faults can share their patterns. With A/0, B/0 or n1/0, n1 is 0 in every row, so F = C: all three show up in the same row, 110, and that one pattern detects all three. C/1, n1/1 and F/1 all make F = 1 in every row.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: fault collapsing</summary>
+<p>Two faults are equivalent when they leave the circuit with the same faulty function, so no test can tell them apart: every test that detects one detects the other. Fault collapsing keeps one fault from each such group, which shortens the list a test generator works through. Here the ten faults have six different faulty functions, so six remain. Collapsing further by dominance, and test generation itself, belong to the Design for test course.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>Bridges and stuck-open transistors</h2>
+<p>A <dfn id="term-bridging-fault">bridging fault</dfn> models a short between two signal wires: both read the AND of the two values driving them (wired-AND), or their OR (wired-OR).</p>
+<p>A transistor stuck open needs two patterns in a set order, the first to set the gate's output and the second to check that it changes, so a single pattern can miss it.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: which value a bridge reads, and delay</summary>
+<p>In CMOS, whether a bridge acts as wired-AND or wired-OR depends on the gates driving the two wires and their inputs: the stronger driver wins. Some bridges fit neither model, and a bridge from a gate's output back to one of its inputs can turn a combinational circuit into one with feedback, which can hold a value. A transistor stuck short is found by measuring the supply current at rest (IDDQ), not by reading outputs. Delay defects leave the logic right but too slow; transition and path delay faults model them, in the Design for test course.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: all ten faults of F = (A AND B) OR C</h2>
+<ul>
+<li>Five lines, A, B, C, n1 and F, so 2 × 5 = 10 single stuck-at faults.</li>
+<li>n1/0: F becomes C. The good F differs from C only where A = B = 1 and C = 0: row 110.</li>
+<li>C/1: F becomes 1. It differs where the good F is 0: rows 000, 010 and 100.</li>
+<li>A/0, B/0 and n1/0 all give F = C, so 110 is the only row that exposes any of them.</li>
+<li>Fewest patterns for all ten: 110 is needed for A/0, B/0 and n1/0; A/1 shows only in 010, and B/1 only in 100. C/0 needs C = 1 with A AND B = 0 (001, 011 or 101), none of them chosen yet. So at least four: {001, 010, 100, 110} detect all ten, and a check of every set of three finds none that does.</li>
+</ul>
+<div class="kscroll" tabindex="0" role="group" aria-label="Every fault, every row">
+<table class="kd-table kd-tt-table" id="fm-all-table"><caption>F = (A AND B) OR C, good (column F) and with each of the ten single stuck-at faults (column A_sa0 is F with A stuck at 0, and so on). Marked rows: 001, 010, 100, 110.</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-in">C</th><th scope="col" class="kd-out">F</th><th scope="col" class="kd-out">A_sa0</th><th scope="col" class="kd-out">A_sa1</th><th scope="col" class="kd-out">B_sa0</th><th scope="col" class="kd-out">B_sa1</th><th scope="col" class="kd-out">C_sa0</th><th scope="col" class="kd-out">C_sa1</th><th scope="col" class="kd-out">n1_sa0</th><th scope="col" class="kd-out">n1_sa1</th><th scope="col" class="kd-out">F_sa0</th><th scope="col" class="kd-out">F_sa1</th><th scope="col">marked</th></tr></thead><tbody><tr data-row="0" data-in="000" data-out="00000010101" data-say="A = 0, B = 0, C = 0, so F = 0, A_sa0 = 0, A_sa1 = 0, B_sa0 = 0, B_sa1 = 0, C_sa0 = 0, C_sa1 = 1, n1_sa0 = 0, n1_sa1 = 1, F_sa0 = 0, F_sa1 = 1"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>no</td></tr><tr class="kd-marked" data-row="1" data-in="001" data-out="11111011101" data-say="A = 0, B = 0, C = 1, so F = 1, A_sa0 = 1, A_sa1 = 1, B_sa0 = 1, B_sa1 = 1, C_sa0 = 0, C_sa1 = 1, n1_sa0 = 1, n1_sa1 = 1, F_sa0 = 0, F_sa1 = 1"><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>yes</td></tr><tr class="kd-marked" data-row="2" data-in="010" data-out="00100010101" data-say="A = 0, B = 1, C = 0, so F = 0, A_sa0 = 0, A_sa1 = 1, B_sa0 = 0, B_sa1 = 0, C_sa0 = 0, C_sa1 = 1, n1_sa0 = 0, n1_sa1 = 1, F_sa0 = 0, F_sa1 = 1"><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>yes</td></tr><tr data-row="3" data-in="011" data-out="11111011101" data-say="A = 0, B = 1, C = 1, so F = 1, A_sa0 = 1, A_sa1 = 1, B_sa0 = 1, B_sa1 = 1, C_sa0 = 0, C_sa1 = 1, n1_sa0 = 1, n1_sa1 = 1, F_sa0 = 0, F_sa1 = 1"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>no</td></tr><tr class="kd-marked" data-row="4" data-in="100" data-out="00001010101" data-say="A = 1, B = 0, C = 0, so F = 0, A_sa0 = 0, A_sa1 = 0, B_sa0 = 0, B_sa1 = 1, C_sa0 = 0, C_sa1 = 1, n1_sa0 = 0, n1_sa1 = 1, F_sa0 = 0, F_sa1 = 1"><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>yes</td></tr><tr data-row="5" data-in="101" data-out="11111011101" data-say="A = 1, B = 0, C = 1, so F = 1, A_sa0 = 1, A_sa1 = 1, B_sa0 = 1, B_sa1 = 1, C_sa0 = 0, C_sa1 = 1, n1_sa0 = 1, n1_sa1 = 1, F_sa0 = 0, F_sa1 = 1"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>no</td></tr><tr class="kd-marked" data-row="6" data-in="110" data-out="10101110101" data-say="A = 1, B = 1, C = 0, so F = 1, A_sa0 = 0, A_sa1 = 1, B_sa0 = 0, B_sa1 = 1, C_sa0 = 1, C_sa1 = 1, n1_sa0 = 0, n1_sa1 = 1, F_sa0 = 0, F_sa1 = 1"><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>yes</td></tr><tr data-row="7" data-in="111" data-out="11111111101" data-say="A = 1, B = 1, C = 1, so F = 1, A_sa0 = 1, A_sa1 = 1, B_sa0 = 1, B_sa1 = 1, C_sa0 = 1, C_sa1 = 1, n1_sa0 = 1, n1_sa1 = 1, F_sa0 = 0, F_sa1 = 1"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>no</td></tr></tbody></table>
+</div>
+<p class="cap">Each column after F is F with one fault: column A_sa0 is the fault A/0, and so on. A row detects a fault where that column differs from F. The marked rows are the four-pattern set.</p>
+</div>
+</section>
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Pick a fault, find the rows where its column in the table above differs from F, then press its button to check.</p>
+<div class="panel" data-kit="stepper" data-kit-count="Fault {k} of {n}.">
+<ol data-kit-steps>
+<li>A/0: n1 is always 0, so F = C. Only row 110 differs.</li>
+<li>A/1: n1 = B, so F = B OR C. Only row 010 differs.</li>
+<li>B/0: n1 is always 0, so F = C. Only row 110 differs.</li>
+<li>B/1: n1 = A, so F = A OR C. Only row 100 differs.</li>
+<li>C/0: F = A AND B. Rows 001, 011 and 101 differ.</li>
+<li>C/1: F = 1. Rows 000, 010 and 100 differ.</li>
+<li>n1/0: F = C. Only row 110 differs.</li>
+<li>n1/1: F = 1. Rows 000, 010 and 100 differ.</li>
+<li>F/0: F = 0. The five rows where F should be 1 differ: 001, 011, 101, 110 and 111.</li>
+<li>F/1: F = 1. Rows 000, 010 and 100 differ.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Choose a fault">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">A/0</button>
+<button type="button" data-kit-at="1">A/1</button>
+<button type="button" data-kit-at="2">B/0</button>
+<button type="button" data-kit-at="3">B/1</button>
+<button type="button" data-kit-at="4">C/0</button>
+<button type="button" data-kit-at="5">C/1</button>
+<button type="button" data-kit-at="6">n1/0</button>
+<button type="button" data-kit-at="7">n1/1</button>
+<button type="button" data-kit-at="8">F/0</button>
+<button type="button" data-kit-at="9">F/1</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Choose a fault, or press Next.</p>
+</div>
+</div>
+<p>A/0, B/0 and n1/0 show only in row 110, which also catches F/0, and C/1, n1/1 and F/1 all show in exactly rows 000, 010 and 100: one pattern can catch several faults.</p>
+</div>
+</section>
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A test list names the fault "C stuck at 1". What does it describe?</legend>
+<label><input type="radio" name="q1" value="a"> A wire C inside the chip that is physically jammed</label>
+<label><input type="radio" name="q1" value="b"> Any defect that makes C read 1, whatever the defect really is</label>
+<label><input type="radio" name="q1" value="c"> A speck of dust that landed on wire C</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: a fault is a model of what the logic sees. Nothing has to be physically stuck.</li>
+<li data-kit-for="b" data-kit-right>Yes. It stands in for every defect whose only effect is to hold C at 1, such as a short to the supply, so the same patterns catch them all.</li>
+<li data-kit-for="c">Not quite: that is one possible defect. The fault describes its effect on the 0s and 1s, and many other defects share it.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>In F = (A AND B) OR C, which input row ABC exposes A stuck at 1?</legend>
+<label><input type="radio" name="q2" value="a"> 110</label>
+<label><input type="radio" name="q2" value="b"> 010</label>
+<label><input type="radio" name="q2" value="c"> 011</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: A is already 1 there, so holding it at 1 changes nothing. The fault is not activated.</li>
+<li data-kit-for="b" data-kit-right>Yes. A = 0 activates it, B = 1 passes it through the AND and C = 0 through the OR: good F = 0, faulty F = 1.</li>
+<li data-kit-for="c">Not quite: n1 becomes 1, but C = 1 already makes F = 1, so the error is blocked.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A circuit has 12 lines. How many single stuck-at faults does it have?</legend>
+<label><input type="radio" name="q3" value="a"> 12</label>
+<label><input type="radio" name="q3" value="b"> 24</label>
+<label><input type="radio" name="q3" value="c"> 531,440</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: each line can be stuck at 0 or at 1, two faults per line.</li>
+<li data-kit-for="b" data-kit-right>Yes. 2 × 12 = 24.</li>
+<li data-kit-for="c">Not quite: that is 3<sup>12</sup> - 1, every mix of faulty lines, from one line up to all twelve. The single fault assumption takes one at a time.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Which one row detects A/0, B/0 and n1/0 all at once?</legend>
+<label><input type="radio" name="q4" value="a"> 111</label>
+<label><input type="radio" name="q4" value="b"> 000</label>
+<label><input type="radio" name="q4" value="c"> 110</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: n1 is 1 there, but C = 1 makes F = 1 anyway, so the outputs match.</li>
+<li data-kit-for="b">Not quite: n1 is 0 there even in a good chip, so none of the three is activated.</li>
+<li data-kit-for="c" data-kit-right>Yes. All three make F = C, and only 110 has good F = 1 with C = 0.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Two lessons back, in From wafer to finished chip: why are packed chips tested again, hot and cold?</legend>
+<label><input type="radio" name="q5" value="a"> A chip must still work after packing, and chips in cars and planes must work in great heat and great cold</label>
+<label><input type="radio" name="q5" value="b"> Heating and cooling repairs chips that failed on the wafer</label>
+<label><input type="radio" name="q5" value="c"> Chips are only tested once they are packed</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. A chip must still work once it is packed, and chips in cars and planes must keep working in great heat and great cold.</li>
+<li data-kit-for="b">Not quite: a test only checks a chip, and chips that failed on the wafer are not packed at all.</li>
+<li data-kit-for="c">Not quite: chips are first checked on the wafer by needles, then again after packing.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A defect is a physical flaw; a fault model describes only what it does to the logic, such as one line stuck at 0 or 1. It stands in for many defects, not for all of them.</li>
+<li>A pattern detects a fault only when the good and faulty outputs differ: it must set the line opposite to its stuck value and let the error through to an output.</li>
+<li>Each line gives two single stuck-at faults, so n lines give 2n. F = (A AND B) OR C has 10, and four patterns catch them all.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-fault">fault</a></li>
+<li><a href="#term-fault-model">fault model</a></li>
+<li><a href="#term-stuck-at-fault">stuck-at fault</a></li>
+<li><a href="#term-single-fault-assumption">single fault assumption</a></li>
+<li><a href="#term-bridging-fault">bridging fault</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(4)</span></summary>
+<ol>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap4_lect04_defects_faults.pdf">Defect and Faults (CMPE 418, VLSI Design Verification and Testing)</a>, Chintan Patel, University of Maryland, Baltimore County, Fall 2004. Read on 9 December 2026.</li>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap4_lect05_faults.pdf">Faults (CMPE 418)</a>, Chintan Patel, University of Maryland, Baltimore County, Fall 2004. Read on 9 December 2026.</li>
+<li><a href="https://mooney.gatech.edu/Courses/ECE3170/lectures/18test.pdf">Testing (ECE 3060, VLSI and Advanced Digital Design)</a>, Vincent J. Mooney, Georgia Institute of Technology, 2000 to 2012. Read on 9 December 2026.</li>
+<li><a href="https://en.wikipedia.org/w/index.php?title=Stuck-at_fault&amp;oldid=1343009092">Stuck-at fault</a>, Wikipedia (background), last edited 11 March 2026. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 2 of 8 in Testing chips in the factory</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
