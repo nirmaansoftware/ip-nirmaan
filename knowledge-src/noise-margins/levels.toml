@@ -1,0 +1,45 @@
+# The central picture's question (blueprint row ec-07): a 0, 1, 0 sent at VOL = 0.1 V and VOH = 0.9 V,
+# with no noise, against the receiver's VIL = 0.35 V and VIH = 0.65 V and the forbidden zone between.
+# Teaching model, not a real logic family. Steps are exact, so two samples and the jumps draw them.
+samples = 2
+
+[x]
+quantity = "time"
+unit = "s"
+min = 0
+max = 3e-9
+tick = 1e-9
+
+[y]
+quantity = "voltage"
+unit = "V"
+min = 0
+max = 1
+tick = 0.2
+
+[[series]]
+name = "sent"
+label = "sent"
+model = "steps"
+at = [0, 1e-9, 2e-9]
+level = [0.1, 0.9, 0.1]
+
+[[band]]
+y = [0.35, 0.65]
+label = "forbidden zone"
+
+[[hline]]
+y = 0.1
+label = "VOL"
+
+[[hline]]
+y = 0.35
+label = "VIL"
+
+[[hline]]
+y = 0.65
+label = "VIH"
+
+[[hline]]
+y = 0.9
+label = "VOH"

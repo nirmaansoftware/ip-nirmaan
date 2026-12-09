@@ -1,0 +1,42 @@
+# Stop 5 (blueprint row ec-07): a slow edge. A 0 to 1.0 V step through an RC with τ = RC = 100 ps
+# (1 kΩ and 100 fF; teaching model, not a real process), and the times it crosses VIL = 0.35 V and
+# VIH = 0.65 V, solved by the rc model's inverse.
+
+samples = 41
+
+[x]
+quantity = "time"
+unit = "s"
+min = 0
+max = 2e-10
+tick = 5e-11
+
+[y]
+quantity = "voltage"
+unit = "V"
+min = 0
+max = 1
+tick = 0.2
+
+[[series]]
+name = "v"
+label = "v(t)"
+model = "rc"
+v0 = 0
+vf = 1.0
+r = 1000
+c = 100e-15
+
+[[band]]
+y = [0.35, 0.65]
+label = "forbidden zone"
+
+[[mark]]
+series = "v"
+label = "VIL"
+y = 0.35
+
+[[mark]]
+series = "v"
+label = "VIH"
+y = 0.65
