@@ -1,0 +1,52 @@
+# Try it: the same 1.0 V step and 50 fF with R1 = 1, 2 and 4 kOhm (tau = 50, 100 and 200 ps). Each
+# halfway mark is solved through the model's inverse: t = RC ln 2. 101 samples keep the three curves small.
+samples = 101
+
+[x]
+quantity = "time"
+unit = "s"
+min = 0
+max = 5e-10
+tick = 1e-10
+
+[y]
+quantity = "voltage"
+unit = "V"
+min = 0
+max = 1
+tick = 0.5
+
+[[series]]
+name = "r1"
+label = "1 kΩ"
+model = "rc"
+vf = 1.0
+r = 1000
+c = 50e-15
+[[series]]
+name = "r2"
+label = "2 kΩ"
+model = "rc"
+vf = 1.0
+r = 2000
+c = 50e-15
+[[series]]
+name = "r4"
+label = "4 kΩ"
+model = "rc"
+vf = 1.0
+r = 4000
+c = 50e-15
+
+[[mark]]
+series = "r1"
+label = "1 kΩ"
+y = 0.5
+[[mark]]
+series = "r2"
+label = "2 kΩ"
+y = 0.5
+[[mark]]
+series = "r4"
+label = "4 kΩ"
+y = 0.5

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test quality: coverage, escapes and defect level · IP Nirmaan Knowledge</title>
+<meta name="description" content="Why 99% fault coverage does not mean 99% of bad chips are caught.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/test-quality/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/test-quality/">
+<meta property="og:title" content="Test quality: coverage, escapes and defect level">
+<meta property="og:description" content="Why 99% fault coverage does not mean 99% of bad chips are caught.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kcv{max-width:34rem}.kcv svg{display:block;width:100%;height:auto;margin:0 0 var(--s2)}.kscroll{overflow-x:auto;margin:var(--s2) 0}.kd-table :is(th,td){text-align:center}.kd-table caption{font-size:var(--fs-small)}.kd-marked td{font-weight:700}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Making chips","item":"https://ip.nirmaan.online/knowledge/making-chips/"},{"@type":"ListItem","position":4,"name":"Test quality: coverage, escapes and defect level","item":"https://ip.nirmaan.online/knowledge/test-quality/"}]},{"@type":"LearningResource","name":"Test quality: coverage, escapes and defect level","description":"Why 99% fault coverage does not mean 99% of bad chips are caught.","url":"https://ip.nirmaan.online/knowledge/test-quality/","educationalLevel":"For students","timeRequired":"PT13M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/" aria-current="true">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/making-chips/">Making chips</a></li><li>Testing chips in the factory</li><li aria-current="page">Test quality: coverage, escapes and defect level</li></ol></nav>
+<p class="eyebrow">Lesson 7 of 8 in Testing chips in the factory · About 13 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Testing chips in the factory, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Test quality: coverage, escapes and defect level</h1>
+<p class="lead" id="in-one-line">A factory test checks a chip against a list of likely faults, so even a high score lets some bad chips through, and how many get through also depends on how many bad chips were made.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute the fault coverage of a test set: the faults it detects, divided by all the faults on the fault list;</li>
+<li>compute the defect level DL = 1 - Y<sup>(1 - T)</sup> and write it per million;</li>
+<li>explain why a coverage number alone does not say how many bad chips are shipped.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> How a defect looks to a tester: fault models and Yield: why big chips fail more often.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Same coverage, different yield</a></li><li><a href="#stop-1">Fault coverage: faults caught over faults listed</a></li><li><a href="#stop-2">Test escapes</a></li><li><a href="#stop-3">Defect level, per million</a></li><li><a href="#stop-4">DL = 1 - Y^(1 - T)</a></li><li><a href="#stop-5">Faults are not defects</a></li><li><a href="#stop-6">Yield loss: the other mistake</a></li><li><a href="#example">Worked example: one yield, three coverages</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>In F = AB + C, that is (A AND B) OR C, the input C is stuck at 1: it reads 1 whatever it is driven to. Which input rows ABC expose the fault?</summary><p>000, 010 and 100. With C held at 1, F is 1 in every row, so the rows that show it are the ones where the good F is 0.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Same coverage, different yield</h2>
+<div class="panel kpic" id="dlp" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}." data-kit-dim>
+<p>No factory test catches every bad chip. The share of bad chips among those that pass depends on two numbers: the fault coverage T, the share of the test's list of faults that its patterns catch, and the yield Y, the share of chips made with no defect (a flaw left in a chip as it was built). The picture draws a teaching model of it, DL = 1 - Y<sup>(1 - T)</sup>, for three yields, with T from 0.9 (90%) to 1 (100%).</p>
+<div class="kcv" data-kit-answer><svg xmlns="http://www.w3.org/2000/svg" class="kd kd-curve" id="dl" viewBox="0 0 480 296" role="img" aria-label="The defect level DL = 1 - Y^(1-T) against fault coverage T from 0.9 to 1, one line for each of three yields Y. Every line falls to 0 at T = 1, and the lower the yield, the higher the line. At T = 0.99: 0.001053 for Y = 0.9, 0.002229 for Y = 0.8 and 0.009121 for Y = 0.4. Teaching model."><text class="kd-cv-formula" x="8" y="18" text-anchor="start">DL = 1 - Y^(1-T)</text><text class="kd-cv-title" x="8" y="36" text-anchor="start">defect level DL</text><path class="kd-cv-axis" d="M64 44V244H384"/><path class="kd-tick" d="M64 244v6M128 244v6M192 244v6M256 244v6M320 244v6M384 244v6M64 244h-6M64 204h-6M64 164h-6M64 124h-6M64 84h-6M64 44h-6"/><text class="kd-cv-tick" x="64" y="266" text-anchor="middle">0.9</text><text class="kd-cv-tick" x="128" y="266" text-anchor="middle">0.92</text><text class="kd-cv-tick" x="192" y="266" text-anchor="middle">0.94</text><text class="kd-cv-tick" x="256" y="266" text-anchor="middle">0.96</text><text class="kd-cv-tick" x="320" y="266" text-anchor="middle">0.98</text><text class="kd-cv-tick" x="384" y="266" text-anchor="middle">1</text><text class="kd-cv-tick" x="54" y="248" text-anchor="end">0</text><text class="kd-cv-tick" x="54" y="208" text-anchor="end">0.02</text><text class="kd-cv-tick" x="54" y="168" text-anchor="end">0.04</text><text class="kd-cv-tick" x="54" y="128" text-anchor="end">0.06</text><text class="kd-cv-tick" x="54" y="88" text-anchor="end">0.08</text><text class="kd-cv-tick" x="54" y="48" text-anchor="end">0.1</text><text class="kd-cv-title" x="224" y="288" text-anchor="middle">fault coverage T</text><g class="kd-cv-state" id="dl-s0" data-state="0" data-kit-at="2" data-params="Y=0.4"><polyline class="kd-cv-line" points="64,68.9 69.3,71.7 74.7,74.5 80,77.3 85.3,80.1 90.7,82.9 96,85.7 101.3,88.5 106.7,91.3 112,94.1 117.3,97 122.7,99.8 128,102.6 133.3,105.5 138.7,108.3 144,111.2 149.3,114 154.7,116.9 160,119.7 165.3,122.6 170.7,125.5 176,128.4 181.3,131.2 186.7,134.1 192,137 197.3,139.9 202.7,142.8 208,145.7 213.3,148.6 218.7,151.5 224,154.4 229.3,157.4 234.7,160.3 240,163.2 245.3,166.1 250.7,169.1 256,172 261.3,175 266.7,177.9 272,180.9 277.3,183.8 282.7,186.8 288,189.8 293.3,192.7 298.7,195.7 304,198.7 309.3,201.7 314.7,204.7 320,207.7 325.3,210.7 330.7,213.7 336,216.7 341.3,219.7 346.7,222.7 352,225.8 357.3,228.8 362.7,231.8 368,234.9 373.3,237.9 378.7,240.9 384,244"/><circle class="kd-cv-pt kd-cv-mark" cx="64" cy="68.9" r="3" data-x="0.9" data-y="0.0875564634445"/><text class="kd-cv-val" x="70" y="62.9" text-anchor="start">0.08756</text><circle class="kd-cv-pt kd-cv-mark" cx="352" cy="225.8" r="3" data-x="0.99" data-y="0.00912105580819"/><text class="kd-cv-val" x="358" y="219.8" text-anchor="start">0.009121</text><circle class="kd-cv-pt kd-cv-mark" cx="380.8" cy="242.2" r="3" data-x="0.999" data-y="0.00091587106571"/><text class="kd-cv-val" x="386.8" y="236.2" text-anchor="start">0.0009159</text><text class="kd-cv-key" x="72" y="86.9" text-anchor="start">Y = 0.4</text></g><g class="kd-cv-state" id="dl-s1" data-state="1" data-kit-at="1" data-params="Y=0.8"><polyline class="kd-cv-line" points="64,199.9 69.3,200.6 74.7,201.3 80,202 85.3,202.8 90.7,203.5 96,204.2 101.3,205 106.7,205.7 112,206.4 117.3,207.2 122.7,207.9 128,208.6 133.3,209.3 138.7,210.1 144,210.8 149.3,211.5 154.7,212.3 160,213 165.3,213.7 170.7,214.5 176,215.2 181.3,215.9 186.7,216.7 192,217.4 197.3,218.1 202.7,218.9 208,219.6 213.3,220.3 218.7,221.1 224,221.8 229.3,222.5 234.7,223.3 240,224 245.3,224.8 250.7,225.5 256,226.2 261.3,227 266.7,227.7 272,228.4 277.3,229.2 282.7,229.9 288,230.7 293.3,231.4 298.7,232.1 304,232.9 309.3,233.6 314.7,234.4 320,235.1 325.3,235.8 330.7,236.6 336,237.3 341.3,238.1 346.7,238.8 352,239.5 357.3,240.3 362.7,241 368,241.8 373.3,242.5 378.7,243.3 384,244"/><circle class="kd-cv-pt kd-cv-mark" cx="64" cy="199.9" r="3" data-x="0.9" data-y="0.0220672314571"/><text class="kd-cv-val" x="70" y="193.9" text-anchor="start">0.02207</text><circle class="kd-cv-pt kd-cv-mark" cx="352" cy="239.5" r="3" data-x="0.99" data-y="0.00222894771172"/><circle class="kd-cv-pt kd-cv-mark" cx="380.8" cy="243.6" r="3" data-x="0.999" data-y="0.000223118656644"/><text class="kd-cv-key" x="72" y="217.9" text-anchor="start">Y = 0.8</text></g><g class="kd-cv-state" id="dl-s2" data-state="2" data-kit-at="0" data-params="Y=0.9"><polyline class="kd-cv-line" points="64,223 69.3,223.4 74.7,223.7 80,224.1 85.3,224.4 90.7,224.8 96,225.1 101.3,225.5 106.7,225.8 112,226.2 117.3,226.5 122.7,226.9 128,227.2 133.3,227.6 138.7,227.9 144,228.3 149.3,228.6 154.7,229 160,229.3 165.3,229.7 170.7,230 176,230.3 181.3,230.7 186.7,231 192,231.4 197.3,231.7 202.7,232.1 208,232.4 213.3,232.8 218.7,233.1 224,233.5 229.3,233.8 234.7,234.2 240,234.5 245.3,234.9 250.7,235.2 256,235.6 261.3,235.9 266.7,236.3 272,236.6 277.3,237 282.7,237.3 288,237.7 293.3,238 298.7,238.4 304,238.7 309.3,239.1 314.7,239.4 320,239.8 325.3,240.1 330.7,240.5 336,240.8 341.3,241.2 346.7,241.5 352,241.9 357.3,242.2 362.7,242.6 368,242.9 373.3,243.3 378.7,243.6 384,244"/><circle class="kd-cv-pt kd-cv-mark" cx="64" cy="223" r="3" data-x="0.9" data-y="0.0104807417938"/><circle class="kd-cv-pt kd-cv-mark" cx="352" cy="241.9" r="3" data-x="0.99" data-y="0.00105305030955"/><circle class="kd-cv-pt kd-cv-mark" cx="380.8" cy="243.8" r="3" data-x="0.999" data-y="0.000105354965434"/><text class="kd-cv-key" x="72" y="241" text-anchor="start">Y = 0.9</text></g></svg>
+</div>
+<ol data-kit-steps data-kit-answer>
+<li>Yield 0.9: at 99% fault coverage, DL = 1 - 0.9 to the power 0.01 = 0.00105, about 1,053 bad chips in every million that pass.</li>
+<li>Yield 0.8, the same 99% coverage: DL = 0.00223, about 2,229 per million.</li>
+<li>Yield 0.4: DL = 0.00912, about 9,121 per million, more than eight times as many as at 0.9. So more get through: the test did not change, but more of the chips it tested were bad.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Step through the three yields">
+<button type="button" data-kit-back>Back</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Fault coverage stays at 99%. Predict: if the yield falls from 0.9 to 0.4, do more bad chips get through the test, or fewer? Then press Next.</p>
+</div>
+</div>
+<p class="cap">Simplified model: it treats fault coverage as the chance of catching a defect, and defects as independent of each other; the real share of bad chips shipped is counted from chips that customers send back. The yields are teaching values, not a real process.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Fault coverage: faults caught over faults listed</h2>
+<p>A factory test sets a chip's inputs to a series of test patterns, each a set of 0s and 1s, and compares every output with the output the design should give. To judge a set of patterns, engineers use a list of faults. A fault is a simple stand-in for a defect, such as one line of the circuit stuck at 0 or stuck at 1 whatever drives it, written A/0 or A/1 (lesson 2 of this course, How a defect looks to a tester: fault models). A pattern detects a fault when the circuit with that fault gives a different output from the good circuit.</p>
+<p>The <dfn id="term-fault-coverage">fault coverage</dfn> of a test set is the number of faults it detects, divided by the number of faults on the list.</p>
+<p>Take lesson 2's circuit, F = AB + C: an AND gate drives the wire n1 from A and B, and an OR gate joins n1 and C into F. Its five lines, A, B, C, n1 and F, give ten single stuck-at faults, one faulty line at a time. The test set is two patterns, 110 and 010, the marked rows:</p>
+<div class="kscroll" tabindex="0" role="group" aria-label="Truth table of F = AB + C; scrolls sideways on a narrow screen"><table class="kd-table kd-tt-table" id="tq-tt-table"><caption>Truth table of F = AB + C with the two rows of the test set, 010 and 110, marked. Marked rows: 010, 110.</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-in">C</th><th scope="col" class="kd-out">F</th><th scope="col">marked</th></tr></thead><tbody><tr data-row="0" data-in="000" data-out="0" data-say="A = 0, B = 0, C = 0, so F = 0"><td>0</td><td>0</td><td>0</td><td>0</td><td>no</td></tr><tr data-row="1" data-in="001" data-out="1" data-say="A = 0, B = 0, C = 1, so F = 1"><td>0</td><td>0</td><td>1</td><td>1</td><td>no</td></tr><tr class="kd-marked" data-row="2" data-in="010" data-out="0" data-say="A = 0, B = 1, C = 0, so F = 0"><td>0</td><td>1</td><td>0</td><td>0</td><td>yes</td></tr><tr data-row="3" data-in="011" data-out="1" data-say="A = 0, B = 1, C = 1, so F = 1"><td>0</td><td>1</td><td>1</td><td>1</td><td>no</td></tr><tr data-row="4" data-in="100" data-out="0" data-say="A = 1, B = 0, C = 0, so F = 0"><td>1</td><td>0</td><td>0</td><td>0</td><td>no</td></tr><tr data-row="5" data-in="101" data-out="1" data-say="A = 1, B = 0, C = 1, so F = 1"><td>1</td><td>0</td><td>1</td><td>1</td><td>no</td></tr><tr class="kd-marked" data-row="6" data-in="110" data-out="1" data-say="A = 1, B = 1, C = 0, so F = 1"><td>1</td><td>1</td><td>0</td><td>1</td><td>yes</td></tr><tr data-row="7" data-in="111" data-out="1" data-say="A = 1, B = 1, C = 1, so F = 1"><td>1</td><td>1</td><td>1</td><td>1</td><td>no</td></tr></tbody></table>
+</div>
+<ul>
+<li>110: the good F is 1. A/0, B/0 and n1/0 all make n1 = 0, and F/0 holds F at 0, so each gives F = 0: four faults detected.</li>
+<li>010: the good F is 0. A/1 makes n1 = B = 1, and C/1, n1/1 and F/1 hold a 1 on the way to F, so each gives F = 1: four more.</li>
+<li>8 of the 10 faults are detected: a fault coverage of 80%. B/1 and C/0 are missed.</li>
+</ul>
+<p>The denominator is the list, so a coverage figure must say which list. Here it is all ten faults, none merged. Some lists merge equivalent faults, faults that exactly the same patterns detect: A/0, B/0 and n1/0 are one group, C/1, n1/1 and F/1 another, so ten faults become six groups. The same two patterns then detect 4 of 6, 67%, not 80%.</p>
+<p>Test tools may also report a test coverage, which leaves out of the denominator the faults shown to be undetectable, the ones no pattern can ever detect; for the same patterns it can then read higher than the fault coverage. On F = AB + C every fault is exposed by some row, so the two are equal here. The course Design for test: scan and ATPG takes this further.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Test escapes</h2>
+<p>A chip that holds a defect but passes every pattern is a <dfn id="term-test-escape">test escape</dfn>: it is shipped as a good chip. It can escape in two ways. The patterns may miss a fault on the list, as 110 and 010 miss B/1 and C/0. Or the defect may act like no fault on the list at all, so no pattern was ever aimed at it.</p>
+<p>So a coverage figure says what share of the listed faults the patterns catch, not what share of the bad chips.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Defect level, per million</h2>
+<p>The <dfn id="term-defect-level">defect level</dfn> is the share of bad chips among the chips that pass the test: the escapes divided by every chip that passes. Its denominator is the chips shipped, not the bad chips made.</p>
+<p>It is a small number, so it is usually written per million: multiply it by 1,000,000 (ppm, parts per million). A defect level of 0.002 is about 2,000 bad chips in every million shipped.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>DL = 1 - Y<sup>1 - T</sup></h2>
+<p>A model links the defect level DL to the yield Y, the share of chips made with no defect, and the fault coverage T, written as a fraction (0.99 for 99%): DL = 1 - Y<sup>(1 - T)</sup>.</p>
+<p>It holds only as far as its assumptions do. Defects land at random, each independently of the others, as in the Poisson yield model of lesson 4, Yield: why big chips fail more often. And the fault coverage stands for the chance that the test catches a defect, so at T = 1 every bad chip is caught.</p>
+<p>Check the two ends. At T = 0 the test catches nothing: DL = 1 - Y, the share of bad chips made, and every one of them ships. At T = 1, DL = 0. In between, a lower yield gives a higher defect level at the same coverage: more bad chips go into the test, so more come out of it.</p>
+<p>Y here is the true share of good chips. A test only estimates it: escapes pass, and a test can also fail a good chip (stop 6).</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: defects that cluster</summary>
+<p>Defects bunch together on real wafers, as lesson 4 shows. A clustered model gives DL = 1 - ((β + TAf) / (β + Af))<sup>β</sup>. Here f is the fault density, stuck-at faults per unit area, not the defect density D of lesson 4; A is the die area and β a clustering parameter, and Af and β are fitted to test data. It comes from Y(T) = (1 + TAf / β)<sup>-β</sup>, the share of chips that pass a test of coverage T, as DL = (Y(T) - Y(1)) / Y(T): passing chips that are not good, over all passing chips. As β grows it tends to 1 - Y<sup>(1 - T)</sup> with Y = e<sup>-Af</sup>. In this example, clustering lowers the defect level at the same yield: with β = 1 and Af = 0.25, the yield is 0.8, and 99% coverage gives 2,000 per million against the 2,229 of the model above.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Faults are not defects</h2>
+<p>Coverage counts faults on a list. Defects are physical flaws, and a fault model only stands in for them: some defects act like a listed fault, others like none. A defect that only makes a signal too slow, for example, can pass every pattern if the patterns are applied slowly. Such defects escape at any coverage, even 100%.</p>
+<p>So 100% fault coverage does not mean that no bad chip ships. The model gives DL = 0 at T = 1 only because it assumes that fault coverage is the chance of catching a defect. And two products at the same coverage can ship very different shares of bad chips: their yields differ, and so do the defects their fault lists miss.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: why real defect levels are hard to measure</summary>
+<p>The real defect level is counted from chips that fail in use and come back. That is slow: collecting enough returns takes about a year. Not every failed chip is sent back, some come back damaged by handling, and the level falls as time goes on. Factories also estimate it from their own test results, by fitting a model such as the clustered one to the share of chips that fail as coverage rises.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>Yield loss: the other mistake</h2>
+<p>A test can also be wrong the other way: it can fail a chip that has no defect. The <dfn id="term-yield-loss">yield loss</dfn> is the share of good chips that a test rejects. It is not 1 - Y: those chips are bad, and the test should fail them.</p>
+<p>An ideal test would pass every good chip and fail every bad one. A real test can make both mistakes, and they are counted apart: test escapes reach customers, and yield loss throws good chips away.</p>
+</div>
+</section>
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: one yield, three coverages</h2>
+<p>Teaching model, not a real process: Y = 0.8, so 20% of the chips made are bad.</p>
+<ul>
+<li>T = 0.9: 1 - T = 0.1 and 0.8<sup>0.1</sup> = 0.97793, so DL = 0.02207, about 22,067 bad chips per million shipped.</li>
+<li>T = 0.99: 0.8<sup>0.01</sup> = 0.99777, so DL = 0.00223, about 2,229 per million.</li>
+<li>T = 0.999: 0.8<sup>0.001</sup> = 0.99978, so DL = 0.000223, about 223 per million.</li>
+<li>Each step cuts the missed share, 1 - T, by ten, and the defect level falls by about ten too.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Add a third pattern, 100, to the test set 110 and 010 of stop 1. Which missed fault does it catch, and what is the fault coverage now? Then go back to the picture and step the yield at 99% coverage: what happens to the escapes each time the yield falls?</p>
+<div class="quiz kone">
+<details><summary>Show what happens</summary><p>100 catches B/1: B held at 1 makes n1 = A = 1, so F = 1 where the good F is 0. That is 9 of 10 faults, 90%. C/0 is still missed: only a row with C = 1 and A and B not both 1 (001, 011 or 101) shows it. At 99% coverage the stored defect levels are 1,053, 2,229 and 9,121 per million for yields 0.9, 0.8 and 0.4: each fall in yield lets more bad chips through.</p><div class="kscroll" tabindex="0" role="group" aria-label="Stored defect levels; scrolls sideways on a narrow screen"><table class="kd-table kd-cv-table" id="dl-table"><caption>Defect level at the marked fault coverages, for each yield</caption><thead><tr><th scope="col">State</th><th scope="col">fault coverage T</th><th scope="col">defect level DL</th></tr></thead><tbody><tr data-x="0.9" data-y="0.0875564634445" data-state="0"><th scope="row">Y = 0.4</th><td>0.9</td><td>0.08756</td></tr><tr data-x="0.99" data-y="0.00912105580819" data-state="0"><th scope="row">Y = 0.4</th><td>0.99</td><td>0.009121</td></tr><tr data-x="0.999" data-y="0.00091587106571" data-state="0"><th scope="row">Y = 0.4</th><td>0.999</td><td>0.0009159</td></tr><tr data-x="0.9" data-y="0.0220672314571" data-state="1"><th scope="row">Y = 0.8</th><td>0.9</td><td>0.02207</td></tr><tr data-x="0.99" data-y="0.00222894771172" data-state="1"><th scope="row">Y = 0.8</th><td>0.99</td><td>0.002229</td></tr><tr data-x="0.999" data-y="0.000223118656644" data-state="1"><th scope="row">Y = 0.8</th><td>0.999</td><td>0.0002231</td></tr><tr data-x="0.9" data-y="0.0104807417938" data-state="2"><th scope="row">Y = 0.9</th><td>0.9</td><td>0.01048</td></tr><tr data-x="0.99" data-y="0.00105305030955" data-state="2"><th scope="row">Y = 0.9</th><td>0.99</td><td>0.001053</td></tr><tr data-x="0.999" data-y="0.000105354965434" data-state="2"><th scope="row">Y = 0.9</th><td>0.999</td><td>0.0001054</td></tr></tbody></table>
+</div></details>
+</div>
+</div>
+</section>
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<fieldset class="kit-q">
+<legend>A test set detects 380 of the 400 faults on its fault list. What is its fault coverage?</legend>
+<label><input type="radio" name="q1" value="a"> 95%</label>
+<label><input type="radio" name="q1" value="b"> 5%</label>
+<label><input type="radio" name="q1" value="c"> It cannot be known without the yield</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: 380 / 400 = 0.95, faults detected over all faults on the list.</li>
+<li data-kit-for="b">Not quite: 5% is the share missed, 20 / 400. Coverage counts the faults detected: 380 / 400 = 95%.</li>
+<li data-kit-for="c">Not quite: fault coverage counts faults on a list and needs no yield: 380 / 400 = 95%. The yield matters for the defect level.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Teaching model: yield Y = 0.9 and fault coverage T = 0.95. About how many bad chips per million shipped does DL = 1 - Y<sup>(1 - T)</sup> give?</legend>
+<label><input type="radio" name="q2" value="a"> About 50,000</label>
+<label><input type="radio" name="q2" value="b"> About 100,000</label>
+<label><input type="radio" name="q2" value="c"> About 5,250</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 50,000 per million is 1 - T = 0.05. The model gives 1 - 0.9<sup>0.05</sup> = 0.00525, about 5,250.</li>
+<li data-kit-for="b">Not quite: 100,000 per million is 1 - Y, every bad chip shipped, which holds only at T = 0. Here DL = 1 - 0.9<sup>0.05</sup> = 0.00525.</li>
+<li data-kit-for="c" data-kit-right>Yes: 1 - 0.9<sup>0.05</sup> = 0.005254, and 0.005254 × 1,000,000 is about 5,254 per million, about 5,250.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Two different chips are both tested with 99% fault coverage. Do they ship the same share of bad chips?</legend>
+<label><input type="radio" name="q3" value="a"> Yes: the same coverage lets the same share through</label>
+<label><input type="radio" name="q3" value="b"> Not necessarily: their yields differ, and so do the defects their fault lists miss</label>
+<label><input type="radio" name="q3" value="c"> No: the bigger chip always ships fewer</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: coverage counts the listed faults caught, not the bad chips. The share that escapes also depends on how many bad chips were made.</li>
+<li data-kit-for="b" data-kit-right>Yes: at the same coverage a lower yield means more escapes (the picture: 1,053 against 9,121 per million), and defects that act like no listed fault escape anyway.</li>
+<li data-kit-for="c">Not quite: size alone does not decide it. A bigger chip usually has a lower yield, which at the same coverage lets more bad chips through, not fewer.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A test reaches 100% coverage of the single stuck-at faults. Can a bad chip still pass it?</legend>
+<label><input type="radio" name="q4" value="a"> Yes: a defect that acts like no listed fault still escapes</label>
+<label><input type="radio" name="q4" value="b"> No: 100% coverage catches every bad chip</label>
+<label><input type="radio" name="q4" value="c"> No: the formula gives DL = 0 at T = 1</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: the list holds stuck-at faults only, so a defect that, for example, only makes a signal slow can pass. The model's DL = 0 at T = 1 comes from treating fault coverage as the chance of catching a defect.</li>
+<li data-kit-for="b">Not quite: 100% means every fault on the list is detected. Defects are not faults, and some act like none on the list.</li>
+<li data-kit-for="c">Not quite: the formula gives 0 only because it assumes that fault coverage is the chance of catching a defect. Real defects can act like no listed fault.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>In Final test, burn-in and the bathtub curve, lesson 5 of this course, the failure rate of chips over their life is drawn as a bathtub curve: high at first and falling, then low and flat, then rising as parts wear out. Burn-in runs chips hot, at a raised voltage, before they ship, so that weak ones fail in the factory. Which part of the curve does it act on?</legend>
+<label><input type="radio" name="q5" value="a"> The early part, where the failure rate starts high and falls</label>
+<label><input type="radio" name="q5" value="b"> The low, flat middle</label>
+<label><input type="radio" name="q5" value="c"> The wear-out end</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: burn-in makes the weak chips that would fail early in use fail before they ship.</li>
+<li data-kit-for="b">Not quite: the flat middle is the long useful life. Burn-in aims at the weak chips that would fail early.</li>
+<li data-kit-for="c">Not quite: wearing a chip out is not the aim. Burn-in removes the weak chips that would fail early in use.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>Fault coverage is the faults detected divided by the faults on the list; change the list and the same patterns can get a different percentage.</li>
+<li>The defect level is the share of the chips that pass which are bad, written per million. DL = 1 - Y<sup>(1 - T)</sup>: at the same coverage, a lower yield lets more bad chips through.</li>
+<li>Coverage counts modelled faults, not defects: a defect that acts like no listed fault escapes even at 100%. A test can also fail good chips: that is yield loss.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-fault-coverage">fault coverage</a></li>
+<li><a href="#term-test-escape">test escape</a></li>
+<li><a href="#term-defect-level">defect level</a></li>
+<li><a href="#term-yield-loss">yield loss</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(8)</span></summary>
+<ol>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap1_lect00_testintro.pdf">CMPE 418 lecture: Introduction</a>, Chintan Patel, University of Maryland, Baltimore County, 2004. Read on 9 December 2026.</li>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap3_lect03_economics.pdf">CMPE 418 lecture: Test Economics</a>, Chintan Patel, University of Maryland, Baltimore County, 2004. Read on 9 December 2026.</li>
+<li><a href="https://mooney.gatech.edu/Courses/ECE3170/lectures/18test.pdf">ECE 3060 lecture: Testing</a>, Vincent Mooney, Georgia Institute of Technology, 2000 to 2012. Read on 9 December 2026.</li>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap4_lect05_faults.pdf">CMPE 418 lecture: Faults</a>, Chintan Patel, University of Maryland, Baltimore County, 2004. Read on 9 December 2026.</li>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap7_lect10_atpg3.pdf">CMPE 418 lecture: ATPG (third part)</a>, Chintan Patel, University of Maryland, Baltimore County, 2004. Read on 9 December 2026.</li>
+<li><a href="https://eng.auburn.edu/~nelsovp/courses/elec5250_6250/slides/Test_ATPG.pdf">ELEC 5250/6250 slides: Faults, Testing and Test Generation</a>, Victor P. Nelson, Auburn University, undated. Read on 9 December 2026.</li>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap1_lect01_overview.pdf">CMPE 418 lecture: Test Process Overview</a>, Chintan Patel, University of Maryland, Baltimore County, 2004. Read on 9 December 2026.</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr124.htm">NIST/SEMATECH e-Handbook of Statistical Methods, 8.1.2.4: Bathtub curve</a>, National Institute of Standards and Technology, undated. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 7 of 8 in Testing chips in the factory</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
