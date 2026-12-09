@@ -46,10 +46,10 @@
 <script src="/knowledge/kit/v1/quiz.js" defer></script>
 <!-- /knav:kit -->
 <!-- knav:head -->
-<meta name="robots" content="noindex" />
+<link rel="prefetch" href="/knowledge/lint-and-coding-style/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Seeing your design: a first testbench and waveform","item":"https://ip.nirmaan.online/knowledge/seeing-your-design/"}]},{"@type":"LearningResource","name":"Seeing your design: a first testbench and waveform","description":"A module with no ports that makes a clock, drives your design and records every change.","url":"https://ip.nirmaan.online/knowledge/seeing-your-design/","educationalLevel":"For students","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Writing hardware in Verilog and SystemVerilog","item":"https://ip.nirmaan.online/knowledge/verilog-and-systemverilog/"},{"@type":"ListItem","position":5,"name":"Seeing your design: a first testbench and waveform","item":"https://ip.nirmaan.online/knowledge/seeing-your-design/"}]},{"@type":"LearningResource","name":"Seeing your design: a first testbench and waveform","description":"A module with no ports that makes a clock, drives your design and records every change.","url":"https://ip.nirmaan.online/knowledge/seeing-your-design/","educationalLevel":"For students","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Writing hardware in Verilog and SystemVerilog","url":"https://ip.nirmaan.online/knowledge/verilog-and-systemverilog/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -127,9 +127,8 @@
 <header class="band hero">
 <div class="wrap">
 <!-- knav:crumbs -->
-<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Writing hardware in Verilog and SystemVerilog</li><li aria-current="page">Seeing your design: a first testbench and waveform</li></ol></nav>
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/verilog-and-systemverilog/">Writing hardware in Verilog and SystemVerilog</a></li><li aria-current="page">Seeing your design: a first testbench and waveform</li></ol></nav>
 <p class="eyebrow">Lesson 9 of 10 in Writing hardware in Verilog and SystemVerilog · About 12 minutes · For students</p>
-<p class="kdraft">Draft: this lesson belongs to Writing hardware in Verilog and SystemVerilog, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Seeing your design: a first testbench and waveform</h1>
@@ -145,7 +144,7 @@
 </div>
 <div class="kbefore" id="before">
 <!-- knav:before -->
-<p><b>Before this:</b> <a href="/knowledge/clock-signal/">The clock</a>, Resets and What synthesis ignores.</p>
+<p><b>Before this:</b> <a href="/knowledge/clock-signal/">The clock</a>, <a href="/knowledge/resets/">Resets</a> and What synthesis ignores.</p>
 <!-- /knav:before -->
 </div>
 </div>
@@ -505,9 +504,10 @@ counter_tb.sv:31: $finish called at 80 (1ns)</pre>
 </div>
 <nav class="pager" aria-label="Previous and next lesson">
 <div class="wrap">
-<p class="pager__where">Lesson 9 of 10 in Writing hardware in Verilog and SystemVerilog</p>
+<p class="pager__where">Lesson 9 of 10 in <a href="/knowledge/verilog-and-systemverilog/">Writing hardware in Verilog and SystemVerilog</a></p>
 <div class="kpager">
-<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+<a class="kpager__link kpager__prev" href="/knowledge/resets/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">Resets</b><span class="kpager__teaser">Giving every register a known first value, with or without the clock.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/lint-and-coding-style/" rel="next"><span class="kpager__dir">Next</span><b class="kpager__name">Lint and coding style</b><span class="kpager__teaser">A tool that reads your code for the mistakes a simulator lets through.</span></a>
 </div>
 </div>
 </nav>

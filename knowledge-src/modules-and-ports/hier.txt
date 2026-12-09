@@ -1,0 +1,67 @@
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \add4
+Used module:     \full_adder
+
+3.2. Analyzing design hierarchy..
+Top module:  \add4
+Used module:     \full_adder
+Removed 0 unused modules.
+
+4. Printing statistics.
+
+=== add4 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        8 wires
+       17 wire bits
+        8 public wires
+       17 public wire bits
+        5 ports
+       14 port bits
+        4 submodules
+        4   full_adder
+
+=== full_adder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       11 wires
+       11 wire bits
+        5 public wires
+        5 public wire bits
+        5 ports
+        5 port bits
+        6 cells
+        2   $and
+        1   $or
+        3   $xor
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+       24 add4
+        6 full_adder
+
+        +----------Count including submodules.
+        | 
+       52 wires
+       61 wire bits
+       28 public wires
+       37 public wire bits
+       25 ports
+       34 port bits
+        - memories
+        - memory bits
+        - processes
+       24 cells
+        8   $and
+        4   $or
+       12   $xor
+        4 submodules
+        4   full_adder
+
