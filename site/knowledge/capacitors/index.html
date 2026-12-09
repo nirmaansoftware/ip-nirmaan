@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacitors store charge · IP Nirmaan Knowledge</title>
+<meta name="description" content="Two plates, a gap, and why voltage cannot jump.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/capacitors/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/capacitors/">
+<meta property="og:title" content="Capacitors store charge">
+<meta property="og:description" content="Two plates, a gap, and why voltage cannot jump.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion: the question beside its answer on wide screens. */
+@layer pages {
+  .kpair { display: grid; gap: var(--s2); align-items: start; }
+  @media (min-width: 56rem) { .kpair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .kpic svg { max-width: 30rem; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Capacitors store charge","item":"https://ip.nirmaan.online/knowledge/capacitors/"}]},{"@type":"LearningResource","name":"Capacitors store charge","description":"Two plates, a gap, and why voltage cannot jump.","url":"https://ip.nirmaan.online/knowledge/capacitors/","educationalLevel":"For anyone","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Electricity for chips</li><li aria-current="page">Capacitors store charge</li></ol></nav>
+<p class="eyebrow">Lesson 3 of 7 in Electricity for chips · About 12 minutes · For anyone</p>
+<p class="kdraft">Draft: this lesson belongs to Electricity for chips, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Capacitors store charge</h1>
+<p class="lead" id="in-one-line">A capacitor stores charge on two conductors kept apart by an insulator, and its voltage can change only as fast as a current brings charge in or takes it out.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute the charge on a capacitor from its capacitance and voltage (Q = C &times; V), and its capacitance from a charge and a voltage;</li>
+<li>predict how capacitance changes with plate area, gap and insulator (C = &kappa; &times; &epsilon;<sub>0</sub> &times; area / gap);</li>
+<li>explain why a wire and the inputs it drives must fill with charge before their voltage changes, and compute the time at a given current (&Delta;t = C &times; &Delta;V / I).</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Charge, voltage and current.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (12)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Filling a capacitor from 1.0 V</a></li><li><a href="#stop-1">Two conductors and an insulator</a></li><li><a href="#stop-2">Q = C × V, and the farad</a></li><li><a href="#stop-3">Plate area, gap and dielectric</a></li><li><a href="#stop-4">Charge needs current, so voltage takes time</a></li><li><a href="#stop-5">Load capacitance: what a gate's output must fill</a></li><li><a href="#example">Worked example: 2 fF, then plates</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>From Charge, voltage and current: a current of 2 mA flows for 3 &micro;s. How much charge passes?</summary><p>6 nC. Q = I &times; t = 2 &times; 10<sup>-3</sup> A &times; 3 &times; 10<sup>-6</sup> s = 6 &times; 10<sup>-9</sup> C = 6 nC (n, nano, is 10<sup>-9</sup>).</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Filling a capacitor from 1.0 V</h2>
+<p>When the switch S1 closes, charge flows from the 1.0 V source V1 through R1 into C1, a capacitor: two plates kept apart by an insulator (stop 1), drawn as two short parallel lines, of 2 fF (femtofarads, stop 2). R1 is a resistor, a part that limits the current: 10 k&Omega;, ten thousand ohms. Three moments are drawn, one under the other; ground is the zero its labelled voltages are measured from.</p>
+<div class="panel kpic" id="ec03-player" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<div class="kpair">
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-schematic" id="ec03-fill" viewBox="0 0 430 876" role="img" aria-label="A 1.0 V source V1, a switch S1, a 10 kΩ resistor R1 and a 2 fF capacitor C1 to ground, in three states. 1, the moment S1 closes: C1 still at 0 V, the whole 1 V across R1, 100 µA flowing through R1 into C1. 2, much later: C1 at 1 V, no current. 3, S1 open again: C1 stays at 1 V, no current."><g class="kd-sch-state" id="ec03-fill-s0" data-state="0"><text class="kd-sch-caption" x="20" y="22" text-anchor="start">1. The moment S1 closes</text><g class="kd-part kd-part-source" id="ec03-fill-s0-p0" data-part="V1" data-kind="source" data-a="p" data-b="gnd"><path class="kd-wire" d="M60 76L60 120"/><path class="kd-wire" d="M60 152L60 196"/><circle class="kd-sym" cx="60" cy="136" r="16"/><path class="kd-sign" d="M56 128L64 128M60 124L60 132M56 144L64 144"/><g class="kd-sch-i"><path class="kd-sch-arrow" d="M36 148L36 124"/><polygon class="kd-head" points="36,124 41,134 31,134"/></g><text class="kd-sch-name" x="80" y="132" text-anchor="start">V1 1 V</text><text class="kd-sch-read" x="80" y="146" text-anchor="start">I = 100 µA</text></g><g class="kd-part kd-part-switch" id="ec03-fill-s0-p1" data-part="S1" data-kind="switch" data-a="p" data-b="s" data-closed="true"><path class="kd-wire" d="M60 76L104 76"/><path class="kd-wire" d="M136 76L180 76"/><path class="kd-sym" d="M104 76L136 76"/><circle class="kd-dot" cx="104" cy="76" r="2.5"/><circle class="kd-dot" cx="136" cy="76" r="2.5"/><text class="kd-sch-name" x="120" y="56" text-anchor="middle">S1 closed</text></g><g class="kd-part kd-part-resistor" id="ec03-fill-s0-p2" data-part="R1" data-kind="resistor" data-a="s" data-b="c"><path class="kd-wire" d="M180 76L220 76"/><path class="kd-wire" d="M260 76L300 76"/><path class="kd-sym" d="M220 76L223.3 69L230 83L236.7 69L243.3 83L250 69L256.7 83L260 76"/><g class="kd-sch-i"><path class="kd-sch-arrow" d="M228 100L252 100"/><polygon class="kd-head" points="252,100 242,105 242,95"/></g><text class="kd-sch-name" x="240" y="56" text-anchor="middle">R1 10 kΩ</text><text class="kd-sch-read" x="240" y="120" text-anchor="middle">I = 100 µA</text></g><g class="kd-part kd-part-capacitor" id="ec03-fill-s0-p3" data-part="C1" data-kind="capacitor" data-a="c" data-b="b"><path class="kd-wire" d="M300 76L300 131"/><path class="kd-wire" d="M300 141L300 196"/><path class="kd-sym" d="M286 131L314 131"/><path class="kd-sym" d="M286 141L314 141"/><g class="kd-sch-i"><path class="kd-sch-arrow" d="M276 124L276 148"/><polygon class="kd-head" points="276,148 271,138 281,138"/></g><text class="kd-sch-name" x="320" y="132" text-anchor="start">C1 2 fF</text><text class="kd-sch-read" x="320" y="146" text-anchor="start">I = 100 µA</text></g><g class="kd-part kd-part-wire" id="ec03-fill-s0-p4" data-part="" data-kind="wire" data-a="b" data-b="gnd"><path class="kd-wire" d="M300 196L60 196"/></g><path class="kd-ground" d="M60 196L60 208M48 208L72 208M52 213L68 213M56 218L64 218"/><text class="kd-sch-v" x="66" y="68" text-anchor="start">1 V</text><text class="kd-sch-v" x="306" y="68" text-anchor="start">0 V</text></g><g class="kd-sch-state" id="ec03-fill-s1" data-state="1"><text class="kd-sch-caption" x="20" y="314" text-anchor="start">2. Much later: C1 at 1 V</text><g class="kd-part kd-part-source" id="ec03-fill-s1-p0" data-part="V1" data-kind="source" data-a="p" data-b="gnd"><path class="kd-wire" d="M60 368L60 412"/><path class="kd-wire" d="M60 444L60 488"/><circle class="kd-sym" cx="60" cy="428" r="16"/><path class="kd-sign" d="M56 420L64 420M60 416L60 424M56 436L64 436"/><text class="kd-sch-name" x="80" y="424" text-anchor="start">V1 1 V</text><text class="kd-sch-read" x="80" y="438" text-anchor="start">I = 0 A</text></g><g class="kd-part kd-part-switch" id="ec03-fill-s1-p1" data-part="S1" data-kind="switch" data-a="p" data-b="s" data-closed="true"><path class="kd-wire" d="M60 368L104 368"/><path class="kd-wire" d="M136 368L180 368"/><path class="kd-sym" d="M104 368L136 368"/><circle class="kd-dot" cx="104" cy="368" r="2.5"/><circle class="kd-dot" cx="136" cy="368" r="2.5"/><text class="kd-sch-name" x="120" y="348" text-anchor="middle">S1 closed</text></g><g class="kd-part kd-part-resistor" id="ec03-fill-s1-p2" data-part="R1" data-kind="resistor" data-a="s" data-b="c"><path class="kd-wire" d="M180 368L220 368"/><path class="kd-wire" d="M260 368L300 368"/><path class="kd-sym" d="M220 368L223.3 361L230 375L236.7 361L243.3 375L250 361L256.7 375L260 368"/><text class="kd-sch-name" x="240" y="348" text-anchor="middle">R1 10 kΩ</text><text class="kd-sch-read" x="240" y="412" text-anchor="middle">I = 0 A</text></g><g class="kd-part kd-part-capacitor" id="ec03-fill-s1-p3" data-part="C1" data-kind="capacitor" data-a="c" data-b="b"><path class="kd-wire" d="M300 368L300 423"/><path class="kd-wire" d="M300 433L300 488"/><path class="kd-sym" d="M286 423L314 423"/><path class="kd-sym" d="M286 433L314 433"/><text class="kd-sch-name" x="320" y="424" text-anchor="start">C1 2 fF</text><text class="kd-sch-read" x="320" y="438" text-anchor="start">I = 0 A</text></g><g class="kd-part kd-part-wire" id="ec03-fill-s1-p4" data-part="" data-kind="wire" data-a="b" data-b="gnd"><path class="kd-wire" d="M300 488L60 488"/></g><path class="kd-ground" d="M60 488L60 500M48 500L72 500M52 505L68 505M56 510L64 510"/><text class="kd-sch-v" x="66" y="360" text-anchor="start">1 V</text><text class="kd-sch-v" x="306" y="360" text-anchor="start">1 V</text></g><g class="kd-sch-state" id="ec03-fill-s2" data-state="2"><text class="kd-sch-caption" x="20" y="606" text-anchor="start">3. S1 open again</text><g class="kd-part kd-part-source" id="ec03-fill-s2-p0" data-part="V1" data-kind="source" data-a="p" data-b="gnd"><path class="kd-wire" d="M60 660L60 704"/><path class="kd-wire" d="M60 736L60 780"/><circle class="kd-sym" cx="60" cy="720" r="16"/><path class="kd-sign" d="M56 712L64 712M60 708L60 716M56 728L64 728"/><text class="kd-sch-name" x="80" y="716" text-anchor="start">V1 1 V</text><text class="kd-sch-read" x="80" y="730" text-anchor="start">I = 0 A</text></g><g class="kd-part kd-part-switch" id="ec03-fill-s2-p1" data-part="S1" data-kind="switch" data-a="p" data-b="s" data-closed="false"><path class="kd-wire" d="M60 660L104 660"/><path class="kd-wire" d="M136 660L180 660"/><path class="kd-sym" d="M104 660L132 646"/><circle class="kd-dot" cx="104" cy="660" r="2.5"/><circle class="kd-dot" cx="136" cy="660" r="2.5"/><text class="kd-sch-name" x="120" y="640" text-anchor="middle">S1 open</text></g><g class="kd-part kd-part-resistor" id="ec03-fill-s2-p2" data-part="R1" data-kind="resistor" data-a="s" data-b="c"><path class="kd-wire" d="M180 660L220 660"/><path class="kd-wire" d="M260 660L300 660"/><path class="kd-sym" d="M220 660L223.3 653L230 667L236.7 653L243.3 667L250 653L256.7 667L260 660"/><text class="kd-sch-name" x="240" y="640" text-anchor="middle">R1 10 kΩ</text><text class="kd-sch-read" x="240" y="704" text-anchor="middle">I = 0 A</text></g><g class="kd-part kd-part-capacitor" id="ec03-fill-s2-p3" data-part="C1" data-kind="capacitor" data-a="c" data-b="b"><path class="kd-wire" d="M300 660L300 715"/><path class="kd-wire" d="M300 725L300 780"/><path class="kd-sym" d="M286 715L314 715"/><path class="kd-sym" d="M286 725L314 725"/><text class="kd-sch-name" x="320" y="716" text-anchor="start">C1 2 fF</text><text class="kd-sch-read" x="320" y="730" text-anchor="start">I = 0 A</text></g><g class="kd-part kd-part-wire" id="ec03-fill-s2-p4" data-part="" data-kind="wire" data-a="b" data-b="gnd"><path class="kd-wire" d="M300 780L60 780"/></g><path class="kd-ground" d="M60 780L60 792M48 792L72 792M52 797L68 797M56 802L64 802"/><text class="kd-sch-v" x="66" y="652" text-anchor="start">1 V</text><text class="kd-sch-v" x="186" y="652" text-anchor="start">1 V</text><text class="kd-sch-v" x="306" y="652" text-anchor="start">1 V</text></g></svg>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the picture">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">Charge</button>
+<button type="button" data-kit-at="1">Closing</button>
+<button type="button" data-kit-at="2">Later</button>
+<button type="button" data-kit-at="3">Open</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">C1 is 2 fF; charged to 0.5 V it would hold 1 fC. In state 2 it is at twice that voltage, 1 V. Predict its charge there, then press Next.</p>
+</div>
+</div>
+<div class="kans" data-kit-answer>
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-plot" id="ec03-qv" viewBox="0 0 518.8 324" role="img" aria-label="Charge against voltage for two capacitors, 2 fF and 4 fF: straight lines from zero, the 4 fF line twice as steep. Marked on the 2 fF line: 1 fC at 0.5 V and 2 fC at 1 V. The 4 fF line reaches 4 fC at 1 V. Drawn to explain; not a simulation run."><g class="kd-pl-state" id="ec03-qv-s0" data-state="0"><text class="kd-pl-title" x="4" y="18" text-anchor="start">charge</text><text class="kd-pl-title" x="276" y="290" text-anchor="middle">voltage</text><text class="kd-pl-tick" x="76" y="268" text-anchor="middle">0 V</text><text class="kd-pl-tick" x="176" y="268" text-anchor="middle">250 mV</text><text class="kd-pl-tick" x="276" y="268" text-anchor="middle">500 mV</text><text class="kd-pl-tick" x="376" y="268" text-anchor="middle">750 mV</text><text class="kd-pl-tick" x="476" y="268" text-anchor="middle">1 V</text><text class="kd-pl-tick" x="68" y="254" text-anchor="end">0 C</text><text class="kd-pl-tick" x="68" y="199" text-anchor="end">1 fC</text><text class="kd-pl-tick" x="68" y="144" text-anchor="end">2 fC</text><text class="kd-pl-tick" x="68" y="89" text-anchor="end">3 fC</text><text class="kd-pl-tick" x="68" y="34" text-anchor="end">4 fC</text><path class="kd-tick" d="M76 250v5M176 250v5M276 250v5M376 250v5M476 250v5M76 250h-5M76 195h-5M76 140h-5M76 85h-5M76 30h-5"/><path class="kd-pl-axis" d="M76 30V250H476"/><g class="kd-pl-series" data-series="c2" data-model="line"><polyline class="kd-pl-curve" points="76,250 476,140"/><text class="kd-pl-name" x="482" y="144" text-anchor="start">2 fF</text></g><g class="kd-pl-series" data-series="c4" data-model="line"><polyline class="kd-pl-curve" points="76,250 476,30"/><text class="kd-pl-name" x="482" y="34" text-anchor="start">4 fF</text></g><g class="kd-pl-mark" id="ec03-qv-s0-m0" data-series="c2" data-label="0.5 V" data-at="500 mV" data-value="1 fC"><path class="kd-pl-guide" d="M276 250V195H76"/><circle class="kd-dot" cx="276" cy="195" r="3.5"/><text class="kd-pl-ann" x="284" y="211" text-anchor="start">0.5 V: 1 fC</text></g><g class="kd-pl-mark" id="ec03-qv-s0-m1" data-series="c2" data-label="1 V" data-at="1 V" data-value="2 fC"><path class="kd-pl-guide" d="M476 250V140H76"/><circle class="kd-dot" cx="476" cy="140" r="3.5"/><text class="kd-pl-ann" x="468" y="132" text-anchor="end">1 V: 2 fC</text></g></g><text class="kd-note" x="4" y="316" text-anchor="start">Drawn to explain; not a simulation run</text></svg>
+</div>
+</div>
+<ol data-kit-steps data-kit-answer>
+<li>Twice the voltage, twice the charge: at 1 V, C1 holds Q = C &times; V = 2 fF &times; 1 V = 2 fC, twice the 1 fC it holds at 0.5 V. Each line on the plot is straight from zero, and its steepness is the capacitance: the 4 fF line holds twice the charge at every voltage, 4 fC at 1 V.</li>
+<li>State 1, the moment S1 closes: C1 is still at 0 V, because no charge has reached it yet. The whole 1 V is across R1, and 100 &micro;A flows through R1 into C1. The current is largest now and falls as C1 charges.</li>
+<li>State 2, much later: charge has flowed in until C1 is at 1 V, holding 2 fC. No voltage is left across R1, so no current flows: a charged capacitor passes no steady current.</li>
+<li>State 3, S1 open again: no path can carry the charge away, so the ideal C1 keeps its 2 fC and stays at 1 V.</li>
+</ol>
+</div>
+<p class="cap">Every voltage and current is solved from the circuit when the page is built, not measured, and the plot is computed from Q = C &times; V. Simplified model: an ideal capacitor that never leaks, plates with no edge effects, and a gate's whole load drawn as one capacitor to ground.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Two conductors and an insulator</h2>
+<p>A <dfn id="term-capacitor">capacitor</dfn> is two conductors kept apart by an insulator: often two flat metal plates with a thin layer of insulating material between them. The insulator between the plates is the <dfn id="term-dielectric">dielectric</dfn>.</p>
+<p>Put a voltage across a capacitor and charge flows onto one plate and off the other: one plate gains a charge +Q and the other is left with &minus;Q. No charge crosses the insulator. When we say a capacitor holds a charge Q, we mean this pair, +Q on one plate and &minus;Q on the other; the total stays zero. Charge flows only while the voltage changes; once the voltage is steady the current stops, as in state 2 of the picture.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Q = C &times; V, and the farad</h2>
+<p>The charge a capacitor holds grows in step with the voltage across it: double the voltage and the charge doubles. The fixed ratio between them is the capacitor's <dfn id="term-capacitance">capacitance</dfn>, C: how much charge it holds for each volt. For the ideal capacitors of this course, C is set by how the capacitor is built (stop 3), not by its charge or voltage.</p>
+<p class="mono">Q = C &times; V, and so C = Q / V.</p>
+<p>Capacitance is measured in the <dfn id="term-farad">farad</dfn> (F): 1 F holds 1 coulomb for each volt. One farad is enormous. Parts on a chip are tiny, so their capacitances are tiny too and are counted in femtofarads: 1 fF = 10<sup>-15</sup> F. The charges then come in femtocoulombs, 1 fC = 10<sup>-15</sup> C: C1's 2 fF at 1 V holds 2 fC.</p>
+<p>Two labels look alike: C in a formula is a capacitance, but C after a number is the coulomb (2 fC); V in a formula is a voltage, but V after a number is the volt.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Plate area, gap and dielectric</h2>
+<p>For an ideal parallel-plate capacitor, two flat plates facing each other across a gap much smaller than the plates, the capacitance is</p>
+<p class="mono">C = &kappa; &times; &epsilon;<sub>0</sub> &times; area / gap.</p>
+<p>Here &epsilon;<sub>0</sub>, about 8.85 &times; 10<sup>-12</sup> F/m, is the permittivity of a vacuum, and &kappa; (kappa) is the dielectric constant of the insulator, also called its relative permittivity: with it in the gap, the plates hold &kappa; times the charge they would hold across a vacuum at the same voltage. A vacuum has &kappa; = 1, air 1.0006, fused quartz 3.8 and glass 4.9 to 7.5. So twice the plate area gives twice the capacitance, half the gap gives twice the capacitance, and a dielectric with three times the &kappa; gives three times the capacitance. A smaller gap helps because the same voltage across a shorter distance pushes harder. &kappa; is not a measure of how well a material insulates.</p>
+<p>The formula ignores the field at the plates' edges, so it is an approximation; a chip's narrow wires need more than this formula.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Charge needs current, so voltage takes time</h2>
+<p>A capacitor's voltage is set by its charge: V = Q / C. To change the voltage, charge must flow in or out, and charge moves only as a current: in a time &Delta;t (delta t, a change in time) a current I moves a charge I &times; &Delta;t. A change &Delta;V in the voltage needs a charge C &times; &Delta;V, so at an average current I it takes</p>
+<p class="mono">&Delta;t = C &times; &Delta;V / I, or, turned round, I = C &times; &Delta;V / &Delta;t.</p>
+<p>A common mistake is to think that a capacitor's voltage can change instantly, like a switch. It cannot. At the moment S1 closes (state 1) C1 is still at 0 V, because no charge has reached it. Charge arrives through R1, 100 &micro;A at first, and C1's voltage rises only as it does. The bigger the capacitance, or the smaller the current, the longer the change takes. Once C1 is charged (state 2) nothing more flows: a charged capacitor blocks a steady current. Left alone (state 3), an ideal capacitor keeps its charge, and so its voltage.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: i = C dv/dt, and real capacitors</summary>
+<p>At any instant the current is i = C &times; dv/dt, where dv/dt is how fast the voltage is changing; &Delta;t = C &times; &Delta;V / I is the same rule for an average current. Real capacitors leak: no dielectric insulates perfectly, so a stored charge slowly drains away. Each has a working voltage, above which its dielectric breaks down. Capacitors side by side (in parallel) add their capacitances, like plates with more area; in series the total is smaller than the smallest of them, like a wider gap. Inside a transistor (<a href="/knowledge/inside-a-chip/">What is inside a chip?</a>), the terminal named the gate (not a logic gate) is a conductor over a thin insulator above the silicon: a capacitor too.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Load capacitance: what a gate's output must fill</h2>
+<p>On a chip, the output of a <a href="/knowledge/gates-and-truth-tables/">logic gate</a> is joined by a wire to the inputs of the next gates. Each of those inputs is, inside, the control terminal of transistors: a conductor over a thin insulator, so a small capacitor. The wire is a conductor with insulator between it and the silicon below, so it is a capacitor too, and the gate's own output adds its share. Everything a gate's output drives is capacitance it must fill or empty to change its output; together this is the gate's <dfn id="term-load-capacitance">load capacitance</dfn>, often written C<sub>L</sub>.</p>
+<p>To raise its output from 0 V to its supply voltage, VDD, the gate must push the charge C<sub>L</sub> &times; VDD in through its transistors, which can deliver only a limited current. By &Delta;t = C &times; &Delta;V / I, more load capacitance with the same current means a slower change. A gate that drives four inputs fills more capacitance than one that drives one, so its output changes more slowly, and a longer wire adds capacitance too. This course draws the whole load as one capacitor to ground, a simplification: part of a wire's capacitance is to the wires beside it.</p>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: 2 fF, then plates</h2>
+<ol>
+<li>Charge: C1, 2 fF at 1.0 V, holds Q = C &times; V = 2 &times; 10<sup>-15</sup> F &times; 1.0 V = 2 &times; 10<sup>-15</sup> C = 2 fC.</li>
+<li>Electrons: one electron carries about 1.6 &times; 10<sup>-19</sup> C, so 2 &times; 10<sup>-15</sup> / (1.6 &times; 10<sup>-19</sup>) = 12,500. The negative plate holds about 12,500 extra electrons, and the other plate is short of as many.</li>
+<li>Time: to raise C1 by 1.0 V in 20 ps (1 ps = 10<sup>-12</sup> s), the average current must be I = C &times; &Delta;V / &Delta;t = 2 &times; 10<sup>-15</sup> &times; 1.0 / (20 &times; 10<sup>-12</sup>) = 10<sup>-4</sup> A = 0.1 mA.</li>
+<li>Plates: 1 mm<sup>2</sup> (10<sup>-6</sup> m<sup>2</sup>) with a 1 &micro;m (10<sup>-6</sup> m) gap of air, &kappa; = 1.0006: C = 1.0006 &times; 8.85 &times; 10<sup>-12</sup> &times; 10<sup>-6</sup> / 10<sup>-6</sup> = 8.85531 &times; 10<sup>-12</sup> F, about 8.86 pF (1 pF = 10<sup>-12</sup> F). Taking air as a vacuum, &kappa; = 1, gives 8.85 pF, under 0.1% less.</li>
+<li>Half the gap, 0.5 &micro;m: twice the capacitance, about 17.7 pF.</li>
+</ol>
+<p>These numbers are a teaching model, not a real process.</p>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Change the plates of one capacitor, C1, joined to a 1.0 V source, and watch its capacitance and its charge. C comes from &kappa;, the area and the gap by the formula of stop 3, and Q = C &times; V, worked out when the page is built; each state starts from the first. The plates are a teaching model, not a real process.</p>
+<div class="panel kpic" id="ec03-try" data-kit="stepper" data-kit-count="State {k} of {n}.">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-schematic" id="ec03-plates" viewBox="0 0 310 1168" role="img" aria-label="A 1.0 V source V1 across a capacitor C1 whose plates set its capacitance, in four states. 1, κ = 1, area 100 µm², gap 0.1 µm: 8.85 fF holding 8.85 fC. 2, twice the area: 17.7 fF, 17.7 fC. 3, half the gap: 17.7 fF, 17.7 fC. 4, fused quartz, κ = 3.8: 33.6 fF, 33.6 fC."><g class="kd-sch-state" id="ec03-plates-s0" data-state="0"><text class="kd-sch-caption" x="20" y="22" text-anchor="start">1. κ = 1, area 100 µm², gap 0.1 µm</text><g class="kd-part kd-part-source" id="ec03-plates-s0-p0" data-part="V1" data-kind="source" data-a="p" data-b="gnd"><path class="kd-wire" d="M60 76L60 120"/><path class="kd-wire" d="M60 152L60 196"/><circle class="kd-sym" cx="60" cy="136" r="16"/><path class="kd-sign" d="M56 128L64 128M60 124L60 132M56 144L64 144"/><text class="kd-sch-name" x="80" y="132" text-anchor="start">V1 1 V</text></g><g class="kd-part kd-part-wire" id="ec03-plates-s0-p1" data-part="" data-kind="wire" data-a="p" data-b="c"><path class="kd-wire" d="M60 76L180 76"/></g><g class="kd-part kd-part-capacitor" id="ec03-plates-s0-p2" data-part="C1" data-kind="capacitor" data-a="c" data-b="b"><path class="kd-wire" d="M180 76L180 131"/><path class="kd-wire" d="M180 141L180 196"/><path class="kd-sym" d="M166 131L194 131"/><path class="kd-sym" d="M166 141L194 141"/><text class="kd-sch-name" x="200" y="132" text-anchor="start">C1 8.85 fF</text><text class="kd-sch-read" x="200" y="146" text-anchor="start">Q = 8.85 fC</text></g><g class="kd-part kd-part-wire" id="ec03-plates-s0-p3" data-part="" data-kind="wire" data-a="b" data-b="gnd"><path class="kd-wire" d="M180 196L60 196"/></g><path class="kd-ground" d="M60 196L60 208M48 208L72 208M52 213L68 213M56 218L64 218"/></g><g class="kd-sch-state" id="ec03-plates-s1" data-state="1"><text class="kd-sch-caption" x="20" y="314" text-anchor="start">2. Twice the area</text><g class="kd-part kd-part-source" id="ec03-plates-s1-p0" data-part="V1" data-kind="source" data-a="p" data-b="gnd"><path class="kd-wire" d="M60 368L60 412"/><path class="kd-wire" d="M60 444L60 488"/><circle class="kd-sym" cx="60" cy="428" r="16"/><path class="kd-sign" d="M56 420L64 420M60 416L60 424M56 436L64 436"/><text class="kd-sch-name" x="80" y="424" text-anchor="start">V1 1 V</text></g><g class="kd-part kd-part-wire" id="ec03-plates-s1-p1" data-part="" data-kind="wire" data-a="p" data-b="c"><path class="kd-wire" d="M60 368L180 368"/></g><g class="kd-part kd-part-capacitor" id="ec03-plates-s1-p2" data-part="C1" data-kind="capacitor" data-a="c" data-b="b"><path class="kd-wire" d="M180 368L180 423"/><path class="kd-wire" d="M180 433L180 488"/><path class="kd-sym" d="M166 423L194 423"/><path class="kd-sym" d="M166 433L194 433"/><text class="kd-sch-name" x="200" y="424" text-anchor="start">C1 17.7 fF</text><text class="kd-sch-read" x="200" y="438" text-anchor="start">Q = 17.7 fC</text></g><g class="kd-part kd-part-wire" id="ec03-plates-s1-p3" data-part="" data-kind="wire" data-a="b" data-b="gnd"><path class="kd-wire" d="M180 488L60 488"/></g><path class="kd-ground" d="M60 488L60 500M48 500L72 500M52 505L68 505M56 510L64 510"/></g><g class="kd-sch-state" id="ec03-plates-s2" data-state="2"><text class="kd-sch-caption" x="20" y="606" text-anchor="start">3. Half the gap</text><g class="kd-part kd-part-source" id="ec03-plates-s2-p0" data-part="V1" data-kind="source" data-a="p" data-b="gnd"><path class="kd-wire" d="M60 660L60 704"/><path class="kd-wire" d="M60 736L60 780"/><circle class="kd-sym" cx="60" cy="720" r="16"/><path class="kd-sign" d="M56 712L64 712M60 708L60 716M56 728L64 728"/><text class="kd-sch-name" x="80" y="716" text-anchor="start">V1 1 V</text></g><g class="kd-part kd-part-wire" id="ec03-plates-s2-p1" data-part="" data-kind="wire" data-a="p" data-b="c"><path class="kd-wire" d="M60 660L180 660"/></g><g class="kd-part kd-part-capacitor" id="ec03-plates-s2-p2" data-part="C1" data-kind="capacitor" data-a="c" data-b="b"><path class="kd-wire" d="M180 660L180 715"/><path class="kd-wire" d="M180 725L180 780"/><path class="kd-sym" d="M166 715L194 715"/><path class="kd-sym" d="M166 725L194 725"/><text class="kd-sch-name" x="200" y="716" text-anchor="start">C1 17.7 fF</text><text class="kd-sch-read" x="200" y="730" text-anchor="start">Q = 17.7 fC</text></g><g class="kd-part kd-part-wire" id="ec03-plates-s2-p3" data-part="" data-kind="wire" data-a="b" data-b="gnd"><path class="kd-wire" d="M180 780L60 780"/></g><path class="kd-ground" d="M60 780L60 792M48 792L72 792M52 797L68 797M56 802L64 802"/></g><g class="kd-sch-state" id="ec03-plates-s3" data-state="3"><text class="kd-sch-caption" x="20" y="898" text-anchor="start">4. Fused quartz, κ = 3.8</text><g class="kd-part kd-part-source" id="ec03-plates-s3-p0" data-part="V1" data-kind="source" data-a="p" data-b="gnd"><path class="kd-wire" d="M60 952L60 996"/><path class="kd-wire" d="M60 1028L60 1072"/><circle class="kd-sym" cx="60" cy="1012" r="16"/><path class="kd-sign" d="M56 1004L64 1004M60 1000L60 1008M56 1020L64 1020"/><text class="kd-sch-name" x="80" y="1008" text-anchor="start">V1 1 V</text></g><g class="kd-part kd-part-wire" id="ec03-plates-s3-p1" data-part="" data-kind="wire" data-a="p" data-b="c"><path class="kd-wire" d="M60 952L180 952"/></g><g class="kd-part kd-part-capacitor" id="ec03-plates-s3-p2" data-part="C1" data-kind="capacitor" data-a="c" data-b="b"><path class="kd-wire" d="M180 952L180 1007"/><path class="kd-wire" d="M180 1017L180 1072"/><path class="kd-sym" d="M166 1007L194 1007"/><path class="kd-sym" d="M166 1017L194 1017"/><text class="kd-sch-name" x="200" y="1008" text-anchor="start">C1 33.6 fF</text><text class="kd-sch-read" x="200" y="1022" text-anchor="start">Q = 33.6 fC</text></g><g class="kd-part kd-part-wire" id="ec03-plates-s3-p3" data-part="" data-kind="wire" data-a="b" data-b="gnd"><path class="kd-wire" d="M180 1072L60 1072"/></g><path class="kd-ground" d="M60 1072L60 1084M48 1084L72 1084M52 1089L68 1089M56 1094L64 1094"/></g></svg>
+<ol data-kit-steps>
+<li>&kappa; = 1, area 100 &micro;m<sup>2</sup>, gap 0.1 &micro;m: C1 is 8.85 fF and holds 8.85 fC at 1 V.</li>
+<li>Twice the area, 200 &micro;m<sup>2</sup>: 17.7 fF, holding 17.7 fC. Twice the capacitance.</li>
+<li>Back to 100 &micro;m<sup>2</sup>, with half the gap, 0.05 &micro;m: 17.7 fF and 17.7 fC, also twice the first.</li>
+<li>Back to the 0.1 &micro;m gap, filled with fused quartz, &kappa; = 3.8: about 33.6 fF and 33.6 fC, 3.8 times as much.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Choose a pair of plates">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">&kappa; = 1</button>
+<button type="button" data-kit-at="1">Area &times; 2</button>
+<button type="button" data-kit-at="2">Gap / 2</button>
+<button type="button" data-kit-at="3">&kappa; = 3.8</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Pick a state, or press Next.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A 5 fF capacitor is charged to 0.8 V. How much charge does it hold?</legend>
+<label><input type="radio" name="q1" value="a"> 4 fC</label>
+<label><input type="radio" name="q1" value="b"> 6.25 fC</label>
+<label><input type="radio" name="q1" value="c"> 5.8 fC</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. Q = C &times; V = 5 fF &times; 0.8 V = 4 fC.</li>
+<li data-kit-for="b">Not quite: that divides. The charge is capacitance times voltage.</li>
+<li data-kit-for="c">Not quite: that adds them. Multiply: 5 fF &times; 0.8 V = 4 fC.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A capacitor holds 3 pC at 1.5 V. What is its capacitance?</legend>
+<label><input type="radio" name="q2" value="a"> 4.5 pF</label>
+<label><input type="radio" name="q2" value="b"> 2 pF</label>
+<label><input type="radio" name="q2" value="c"> 0.5 pF</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that multiplies. Capacitance is charge per volt: C = Q / V.</li>
+<li data-kit-for="b" data-kit-right>Yes. C = Q / V = 3 pC / 1.5 V = 2 pF.</li>
+<li data-kit-for="c">Not quite: that divides the voltage by the charge. C = Q / V = 3 / 1.5 = 2 pF.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>An ideal parallel-plate capacitor gets plates of twice the area and a gap half as wide. What happens to its capacitance?</legend>
+<label><input type="radio" name="q3" value="a"> It stays the same: the two changes cancel.</label>
+<label><input type="radio" name="q3" value="b"> It doubles.</label>
+<label><input type="radio" name="q3" value="c"> It becomes four times as large.</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: both changes raise C; each alone doubles it.</li>
+<li data-kit-for="b">Not quite: each change alone doubles C; together they double it twice.</li>
+<li data-kit-for="c" data-kit-right>Yes. C = &kappa; &times; &epsilon;<sub>0</sub> &times; area / gap: twice the area doubles C, and half the gap doubles it again: 2 &times; 2 = 4.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>In a teaching model, a wire of 10 fF must rise by 1 V, and the gate driving it gives at most 0.1 mA. What is the shortest time the rise can take?</legend>
+<label><input type="radio" name="q4" value="a"> No time: the voltage can jump at once.</label>
+<label><input type="radio" name="q4" value="b"> 100 ps</label>
+<label><input type="radio" name="q4" value="c"> 1 ps</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the voltage rises only as charge flows in, and 10 fC at 0.1 mA takes time.</li>
+<li data-kit-for="b" data-kit-right>Yes. &Delta;t = C &times; &Delta;V / I = 10 &times; 10<sup>-15</sup> F &times; 1 V / 10<sup>-4</sup> A = 10<sup>-10</sup> s = 100 ps.</li>
+<li data-kit-for="c">Not quite: check the powers of ten. 10<sup>-14</sup> C / 10<sup>-4</sup> A = 10<sup>-10</sup> s, which is 100 ps.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>With the same current, why does a gate's output change more slowly when it drives four inputs than when it drives one?</legend>
+<label><input type="radio" name="q5" value="a"> Four inputs are more load capacitance to fill.</label>
+<label><input type="radio" name="q5" value="b"> Each input uses up part of the current.</label>
+<label><input type="radio" name="q5" value="c"> The voltage is shared out four ways.</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. Each input adds capacitance, so each volt of change needs more charge, and &Delta;t = C &times; &Delta;V / I grows with C.</li>
+<li data-kit-for="b">Not quite: current is not used up; its charge goes onto more capacitance.</li>
+<li data-kit-for="c">Not quite: every input rises to the same voltage; what grows is the charge needed.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From Charge, voltage and current: a current of 4 mA flows for 5 s. How much charge passes?</legend>
+<label><input type="radio" name="q6" value="a"> 0.8 mC</label>
+<label><input type="radio" name="q6" value="b"> 20 mC</label>
+<label><input type="radio" name="q6" value="c"> 20 C</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that divides the current by the time. Charge is current times time: Q = I &times; t.</li>
+<li data-kit-for="b" data-kit-right>Yes. Q = I &times; t = 4 mA &times; 5 s = 20 mC.</li>
+<li data-kit-for="c">Not quite: 4 mA is 4 &times; 10<sup>-3</sup> A, so the charge is 20 &times; 10<sup>-3</sup> C = 20 mC.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A capacitor is two conductors with an insulator, the dielectric, between them. It holds +Q on one and &minus;Q on the other, and Q = C &times; V, with C in farads; on chips, femtofarads.</li>
+<li>Capacitance grows with plate area and with the dielectric constant, and falls as the gap widens: C = &kappa; &times; &epsilon;<sub>0</sub> &times; area / gap for ideal parallel plates.</li>
+<li>A capacitor's voltage cannot jump: charge arrives only as a current, so a change takes &Delta;t = C &times; &Delta;V / I at an average current I. More load capacitance on a gate means a slower change.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-capacitor">capacitor</a></li>
+<li><a href="#term-dielectric">dielectric</a></li>
+<li><a href="#term-capacitance">capacitance</a></li>
+<li><a href="#term-farad">farad</a></li>
+<li><a href="#term-load-capacitance">load capacitance</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(5)</span></summary>
+<ol>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_13.html">Lessons in Electric Circuits, Volume I (DC), chapter 13: Capacitors</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_1.html">Lessons in Electric Circuits, Volume I (DC), chapter 1: Basic Concepts of Electricity</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/84f4b553fc6a1ddd7007465041c4e213_6002_l12.pdf">6.002 Circuits and Electronics, lecture 12: Capacitors and First-Order Systems</a>, MIT OpenCourseWare, Spring 2007. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2005/6bec6dd1b07b02a1a84098b78f068cc3_lec14.pdf">6.012 Microelectronic Devices and Circuits, lecture 14: Digital Circuits (III), CMOS</a>, MIT OpenCourseWare, Fall 2005. Read on 9 December 2026.</li>
+<li><a href="https://ocw.ece.cornell.edu/files/2019/06/4740_lecture09-wire-models.pdf">ECE 4740 Digital VLSI Design, lecture 9: Wire models</a>, Cornell University, 2018. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 3 of 7 in Electricity for chips</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

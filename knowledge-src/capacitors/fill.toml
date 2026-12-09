@@ -1,0 +1,66 @@
+# ec-03's central circuit (docs/knowledge-blueprints/electricity-for-chips.md): a 1.0 V source V1, a switch S1,
+# a 10 kOhm resistor R1 and a 2 fF capacitor C1. Three stored states: the moment S1 closes (C1 still
+# empty: stored = 0, so the drawer treats it as a 0 V source); much later, C1 at 1 V (stored = 1.0); S1
+# open again (C1 keeps its 1 V). knowledge_draw.py schematic solves every state; nothing
+# here is a simulator run. No charges are labelled: the charge is the predict question, answered by qv.toml.
+show = ["voltages", "currents"]
+
+[[node]]
+name = "p"
+x = 0
+y = 0
+[[node]]
+name = "s"
+x = 1
+y = 0
+[[node]]
+name = "c"
+x = 2
+y = 0
+[[node]]
+name = "b"
+x = 2
+y = 1
+[[node]]
+name = "gnd"
+x = 0
+y = 1
+
+[[part]]
+kind = "source"
+a = "p"
+b = "gnd"
+value = 1.0
+label = "V1"
+[[part]]
+kind = "switch"
+a = "p"
+b = "s"
+closed = true
+label = "S1"
+[[part]]
+kind = "resistor"
+a = "s"
+b = "c"
+value = 10000
+label = "R1"
+[[part]]
+kind = "capacitor"
+a = "c"
+b = "b"
+value = 2e-15
+stored = 0
+label = "C1"
+[[part]]
+kind = "wire"
+a = "b"
+b = "gnd"
+
+[[state]]
+name = "1. The moment S1 closes"
+[[state]]
+name = "2. Much later: C1 at 1 V"
+set = { C1 = { stored = 1.0 } }
+[[state]]
+name = "3. S1 open again"
+set = { S1 = { closed = false }, C1 = { stored = 1.0 } }
