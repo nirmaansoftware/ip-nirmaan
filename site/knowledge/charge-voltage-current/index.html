@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charge, voltage and current · IP Nirmaan Knowledge</title>
+<meta name="description" content="What moves in a wire, what pushes it, and how fast it flows.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/charge-voltage-current/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/charge-voltage-current/">
+<meta property="og:title" content="Charge, voltage and current">
+<meta property="og:description" content="What moves in a wire, what pushes it, and how fast it flows.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion: the question beside its answer on wide screens, and a table that scrolls sideways. */
+@layer pages {
+  .kloop { display: grid; gap: var(--s2); align-items: start; }
+  @media (min-width: 56rem) { .kloop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .kloop svg { max-width: 30rem; }
+  .kscroll { overflow-x: auto; max-width: 100%; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Charge, voltage and current","item":"https://ip.nirmaan.online/knowledge/charge-voltage-current/"}]},{"@type":"LearningResource","name":"Charge, voltage and current","description":"What moves in a wire, what pushes it, and how fast it flows.","url":"https://ip.nirmaan.online/knowledge/charge-voltage-current/","educationalLevel":"For anyone","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Electricity for chips</li><li aria-current="page">Charge, voltage and current</li></ol></nav>
+<p class="eyebrow">Lesson 1 of 7 in Electricity for chips · About 12 minutes · For anyone</p>
+<p class="kdraft">Draft: this lesson belongs to Electricity for chips, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Charge, voltage and current</h1>
+<p class="lead" id="in-one-line">Electric current is charge flowing round a closed loop, pushed by a voltage, and in one loop the same current flows at every point.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute a current from a charge and a time (I = Q / t), and a charge from a current and a time;</li>
+<li>compute the energy a charge gains or gives up across a voltage (E = Q &times; V);</li>
+<li>predict the current at any point of a single closed loop, and its conventional direction.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> nothing; this lesson starts from the beginning.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (12)</summary><ol><li><a href="#picture">One loop, three meters</a></li><li><a href="#stop-1">Charge and the coulomb</a></li><li><a href="#stop-2">Current is charge per second</a></li><li><a href="#stop-3">Which way current flows</a></li><li><a href="#stop-4">Voltage is energy per charge, between two points</a></li><li><a href="#stop-5">A closed loop, and the same current all the way round</a></li><li><a href="#stop-6">On a chip: VDD and ground</a></li><li><a href="#example">Worked example: 3 mA for 2 seconds</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band" id="picture">
+<div class="wrap">
+<h2>One loop, three meters</h2>
+<p>A 1.5 V source, V1, pushes charge round a loop: through a switch, S1, an ammeter, A1, a 500 Ω resistor, R1, a second ammeter, A2, and back along the return wire through a third, A3. An ammeter is a meter that reads the current flowing through it. A resistor is a part that holds the current back; its size is given in ohms (Ω), and how much it holds back is the next lesson's subject. The ground symbol at the bottom left marks V1's minus side as the zero every voltage in the picture is measured from.</p>
+<div class="panel kpic" id="ec01-player" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<div class="kloop">
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-schematic" id="ec01-q" viewBox="0 0 670 386" role="img" aria-label="The loop before any reading: a 1.5 V source V1, switch S1 closed, ammeter A1, a 500 ohm resistor R1, ammeter A2 after R1 and ammeter A3 on the return wire to the source&#x27;s minus terminal, which is marked as ground."><g class="kd-sch-state" id="ec01-q-s0" data-state="0"><g class="kd-part kd-part-source" id="ec01-q-s0-p0" data-part="V1" data-kind="source" data-a="p" data-b="gnd"><path class="kd-wire" d="M60 50L60 154"/><path class="kd-wire" d="M60 186L60 290"/><circle class="kd-sym" cx="60" cy="170" r="16"/><path class="kd-sign" d="M56 162L64 162M60 158L60 166M56 178L64 178"/><text class="kd-sch-name" x="80" y="166" text-anchor="start">V1 1.5 V</text></g><g class="kd-part kd-part-switch" id="ec01-q-s0-p1" data-part="S1" data-kind="switch" data-a="p" data-b="s" data-closed="true"><path class="kd-wire" d="M60 50L164 50"/><path class="kd-wire" d="M196 50L300 50"/><path class="kd-sym" d="M164 50L196 50"/><circle class="kd-dot" cx="164" cy="50" r="2.5"/><circle class="kd-dot" cx="196" cy="50" r="2.5"/><text class="kd-sch-name" x="180" y="30" text-anchor="middle">S1 closed</text></g><g class="kd-part kd-part-ammeter" id="ec01-q-s0-p2" data-part="A1" data-kind="ammeter" data-a="s" data-b="a"><path class="kd-wire" d="M300 50L346 50"/><path class="kd-wire" d="M374 50L420 50"/><circle class="kd-sym" cx="360" cy="50" r="14"/><text class="kd-sch-m" x="360" y="54.5" text-anchor="middle">A</text><text class="kd-sch-name" x="360" y="30" text-anchor="middle">A1</text></g><g class="kd-part kd-part-resistor" id="ec01-q-s0-p3" data-part="R1" data-kind="resistor" data-a="a" data-b="q"><path class="kd-wire" d="M420 50L460 50"/><path class="kd-wire" d="M500 50L540 50"/><path class="kd-sym" d="M460 50L463.3 43L470 57L476.7 43L483.3 57L490 43L496.7 57L500 50"/><text class="kd-sch-name" x="480" y="30" text-anchor="middle">R1 500 Ω</text></g><g class="kd-part kd-part-ammeter" id="ec01-q-s0-p4" data-part="A2" data-kind="ammeter" data-a="q" data-b="c"><path class="kd-wire" d="M540 50L540 156"/><path class="kd-wire" d="M540 184L540 290"/><circle class="kd-sym" cx="540" cy="170" r="14"/><text class="kd-sch-m" x="540" y="174.5" text-anchor="middle">A</text><text class="kd-sch-name" x="560" y="166" text-anchor="start">A2</text></g><g class="kd-part kd-part-ammeter" id="ec01-q-s0-p5" data-part="A3" data-kind="ammeter" data-a="c" data-b="e"><path class="kd-wire" d="M540 290L494 290"/><path class="kd-wire" d="M466 290L420 290"/><circle class="kd-sym" cx="480" cy="290" r="14"/><text class="kd-sch-m" x="480" y="294.5" text-anchor="middle">A</text><text class="kd-sch-name" x="480" y="270" text-anchor="middle">A3</text></g><g class="kd-part kd-part-wire" id="ec01-q-s0-p6" data-part="" data-kind="wire" data-a="e" data-b="gnd"><path class="kd-wire" d="M420 290L60 290"/></g><path class="kd-ground" d="M60 290L60 302M48 302L72 302M52 307L68 307M56 312L64 312"/></g></svg>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the loop">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">A2</button>
+<button type="button" data-kit-at="1">A3</button>
+<button type="button" data-kit-at="2">Direction</button>
+<button type="button" data-kit-at="3">S1 open</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">With S1 closed, A1, before the resistor, reads 3 mA. Predict what A2, after the resistor, reads, then press Next.</p>
+</div>
+</div>
+<div class="kans" data-kit-answer>
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-schematic" id="ec01-loop" viewBox="0 0 670 824" role="img" aria-label="The loop solved. Switch closed: the wire from the plus terminal through S1 and A1 to R1 is 1.5 V above ground and A1, A2 and A3 each read 3 mA; arrows show conventional current out of the plus terminal, through R1 and back to the minus terminal. Switch open: every meter reads 0 A; the wire before S1 is 1.5 V above ground and the wire after it 0 V, so the whole 1.5 V is across the open switch."><g class="kd-sch-state" id="ec01-loop-s0" data-state="0"><text class="kd-sch-caption" x="20" y="22" text-anchor="start">Switch closed</text><g class="kd-part kd-part-source" id="ec01-loop-s0-p0" data-part="V1" data-kind="source" data-a="p" data-b="gnd"><path class="kd-wire" d="M60 76L60 180"/><path class="kd-wire" d="M60 212L60 316"/><circle class="kd-sym" cx="60" cy="196" r="16"/><path class="kd-sign" d="M56 188L64 188M60 184L60 192M56 204L64 204"/><g class="kd-sch-i"><path class="kd-sch-arrow" d="M36 208L36 184"/><polygon class="kd-head" points="36,184 41,194 31,194"/></g><text class="kd-sch-name" x="80" y="192" text-anchor="start">V1 1.5 V</text><text class="kd-sch-read" x="80" y="206" text-anchor="start">I = 3 mA</text></g><g class="kd-part kd-part-switch" id="ec01-loop-s0-p1" data-part="S1" data-kind="switch" data-a="p" data-b="s" data-closed="true"><path class="kd-wire" d="M60 76L164 76"/><path class="kd-wire" d="M196 76L300 76"/><path class="kd-sym" d="M164 76L196 76"/><circle class="kd-dot" cx="164" cy="76" r="2.5"/><circle class="kd-dot" cx="196" cy="76" r="2.5"/><text class="kd-sch-name" x="180" y="56" text-anchor="middle">S1 closed</text></g><g class="kd-part kd-part-ammeter" id="ec01-loop-s0-p2" data-part="A1" data-kind="ammeter" data-a="s" data-b="a"><path class="kd-wire" d="M300 76L346 76"/><path class="kd-wire" d="M374 76L420 76"/><circle class="kd-sym" cx="360" cy="76" r="14"/><text class="kd-sch-m" x="360" y="80.5" text-anchor="middle">A</text><text class="kd-sch-name" x="360" y="56" text-anchor="middle">A1 3 mA</text></g><g class="kd-part kd-part-resistor" id="ec01-loop-s0-p3" data-part="R1" data-kind="resistor" data-a="a" data-b="q"><path class="kd-wire" d="M420 76L460 76"/><path class="kd-wire" d="M500 76L540 76"/><path class="kd-sym" d="M460 76L463.3 69L470 83L476.7 69L483.3 83L490 69L496.7 83L500 76"/><g class="kd-sch-i"><path class="kd-sch-arrow" d="M468 100L492 100"/><polygon class="kd-head" points="492,100 482,105 482,95"/></g><text class="kd-sch-name" x="480" y="56" text-anchor="middle">R1 500 Ω</text><text class="kd-sch-read" x="480" y="120" text-anchor="middle">I = 3 mA</text></g><g class="kd-part kd-part-ammeter" id="ec01-loop-s0-p4" data-part="A2" data-kind="ammeter" data-a="q" data-b="c"><path class="kd-wire" d="M540 76L540 182"/><path class="kd-wire" d="M540 210L540 316"/><circle class="kd-sym" cx="540" cy="196" r="14"/><text class="kd-sch-m" x="540" y="200.5" text-anchor="middle">A</text><text class="kd-sch-name" x="560" y="192" text-anchor="start">A2 3 mA</text></g><g class="kd-part kd-part-ammeter" id="ec01-loop-s0-p5" data-part="A3" data-kind="ammeter" data-a="c" data-b="e"><path class="kd-wire" d="M540 316L494 316"/><path class="kd-wire" d="M466 316L420 316"/><circle class="kd-sym" cx="480" cy="316" r="14"/><text class="kd-sch-m" x="480" y="320.5" text-anchor="middle">A</text><text class="kd-sch-name" x="480" y="296" text-anchor="middle">A3 3 mA</text></g><g class="kd-part kd-part-wire" id="ec01-loop-s0-p6" data-part="" data-kind="wire" data-a="e" data-b="gnd"><path class="kd-wire" d="M420 316L60 316"/></g><path class="kd-ground" d="M60 316L60 328M48 328L72 328M52 333L68 333M56 338L64 338"/><text class="kd-sch-v" x="66" y="68" text-anchor="start">1.5 V</text></g><g class="kd-sch-state" id="ec01-loop-s1" data-state="1"><text class="kd-sch-caption" x="20" y="434" text-anchor="start">Switch open</text><g class="kd-part kd-part-source" id="ec01-loop-s1-p0" data-part="V1" data-kind="source" data-a="p" data-b="gnd"><path class="kd-wire" d="M60 488L60 592"/><path class="kd-wire" d="M60 624L60 728"/><circle class="kd-sym" cx="60" cy="608" r="16"/><path class="kd-sign" d="M56 600L64 600M60 596L60 604M56 616L64 616"/><text class="kd-sch-name" x="80" y="604" text-anchor="start">V1 1.5 V</text><text class="kd-sch-read" x="80" y="618" text-anchor="start">I = 0 A</text></g><g class="kd-part kd-part-switch" id="ec01-loop-s1-p1" data-part="S1" data-kind="switch" data-a="p" data-b="s" data-closed="false"><path class="kd-wire" d="M60 488L164 488"/><path class="kd-wire" d="M196 488L300 488"/><path class="kd-sym" d="M164 488L192 474"/><circle class="kd-dot" cx="164" cy="488" r="2.5"/><circle class="kd-dot" cx="196" cy="488" r="2.5"/><text class="kd-sch-name" x="180" y="468" text-anchor="middle">S1 open</text></g><g class="kd-part kd-part-ammeter" id="ec01-loop-s1-p2" data-part="A1" data-kind="ammeter" data-a="s" data-b="a"><path class="kd-wire" d="M300 488L346 488"/><path class="kd-wire" d="M374 488L420 488"/><circle class="kd-sym" cx="360" cy="488" r="14"/><text class="kd-sch-m" x="360" y="492.5" text-anchor="middle">A</text><text class="kd-sch-name" x="360" y="468" text-anchor="middle">A1 0 A</text></g><g class="kd-part kd-part-resistor" id="ec01-loop-s1-p3" data-part="R1" data-kind="resistor" data-a="a" data-b="q"><path class="kd-wire" d="M420 488L460 488"/><path class="kd-wire" d="M500 488L540 488"/><path class="kd-sym" d="M460 488L463.3 481L470 495L476.7 481L483.3 495L490 481L496.7 495L500 488"/><text class="kd-sch-name" x="480" y="468" text-anchor="middle">R1 500 Ω</text><text class="kd-sch-read" x="480" y="532" text-anchor="middle">I = 0 A</text></g><g class="kd-part kd-part-ammeter" id="ec01-loop-s1-p4" data-part="A2" data-kind="ammeter" data-a="q" data-b="c"><path class="kd-wire" d="M540 488L540 594"/><path class="kd-wire" d="M540 622L540 728"/><circle class="kd-sym" cx="540" cy="608" r="14"/><text class="kd-sch-m" x="540" y="612.5" text-anchor="middle">A</text><text class="kd-sch-name" x="560" y="604" text-anchor="start">A2 0 A</text></g><g class="kd-part kd-part-ammeter" id="ec01-loop-s1-p5" data-part="A3" data-kind="ammeter" data-a="c" data-b="e"><path class="kd-wire" d="M540 728L494 728"/><path class="kd-wire" d="M466 728L420 728"/><circle class="kd-sym" cx="480" cy="728" r="14"/><text class="kd-sch-m" x="480" y="732.5" text-anchor="middle">A</text><text class="kd-sch-name" x="480" y="708" text-anchor="middle">A3 0 A</text></g><g class="kd-part kd-part-wire" id="ec01-loop-s1-p6" data-part="" data-kind="wire" data-a="e" data-b="gnd"><path class="kd-wire" d="M420 728L60 728"/></g><path class="kd-ground" d="M60 728L60 740M48 740L72 740M52 745L68 745M56 750L64 750"/><text class="kd-sch-v" x="66" y="480" text-anchor="start">1.5 V</text><text class="kd-sch-v" x="306" y="480" text-anchor="start">0 V</text></g></svg>
+</div>
+</div>
+<ol data-kit-steps data-kit-answer>
+<li>A2, after R1, reads 3 mA, the same as A1. R1 takes energy from the charge that passes through it, not the charge itself: all the charge that goes into R1 comes out of it.</li>
+<li>A3, on the return wire, reads 3 mA too. In a loop with no branches the current is equal at every point; the charge goes round and none of it is used up.</li>
+<li>The arrows show conventional current: out of V1's plus terminal, through S1, A1, R1, A2 and A3, and back into its minus terminal; inside V1 it runs from minus to plus. The electrons drift the other way round.</li>
+<li>Switch open: S1 is now a gap, so A1, A2 and A3 all read 0 A. The wire before S1 is still 1.5 V above ground and the wire after it is at 0 V: the whole 1.5 V is across the gap.</li>
+</ol>
+</div>
+<p class="cap">Every value is solved from the circuit when the page is built, not measured. Simplified model: ideal source and meters; wires with no resistance.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Charge and the coulomb</h2>
+<p>All matter is made of atoms, and atoms hold electrons, which carry a negative charge, and protons, which carry a positive charge. The property that makes these particles push and pull on each other is <dfn id="term-electric-charge">electric charge</dfn>: two negative charges repel, two positive charges repel, and a negative and a positive charge attract.</p>
+<p>Charge is measured in the <dfn id="term-coulomb">coulomb</dfn> (C). One electron carries about 1.6 &times; 10<sup>-19</sup> C, so one coulomb is the charge of about 1 / (1.6 &times; 10<sup>-19</sup>) = 6.25 &times; 10<sup>18</sup> electrons. In a metal, some electrons are only loosely held by their atoms and move about between them. When those free electrons are pushed to move together, charge flows.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Current is charge per second</h2>
+<p>The rate at which charge passes a point in a circuit is the <dfn id="term-current">current</dfn>: the charge Q that passes, divided by the time t it takes.</p>
+<p class="mono">I = Q / t, and so Q = I &times; t.</p>
+<p>The unit of current is the <dfn id="term-ampere">ampere</dfn> (A, often called the amp): 1 A is 1 coulomb passing each second. Small circuits like this one carry small currents, so you will often see milliamperes: 1 mA = 10<sup>-3</sup> A. The 3 mA in the picture means that 3 mC pass each meter every second, about 3 &times; 10<sup>-3</sup> / (1.6 &times; 10<sup>-19</sup>) = 1.875 &times; 10<sup>16</sup> electrons.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Which way current flows</h2>
+<p>The names "positive" and "negative" were given to the two kinds of charge long before anyone knew that the charges moving in a wire are electrons. Current was drawn as if positive charge moved, from the plus side of a source to the minus side, and that habit stayed. Current counted in that direction is <dfn id="term-conventional-current">conventional current</dfn>: out of a source's plus terminal, round the loop, and back into its minus terminal. Inside the source it is pushed from minus to plus.</p>
+<p>The electrons in a wire are negative, so they drift the opposite way: out of the minus terminal, round the loop, and into the plus terminal. A common mistake is to read a current arrow as the electrons' path. Both directions describe the same flow and give the same numbers; most engineering books, and the arrows in circuit symbols, use conventional current, and so does every arrow in this course.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Voltage is energy per charge, between two points</h2>
+<p>A source pushes charge round a loop by giving it energy, which the charge gives up again in the parts it passes through. The energy each coulomb of charge gains or gives up in moving between two points is the <dfn id="term-voltage">voltage</dfn> between them. The unit of voltage is the <dfn id="term-volt">volt</dfn> (V): 1 V is 1 joule (J, the unit of energy) for each coulomb. So a charge Q that moves across a voltage V gains or gives up the energy</p>
+<p class="mono">E = Q &times; V.</p>
+<p>In the picture each coulomb gains 1.5 J as V1 pushes it from minus to plus, and gives up those 1.5 J in R1, where they become heat. The ideal wires take none.</p>
+<p>Voltage is always measured between two points, as the drop of a waterfall is measured from its top to its foot. One point alone has no voltage. To give every point one number, a circuit picks one point as the shared zero and measures every voltage from it: that point is <dfn id="term-ground">ground</dfn>, at 0 V by choice. In the picture ground is V1's minus side, so the 1.5 V written at the top left means that the wire from V1's plus terminal through S1 and A1 to R1 is 1.5 V above ground. R1's other end is joined to ground by ideal meters and wires, so it is at 0 V, and the whole 1.5 V is across R1. If a point P is 1.2 V above ground and a point R is 0.5 V above ground, the voltage between P and R is 1.2 &minus; 0.5 = 0.7 V.</p>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>A closed loop, and the same current all the way round</h2>
+<p>Charge flows steadily only round a closed loop: an unbroken path from the source's plus terminal back to its minus terminal. Open a switch anywhere in the loop and there is a gap. The current then stops everywhere in the loop, not only past the gap, and the source's whole voltage appears across the gap, as step 4 of the picture shows.</p>
+<p>In one loop with no branches the current is equal at every point. No charge piles up inside a wire or a resistor, so in each second as much charge flows out of a part as flows in. That is why A1, A2 and A3 agree. A common mistake is to think that a resistor or a lamp uses up current, so that less comes back to the source than leaves it. What a resistor takes is energy: each coulomb leaves R1 with 1.5 J less than it arrived with, but as many coulombs leave R1 as arrive.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: slow electrons, a fast push</summary>
+<p>Each electron in a wire drifts along slowly, but the push reaches the whole loop almost at once, the way a tube packed end to end with marbles moves at both ends at once when one more marble is pushed in. So when a switch closes, current starts all round the loop together, though any one electron moves only a short way. Circuit analysis makes "no charge piles up inside a part" an assumption about every part it draws, and the equal readings of A1, A2 and A3 follow from it.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>On a chip: VDD and ground</h2>
+<p>In this course, the circuits on a chip run from one supply. The plus side of that supply is the chip's <dfn id="term-supply-voltage-vdd">supply voltage (VDD)</dfn>, and the minus side is ground. When a wire on a chip is given one voltage, it is measured from ground: a wire "at VDD" is VDD above ground, and a wire "at 0 V" is at ground.</p>
+<p>In the simplest logic gate, a NOT gate made of two transistors (the tiny switches from <a href="/knowledge/inside-a-chip/">What is inside a chip?</a>), the output is joined either to VDD or to ground: its output is VDD when its input is 0 V, and 0 V when its input is VDD. The current the circuits draw from VDD flows back to the supply through ground, so they too sit in a closed loop like the one in the picture. In this course's examples VDD is 1.0 V; that is a teaching model, not a real process.</p>
+</div>
+</section>
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: 3 mA for 2 seconds</h2>
+<p>The loop in the picture, with S1 closed, runs for 2 s.</p>
+<ol>
+<li>Charge: Q = I &times; t = 3 &times; 10<sup>-3</sup> A &times; 2 s = 6 &times; 10<sup>-3</sup> C = 6 mC.</li>
+<li>Electrons: about 6 &times; 10<sup>-3</sup> / (1.6 &times; 10<sup>-19</sup>) = 3.75 &times; 10<sup>16</sup> electrons.</li>
+<li>Energy: E = Q &times; V = 6 &times; 10<sup>-3</sup> C &times; 1.5 V = 9 &times; 10<sup>-3</sup> J = 9 mJ, gained in V1 and given up as heat in R1.</li>
+<li>A1, A2 and A3 each count the same 6 mC in those 2 s.</li>
+</ol>
+</div>
+</section>
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Close and open the switch, and read each meter in turn. Step through the six stored readings, or pick one.</p>
+<div class="panel kpic" id="ec01-try" data-kit="stepper" data-kit-count="Reading {k} of {n}.">
+<ol data-kit-steps>
+<li>Switch closed. A1, before R1, reads 3 mA.</li>
+<li>Switch closed. A2, after R1, reads 3 mA.</li>
+<li>Switch closed. A3, on the return wire, reads 3 mA.</li>
+<li>Switch open. A1 reads 0 A.</li>
+<li>Switch open. A2 reads 0 A.</li>
+<li>Switch open. A3 reads 0 A.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Choose a switch position and a meter">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">Closed, A1</button>
+<button type="button" data-kit-at="1">Closed, A2</button>
+<button type="button" data-kit-at="2">Closed, A3</button>
+<button type="button" data-kit-at="3">Open, A1</button>
+<button type="button" data-kit-at="4">Open, A2</button>
+<button type="button" data-kit-at="5">Open, A3</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Pick a reading, or press Next.</p>
+</div>
+</div>
+<p>Every value in the loop, as solved, is in this table. In it, p, s, a and q name stretches of wire: p runs from V1's plus terminal to S1, s from S1 to A1, a from A1 to R1 and q from R1 to A2, and gnd is ground. "3 mA, a to q" is conventional current through R1, from a to q.</p>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table of the loop's values; scrolls sideways on a narrow screen">
+<table class="kd-table kd-sch-table" id="ec01-loop-table"><caption>Every value in the loop, switch closed and switch open</caption><thead><tr><th scope="col">State</th><th scope="col">Part or node</th><th scope="col">Value</th><th scope="col">Current</th></tr></thead><tbody><tr data-state="0" data-item="node p"><td>Switch closed</td><th scope="row">node p</th><td>1.5 V</td><td></td></tr><tr data-state="0" data-item="V1"><td>Switch closed</td><th scope="row">V1, source</th><td>1.5 V</td><td>3 mA, gnd to p</td></tr><tr data-state="0" data-item="S1"><td>Switch closed</td><th scope="row">S1, switch</th><td>closed</td><td></td></tr><tr data-state="0" data-item="A1"><td>Switch closed</td><th scope="row">A1, ammeter</th><td>3 mA</td><td></td></tr><tr data-state="0" data-item="R1"><td>Switch closed</td><th scope="row">R1, resistor</th><td>500 Ω</td><td>3 mA, a to q</td></tr><tr data-state="0" data-item="A2"><td>Switch closed</td><th scope="row">A2, ammeter</th><td>3 mA</td><td></td></tr><tr data-state="0" data-item="A3"><td>Switch closed</td><th scope="row">A3, ammeter</th><td>3 mA</td><td></td></tr><tr data-state="1" data-item="node p"><td>Switch open</td><th scope="row">node p</th><td>1.5 V</td><td></td></tr><tr data-state="1" data-item="node s"><td>Switch open</td><th scope="row">node s</th><td>0 V</td><td></td></tr><tr data-state="1" data-item="V1"><td>Switch open</td><th scope="row">V1, source</th><td>1.5 V</td><td>0 A</td></tr><tr data-state="1" data-item="S1"><td>Switch open</td><th scope="row">S1, switch</th><td>open</td><td></td></tr><tr data-state="1" data-item="A1"><td>Switch open</td><th scope="row">A1, ammeter</th><td>0 A</td><td></td></tr><tr data-state="1" data-item="R1"><td>Switch open</td><th scope="row">R1, resistor</th><td>500 Ω</td><td>0 A</td></tr><tr data-state="1" data-item="A2"><td>Switch open</td><th scope="row">A2, ammeter</th><td>0 A</td><td></td></tr><tr data-state="1" data-item="A3"><td>Switch open</td><th scope="row">A3, ammeter</th><td>0 A</td><td></td></tr></tbody></table>
+</div>
+<div class="quiz kone">
+<details><summary>What to look for</summary><p>In each switch position the three meters agree: 3 mA everywhere with S1 closed, 0 A everywhere with it open. Where a meter sits in a single loop never changes its reading. One gap anywhere stops the current in the whole loop.</p></details>
+</div>
+</div>
+</section>
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A current of 0.5 mA flows for 4 s. How much charge passes a point in the wire?</legend>
+<label><input type="radio" name="q1" value="a"> 0.125 mC</label>
+<label><input type="radio" name="q1" value="b"> 2 mC</label>
+<label><input type="radio" name="q1" value="c"> 2 C</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that divides the current by the time. Charge is current times time: Q = I &times; t.</li>
+<li data-kit-for="b" data-kit-right>Yes. Q = I &times; t = 0.5 mA &times; 4 s = 2 mC, that is 2 &times; 10<sup>-3</sup> C.</li>
+<li data-kit-for="c">Not quite: the current is 0.5 mA, not 0.5 A, so the charge is 2 mC, a thousandth of 2 C.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A charge of 3 C moves across a voltage of 1.2 V. How much energy does it gain or give up?</legend>
+<label><input type="radio" name="q2" value="a"> 3.6 J</label>
+<label><input type="radio" name="q2" value="b"> 2.5 J</label>
+<label><input type="radio" name="q2" value="c"> 4.2 J</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. E = Q &times; V = 3 C &times; 1.2 V = 3.6 J: 1.2 J for each of the 3 coulombs.</li>
+<li data-kit-for="b">Not quite: that divides the charge by the voltage. Energy is charge times voltage.</li>
+<li data-kit-for="c">Not quite: that adds the charge and the voltage. A volt is a joule per coulomb, so multiply them.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>In a single loop, a meter just before a lamp reads 0.3 A. What does a meter just after the lamp read?</legend>
+<label><input type="radio" name="q3" value="a"> Less than 0.3 A, because the lamp uses some of the current</label>
+<label><input type="radio" name="q3" value="b"> 0.3 A</label>
+<label><input type="radio" name="q3" value="c"> 0 A, because the lamp uses all of the current</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the lamp takes energy from the charge, not the charge. As much charge leaves the lamp each second as enters it.</li>
+<li data-kit-for="b" data-kit-right>Yes. In one loop with no branches the current is equal at every point, before and after the lamp.</li>
+<li data-kit-for="c">Not quite: if no current came out of the lamp, none could go in. The loop carries 0.3 A all the way round.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>In a loop, the electrons leave the source's minus terminal. Which way does conventional current flow outside the source?</legend>
+<label><input type="radio" name="q4" value="a"> Out of the minus terminal, round the loop, into the plus terminal</label>
+<label><input type="radio" name="q4" value="b"> Out of the plus terminal, round the loop, into the minus terminal</label>
+<label><input type="radio" name="q4" value="c"> Both ways at once, since it has no direction</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is the electrons' path. Conventional current is counted the other way.</li>
+<li data-kit-for="b" data-kit-right>Yes. Conventional current runs from plus to minus outside the source, against the electrons.</li>
+<li data-kit-for="c">Not quite: a current in a loop has one direction. Conventional current and electron flow name opposite directions for the same flow.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Point X is 0.8 V above ground and point Y is 0.3 V above ground. What is the voltage between X and Y?</legend>
+<label><input type="radio" name="q5" value="a"> 1.1 V</label>
+<label><input type="radio" name="q5" value="b"> 0.5 V</label>
+<label><input type="radio" name="q5" value="c"> 0.8 V</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that adds the two. Both are measured from ground, so the voltage between them is their difference.</li>
+<li data-kit-for="b" data-kit-right>Yes. 0.8 &minus; 0.3 = 0.5 V: X is 0.5 V above Y.</li>
+<li data-kit-for="c">Not quite: 0.8 V is X measured from ground. Measured from Y, which is 0.3 V above ground, X is 0.5 V higher.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From "What is inside a chip?": two switches in a row feed a lamp. Why is the lamp dark when either switch is off?</legend>
+<label><input type="radio" name="q6" value="a"> An off switch is a gap, and current needs a loop with no gap</label>
+<label><input type="radio" name="q6" value="b"> The off switch uses up the current before it reaches the lamp</label>
+<label><input type="radio" name="q6" value="c"> The lamp needs the voltages of both switches added together</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. With either switch off the loop is broken, so no current flows anywhere in it, and the lamp is dark.</li>
+<li data-kit-for="b">Not quite: a switch does not use up current. Off, it is a gap, and current stops in the whole loop.</li>
+<li data-kit-for="c">Not quite: a switch adds no voltage; the source gives the push. An off switch breaks the loop.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>Charge is counted in coulombs; one electron carries about 1.6 &times; 10<sup>-19</sup> C. Current is charge per second, I = Q / t, in amperes.</li>
+<li>Voltage is energy per coulomb between two points, so E = Q &times; V. Ground is the shared zero, and on a chip VDD is the supply above it.</li>
+<li>Current needs a closed loop, and in one loop it is the same everywhere. Conventional current runs out of plus, round the loop, into minus; the electrons drift the other way.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-electric-charge">electric charge</a></li>
+<li><a href="#term-coulomb">coulomb</a></li>
+<li><a href="#term-current">current</a></li>
+<li><a href="#term-ampere">ampere</a></li>
+<li><a href="#term-conventional-current">conventional current</a></li>
+<li><a href="#term-voltage">voltage</a></li>
+<li><a href="#term-volt">volt</a></li>
+<li><a href="#term-ground">ground</a></li>
+<li><a href="#term-supply-voltage-vdd">supply voltage (VDD)</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(6)</span></summary>
+<ol>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_1.html">Lessons in Electric Circuits, Volume I (DC), chapter 1: Basic Concepts of Electricity</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_2.html">Lessons in Electric Circuits, Volume I (DC), chapter 2: Ohm's Law</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_8.html">Lessons in Electric Circuits, Volume I (DC), chapter 8: DC Metering Circuits</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/f6ad70417c73f585b7ca065153d25d25_6002_l1.pdf">6.002 Circuits and Electronics, lecture 1: Introduction and Lumped Circuit Abstraction</a>, MIT OpenCourseWare, Spring 2007. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/99b2a662083d1b1f487c55ea0f0d0220_6002_l2.pdf">6.002 Circuits and Electronics, lecture 2: Basic Circuit Analysis Method</a>, MIT OpenCourseWare, Spring 2007. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2005/6bec6dd1b07b02a1a84098b78f068cc3_lec14.pdf">6.012 Microelectronic Devices and Circuits, lecture 14: Digital Circuits (III), CMOS</a>, MIT OpenCourseWare, Fall 2005. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 1 of 7 in Electricity for chips</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
