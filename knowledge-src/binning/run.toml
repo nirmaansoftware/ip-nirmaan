@@ -1,0 +1,6 @@
+# Drawings only (knowledge-src/README.md, "Drawing without a run"): the wafer map of the central picture,
+# pasted into the page byte for byte.
+[[picture]]
+out = "probe-bins.svg"
+argv = ["wafer", "--spec", "probe-bins.toml", "--id", "pb",
+        "--label", "Wafer map of the teaching wafer after probe: 60 whole dies, each marked with its soft bin. 51 pass; 2 fail continuity, 3 fail leakage and 4 fail function, each drawn with its own hatching."]
