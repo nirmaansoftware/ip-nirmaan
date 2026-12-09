@@ -30,8 +30,9 @@ files are shown on the page as code, byte for byte: `dff.sv`, `drive_tb.sv`, `ra
 - `round_tb.sv`: `always #3.6 clk = ~clk;` under `timescale 1ns/1ns`, for Check yourself question 5:
   prints PASS when the clock rises at 4 and 12 ns (period 8 ns). Not shown, nothing drawn.
 - `cb_tb.sv`: the same flip-flop driven through a clocking block (`default input #1step output #2;`).
-  Verilator lints it with `-Wno-fatal`: it reports UNUSEDSIGNAL on the clocking output d and UNDRIVEN on
-  the clocking input q, though the bench drives d and reads q through them. The last step shows that
+  Without a waiver Verilator's lint reports UNUSEDSIGNAL on the clocking output d and UNDRIVEN on the
+  clocking input q, though the bench drives d and reads q through them; the file waives exactly those two
+  rules around the two declarations (`lint_off`/`lint_on`, as rtl-10 teaches), so it lints clean under `-Wall`. The last step shows that
   this Icarus Verilog stops on it with a syntax error. The recorder runs no Verilator-built simulation,
   so no run of it is recorded.
 - `run.toml`, `run-record.json`: the 18 steps (lint, `iverilog` and `vvp` per bench; the last step

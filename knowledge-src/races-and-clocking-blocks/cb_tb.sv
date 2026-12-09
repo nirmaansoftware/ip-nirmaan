@@ -11,8 +11,13 @@ module cb_tb;
 
     clocking cb @(posedge clk);
         default input #1step output #2;
+        // Waiver: Verilator's lint misreads these clocking signals.
+        /* verilator lint_off UNUSEDSIGNAL */
+        /* verilator lint_off UNDRIVEN */
         output d;
         input q;
+        /* verilator lint_on UNDRIVEN */
+        /* verilator lint_on UNUSEDSIGNAL */
     endclocking
 
     initial begin

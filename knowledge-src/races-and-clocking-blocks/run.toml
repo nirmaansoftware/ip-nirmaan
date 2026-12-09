@@ -6,8 +6,8 @@
 # One flip-flop (dff.sv), clk rising at 5, 15 and 25 ns, driven five ways. race_tb.sv is wrong on purpose:
 # it sets d1 and d2 with = at the moment the flip-flops sample them; it lints clean (lint does not see a
 # race) and prints the values it saw with no check, since a race has no single right answer. cb_tb.sv uses
-# a clocking block: Verilator lints it (with -Wno-fatal: it reports UNUSEDSIGNAL on the clocking output d
-# and UNDRIVEN on the clocking input q), and the last step shows that this Icarus Verilog does not compile
+# a clocking block: Verilator lints it under -Wall (the file waives UNUSEDSIGNAL on the clocking output d
+# and UNDRIVEN on the clocking input q, which lint reports wrongly), and the last step shows that this Icarus Verilog does not compile
 # it (syntax error, exit non-zero). The recorder runs no Verilator-built simulation, so no run of cb_tb.sv
 # is recorded.
 
@@ -30,7 +30,7 @@ steps = [
   ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "round_tb.sv"],
   ["iverilog", "-g2012", "-Wall", "-o", "round.vvp", "round_tb.sv"],
   ["vvp", "-n", "round.vvp"],
-  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "--timing", "cb_tb.sv", "dff.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "cb_tb.sv", "dff.sv"],
   ["iverilog", "-g2012", "-Wall", "-o", "cb.vvp", "dff.sv", "cb_tb.sv"],
 ]
 

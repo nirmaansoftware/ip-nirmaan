@@ -49,7 +49,7 @@
 <meta name="robots" content="noindex" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Driving at the right time: races and clocking blocks","item":"https://ip.nirmaan.online/knowledge/races-and-clocking-blocks/"}]},{"@type":"LearningResource","name":"Driving at the right time: races and clocking blocks","description":"Change an input on the clock edge, and the answer depends on who runs first.","url":"https://ip.nirmaan.online/knowledge/races-and-clocking-blocks/","educationalLevel":"For students","timeRequired":"PT13M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Driving at the right time: races and clocking blocks","item":"https://ip.nirmaan.online/knowledge/races-and-clocking-blocks/"}]},{"@type":"LearningResource","name":"Driving at the right time: races and clocking blocks","description":"Change an input on the clock edge, and the answer depends on who runs first.","url":"https://ip.nirmaan.online/knowledge/races-and-clocking-blocks/","educationalLevel":"For students","timeRequired":"PT14M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -128,7 +128,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Testbenches from zero</li><li aria-current="page">Driving at the right time: races and clocking blocks</li></ol></nav>
-<p class="eyebrow">Lesson 4 of 7 in Testbenches from zero · About 13 minutes · For students</p>
+<p class="eyebrow">Lesson 4 of 7 in Testbenches from zero · About 14 minutes · For students</p>
 <p class="kdraft">Draft: this lesson belongs to Testbenches from zero, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
@@ -236,7 +236,7 @@ endmodule
 <h2>Two processes, one time step</h2>
 <p>A simulator keeps its own clock of simulated time. Everything due at one time, such as the edge at 15 ns, makes up one time step: the simulator works through it one piece of code at a time, and simulated time does not move until all of it is done (What a simulator does).</p>
 <p>At a rising edge two pieces of code wake up: the flip-flop's <code>always_ff</code> block, which reads d, and the bench's <code>initial</code> block, which was waiting on <code>@(posedge clk)</code> and now writes d. Each is a process, code the simulator runs on its own. The language does not say which of two processes woken together runs first: a simulator may pick either order, and need not pick the same one every time.</p>
-<p>When the result depends on that order, the code has a <dfn id="term-race-condition">race condition</dfn>: two processes use one signal in the same time step, one writing it and one reading it, and what is read depends on which runs first. With <code>=</code> the new value is there the moment the line runs, so the flip-flop reads the old d or the new one, whichever the simulator chose.</p>
+<p>When the result depends on that order, the code has a <dfn id="term-race-condition">race condition</dfn>: two processes use one signal in the same time step, here one writing it and one reading it, and what is read depends on which runs first. With <code>=</code> the new value is there the moment the line runs, so the flip-flop reads the old d or the new one, whichever the simulator chose.</p>
 </div>
 </section>
 <section class="band" id="stop-2">
@@ -318,8 +318,13 @@ module cb_tb;
 
     clocking cb @(posedge clk);
         default input #1step output #2;
+        // Waiver: Verilator's lint misreads these clocking signals.
+        /* verilator lint_off UNUSEDSIGNAL */
+        /* verilator lint_off UNDRIVEN */
         output d;
         input q;
+        /* verilator lint_on UNDRIVEN */
+        /* verilator lint_on UNUSEDSIGNAL */
     endclocking
 
     initial begin
@@ -332,7 +337,7 @@ module cb_tb;
 endmodule
 </pre>
 <p>Here every input gets <code>#1step</code> and every output 2 ns. After <code>@(cb)</code>, which waits for the clocking block's edge, the bench writes <code>cb.d &lt;= 1'b1;</code>, and d changes 2 ns after the edge. Reading <code>cb.q</code> gives q as it was just before the edge, never a value written in the same time step. So in this bench neither direction can race with the design.</p>
-<p>Icarus Verilog, the simulator of these runs, does not compile a clocking block: the recorded run's last step stops with a syntax error. Verilator's lint reads it, and reports d and q in the clocking block as unused and undriven (UNUSEDSIGNAL, UNDRIVEN), although the bench drives d and reads q through it. So the waveform below is from a bench that writes the same 2 ns drive by hand, <code>@(posedge clk) d &lt;= #2 1'b1;</code>. A clocking block with output skew 2 ns drives at the same times.</p>
+<p>Icarus Verilog 14.0, the simulator of these runs, did not compile it: the recorded run's last step stops with a syntax error. Verilator's lint reads it, but without the waiver it calls d and q unused and undriven (UNUSEDSIGNAL, UNDRIVEN), though the bench drives d and reads q through them. So no recorded run simulates it, and the waveform below is from a bench that writes the same timing by hand, <code>@(posedge clk) d &lt;= #2 1'b1;</code>. A clocking block with output skew 2 ns drives d at the same times, by its own mechanism (Go deeper).</p>
 <div class="kscroll kw kfig" tabindex="0" role="group" aria-label="The waveform with a 2 ns drive delay; scrolls sideways on a narrow screen">
 <svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="skw" viewBox="0 0 636 176" role="img" aria-label="Waveform of the recorded run, 0 to 26 ns. clk rises at 5, 15 and 25 ns; d rises at 7 ns and falls at 17 ns; q rises at 15 ns and falls at 25 ns."><g class="kd-cycle" id="skw-c0" data-cycle="0" data-t0="0" data-t1="5" data-x0="96" data-x1="160" data-time="0 ns" data-values="clk=0;d=0;q=x"><rect class="kd-slot" x="96" y="8" width="64" height="132"/></g><g class="kd-cycle" id="skw-c1" data-cycle="1" data-t0="5" data-t1="7" data-x0="160" data-x1="224" data-time="5 ns" data-values="clk=1;d=0;q=0"><rect class="kd-slot" x="160" y="8" width="64" height="132"/></g><g class="kd-cycle" id="skw-c2" data-cycle="2" data-t0="7" data-t1="10" data-x0="224" data-x1="288" data-time="7 ns" data-values="clk=1;d=1;q=0"><rect class="kd-slot" x="224" y="8" width="64" height="132"/></g><g class="kd-cycle" id="skw-c3" data-cycle="3" data-t0="10" data-t1="15" data-x0="288" data-x1="352" data-time="10 ns" data-values="clk=0;d=1;q=0"><rect class="kd-slot" x="288" y="8" width="64" height="132"/></g><g class="kd-cycle" id="skw-c4" data-cycle="4" data-t0="15" data-t1="17" data-x0="352" data-x1="416" data-time="15 ns" data-values="clk=1;d=1;q=1"><rect class="kd-slot" x="352" y="8" width="64" height="132"/></g><g class="kd-cycle" id="skw-c5" data-cycle="5" data-t0="17" data-t1="20" data-x0="416" data-x1="480" data-time="17 ns" data-values="clk=1;d=0;q=1"><rect class="kd-slot" x="416" y="8" width="64" height="132"/></g><g class="kd-cycle" id="skw-c6" data-cycle="6" data-t0="20" data-t1="25" data-x0="480" data-x1="544" data-time="20 ns" data-values="clk=0;d=0;q=1"><rect class="kd-slot" x="480" y="8" width="64" height="132"/></g><g class="kd-cycle" id="skw-c7" data-cycle="7" data-t0="25" data-t1="26" data-x0="544" data-x1="608" data-time="25 ns" data-values="clk=1;d=0;q=0"><rect class="kd-slot" x="544" y="8" width="64" height="132"/></g><g class="kd-sig kd-sig-bit" data-signal="clk"><text class="kd-name" x="84" y="35" text-anchor="end">clk</text><path class="kd-line" d="M96 44H160"/><path class="kd-line" d="M160 16H288"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M288 44H352"/><path class="kd-line kd-edge" d="M288 16V44"/><path class="kd-line" d="M352 16H480"/><path class="kd-line kd-edge" d="M352 16V44"/><path class="kd-line" d="M480 44H544"/><path class="kd-line kd-edge" d="M480 16V44"/><path class="kd-line" d="M544 16H608"/><path class="kd-line kd-edge" d="M544 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="d"><text class="kd-name" x="84" y="79" text-anchor="end">d</text><path class="kd-line" d="M96 88H224"/><path class="kd-line" d="M224 60H416"/><path class="kd-line kd-edge" d="M224 60V88"/><path class="kd-line" d="M416 88H608"/><path class="kd-line kd-edge" d="M416 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="q"><text class="kd-name" x="84" y="123" text-anchor="end">q</text><rect class="kd-x" x="96" y="104" width="64" height="28"/><path class="kd-line" d="M160 132H352"/><path class="kd-line kd-edge" d="M160 104V132"/><path class="kd-line" d="M352 104H544"/><path class="kd-line kd-edge" d="M352 104V132"/><path class="kd-line" d="M544 132H608"/><path class="kd-line kd-edge" d="M544 104V132"/></g><path class="kd-tick" d="M96 140v6M160 140v6M224 140v6M288 140v6M352 140v6M416 140v6M480 140v6M544 140v6M608 140v6"/><text class="kd-time" x="96" y="164" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="164" text-anchor="middle">5 ns</text><text class="kd-time" x="224" y="164" text-anchor="middle">7 ns</text><text class="kd-time" x="288" y="164" text-anchor="middle">10 ns</text><text class="kd-time" x="352" y="164" text-anchor="middle">15 ns</text><text class="kd-time" x="416" y="164" text-anchor="middle">17 ns</text><text class="kd-time" x="480" y="164" text-anchor="middle">20 ns</text><text class="kd-time" x="544" y="164" text-anchor="middle">25 ns</text><text class="kd-time" x="608" y="164" text-anchor="middle">26 ns</text><path class="kd-cursor" id="skw-cursor" d="M0 8V140"/></svg>
 </div>
@@ -351,7 +356,7 @@ endmodule
 <li>Drive with <code>&lt;=</code>: q is 0, 1, 0, PASS.</li>
 <li>Drive with <code>=</code>, recorded in Icarus Verilog 14.0 (devel): the run prints <code>1 ns after an edge: q1 1, q2 1</code>, then <code>q1 1, q2 0</code>, then <code>q1 0, q2 0</code>. Neither flip-flop shows 0, 1, 0, and they differ from each other at 15 ns.</li>
 <li>Drive at the falling edge: d changes at 10 and 20 ns; q is 0, 1, 0, PASS.</li>
-<li>Drive 2 ns after the edge, as an output skew of 2 ns does: d rises at 7 ns and q at 15 ns; q is 0, 1, 0, PASS. At the edge at 25 ns, an input skew of <code>#1step</code> reads q as 1, its value just before the edge, although q becomes 0 at that edge.</li>
+<li>Drive 2 ns after the edge, as an output skew of 2 ns does: d rises at 7 ns and q at 15 ns; q is 0, 1, 0, PASS. At the edge at 25 ns, an input skew of <code>#1step</code> would read q as 1, its value just before the edge, although q becomes 0 at that edge.</li>
 </ul>
 </div>
 </section>
@@ -416,12 +421,12 @@ endmodule
 <ul>
 <li data-kit-for="a">Not quite: at 35 ns they read en before the <code>&lt;=</code> writes it, so they get the old value.</li>
 <li data-kit-for="b" data-kit-right>Yes. A value driven with <code>&lt;=</code> at one edge is taken at the next, as 1 driven at 5 ns reached q at 15 ns.</li>
-<li data-kit-for="c">Not quite: 40 ns is a falling edge, and these flip-flops act only on rising edges.</li>
+<li data-kit-for="c">Not quite: the clock does not rise at 40 ns, and these flip-flops act only on rising edges.</li>
 </ul>
 </details>
 </fieldset>
 <fieldset class="kit-q">
-<legend>A clocking block has output skew 3 ns; the clock rises every 10 ns. After the edge at 50 ns the bench writes a drive through it. When does the pin change, and at which edge is the value taken?</legend>
+<legend>A clocking block has output skew 3 ns; the clock rises every 10 ns. Right after <code>@(cb)</code> at the edge at 50 ns, the bench writes a drive through it. When does the pin change, and at which edge is the value taken?</legend>
 <label><input type="radio" name="q3" value="a"> At 53 ns; taken at 60 ns</label>
 <label><input type="radio" name="q3" value="b"> At 50 ns; taken at 50 ns</label>
 <label><input type="radio" name="q3" value="c"> At 53 ns; taken at 53 ns</label>
@@ -430,7 +435,7 @@ endmodule
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes. The drive lands 3 ns after the edge, 53 ns, and the next rising edge, 60 ns, takes it.</li>
-<li data-kit-for="b">Not quite: output skew puts the drive after the edge, so it never lands at the edge itself.</li>
+<li data-kit-for="b">Not quite: a 3 ns output skew puts the drive 3 ns after the edge, not at it.</li>
 <li data-kit-for="c">Not quite: the pin changes at 53 ns, but nothing samples it there; flip-flops take values at rising edges.</li>
 </ul>
 </details>
@@ -473,7 +478,7 @@ endmodule
 <ul class="kmin">
 <li>At a clock edge the flip-flop and the bench wake in the same time step, and the simulator may run them in either order. If the bench writes the input with <code>=</code> then, the flip-flop may read the old value or the new one: a race.</li>
 <li>Drive with <code>&lt;=</code> (the flip-flop reads first, whatever the order), drive at the falling edge, or use a clocking block, which samples inputs just before the edge and drives outputs a set time after it.</li>
-<li>A simulator's order is one legal order, not the rule: a racing bench can pass in one run and fail in another, and lint does not see it.</li>
+<li>A simulator's order is one legal order, not the rule: a racing bench can pass in one run and fail in another, and Verilator's lint did not flag it here.</li>
 </ul>
 </div>
 </section>
