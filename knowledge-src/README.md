@@ -727,7 +727,8 @@ The example's loop with `--phone --answer all` is
 `_example/loop-phone-schematic.svg` and `.html`: 515 units wide, 20 unit
 text, 12.2 px at 390 px. ec-01's own loop (670 units wide by default) comes out
 615 wide with 24 unit text, 12.3 px. In both no two label boxes meet, nor a
-label and a symbol (measured in headless Chromium at 320 and 390 px).
+label and a symbol (checked against the drawer's own text width model,
+`_text_box` and `_label_width`, by the tests; not measured in a browser).
 
 Part kinds are a registry, `PART_KINDS` in `knowledge_draw.py`: kind to
 `PartKind(draw, stamp, keys, text, reads, farads)`. The stamp says what a part
