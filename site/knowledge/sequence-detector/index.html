@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked example: a sequence detector · IP Nirmaan Knowledge</title>
+<meta name="description" content="One state for each part of the pattern matched so far.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/sequence-detector/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/sequence-detector/">
+<meta property="og:title" content="Worked example: a sequence detector">
+<meta property="og:description" content="One state for each part of the pattern matched so far.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kfig{margin:var(--s2) 0 0}.kdiag svg{display:block;width:100%;max-width:26rem;height:auto;margin-inline:auto}.kscroll{overflow-x:auto}.kscroll svg{display:block;width:100%;height:auto}.kwave svg{min-width:38rem;max-width:44rem}.kcode{margin:var(--s2) 0 0;padding:.75rem;overflow-x:auto;border:1px solid var(--line-2);font-size:var(--fs-small);line-height:1.45}main code{font-variant-ligatures:none}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center;white-space:nowrap;padding-inline:.3rem}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/fsm.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/fsm.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Worked example: a sequence detector","item":"https://ip.nirmaan.online/knowledge/sequence-detector/"}]},{"@type":"LearningResource","name":"Worked example: a sequence detector","description":"One state for each part of the pattern matched so far.","url":"https://ip.nirmaan.online/knowledge/sequence-detector/","educationalLevel":"For students","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>State machines in RTL</li><li aria-current="page">Worked example: a sequence detector</li></ol></nav>
+<p class="eyebrow">Lesson 3 of 4 in State machines in RTL · About 12 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to State machines in RTL, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Worked example: a sequence detector</h1>
+<p class="lead" id="in-one-line">A sequence detector watches a stream of bits, one each clock tick, and raises a signal when the latest bits match a chosen pattern; to do that it only has to remember how much of the pattern it has seen so far.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute the states of a Moore detector for a bit pattern, one for each part of the pattern matched so far;</li>
+<li>trace an overlapping and a non-overlapping detector through an input sequence and predict each output;</li>
+<li>explain where a detector goes after a wrong bit: to the longest part of the pattern still matched.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Coding a state machine and State encoding: binary, one-hot, Gray.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (12)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Finding 1101 in a stream of bits</a></li><li><a href="#stop-1">One state for each part matched so far</a></li><li><a href="#stop-2">A wrong bit: back to the longest part still matched</a></li><li><a href="#stop-3">Overlap or not: one arrow out of S1101</a></li><li><a href="#stop-4">The code and the bench</a></li><li><a href="#stop-5">The output: decoded or registered</a></li><li><a href="#example">Worked example: both detectors, clock by clock</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>How many flip-flops does a state machine with 5 states need in binary encoding?</summary><p>3. Two flip-flops hold only 2<sup>2</sup> = 4 patterns; three hold 8, enough for 5. The detector on this page has 5 states.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Finding 1101 in a stream of bits</h2>
+<p>A <dfn id="term-sequence-detector">sequence detector</dfn> is a <a href="/knowledge/moore-and-mealy/#term-state-machine">state machine</a> that takes one input bit in each clock cycle and sets its output to 1 when the latest bits match a fixed pattern. This one looks for 1101 on its input x. It is a <a href="/knowledge/moore-and-mealy/#term-moore-machine">Moore machine</a>: its output, found, is written in each state, and only S1101 has found = 1.</p>
+<figure class="kfig" id="sd-player" data-kit="fsm" data-kit-predict data-kit-say="Clock {k}: in {s} with {i}, so {o}; at the rising edge that ends the clock it moves to {n}.">
+<div class="kdiag">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-fsm" id="sd-fsm" viewBox="0 0 416 416" role="img" aria-label="State diagram of the overlapping 1101 detector, S0 first; found is 1 in S1101 only. On 1: S0 to S1, S1 to S11, S11 stays, S110 to S1101, S1101 to S11. On 0: S11 to S110, every other state to S0."><g class="kd-arc" id="sd-fsm-t0" data-t="0" data-from="S0" data-to="S0"><path class="kd-edge" d="M67.7 221.4C25.3 253.8 25.3 162.2 67.7 194.6"/><polygon class="kd-head" points="67.7,194.6 56.8,192.5 62.8,184.5"/><text class="kd-cond" x="13.1" y="213" text-anchor="middle">0</text></g><g class="kd-arc" id="sd-fsm-t1" data-t="1" data-from="S0" data-to="S1"><path class="kd-edge" d="M91.6 180Q90.2 122.4 145.4 106"/><polygon class="kd-head" points="145.4,106 137.3,113.6 134.4,104"/><text class="kd-cond" x="104.4" y="137.7" text-anchor="middle">1</text></g><g class="kd-arc" id="sd-fsm-t2" data-t="2" data-from="S1" data-to="S0"><path class="kd-edge" d="M172.9 126Q174.3 183.6 119.1 200"/><polygon class="kd-head" points="119.1,200 127.3,192.4 130.2,201.9"/><text class="kd-cond" x="160.2" y="178.3" text-anchor="middle">0</text></g><g class="kd-arc" id="sd-fsm-t3" data-t="3" data-from="S1" data-to="S11"><path class="kd-edge" d="M198.9 106.6L275 131.3"/><polygon class="kd-head" points="275,131.3 263.9,133 267,123.5"/><text class="kd-cond" x="221.7" y="119" text-anchor="middle">1</text></g><g class="kd-arc" id="sd-fsm-t4" data-t="4" data-from="S11" data-to="S11"><path class="kd-edge" d="M313.6 114.7C328.9 63.5 382.8 137.7 329.4 136.4"/><polygon class="kd-head" points="329.4,136.4 339.5,131.7 339.2,141.7"/><text class="kd-cond" x="365.7" y="98.4" text-anchor="middle">1</text></g><g class="kd-arc" id="sd-fsm-t5" data-t="5" data-from="S11" data-to="S110"><path class="kd-edge" d="M285.1 162.7L188.7 295.4"/><polygon class="kd-head" points="188.7,295.4 190.5,284.3 198.6,290.2"/><text class="kd-cond" x="256.2" y="207.5" text-anchor="middle">0</text></g><g class="kd-arc" id="sd-fsm-t6" data-t="6" data-from="S110" data-to="S0"><path class="kd-edge" d="M155.8 295.4L108.8 230.7"/><polygon class="kd-head" points="108.8,230.7 118.7,235.8 110.6,241.7"/><text class="kd-cond" x="141.7" y="281" text-anchor="middle">0</text></g><g class="kd-arc" id="sd-fsm-t7" data-t="7" data-from="S110" data-to="S1101"><path class="kd-edge" d="M198.9 309.4L275 284.7"/><polygon class="kd-head" points="275,284.7 267,292.5 263.9,283"/><text class="kd-cond" x="221.7" y="307" text-anchor="middle">1</text></g><g class="kd-arc" id="sd-fsm-t8" data-t="8" data-from="S1101" data-to="S0"><path class="kd-edge" d="M275 267.3L118.9 216.7"/><polygon class="kd-head" points="118.9,216.7 130,215 126.9,224.5"/><text class="kd-cond" x="228.2" y="257.1" text-anchor="middle">0</text></g><g class="kd-arc" id="sd-fsm-t9" data-t="9" data-from="S1101" data-to="S11"><path class="kd-edge" d="M301.6 248L301.6 168"/><polygon class="kd-head" points="301.6,168 306.6,178 296.6,178"/><text class="kd-cond" x="301.6" y="229" text-anchor="middle">1</text></g><g class="kd-init"><path class="kd-edge" d="M71.3 262.1L82.2 234.1"/><polygon class="kd-head" points="82.2,234.1 83.2,245.2 73.9,241.6"/></g><g class="kd-state" id="sd-fsm-s-S0" data-state="S0"><circle class="kd-node" cx="92.3" cy="208" r="28"/><text class="kd-sname" x="92.3" y="206" text-anchor="middle">S0</text><text class="kd-sout" x="92.3" y="224" text-anchor="middle">0</text></g><g class="kd-state" id="sd-fsm-s-S1" data-state="S1"><circle class="kd-node" cx="172.3" cy="98" r="28"/><text class="kd-sname" x="172.3" y="96" text-anchor="middle">S1</text><text class="kd-sout" x="172.3" y="114" text-anchor="middle">0</text></g><g class="kd-state" id="sd-fsm-s-S11" data-state="S11"><circle class="kd-node" cx="301.6" cy="140" r="28"/><text class="kd-sname" x="301.6" y="138" text-anchor="middle">S11</text><text class="kd-sout" x="301.6" y="156" text-anchor="middle">0</text></g><g class="kd-state" id="sd-fsm-s-S1101" data-state="S1101"><circle class="kd-node" cx="301.6" cy="276" r="28"/><text class="kd-sname" x="301.6" y="274" text-anchor="middle">S1101</text><text class="kd-sout" x="301.6" y="292" text-anchor="middle">1</text></g><g class="kd-state" id="sd-fsm-s-S110" data-state="S110"><circle class="kd-node" cx="172.3" cy="318" r="28"/><text class="kd-sname" x="172.3" y="316" text-anchor="middle">S110</text><text class="kd-sout" x="172.3" y="334" text-anchor="middle">0</text></g></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Step the detector through the clocks">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Inputs in clocks 1 to 8: 1, 1, 0, 1, 1, 0, 1, 0. The first 1101 ends in clock 4, so found is 1 in clock 5. Then x goes on 1, 0, 1. Predict: does this detector find 1101 again, and would a detector that never reuses the bits of a find? Then press Next.</p>
+</div>
+<div class="kscroll" data-kit-answer tabindex="0" role="group" aria-label="The clocks as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-fsm-table" id="sd-fsm-table"><caption>The overlapping detector, clock by clock, for the inputs 1, 1, 0, 1, 1, 0, 1, 0</caption><thead><tr><th scope="col">Clock</th><th scope="col">State</th><th scope="col">x</th><th scope="col">found</th><th scope="col">Next state</th></tr></thead><tbody><tr data-step="0" data-clock="1" data-state="S0" data-t="1" data-in="x=1" data-out="found=0" data-next="S1"><th scope="row">1</th><td>S0</td><td>1</td><td>0</td><td>S1</td></tr><tr data-step="1" data-clock="2" data-state="S1" data-t="3" data-in="x=1" data-out="found=0" data-next="S11"><th scope="row">2</th><td>S1</td><td>1</td><td>0</td><td>S11</td></tr><tr data-step="2" data-clock="3" data-state="S11" data-t="5" data-in="x=0" data-out="found=0" data-next="S110"><th scope="row">3</th><td>S11</td><td>0</td><td>0</td><td>S110</td></tr><tr data-step="3" data-clock="4" data-state="S110" data-t="7" data-in="x=1" data-out="found=0" data-next="S1101"><th scope="row">4</th><td>S110</td><td>1</td><td>0</td><td>S1101</td></tr><tr data-step="4" data-clock="5" data-state="S1101" data-t="9" data-in="x=1" data-out="found=1" data-next="S11"><th scope="row">5</th><td>S1101</td><td>1</td><td>1</td><td>S11</td></tr><tr data-step="5" data-clock="6" data-state="S11" data-t="5" data-in="x=0" data-out="found=0" data-next="S110"><th scope="row">6</th><td>S11</td><td>0</td><td>0</td><td>S110</td></tr><tr data-step="6" data-clock="7" data-state="S110" data-t="7" data-in="x=1" data-out="found=0" data-next="S1101"><th scope="row">7</th><td>S110</td><td>1</td><td>0</td><td>S1101</td></tr><tr data-step="7" data-clock="8" data-state="S1101" data-t="8" data-in="x=0" data-out="found=1" data-next="S0"><th scope="row">8</th><td>S1101</td><td>0</td><td>1</td><td>S0</td></tr></tbody></table>
+</div>
+</figure>
+<ul class="kfig" data-kit-answer="sd-player">
+<li>This detector: yes. In S1101 the 1 of clock 5 leads to S11, as that 1 and the one before it can start a new 1101; clocks 6 and 7 complete it, so found is 1 again in clock 8.</li>
+<li>A detector that never reuses the bits of a find: no. It goes S1101, S1, S0, S1 and found stays 0. The worked example runs both.</li>
+</ul>
+<p class="cap">The diagram and the table are drawn from the detector written as data; a recorded run of its code, below, matches them clock for clock. Simplified model: zero delay; the input is held steady through each cycle.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>One state for each part matched so far</h2>
+<p>The detector need not keep the last four bits, only how much of 1101 the latest bits have matched: nothing, 1, 11, 110 or all of it. Each is one state, named after the bits matched: S0 (nothing yet), S1, S11, S110 and S1101.</p>
+<p>The right bit moves it one state along: 1 from S0, 1 from S1, 0 from S11, 1 from S110. A pattern of n bits gives one state for each length matched, 0 to n: n + 1 states. 1101 has 4 bits, so 5 states, in 3 flip-flops in binary encoding.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: a shift register and a compare</summary>
+<p>Another detector keeps the last four inputs in a 4-bit <a href="/knowledge/registers-and-counters/#term-shift-register">shift register</a> and compares them with 1101 in logic. It needs as many flip-flops as the pattern has bits and almost no next-state logic. Its output is 1 whenever the register holds 1101, so it always lets finds overlap.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>A wrong bit: back to the longest part still matched</h2>
+<p>In S11 the detector waits for a 0. Suppose a third 1 comes. The latest bits, 111, still end in 11, the first two bits of 1101, so it stays in S11; going back to S0 would lose a match already begun.</p>
+<p>The rule for every arrow but one (next stop): after each bit, go to the longest beginning of the pattern that the latest bits end with. In S110 a 0 gives 1100; none of its endings 0, 00 or 100 begins 1101, so it goes to S0. In S1 a 0 (10) also leads to S0, and in S0 a 0 stays. Each state has one arrow for each value of x.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Overlap or not: one arrow out of S1101</h2>
+<p>In the stream 1101101, 1101 appears twice, and the two matches share the middle 1. A detector with <dfn id="term-overlapping-detection">overlapping detection</dfn> lets the last bits of one match count as the first bits of the next, so it finds both.</p>
+<p>The difference is the arrow out of S1101 on a 1. For an overlapping detector the bits end 11011, whose longest ending that begins 1101 is 11: it goes to S11. A non-overlapping detector starts again after a find and does not reuse its bits, so only the new 1 counts: S1. Every other arrow is the same.</p>
+</div>
+</section>
+
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>The code and the bench</h2>
+<p>One file holds both detectors:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="det.sv, the 1101 detector"><code>`timescale 1ns/1ns
+module det #(
+    parameter bit OVERLAP = 1'b1
+) (
+    input  logic clk,
+    input  logic rst_n,
+    input  logic x,
+    output logic found,
+    output logic found_q
+);
+    typedef enum logic [2:0] {S0, S1, S11, S110, S1101} state_t;
+    state_t state, next;
+
+    // State register
+    always_ff @(posedge clk or negedge rst_n)
+        if (!rst_n) state &lt;= S0;
+        else        state &lt;= next;
+
+    // Next state: the longest part of 1101 still matched
+    always_comb begin
+        next = state;
+        case (state)
+            S0:    if (x) next = S1;
+            S1:    if (x) next = S11;   else next = S0;
+            S11:   if (!x) next = S110;
+            S110:  if (x) next = S1101; else next = S0;
+            S1101: if (!x)          next = S0;
+                   else if (OVERLAP) next = S11;
+                   else              next = S1;
+            default:                 next = S0;
+        endcase
+    end
+
+    // Output: decoded from the state alone (Moore)
+    assign found = (state == S1101);
+
+    // The same output, registered: loaded at each edge from next
+    always_ff @(posedge clk or negedge rst_n)
+        if (!rst_n) found_q &lt;= 1'b0;
+        else        found_q &lt;= (next == S1101);
+endmodule</code></pre>
+<p>Block by block:</p>
+<ul>
+<li><code>typedef enum logic [2:0]</code> names the five states and stores each in 3 bits.</li>
+<li>The first <code>always_ff</code> block is the state register: it takes <code>next</code> at each rising edge of clk, or goes to S0 at once while the reset rst_n is 0.</li>
+<li>The <code>always_comb</code> block is the next-state logic: <code>next = state</code> first (stay unless an arrow moves), then one <code>case</code> line per state.</li>
+<li><code>OVERLAP</code> is a parameter, a constant chosen where the module is used. It picks the arrow out of S1101 on a 1.</li>
+<li><code>assign found</code> decodes the output from the state; the last block registers it as <code>found_q</code> (next stop).</li>
+</ul>
+<p>The bench, det_tb.sv, is simulation-only code that places two copies on one clock and input: ov with <code>OVERLAP</code> = 1, non with 0. It drives four stored runs, each after a reset, checks both states and outputs in every cycle, and printed <code>PASS: ov finds 1101 7 times, non 5 times; found_q equals found in every column</code>. Verilator, a code checker, run with all warnings on (<code>-Wall</code>), reported nothing on either file.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>The output: decoded or registered</h2>
+<p>found is decoded from the state: logic compares it with S1101. The state changes at a rising edge, so found rises in the clock after the one in which a match's last bit arrives. No arrow leads from S1101 to itself, so found is 1 for one clock at a time.</p>
+<p>In real gates the state bits may not all change at the same instant, so logic that decodes several of them can show a <a href="/knowledge/delay-and-glitches/#term-glitch">glitch</a>, a brief false pulse, just after an edge. Whether it does depends on the codes and the gates, and a zero-delay run never shows one. A <dfn id="term-registered-output">registered output</dfn> comes straight from a flip-flop, loaded at each edge with what the output should be in the coming cycle: <code>found_q</code> takes whether <code>next</code> is S1101 (a flip-flop fed by found would be a clock late). It changes only at an edge or a reset, with no logic after it to glitch; in the zero-delay run it equals found in every cycle, as the bench checked.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: a Mealy detector, one clock sooner</summary>
+<p>A <a href="/knowledge/moore-and-mealy/#term-mealy-machine">Mealy</a> 1101 detector writes its output on the arrows: found is 1 on the arrow out of S110 for x = 1, during the clock in which the last bit arrives, one clock before the Moore detector. It needs no S1101 state, so four states, but its output now depends on x directly, so a glitch on x can reach it.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: both detectors, clock by clock</h2>
+<p>The picture's inputs, through both detectors (ov overlapping, non non-overlapping). Each line is one clock: x, state, next state.</p>
+<ol>
+<li>x 1. Both S0, next S1.</li>
+<li>x 1. Both S1, next S11.</li>
+<li>x 0. Both S11, next S110.</li>
+<li>x 1. Both S110, next S1101: the first 1101 is complete.</li>
+<li>x 1. Both S1101, so both found are 1. ov next S11; non next S1.</li>
+<li>x 0. ov S11, next S110; non S1, next S0.</li>
+<li>x 1. ov S110, next S1101; non S0, next S1.</li>
+<li>x 0. ov S1101, found 1, next S0; non S1, found 0, next S0.</li>
+</ol>
+<p>found(ov) is 1 in clocks 5 and 8, found(non) in clock 5 only. The two matches are inputs 1 to 4 and 4 to 7, sharing the 1 of clock 4.</p>
+<figure class="kfig" data-kit="wave" data-kit-say="Cycle from {t}: {v}.">
+<div class="kscroll kwave" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="sd-wave" viewBox="0 0 700 176" role="img" aria-label="Waveform of the recorded run, 0 to 90 ns: the reset cycle, then clocks 1 to 8, one column each. x: 0, then 1, 1, 0, 1, 1, 0, 1, 0. found(ov) is 1 in clocks 5 and 8, found(non) in clock 5."><g class="kd-cycle" id="sd-wave-c0" data-cycle="0" data-t0="0" data-t1="10" data-x0="96" data-x1="160" data-time="0 ns" data-values="x=0;found(ov)=0;found(non)=0"><rect class="kd-slot" x="96" y="8" width="64" height="132"/></g><g class="kd-cycle" id="sd-wave-c1" data-cycle="1" data-t0="10" data-t1="20" data-x0="160" data-x1="224" data-time="10 ns" data-values="x=1;found(ov)=0;found(non)=0"><rect class="kd-slot" x="160" y="8" width="64" height="132"/></g><g class="kd-cycle" id="sd-wave-c2" data-cycle="2" data-t0="20" data-t1="30" data-x0="224" data-x1="288" data-time="20 ns" data-values="x=1;found(ov)=0;found(non)=0"><rect class="kd-slot" x="224" y="8" width="64" height="132"/></g><g class="kd-cycle" id="sd-wave-c3" data-cycle="3" data-t0="30" data-t1="40" data-x0="288" data-x1="352" data-time="30 ns" data-values="x=0;found(ov)=0;found(non)=0"><rect class="kd-slot" x="288" y="8" width="64" height="132"/></g><g class="kd-cycle" id="sd-wave-c4" data-cycle="4" data-t0="40" data-t1="50" data-x0="352" data-x1="416" data-time="40 ns" data-values="x=1;found(ov)=0;found(non)=0"><rect class="kd-slot" x="352" y="8" width="64" height="132"/></g><g class="kd-cycle" id="sd-wave-c5" data-cycle="5" data-t0="50" data-t1="60" data-x0="416" data-x1="480" data-time="50 ns" data-values="x=1;found(ov)=1;found(non)=1"><rect class="kd-slot" x="416" y="8" width="64" height="132"/></g><g class="kd-cycle" id="sd-wave-c6" data-cycle="6" data-t0="60" data-t1="70" data-x0="480" data-x1="544" data-time="60 ns" data-values="x=0;found(ov)=0;found(non)=0"><rect class="kd-slot" x="480" y="8" width="64" height="132"/></g><g class="kd-cycle" id="sd-wave-c7" data-cycle="7" data-t0="70" data-t1="80" data-x0="544" data-x1="608" data-time="70 ns" data-values="x=1;found(ov)=0;found(non)=0"><rect class="kd-slot" x="544" y="8" width="64" height="132"/></g><g class="kd-cycle" id="sd-wave-c8" data-cycle="8" data-t0="80" data-t1="90" data-x0="608" data-x1="672" data-time="80 ns" data-values="x=0;found(ov)=1;found(non)=0"><rect class="kd-slot" x="608" y="8" width="64" height="132"/></g><g class="kd-sig kd-sig-bit" data-signal="x"><text class="kd-name" x="84" y="35" text-anchor="end">x</text><path class="kd-line" d="M96 44H160"/><path class="kd-line" d="M160 16H288"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M288 44H352"/><path class="kd-line kd-edge" d="M288 16V44"/><path class="kd-line" d="M352 16H480"/><path class="kd-line kd-edge" d="M352 16V44"/><path class="kd-line" d="M480 44H544"/><path class="kd-line kd-edge" d="M480 16V44"/><path class="kd-line" d="M544 16H608"/><path class="kd-line kd-edge" d="M544 16V44"/><path class="kd-line" d="M608 44H672"/><path class="kd-line kd-edge" d="M608 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="found(ov)"><text class="kd-name" x="84" y="79" text-anchor="end">found(ov)</text><path class="kd-line" d="M96 88H416"/><path class="kd-line" d="M416 60H480"/><path class="kd-line kd-edge" d="M416 60V88"/><path class="kd-line" d="M480 88H608"/><path class="kd-line kd-edge" d="M480 60V88"/><path class="kd-line" d="M608 60H672"/><path class="kd-line kd-edge" d="M608 60V88"/></g><g class="kd-sig kd-sig-bit" data-signal="found(non)"><text class="kd-name" x="84" y="123" text-anchor="end">found(non)</text><path class="kd-line" d="M96 132H416"/><path class="kd-line" d="M416 104H480"/><path class="kd-line kd-edge" d="M416 104V132"/><path class="kd-line" d="M480 132H672"/><path class="kd-line kd-edge" d="M480 104V132"/></g><path class="kd-tick" d="M96 140v6M160 140v6M224 140v6M288 140v6M352 140v6M416 140v6M480 140v6M544 140v6M608 140v6M672 140v6"/><text class="kd-time" x="96" y="164" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="164" text-anchor="middle">10 ns</text><text class="kd-time" x="224" y="164" text-anchor="middle">20 ns</text><text class="kd-time" x="288" y="164" text-anchor="middle">30 ns</text><text class="kd-time" x="352" y="164" text-anchor="middle">40 ns</text><text class="kd-time" x="416" y="164" text-anchor="middle">50 ns</text><text class="kd-time" x="480" y="164" text-anchor="middle">60 ns</text><text class="kd-time" x="544" y="164" text-anchor="middle">70 ns</text><text class="kd-time" x="608" y="164" text-anchor="middle">80 ns</text><text class="kd-time" x="672" y="164" text-anchor="middle">90 ns</text><path class="kd-cursor" id="sd-wave-cursor" d="M0 8V140"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor from cycle to cycle">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Press Next to put the cursor on the reset cycle, then step through clocks 1 to 8.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="sd-wave-table"><caption>The run, one clock cycle per row; step 0 is the reset cycle, step k is clock k</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">x</th><th scope="col">found(ov)</th><th scope="col">found(non)</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>10 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>20 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>30 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>40 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>50 ns</td><td>1</td><td>1</td><td>1</td></tr><tr data-cycle="6"><th scope="row">6</th><td>60 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="7"><th scope="row">7</th><td>70 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="8"><th scope="row">8</th><td>80 ns</td><td>0</td><td>1</td><td>0</td></tr></tbody></table>
+</div>
+</figure>
+<p class="cap">Drawn from the recorded run of det_tb.sv in a Verilog simulator (Icarus Verilog). Each column is one clock cycle; the clock is not drawn.</p>
+</div>
+</section>
+
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>The run holds three more inputs. Pick one, trace both detectors on the diagram above, and predict in which clocks each found is 1. Then open it.</p>
+<div class="quiz kone">
+<details><summary>Run 1: 0, 1, 1, 1, 0, 1, 1, 0, 1, 0</summary>
+<div class="kscroll" tabindex="0" role="group" aria-label="Run 1 as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="sd-try1-table"><caption>Run 1: step 0 is the reset cycle, step k is clock k</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">x</th><th scope="col">found(ov)</th><th scope="col">found(non)</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>100 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>110 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>120 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>130 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>140 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>150 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="6"><th scope="row">6</th><td>160 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="7"><th scope="row">7</th><td>170 ns</td><td>1</td><td>1</td><td>1</td></tr><tr data-cycle="8"><th scope="row">8</th><td>180 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="9"><th scope="row">9</th><td>190 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="10"><th scope="row">10</th><td>200 ns</td><td>0</td><td>1</td><td>0</td></tr></tbody></table>
+</div>
+<p>The third 1 (clock 4) keeps both in S11. The matches, inputs 3 to 6 and 6 to 9, share the 1 of clock 6: found(ov) is 1 in clocks 7 and 10, found(non) in clock 7 only.</p></details>
+<details><summary>Run 2: 1, 1, 0, 1, 1, 1, 0, 1, 0</summary>
+<div class="kscroll" tabindex="0" role="group" aria-label="Run 2 as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="sd-try2-table"><caption>Run 2: step 0 is the reset cycle, step k is clock k</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">x</th><th scope="col">found(ov)</th><th scope="col">found(non)</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>220 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>230 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>240 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>250 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>260 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>270 ns</td><td>1</td><td>1</td><td>1</td></tr><tr data-cycle="6"><th scope="row">6</th><td>280 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="7"><th scope="row">7</th><td>290 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="8"><th scope="row">8</th><td>300 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="9"><th scope="row">9</th><td>310 ns</td><td>0</td><td>1</td><td>1</td></tr></tbody></table>
+</div>
+<p>The matches, inputs 1 to 4 and 5 to 8, share no bit, so both detectors find both: found is 1 in clocks 5 and 9. After the first find ov goes to S11, non to S1; both are in S11 in clock 7.</p></details>
+<details><summary>Run 3: 1, 1, 0, 0, 1, 1, 0, 1, 0</summary>
+<div class="kscroll" tabindex="0" role="group" aria-label="Run 3 as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="sd-try3-table"><caption>Run 3: step 0 is the reset cycle, step k is clock k</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">x</th><th scope="col">found(ov)</th><th scope="col">found(non)</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>330 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>340 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>350 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>360 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>370 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>380 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="6"><th scope="row">6</th><td>390 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="7"><th scope="row">7</th><td>400 ns</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="8"><th scope="row">8</th><td>410 ns</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="9"><th scope="row">9</th><td>420 ns</td><td>0</td><td>1</td><td>1</td></tr></tbody></table>
+</div>
+<p>In S110 the 0 of clock 4 leaves nothing matched, so both go to S0. One 1101 follows, inputs 5 to 8: found is 1 in clock 9 in both.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<fieldset class="kit-q">
+<legend>How many states does a Moore detector for the pattern 101 have, built with one state for each part matched?</legend>
+<label><input type="radio" name="q1" value="a"> 3: for 1, 10 and 101</label>
+<label><input type="radio" name="q1" value="b"> 4: for nothing, 1, 10 and 101</label>
+<label><input type="radio" name="q1" value="c"> 8: one for each pattern of 3 bits</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the detector also needs a state for nothing matched yet, where it starts.</li>
+<li data-kit-for="b" data-kit-right>Yes. A 3-bit pattern gives lengths 0 to 3 matched: 4 states, with output 1 only in the last.</li>
+<li data-kit-for="c">Not quite: that would store the last three bits. The detector only needs how much of 101 is matched.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>The overlapping 1101 detector starts in S0, and its inputs in clocks 1 to 6 are 1, 1, 1, 0, 1, 0. In which clock is found 1?</legend>
+<label><input type="radio" name="q2" value="a"> Clock 5</label>
+<label><input type="radio" name="q2" value="b"> Clock 6</label>
+<label><input type="radio" name="q2" value="c"> Never: the third 1 spoils the match</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the 1 of clock 5 completes 1101, but the state becomes S1101 only at the edge that ends clock 5.</li>
+<li data-kit-for="b" data-kit-right>Yes. S0, S1, S11, S11 (the third 1), S110, then S1101 in clock 6, the clock after the fifth input.</li>
+<li data-kit-for="c">Not quite: 111 still ends in 11, so it stays in S11, and the 0, 1 after it complete 1101.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>The 1101 detector is in S11 and the input is 1. What is the next state?</legend>
+<label><input type="radio" name="q3" value="a"> S0: the bit was wrong, so start again</label>
+<label><input type="radio" name="q3" value="b"> S1: only the newest 1 counts</label>
+<label><input type="radio" name="q3" value="c"> S11</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the latest bits are 111, which still end in 11, the start of 1101. Going to S0 would lose that.</li>
+<li data-kit-for="b">Not quite: the last two bits are both 1, so 11 is still matched, not only 1.</li>
+<li data-kit-for="c" data-kit-right>Yes. The longest beginning of 1101 that 111 ends with is 11, so it stays in S11.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>The inputs are 1, 0, 1, 1, 0, 1, 1, 0, 1. How many times does each 1101 detector find the pattern?</legend>
+<label><input type="radio" name="q4" value="a"> Overlapping 2, non-overlapping 1</label>
+<label><input type="radio" name="q4" value="b"> Both 2</label>
+<label><input type="radio" name="q4" value="c"> Both 1</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. The matches are inputs 3 to 6 and 6 to 9, sharing input 6, which the non-overlapping detector does not reuse.</li>
+<li data-kit-for="b">Not quite: the two matches share the 1 of input 6, which a non-overlapping detector does not reuse.</li>
+<li data-kit-for="c">Not quite: the overlapping detector goes from S1101 to S11 on input 7, and inputs 8 and 9 complete a second 1101.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Why does found rise one clock after the clock in which the last bit of a match arrives?</legend>
+<label><input type="radio" name="q5" value="a"> It is decoded from the state, which changes only at the next rising edge</label>
+<label><input type="radio" name="q5" value="b"> The detector must see the last bit twice</label>
+<label><input type="radio" name="q5" value="c"> The simulator adds one clock of delay to every output</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. found reads only the state, and the state becomes S1101 at the edge that ends the clock of the last bit.</li>
+<li data-kit-for="b">Not quite: each bit is taken once, at one rising edge.</li>
+<li data-kit-for="c">Not quite: the run has zero delay. The wait comes from the state register.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From Coding a state machine: the clock period is 10 ns, and an input changes 3 ns after a rising edge. When does the state register take the new next state?</legend>
+<label><input type="radio" name="q6" value="a"> At once, 3 ns after the edge</label>
+<label><input type="radio" name="q6" value="b"> At the next rising edge, 7 ns later</label>
+<label><input type="radio" name="q6" value="c"> Two rising edges later</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: <code>next</code>, which is logic, changes at once; <code>state</code> is a register and waits for an edge.</li>
+<li data-kit-for="b" data-kit-right>Yes. The next edge comes 10 - 3 = 7 ns later, and the register takes <code>next</code> there.</li>
+<li data-kit-for="c">Not quite: the first edge after the change already sees the new <code>next</code>.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A Moore sequence detector has one state for each part of the pattern matched so far: n + 1 states for n bits, so 5 for 1101, in 3 flip-flops in binary encoding.</li>
+<li>After a wrong bit it goes to the longest beginning of the pattern that the latest bits still end with, not always to the start: in S11 a third 1 keeps it in S11.</li>
+<li>Overlapping detection lets one match's last bits start the next (S1101 on 1 goes to S11, not S1). found, decoded from the state, rises in the clock after the last bit.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-sequence-detector">sequence detector</a></li>
+<li><a href="#term-overlapping-detection">overlapping detection</a></li>
+<li><a href="#term-registered-output">registered output</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(4)</span></summary>
+<ol>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/">6.004 Computation Structures, 6.1 Annotated Slides: Finite State Machines</a>, MIT OpenCourseWare, Spring 2017. Read on 9 December 2026.</li>
+<li><a href="https://www.lions.odu.edu/~rljones/310/homework/Chap8/EET%20310_Ch8_C_Sequence%20Detectors.pdf">EET 310 Digital Design, Chapter 8 lesson notes: Sequence Detectors</a>, R. L. Jones, Old Dominion University, 2011. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/resources/l6_fsm/">6.111 Introductory Digital Systems Laboratory, L6: FSMs and Synchronization</a>, MIT OpenCourseWare, Spring 2006. Read on 9 December 2026.</li>
+<li><a href="https://people.ece.ubc.ca/~edc/7660.jan2017/lectures/lec9.pdf">ELEX 7660 Digital System Design, lecture 9: State Machine Design</a>, Ed Casas, 2017. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 3 of 4 in State machines in RTL</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

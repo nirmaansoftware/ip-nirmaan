@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binning: hard bins, soft bins, speed bins · IP Nirmaan Knowledge</title>
+<meta name="description" content="One design, one wafer, several products: sorting chips by what they can do.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/binning/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/binning/">
+<meta property="og:title" content="Binning: hard bins, soft bins, speed bins">
+<meta property="og:description" content="One design, one wafer, several products: sorting chips by what they can do.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion: the wafer map beside its bin map on wide screens. */
+@layer pages {
+  .kbin svg { display: block; width: 100%; height: auto; max-width: 16rem; margin: 0 auto; }
+  @media (min-width: 52rem) { .kbin { display: grid; grid-template-columns: 16rem 1fr; gap: var(--s3); align-items: start; } }
+  .kbins { width: 100%; border-collapse: collapse; font-size: var(--fs-small); margin-top: var(--s2); }
+  .kbins caption { text-align: left; font-weight: 600; padding-bottom: 0.4rem; }
+  .kbins :is(th, td) { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: top; }
+  .kbins td:last-child { text-align: right; }
+  @media (max-width: 40rem) {
+    .kbins thead { display: none; }
+    .kbins, .kbins caption, .kbins tbody, .kbins tr, .kbins th, .kbins td { display: block; width: 100%; }
+    .kbins tr { padding: 0.4rem 0; border-bottom: 1px solid var(--line-2); }
+    .kbins th, .kbins td { border: 0; padding: 1px 0; text-align: left; }
+    .kbins td::before, .kbins th::before { content: attr(data-label) ": "; font-weight: 600; color: var(--ink-3); }
+    .kbins td:last-child { text-align: left; }
+  }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Making chips","item":"https://ip.nirmaan.online/knowledge/making-chips/"},{"@type":"ListItem","position":4,"name":"Binning: hard bins, soft bins, speed bins","item":"https://ip.nirmaan.online/knowledge/binning/"}]},{"@type":"LearningResource","name":"Binning: hard bins, soft bins, speed bins","description":"One design, one wafer, several products: sorting chips by what they can do.","url":"https://ip.nirmaan.online/knowledge/binning/","educationalLevel":"For anyone","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/" aria-current="true">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/making-chips/">Making chips</a></li><li>Testing chips in the factory</li><li aria-current="page">Binning: hard bins, soft bins, speed bins</li></ol></nav>
+<p class="eyebrow">Lesson 6 of 8 in Testing chips in the factory · About 12 minutes · For anyone</p>
+<p class="kdraft">Draft: this lesson belongs to Testing chips in the factory, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Binning: hard bins, soft bins, speed bins</h1>
+<p class="lead" id="in-one-line">A factory test puts every chip in a bin: a soft bin says why it passed or failed, a hard bin says where it goes, and working chips are also sorted by the fastest test speed they pass, so one design becomes several products.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>explain a soft bin (why a part passed or failed) against a hard bin (where it physically goes);</li>
+<li>trace test results into soft bins, then into hard bins;</li>
+<li>compute speed bin counts from the frequencies parts pass at.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Wafer probe and the wafer map and Final test, burn-in and the bathtub curve.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (12)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Nine failures, three reasons</a></li><li><a href="#stop-1">A bin: how a test program sorts</a></li><li><a href="#stop-2">Soft bins: the reason</a></li><li><a href="#stop-3">Hard bins: a tray, or a code in the map</a></li><li><a href="#stop-4">Speed bins: fastest first, then slower</a></li><li><a href="#stop-5">One design, several products</a></li><li><a href="#example">Worked example: one wafer into bins</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>From Final test, burn-in and the bathtub curve: what does burn-in remove?</summary><p>Weak parts: ones that pass the tests but would fail early in use. Burn-in runs packed parts hot and at raised voltage so the weak ones fail in the factory and are removed. It makes no part stronger.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Nine failures, three reasons</h2>
+<p>A wafer is a thin disc of silicon with many chips made on it side by side, and each chip's square is a die. In wafer probe, a prober, the machine that steps the wafer under fine needles, brings each die to the needles in turn, and a tester runs the test program, its list of tests, on it (Wafer probe and the wafer map). At the end, the program puts the part in a <dfn id="term-bin">bin</dfn>: a named group for parts that ended the test the same way. Bins come in two kinds. A <dfn id="term-soft-bin">soft bin</dfn> records why the part passed or failed. A <dfn id="term-hard-bin">hard bin</dfn> says where the part physically goes. Every soft bin belongs to one hard bin.</p>
+<p>The map shows the 60 dies of a teaching wafer after probe, each with its soft bin. The table is this example's bin map: each soft bin, why a part gets it, its hard bin and how many parts got it, at probe and later at final test, the test of each part after it is packed. There a handler, the machine that feeds packed parts to the tester, drops each part into the tray of its hard bin, and each part is run at a clock speed of 2.0 or 1.6 GHz (stop 4 explains GHz).</p>
+<div class="panel kpic" id="bin-player" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<div class="kbin">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wafer" id="pb" viewBox="0 0 240 418" role="img" aria-label="Wafer map of the teaching wafer after probe: 60 whole dies, each marked with its soft bin. 51 pass; 2 fail continuity, 3 fail leakage and 4 fail function, each drawn with its own hatching."><circle class="kd-wf-edge" cx="120" cy="116" r="100"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-3_3" data-die="-3,3" data-bin="pass" x="60" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-2_3" data-die="-2,3" data-bin="pass" x="80" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-1_3" data-die="-1,3" data-bin="pass" x="100" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d0_3" data-die="0,3" data-bin="pass" x="120" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="pb-d1_3" data-die="1,3" data-bin="continuity" x="140" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d2_3" data-die="2,3" data-bin="pass" x="160" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d3_2" data-die="3,2" data-bin="pass" x="180" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d2_2" data-die="2,2" data-bin="pass" x="160" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d1_2" data-die="1,2" data-bin="pass" x="140" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d0_2" data-die="0,2" data-bin="pass" x="120" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-1_2" data-die="-1,2" data-bin="pass" x="100" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-2_2" data-die="-2,2" data-bin="pass" x="80" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="pb-d-3_2" data-die="-3,2" data-bin="continuity" x="60" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-4_2" data-die="-4,2" data-bin="pass" x="40" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-4_1" data-die="-4,1" data-bin="pass" x="40" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-3_1" data-die="-3,1" data-bin="pass" x="60" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-2_1" data-die="-2,1" data-bin="pass" x="80" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-1_1" data-die="-1,1" data-bin="pass" x="100" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d0_1" data-die="0,1" data-bin="pass" x="120" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d1_1" data-die="1,1" data-bin="pass" x="140" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d2_1" data-die="2,1" data-bin="pass" x="160" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b3" id="pb-d3_1" data-die="3,1" data-bin="function" x="180" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b3" id="pb-d3_0" data-die="3,0" data-bin="function" x="180" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d2_0" data-die="2,0" data-bin="pass" x="160" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d1_0" data-die="1,0" data-bin="pass" x="140" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d0_0" data-die="0,0" data-bin="pass" x="120" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-1_0" data-die="-1,0" data-bin="pass" x="100" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-2_0" data-die="-2,0" data-bin="pass" x="80" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-3_0" data-die="-3,0" data-bin="pass" x="60" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-4_0" data-die="-4,0" data-bin="pass" x="40" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b3" id="pb-d-4_-1" data-die="-4,-1" data-bin="function" x="40" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-3_-1" data-die="-3,-1" data-bin="pass" x="60" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-2_-1" data-die="-2,-1" data-bin="pass" x="80" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b3" id="pb-d-1_-1" data-die="-1,-1" data-bin="function" x="100" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d0_-1" data-die="0,-1" data-bin="pass" x="120" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d1_-1" data-die="1,-1" data-bin="pass" x="140" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d2_-1" data-die="2,-1" data-bin="pass" x="160" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b2" id="pb-d3_-1" data-die="3,-1" data-bin="leakage" x="180" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b2" id="pb-d3_-2" data-die="3,-2" data-bin="leakage" x="180" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d2_-2" data-die="2,-2" data-bin="pass" x="160" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d1_-2" data-die="1,-2" data-bin="pass" x="140" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d0_-2" data-die="0,-2" data-bin="pass" x="120" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-1_-2" data-die="-1,-2" data-bin="pass" x="100" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-2_-2" data-die="-2,-2" data-bin="pass" x="80" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-3_-2" data-die="-3,-2" data-bin="pass" x="60" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-4_-2" data-die="-4,-2" data-bin="pass" x="40" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-4_-3" data-die="-4,-3" data-bin="pass" x="40" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-3_-3" data-die="-3,-3" data-bin="pass" x="60" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-2_-3" data-die="-2,-3" data-bin="pass" x="80" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-1_-3" data-die="-1,-3" data-bin="pass" x="100" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d0_-3" data-die="0,-3" data-bin="pass" x="120" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d1_-3" data-die="1,-3" data-bin="pass" x="140" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d2_-3" data-die="2,-3" data-bin="pass" x="160" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b2" id="pb-d3_-3" data-die="3,-3" data-bin="leakage" x="180" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d2_-4" data-die="2,-4" data-bin="pass" x="160" y="176" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d1_-4" data-die="1,-4" data-bin="pass" x="140" y="176" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d0_-4" data-die="0,-4" data-bin="pass" x="120" y="176" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-1_-4" data-die="-1,-4" data-bin="pass" x="100" y="176" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-2_-4" data-die="-2,-4" data-bin="pass" x="80" y="176" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pb-d-3_-4" data-die="-3,-4" data-bin="pass" x="60" y="176" width="20" height="20"/><path class="kd-wf-hatch kd-wf-b1" d="M140 40L144 36M140 46L150 36M140 52L156 36M142 56L160 38M148 56L160 44M154 56L160 50M60 60L64 56M60 66L70 56M60 72L76 56M62 76L80 58M68 76L80 64M74 76L80 70"/><path class="kd-wf-hatch kd-wf-b2" d="M180 132L184 136M180 126L190 136M180 120L196 136M182 116L200 134M188 116L200 128M194 116L200 122M180 150L186 156M180 144L192 156M180 138L198 156M184 136L200 152M190 136L200 146M196 136L200 140M180 174L182 176M180 168L188 176M180 162L194 176M180 156L200 176M186 156L200 170M192 156L200 164M198 156L200 158"/><path class="kd-wf-hatch kd-wf-b3" d="M180 78L182 76M180 84L188 76M180 90L194 76M180 96L200 76M186 96L200 82M192 96L200 88M198 96L200 94M180 90L186 96M180 84L192 96M180 78L198 96M184 76L200 92M190 76L200 86M196 76L200 80M180 102L186 96M180 108L192 96M180 114L198 96M184 116L200 100M190 116L200 106M196 116L200 112M180 114L182 116M180 108L188 116M180 102L194 116M180 96L200 116M186 96L200 110M192 96L200 104M198 96L200 98M40 122L46 116M40 128L52 116M40 134L58 116M44 136L60 120M50 136L60 126M56 136L60 132M40 130L46 136M40 124L52 136M40 118L58 136M44 116L60 132M50 116L60 126M56 116L60 120M100 122L106 116M100 128L112 116M100 134L118 116M104 136L120 120M110 136L120 126M116 136L120 132M100 130L106 136M100 124L112 136M100 118L118 136M104 116L120 132M110 116L120 126M116 116L120 120"/><text class="kd-wf-cap" x="120" y="240" text-anchor="middle">60 dies of 1 x 1</text><text class="kd-wf-cap" x="120" y="258" text-anchor="middle">pass: 51 of 60, 85%</text><text class="kd-wf-cap" x="120" y="276" text-anchor="middle">continuity: 2 of 60, 3.3%</text><text class="kd-wf-cap" x="120" y="294" text-anchor="middle">leakage: 3 of 60, 5%</text><text class="kd-wf-cap" x="120" y="312" text-anchor="middle">function: 4 of 60, 6.7%</text><rect class="kd-wf-swatch kd-wf-b0" x="20" y="326" width="14" height="14"/><text class="kd-wf-key" x="44" y="338" text-anchor="start">pass</text><rect class="kd-wf-swatch kd-wf-b1" x="20" y="348" width="14" height="14"/><path class="kd-wf-hatch kd-wf-b1" d="M20 352L24 348M20 358L30 348M22 362L34 350M28 362L34 356"/><text class="kd-wf-key" x="44" y="360" text-anchor="start">continuity</text><rect class="kd-wf-swatch kd-wf-b2" x="20" y="370" width="14" height="14"/><path class="kd-wf-hatch kd-wf-b2" d="M20 380L24 384M20 374L30 384M22 370L34 382M28 370L34 376"/><text class="kd-wf-key" x="44" y="382" text-anchor="start">leakage</text><rect class="kd-wf-swatch kd-wf-b3" x="20" y="392" width="14" height="14"/><path class="kd-wf-hatch kd-wf-b3" d="M20 394L22 392M20 400L28 392M20 406L34 392M26 406L34 398M32 406L34 404M20 404L22 406M20 398L28 406M20 392L34 406M26 392L34 400M32 392L34 394"/><text class="kd-wf-key" x="44" y="404" text-anchor="start">function</text></svg>
+<div data-kit-answer>
+<table class="kbins">
+<caption>This example's bin map. Names are this example's, not a standard's.</caption>
+<thead><tr><th scope="col">Test</th><th scope="col">Soft bin</th><th scope="col">Why</th><th scope="col">Hard bin</th><th scope="col">Parts</th></tr></thead>
+<tbody>
+<tr><td data-label="Test">probe</td><th scope="row" data-label="Soft bin">pass</th><td data-label="Why">passed every probe test</td><td data-label="Hard bin">good: packed</td><td data-label="Parts">51</td></tr>
+<tr><td data-label="Test">probe</td><th scope="row" data-label="Soft bin">continuity</th><td data-label="Why">a pin shorted or open</td><td data-label="Hard bin">reject</td><td data-label="Parts">2</td></tr>
+<tr><td data-label="Test">probe</td><th scope="row" data-label="Soft bin">leakage</th><td data-label="Why">a current that should be tiny is too large</td><td data-label="Hard bin">reject</td><td data-label="Parts">3</td></tr>
+<tr><td data-label="Test">probe</td><th scope="row" data-label="Soft bin">function</th><td data-label="Why">a wrong output for some set of inputs</td><td data-label="Hard bin">reject</td><td data-label="Parts">4</td></tr>
+<tr><td data-label="Test">final</td><th scope="row" data-label="Soft bin">passed fast</th><td data-label="Why">passed every test at 2.0 GHz</td><td data-label="Hard bin">fast tray</td><td data-label="Parts">36</td></tr>
+<tr><td data-label="Test">final</td><th scope="row" data-label="Soft bin">passed slow</th><td data-label="Why">failed at 2.0 GHz, passed every test at 1.6 GHz</td><td data-label="Hard bin">slow tray</td><td data-label="Parts">15</td></tr>
+<tr><td data-label="Test">final</td><th scope="row" data-label="Soft bin">continuity, leakage, function</th><td data-label="Why">as at probe; failing at both speeds counts as function</td><td data-label="Hard bin">reject tray</td><td data-label="Parts">0</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol data-kit-steps data-kit-answer>
+<li>Probe tests every die. A die that passes every test gets the soft bin pass: 51 of the 60.</li>
+<li>The other 9 failed for three reasons, so they get three soft bins: continuity 2, leakage 3, function 4. Each is drawn with its own hatching.</li>
+<li>The answer: one. All three failure soft bins belong to one hard bin, reject. The prober records reject in the map for all nine dies, and the soft bins keep the reasons.</li>
+<li>The 51 good dies are cut out and packed. Final test runs each packed part at 2.0 GHz first.</li>
+<li>36 parts pass every test at 2.0 GHz: soft bin passed fast, and the handler puts them in the fast tray.</li>
+<li>The other 15 fail at 2.0 GHz, so they are tested again at 1.6 GHz. All 15 pass: soft bin passed slow, slow tray. They work; they are slower.</li>
+<li>Count: 36 fast and 15 slow, 51 parts to sell from one design. 9 dies were rejected at probe and none at final test.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Jump to a step">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">Pass</button>
+<button type="button" data-kit-at="1">Reasons</button>
+<button type="button" data-kit-at="2">Hard bin</button>
+<button type="button" data-kit-at="3">Pack</button>
+<button type="button" data-kit-at="4">Fast</button>
+<button type="button" data-kit-at="5">Slow</button>
+<button type="button" data-kit-at="6">Count</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Nine dies failed probe for three reasons, so they have three soft bins. Predict: how many hard bins do they need, one per reason or one for all nine? Then press Next.</p>
+</div>
+</div>
+<p class="cap">Simplified model: two speeds and five reasons (soft bins) at final test; real programs have many more bins. Teaching wafer and numbers, not real data.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>A bin: how a test program sorts</h2>
+<p>A chip is tested twice in the factory: on the wafer in probe, and again after it is packed, in final test (Final test, burn-in and the bathtub curve). Each time, a tester runs a test program: the list of tests, their limits and what to do with each result. When a part's testing ends, the program puts it in one bin, and adds one to that bin's count.</p>
+<p>Which bins exist, what they are called and what numbers they carry is set by each product's test program. There is no one list that every factory uses, and testers from different makers even describe bins in different ways. Every bin name on this page belongs to this example.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Soft bins: the reason</h2>
+<p>A soft bin is a record. It says which test a part failed, or that it passed, and a program can have many. This example has three for failures:</p>
+<ul>
+<li><b>continuity</b>: a pin is shorted to another, or open (not connected);</li>
+<li><b>leakage</b>: a current that should be tiny is too large;</li>
+<li><b>function</b>: for some test pattern, a set of input values, the part gives a wrong output.</li>
+</ul>
+<p>Shorts, opens and leakage are parametric tests: they check an electrical value, such as a current. Function is checked by applying test patterns and comparing each output with the one the design should give. Counted over many parts, soft bins tell the engineers which test fails most often, and the wafer map shows where on the wafer.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: the last bin set wins</summary>
+<p>A program may stop a part at its first failure or carry on testing. Which soft bin then counts depends on the tester: in the working paper cited here, some count the one set last, when testing of that part ends, and one keeps the first failure. In one tester language described in the working paper cited here, soft bins are grouped under hard bins, which are grouped under pass and fail, and a part's final bin adds one to the count at every level.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Hard bins: a tray, or a code in the map</h2>
+<p>A hard bin is where the part goes. The test program sends its number to the machine that holds the part. At final test that is the handler, and it drops each part into the tray of its hard bin. On the wafer nothing can move yet, so the prober records the hard bin in the wafer map: the file that remembers each die's result. Packing then takes only the good dies.</p>
+<p>A program can have fewer hard bins than soft bins, because one hard bin can hold as many soft bins as the program needs. Here continuity, leakage and function all belong to reject. The handler needs one reject tray, and the reasons stay in the soft bins.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: reprobe bins</summary>
+<p>A hard bin can be marked for a retest: a die in it is probed again, for example after the prober lowers and raises the wafer to make fresh contact, or a packed part is put in its socket again. On some testers the program also says how many retries a bin gets. The tester and the prober or handler must agree on which bins those are, or parts end up in the wrong bin.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Speed bins: fastest first, then slower</h2>
+<p>No two dies come out exactly alike. Tiny differences in the making, from die to die and even inside one die, make some chips a little faster than others. A chip works to the beat of its clock, and its speed is how many beats a second it keeps up with, counted in gigahertz (GHz): 1 GHz is a billion beats a second (<a href="/knowledge/clock-signal/">The clock</a> explains the clock).</p>
+<p>A <dfn id="term-speed-bin">speed bin</dfn> sorts working parts by the fastest test speed at which they pass every test. Here the speed bins are the soft bins passed fast and passed slow, each with its own tray. This example has two ratings, the speeds its parts are sold at, and final test tries the fast one first, 2.0 GHz. A part that fails there is tested again at the slower rating, 1.6 GHz, and a pass puts it in the slow bin. Final test does not measure a part's exact top speed: it only sees whether the part passes at each speed it tries. A part is rejected only when it fails at every rating, or fails a test that has nothing to do with speed.</p>
+<p>So the slow bin is not a bin for broken parts. A part in it passed every test at 1.6 GHz: it works, and it is slower. Testing sorts the parts and makes none of them faster.</p>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>One design, several products</h2>
+<p>The fast and the slow parts are one design, made on one wafer. Each speed bin can be sold as a product of its own, rated at the speed its parts passed. A slow part is sold as a 1.6 GHz part, and it meets that rating. That is how one design and one wafer become several products.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: blocks switched off, and what sets top speed</summary>
+<p>Binning can also go by function: when one of a chip's several identical blocks fails, such as one of its processor cores, the chip can sometimes be sold with that block switched off, as a product with fewer of them. And a chip's top speed is set by its slowest path, its critical path (<a href="/knowledge/critical-path/">The critical path</a>), so small differences in the making that slow that path move the part to a slower bin.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: one wafer into bins</h2>
+<p>Teaching model, not a real process: the teaching wafer's 60 dies, the frequencies 2.0 GHz and 1.6 GHz.</p>
+<ul>
+<li>Probe: 9 dies fail, 2 for continuity, 3 for leakage and 4 for function: 2 + 3 + 4 = 9. All three soft bins belong to the hard bin reject, so the map marks 9 rejects, 9 &divide; 60 = 15%.</li>
+<li>The other 60 &minus; 9 = 51 dies, 85%, are packed.</li>
+<li>Final test at 2.0 GHz: 36 pass, so the fast bin holds 36 &divide; 51, about 71% of the packed parts.</li>
+<li>The other 51 &minus; 36 = 15 are tested at 1.6 GHz and all pass: the slow bin holds 15, about 29%.</li>
+<li>Of the 60 dies: 36 fast (60%), 15 slow (25%), 9 rejected (15%), and 36 + 15 = 51 sold.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Suppose we knew each of the 51 packed parts' top speed, in steps of 0.2 GHz (teaching model; final test never learns it, it only sees pass or fail at the speeds it tries): 20 parts reach 2.2 GHz or more, 16 top out at 2.0 GHz, 9 at 1.8 GHz and 6 at 1.6 GHz. Switch the fast bin's test frequency between 2.0 GHz and 2.2 GHz and watch the two bins.</p>
+<div class="panel" data-kit="stepper">
+<ol data-kit-steps>
+<li>Fast bin tested at 2.0 GHz: every part that reaches 2.0 GHz passes, 20 + 16 = 36 fast. The other 9 + 6 = 15 pass at 1.6 GHz: 15 slow.</li>
+<li>Fast bin tested at 2.2 GHz: only the 20 parts that reach 2.2 GHz pass. The other 16 + 9 + 6 = 31 move to slow. The same 51 parts and the same design: only the line between the bins moved.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Fast bin test frequency">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">2.0 GHz</button>
+<button type="button" data-kit-at="1">2.2 GHz</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Press 2.0 GHz or 2.2 GHz to set the fast bin's test.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A part fails the leakage test. In this example, what are its soft bin and its hard bin?</legend>
+<label><input type="radio" name="q1" value="a"> Soft bin leakage, hard bin reject</label>
+<label><input type="radio" name="q1" value="b"> Soft bin reject, hard bin leakage</label>
+<label><input type="radio" name="q1" value="c"> Leakage for both</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. The soft bin records why (leakage); the hard bin says where it goes (reject).</li>
+<li data-kit-for="b">Not quite: that is the wrong way round. The reason is the soft bin.</li>
+<li data-kit-for="c">Not quite: leakage is the reason, but it shares the hard bin reject with continuity and function.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Can two different reasons for failing share one hard bin?</legend>
+<label><input type="radio" name="q2" value="a"> No: each reason needs its own tray</label>
+<label><input type="radio" name="q2" value="b"> Yes: one hard bin can hold many soft bins</label>
+<label><input type="radio" name="q2" value="c"> Only on the wafer, never at final test</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: here three reasons share one reject tray; the reasons stay in the soft bins.</li>
+<li data-kit-for="b" data-kit-right>Yes. Continuity, leakage and function all belong to reject.</li>
+<li data-kit-for="c">Not quite: at final test the three also share the reject tray.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>300 parts: 210 pass at the fast rating, 60 more pass only at the slow rating, and 30 fail at both. How many can be sold?</legend>
+<label><input type="radio" name="q3" value="a"> 210</label>
+<label><input type="radio" name="q3" value="b"> 270</label>
+<label><input type="radio" name="q3" value="c"> 300</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the 60 slow parts work too, and are sold at the slow rating.</li>
+<li data-kit-for="b" data-kit-right>Yes. 210 fast + 60 slow = 270; the 30 that fail at both are rejected.</li>
+<li data-kit-for="c">Not quite: the 30 that fail at both speeds are rejected.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Two parts from one wafer are sold as a fast and a slow model. Are they two designs?</legend>
+<label><input type="radio" name="q4" value="a"> Yes: a slow model needs its own design</label>
+<label><input type="radio" name="q4" value="b"> No, but the slow one is broken</label>
+<label><input type="radio" name="q4" value="c"> No: one design, sorted by the speed each passed</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: both came off one wafer, made from one design. Tiny differences in the making set their speeds.</li>
+<li data-kit-for="b">Not quite: the slow part passed every test at its slower rating. It works.</li>
+<li data-kit-for="c" data-kit-right>Yes. Final test sorted them by the fastest rating each passed.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From Yield: why big chips fail more often: two dies are made in the same factory, with the same number of specks of dust per square centimetre, but one has twice the area. Which is more often good?</legend>
+<label><input type="radio" name="q5" value="a"> The smaller die</label>
+<label><input type="radio" name="q5" value="b"> The bigger die</label>
+<label><input type="radio" name="q5" value="c"> Both equally often</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. A bigger die covers more area, so it more often holds a speck, and the share of good dies goes down.</li>
+<li data-kit-for="b">Not quite: more area means more chances to hold a speck.</li>
+<li data-kit-for="c">Not quite: the specks are spread over the area, so area matters.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A test program puts every part in a bin. The soft bin records why it passed or failed; the hard bin says where it goes: a code in the wafer map, or a handler's tray.</li>
+<li>Many soft bins can belong to one hard bin: three reasons for failing, one reject tray, and the reasons are kept.</li>
+<li>Speed bins sort working parts by the fastest rating they pass. A slow part works and is the same design, sold at a slower rating.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-bin">bin</a></li>
+<li><a href="#term-soft-bin">soft bin</a></li>
+<li><a href="#term-hard-bin">hard bin</a></li>
+<li><a href="#term-speed-bin">speed bin</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(7)</span></summary>
+<ol>
+<li><a href="https://grouper.ieee.org/groups/1450/dot4/docs_for_wg_meetings/P1450_binning_041708.pdf">STIL P1450.4 Binning</a>, a working paper of the IEEE P1450.4 working group (not a standard), 17 April 2008. Read on 9 December 2026.</li>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap1_lect01_overview.pdf">Test Process Overview (CMPE 418)</a>, Chintan Patel, University of Maryland, Baltimore County, Fall 2004. Read on 9 December 2026.</li>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap3_lect03_economics.pdf">Test Economics (CMPE 418)</a>, Chintan Patel, University of Maryland, Baltimore County, Fall 2004. Read on 9 December 2026.</li>
+<li><a href="https://www.aspdac.com/aspdac2006/archives/pdf/7C-2.pdf">Speed Binning Aware Design Methodology to Improve Profit under Parameter Variation</a>, slides, A. Datta, S. Bhunia, S. Mukhopadhyay, J. H. Choi and K. Roy, ASP-DAC 2006, 27 January 2006. Read on 9 December 2026.</li>
+<li><a href="https://en.wikipedia.org/w/index.php?title=Product_binning&amp;oldid=1372000573">Product binning</a>, Wikipedia, revision 1372000573, background only. Read on 9 December 2026.</li>
+<li><a href="https://en.wikipedia.org/w/index.php?title=Wafer_testing&amp;oldid=1354441206">Wafer testing</a>, Wikipedia, revision 1354441206, background only. Read on 9 December 2026.</li>
+<li><a href="https://arxiv.org/abs/2112.14952">A Survey of fault mitigation techniques for multi-core architectures</a>, S. Venkatesha and R. Parthasarathi, arXiv 2112.14952, 30 December 2021. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 6 of 8 in Testing chips in the factory</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

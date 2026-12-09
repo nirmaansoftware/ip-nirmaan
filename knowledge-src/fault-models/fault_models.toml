@@ -1,0 +1,15 @@
+# The lesson's circuit, F = (A AND B) OR C: A AND B drives net n1, then n1 OR C drives F. Five lines
+# (A, B, C, n1, F), so ten single stuck-at faults; run.toml draws it with n1 stuck at 0.
+inputs = ["A", "B", "C"]
+outputs = ["F"]
+expect = { F = "01010111" }
+
+[[gate]]
+id = "n1"
+type = "and"
+in = ["A", "B"]
+
+[[gate]]
+id = "F"
+type = "or"
+in = ["n1", "C"]

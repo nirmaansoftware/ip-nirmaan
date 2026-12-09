@@ -1,0 +1,32 @@
+# Drawings only: no simulator run applies to this lesson (blueprint row ec-02, "Recorded run: none").
+# Every value is solved at build time by knowledge_draw.py schematic. See knowledge-src/README.md, "Schematics".
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/ohms-law --check
+
+# The predict question: the series circuit with no voltages or currents shown.
+[[picture]]
+out = "series-blank-schematic.svg"
+argv = ["schematic", "--schematic", "series-blank.toml", "--id", "ec02-q",
+        "--label", "The series circuit before solving: a 1.0 V source V1, its minus side marked as ground; from its plus side a wire runs to R1, 1 kilohm, at the top right, then R2, 3 kilohm, below it, then a wire back to ground. The middle node sits between R1 and R2."]
+
+# The answer: the same circuit solved. Hidden until the first Next.
+[[picture]]
+out = "series-schematic.svg"
+argv = ["schematic", "--schematic", "series.toml", "--id", "ec02-series",
+        "--label", "The series circuit solved: the top wire is 1 V above ground and the middle node, between R1 and R2, is 750 mV, that is 0.75 V; V1, R1 and R2 each carry 250 microamps, 0.25 mA; arrows show conventional current out of V1's plus side, down through R1 and R2 and back to ground."]
+
+# The second drawing: the same parts side by side.
+[[picture]]
+out = "parallel-schematic.svg"
+argv = ["schematic", "--schematic", "parallel.toml", "--id", "ec02-par",
+        "--label", "The same parts in parallel, solved: V1, 1.0 V, feeds ammeter A1, then the top wire splits into R1, 1 kilohm, and R2, 3 kilohm, side by side, both back to ground. The top wire is 1 V above ground; R1 carries 1 mA, R2 333 microamps, and A1 reads their sum, 1.33 mA."]
+
+# Try it: the same values as tables.
+[[picture]]
+out = "series-schematic.html"
+argv = ["schematic", "--schematic", "series.toml", "--id", "ec02-series", "--format", "html",
+        "--label", "Every value in the series circuit"]
+
+[[picture]]
+out = "parallel-schematic.html"
+argv = ["schematic", "--schematic", "parallel.toml", "--id", "ec02-par", "--format", "html",
+        "--label", "Every value in the parallel circuit"]

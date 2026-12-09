@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wafer probe and the wafer map · IP Nirmaan Knowledge</title>
+<meta name="description" content="Needles touch every die, and a map remembers which ones passed.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/wafer-probe/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/wafer-probe/">
+<meta property="og:title" content="Wafer probe and the wafer map">
+<meta property="og:description" content="Needles touch every die, and a map remembers which ones passed.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+@layer pages {
+.kpic svg.kd-wafer { max-width: 22rem; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Making chips","item":"https://ip.nirmaan.online/knowledge/making-chips/"},{"@type":"ListItem","position":4,"name":"Wafer probe and the wafer map","item":"https://ip.nirmaan.online/knowledge/wafer-probe/"}]},{"@type":"LearningResource","name":"Wafer probe and the wafer map","description":"Needles touch every die, and a map remembers which ones passed.","url":"https://ip.nirmaan.online/knowledge/wafer-probe/","educationalLevel":"For anyone","timeRequired":"PT9M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/" aria-current="true">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/making-chips/">Making chips</a></li><li>Testing chips in the factory</li><li aria-current="page">Wafer probe and the wafer map</li></ol></nav>
+<p class="eyebrow">Lesson 3 of 8 in Testing chips in the factory · About 9 minutes · For anyone</p>
+<p class="kdraft">Draft: this lesson belongs to Testing chips in the factory, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Wafer probe and the wafer map</h1>
+<p class="lead" id="in-one-line">Before a wafer is cut up, fine needles touch each chip on it in turn, a tester checks the chip, and a map of the wafer records which chips passed.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>trace how a prober steps a wafer under a probe card, die by die, and records each result on a wafer map;</li>
+<li>compute probe yield: the dies that passed over the dies tested;</li>
+<li>explain why a die that passed probe is tested again after it is packed.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Built right, or designed right? Testing is not verification and <a href="/knowledge/wafer-to-chip/">From wafer to finished chip</a>.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Probing a wafer, die by die</a></li><li><a href="#stop-1">Dies on a round wafer</a></li><li><a href="#stop-2">Prober and probe card</a></li><li><a href="#stop-3">Pass or fail, into the map</a></li><li><a href="#stop-4">Probe yield</a></li><li><a href="#stop-5">Patterns tell the factory something</a></li><li><a href="#stop-6">What probe may miss</a></li><li><a href="#example">Worked example: the teaching wafer's probe yield</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>A factory test compares each chip that was built with something. Is it what the customer asked for, or the design?</summary><p>The design. The answers the tester expects are worked out from the design, so a chip that matches the design passes (Testing is not verification, lesson 1 of this course).</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Probing a wafer, die by die</h2>
+<p>A printed wafer holds many copies of a chip. Each copy, still part of the wafer, is a <dfn id="term-die">die</dfn> (plural dies). To test the dies, a machine called a prober moves the wafer under a probe card, whose fine needles touch the dies in turn, while a tester, a computer-driven machine, checks each one. Below is our teaching wafer after every die on it has been tested.</p>
+<div class="panel kpic" id="probe-player" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wafer" id="pm" viewBox="0 0 240 338" role="img" aria-label="Wafer map of the teaching wafer: 60 whole dies, each marked pass or fail. 51 pass and 9 fail, 85% pass. Five of the nine failing dies sit together in the right-hand column, along the edge; the other four are scattered."><circle class="kd-wf-edge" cx="120" cy="116" r="100"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-3_3" data-die="-3,3" data-bin="pass" x="60" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-2_3" data-die="-2,3" data-bin="pass" x="80" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-1_3" data-die="-1,3" data-bin="pass" x="100" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d0_3" data-die="0,3" data-bin="pass" x="120" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="pm-d1_3" data-die="1,3" data-bin="fail" x="140" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d2_3" data-die="2,3" data-bin="pass" x="160" y="36" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d3_2" data-die="3,2" data-bin="pass" x="180" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d2_2" data-die="2,2" data-bin="pass" x="160" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d1_2" data-die="1,2" data-bin="pass" x="140" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d0_2" data-die="0,2" data-bin="pass" x="120" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-1_2" data-die="-1,2" data-bin="pass" x="100" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-2_2" data-die="-2,2" data-bin="pass" x="80" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="pm-d-3_2" data-die="-3,2" data-bin="fail" x="60" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-4_2" data-die="-4,2" data-bin="pass" x="40" y="56" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-4_1" data-die="-4,1" data-bin="pass" x="40" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-3_1" data-die="-3,1" data-bin="pass" x="60" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-2_1" data-die="-2,1" data-bin="pass" x="80" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-1_1" data-die="-1,1" data-bin="pass" x="100" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d0_1" data-die="0,1" data-bin="pass" x="120" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d1_1" data-die="1,1" data-bin="pass" x="140" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d2_1" data-die="2,1" data-bin="pass" x="160" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="pm-d3_1" data-die="3,1" data-bin="fail" x="180" y="76" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="pm-d3_0" data-die="3,0" data-bin="fail" x="180" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d2_0" data-die="2,0" data-bin="pass" x="160" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d1_0" data-die="1,0" data-bin="pass" x="140" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d0_0" data-die="0,0" data-bin="pass" x="120" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-1_0" data-die="-1,0" data-bin="pass" x="100" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-2_0" data-die="-2,0" data-bin="pass" x="80" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-3_0" data-die="-3,0" data-bin="pass" x="60" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-4_0" data-die="-4,0" data-bin="pass" x="40" y="96" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="pm-d-4_-1" data-die="-4,-1" data-bin="fail" x="40" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-3_-1" data-die="-3,-1" data-bin="pass" x="60" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-2_-1" data-die="-2,-1" data-bin="pass" x="80" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="pm-d-1_-1" data-die="-1,-1" data-bin="fail" x="100" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d0_-1" data-die="0,-1" data-bin="pass" x="120" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d1_-1" data-die="1,-1" data-bin="pass" x="140" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d2_-1" data-die="2,-1" data-bin="pass" x="160" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="pm-d3_-1" data-die="3,-1" data-bin="fail" x="180" y="116" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="pm-d3_-2" data-die="3,-2" data-bin="fail" x="180" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d2_-2" data-die="2,-2" data-bin="pass" x="160" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d1_-2" data-die="1,-2" data-bin="pass" x="140" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d0_-2" data-die="0,-2" data-bin="pass" x="120" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-1_-2" data-die="-1,-2" data-bin="pass" x="100" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-2_-2" data-die="-2,-2" data-bin="pass" x="80" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-3_-2" data-die="-3,-2" data-bin="pass" x="60" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-4_-2" data-die="-4,-2" data-bin="pass" x="40" y="136" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-4_-3" data-die="-4,-3" data-bin="pass" x="40" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-3_-3" data-die="-3,-3" data-bin="pass" x="60" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-2_-3" data-die="-2,-3" data-bin="pass" x="80" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-1_-3" data-die="-1,-3" data-bin="pass" x="100" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d0_-3" data-die="0,-3" data-bin="pass" x="120" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d1_-3" data-die="1,-3" data-bin="pass" x="140" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d2_-3" data-die="2,-3" data-bin="pass" x="160" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b1" id="pm-d3_-3" data-die="3,-3" data-bin="fail" x="180" y="156" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d2_-4" data-die="2,-4" data-bin="pass" x="160" y="176" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d1_-4" data-die="1,-4" data-bin="pass" x="140" y="176" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d0_-4" data-die="0,-4" data-bin="pass" x="120" y="176" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-1_-4" data-die="-1,-4" data-bin="pass" x="100" y="176" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-2_-4" data-die="-2,-4" data-bin="pass" x="80" y="176" width="20" height="20"/><rect class="kd-wf-die kd-wf-b0" id="pm-d-3_-4" data-die="-3,-4" data-bin="pass" x="60" y="176" width="20" height="20"/><path class="kd-wf-hatch kd-wf-b1" d="M140 40L144 36M140 46L150 36M140 52L156 36M142 56L160 38M148 56L160 44M154 56L160 50M60 60L64 56M60 66L70 56M60 72L76 56M62 76L80 58M68 76L80 64M74 76L80 70M180 78L182 76M180 84L188 76M180 90L194 76M180 96L200 76M186 96L200 82M192 96L200 88M198 96L200 94M180 102L186 96M180 108L192 96M180 114L198 96M184 116L200 100M190 116L200 106M196 116L200 112M40 122L46 116M40 128L52 116M40 134L58 116M44 136L60 120M50 136L60 126M56 136L60 132M100 122L106 116M100 128L112 116M100 134L118 116M104 136L120 120M110 136L120 126M116 136L120 132M180 120L184 116M180 126L190 116M180 132L196 116M182 136L200 118M188 136L200 124M194 136L200 130M180 138L182 136M180 144L188 136M180 150L194 136M180 156L200 136M186 156L200 142M192 156L200 148M198 156L200 154M180 162L186 156M180 168L192 156M180 174L198 156M184 176L200 160M190 176L200 166M196 176L200 172"/><text class="kd-wf-cap" x="120" y="240" text-anchor="middle">60 dies of 1 x 1</text><text class="kd-wf-cap" x="120" y="258" text-anchor="middle">pass: 51 of 60, 85%</text><text class="kd-wf-cap" x="120" y="276" text-anchor="middle">fail: 9 of 60, 15%</text><rect class="kd-wf-swatch kd-wf-b0" x="20" y="290" width="14" height="14"/><text class="kd-wf-key" x="44" y="302" text-anchor="start">pass</text><rect class="kd-wf-swatch kd-wf-b1" x="20" y="312" width="14" height="14"/><path class="kd-wf-hatch kd-wf-b1" d="M20 316L24 312M20 322L30 312M22 326L34 314M28 326L34 320"/><text class="kd-wf-key" x="44" y="324" text-anchor="start">fail</text></svg>
+<ol data-kit-steps data-kit-answer>
+<li>The prober moves the wafer until the probe card's needles touch the pads of the first die, top left in this picture.</li>
+<li>The tester sends in its test patterns, inputs chosen to show up flaws, and compares each response with the one the design should give. Any difference fails the die.</li>
+<li>The map records the die's place and its result. Then the prober steps on to the next die: here row by row, turning at each end.</li>
+<li>After all 60 dies, 51 have passed and 9 have failed: 51 / 60 = 85% of the dies tested passed. That share is the probe yield.</li>
+<li>Five of the failures sit together in the right-hand column, along the edge. That is unlikely to be chance: a shape like this suggests a cause in the process. The other four are scattered.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Jump to a step of the probe">
+<button type="button" data-kit-at="0">Touch</button>
+<button type="button" data-kit-at="1">Test</button>
+<button type="button" data-kit-at="2">Record</button>
+<button type="button" data-kit-at="3">Count</button>
+<button type="button" data-kit-at="4">Shape</button>
+</div>
+<div class="kit-btns" role="group" aria-label="Walk through the probe">
+<button type="button" data-kit-back>Back</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">The map shows all 60 results. Five failing dies line up along the right edge. Predict: is that chance, or a cause in the factory? Then press Next.</p>
+</div>
+</div>
+<p class="cap">Teaching wafer: 60 dies and failures we placed, not real data. Simplified model: one pass or fail per die; a real wafer holds far more dies, and each die gets many tests.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Dies on a round wafer</h2>
+<p>The wafer is round and the dies are square, so the squares along the rim are cut off by the edge. Our picture draws only whole dies: on a teaching wafer 10 units across, 60 squares of 1 by 1 lie entirely inside the circle.</p>
+<p>Every die on our wafer is a copy of the same design. Flaws made while building them, called defects (Testing is not verification), land on some dies and not others, so each die has to be checked on its own.</p>
+</div>
+</section>
+
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Prober and probe card</h2>
+<p>Testing every die while it is still part of the wafer, before the wafer is cut into chips, is <dfn id="term-wafer-probe">wafer probe</dfn>, also called wafer sort or wafer test. A machine and a card do it, together with the tester.</p>
+<p>The <dfn id="term-prober">prober</dfn> loads the wafer, lines it up using optics that recognise the pattern on it, and moves it under the probe card. The <dfn id="term-probe-card">probe card</dfn> holds many fine needles that touch the die's pads, the small metal contacts that carry its signals, and connect them to the tester. When one die is done, the prober shifts the wafer so the needles land on the next.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: test structures</summary>
+<p>Not everything probed is a die. During wafer sort, small test structures made for the purpose are also probed to characterise the process itself, for example the transistor threshold voltage and the sheet resistance of the polysilicon layer.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Pass or fail, into the map</h2>
+<p>With the needles down, the tester applies test patterns, the inputs chosen to show up flaws, and compares each response with the expected response worked out from the design. Factory test assumes the design is right: it looks for defects made while building the chip. A die passes only if every response matches.</p>
+<p>A <dfn id="term-wafer-map">wafer map</dfn> is the record of every die on the wafer: its place, as a column and a row, and its result. Here a plain square passed and a hatched one failed. After the wafer is cut, the machine that picks dies up for packing reads the map and takes only the dies that passed.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: ink dots, then files</summary>
+<p>Failing dies used to get an ink dot at their centre, which vision systems on later machines looked for. Today the results are kept in a wafer map file, and die attach uses it to pick up only the dies that passed. Finding out why one die failed, by diagnosis, belongs to the course Self-test, boundary scan and diagnosis.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Probe yield</h2>
+<p>The share of dies that are good is the <dfn id="term-yield">yield</dfn>. Probe yield is the share of the dies tested that passed probe:</p>
+<p><b>probe yield = dies that passed / dies tested</b></p>
+<p>On the teaching wafer, 51 of 60 passed, so the probe yield is 51 / 60 = 85%. Testing only sorts dies into passed and failed; it does not make a single die better.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Patterns tell the factory something</h2>
+<p>A map shows more than a count. Failures scattered a few here and there are what defects landing at random give. Failures that gather into a shape, such as a line or arc along one edge, a ring, a blob in the centre or a thin scratch, suggest a cause in the process, and the shape is a first clue to which step to look at.</p>
+<p>So test results are also a report on the factory. Engineers study the failing dies, find the cause, and correct the process; that is how yield goes up.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: shapes and possible causes</summary>
+<p>Defects cluster in practice, and a table of wafer map patterns in a 2026 research preprint pairs each shape with possible process causes: a localized arc on the edge with irregular annealing temperature or impurities from a load-lock valve; a linear scratch with transfer robots, handling or chemical mechanical polishing. The same paper notes that an arc on the edge and a scratch can look alike yet call for different fixes. So a shape alone does not settle the cause: failure analysis of the failing dies does.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>What probe may miss</h2>
+<p>Probe does not decide which chips are good enough to ship. It decides which dies are worth packing: removing failing dies first saves the cost of packing chips that are already broken.</p>
+<p>Probe tests a bare die through needles. In one comparison, from a 2023 conference talk on testing stacked chips, wafer test runs cold or warm with limited connections to the die, while the test of the packed chip runs hot, with every connection of the package. Some defects slip past probe and are caught only after packing. So every packed chip is tested again (<a href="/knowledge/wafer-to-chip/">From wafer to finished chip</a>, stop 6).</p>
+</div>
+</section>
+
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: the teaching wafer's probe yield</h2>
+<p>Dies tested: 60. Dies that passed: 51. Dies that failed: 60 &minus; 51 = 9.</p>
+<p>Probe yield = 51 / 60 = 0.85 = 85%. The failing share is 9 / 60 = 15%, and 85% + 15% = 100%. Teaching wafer, not real data.</p>
+</div>
+</section>
+
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>On the map, look only at the failing dies. Count those in the right-hand column (6 dies) and those in the rest of the wafer (54 dies), then work out each share.</p>
+<div class="quiz kone">
+<details><summary>Show the counts</summary><p>Right-hand column: 5 of 6 failed, about 83%. The rest: 4 of 54 failed, about 7%. The edge column fails more than ten times as often as the rest, which is why the factory would look for a cause there.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check; nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>1. A wafer has 120 dies, and 96 pass probe. What is the probe yield?</legend>
+<label><input type="radio" name="q1" value="a"> 96%</label>
+<label><input type="radio" name="q1" value="b"> 80%</label>
+<label><input type="radio" name="q1" value="c"> 24%</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 96 is the count of passing dies, not a share. Divide it by the 120 dies tested.</li>
+<li data-kit-for="b" data-kit-right>Yes: 96 / 120 = 0.8 = 80%.</li>
+<li data-kit-for="c">Not quite: 120 &minus; 96 = 24 dies failed, which is 20% of the wafer. The yield counts the dies that passed.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>2. What carries the needles that touch a die?</legend>
+<label><input type="radio" name="q2" value="a"> The probe card</label>
+<label><input type="radio" name="q2" value="b"> The wafer map</label>
+<label><input type="radio" name="q2" value="c"> The prober's alignment optics</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: the probe card holds the needles and connects the die's pads to the tester.</li>
+<li data-kit-for="b">Not quite: the wafer map is the record of results, a file, not a part of the machine.</li>
+<li data-kit-for="c">Not quite: the prober's optics line the wafer up; the needles are on the probe card.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>3. A die passed probe. Can it still be rejected later?</legend>
+<label><input type="radio" name="q3" value="a"> No: probe decided it is good enough to ship.</label>
+<label><input type="radio" name="q3" value="b"> Only if the wafer map file is lost.</label>
+<label><input type="radio" name="q3" value="c"> Yes: the packed chip is tested again, under other conditions, and can fail then.</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: probe only decides which dies are worth packing. It tests a bare die through needles, and some defects show only later.</li>
+<li data-kit-for="b">Not quite: the map only says which dies to pack. A packed chip is tested again whatever the map says.</li>
+<li data-kit-for="c" data-kit-right>Yes: the test after packing sees the finished part under other conditions (in the comparison in stop 6, hot and with every connection), so it can catch what probe missed.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>4. What does the wafer map hold for each die?</legend>
+<label><input type="radio" name="q4" value="a"> A photograph of the die</label>
+<label><input type="radio" name="q4" value="b"> Its place on the wafer and whether it passed</label>
+<label><input type="radio" name="q4" value="c"> The design the die was built from</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the map is a record of results, not pictures.</li>
+<li data-kit-for="b" data-kit-right>Yes: a column, a row and a result for every die, so packing can pick only the dies that passed.</li>
+<li data-kit-for="c">Not quite: every die has the same design; the map records what testing found on each one.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>5. A chip matches its design exactly, but the design has a mistake in it. Does the chip pass the factory test?</legend>
+<label><input type="radio" name="q5" value="a"> Yes: the expected responses come from the design, mistake included.</label>
+<label><input type="radio" name="q5" value="b"> No: the tester knows what the customer asked for.</label>
+<label><input type="radio" name="q5" value="c"> Only if probe yield is high.</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: factory test assumes the design is right and looks for defects made while building. A chip that matches the design passes.</li>
+<li data-kit-for="b">Not quite: the tester compares the chip with responses worked out from the design, not with the request.</li>
+<li data-kit-for="c">Not quite: yield is a share over a whole wafer; it does not change what one chip's test compares.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A prober moves the wafer under a probe card; its needles touch each die in turn while a tester checks it, and a wafer map records each die's place and result.</li>
+<li>Probe yield is the dies that passed over the dies tested: 51 of 60 is 85%. A shape of failures on the map suggests a cause in the process.</li>
+<li>Probe picks the dies worth packing; it does not pick the chips to ship. Every packed chip is tested again.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-die">die</a></li>
+<li><a href="#term-wafer-probe">wafer probe</a></li>
+<li><a href="#term-prober">prober</a></li>
+<li><a href="#term-probe-card">probe card</a></li>
+<li><a href="#term-wafer-map">wafer map</a></li>
+<li><a href="#term-yield">yield</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(8)</span></summary>
+<ol>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap1_lect00_testintro.pdf">CMPE 418 Design Verification and Testing, lecture Introduction</a>, University of Maryland, Baltimore County, Fall 2004. Read on 9 December 2026.</li>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap1_lect01_overview.pdf">CMPE 418 Design Verification and Testing, lecture Test Process Overview</a>, University of Maryland, Baltimore County, Fall 2004. Read on 9 December 2026.</li>
+<li><a href="https://courses.cs.umbc.edu/undergraduate/CMPE418/Fall04/cpatel2/lectures/chap3_lect03_economics.pdf">CMPE 418 Design Verification and Testing, lecture Test Economics</a>, University of Maryland, Baltimore County, Fall 2004. Read on 9 December 2026.</li>
+<li><a href="https://eri-summit.darpa.mil/docs/ERISummit2023/Slides/Day1/Tadayon_Pooya_Intel.pdf">Challenges and Opportunities in 3DIC Test</a>, talk slides, ERI Summit 2023, DARPA, 2023. Read on 9 December 2026.</li>
+<li><a href="https://arxiv.org/abs/2607.00961">Bridging Quantum Computing Paradigms toward Semiconductor Yield: A Controlled CV-versus-DV Comparison on Wafer-Map Defect Classification</a>, Y. Kim, J. Im, M. N. Baitha and K. Kim, arXiv, 1 July 2026; Table 1 used. Read on 9 December 2026.</li>
+<li><a href="https://en.wikipedia.org/w/index.php?title=Wafer_testing&amp;oldid=1354441206">Wafer testing</a>, Wikipedia, revision of 16 May 2026; background only. Read on 9 December 2026.</li>
+<li><a href="/knowledge/wafer-to-chip/">From wafer to finished chip</a>, this site, stops 1 and 6, and its fact-check file.</li>
+<li><a href="https://patents.google.com/patent/US7534655B2/en">Method of arranging dies in a wafer for easy inkless partial wafer process</a>, B. Subramanian, US patent 7,534,655 B2, 19 May 2009; Background used. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 3 of 8 in Testing chips in the factory</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
