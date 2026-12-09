@@ -1,0 +1,47 @@
+# The recorded run behind /knowledge/modules-and-ports/ and the pictures drawn from it (council record
+# 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/modules-and-ports
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/modules-and-ports --check
+#
+# full_adder.sv, add4.sv and add4_typo.sv are on the page; add4_typo.sv is "Wrong on purpose" and
+# linted with -Wno-fatal (its warnings are in the record's log). The bench step lints every file
+# together, so it shows the same warnings, none of them in add4_tb.sv. Step 4 compiles without -Wall
+# to show that the typo passes silently; step 5 shows Icarus's warning when asked for one. Step 6 is
+# the Yosys count of instances and gate cells, kept as hier.txt. The last step fails on purpose:
+# with `default_nettype none, the typo is an error, so recording exits 4 by design.
+
+inputs = ["full_adder.sv", "add4.sv", "add4_typo.sv", "add4_none.sv", "add4_tb.sv"]
+outputs = ["hier.txt"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "full_adder.sv", "add4.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "add4_typo.sv", "full_adder.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "--timing", "add4_tb.sv", "add4.sv", "add4_typo.sv", "full_adder.sv"],
+  ["iverilog", "-g2012", "-o", "add4.vvp", "full_adder.sv", "add4.sv", "add4_typo.sv", "add4_tb.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "typo.vvp", "full_adder.sv", "add4_typo.sv"],
+  ["vvp", "-n", "add4.vvp"],
+  ["yosys", "-q", "-p", "read_verilog -sv full_adder.sv add4.sv; tee -q -o hier.txt hierarchy -top add4; tee -q -a hier.txt stat"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "add4_none.sv", "full_adder.sv"],
+]
+
+# The central picture: add4 as four full_adder blocks, with the values of the first recorded row
+# (a = 0110, b = 0111, cin = 0). Its rows come from add4.toml, copied from step 6's output.
+[[picture]]
+out = "add4-circuit.svg"
+argv = ["circuit", "--netlist", "add4.toml", "--id", "add4c",
+        "--label", "add4 drawn as four boxes, fa0, fa1, fa2 and fa3 from left to right, each a copy of full_adder with input pins a, b and cin on its left and output pins s and cout on its right. a0 to a3, b0 to b3 and cin come in at the left; fa0's cout goes to fa1's cin as c1, fa1's to fa2's as c2, fa2's to fa3's as c3, and fa3's cout is add4's cout. Values shown: a = 0110, b = 0111, cin = 0, so c1 = 0, c2 = 1, c3 = 1, sum3 to sum0 = 1101 and cout = 0."]
+
+[[picture]]
+out = "add4-circuit.html"
+argv = ["circuit", "--netlist", "add4.toml", "--id", "add4c", "--format", "html",
+        "--label", "add4's two recorded rows: a0 to a3, b0 to b3 and cin in, sum0 to sum3 and cout out"]
+
+# Worked example: the sum in the kit's bit register.
+[[picture]]
+out = "sum-bits.svg"
+argv = ["bits", "--value", "0b1101", "--width", "4", "--readings", "unsigned", "--id", "ws",
+        "--label", "sum: the four bits 1101, bits 3 to 0, place weights 8, 4, 2 and 1, read as 13"]
+
+[[picture]]
+out = "sum-states.html"
+argv = ["bit-states", "--width", "4", "--readings", "unsigned", "--id", "ws",
+        "--label", "Every pattern of 4 bits and its unsigned reading"]

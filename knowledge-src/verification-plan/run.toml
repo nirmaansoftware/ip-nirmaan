@@ -1,0 +1,20 @@
+# The recorded runs behind /knowledge/verification-plan/ (council record 2026-12-07, C10 and C17).
+# Paths are relative to this folder; see knowledge-src/README.md and README.md here.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/verification-plan
+# Check:  python3 scripts/knowledge_record.py --verify knowledge-src/verification-plan
+#
+# One bench runs the plan's four directed tests one after another, on the design with the wrap bug
+# (FIXED = 0, the default) and on the fixed design (FIXED = 1). The plan table's statuses are read
+# from the result lines these two runs print. There is no picture: the table is HTML on the page.
+
+inputs = ["counter.sv", "counter_fixed.sv", "plan_tb.sv"]
+outputs = []
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "counter.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "counter_fixed.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "plan_tb.sv", "counter.sv", "counter_fixed.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "bug.vvp", "counter.sv", "counter_fixed.sv", "plan_tb.sv"],
+  ["vvp", "-n", "bug.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-P", "plan_tb.FIXED=1", "-o", "fixed.vvp", "counter.sv", "counter_fixed.sv", "plan_tb.sv"],
+  ["vvp", "-n", "fixed.vvp"],
+]

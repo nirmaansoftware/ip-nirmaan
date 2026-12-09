@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resets · IP Nirmaan Knowledge</title>
+<meta name="description" content="Giving every register a known first value, with or without the clock.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/resets/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/resets/">
+<meta property="og:title" content="Resets">
+<meta property="og:description" content="Giving every register a known first value, with or without the clock.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kscroll{overflow-x:auto}.kscroll svg{display:block;width:100%;height:auto;min-width:48rem;max-width:64rem}.kfig{margin:var(--s2) 0 0}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center;white-space:nowrap;padding-inline:.3rem}.kcode{margin:var(--s2) 0;padding:var(--s2);border:1px solid var(--line-2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5}main code{font-variant-ligatures:none}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<link rel="prefetch" href="/knowledge/seeing-your-design/" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Writing hardware in Verilog and SystemVerilog","item":"https://ip.nirmaan.online/knowledge/verilog-and-systemverilog/"},{"@type":"ListItem","position":5,"name":"Resets","item":"https://ip.nirmaan.online/knowledge/resets/"}]},{"@type":"LearningResource","name":"Resets","description":"Giving every register a known first value, with or without the clock.","url":"https://ip.nirmaan.online/knowledge/resets/","educationalLevel":"For students","timeRequired":"PT10M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Writing hardware in Verilog and SystemVerilog","url":"https://ip.nirmaan.online/knowledge/verilog-and-systemverilog/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/verilog-and-systemverilog/">Writing hardware in Verilog and SystemVerilog</a></li><li aria-current="page">Resets</li></ol></nav>
+<p class="eyebrow">Lesson 5 of 10 in Writing hardware in Verilog and SystemVerilog · About 10 minutes · For students</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Resets</h1>
+<p class="lead" id="in-one-line">A reset is a signal that puts registers into a known value, either at the next tick of the clock or the moment it arrives.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>trace a counter with a synchronous reset and one with an asynchronous reset through one waveform, and predict when each clears;</li>
+<li>explain why an asynchronous reset is in the <code>always_ff</code> block's sensitivity list and a synchronous one is not;</li>
+<li>predict what a register with no reset holds before it is first loaded.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> <a href="/knowledge/blocking-and-nonblocking/">Sequential logic: blocking and nonblocking</a> and <a href="/knowledge/registers-and-counters/">Registers, counters and shift registers</a>.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Three counters, one reset</a></li><li><a href="#stop-1">Power-up: a flip-flop's first value is unknown</a></li><li><a href="#stop-2">Reset values, and active-low names</a></li><li><a href="#stop-3">Synchronous reset: seen only at the clock edge</a></li><li><a href="#stop-4">Asynchronous reset: at once, so it is in the sensitivity list</a></li><li><a href="#stop-5">No reset: unknown until loaded</a></li><li><a href="#stop-6">A project picks one style</a></li><li><a href="#example">Worked example: the run, step by step</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>Inside an <code>always_ff</code> block, which assignment does a register use: <code>=</code> or <code>&lt;=</code>?</summary><p><code>&lt;=</code>, the nonblocking assignment: every right-hand side is read with the values from before the edge, then all the registers update together, as flip-flops do.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Three counters, one reset</h2>
+<p>A <dfn id="term-reset">reset</dfn> is an input that puts a register into a value chosen in advance. Here it is called <code>rst_n</code>. The <code>_n</code> says it is <dfn id="term-active-low">active-low</dfn>: it resets while it is 0 and lets the register work while it is 1. Three 4-bit counters, written out below, share one clock <code>clk</code> and add one at each rising edge. <code>q_sync</code> looks at <code>rst_n</code> only when the clock rises; <code>q_async</code> also wakes the moment <code>rst_n</code> falls; <code>q_none</code> has no reset at all. In the run <code>rst_n</code> is low from 2 to 12 ns, the counters count, and then <code>rst_n</code> falls again.</p>
+<figure class="kfig" id="rsw-player" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="rsw" viewBox="0 0 1276 264" role="img" aria-label="Waveform of the recorded run, 0 to 68 ns. clk rises at 5, 15, 25 ns and every 10 ns after. rst_n is low from 2 to 12 ns and from 48 to 62 ns. The three counters are in the table below."><g class="kd-cycle" id="rsw-c0" data-cycle="0" data-t0="0" data-t1="2" data-x0="96" data-x1="160" data-time="0 ns" data-values="clk=0;rst_n=1;q_sync=x;q_async=x;q_none=x"><rect class="kd-slot" x="96" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c1" data-cycle="1" data-t0="2" data-t1="5" data-x0="160" data-x1="224" data-time="2 ns" data-values="clk=0;rst_n=0;q_sync=x;q_async=0;q_none=x"><rect class="kd-slot" x="160" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c2" data-cycle="2" data-t0="5" data-t1="10" data-x0="224" data-x1="288" data-time="5 ns" data-values="clk=1;rst_n=0;q_sync=0;q_async=0;q_none=x"><rect class="kd-slot" x="224" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c3" data-cycle="3" data-t0="10" data-t1="12" data-x0="288" data-x1="352" data-time="10 ns" data-values="clk=0;rst_n=0;q_sync=0;q_async=0;q_none=x"><rect class="kd-slot" x="288" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c4" data-cycle="4" data-t0="12" data-t1="15" data-x0="352" data-x1="416" data-time="12 ns" data-values="clk=0;rst_n=1;q_sync=0;q_async=0;q_none=x"><rect class="kd-slot" x="352" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c5" data-cycle="5" data-t0="15" data-t1="20" data-x0="416" data-x1="480" data-time="15 ns" data-values="clk=1;rst_n=1;q_sync=1;q_async=1;q_none=x"><rect class="kd-slot" x="416" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c6" data-cycle="6" data-t0="20" data-t1="25" data-x0="480" data-x1="544" data-time="20 ns" data-values="clk=0;rst_n=1;q_sync=1;q_async=1;q_none=x"><rect class="kd-slot" x="480" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c7" data-cycle="7" data-t0="25" data-t1="30" data-x0="544" data-x1="608" data-time="25 ns" data-values="clk=1;rst_n=1;q_sync=2;q_async=2;q_none=x"><rect class="kd-slot" x="544" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c8" data-cycle="8" data-t0="30" data-t1="35" data-x0="608" data-x1="672" data-time="30 ns" data-values="clk=0;rst_n=1;q_sync=2;q_async=2;q_none=x"><rect class="kd-slot" x="608" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c9" data-cycle="9" data-t0="35" data-t1="40" data-x0="672" data-x1="736" data-time="35 ns" data-values="clk=1;rst_n=1;q_sync=3;q_async=3;q_none=x"><rect class="kd-slot" x="672" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c10" data-cycle="10" data-t0="40" data-t1="45" data-x0="736" data-x1="800" data-time="40 ns" data-values="clk=0;rst_n=1;q_sync=3;q_async=3;q_none=x"><rect class="kd-slot" x="736" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c11" data-cycle="11" data-t0="45" data-t1="48" data-x0="800" data-x1="864" data-time="45 ns" data-values="clk=1;rst_n=1;q_sync=4;q_async=4;q_none=x"><rect class="kd-slot" x="800" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c12" data-cycle="12" data-t0="48" data-t1="50" data-x0="864" data-x1="928" data-time="48 ns" data-values="clk=1;rst_n=0;q_sync=4;q_async=0;q_none=x"><rect class="kd-slot" x="864" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c13" data-cycle="13" data-t0="50" data-t1="55" data-x0="928" data-x1="992" data-time="50 ns" data-values="clk=0;rst_n=0;q_sync=4;q_async=0;q_none=x"><rect class="kd-slot" x="928" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c14" data-cycle="14" data-t0="55" data-t1="60" data-x0="992" data-x1="1056" data-time="55 ns" data-values="clk=1;rst_n=0;q_sync=0;q_async=0;q_none=x"><rect class="kd-slot" x="992" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c15" data-cycle="15" data-t0="60" data-t1="62" data-x0="1056" data-x1="1120" data-time="60 ns" data-values="clk=0;rst_n=0;q_sync=0;q_async=0;q_none=x"><rect class="kd-slot" x="1056" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c16" data-cycle="16" data-t0="62" data-t1="65" data-x0="1120" data-x1="1184" data-time="62 ns" data-values="clk=0;rst_n=1;q_sync=0;q_async=0;q_none=x"><rect class="kd-slot" x="1120" y="8" width="64" height="220"/></g><g class="kd-cycle" id="rsw-c17" data-cycle="17" data-t0="65" data-t1="68" data-x0="1184" data-x1="1248" data-time="65 ns" data-values="clk=1;rst_n=1;q_sync=1;q_async=1;q_none=x"><rect class="kd-slot" x="1184" y="8" width="64" height="220"/></g><g class="kd-sig kd-sig-bit" data-signal="clk"><text class="kd-name" x="84" y="35" text-anchor="end">clk</text><path class="kd-line" d="M96 44H224"/><path class="kd-line" d="M224 16H288"/><path class="kd-line kd-edge" d="M224 16V44"/><path class="kd-line" d="M288 44H416"/><path class="kd-line kd-edge" d="M288 16V44"/><path class="kd-line" d="M416 16H480"/><path class="kd-line kd-edge" d="M416 16V44"/><path class="kd-line" d="M480 44H544"/><path class="kd-line kd-edge" d="M480 16V44"/><path class="kd-line" d="M544 16H608"/><path class="kd-line kd-edge" d="M544 16V44"/><path class="kd-line" d="M608 44H672"/><path class="kd-line kd-edge" d="M608 16V44"/><path class="kd-line" d="M672 16H736"/><path class="kd-line kd-edge" d="M672 16V44"/><path class="kd-line" d="M736 44H800"/><path class="kd-line kd-edge" d="M736 16V44"/><path class="kd-line" d="M800 16H928"/><path class="kd-line kd-edge" d="M800 16V44"/><path class="kd-line" d="M928 44H992"/><path class="kd-line kd-edge" d="M928 16V44"/><path class="kd-line" d="M992 16H1056"/><path class="kd-line kd-edge" d="M992 16V44"/><path class="kd-line" d="M1056 44H1184"/><path class="kd-line kd-edge" d="M1056 16V44"/><path class="kd-line" d="M1184 16H1248"/><path class="kd-line kd-edge" d="M1184 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="rst_n"><text class="kd-name" x="84" y="79" text-anchor="end">rst_n</text><path class="kd-line" d="M96 60H160"/><path class="kd-line" d="M160 88H352"/><path class="kd-line kd-edge" d="M160 60V88"/><path class="kd-line" d="M352 60H864"/><path class="kd-line kd-edge" d="M352 60V88"/><path class="kd-line" d="M864 88H1120"/><path class="kd-line kd-edge" d="M864 60V88"/><path class="kd-line" d="M1120 60H1248"/><path class="kd-line kd-edge" d="M1120 60V88"/></g><g class="kd-sig kd-sig-bus" data-signal="q_sync" data-kit-answer=""><text class="kd-name" x="84" y="123" text-anchor="end">q_sync</text><polygon class="kd-bus kd-x" points="96,118 100,104 220,104 224,118 220,132 100,132"/><text class="kd-val" x="160" y="123" text-anchor="middle">x</text><polygon class="kd-bus" points="224,118 228,104 412,104 416,118 412,132 228,132"/><text class="kd-val" x="320" y="123" text-anchor="middle">0</text><polygon class="kd-bus" points="416,118 420,104 540,104 544,118 540,132 420,132"/><text class="kd-val" x="480" y="123" text-anchor="middle">1</text><polygon class="kd-bus" points="544,118 548,104 668,104 672,118 668,132 548,132"/><text class="kd-val" x="608" y="123" text-anchor="middle">2</text><polygon class="kd-bus" points="672,118 676,104 796,104 800,118 796,132 676,132"/><text class="kd-val" x="736" y="123" text-anchor="middle">3</text><polygon class="kd-bus" points="800,118 804,104 988,104 992,118 988,132 804,132"/><text class="kd-val" x="896" y="123" text-anchor="middle">4</text><polygon class="kd-bus" points="992,118 996,104 1180,104 1184,118 1180,132 996,132"/><text class="kd-val" x="1088" y="123" text-anchor="middle">0</text><polygon class="kd-bus" points="1184,118 1188,104 1244,104 1248,118 1244,132 1188,132"/><text class="kd-val" x="1216" y="123" text-anchor="middle">1</text></g><g class="kd-sig kd-sig-bus" data-signal="q_async" data-kit-answer=""><text class="kd-name" x="84" y="167" text-anchor="end">q_async</text><polygon class="kd-bus kd-x" points="96,162 100,148 156,148 160,162 156,176 100,176"/><text class="kd-val" x="128" y="167" text-anchor="middle">x</text><polygon class="kd-bus" points="160,162 164,148 412,148 416,162 412,176 164,176"/><text class="kd-val" x="288" y="167" text-anchor="middle">0</text><polygon class="kd-bus" points="416,162 420,148 540,148 544,162 540,176 420,176"/><text class="kd-val" x="480" y="167" text-anchor="middle">1</text><polygon class="kd-bus" points="544,162 548,148 668,148 672,162 668,176 548,176"/><text class="kd-val" x="608" y="167" text-anchor="middle">2</text><polygon class="kd-bus" points="672,162 676,148 796,148 800,162 796,176 676,176"/><text class="kd-val" x="736" y="167" text-anchor="middle">3</text><polygon class="kd-bus" points="800,162 804,148 860,148 864,162 860,176 804,176"/><text class="kd-val" x="832" y="167" text-anchor="middle">4</text><polygon class="kd-bus" points="864,162 868,148 1180,148 1184,162 1180,176 868,176"/><text class="kd-val" x="1024" y="167" text-anchor="middle">0</text><polygon class="kd-bus" points="1184,162 1188,148 1244,148 1248,162 1244,176 1188,176"/><text class="kd-val" x="1216" y="167" text-anchor="middle">1</text></g><g class="kd-sig kd-sig-bus" data-signal="q_none" data-kit-answer=""><text class="kd-name" x="84" y="211" text-anchor="end">q_none</text><polygon class="kd-bus kd-x" points="96,206 100,192 1244,192 1248,206 1244,220 100,220"/><text class="kd-val" x="672" y="211" text-anchor="middle">x</text></g><path class="kd-tick" d="M96 228v6M160 228v6M224 228v6M288 228v6M352 228v6M416 228v6M480 228v6M544 228v6M608 228v6M672 228v6M736 228v6M800 228v6M864 228v6M928 228v6M992 228v6M1056 228v6M1120 228v6M1184 228v6M1248 228v6"/><text class="kd-time" x="96" y="252" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="252" text-anchor="middle">2 ns</text><text class="kd-time" x="224" y="252" text-anchor="middle">5 ns</text><text class="kd-time" x="288" y="252" text-anchor="middle">10 ns</text><text class="kd-time" x="352" y="252" text-anchor="middle">12 ns</text><text class="kd-time" x="416" y="252" text-anchor="middle">15 ns</text><text class="kd-time" x="480" y="252" text-anchor="middle">20 ns</text><text class="kd-time" x="544" y="252" text-anchor="middle">25 ns</text><text class="kd-time" x="608" y="252" text-anchor="middle">30 ns</text><text class="kd-time" x="672" y="252" text-anchor="middle">35 ns</text><text class="kd-time" x="736" y="252" text-anchor="middle">40 ns</text><text class="kd-time" x="800" y="252" text-anchor="middle">45 ns</text><text class="kd-time" x="864" y="252" text-anchor="middle">48 ns</text><text class="kd-time" x="928" y="252" text-anchor="middle">50 ns</text><text class="kd-time" x="992" y="252" text-anchor="middle">55 ns</text><text class="kd-time" x="1056" y="252" text-anchor="middle">60 ns</text><text class="kd-time" x="1120" y="252" text-anchor="middle">62 ns</text><text class="kd-time" x="1184" y="252" text-anchor="middle">65 ns</text><text class="kd-time" x="1248" y="252" text-anchor="middle">68 ns</text><path class="kd-cursor" id="rsw-cursor" d="M0 8V228"/></svg>
+
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the run">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">rst_n falls again at 48 ns, between the rising edges at 45 and 55 ns. Predict when each counter goes to 0, if it does, then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="rsw-table"><caption>The run, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">clk</th><th scope="col">rst_n</th><th scope="col" data-kit-answer="">q_sync</th><th scope="col" data-kit-answer="">q_async</th><th scope="col" data-kit-answer="">q_none</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>0</td><td>1</td><td data-kit-answer="">x</td><td data-kit-answer="">x</td><td data-kit-answer="">x</td></tr><tr data-cycle="1"><th scope="row">1</th><td>2 ns</td><td>0</td><td>0</td><td data-kit-answer="">x</td><td data-kit-answer="">0</td><td data-kit-answer="">x</td></tr><tr data-cycle="2"><th scope="row">2</th><td>5 ns</td><td>1</td><td>0</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td><td data-kit-answer="">x</td></tr><tr data-cycle="3"><th scope="row">3</th><td>10 ns</td><td>0</td><td>0</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td><td data-kit-answer="">x</td></tr><tr data-cycle="4"><th scope="row">4</th><td>12 ns</td><td>0</td><td>1</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td><td data-kit-answer="">x</td></tr><tr data-cycle="5"><th scope="row">5</th><td>15 ns</td><td>1</td><td>1</td><td data-kit-answer="">1</td><td data-kit-answer="">1</td><td data-kit-answer="">x</td></tr><tr data-cycle="6"><th scope="row">6</th><td>20 ns</td><td>0</td><td>1</td><td data-kit-answer="">1</td><td data-kit-answer="">1</td><td data-kit-answer="">x</td></tr><tr data-cycle="7"><th scope="row">7</th><td>25 ns</td><td>1</td><td>1</td><td data-kit-answer="">2</td><td data-kit-answer="">2</td><td data-kit-answer="">x</td></tr><tr data-cycle="8"><th scope="row">8</th><td>30 ns</td><td>0</td><td>1</td><td data-kit-answer="">2</td><td data-kit-answer="">2</td><td data-kit-answer="">x</td></tr><tr data-cycle="9"><th scope="row">9</th><td>35 ns</td><td>1</td><td>1</td><td data-kit-answer="">3</td><td data-kit-answer="">3</td><td data-kit-answer="">x</td></tr><tr data-cycle="10"><th scope="row">10</th><td>40 ns</td><td>0</td><td>1</td><td data-kit-answer="">3</td><td data-kit-answer="">3</td><td data-kit-answer="">x</td></tr><tr data-cycle="11"><th scope="row">11</th><td>45 ns</td><td>1</td><td>1</td><td data-kit-answer="">4</td><td data-kit-answer="">4</td><td data-kit-answer="">x</td></tr><tr data-cycle="12"><th scope="row">12</th><td>48 ns</td><td>1</td><td>0</td><td data-kit-answer="">4</td><td data-kit-answer="">0</td><td data-kit-answer="">x</td></tr><tr data-cycle="13"><th scope="row">13</th><td>50 ns</td><td>0</td><td>0</td><td data-kit-answer="">4</td><td data-kit-answer="">0</td><td data-kit-answer="">x</td></tr><tr data-cycle="14"><th scope="row">14</th><td>55 ns</td><td>1</td><td>0</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td><td data-kit-answer="">x</td></tr><tr data-cycle="15"><th scope="row">15</th><td>60 ns</td><td>0</td><td>0</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td><td data-kit-answer="">x</td></tr><tr data-cycle="16"><th scope="row">16</th><td>62 ns</td><td>0</td><td>1</td><td data-kit-answer="">0</td><td data-kit-answer="">0</td><td data-kit-answer="">x</td></tr><tr data-cycle="17"><th scope="row">17</th><td>65 ns</td><td>1</td><td>1</td><td data-kit-answer="">1</td><td data-kit-answer="">1</td><td data-kit-answer="">x</td></tr></tbody></table>
+
+</div>
+</figure>
+<ul class="kfig" data-kit-answer="rsw-player">
+<li>48 ns: <code>q_async</code> is 0 the moment <code>rst_n</code> falls. <code>q_sync</code> still holds 4.</li>
+<li>55 ns: at the next rising edge <code>q_sync</code> finds <code>rst_n</code> at 0 and goes to 0 too.</li>
+<li><code>q_none</code> never does: it shows x, unknown, from the first step to the last.</li>
+</ul>
+<p class="cap">Drawn from a recorded run of the three counters below in a Verilog simulator, Icarus Verilog. Each column is one change, not to scale: the time under it says when. x marks an unknown value. Simplified model: zero delay; the reset acts the instant it changes, and a counter changes exactly at the edge.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Power-up: a flip-flop's first value is unknown</h2>
+<p>When a chip is switched on, each flip-flop settles to 0 or to 1, decided by tiny differences inside it that the design does not control. Nobody can say in advance which, and it need not be 0. So "registers start at 0" is wrong, and a reset is what makes the first value known.</p>
+<p>A simulator that has an X value, such as the run above, shows such a register as x until something sets it: every counter is x at 0 ns. A simulator that keeps only 0 and 1 cannot show x, so it gives each such register a value of its own choosing, and a missing reset can go unseen there.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: the start value in a two-state simulator</summary>
+<p>Verilator keeps two states. Its <code>--x-initial</code> option sets what a variable nobody initialised starts with: 0, a value its runtime picks for each one (the default, <code>unique</code>), or whatever runs fastest. With <code>unique</code>, the runtime's reset randomisation and a different seed on each run let repeated test runs catch a register that depends on its power-up value. The course Testbenches from zero takes this further in "X and Z in simulation".</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Reset values, and active-low names</h2>
+<p>The value a reset puts in is the register's <dfn id="term-reset-value">reset value</dfn>. For a counter it is usually 0, but it can be any constant the design needs. In a design meant for a chip, a reset is how a register gets a known first value.</p>
+<p>Many resets are active-low, and a common naming rule ends an active-low signal's name with <code>_n</code>: <code>rst_n</code> reads "reset, active when 0". The test <code>if (!rst_n)</code> then reads "if reset is active".</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Synchronous reset: seen only at the clock edge</h2>
+<div class="kscroll" tabindex="0" role="group" aria-label="count_sync.sv; scrolls sideways on a narrow screen">
+<pre class="kcode"><code>`timescale 1ns/1ns
+module count_sync (
+    input  logic       clk,
+    input  logic       rst_n,
+    output logic [3:0] q
+);
+    always_ff @(posedge clk)
+        if (!rst_n) q &lt;= 4'd0;
+        else        q &lt;= q + 4'd1;
+endmodule
+</code></pre>
+</div>
+<p>A <dfn id="term-synchronous-reset">synchronous reset</dfn> is read only at a clock edge, like any other input of the register. The block's sensitivity list names <code>posedge clk</code> alone, so it wakes only when the clock rises. Then, if <code>rst_n</code> is 0, <code>q</code> takes its reset value; otherwise it counts. Between edges nothing happens, however long <code>rst_n</code> is low.</p>
+<p>In the run, <code>rst_n</code> falls at 2 ns but <code>q_sync</code> stays x until the edge at 5 ns, and at 48 ns it keeps 4 until the edge at 55 ns. <code>4'd0</code> and <code>4'd1</code> are 0 and 1 written as 4-bit decimal numbers. The first line, <code>`timescale</code>, tells the simulator to count time in nanoseconds.</p>
+</div>
+</section>
+
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Asynchronous reset: at once, so it is in the sensitivity list</h2>
+<div class="kscroll" tabindex="0" role="group" aria-label="count_async.sv; scrolls sideways on a narrow screen">
+<pre class="kcode"><code>`timescale 1ns/1ns
+module count_async (
+    input  logic       clk,
+    input  logic       rst_n,
+    output logic [3:0] q
+);
+    always_ff @(posedge clk or negedge rst_n)
+        if (!rst_n) q &lt;= 4'd0;
+        else        q &lt;= q + 4'd1;
+endmodule
+</code></pre>
+</div>
+<p>An <dfn id="term-asynchronous-reset">asynchronous reset</dfn> acts the moment it becomes active, without waiting for a clock edge. The one change is <code>or negedge rst_n</code>: the block now also wakes when <code>rst_n</code> falls from 1 to 0, finds it at 0 and clears <code>q</code> at once. In the run, <code>q_async</code> goes to 0 at 2 ns and again at 48 ns.</p>
+<p>While <code>rst_n</code> stays 0, each rising edge also finds it at 0, so the counter holds 0 until <code>rst_n</code> is 1 and the next edge comes. Take <code>or negedge rst_n</code> out and the block wakes only at clock edges: the code is then <code>count_sync</code>, a synchronous reset. In hardware, an asynchronous reset goes to the clear input many flip-flops have, which acts without an edge (<a href="/knowledge/flip-flops/">Flip-flops: the edge matters</a>, Go deeper).</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>No reset: unknown until loaded</h2>
+<div class="kscroll" tabindex="0" role="group" aria-label="count_none.sv; scrolls sideways on a narrow screen">
+<pre class="kcode"><code>`timescale 1ns/1ns
+module count_none (
+    input  logic       clk,
+    output logic [3:0] q
+);
+    always_ff @(posedge clk)
+        q &lt;= q + 4'd1;
+endmodule
+</code></pre>
+</div>
+<p>The same counter with no reset starts unknown, and unknown plus one is still unknown. So <code>q_none</code> is x at every step of the run: it never gets a known value. A register that copies a known input at an edge becomes known after that edge, but a counter adds one to its own value, so on a chip it would count from whatever it powered up holding, which nobody can predict.</p>
+</div>
+</section>
+
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>A project picks one style</h2>
+<p>Both kinds work, and projects choose. One university's course notes ask students for synchronous resets only; one published style guide makes every reset active-low and asynchronous, with the default name <code>rst_n</code>. Using one reset signal as a synchronous reset for some registers and an asynchronous one for others is seldom what was meant, and Verilator, run with <code>-Wall</code>, warns about it. The run above does it on purpose, only to show the two kinds side by side, and tells Verilator not to warn about that one signal. From here on this course writes an asynchronous, active-low <code>rst_n</code>: its choice, not a rule.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: resets made by logic, and letting go of a reset</summary>
+<p>An asynchronous reset acts on any glitch that reaches it, so a reset built by logic gates can clear flip-flops by accident (<a href="/knowledge/delay-and-glitches/">Delay and glitches</a>); one cure is to drive it from a flip-flop's output. How a design lets go of a reset safely is a topic of the course Clock domain crossing, in its lesson Reset crossings and the reset synchronizer.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: the run, step by step</h2>
+<p>Rising edges come at 5, 15, 25 ns and every 10 ns after. <code>rst_n</code> is 1 at 0 ns, falls at 2 ns and rises at 12 ns.</p>
+<ul>
+<li>0 ns: all three counters are x.</li>
+<li>2 ns: <code>rst_n</code> falls. <code>q_async</code> is 0 at once; <code>q_sync</code> stays x.</li>
+<li>5 ns: the first edge finds <code>rst_n</code> at 0, so <code>q_sync</code> is 0 too.</li>
+<li>12 ns: <code>rst_n</code> rises. Nothing changes until an edge.</li>
+<li>15, 25, 35 and 45 ns: both count, 1, 2, 3, 4.</li>
+<li>48 ns: <code>rst_n</code> falls. <code>q_async</code> is 0; <code>q_sync</code> keeps 4.</li>
+<li>55 ns: the edge finds <code>rst_n</code> at 0. <code>q_sync</code> is 0; <code>q_async</code> stays 0.</li>
+<li>62 ns: <code>rst_n</code> rises. 65 ns: both count to 1.</li>
+<li>Every edge: <code>q_none</code> is x + 1, which is x.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>In the picture, move the cursor to 48 ns, then 50 ns, then 55 ns, and compare <code>q_sync</code> with <code>q_async</code> at each. Then picture <code>count_async.sv</code> with <code>or negedge rst_n</code> deleted. What would <code>q_async</code> show at 48, 50 and 55 ns?</p>
+<div class="quiz kone">
+<details><summary>Show what happens</summary><p>4, 4, then 0 at 55 ns. Without <code>negedge rst_n</code> the block wakes only at clock edges, so the code is <code>count_sync</code>'s and the counter follows the <code>q_sync</code> row of the run.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A counter with a synchronous reset holds 7. <code>rst_n</code> falls 2 ns after a rising edge and stays low past the next one. When does the counter go to 0?</legend>
+<label><input type="radio" name="q1" value="a"> At once, when <code>rst_n</code> falls</label>
+<label><input type="radio" name="q1" value="b"> At the next rising edge</label>
+<label><input type="radio" name="q1" value="c"> When <code>rst_n</code> rises again</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is an asynchronous reset. A synchronous one is read only when the clock rises.</li>
+<li data-kit-for="b" data-kit-right>Yes. The block wakes at the next rising edge, finds <code>rst_n</code> at 0 and loads the reset value.</li>
+<li data-kit-for="c">Not quite: the reset acts while <code>rst_n</code> is 0, at the first edge that finds it low.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>The same counter, at 7, with an asynchronous reset instead. When does it go to 0?</legend>
+<label><input type="radio" name="q2" value="a"> At once, when <code>rst_n</code> falls</label>
+<label><input type="radio" name="q2" value="b"> At the next rising edge</label>
+<label><input type="radio" name="q2" value="c"> When <code>rst_n</code> rises again</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. The falling <code>rst_n</code> wakes the block itself, with no clock edge, as at 48 ns in the run.</li>
+<li data-kit-for="b">Not quite: that is the synchronous counter. This block also wakes on <code>negedge rst_n</code>.</li>
+<li data-kit-for="c">Not quite: rising is when the reset lets go; it clears while <code>rst_n</code> is 0.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Why must <code>negedge rst_n</code> be in <code>count_async</code>'s sensitivity list?</legend>
+<label><input type="radio" name="q3" value="a"> Without it the file would not compile</label>
+<label><input type="radio" name="q3" value="b"> It is what makes the reset active-low</label>
+<label><input type="radio" name="q3" value="c"> The block wakes only on the edges listed; without it the reset acts only at clock edges</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: it compiles; it is then <code>count_sync</code>, a synchronous reset.</li>
+<li data-kit-for="b">Not quite: <code>if (!rst_n)</code> makes 0 the active value. <code>negedge</code> wakes the block when the reset becomes active.</li>
+<li data-kit-for="c" data-kit-right>Yes. Without it the block wakes only at <code>posedge clk</code>, so the reset is seen only there: a synchronous reset.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A 4-bit counter like <code>count_none</code> has no reset. In an Icarus Verilog run, what does it show after three rising edges?</legend>
+<label><input type="radio" name="q4" value="a"> 3, since registers start at 0</label>
+<label><input type="radio" name="q4" value="b"> 0, since nothing has changed it</label>
+<label><input type="radio" name="q4" value="c"> x, unknown</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: registers do not start at 0. Its first value is unknown, and unknown plus one is unknown.</li>
+<li data-kit-for="b">Not quite: nothing ever set it, so the simulator has no value to show but x.</li>
+<li data-kit-for="c" data-kit-right>Yes. It starts x and x + 1 is x. On a chip it would hold some value nobody can predict.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From "Combinational logic and the accidental latch": an <code>always_comb</code> block assigns <code>z</code> only inside <code>if (go)</code>. Which change stops a latch being inferred?</legend>
+<label><input type="radio" name="q5" value="a"> Assign <code>z = 1'b0;</code> first in the block</label>
+<label><input type="radio" name="q5" value="b"> Write <code>z &lt;= ...</code> instead of <code>z = ...</code></label>
+<label><input type="radio" name="q5" value="c"> Add <code>go</code> to a sensitivity list</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. A default assignment gives <code>z</code> a value on every path, so nothing has to hold it. An <code>else</code> that assigns <code>z</code> works too.</li>
+<li data-kit-for="b">Not quite: <code>&lt;=</code> belongs in <code>always_ff</code>, and <code>z</code> would still have no value when <code>go</code> is 0.</li>
+<li data-kit-for="c">Not quite: what wakes the block does not change what <code>z</code> gets. When <code>go</code> is 0, <code>z</code> still has no value and must hold the old one.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>Flip-flops power up holding values nobody can predict, and a simulator with X shows them as x. A reset gives a register a known value.</li>
+<li>A synchronous reset is read only at a clock edge; an asynchronous reset acts at once, because <code>negedge rst_n</code> is in the sensitivity list.</li>
+<li>A register with no reset stays unknown until it loads a known value, and a counter never does. A project picks one style; this course uses asynchronous, active-low <code>rst_n</code>.</li>
+</ul>
+</div>
+</section>
+
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-reset">reset</a></li>
+<li><a href="#term-active-low">active-low</a></li>
+<li><a href="#term-reset-value">reset value</a></li>
+<li><a href="#term-synchronous-reset">synchronous reset</a></li>
+<li><a href="#term-asynchronous-reset">asynchronous reset</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(7)</span></summary>
+<ol>
+<li><a href="https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/resources/l5_seql_verilog/">6.111 Introductory Digital Systems Laboratory, L5: Simple Sequential Circuits and Verilog</a>, MIT OpenCourseWare, Spring 2006. Read on 8 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/resources/l3_combi_veri/">6.111 Introductory Digital Systems Laboratory, L3: Introduction to Verilog (Combinational Logic)</a>, MIT OpenCourseWare, Spring 2006. Read on 8 December 2026.</li>
+<li><a href="https://www.csl.cornell.edu/courses/ece5745/handouts/ece5745-verilog-rules.pdf">ECE 5745 Verilog Usage Rules</a>, Cornell University, revision 2021-03-04. Read on 8 December 2026.</li>
+<li><a href="https://www.csl.cornell.edu/courses/ece5745/handouts/ece4750-tut3-verilog.pdf">ECE 4750 Tutorial 3: Verilog Hardware Description Language</a>, Cornell University, revision 2022-09-05. Read on 8 December 2026.</li>
+<li><a href="https://github.com/lowRISC/style-guides/blob/master/VerilogCodingStyle.md">Verilog Coding Style Guide</a>, lowRISC, last changed 2 July 2026. Read on 8 December 2026.</li>
+<li><a href="https://en.wikibooks.org/wiki/Digital_Circuits/Latches">Digital Circuits: Latches</a>, Wikibooks, last edited 5 February 2024. Read on 8 December 2026.</li>
+<li><a href="https://verilator.org/guide/latest/exe_verilator.html">verilator Arguments</a> and <a href="https://verilator.org/guide/latest/warnings.html">Errors and Warnings</a>, Verilator manual, Devel 5.055. Read on 8 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 8 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 5 of 10 in <a href="/knowledge/verilog-and-systemverilog/">Writing hardware in Verilog and SystemVerilog</a></p>
+<div class="kpager">
+<a class="kpager__link kpager__prev" href="/knowledge/blocking-and-nonblocking/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">Sequential logic: blocking and nonblocking</b><span class="kpager__teaser">Why every register in an always_ff block uses &lt;=.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/seeing-your-design/" rel="next"><span class="kpager__dir">Next</span><b class="kpager__name">Seeing your design: a first testbench and waveform</b><span class="kpager__teaser">A module with no ports that makes a clock, drives your design and records every change.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

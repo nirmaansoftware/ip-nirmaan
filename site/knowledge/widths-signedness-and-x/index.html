@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widths, signedness and X · IP Nirmaan Knowledge</title>
+<meta name="description" content="Bits that fall off the top, numbers that lose their sign, and values nobody knows.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/widths-signedness-and-x/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/widths-signedness-and-x/">
+<meta property="og:title" content="Widths, signedness and X">
+<meta property="og:description" content="Bits that fall off the top, numbers that lose their sign, and values nobody knows.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kfig{margin:var(--s2) 0}.kscroll{overflow-x:auto}.kscroll svg{display:block;width:100%;height:auto}.kwave svg{min-width:20rem;max-width:34rem}.bits svg{display:block;width:100%;max-width:22rem;height:auto;margin-top:var(--s2)}.kcode{overflow-x:auto;margin:var(--s2) 0;border:1px solid var(--line);background:var(--paper-2)}.kcode pre{margin:0;padding:var(--s2);font:var(--fs-small)/1.5 var(--mono)}.klabel{margin:var(--s2) 0 0;font-size:var(--fs-small);font-weight:700}.kstates{margin-top:var(--s2);overflow-x:auto}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center;white-space:nowrap}main code{font-variant-ligatures:none}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/bits.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/bits.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Writing hardware in Verilog and SystemVerilog","item":"https://ip.nirmaan.online/knowledge/verilog-and-systemverilog/"},{"@type":"ListItem","position":5,"name":"Widths, signedness and X","item":"https://ip.nirmaan.online/knowledge/widths-signedness-and-x/"}]},{"@type":"LearningResource","name":"Widths, signedness and X","description":"Bits that fall off the top, numbers that lose their sign, and values nobody knows.","url":"https://ip.nirmaan.online/knowledge/widths-signedness-and-x/","educationalLevel":"For students","timeRequired":"PT14M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/verilog-and-systemverilog/">Writing hardware in Verilog and SystemVerilog</a></li><li aria-current="page">Widths, signedness and X</li></ol></nav>
+<p class="eyebrow">Lesson 6 of 10 in Writing hardware in Verilog and SystemVerilog · About 14 minutes · For students</p>
+<p class="kdraft">Draft: this lesson is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Widths, signedness and X</h1>
+<p class="lead" id="in-one-line">In hardware code every signal has a fixed number of bits: a sum that needs more is cut short without any error, a negative number can turn into a large positive one when it is made wider, and a value the simulator cannot know shows as X.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute the value kept when a result is wider than the signal it goes into, and the value made when a narrow value is widened with zeros or with copies of its sign bit;</li>
+<li>predict when an expression is unsigned: one unsigned operand makes all of it unsigned;</li>
+<li>trace how an unknown value, X, spreads through AND, OR and +, and explain how an <code>if</code> can hide it.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> <a href="/knowledge/twos-complement/">Negative numbers: two's complement</a>, <a href="/knowledge/adders/">Adders: half, full and ripple carry</a>, <a href="/knowledge/accidental-latch/">Combinational logic and the accidental latch</a> and <a href="/knowledge/resets/">Resets</a>.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">200 + 100 in eight bits</a></li><li><a href="#stop-1">Every signal has a width</a></li><li><a href="#stop-2">Too wide: the top bits are dropped</a></li><li><a href="#stop-3">Too narrow: zeros, or copies of the sign bit</a></li><li><a href="#stop-4">One unsigned operand makes it all unsigned</a></li><li><a href="#stop-5">Four values: 0, 1, X and Z</a></li><li><a href="#stop-6">X spreads, and an if hides it</a></li><li><a href="#example">Worked example: a sum, a sign and an unknown</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>Which values can 4-bit two's complement hold?</summary><p>From -8 to 7. The top bit weighs -8, so 1000 is -8 and 0111 is 7: eight negative values, zero and seven positive ones.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="picture">
+<div class="wrap">
+<h2>200 + 100 in eight bits</h2>
+<p>The module <code>add8</code> adds two 8-bit unsigned numbers, a and b, twice: into the 9-bit <code>sum9</code> and into the 8-bit <code>sum8</code>. A module is a block of hardware with named inputs and outputs, its ports, and <code>assign</code> drives an output from an expression at all times; both come from the first lessons of this course. In the recorded run a stays at 200 while b steps through 20, 56 and 100.</p>
+<div class="kcode" tabindex="0" role="group" aria-label="add8.sv; scrolls sideways on a narrow screen">
+<pre><code>`timescale 1ns/1ns
+module add8 (
+  input  logic [7:0] a,
+  input  logic [7:0] b,
+  output logic [7:0] sum8,
+  output logic [8:0] sum9
+);
+  assign sum8 = a + b;                  // 8 bits: a carry out of bit 7 is lost
+  assign sum9 = {1'b0, a} + {1'b0, b};  // 9 bits: room for the carry
+endmodule</code></pre>
+</div>
+<figure class="kfig" id="addw-player" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
+<div class="kscroll kwave" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="addw" viewBox="0 0 316 220" role="img" aria-label="Waveform of the recorded run of add8, 0 to 30 ns, in decimal. a is 200 throughout; b is 20, then 56 from 10 ns, then 100 from 20 ns; sum9 is 220, 256 and 300. The 8-bit sum8 is in the table below."><g class="kd-cycle" id="addw-c0" data-cycle="0" data-t0="0" data-t1="10" data-x0="96" data-x1="160" data-time="0 ns" data-values="a=200;b=20;sum9=220;sum8=220"><rect class="kd-slot" x="96" y="8" width="64" height="176"/></g><g class="kd-cycle" id="addw-c1" data-cycle="1" data-t0="10" data-t1="20" data-x0="160" data-x1="224" data-time="10 ns" data-values="a=200;b=56;sum9=256;sum8=0"><rect class="kd-slot" x="160" y="8" width="64" height="176"/></g><g class="kd-cycle" id="addw-c2" data-cycle="2" data-t0="20" data-t1="30" data-x0="224" data-x1="288" data-time="20 ns" data-values="a=200;b=100;sum9=300;sum8=44"><rect class="kd-slot" x="224" y="8" width="64" height="176"/></g><g class="kd-sig kd-sig-bus" data-signal="a"><text class="kd-name" x="84" y="35" text-anchor="end">a</text><polygon class="kd-bus" points="96,30 100,16 284,16 288,30 284,44 100,44"/><text class="kd-val" x="192" y="35" text-anchor="middle">200</text></g><g class="kd-sig kd-sig-bus" data-signal="b"><text class="kd-name" x="84" y="79" text-anchor="end">b</text><polygon class="kd-bus" points="96,74 100,60 156,60 160,74 156,88 100,88"/><text class="kd-val" x="128" y="79" text-anchor="middle">20</text><polygon class="kd-bus" points="160,74 164,60 220,60 224,74 220,88 164,88"/><text class="kd-val" x="192" y="79" text-anchor="middle">56</text><polygon class="kd-bus" points="224,74 228,60 284,60 288,74 284,88 228,88"/><text class="kd-val" x="256" y="79" text-anchor="middle">100</text></g><g class="kd-sig kd-sig-bus" data-signal="sum9"><text class="kd-name" x="84" y="123" text-anchor="end">sum9</text><polygon class="kd-bus" points="96,118 100,104 156,104 160,118 156,132 100,132"/><text class="kd-val" x="128" y="123" text-anchor="middle">220</text><polygon class="kd-bus" points="160,118 164,104 220,104 224,118 220,132 164,132"/><text class="kd-val" x="192" y="123" text-anchor="middle">256</text><polygon class="kd-bus" points="224,118 228,104 284,104 288,118 284,132 228,132"/><text class="kd-val" x="256" y="123" text-anchor="middle">300</text></g><g class="kd-sig kd-sig-bus" data-signal="sum8" data-kit-answer=""><text class="kd-name" x="84" y="167" text-anchor="end">sum8</text><polygon class="kd-bus" points="96,162 100,148 156,148 160,162 156,176 100,176"/><text class="kd-val" x="128" y="167" text-anchor="middle">220</text><polygon class="kd-bus" points="160,162 164,148 220,148 224,162 220,176 164,176"/><text class="kd-val" x="192" y="167" text-anchor="middle">0</text><polygon class="kd-bus" points="224,162 228,148 284,148 288,162 284,176 228,176"/><text class="kd-val" x="256" y="167" text-anchor="middle">44</text></g><path class="kd-tick" d="M96 184v6M160 184v6M224 184v6M288 184v6"/><text class="kd-time" x="96" y="208" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="208" text-anchor="middle">10 ns</text><text class="kd-time" x="224" y="208" text-anchor="middle">20 ns</text><text class="kd-time" x="288" y="208" text-anchor="middle">30 ns</text><path class="kd-cursor" id="addw-cursor" d="M0 8V184"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the run">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">a is 200 and b steps through 20, 56 and 100; sum9 shows each whole sum. Predict sum8, the same sum kept in 8 bits, at each step, then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="addw-table"><caption>The run of add8, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">a</th><th scope="col">b</th><th scope="col">sum9</th><th scope="col" data-kit-answer="">sum8</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>200</td><td>20</td><td>220</td><td data-kit-answer="">220</td></tr><tr data-cycle="1"><th scope="row">1</th><td>10 ns</td><td>200</td><td>56</td><td>256</td><td data-kit-answer="">0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>20 ns</td><td>200</td><td>100</td><td>300</td><td data-kit-answer="">44</td></tr></tbody></table>
+</div>
+</figure>
+<ul class="kfig" data-kit-answer="addw-player">
+<li>0 ns: 220 fits in 8 bits, so sum8 is 220 too.</li>
+<li>10 ns: 256 is 1 0000 0000. Its low 8 bits are all 0, so sum8 is 0.</li>
+<li>20 ns: 300 is 1 0010 1100. sum8 keeps 0010 1100, which is 44.</li>
+</ul>
+<p class="cap">Drawn from a recorded run of <code>add8</code> in Icarus Verilog. Each column is one change of b, not to scale: the time under it says when. Simplified model: zero delay, so each sum appears the instant b changes.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Every signal has a width</h2>
+<p>The <dfn id="term-bit-width">bit width</dfn> of a signal is its number of bits, fixed where it is declared: <code>logic [7:0] a;</code> is 8 bits, numbered 7 down to 0, so read unsigned it holds 0 to 255. Every value written into it is made to fit that width.</p>
+<p>A <dfn id="term-sized-literal">sized literal</dfn> writes a constant with its width in front: <code>8'd200</code> is 200 in 8 bits (d for decimal), <code>4'b1010</code> is four bits written in binary, and <code>9'h12C</code> is 300 in 9 bits written in hex. A style guide asks for the width on literals, so that readers and tools know how many bits are meant.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Too wide: the top bits are dropped</h2>
+<p>Adding two 8-bit numbers can carry out of bit 7, so the whole sum can need 9 bits. When a result is wider than the signal it goes into, its extra top bits are cut off and the low bits kept: <dfn id="term-truncation">truncation</dfn>. So <code>sum8</code> keeps 300 - 256 = 44. The count wraps round past 255 to 0, and nothing stops the simulation: no error is printed.</p>
+<p>Lint, a check that reads the code for likely mistakes without simulating it (lesson 10 of this course), was silent about <code>add8</code> too: both sides of <code>sum8 = a + b</code> are 8 bits wide, so there is no mismatch to report. It warns when the widths differ:</p>
+<p class="klabel">Wrong on purpose: lint reports WIDTHTRUNC and UNUSEDSIGNAL</p>
+<div class="kcode" tabindex="0" role="group" aria-label="drop_bit.sv; scrolls sideways on a narrow screen">
+<pre><code>`timescale 1ns/1ns
+module drop_bit (
+  input  logic [8:0] s9,
+  output logic [7:0] keep8
+);
+  assign keep8 = s9;  // 9 bits into 8: bit 8 is dropped
+endmodule</code></pre>
+</div>
+<p>Verilator's lint reports WIDTHTRUNC on the <code>assign</code> line, 9 bits into 8, and UNUSEDSIGNAL for bit 8 of <code>s9</code>, which nothing reads. In the run, <code>keep8</code> still keeps 44 of 300.</p>
+<p>To keep the carry, give the result room. In <code>add8</code>, braces join bits: <code>{1'b0, a}</code> is a 0 followed by a's 8 bits, so the addition behind <code>sum9</code> is 9 bits wide.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: dropping a carry on purpose</summary>
+<p>A counter that should wrap past its top value can drop its carry on purpose. One style guide allows that as an exception to its rule that widths match: an 8-bit sum written as <code>sum8 = a + b</code>, as in <code>add8</code>, or with a size cast that says so, <code>8'(a + b)</code> (stop 3 explains size casts).</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Too narrow: zeros, or copies of the sign bit</h2>
+<p>A narrow value put into a wider signal gets new top bits. An unsigned value gets zeros: <dfn id="term-zero-extension">zero extension</dfn>, which keeps its value (1010 is 10, and 0000 1010 is still 10).</p>
+<p>A value declared <code>signed</code> is read as <a href="/knowledge/twos-complement/">two's complement</a>, its top bit, the sign bit, weighing negative. It gets copies of its sign bit: <dfn id="term-sign-extension">sign extension</dfn>, which keeps its value too. Signed 1010 is -8 + 2 = -6, and 1111 1010 is -128 + 64 + 32 + 16 + 8 + 2 = -6.</p>
+<div class="kcode" tabindex="0" role="group" aria-label="extend.sv; scrolls sideways on a narrow screen">
+<pre><code>`timescale 1ns/1ns
+module extend (
+  input  logic signed [3:0] s4,
+  input  logic        [3:0] u4,
+  output logic        [7:0] s8,
+  output logic        [7:0] u8
+);
+  assign s8 = 8'(s4);  // signed: copies of bit 3 in front
+  assign u8 = 8'(u4);  // unsigned: zeros in front
+endmodule</code></pre>
+</div>
+<p><code>8'(s4)</code> is a size cast: it says out loud that s4 becomes 8 bits, so lint does not report WIDTHEXPAND, its warning for a value made wider. In the run, 1010 became 1111 1010 in <code>s8</code> and 0000 1010 in <code>u8</code>. What decides is the kind of the value being widened, not of where it goes: <code>s8</code> is declared unsigned and still got copies of the sign bit.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>One unsigned operand makes it all unsigned</h2>
+<p>Each signal is signed or unsigned, but an expression is one or the other as a whole: if any operand is unsigned, every operand is read as unsigned. That matters when operands are widened.</p>
+<p class="klabel">Wrong on purpose: lint reports WIDTHEXPAND</p>
+<div class="kcode" tabindex="0" role="group" aria-label="sign_mix.sv; scrolls sideways on a narrow screen">
+<pre><code>`timescale 1ns/1ns
+module sign_mix (
+  input  logic        [7:0]  n,
+  input  logic signed [7:0]  d,
+  output logic        [15:0] total
+);
+  assign total = n + d;  // n is unsigned, so d is read as unsigned
+endmodule</code></pre>
+</div>
+<p>n = 10 is unsigned and d = -5 is signed, 1111 1011. The sum is 16 bits wide, so both are widened first, and because n is unsigned, d is zero-extended: 0000 0000 1111 1011, which is 251. The run gives <code>total</code> = 10 + 251 = 261 (hex 0105), not 5. In 8 bits the mistake would hide, because 261 keeps 0000 0101, which is 5. Lint's two WIDTHEXPAND warnings on that line are the clue.</p>
+<div class="kcode" tabindex="0" role="group" aria-label="sign_fix.sv; scrolls sideways on a narrow screen">
+<pre><code>`timescale 1ns/1ns
+module sign_fix (
+  input  logic        [7:0]  n,
+  input  logic signed [7:0]  d,
+  output logic        [15:0] total
+);
+  assign total = 16'(n) + 16'(d);  // each one widened by its own kind
+endmodule</code></pre>
+</div>
+<p>Here each operand is widened first, by its own kind: <code>16'(d)</code> copies d's sign bit (hex FFFB) and <code>16'(n)</code> adds zeros. Their sum, hex 1 0005, keeps 0005 = 5, the run's value, and lint is clean. Once both operands are 16 bits wide, signed or unsigned no longer matters for +: the adder gives the same bits either way.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: comparisons, and two styles</summary>
+<p>The rule also changes comparisons, where lint is silent. In the run, <code>d &lt; n</code> with d = -5 and an unsigned n = 10 was 0, false, because d was read as 251; with both signed it was 1. Style guides differ: one course bans signed types and allows <code>$signed()</code> only around the operands of comparisons and the arithmetic shift <code>&gt;&gt;&gt;</code>; another declares signed types and converts with the <code>signed'</code> cast wherever arithmetic is signed. This page declares <code>signed</code>.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Four values: 0, 1, X and Z</h2>
+<p>A simulator needs a way to say what it does not know, so a <code>logic</code> signal holds a <dfn id="term-four-state-value">four-state value</dfn>: each bit is 0, 1, X or Z.</p>
+<p>X means unknown. A register without a reset holds X until it is first loaded (lesson 5, Resets). <dfn id="term-z">Z (high impedance)</dfn> is the value of a wire that nothing drives, as when a module's input port is left unconnected. X lives only in the simulator: in the chip the wire has some voltage, which the simulator does not track.</p>
+</div>
+</section>
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>X spreads, and an if hides it</h2>
+<p>When an operand is X, the simulator checks whether the result is known anyway. <code>r &amp; 1'b0</code> is 0 whatever r is, so it is 0, and <code>r | 1'b1</code> is 1. <code>r &amp; 1'b1</code> and <code>r | 1'b0</code> depend on r, so they are X. This passing on of unknowns is <dfn id="term-x-propagation">X propagation</dfn>. Addition is stricter: in the run, r + 1 came out with both of its bits X (the table's x).</p>
+<div class="kcode" tabindex="0" role="group" aria-label="x_demo.sv; scrolls sideways on a narrow screen">
+<pre><code>`timescale 1ns/1ns
+module x_demo (
+  input  logic       r,
+  output logic       and0,
+  output logic       and1,
+  output logic       or1,
+  output logic [1:0] inc,
+  output logic       y
+);
+  assign and0 = r &amp; 1'b0;
+  assign and1 = r &amp; 1'b1;
+  assign or1  = r | 1'b1;
+  assign inc  = {1'b0, r} + 2'd1;
+  always_comb begin
+    if (r) y = 1'b1;
+    else   y = 1'b0;
+  end
+endmodule</code></pre>
+</div>
+<figure class="kfig" data-kit="wave" data-kit-say="At {t}: {v}.">
+<div class="kscroll kwave" tabindex="0" role="group" aria-label="The waveform of x_demo; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="xw" viewBox="0 0 316 308" role="img" aria-label="Waveform of the recorded run of x_demo, 0 to 30 ns. r is x (unknown) until 10 ns, then 1, then 0 from 20 ns. While r is x: and0 is 0, and1 is x, or1 is 1, inc is x and y is 0."><g class="kd-cycle" id="xw-c0" data-cycle="0" data-t0="0" data-t1="10" data-x0="96" data-x1="160" data-time="0 ns" data-values="r=x;and0=0;and1=x;or1=1;inc=x;y=0"><rect class="kd-slot" x="96" y="8" width="64" height="264"/></g><g class="kd-cycle" id="xw-c1" data-cycle="1" data-t0="10" data-t1="20" data-x0="160" data-x1="224" data-time="10 ns" data-values="r=1;and0=0;and1=1;or1=1;inc=10;y=1"><rect class="kd-slot" x="160" y="8" width="64" height="264"/></g><g class="kd-cycle" id="xw-c2" data-cycle="2" data-t0="20" data-t1="30" data-x0="224" data-x1="288" data-time="20 ns" data-values="r=0;and0=0;and1=0;or1=1;inc=01;y=0"><rect class="kd-slot" x="224" y="8" width="64" height="264"/></g><g class="kd-sig kd-sig-bit" data-signal="r"><text class="kd-name" x="84" y="35" text-anchor="end">r</text><rect class="kd-x" x="96" y="16" width="64" height="28"/><path class="kd-line" d="M160 16H224"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M224 44H288"/><path class="kd-line kd-edge" d="M224 16V44"/></g><g class="kd-sig kd-sig-bit" data-signal="and0"><text class="kd-name" x="84" y="79" text-anchor="end">and0</text><path class="kd-line" d="M96 88H288"/></g><g class="kd-sig kd-sig-bit" data-signal="and1"><text class="kd-name" x="84" y="123" text-anchor="end">and1</text><rect class="kd-x" x="96" y="104" width="64" height="28"/><path class="kd-line" d="M160 104H224"/><path class="kd-line kd-edge" d="M160 104V132"/><path class="kd-line" d="M224 132H288"/><path class="kd-line kd-edge" d="M224 104V132"/></g><g class="kd-sig kd-sig-bit" data-signal="or1"><text class="kd-name" x="84" y="167" text-anchor="end">or1</text><path class="kd-line" d="M96 148H288"/></g><g class="kd-sig kd-sig-bus" data-signal="inc"><text class="kd-name" x="84" y="211" text-anchor="end">inc</text><polygon class="kd-bus kd-x" points="96,206 100,192 156,192 160,206 156,220 100,220"/><text class="kd-val" x="128" y="211" text-anchor="middle">x</text><polygon class="kd-bus" points="160,206 164,192 220,192 224,206 220,220 164,220"/><text class="kd-val" x="192" y="211" text-anchor="middle">10</text><polygon class="kd-bus" points="224,206 228,192 284,192 288,206 284,220 228,220"/><text class="kd-val" x="256" y="211" text-anchor="middle">01</text></g><g class="kd-sig kd-sig-bit" data-signal="y"><text class="kd-name" x="84" y="255" text-anchor="end">y</text><path class="kd-line" d="M96 264H160"/><path class="kd-line" d="M160 236H224"/><path class="kd-line kd-edge" d="M160 236V264"/><path class="kd-line" d="M224 264H288"/><path class="kd-line kd-edge" d="M224 236V264"/></g><path class="kd-tick" d="M96 272v6M160 272v6M224 272v6M288 272v6"/><text class="kd-time" x="96" y="296" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="296" text-anchor="middle">10 ns</text><text class="kd-time" x="224" y="296" text-anchor="middle">20 ns</text><text class="kd-time" x="288" y="296" text-anchor="middle">30 ns</text><path class="kd-cursor" id="xw-cursor" d="M0 8V272"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the run of x_demo">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Press Next to put the cursor on the first time point.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run of x_demo as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="xw-table"><caption>The run of x_demo, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">r</th><th scope="col">and0</th><th scope="col">and1</th><th scope="col">or1</th><th scope="col">inc</th><th scope="col">y</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>x</td><td>0</td><td>x</td><td>1</td><td>x</td><td>0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>10 ns</td><td>1</td><td>0</td><td>1</td><td>1</td><td>10</td><td>1</td></tr><tr data-cycle="2"><th scope="row">2</th><td>20 ns</td><td>0</td><td>0</td><td>0</td><td>1</td><td>01</td><td>0</td></tr></tbody></table>
+</div>
+</figure>
+<p>The <code>if</code> is different (<code>always_comb</code>, from lesson 3, describes combinational logic with statements such as <code>if</code>). With r = X the simulator cannot tell which branch to take, and it takes the <code>else</code> branch, as if r were 0: y shows 0, a known value. In the chip r is some 0 or 1, and when it is 1, y is 1. Turning an unknown into a known value like this is <dfn id="term-x-optimism">X-optimism</dfn>. It is a risk: a simulation can pass while the chip does something else.</p>
+<p class="cap">Drawn from a recorded run of <code>x_demo</code> in Icarus Verilog; each column is one change of r. Simplified model: X means the simulator does not know the value; in the real circuit the wire has some voltage that the simulator does not track.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: catching X</summary>
+<p><code>===</code> compares X and Z as values of their own: in the run, <code>r === 1'bx</code> was 1 where <code>r == 1'bx</code> was X. Testbenches use it; one course's rules ban <code>===</code> and <code>!==</code> from code meant for synthesis. In a <code>case</code>, <code>casez</code> treats only Z (written <code>?</code>) as a wildcard, while <code>casex</code> also lets an X in the value tested match an item, which can hide an unknown; one style guide forbids <code>casex</code>, and Verilator's lint reports CASEX.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: a sum, a sign and an unknown</h2>
+<p><b>Truncation.</b> 200 is 1100 1000 and 100 is 0110 0100. Their sum is 1 0010 1100 = 256 + 32 + 8 + 4 = 300. Bit 8 weighs 256, so the 8 bits kept are 300 - 256 = 44.</p>
+<p><b>Signedness.</b> -5 in 8 bits: 5 is 0000 0101, inverted 1111 1010, plus one 1111 1011. Zero-extended to 16 bits it reads 251, and 10 + 251 = 261, hex 0105. Sign-extended it is hex FFFB, and 000A + FFFB = 1 0005, of which 16 bits keep 0005 = 5.</p>
+<p><b>Unknown.</b> With r = X: r &amp; 0 = 0, r &amp; 1 = X, r | 1 = 1, r + 1 = XX, and the <code>if</code> gives y = 0. With r = 1: 0, 1, 1, 10 (2), and y = 1.</p>
+</div>
+</section>
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Set the 4-bit register to 0111, then to 1001, and read each pattern unsigned and signed. Write down each one's 8-bit zero extension and sign extension, then open the answer.</p>
+<div class="bits" data-kit="bits">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-bits" id="tb4" viewBox="0 0 242 150" role="img" aria-label="A 4-bit register holding 0000: bits 3 to 0, with weights -8, 4, 2 and 1 when read signed, and its readings"><g class="kd-bitrow" data-bits="0000" data-unsigned="0" data-signed="0"><g class="kd-bit kd-sign" id="tb4-b3" data-bit="3" data-v="0" data-w="-8"><text class="kd-idx" x="34" y="18" text-anchor="middle">bit 3</text><rect class="kd-bit-box" x="8" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="34" y="63" text-anchor="middle" data-kit-v="0">0</text><text class="kd-w" x="34" y="100" text-anchor="middle">-8</text></g><g class="kd-bit" id="tb4-b2" data-bit="2" data-v="0" data-w="4"><text class="kd-idx" x="92" y="18" text-anchor="middle">bit 2</text><rect class="kd-bit-box" x="66" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="92" y="63" text-anchor="middle" data-kit-v="1">0</text><text class="kd-w" x="92" y="100" text-anchor="middle">4</text></g><g class="kd-bit" id="tb4-b1" data-bit="1" data-v="0" data-w="2"><text class="kd-idx" x="150" y="18" text-anchor="middle">bit 1</text><rect class="kd-bit-box" x="124" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="150" y="63" text-anchor="middle" data-kit-v="2">0</text><text class="kd-w" x="150" y="100" text-anchor="middle">2</text></g><g class="kd-bit" id="tb4-b0" data-bit="0" data-v="0" data-w="1"><text class="kd-idx" x="208" y="18" text-anchor="middle">bit 0</text><rect class="kd-bit-box" x="182" y="28" width="52" height="52" rx="6"/><text class="kd-bit-v" x="208" y="63" text-anchor="middle" data-kit-v="3">0</text><text class="kd-w" x="208" y="100" text-anchor="middle">1</text></g></g><text class="kd-read" x="8" y="136" text-anchor="start" data-kit-read="">unsigned 0, signed 0</text></svg>
+<details class="kstates"><summary>Every pattern of 4 bits, read unsigned and signed</summary>
+<table class="kd-table kd-states-table" id="tb4-table"><caption>Every pattern of 4 bits, read unsigned and signed</caption><thead><tr><th scope="col">bits</th><th scope="col">unsigned</th><th scope="col">signed</th></tr></thead><tbody><tr><th scope="row">0000</th><td>0</td><td>0</td></tr><tr><th scope="row">0001</th><td>1</td><td>1</td></tr><tr><th scope="row">0010</th><td>2</td><td>2</td></tr><tr><th scope="row">0011</th><td>3</td><td>3</td></tr><tr><th scope="row">0100</th><td>4</td><td>4</td></tr><tr><th scope="row">0101</th><td>5</td><td>5</td></tr><tr><th scope="row">0110</th><td>6</td><td>6</td></tr><tr><th scope="row">0111</th><td>7</td><td>7</td></tr><tr><th scope="row">1000</th><td>8</td><td>-8</td></tr><tr><th scope="row">1001</th><td>9</td><td>-7</td></tr><tr><th scope="row">1010</th><td>10</td><td>-6</td></tr><tr><th scope="row">1011</th><td>11</td><td>-5</td></tr><tr><th scope="row">1100</th><td>12</td><td>-4</td></tr><tr><th scope="row">1101</th><td>13</td><td>-3</td></tr><tr><th scope="row">1110</th><td>14</td><td>-2</td></tr><tr><th scope="row">1111</th><td>15</td><td>-1</td></tr></tbody></table>
+</details>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Flip a bit"><button type="button" data-kit-bit aria-pressed="false">bit 3</button><button type="button" data-kit-bit aria-pressed="false">bit 2</button><button type="button" data-kit-bit aria-pressed="false">bit 1</button><button type="button" data-kit-bit aria-pressed="false">bit 0</button></div>
+<p data-kit-readout aria-live="polite">Press a bit to flip it.</p>
+</div>
+</div>
+<div class="quiz kone">
+<details><summary>Show the answer</summary><p>0111 reads 7 both ways, and its sign bit is 0, so both extensions give 0000 0111. 1001 reads 9 unsigned and -8 + 1 = -7 signed: zero extension gives 0000 1001 (9), sign extension 1111 1001 (-128 + 64 + 32 + 16 + 8 + 1 = -7). These are the values <code>extend</code> gave in the run.</p></details>
+</div>
+</div>
+</section>
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>a and b are 8-bit unsigned signals and <code>assign s = a + b;</code> writes an 8-bit s. With a = 180 and b = 90, what happens?</legend>
+<label><input type="radio" name="q1" value="a"> s is 14, with no error and no lint warning</label>
+<label><input type="radio" name="q1" value="b"> The simulator stops with an overflow error</label>
+<label><input type="radio" name="q1" value="c"> s is 270</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. 270 needs 9 bits; s keeps the low 8, 270 - 256 = 14. Both sides are 8 bits wide, so lint has no mismatch to report.</li>
+<li data-kit-for="b">Not quite: nothing stops. The top bit is dropped without a word.</li>
+<li data-kit-for="c">Not quite: 270 needs 9 bits and s has 8, so bit 8 (256) is dropped: 14.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Widen the 4-bit 1010 to 8 bits, first as a signed value, then as an unsigned one.</legend>
+<label><input type="radio" name="q2" value="a"> 0000 1010, then 0000 1010</label>
+<label><input type="radio" name="q2" value="b"> 1111 1010 (-6), then 0000 1010 (10)</label>
+<label><input type="radio" name="q2" value="c"> 1000 1010, then 0000 1010</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: zeros suit the unsigned value, but signed 1010 is -6, and 0000 1010 is +10.</li>
+<li data-kit-for="b" data-kit-right>Yes. Signed, the sign bit 1 is copied into the four new bits and the value stays -6; unsigned, zeros go in front and it stays 10.</li>
+<li data-kit-for="c">Not quite: moving the sign bit to the top changes the value: 1000 1010 is -128 + 8 + 2 = -118. Every new bit is a copy of it.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>In <code>a + b</code>, a is declared signed and b unsigned. How is a read?</legend>
+<label><input type="radio" name="q3" value="a"> As signed, because a is declared signed</label>
+<label><input type="radio" name="q3" value="b"> As signed, if the result goes into a signed signal</label>
+<label><input type="radio" name="q3" value="c"> As unsigned</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: one unsigned operand makes the whole expression unsigned, a included.</li>
+<li data-kit-for="b">Not quite: the destination does not decide. The operands do, and b is unsigned.</li>
+<li data-kit-for="c" data-kit-right>Yes. One unsigned operand makes every operand unsigned, so a negative a, widened, gets zeros and turns into a large positive number.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>r is X. What are <code>r &amp; 1'b0</code> and <code>r | 1'b0</code>?</legend>
+<label><input type="radio" name="q4" value="a"> 0 and X</label>
+<label><input type="radio" name="q4" value="b"> X and X</label>
+<label><input type="radio" name="q4" value="c"> 0 and 0</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. AND with 0 is 0 whatever r is; OR with 0 gives r back, which is unknown.</li>
+<li data-kit-for="b">Not quite: AND with 0 is 0 for r = 0 and for r = 1, so the simulator knows it.</li>
+<li data-kit-for="c">Not quite: OR with 0 gives r back: 0 if r is 0, 1 if r is 1. So it is X.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>With r = X, a simulator runs <code>if (r) y = 1'b1; else y = 1'b0;</code>. What does y show, and why is that a risk?</legend>
+<label><input type="radio" name="q5" value="a"> X, so the unknown is plain to see</label>
+<label><input type="radio" name="q5" value="b"> 0: the unknown is hidden, while in the chip r could be 1</label>
+<label><input type="radio" name="q5" value="c"> 1, because an unknown counts as true</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: the <code>if</code> takes the <code>else</code> branch, so y gets a known 0. That is the trouble.</li>
+<li data-kit-for="b" data-kit-right>Yes. X-optimism: the simulator takes the <code>else</code> branch and y looks known, but the chip's r is some 0 or 1, and with 1 it gives y = 1.</li>
+<li data-kit-for="c">Not quite: an X condition is treated as false, not true: the <code>else</code> branch runs.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From Adders: a 4-bit ripple-carry adder adds 1101 and 0101. What are its four sum bits and its carry out?</legend>
+<label><input type="radio" name="q6" value="a"> 0010, carry out 1</label>
+<label><input type="radio" name="q6" value="b"> 1000, carry out 0</label>
+<label><input type="radio" name="q6" value="c"> 0010, carry out 0</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Pick an answer first."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. 13 + 5 = 18 = 1 0010: the four sum bits are 0010 and the fifth bit leaves as the carry out, the bit a 4-bit result would drop.</li>
+<li data-kit-for="b">Not quite: 1000 adds each column without the carry from its right. Columns 1 and 3 each get a carry of 1, and one leaves column 3.</li>
+<li data-kit-for="c">Not quite: 18 is more than 15, the most four bits hold, so a carry leaves the top stage.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A result keeps only as many bits as the signal it goes into: the top bits are dropped without an error (200 + 100 in 8 bits is 44), and lint warns only when the widths differ.</li>
+<li>Widening adds zeros to an unsigned value and copies of the sign bit to a signed one; one unsigned operand makes the whole expression unsigned, so a negative number can turn into a large positive one.</li>
+<li>X means the simulator does not know. It spreads through logic unless another input settles the result, and an <code>if</code> on X takes the <code>else</code> branch, hiding it (X-optimism).</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-bit-width">bit width</a></li>
+<li><a href="#term-sized-literal">sized literal</a></li>
+<li><a href="#term-truncation">truncation</a></li>
+<li><a href="#term-zero-extension">zero extension</a></li>
+<li><a href="#term-sign-extension">sign extension</a></li>
+<li><a href="#term-four-state-value">four-state value</a></li>
+<li><a href="#term-z">Z (high impedance)</a></li>
+<li><a href="#term-x-propagation">X propagation</a></li>
+<li><a href="#term-x-optimism">X-optimism</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(5)</span></summary>
+<ol>
+<li><a href="https://www.csl.cornell.edu/courses/ece5745/handouts/ece4750-tut3-verilog.pdf">ECE 4750 Tutorial 3: Verilog Hardware Description Language</a>, Cornell University, School of Electrical and Computer Engineering, revision of 5 September 2022. Read on 8 December 2026.</li>
+<li><a href="https://github.com/lowRISC/style-guides/blob/master/VerilogCodingStyle.md">lowRISC Verilog Coding Style Guide</a>, lowRISC, undated. Read on 8 December 2026.</li>
+<li><a href="https://verilator.org/guide/latest/warnings.html">Verilator manual: Errors and Warnings</a>, Wilson Snyder and contributors, Verilator 5.055 development documentation. Read on 8 December 2026.</li>
+<li><a href="https://verilator.org/guide/latest/exe_verilator.html">Verilator manual: verilator Arguments</a>, Wilson Snyder and contributors, Verilator 5.055 development documentation. Read on 8 December 2026.</li>
+<li><a href="https://www.csl.cornell.edu/courses/ece5745/handouts/ece5745-verilog-rules.pdf">ECE 5745 Verilog Usage Rules</a>, Cornell University, School of Electrical and Computer Engineering, revision of 4 March 2021. Read on 8 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 8 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 6 of 10 in Writing hardware in Verilog and SystemVerilog</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

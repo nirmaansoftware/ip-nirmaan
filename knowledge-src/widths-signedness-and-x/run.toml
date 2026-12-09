@@ -1,0 +1,68 @@
+# The recorded runs behind /knowledge/widths-signedness-and-x/ and the pictures drawn from them (council
+# record 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/widths-signedness-and-x
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/widths-signedness-and-x --check
+#
+# The six modules on the page: add8, drop_bit, extend, sign_mix, sign_fix and x_demo. drop_bit and
+# sign_mix are "Wrong on purpose" (blueprint builder rules): linted with -Wno-fatal, exit 0, and their
+# warnings (WIDTHTRUNC and UNUSEDSIGNAL; WIDTHEXPAND) are in the record's log. Everything else, the four
+# benches included, lints clean; traps_tb is linted with the two wrong-on-purpose modules it drives, so its
+# log holds their warnings and none of its own.
+
+inputs = ["add8.sv", "drop_bit.sv", "extend.sv", "sign_mix.sv", "sign_fix.sv", "x_demo.sv",
+          "add8_tb.sv", "values_tb.sv", "traps_tb.sv", "x_tb.sv"]
+outputs = ["add8.vcd", "x.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "add8_tb.sv", "add8.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "values_tb.sv", "add8.sv", "extend.sv", "sign_fix.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "x_tb.sv", "x_demo.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "drop_bit.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "sign_mix.sv"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "--timing", "traps_tb.sv", "drop_bit.sv", "sign_mix.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "add8.vvp", "add8.sv", "add8_tb.sv"],
+  ["vvp", "-n", "add8.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "values.vvp", "add8.sv", "extend.sv", "sign_fix.sv", "values_tb.sv"],
+  ["vvp", "-n", "values.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "traps.vvp", "drop_bit.sv", "sign_mix.sv", "traps_tb.sv"],
+  ["vvp", "-n", "traps.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "x.vvp", "x_demo.sv", "x_tb.sv"],
+  ["vvp", "-n", "x.vvp"],
+]
+
+# The central picture (a wave player in predict mode): a = 200, b steps through 20, 56 and 100, and the
+# sum kept in 9 bits and in 8. The 8-bit sum is the predict answer, marked by the drawer.
+[[picture]]
+out = "add8-wave.svg"
+argv = ["wave", "--vcd", "add8.vcd", "--signals", "add8_tb.a=a,add8_tb.b=b,add8_tb.sum9=sum9,add8_tb.sum8=sum8",
+        "--radix", "dec", "--answer", "sum8", "--id", "addw",
+        "--label", "Waveform of the recorded run of add8, 0 to 30 ns, in decimal. a is 200 throughout; b is 20, then 56 from 10 ns, then 100 from 20 ns; sum9 is 220, 256 and 300. The 8-bit sum8 is in the table below."]
+
+[[picture]]
+out = "add8-wave.html"
+argv = ["wave", "--vcd", "add8.vcd", "--signals", "add8_tb.a=a,add8_tb.b=b,add8_tb.sum9=sum9,add8_tb.sum8=sum8",
+        "--radix", "dec", "--answer", "sum8", "--id", "addw", "--format", "html",
+        "--label", "The run of add8, change by change"]
+
+# Stop 6: the unknown r through x_demo, every change.
+[[picture]]
+out = "x-wave.svg"
+argv = ["wave", "--vcd", "x.vcd", "--signals", "x_tb.r=r,x_tb.and0=and0,x_tb.and1=and1,x_tb.or1=or1,x_tb.inc=inc,x_tb.y=y",
+        "--radix", "bin", "--id", "xw",
+        "--label", "Waveform of the recorded run of x_demo, 0 to 30 ns. r is x (unknown) until 10 ns, then 1, then 0 from 20 ns. While r is x: and0 is 0, and1 is x, or1 is 1, inc is x and y is 0."]
+
+[[picture]]
+out = "x-wave.html"
+argv = ["wave", "--vcd", "x.vcd", "--signals", "x_tb.r=r,x_tb.and0=and0,x_tb.and1=and1,x_tb.or1=or1,x_tb.inc=inc,x_tb.y=y",
+        "--radix", "bin", "--id", "xw", "--format", "html",
+        "--label", "The run of x_demo, change by change"]
+
+# Try it: a 4-bit bit register drawn at 0000, read unsigned and signed, with every pattern of 4 bits.
+[[picture]]
+out = "try-bits.svg"
+argv = ["bits", "--value", "0", "--width", "4", "--signed", "--readings", "unsigned,signed", "--id", "tb4",
+        "--label", "A 4-bit register holding 0000: bits 3 to 0, with weights -8, 4, 2 and 1 when read signed, and its readings"]
+
+[[picture]]
+out = "try-states.html"
+argv = ["bit-states", "--width", "4", "--readings", "unsigned,signed", "--id", "tb4",
+        "--label", "Every pattern of 4 bits, read unsigned and signed"]

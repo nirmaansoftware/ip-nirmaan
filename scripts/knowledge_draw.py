@@ -1,5 +1,5 @@
 """Knowledge drawings: truth tables, K-maps, gates, bit rows, number wheels, waveforms, state
-machines, schematics and plots, drawn at build time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
+machines, wafer maps, curves from a model, schematics and plots, drawn at build time (council/records/2026-12-07-knowledge-courses.md, C10, C17).
 
     python3 scripts/knowledge_draw.py truth-table --in a,b --out "sum=a ^ b" --out "carry=a & b" \\
         --expect sum=0110 --id ha-tt --label "Truth table of a half adder"
@@ -12,6 +12,8 @@ machines, schematics and plots, drawn at build time (council/records/2026-12-07-
     python3 scripts/knowledge_draw.py wheel --width 4 --from 6 --add 3 --id wh4 --label "..."
     python3 scripts/knowledge_draw.py wave --vcd run.vcd --signals clk,d,q=Q --clock clk --id w1 --label "..."
     python3 scripts/knowledge_draw.py fsm --spec machine.toml --id m1 --label "..."
+    python3 scripts/knowledge_draw.py wafer --spec wafer.toml --id wf --label "..."
+    python3 scripts/knowledge_draw.py curve --model poisson-yield --x A=0:4 --param D=0.2 --mark 1,2 --id y --label "..."
     python3 scripts/knowledge_draw.py schematic --schematic loop.toml --id c1 --label "..."
     python3 scripts/knowledge_draw.py plot --spec rc.toml --id p1 --label "..."
     python3 scripts/knowledge_draw.py folder knowledge-src/<slug> [--check]
@@ -35,7 +37,9 @@ Rules the output keeps, so lessons and the kit can rely on them:
   one ``tr[data-step]`` per clock with the state, input, output, taken transition and next state,
   all worked out here; a page script only shows the next stored row.
   A circuit's rows also carry ``data-nets`` (and, with a loop, ``data-from``) and its picture has a
-  ``data-kit-net`` slot and a ``data-kit-wire`` wire for every net.
+  ``data-kit-net`` slot and a ``data-kit-wire`` wire for every net. Its part types (gates, ``mux2``,
+  ``dff``, ``block``) are the ``SYMBOLS`` table; a flip-flop's or a block's values come from the
+  netlist's ``[[row]]`` entries, never worked out here.
 - ``--answer`` marks the part of a drawing that answers a predict question with ``data-kit-answer``
   (``data-kit-answer="ID"`` with ``--answer-for ID``), the kit's predict mode (``NKit.hold`` in
   ``site/knowledge/kit/v1/core.js``): ``wave --answer NAME`` marks a signal's row and its table
@@ -55,6 +59,11 @@ Rules the output keeps, so lessons and the kit can rely on them:
   windows and arrows over a recorded run from stored numbers, not simulated; ``--note`` is the visible
   caption line saying so, required with them. The windows, marks and caption are also in the text
   alternative in words. Without them nothing changes.
+- ``wafer`` counts whole dies in exact fractions and bins them; bins are told apart by hatching drawn
+  as lines, never by colour; seeded defects come from Python's ``random.Random(seed)``, and the seed
+  and count are drawn on the picture. ``curve`` evaluates a model from ``CURVE_MODELS`` (a registry:
+  a new model is one entry) and stores every marked value. In both, each ``[[state]]`` or
+  ``--state`` is one group with ``data-kit-at`` for the kit's stepper.
 
 Standard library only. Nothing here imports the product packages.
 """
@@ -65,6 +74,7 @@ import ast
 import html
 import keyword
 import math
+import random
 import re
 import sys
 import textwrap
@@ -185,13 +195,26 @@ def step_attr(k: int, steps: bool) -> str:
     return f' data-kit-at="{k}"' if steps else ""
 
 
+def with_words(label: str, words: str) -> str:
+    """The label, then a sentence the drawer adds for the text alternative (a fault, marked rows)."""
+    return f"{label.rstrip('.')}. {words}"
+
+
+def marked_label(label: str, rows: Sequence[tuple[str, str]], marked: Sequence[int]) -> str:
+    """``--mark`` in words: the marked rows by their input bits, after the label."""
+    if not marked:
+        return label
+    return with_words(label, f"Marked rows: {', '.join(rows[r][0] for r in sorted(marked))}.")
+
+
 def truth_table_svg(inputs: Sequence[str], outputs: Sequence[str], rows: Sequence[tuple[str, str]],
-                    ident: str, label: str, steps: bool = False) -> str:
-    col, head, row_h = 56, 40, 36
+                    ident: str, label: str, steps: bool = False, marked: Sequence[int] = ()) -> str:
+    """With ``marked``, those rows get ``kd-marked`` and the word "marked" in a column of its own."""
+    col, head, row_h, cue = 56, 40, 36, 72
     names = [*inputs, *outputs]
-    width, height = col * len(names) + 8, head + row_h * len(rows) + 8
+    width, height = col * len(names) + 8 + (cue if marked else 0), head + row_h * len(rows) + 8
     split = 4 + col * len(inputs)
-    parts = [_svg_open("tt", ident, label, width, height)]
+    parts = [_svg_open("tt", ident, marked_label(label, rows, marked), width, height)]
     parts.append('<g class="kd-tt-head">')
     for i, name in enumerate(names):
         cls = "kd-head kd-in" if i < len(inputs) else "kd-head kd-out"
@@ -199,12 +222,15 @@ def truth_table_svg(inputs: Sequence[str], outputs: Sequence[str], rows: Sequenc
     parts.append("</g>")
     for r, (ins, outs) in enumerate(rows):
         top = head + row_h * r
-        parts.append(f'<g class="kd-tt-row" id="{ident}-r{r}" data-row="{r}" data-in="{ins}" data-out="{outs}"'
+        mark = " kd-marked" if r in marked else ""
+        parts.append(f'<g class="kd-tt-row{mark}" id="{ident}-r{r}" data-row="{r}" data-in="{ins}" data-out="{outs}"'
                      f'{step_attr(r, steps)}>'
                      f'<rect class="kd-tt-bg" x="4" y="{top}" width="{width - 8}" height="{row_h}"/>')
         for i, bit in enumerate(ins + outs):
             cls = "kd-cell kd-in" if i < len(ins) else "kd-cell kd-out"
             parts.append(_text(4 + col * i + col / 2, top + 24, cls, bit))
+        if mark:
+            parts.append(_text(4 + col * len(names) + cue / 2, top + 24, "kd-cell kd-mark-cue", "marked"))
         parts.append("</g>")
     parts.append(f'<path class="kd-rule" d="M4 {head}H{width - 4}M{split} 8V{height - 4}"/>')
     parts.append("</svg>")
@@ -219,14 +245,23 @@ def row_words(inputs: Sequence[str], outputs: Sequence[str], ins: str, outs: str
 
 
 def truth_table_html(inputs: Sequence[str], outputs: Sequence[str], rows: Sequence[tuple[str, str]],
-                     ident: str, label: str) -> str:
-    """The table; each row carries ``data-in``, ``data-out`` and ``data-say`` for the kit's gates player."""
+                     ident: str, label: str, marked: Sequence[int] = ()) -> str:
+    """The table; each row carries ``data-in``, ``data-out`` and ``data-say`` for the kit's gates player.
+    With ``marked``, those rows get ``kd-marked`` and a last column says "yes" or "no"."""
     head = "".join(f'<th scope="col" class="kd-in">{_esc(n)}</th>' for n in inputs)
     head += "".join(f'<th scope="col" class="kd-out">{_esc(n)}</th>' for n in outputs)
-    body = "".join(f'<tr data-row="{r}" data-in="{ins}" data-out="{outs}" '
+    head += '<th scope="col">marked</th>' if marked else ""
+
+    def mark(r: int) -> tuple[str, str]:
+        if not marked:
+            return "", ""
+        return (' class="kd-marked"', "<td>yes</td>") if r in marked else ("", "<td>no</td>")
+
+    body = "".join(f'<tr{mark(r)[0]} data-row="{r}" data-in="{ins}" data-out="{outs}" '
                    f'data-say="{_esc(row_words(inputs, outputs, ins, outs))}">'
-                   + "".join(f"<td>{b}</td>" for b in ins + outs) + "</tr>"
+                   + "".join(f"<td>{b}</td>" for b in ins + outs) + mark(r)[1] + "</tr>"
                    for r, (ins, outs) in enumerate(rows))
+    label = marked_label(label, rows, marked)
     return (f'<table class="kd-table kd-tt-table" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
 
@@ -507,14 +542,42 @@ def gate_svg(kind: str, inputs: Sequence[str], output: str, ident: str, label: s
 # --- circuits of gates ------------------------------------------------------------------------------
 
 MAX_GATES = 12
-_TOP_KEYS = {"inputs", "outputs", "gate", "state", "expect"}
-_GATE_KEYS, _STATE_KEYS = {"id", "type", "in", "col"}, {"in", "out"}
+MAX_ROW_INPUTS = 10  # a circuit with [[row]] entries stores only the rows listed, not 2 ** inputs
+MAX_ROWS = 2 ** MAX_INPUTS
+MAX_PART_LABEL = 24
+_TOP_KEYS = {"inputs", "outputs", "gate", "state", "row", "expect"}
+_GATE_KEYS, _STATE_KEYS, _ROW_KEYS = {"id", "type", "in", "col"}, {"in", "out"}, {"in", "given"}
 
 
 class Gate:
-    def __init__(self, ident: str, kind: str, ins: list[str], col: int | None):
+    """One part of a circuit: its id, kind, input nets (top pin first) and column hint; the nets it
+    drives (a gate drives the net named by its id; a block, the nets of its ``out``), and for a
+    block its pin names (inputs, outputs) and label. ``func`` is None when every row gives the
+    values the part drives."""
+    def __init__(self, ident: str, kind: str, ins: list[str], col: int | None, outs: list[str] | None = None,
+                 pins: tuple[list[str], list[str]] | None = None, label: str | None = None):
         self.id, self.kind, self.ins, self.col = ident, kind, ins, col
-        self.func = boolean_function(gate_expression(kind, ins))
+        self.outs = outs or [ident]
+        self.pins, self.label = pins, label
+        self.func = SYMBOLS[kind].func(self) if SYMBOLS[kind].func else None
+
+
+class Symbol:
+    """One kind of part a circuit may hold. ``SYMBOLS`` maps the [[gate]] type to it, so a new kind
+    is one new entry and no change to the code that reads, evaluates or lays out a circuit.
+
+    ``read(entry)`` checks a [[gate]] entry's own keys and returns the Gate. ``pitches(gate)`` is its
+    height in pin pitches. ``draw(gate, back, top, span)`` returns its SVG parts, the point where
+    each input wire ends, the point each driven net leaves from, and its right edge. ``func(gate)``
+    returns its one output as a function of the nets, or ``func`` is None: each [[row]] gives the
+    values it drives (a flip-flop's stored bit, a block's outputs). ``keys`` are the [[gate]] keys
+    it takes beyond id, type, in and col.
+    """
+    def __init__(self, read: Callable[[dict], Gate], pitches: Callable[[Gate], int],
+                 draw: Callable[[Gate, float, float, float],
+                                tuple[list[str], list[tuple[float, float]], list[tuple[float, float]], float]],
+                 func: Callable[[Gate], Callable[..., int]] | None = None, keys: frozenset[str] = frozenset()):
+        self.read, self.pitches, self.draw, self.func, self.keys = read, pitches, draw, func, keys
 
 
 class Row:
@@ -526,9 +589,9 @@ class Row:
 
 class Circuit:
     def __init__(self, inputs: list[str], outputs: list[str], gates: list[Gate], cols: dict[str, int],
-                 rows: list[Row], looped: bool):
-        self.inputs, self.outputs, self.gates, self.cols, self.rows, self.looped = (
-            inputs, outputs, gates, cols, rows, looped)
+                 rows: list[Row], looped: bool, listed: bool = False):
+        self.inputs, self.outputs, self.gates, self.cols, self.rows, self.looped, self.listed = (
+            inputs, outputs, gates, cols, rows, looped, listed)
 
 
 def _names(value: object, what: str, most: int) -> list[str]:
@@ -540,33 +603,34 @@ def _names(value: object, what: str, most: int) -> list[str]:
 
 
 def _loop(gates: list[Gate]) -> list[str]:
-    """The gates of one loop through gate outputs, or [] when there is none."""
-    by_id = {g.id: g for g in gates}
+    """The parts of one loop through outputs worked out from inputs, or [] when there is none. A part
+    whose values each row gives (a flip-flop) breaks a loop."""
     state: dict[str, int] = {}
     path: list[str] = []
 
-    def visit(gid: str) -> list[str]:
-        state[gid] = 1
-        path.append(gid)
+    def visit(p: Gate) -> list[str]:
+        state[p.id] = 1
+        path.append(p.id)
         for g in gates:
-            if gid in g.ins:
+            if p.func is not None and any(n in g.ins for n in p.outs):
                 if state.get(g.id) == 1:
                     return path[path.index(g.id):]
-                if g.id not in state and (found := visit(g.id)):
+                if g.id not in state and (found := visit(g)):
                     return found
-        state[gid] = 2
+        state[p.id] = 2
         path.pop()
         return []
 
-    for gid in by_id:
-        if gid not in state and (found := visit(gid)):
+    for g in gates:
+        if g.id not in state and (found := visit(g)):
             return found
     return []
 
 
 def _columns(gates: list[Gate]) -> dict[str, int]:
-    """Each gate's column: its ``col`` if given, else one right of the gates driving it."""
+    """Each part's column: its ``col`` if given, else one right of the parts driving it."""
     by_id = {g.id: g for g in gates}
+    driver = {n: g.id for g in gates for n in g.outs}
     cols: dict[str, int] = {}
     busy: set[str] = set()
 
@@ -579,7 +643,7 @@ def _columns(gates: list[Gate]) -> dict[str, int]:
                 if gid in busy:
                     raise ValueError(f"gate {gid} is in a loop: give the gates of a loop a col")
                 busy.add(gid)
-                cols[gid] = 1 + max((place(n) for n in g.ins if n in by_id), default=-1)
+                cols[gid] = 1 + max((place(driver[n]) for n in g.ins if n in driver), default=-1)
         return cols[gid]
 
     for gid in by_id:
@@ -658,38 +722,109 @@ def _state_rows(inputs: list[str], outputs: list[str], gates: list[Gate], states
     return [Row(ins, outs, {n: seen[i][n] for n in nets}, sorted(came[i])) for i, (ins, outs) in enumerate(listed)]
 
 
+def _evaluator(inputs: list[str], gates: list[Gate], nets: list[str],
+               forced: Mapping[str, int] | None = None) -> Callable[[Mapping[str, int]], dict[str, int]]:
+    """Every net from the inputs (and the values each row gives), the worked-out parts in an order
+    where each part's inputs are known first. A ``forced`` net keeps its value whatever drives it
+    (a stuck-at fault)."""
+    forced = forced or {}
+    known = set(inputs) | {n for g in gates if g.func is None for n in g.outs}
+    order: list[Gate] = []
+    todo = [g for g in gates if g.func is not None]
+    while len(order) < len(todo):
+        order += [g for g in todo if g not in order and all(n in known or n in {h.id for h in order} for n in g.ins)]
+
+    def evaluate(env: Mapping[str, int]) -> dict[str, int]:
+        values = {**env, **forced}
+        for g in order:
+            values[g.id] = forced[g.id] if g.id in forced else g.func(**values)
+        return {n: values[n] for n in nets}
+
+    return evaluate
+
+
+def _listed_rows(inputs: list[str], outputs: list[str], gates: list[Gate], nets: list[str], rows: object,
+                 expect: object) -> list[Row]:
+    """The [[row]] entries of a circuit with a flip-flop or a block: each gives every input and every
+    net such a part drives; the rest of the circuit is worked out from them, row by row."""
+    if not isinstance(rows, list) or not 1 <= len(rows) <= MAX_ROWS:
+        raise ValueError(f"a circuit with a dff or a block lists 1 to {MAX_ROWS} [[row]] entries")
+    given = {n: g for g in gates if g.func is None for n in g.outs}
+    evaluate = _evaluator(inputs, gates, nets)
+    out: list[Row] = []
+    for k, entry in enumerate(rows):
+        if not isinstance(entry, dict) or set(entry) != _ROW_KEYS:
+            raise ValueError("each [[row]] has exactly in = {...} and given = {...}")
+        env: dict[str, int] = {}
+        for key, names in (("in", inputs), ("given", list(given))):
+            table = entry[key]
+            if not isinstance(table, dict):
+                raise ValueError(f"row {k}: {key} maps names to 0 or 1")
+            for n in names:
+                if n not in table:
+                    raise ValueError(f"row {k} does not give input {n!r}" if key == "in" else
+                                     f"row {k} does not give {n!r}, driven by {given[n].kind} {given[n].id!r}")
+            for n, v in table.items():
+                if n not in names:
+                    raise ValueError(f"row {k} gives {n!r}, which is not "
+                                     + ("an input" if key == "in" else "driven by a dff or a block"))
+                if v not in (0, 1) or isinstance(v, bool):
+                    raise ValueError(f"row {k} gives 0 or 1 for each net, not {v!r} for {n}")
+                env[n] = v
+        values = evaluate(env)
+        out.append(Row("".join(str(values[n]) for n in inputs), "".join(str(values[n]) for n in outputs), values, None))
+    if not isinstance(expect, dict) or not all(isinstance(v, str) for v in expect.values()):
+        raise ValueError("expect maps an output to its column of bits, row 0 first")
+    for name, want in expect.items():
+        if name not in outputs:
+            raise ValueError(f"expect names an unknown output {name!r}")
+        if len(want) != len(out) or set(want) - {"0", "1"}:
+            raise ValueError(f"expected column for {name} needs {len(out)} bits of 0 and 1")
+        bad = [str(k) for k, r in enumerate(out) if str(r.nets[name]) != want[k]]
+        if bad:
+            raise ValueError(f"{name} disagrees with its expected column on rows {', '.join(bad)}")
+    return out
+
+
+def _plain(name: object, what: str = "net") -> None:
+    if not isinstance(name, str) or not NAME.match(name) or keyword.iskeyword(name):
+        raise ValueError(f"not a plain {what} name: {name!r}")
+
+
 def parse_circuit(data: Mapping) -> Circuit:
     """A netlist read from TOML, checked, with every row a reader can reach evaluated and stored."""
     if set(data) - _TOP_KEYS:
         raise ValueError(f"unknown netlist key {sorted(set(data) - _TOP_KEYS)[0]!r}")
-    inputs = _names(data.get("inputs"), "inputs", MAX_INPUTS)
+    inputs = _names(data.get("inputs"), "inputs", MAX_ROW_INPUTS if "row" in data else MAX_INPUTS)
     outputs = _names(data.get("outputs"), "outputs", MAX_INPUTS)
     raw = data.get("gate")
     if not isinstance(raw, list) or not 1 <= len(raw) <= MAX_GATES:
         raise ValueError(f"a circuit has 1 to {MAX_GATES} [[gate]] entries")
-    def plain(name: object) -> None:
-        if not isinstance(name, str) or not NAME.match(name) or keyword.iskeyword(name):
-            raise ValueError(f"not a plain net name: {name!r}")
-
     gates: list[Gate] = []
     nets = list(inputs)
     for name in [*inputs, *outputs]:
-        plain(name)
+        _plain(name)
     for entry in raw:
-        if not isinstance(entry, dict) or set(entry) - _GATE_KEYS or not {"id", "type", "in"} <= set(entry):
+        if not isinstance(entry, dict) or not {"id", "type", "in"} <= set(entry):
             raise ValueError("each [[gate]] has id, type and in, and may have col")
-        if entry["type"] not in GATE_BASE:
-            raise ValueError(f"unknown gate type {entry['type']!r}: use one of {', '.join(GATE_BASE)}")
+        symbol = SYMBOLS.get(entry["type"]) if isinstance(entry["type"], str) else None
+        if symbol is None:
+            raise ValueError(f"unknown gate type {entry['type']!r}: use one of {', '.join(SYMBOLS)}")
+        if set(entry) - _GATE_KEYS - symbol.keys:
+            also = f"; a {entry['type']} also takes {', '.join(sorted(symbol.keys))}" if symbol.keys else ""
+            raise ValueError(f"each [[gate]] has id, type and in, and may have col{also}")
         col = entry.get("col")
         if col is not None and (not isinstance(col, int) or isinstance(col, bool) or not 0 <= col < MAX_GATES):
             raise ValueError(f"col of gate {entry['id']!r} must be a whole number from 0 to {MAX_GATES - 1}")
-        ins = _names(entry["in"], f"the inputs of gate {entry['id']!r}", MAX_GATE_INPUTS)
-        for name in [entry["id"], *ins]:
-            plain(name)
-        nets.append(entry["id"])
-        gates.append(Gate(entry["id"], entry["type"], ins, col))
+        g = symbol.read(entry)
+        for name in [g.id, *g.ins, *g.outs]:
+            _plain(name)
+        if g.id in {h.id for h in gates}:
+            raise ValueError(f"two parts have the id {g.id!r}")
+        nets += g.outs
+        gates.append(g)
     if len(set(nets)) != len(nets):
-        raise ValueError("every input and gate id must be a different name")
+        raise ValueError("every input and gate id must be a different name (a block's output nets too)")
     for g in gates:
         for n in g.ins:
             if n not in nets:
@@ -702,6 +837,10 @@ def parse_circuit(data: Mapping) -> Circuit:
         if n not in used:
             raise ValueError(f"net {n!r} goes nowhere")
     loop = _loop(gates)
+    held = any(g.func is None for g in gates)
+    if held and loop:
+        raise ValueError(f"combinational loop through {', '.join(loop)}: a loop in a circuit with a dff or a "
+                         "block passes through a dff")
     if loop and "state" not in data:
         raise ValueError(f"combinational loop through {', '.join(loop)}: "
                          "a circuit with a loop lists its [[state]] entries")
@@ -709,19 +848,18 @@ def parse_circuit(data: Mapping) -> Circuit:
         raise ValueError("[[state]] entries are only for a circuit with a loop")
     if loop and "expect" in data:
         raise ValueError("expect is for a circuit without a loop; its [[state]] entries already say what to expect")
+    if held and "row" not in data:
+        raise ValueError("a circuit with a dff or a block lists its [[row]] entries: the value of each input and "
+                         "of each net a dff or a block drives")
+    if not held and "row" in data:
+        raise ValueError("[[row]] entries are for a circuit with a dff or a block")
     cols = _columns(gates)
     if loop:
         return Circuit(inputs, outputs, gates, cols, _state_rows(inputs, outputs, gates, data["state"]), True)
-    order: list[Gate] = []
-    while len(order) < len(gates):
-        order += [g for g in gates if g not in order and all(n in inputs or n in {h.id for h in order} for n in g.ins)]
-
-    def evaluate(env: Mapping[str, int]) -> dict[str, int]:
-        values = dict(env)
-        for g in order:
-            values[g.id] = g.func(**values)
-        return {n: values[n] for n in nets}
-
+    if held:
+        rows = _listed_rows(inputs, outputs, gates, nets, data["row"], data.get("expect", {}))
+        return Circuit(inputs, outputs, gates, cols, rows, False, True)
+    evaluate = _evaluator(inputs, gates, nets)
     expect = data.get("expect", {})
     if not isinstance(expect, dict) or not all(isinstance(v, str) for v in expect.values()):
         raise ValueError("expect maps an output to its column of bits, row 0 first")
@@ -736,10 +874,137 @@ def circuit_from_toml(text: str) -> Circuit:
     return parse_circuit(tomllib.loads(text))
 
 
+def stuck_rows(c: Circuit, net: str, value: int) -> list[Row]:
+    """Every row of the circuit with one net stuck at ``value``: the same evaluator, that net forced
+    (the whole net, every branch of it), for the same input rows."""
+    if c.looped or c.listed:
+        raise ValueError("--stuck needs a circuit without a loop, a dff or a block, so that every row is "
+                         "worked out from its inputs")
+    nets = list(c.rows[0].nets)
+    if net not in nets:
+        raise ValueError(f"--stuck {net}: not a net of this circuit; its nets are {', '.join(nets)}")
+    evaluate = _evaluator(c.inputs, c.gates, nets, {net: value})
+    out = []
+    for row in c.rows:
+        values = evaluate({n: int(b) for n, b in zip(c.inputs, row.ins)})
+        out.append(Row(row.ins, "".join(str(values[o]) for o in c.outputs), values, None))
+    return out
+
+
+def stuck_words(stuck: tuple[str, int]) -> str:
+    return f"{stuck[0]} stuck at {stuck[1]}"
+
+
 # Layout, in SVG units: pin pitch, gap between stacked gates, wire track pitch, room before a column,
 # lane pitch and distance from the gates, width of a character, room kept around gates and wires.
 _PITCH, _GAP, _TRACK, _TAIL, _LANE, _LANE_GAP, _CH, _MARGIN, _NEAR = 24, 24, 12, 14, 14, 20, 9, 8, 8
 _SHAPE = (20, 10, 6, 40, 5)  # flat part of an AND, bulge of an OR, XOR gap, NOT length, bubble radius
+_MUX, _FF = (40, 12), 40  # width and corner cut of a multiplexer; width of a flip-flop
+
+
+def _read_gate(entry: dict) -> Gate:
+    ins = _names(entry["in"], f"the inputs of gate {entry['id']!r}", MAX_GATE_INPUTS)
+    gate_expression(entry["type"], ins)  # checks the number of inputs
+    return Gate(entry["id"], entry["type"], ins, entry.get("col"))
+
+
+def _gate_symbol(kind: str) -> Symbol:
+    def draw(g: Gate, back: float, top: float, span: float):
+        parts, pins, out = _gate_shape(kind, len(g.ins), back, top, span, *_SHAPE)
+        return parts, pins, [out], out[0]
+
+    return Symbol(_read_gate, lambda g: max(2, len(g.ins) + 1), draw,
+                  lambda g: boolean_function(gate_expression(kind, g.ins)))
+
+
+def _read_fixed(kind: str, count: int, words: str) -> Callable[[dict], Gate]:
+    def read(entry: dict) -> Gate:
+        ins = _names(entry["in"], f"the inputs of {kind} {entry['id']!r}", count)
+        if len(ins) != count:
+            raise ValueError(f"a {kind} has {words}")
+        return Gate(entry["id"], kind, ins, entry.get("col"))
+    return read
+
+
+def _box(x0: float, y0: float, x1: float, y1: float) -> str:
+    return f'<path class="kd-gate-body" d="M{_num(x0)} {_num(y0)}H{_num(x1)}V{_num(y1)}H{_num(x0)}Z"/>'
+
+
+def _mux2_draw(g: Gate, back: float, top: float, span: float):
+    """A 2-to-1 multiplexer: a trapezoid, the input chosen when the select is 0 at the top, the one
+    chosen at 1 below it, then the select, each marked inside (0, 1, sel); the output at the middle."""
+    w, cut = _MUX
+    right, bottom = back + w, top + span
+    body = (f'<path class="kd-gate-body" d="M{_num(back)} {_num(top)}L{_num(right)} {_num(top + cut)}'
+            f'V{_num(bottom - cut)}L{_num(back)} {_num(bottom)}Z"/>')
+    pins = [(back, top + _PITCH * (i + 1)) for i in range(3)]
+    marks = [_text(back + 5, y + 5, "kd-pin", word, "start") for (_, y), word in zip(pins, ("0", "1", "sel"))]
+    return [body, *marks], pins, [(right, top + span / 2)], right
+
+
+def _dff_draw(g: Gate, back: float, top: float, span: float):
+    """A D flip-flop: a box, D at the top pin and the clock below it marked with a triangle; Q leaves
+    the right edge level with D."""
+    right = back + _FF
+    d, clk = top + _PITCH, top + 2 * _PITCH
+    parts = [_box(back, top, right, top + span),
+             f'<path class="kd-clock" d="M{_num(back)} {_num(clk - 7)}L{_num(back + 9)} {_num(clk)}'
+             f'L{_num(back)} {_num(clk + 7)}"/>',
+             _text(back + 5, d + 5, "kd-pin", "D", "start"), _text(right - 5, d + 5, "kd-pin", "Q", "end")]
+    return parts, [(back, d), (back, clk)], [(right, d)], right
+
+
+def _read_block(entry: dict) -> Gate:
+    gid = entry["id"]
+    tables = []
+    for key in ("in", "out"):
+        table = entry.get(key)
+        if (not isinstance(table, dict) or not 1 <= len(table) <= MAX_INPUTS
+                or not all(isinstance(v, str) for v in table.values())):
+            raise ValueError(f"block {gid!r}: {key} maps each pin name to a net, 1 to {MAX_INPUTS} pins")
+        tables.append(table)
+    seen: set[str] = set()
+    for pin in [*tables[0], *tables[1]]:
+        _plain(pin, "pin")
+        if pin in seen:
+            raise ValueError(f"block {gid!r} names pin {pin!r} twice")
+        seen.add(pin)
+    label = entry.get("label", gid)
+    if (not isinstance(label, str) or not 1 <= len(label) <= MAX_PART_LABEL or label != label.strip()
+            or not label.isprintable()):
+        raise ValueError(f"block {gid!r}: a label of 1 to {MAX_PART_LABEL} characters, no outer spaces")
+    ins = _names(list(tables[0].values()), f"the inputs of block {gid!r}", MAX_INPUTS)
+    outs = _names(list(tables[1].values()), f"the outputs of block {gid!r}", MAX_INPUTS)
+    return Gate(gid, "block", ins, entry.get("col"), outs, (list(tables[0]), list(tables[1])), label)
+
+
+def _block_draw(g: Gate, back: float, top: float, span: float):
+    """A labelled box: the label on its top line, then the input pins down the left edge and the
+    output pins down the right, each named inside, both sides centred under the label."""
+    ins, outs = g.pins
+    k = max(len(ins), len(outs))
+    w = max(_CH * len(g.label) + 16, _CH * (max(map(len, ins)) + max(map(len, outs))) + 24, 48)
+    right = back + w
+
+    def ys(n: int) -> list[float]:
+        return [top + _PITCH * (i + 2) + _PITCH * (k - n) / 2 for i in range(n)]
+
+    pins = [(back, y) for y in ys(len(ins))]
+    outs_at = [(right, y) for y in ys(len(outs))]
+    parts = [_box(back, top, right, top + span), _text(back + w / 2, top + 18, "kd-part-name", g.label)]
+    parts += [_text(back + 5, y + 5, "kd-pin", name, "start") for name, (_, y) in zip(ins, pins)]
+    parts += [_text(right - 5, y + 5, "kd-pin", name, "end") for name, (_, y) in zip(outs, outs_at)]
+    return parts, pins, outs_at, right
+
+
+SYMBOLS: dict[str, Symbol] = {kind: _gate_symbol(kind) for kind in GATE_BASE} | {
+    "mux2": Symbol(_read_fixed("mux2", 3, "three inputs: the net chosen when the select is 0, the net chosen "
+                               "when it is 1, then the select"),
+                   lambda g: 4, _mux2_draw, lambda g: (lambda i0, i1, s: lambda **v: v[i1] if v[s] else v[i0])(*g.ins)),
+    "dff": Symbol(_read_fixed("dff", 2, "two inputs: d, then clk"), lambda g: 3, _dff_draw),
+    "block": Symbol(_read_block, lambda g: max(len(g.pins[0]), len(g.pins[1])) + 2, _block_draw,
+                    keys=frozenset({"out", "label"})),
+}
 
 
 class Layout:
@@ -795,10 +1060,11 @@ def circuit_layout(c: Circuit) -> Layout:
     """
     ncol = max(c.cols.values()) + 1
     columns = [[g for g in c.gates if c.cols[g.id] == k] for k in range(ncol)]
-    by_id = {g.id: g for g in c.gates}
     # Every span is a multiple of the pitch, so pins and outputs sit on a grid of half a pitch: two
     # heights are either equal or far enough apart to tell two wires apart.
-    span = {g.id: _PITCH * max(2, len(g.ins) + 1) for g in c.gates}
+    span = {g.id: _PITCH * SYMBOLS[g.kind].pitches(g) for g in c.gates}
+    # Each part drawn once at the origin: where its pins and outputs sit, and its width.
+    probe = {g.id: SYMBOLS[g.kind].draw(g, 0, 0, span[g.id]) for g in c.gates}
     stacks = [sum(span[g.id] for g in col) + _GAP * (len(col) - 1) for col in columns]
     area = max(stacks)
     top: dict[str, float] = {}
@@ -809,18 +1075,17 @@ def circuit_layout(c: Circuit) -> Layout:
             y += span[g.id] + _GAP
 
     def pin_y(g: Gate, i: int) -> float:
-        n = len(g.ins)
-        return top[g.id] + span[g.id] / 2 if n == 1 else top[g.id] + span[g.id] * (i + 1) / (n + 1)
+        return top[g.id] + probe[g.id][1][i][1]
 
-    order = [*c.inputs, *by_id]
+    order = [*c.inputs, *(n for g in c.gates for n in g.outs)]
     sinks: dict[str, list[tuple[int, float, tuple]]] = {n: [] for n in order}
     for g in c.gates:
         for i, n in enumerate(g.ins):
             sinks[n].append((c.cols[g.id], pin_y(g, i), ("pin", g.id, i)))
     for o in c.outputs:
         sinks[o].append((ncol, -1.0, ("right",)))
-    src_col = {n: -1 for n in c.inputs} | {g.id: c.cols[g.id] for g in c.gates}
-    src_y = {g.id: top[g.id] + span[g.id] / 2 for g in c.gates}
+    src_col = {n: -1 for n in c.inputs} | {n: c.cols[g.id] for g in c.gates for n in g.outs}
+    src_y = {n: top[g.id] + y for g in c.gates for n, (_, y) in zip(g.outs, probe[g.id][2])}
     for n in c.inputs:
         first = next((y for col, y, _ in sinks[n] if col == 0), None)
         if first is not None:
@@ -828,7 +1093,7 @@ def circuit_layout(c: Circuit) -> Layout:
     stubs: dict[int, list[tuple[float, str]]] = {k: [] for k in range(ncol + 1)}
     taps: dict[int, list[tuple[float, str]]] = {k: [] for k in range(ncol + 1)}
     for g in c.gates:
-        stubs[c.cols[g.id] + 1].append((src_y[g.id], g.id))
+        stubs[c.cols[g.id] + 1] += [(src_y[n], n) for n in g.outs]
         taps[c.cols[g.id]] += [(pin_y(g, i), n) for i, n in enumerate(g.ins)]
     stubs[0] += [(src_y[n], n) for n in c.inputs if n in src_y]
     feeds: list[tuple[float, int, int, str]] = []
@@ -949,25 +1214,25 @@ def circuit_layout(c: Circuit) -> Layout:
     lay = Layout()
     dy = 26 + (_LANE_GAP + (lanes["top"] - 1) * _LANE if lanes["top"] else 0)
     x_in = 8 + _CH * max(len(n) for n in c.inputs) + 6
-    probe = {g.id: _gate_shape(g.kind, len(g.ins), 0, 0, span[g.id], *_SHAPE)[2][0] for g in c.gates}
     track_x: dict[tuple[int, str], float] = {}
     left, backs = x_in, []
     for ch in range(ncol + 1):
-        lead = 22 if ch == 0 else max([16] + [_CH * len(g.id) + 21 for g in columns[ch - 1] if g.id not in c.outputs])
+        lead = 22 if ch == 0 else max([16] + [_CH * len(n) + 21 for g in columns[ch - 1] for n in g.outs
+                                              if n not in c.outputs])
         start = left + lead
         for i, n in enumerate(placed[ch]):
             track_x[(ch, n)] = start + i * _TRACK
         right = start + max(len(placed[ch]) - 1, 0) * _TRACK + (_TAIL if ch < ncol else 24)
         if ch < ncol:
             backs.append(right)
-            left = right + max(probe[g.id] for g in columns[ch])
+            left = right + max(probe[g.id][3] for g in columns[ch])
     x_right = right
     for k, col in enumerate(columns):
         for g in col:
-            shape, pins, out = _gate_shape(g.kind, len(g.ins), backs[k], top[g.id] + dy, span[g.id], *_SHAPE)
+            shape, pins, outs, edge = SYMBOLS[g.kind].draw(g, backs[k], top[g.id] + dy, span[g.id])
             lay.shapes.append(f'<g class="kd-g" data-gate="{g.id}">{"".join(shape)}</g>')
-            lay.boxes[g.id] = (backs[k], top[g.id] + dy, out[0], top[g.id] + span[g.id] + dy)
-            lay.outs[g.id] = out
+            lay.boxes[g.id] = (backs[k], top[g.id] + dy, edge, top[g.id] + span[g.id] + dy)
+            lay.outs.update(zip(g.outs, outs))
             for i, p in enumerate(pins):
                 lay.pins[(g.id, i)] = p
 
@@ -991,27 +1256,56 @@ def circuit_layout(c: Circuit) -> Layout:
         y = src_y[n] + dy
         lay.texts.append(("kd-name", x_in - 6, y + 5, "end", n))
         lay.slots[n] = (x_in + 10, y - 6, "middle")
-    for g in c.gates:
-        x, y = lay.outs[g.id]
-        if g.id in c.outputs:
-            y = out_y[g.id] + dy
-            lay.texts.append(("kd-name", x_right + 6, y + 5, "start", g.id))
-            lay.slots[g.id] = (x_right - 12, y - 6, "middle")
+    for net in order[len(c.inputs):]:
+        x, y = lay.outs[net]
+        if net in c.outputs:
+            y = out_y[net] + dy
+            lay.texts.append(("kd-name", x_right + 6, y + 5, "start", net))
+            lay.slots[net] = (x_right - 12, y - 6, "middle")
         else:
-            lay.texts.append(("kd-net", x + 4, y - 6, "start", g.id))
-            lay.slots[g.id] = (x + 8 + _CH * len(g.id), y - 6, "start")
+            lay.texts.append(("kd-net", x + 4, y - 6, "start", net))
+            lay.slots[net] = (x + 8 + _CH * len(net), y - 6, "start")
     lay.width = x_right + 6 + _CH * max(len(o) for o in c.outputs) + 8
     bottom = area + (_LANE_GAP + (lanes["bottom"] - 1) * _LANE if lanes["bottom"] else 0)
     lay.height = bottom + dy + 14
     return lay
 
 
-def circuit_svg(c: Circuit, ident: str, label: str) -> str:
+def _cross(x: float, y: float) -> str:
+    return (f'<path class="kd-fault-x" d="M{_num(x - 5)} {_num(y - 5)}L{_num(x + 5)} {_num(y + 5)}'
+            f'M{_num(x - 5)} {_num(y + 5)}L{_num(x + 5)} {_num(y - 5)}"/>')
+
+
+def fault_marker(lay: Layout, stuck: tuple[str, int]) -> str:
+    """A cross on the stuck net's wire, and under the circuit the same cross as a key beside the fault
+    in words. The cross sits in the middle of the net's longest level wire; on a net that branches,
+    on its stem, just after the point it leaves its source, since the fault holds every branch."""
+    net = stuck[0]
+    hs = lay.wires[net][0]
+    if lay.dots[net]:
+        sx, sy = lay.outs[net] if net in lay.outs else min((a, y) for y, a, _ in hs)
+        end = next(b for y, a, b in hs if y == sy and a <= sx < b)
+        x = sx + min(22, (end - sx) / 2)
+    else:
+        sy, a, b = max(hs, key=lambda h: h[2] - h[1])
+        x = (a + b) / 2
+    words_y = lay.height + 12
+    return (f'<g class="kd-fault" data-fault="{net}" data-stuck="{stuck[1]}">{_cross(x, sy)}{_cross(13, words_y - 5)}'
+            f'{_text(24, words_y, "kd-fault-note", stuck_words(stuck), "start")}</g>')
+
+
+def circuit_svg(c: Circuit, ident: str, label: str, stuck: tuple[str, int] | None = None) -> str:
     """The circuit showing its first row. Every net's value slot carries ``data-kit-net``, and its
-    wire and branch dots ``data-kit-wire`` (with ``is-on`` while it carries 1), for the gates player."""
+    wire and branch dots ``data-kit-wire`` (with ``is-on`` while it carries 1), for the gates player.
+    With ``stuck`` (net, value), the circuit drawn is the faulty one: its first row, and a marker on
+    the net with the fault in words under the circuit."""
     lay = circuit_layout(c)
-    first = c.rows[0].nets
-    parts = [_svg_open("circuit", ident, label, lay.width, lay.height), *lay.shapes]
+    first = c.rows[0].nets if stuck is None else stuck_rows(c, *stuck)[0].nets
+    width, height = lay.width, lay.height
+    if stuck is not None:
+        label = with_words(label, f"Fault: {stuck_words(stuck)}.")
+        width, height = max(width, 32 + _CH * len(stuck_words(stuck))), height + 20
+    parts = [_svg_open("circuit", ident, label, width, height), *lay.shapes]
     for net, (hs, vs) in lay.wires.items():
         on = " is-on" if first[net] else ""
         d = "".join(f"M{_num(a)} {_num(y)}H{_num(b)}" for y, a, b in hs)
@@ -1019,6 +1313,8 @@ def circuit_svg(c: Circuit, ident: str, label: str) -> str:
         parts.append(f'<path class="kd-wire{on}" data-kit-wire="{net}" d="{d}"/>')
         parts += [f'<circle class="kd-dot{on}" data-kit-wire="{net}" cx="{_num(x)}" cy="{_num(y)}" r="3"/>'
                   for x, y in lay.dots[net]]
+    if stuck is not None:
+        parts.append(fault_marker(lay, stuck))
     parts += [_text(x, y, cls, body, anchor) for cls, x, y, anchor, body in lay.texts]
     for net, (x, y, anchor) in lay.slots.items():
         parts.append(f'<text class="kd-v" x="{_num(x)}" y="{_num(y)}" text-anchor="{anchor}" '
@@ -1027,9 +1323,37 @@ def circuit_svg(c: Circuit, ident: str, label: str) -> str:
     return "".join(parts) + "\n"
 
 
-def circuit_html(c: Circuit, ident: str, label: str) -> str:
+def _stuck_html(c: Circuit, ident: str, label: str, stuck: tuple[str, int]) -> str:
+    """The truth table of a circuit with a stuck net: the good outputs, the faulty outputs and whether
+    the row detects the fault (an output differs). Such a row gets ``kd-detect``; ``data-nets`` are
+    the faulty circuit's, as drawn."""
+    head = "".join(f'<th scope="col" class="kd-in">{_esc(n)}</th>' for n in c.inputs)
+    head += "".join(f'<th scope="col" class="kd-out">{_esc(n)} good</th>' for n in c.outputs)
+    head += "".join(f'<th scope="col" class="kd-out kd-fault">{_esc(n)} faulty</th>' for n in c.outputs)
+    head += '<th scope="col">detects</th>'
+    fault = stuck_words(stuck)
+    body = []
+    for r, (row, bad) in enumerate(zip(c.rows, stuck_rows(c, *stuck))):
+        differ = row.outs != bad.outs
+        said = (f"{row_words(c.inputs, c.outputs, row.ins, row.outs)}; with {fault}, "
+                + ", ".join(f"{o} = {b}" for o, b in zip(c.outputs, bad.outs))
+                + (": the outputs differ, so this row detects the fault" if differ
+                   else ": the outputs match, so this row does not detect it"))
+        nets = " ".join(f"{n}={v}" for n, v in bad.nets.items())
+        cls = ' class="kd-detect"' if differ else ""
+        body.append(f'<tr{cls} data-row="{r}" data-in="{row.ins}" '
+                    f'data-out="{row.outs}" data-faulty="{bad.outs}" data-nets="{nets}" data-say="{_esc(said)}">'
+                    + "".join(f"<td>{b}</td>" for b in row.ins + row.outs + bad.outs)
+                    + f"<td>{'yes' if differ else 'no'}</td></tr>")
+    return (f'<table class="kd-table kd-tt-table" id="{ident}-table"><caption>{_esc(with_words(label, f"Fault: {fault}."))}'
+            f"</caption><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table>\n")
+
+
+def circuit_html(c: Circuit, ident: str, label: str, stuck: tuple[str, int] | None = None) -> str:
     """The truth table (or, with a loop, the table of states), each row with the player's hooks and
     ``data-nets``, every net's value; a state's ``data-from`` names the rows one press away."""
+    if stuck is not None:
+        return _stuck_html(c, ident, label, stuck)
     head = "".join(f'<th scope="col" class="kd-in">{_esc(n)}</th>' for n in c.inputs)
     head += "".join(f'<th scope="col" class="kd-out">{_esc(n)}</th>' for n in c.outputs)
     body = []
@@ -1039,7 +1363,7 @@ def circuit_html(c: Circuit, ident: str, label: str) -> str:
         body.append(f'<tr data-row="{r}" data-in="{row.ins}" data-out="{row.outs}"{came} data-nets="{nets}" '
                     f'data-say="{_esc(row_words(c.inputs, c.outputs, row.ins, row.outs))}">'
                     + "".join(f"<td>{b}</td>" for b in row.ins + row.outs) + "</tr>")
-    kind = "kd-state-table" if c.looped else "kd-tt-table"
+    kind = "kd-state-table" if c.looped else "kd-row-table" if c.listed else "kd-tt-table"
     return (f'<table class="kd-table {kind}" id="{ident}-table"><caption>{_esc(label)}</caption>'
             f"<thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table>\n")
 
@@ -1802,6 +2126,633 @@ def fsm_html(fsm: Fsm, ident: str, label: str) -> str:
             f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
 
 
+# --- wafer maps -------------------------------------------------------------------------------------
+
+WAFER_PX, PANEL, MAX_BINS, MAX_WAFER_STATES = 100, 240, 6, 4  # wafer radius and panel width, in drawing units
+HATCHES = ("", "/", "\\", "x", "-", "|")  # by bin: the first bin (the passing one) is left plain
+_WAFER_KEYS = {"radius", "die", "offset", "defects", "seed", "count", "bin", "assign", "probed", "mark", "state"}
+_CUT_KEYS = {"die", "offset", "probed", "mark", "at"}
+BIN_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_-]*\Z")
+
+
+def _exact(value: object, what: str) -> Fraction:
+    """A number from the spec as an exact fraction (a TOML float by its decimal text)."""
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+        raise ValueError(f"{what} is a number, got {value!r}")
+    try:
+        return Fraction(str(value))
+    except (ValueError, ZeroDivisionError):
+        raise ValueError(f"{what} is a number, got {value!r}") from None
+
+
+def _dec(value: Fraction) -> str:
+    """Exact text for a fraction: a decimal when it ends within 12 places, otherwise p/q."""
+    for k in range(13):
+        scaled = value * 10 ** k
+        if scaled.denominator == 1:
+            digits = str(abs(scaled.numerator)).rjust(k + 1, "0")
+            body = f"{digits[:-k]}.{digits[-k:]}" if k else digits
+            return ("-" if value < 0 else "") + body
+    return f"{value.numerator}/{value.denominator}"
+
+
+def _pct(count: int, total: int) -> str:
+    """count / total as a percentage to one decimal place, halves rounded up, exactly."""
+    tenths = math.floor(Fraction(1000 * count, total) + Fraction(1, 2))
+    return f"{tenths // 10}%" if tenths % 10 == 0 else f"{tenths // 10}.{tenths % 10}%"
+
+
+def whole_dies(r: Fraction, w: Fraction, h: Fraction, ox: Fraction, oy: Fraction) -> list[tuple[int, int]]:
+    """Every whole die (all four corners inside the circle of radius r or on it, exactly) as grid
+    indices (i, j): die (i, j) has its lower-left corner at (ox + i w, oy + j h). Listed in probe
+    order: rows from the top, the first left to right, then turning at each end."""
+    r2 = r * r
+    i_lo, i_hi = math.floor((-r - ox) / w), math.ceil((r - ox) / w)
+    j_lo, j_hi = math.floor((-r - oy) / h), math.ceil((r - oy) / h)
+    rows = []
+    for j in range(j_hi, j_lo - 1, -1):
+        y0 = oy + j * h
+        row = [(i, j) for i in range(i_lo, i_hi + 1)
+               if all(x * x + y * y <= r2 for x in (ox + i * w, ox + (i + 1) * w) for y in (y0, y0 + h))]
+        if row:
+            rows.append(row)
+    return [die for k, row in enumerate(rows) for die in (row if k % 2 == 0 else row[::-1])]
+
+
+def _pair(value: object, what: str, positive: bool) -> tuple[Fraction, Fraction]:
+    if not isinstance(value, list) or len(value) != 2:
+        raise ValueError(f"{what} is a pair of numbers, [x, y]")
+    a, b = _exact(value[0], what), _exact(value[1], what)
+    if positive and (a <= 0 or b <= 0):
+        raise ValueError(f"{what}: width and height must be above 0")
+    return a, b
+
+
+def _die_key(text: object, what: str) -> tuple[int, int]:
+    match = re.fullmatch(r"(-?\d+),(-?\d+)", str(text))
+    if not match:
+        raise ValueError(f"{what}: a die is named \"i,j\" (its grid column and row), got {text!r}")
+    return int(match.group(1)), int(match.group(2))
+
+
+class Cut:
+    """One way of cutting the wafer into dies, and how far the prober has got: one panel."""
+
+    def __init__(self, wafer: "Wafer", entry: Mapping, top: Mapping, index: int):
+        given = {**{k: top[k] for k in ("die", "offset", "probed", "mark") if k in top}, **entry}
+        self.w, self.h = _pair(given.get("die"), "die", True)
+        self.ox, self.oy = _pair(given.get("offset", [0, 0]), "offset", False)
+        self.at = entry.get("at", index)
+        if isinstance(self.at, bool) or not isinstance(self.at, int) or self.at < 0:
+            raise ValueError(f"state {index}: at is a stepper step, a whole number from 0")
+        self.dies = whole_dies(wafer.radius, self.w, self.h, self.ox, self.oy)
+        if not self.dies:
+            raise ValueError(f"no whole die of {_dec(self.w)} x {_dec(self.h)} fits a wafer of radius "
+                             f"{_dec(wafer.radius)}")
+        whole = set(self.dies)
+        hit = {(math.floor((x - self.ox) / self.w), math.floor((y - self.oy) / self.h)) for x, y in wafer.defects}
+        self.defective = hit & whole
+        names = [name for name, _, _ in wafer.bins]
+        self.bin: dict[tuple[int, int], str] = {}
+        for die in self.dies:
+            name = wafer.assign.get(die, "fail" if die in self.defective else "pass")
+            if name not in names:
+                raise ValueError(f"die {die[0]},{die[1]} has no bin: {name!r} is not listed; assign it one "
+                                 f"or list a bin named {name}")
+            self.bin[die] = name
+        for key in wafer.assign:
+            if key not in whole:
+                raise ValueError(f"assign {key[0]},{key[1]}: not a whole die")
+        self.probed = given.get("probed", len(self.dies))
+        if isinstance(self.probed, bool) or not isinstance(self.probed, int) or not 0 <= self.probed <= len(self.dies):
+            raise ValueError(f"probed is a whole number of dies, 0 to {len(self.dies)}")
+        self.marked = [_die_key(m, "mark") for m in given.get("mark", [])]
+        for die in self.marked:
+            if die not in whole:
+                raise ValueError(f"mark {die[0]},{die[1]}: not a whole die")
+        seen = [self.bin[d] for d in self.dies[:self.probed]]
+        self.counts = {name: seen.count(name) for name in names}
+        self.hard: dict[str, int] = {}
+        for name, _, hard in wafer.bins:
+            if hard:
+                self.hard[hard] = self.hard.get(hard, 0) + self.counts[name]
+
+    def title(self) -> str:
+        return f"{len(self.dies)} dies of {_dec(self.w)} x {_dec(self.h)}"
+
+
+class Wafer:
+    """A checked wafer map: radius, defects, bins, and one or more cuts (one per stepper state)."""
+
+    def __init__(self, spec: Mapping):
+        unknown = sorted(set(spec) - _WAFER_KEYS)
+        if unknown:
+            raise ValueError(f"unknown key {', '.join(unknown)}; a wafer spec takes {', '.join(sorted(_WAFER_KEYS))}")
+        if "radius" not in spec:
+            raise ValueError("give the wafer's radius")
+        self.radius = _exact(spec["radius"], "radius")
+        if self.radius <= 0:
+            raise ValueError("radius must be above 0")
+        self.seeded: tuple[int, int] | None = None
+        if "seed" in spec or "count" in spec:
+            if "defects" in spec:
+                raise ValueError("give either defects or seed and count, not both")
+            seed, count = spec.get("seed"), spec.get("count")
+            if any(isinstance(v, bool) or not isinstance(v, int) for v in (seed, count)) or not 0 < count <= 500:
+                raise ValueError("give seed and count together: whole numbers, count 1 to 500")
+            self.seeded = (seed, count)
+            self.defects = self._scatter(seed, count)
+        else:
+            self.defects = [_pair(p, "a defect", False) for p in spec.get("defects", [])]
+        for x, y in self.defects:
+            if x * x + y * y > self.radius ** 2:
+                raise ValueError(f"defect ({_dec(x)}, {_dec(y)}) is outside the wafer")
+        self.bins: list[tuple[str, str, str]] = []
+        for b in spec.get("bin", [{"name": "pass"}, {"name": "fail"}]):
+            name, label, hard = b.get("name", ""), str(b.get("label", b.get("name", ""))), str(b.get("hard", ""))
+            if not BIN_NAME.match(str(name)) or not 1 <= len(label) <= OVERLAY_LABEL:
+                raise ValueError(f"a bin has a name (a letter, then letters, digits, - or _) and a label of 1 to "
+                                 f"{OVERLAY_LABEL} characters: {b!r}")
+            self.bins.append((name, label, hard))
+        names = [n for n, _, _ in self.bins]
+        if not 1 <= len(names) <= MAX_BINS or len(set(names)) != len(names):
+            raise ValueError(f"give 1 to {MAX_BINS} bins with different names")
+        if len({bool(h) for _, _, h in self.bins}) > 1:
+            raise ValueError("give every bin a hard bin, or none")
+        self.assign = {_die_key(k, "assign"): v for k, v in spec.get("assign", {}).items()}
+        for key, name in self.assign.items():
+            if name not in names:
+                raise ValueError(f"assign {key[0]},{key[1]}: {name!r} is not a bin")
+        states = spec.get("state", [])
+        if len(states) > MAX_WAFER_STATES:
+            raise ValueError(f"at most {MAX_WAFER_STATES} states")
+        for entry in states:
+            bad = sorted(set(entry) - _CUT_KEYS)
+            if bad:
+                raise ValueError(f"unknown key {', '.join(bad)} in a state; it takes {', '.join(sorted(_CUT_KEYS))}")
+            if self.assign and ("die" in entry or "offset" in entry):
+                raise ValueError("assign names dies of the top-level cut, so a state cannot change die or offset")
+        self.stepped = bool(states)
+        self.cuts = [Cut(self, entry, spec, k) for k, entry in enumerate(states or [{}])]
+
+    def _scatter(self, seed: int, count: int) -> list[tuple[Fraction, Fraction]]:
+        """count points uniform over the wafer from Python's random.Random(seed): each coordinate
+        (2 random() - 1) r to two decimal places, a point outside the circle drawn again."""
+        rng, out = random.Random(seed), []
+        while len(out) < count:
+            x, y = (Fraction(f"{(2 * rng.random() - 1) * float(self.radius):.2f}") for _ in range(2))
+            if x * x + y * y <= self.radius ** 2:
+                out.append((x, y))
+        return out
+
+    def note(self) -> str:
+        if not self.seeded:
+            return ""
+        return f"{self.seeded[1]} defects placed by Python's random.Random({self.seeded[0]})"
+
+    def legend(self) -> list[tuple[str, str]]:
+        keys = [(f"b{k}", label + (f" (hard bin {hard})" if hard else "")) for k, (_, label, hard) in enumerate(self.bins)]
+        if self.defects:
+            keys.append(("defect", "defect"))
+        if any(c.probed < len(c.dies) for c in self.cuts):
+            keys.append(("todo", "not probed yet"))
+        if any(c.marked for c in self.cuts):
+            keys.append(("mark", "marked"))
+        return keys
+
+
+def load_wafer(spec: Mapping) -> Wafer:
+    """Check a wafer given as data (see knowledge-src/README.md, "Wafer maps") and return it."""
+    return Wafer(spec)
+
+
+def _hatch(x: float, y: float, w: float, h: float, kind: str, gap: float = 6.0) -> str:
+    """Hatching lines clipped to a box, on a grid shared by every box, so neighbours line up."""
+    segs = []
+
+    def run(lo: float, hi: float, line: Callable[[float], tuple[float, float, float, float] | None]) -> None:
+        for k in range(math.floor(lo / gap) + 1, math.ceil(hi / gap)):
+            seg = line(k * gap)
+            if seg:
+                segs.append(f"M{_num(seg[0])} {_num(seg[1])}L{_num(seg[2])} {_num(seg[3])}")
+
+    def rising(c: float):  # x + y = c
+        xa, xb = max(x, c - y - h), min(x + w, c - y)
+        return (xa, c - xa, xb, c - xb) if xb - xa > 0.5 else None
+
+    def falling(c: float):  # x - y = c
+        xa, xb = max(x, c + y), min(x + w, c + y + h)
+        return (xa, xa - c, xb, xb - c) if xb - xa > 0.5 else None
+
+    if kind in "/x":
+        run(x + y, x + w + y + h, rising)
+    if kind in "\\x":
+        run(x - y - h, x + w - y, falling)
+    if kind == "-":
+        run(y, y + h, lambda c: (x, c, x + w, c))
+    if kind == "|":
+        run(x, x + w, lambda c: (c, y, c, y + h))
+    return "".join(segs)
+
+
+def _panel(wafer: Wafer, cut: Cut, k: int, ident: str, x0: float, y0: float) -> list[str]:
+    s = WAFER_PX / float(wafer.radius)
+    cx, cy = x0 + PANEL / 2, y0 + 16 + WAFER_PX
+    pid = f"{ident}-s{k}" if wafer.stepped else ident
+    names = [n for n, _, _ in wafer.bins]
+    parts = [f'<circle class="kd-wf-edge" cx="{_num(cx)}" cy="{_num(cy)}" r="{WAFER_PX}"/>']
+    hatch: dict[int, str] = {}
+    probed = set(cut.dies[:cut.probed])
+    for die in cut.dies:
+        i, j = die
+        x, y = cx + float(cut.ox + i * cut.w) * s, cy - float(cut.oy + (j + 1) * cut.h) * s
+        w, h = float(cut.w) * s, float(cut.h) * s
+        b = names.index(cut.bin[die])
+        cls = f"kd-wf-die kd-wf-b{b}"
+        if die not in probed:  # waiting for the prober: a smaller box, no bin shown
+            cls, x, y, w, h = "kd-wf-die kd-wf-todo", x + w / 4, y + h / 4, w / 2, h / 2
+        elif HATCHES[b]:
+            hatch[b] = hatch.get(b, "") + _hatch(x, y, w, h, HATCHES[b])
+        parts.append(f'<rect class="{cls}" id="{pid}-d{i}_{j}" data-die="{i},{j}" data-bin="{_esc(cut.bin[die])}" '
+                     f'x="{_num(x)}" y="{_num(y)}" width="{_num(w)}" height="{_num(h)}"/>')
+    for b in sorted(hatch):
+        parts.append(f'<path class="kd-wf-hatch kd-wf-b{b}" d="{hatch[b]}"/>')
+    for i, j in cut.marked:
+        x, y = cx + float(cut.ox + i * cut.w) * s + 3, cy - float(cut.oy + (j + 1) * cut.h) * s + 3
+        parts.append(f'<rect class="kd-wf-mark" data-die="{i},{j}" x="{_num(x)}" y="{_num(y)}" '
+                     f'width="{_num(float(cut.w) * s - 6)}" height="{_num(float(cut.h) * s - 6)}"/>')
+    for x, y in wafer.defects:
+        parts.append(f'<circle class="kd-wf-defect" cx="{_num(cx + float(x) * s)}" cy="{_num(cy - float(y) * s)}" '
+                     f'r="2" data-x="{_dec(x)}" data-y="{_dec(y)}"/>')
+    for n, line in enumerate(_panel_lines(wafer, cut)):
+        parts.append(_text(cx, cy + WAFER_PX + 24 + 18 * n, "kd-wf-cap", line))
+    if not wafer.stepped:
+        return parts
+    good = cut.counts[names[0]]
+    return [f'<g class="kd-wf-state" id="{pid}" data-state="{k}" data-kit-at="{cut.at}" data-dies="{len(cut.dies)}" '
+            f'data-good="{good}" data-die="{_dec(cut.w)}x{_dec(cut.h)}">', *parts, "</g>"]
+
+
+def _panel_lines(wafer: Wafer, cut: Cut) -> list[str]:
+    lines = [cut.title()]
+    if cut.probed < len(cut.dies):
+        lines.append(f"probed {cut.probed} of {len(cut.dies)}")
+    if cut.probed:
+        lines += [f"{label}: {cut.counts[name]} of {cut.probed}, {_pct(cut.counts[name], cut.probed)}"
+                  for name, label, _ in wafer.bins]
+    return lines
+
+
+def wafer_svg(wafer: Wafer, ident: str, label: str) -> str:
+    cols = 1 if len(wafer.cuts) == 1 else 2
+    rows = math.ceil(len(wafer.cuts) / cols)
+    lines = max(len(_panel_lines(wafer, c)) for c in wafer.cuts)
+    panel_h = 16 + 2 * WAFER_PX + 12 + 18 * lines
+    legend, note = wafer.legend(), wafer.note()
+    width = max(PANEL * cols, 52 + CHAR_PX * max(len(t) for _, t in legend), 16 + CHAR_PX * len(note))
+    top = rows * panel_h + 8
+    height = top + 22 * len(legend) + (22 if note else 0) + 4
+    parts = [_svg_open("wafer", ident, f"{label} {note}." if note else label, width, height)]
+    left = (width - PANEL * cols) / 2
+    for k, cut in enumerate(wafer.cuts):
+        parts += _panel(wafer, cut, k, ident, left + PANEL * (k % cols), panel_h * (k // cols))
+    for n, (key, text) in enumerate(legend):
+        x, y = 20, top + 22 * n
+        if key.startswith("b"):
+            b = int(key[1:])
+            parts.append(f'<rect class="kd-wf-swatch kd-wf-{key}" x="{x}" y="{y}" width="14" height="14"/>')
+            if HATCHES[b]:
+                parts.append(f'<path class="kd-wf-hatch kd-wf-{key}" d="{_hatch(x, y, 14, 14, HATCHES[b])}"/>')
+        elif key == "defect":
+            parts.append(f'<circle class="kd-wf-swatch kd-wf-defect" cx="{x + 7}" cy="{y + 7}" r="2"/>')
+        elif key == "todo":
+            parts.append(f'<rect class="kd-wf-swatch kd-wf-todo" x="{x + 3.5}" y="{y + 3.5}" width="7" height="7"/>')
+        else:
+            parts.append(f'<rect class="kd-wf-swatch" x="{x}" y="{y}" width="14" height="14"/>'
+                         f'<rect class="kd-wf-swatch kd-wf-mark" x="{x + 3}" y="{y + 3}" width="8" height="8"/>')
+        parts.append(_text(x + 24, y + 12, "kd-wf-key", text, anchor="start"))
+    if note:
+        parts.append(_text(8, top + 22 * len(legend) + 12, "kd-note", note, anchor="start"))
+    parts.append("</svg>")
+    return "".join(parts) + "\n"
+
+
+def wafer_html(wafer: Wafer, ident: str, label: str) -> str:
+    note = wafer.note()
+    hard = any(h for _, _, h in wafer.bins)
+    head = ('<th scope="col">Cut</th><th scope="col">Bin</th>' + ('<th scope="col">Hard bin</th>' if hard else "")
+            + '<th scope="col">Dies</th><th scope="col">Share</th>')
+    body, hard_body = "", ""
+    for k, cut in enumerate(wafer.cuts):
+        name_cut = cut.title() + (f", probed {cut.probed}" if cut.probed < len(cut.dies) else "")
+        for name, text, h in wafer.bins:
+            c = cut.counts[name]
+            share = _pct(c, cut.probed) if cut.probed else "none probed"
+            body += (f'<tr data-state="{k}" data-bin="{_esc(name)}" data-count="{c}" data-total="{cut.probed}">'
+                     f'<th scope="row">{_esc(name_cut)}</th><td>{_esc(text)}</td>'
+                     + (f"<td>{_esc(h)}</td>" if hard else "") + f"<td>{c}</td><td>{share}</td></tr>")
+        for h, c in cut.hard.items():
+            share = _pct(c, cut.probed) if cut.probed else "none probed"
+            hard_body += (f'<tr data-state="{k}" data-hard="{_esc(h)}" data-count="{c}" data-total="{cut.probed}">'
+                          f'<th scope="row">{_esc(name_cut)}</th><td>{_esc(h)}</td><td>{c}</td><td>{share}</td></tr>')
+    caption = f"{label} {note}." if note else label
+    out = (f'<table class="kd-table kd-wf-table" id="{ident}-table"><caption>{_esc(caption)}</caption>'
+           f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>")
+    if hard:
+        out += (f'<table class="kd-table kd-wf-hard" id="{ident}-hard"><caption>Hard bins</caption><thead><tr>'
+                '<th scope="col">Cut</th><th scope="col">Hard bin</th><th scope="col">Dies</th>'
+                f'<th scope="col">Share</th></tr></thead><tbody>{hard_body}</tbody></table>')
+    return out + "\n"
+
+
+# --- curves from a model ----------------------------------------------------------------------------
+
+DRAWN_TO_EXPLAIN = "Drawn to explain; teaching model, not measured data"
+
+
+class CurveModel:
+    """A curve model: its variables (the x axis is one of them, the rest are parameters), the function
+    of them all (called with keyword arguments), the y axis name and the formula drawn above the
+    plot. ``whole`` variables take whole numbers only (drawn as points); ``caption`` is drawn always."""
+
+    def __init__(self, variables: tuple[str, ...], evaluate: Callable[..., float], y: str, formula: str,
+                 whole: tuple[str, ...] = (), caption: str = ""):
+        self.variables, self.evaluate, self.y, self.formula = tuple(variables), evaluate, y, formula
+        self.whole, self.caption = tuple(whole), caption
+
+
+# The registry: a new model is one entry here (or one setitem from outside), never a change below.
+CURVE_MODELS: dict[str, CurveModel] = {
+    "poisson-yield": CurveModel(("A", "D"), lambda A, D: math.exp(-A * D), "Y", "Y = e^(-AD)"),
+    "negbin-yield": CurveModel(("A", "D", "alpha"), lambda A, D, alpha: (1 + A * D / alpha) ** -alpha, "Y",
+                               "Y = (1 + AD/alpha)^(-alpha)"),
+    "defect-level": CurveModel(("Y", "T"), lambda Y, T: 1 - Y ** (1 - T), "DL", "DL = 1 - Y^(1-T)"),
+    "stack-yield": CurveModel(("y", "n"), lambda y, n: y ** n, "stack yield", "stack yield = y^n", whole=("n",)),
+    "bathtub": CurveModel(("t", "early", "base", "wear", "tau", "life"),
+                          lambda t, early, base, wear, tau, life: (early * math.exp(-t / tau) + base
+                                                                   + wear * math.exp((t - life) / tau)),
+                          "failure rate", "rate = early e^(-t/tau) + base + wear e^((t-life)/tau)",
+                          caption=DRAWN_TO_EXPLAIN),
+}
+MAX_CURVE_STATES, MAX_SAMPLES = 6, 400
+
+
+def _fmt(value: float) -> str:
+    text = f"{value:.4g}"
+    return "0" if text == "-0" else text
+
+
+def _store(value: float) -> str:
+    """A stored value: 12 significant digits, so a last-bit difference between platforms never shows."""
+    text = f"{value:.12g}"
+    return "0" if text == "-0" else text
+
+
+def _float(text: str, what: str) -> float:
+    try:
+        value = float(text)
+    except ValueError:
+        raise ValueError(f"{what}: not a number: {text!r}") from None
+    if not math.isfinite(value):
+        raise ValueError(f"{what}: not a finite number: {text!r}")
+    return value
+
+
+def _nice(span: float) -> float:
+    exp = math.floor(math.log10(span))
+    for f in (1, 2, 2.5, 5, 10):
+        if f * 10 ** exp >= span * (1 - 1e-9):
+            return f * 10 ** exp
+    return 10 ** (exp + 1)
+
+
+class Curve:
+    """A checked curve: the model, the x range, the fixed parameters, the marked x values and the
+    states. A state sets parameters (and draws its own curve), a shaded span, or the stepper step."""
+
+    def __init__(self, model: str, x: str, params: Sequence[str], samples: int | None, marks: str,
+                 states: Sequence[str], x_label: str | None = None, y_label: str | None = None):
+        if model not in CURVE_MODELS:
+            raise ValueError(f"--model {model}: not a model; models: {', '.join(sorted(CURVE_MODELS))}")
+        self.name, self.model = model, CURVE_MODELS[model]
+        m = self.model
+        match = re.fullmatch(r"([^=]+)=([^:]+):(.+)", x)
+        if not match:
+            raise ValueError(f"--x is NAME=START:END, got {x!r}")
+        self.x = match.group(1).strip()
+        if self.x not in m.variables:
+            raise ValueError(f"--x {self.x}: not a variable of {model}; its variables: {', '.join(m.variables)}")
+        self.x0, self.x1 = _float(match.group(2), "--x START"), _float(match.group(3), "--x END")
+        if self.x0 >= self.x1:
+            raise ValueError("--x: START must be before END")
+        self.discrete = self.x in m.whole
+        if self.discrete and not (self.x0.is_integer() and self.x1.is_integer()):
+            raise ValueError(f"--x {self.x} takes whole numbers")
+        self.params = self._values(_pairs(params, "--param").items(), "--param")
+        missing = [v for v in m.variables if v != self.x and v not in self.params]
+        if missing:
+            raise ValueError(f"--param: give {', '.join(missing)} (the variables of {model} other than {self.x})")
+        if self.discrete and samples is not None:
+            raise ValueError(f"--samples: {self.x} takes whole numbers, so every one is drawn; leave --samples out")
+        self.samples = 60 if samples is None else samples
+        if not 2 <= self.samples <= MAX_SAMPLES:
+            raise ValueError(f"--samples is 2 to {MAX_SAMPLES}")
+        self.marks = [_float(v.strip(), "--mark") for v in marks.split(",") if v.strip()]
+        for v in self.marks:
+            if not self.x0 <= v <= self.x1:
+                raise ValueError(f"--mark {_fmt(v)} is outside the x range, {_fmt(self.x0)} to {_fmt(self.x1)}")
+            if self.discrete and not v.is_integer():
+                raise ValueError(f"--mark {_fmt(v)}: {self.x} takes whole numbers")
+        if len(states) > MAX_CURVE_STATES:
+            raise ValueError(f"at most {MAX_CURVE_STATES} states")
+        self.states = [self._state(text, k) for k, text in enumerate(states)]
+        self.own = any(s["set"] for s in self.states)  # states draw their own curves, and no base curve
+        self.x_title = x_label or self.x
+        self.y_title = y_label or m.y
+        for vals in [self.params, *(s["set"] for s in self.states)]:
+            self.points({**self.params, **vals})  # every curve is evaluated before anything is drawn
+
+    def _values(self, items, what: str) -> dict[str, float]:
+        out = {}
+        for name, text in items:
+            if name not in self.model.variables or name == self.x:
+                raise ValueError(f"{what} {name}: not a parameter of {self.name}; its parameters: "
+                                 f"{', '.join(v for v in self.model.variables if v != self.x)}")
+            out[name] = _float(text, f"{what} {name}")
+            if name in self.model.whole and not out[name].is_integer():
+                raise ValueError(f"{what} {name} takes whole numbers")
+        return out
+
+    def _state(self, text: str, k: int) -> dict:
+        items = _pairs([p for p in text.split(",") if p.strip()], "--state")
+        at, shade = items.pop("at", str(k)), items.pop("shade", None)
+        if not re.fullmatch(r"\d+", at, re.ASCII):
+            raise ValueError(f"--state at={at}: a stepper step, a whole number from 0")
+        if shade is not None:
+            match = re.fullmatch(r"([^:]+):([^:]+):(.+)", shade)
+            a, b = (_float(match.group(i), "--state shade") for i in (1, 2)) if match else (0.0, 0.0)
+            if not match or not self.x0 <= a < b <= self.x1:
+                raise ValueError(f"--state shade={shade}: give START:END:LABEL, START before END, inside the x range")
+            try:
+                shade = (a, b, _overlay_label(match.group(3)))
+            except argparse.ArgumentTypeError as exc:
+                raise ValueError(f"--state shade: {exc}") from None
+        return {"at": int(at), "set": self._values(items.items(), "--state"), "shade": shade}
+
+    def xs(self) -> list[float]:
+        if self.discrete:
+            return [float(n) for n in range(int(self.x0), int(self.x1) + 1)]
+        return [self.x0 + (self.x1 - self.x0) * k / self.samples for k in range(self.samples + 1)]
+
+    def at(self, vals: Mapping[str, float], x: float) -> float:
+        try:
+            y = self.model.evaluate(**{**vals, self.x: x})
+        except (ArithmeticError, ValueError):
+            y = None
+        if not isinstance(y, (int, float)) or not math.isfinite(y):
+            raise ValueError(f"{self.name} has no real value at {self.x} = {_fmt(x)}")
+        return float(y)
+
+    def points(self, vals: Mapping[str, float]) -> list[tuple[float, float]]:
+        return [(x, self.at(vals, x)) for x in self.xs()]
+
+    def curves(self) -> list[tuple[int | None, dict[str, float]]]:
+        """(state, values) for every curve drawn: one per state when states set parameters."""
+        if self.own:
+            return [(k, {**self.params, **s["set"]}) for k, s in enumerate(self.states)]
+        return [(None, dict(self.params))]
+
+    def words(self, k: int) -> str:
+        return "; ".join(f"{n} = {_fmt(v)}" for n, v in self.states[k]["set"].items())
+
+    def text(self, label: str) -> str:
+        """The text alternative: the label, then the caption and the shaded spans in words."""
+        parts = [label]
+        if self.model.caption:
+            parts.append(self.model.caption.rstrip(".") + ".")
+        shades = [f"{s['shade'][2]} from {_fmt(s['shade'][0])} to {_fmt(s['shade'][1])} (state {k + 1})"
+                  for k, s in enumerate(self.states) if s["shade"]]
+        if shades:
+            parts.append("Shaded: " + "; ".join(shades) + ".")
+        return " ".join(parts)
+
+    def fixed(self) -> str:
+        changed = {n for s in self.states for n in s["set"]}
+        return "; ".join(f"{n} = {_fmt(v)}" for n, v in self.params.items() if n not in changed)
+
+
+def curve_svg(cv: Curve, ident: str, label: str) -> str:
+    left, pw, ph, right = 64, 320, 200, 96
+    head = [cv.model.formula + (f"; {cv.fixed()}" if cv.fixed() else "")]
+    if cv.fixed() and 16 + CHAR_PX * len(head[0]) > left + pw + right:
+        head = [cv.model.formula, cv.fixed()]  # the formula, then the fixed values on their own line
+    shaded = [k for k, s in enumerate(cv.states) if s["shade"]]
+    top = 18 * len(head) + 26 + 18 * len(shaded)  # header lines, the y title, a row per shaded span
+    width = max(left + pw + right, 16 + CHAR_PX * max(len(h) for h in head), 16 + CHAR_PX * len(cv.model.caption))
+    height = top + ph + 52 + (24 if cv.model.caption else 0)
+    drawn = [(k, vals, cv.points(vals)) for k, vals in cv.curves()]
+    ys = [y for _, _, pts in drawn for _, y in pts]
+    lo, hi = min(0.0, min(ys)), max(ys)
+    ystep = _nice((hi - lo) / 5) if hi > lo else 1.0
+    ylo, yhi = math.floor(lo / ystep + 1e-9) * ystep, max(math.ceil(hi / ystep - 1e-9), 1) * ystep
+    xstep = _nice((cv.x1 - cv.x0) / 5)
+    if cv.discrete:
+        xstep = max(1.0, round(xstep))
+
+    pad = 0.5 if cv.discrete else 0.0  # points at whole x keep half a step off the axes
+
+    def px(x: float) -> float:
+        return left + (x - cv.x0 + pad) * pw / (cv.x1 - cv.x0 + 2 * pad)
+
+    def py(y: float) -> float:
+        return top + ph - (y - ylo) * ph / (yhi - ylo)
+
+    parts = [_svg_open("curve", ident, cv.text(label), width, height)]
+    parts += [_text(8, 18 * (n + 1), "kd-cv-formula", line, anchor="start") for n, line in enumerate(head)]
+    parts.append(_text(8, 18 * len(head) + 18, "kd-cv-title", cv.y_title, anchor="start"))
+    parts.append(f'<path class="kd-cv-axis" d="M{left} {top}V{top + ph}H{left + pw}"/>')
+    ends = []  # the state keys sit at the end of x where the curves lie furthest apart
+    for x in (cv.x1, cv.x0):
+        at = sorted(py(cv.at(vals, x)) for k, vals in cv.curves() if k is not None)
+        ends.append(min((b - a for a, b in zip(at, at[1:])), default=ph))
+    key_end = cv.x1 if ends[0] >= min(14, ends[1]) else cv.x0
+    xticks = [k * xstep for k in range(math.ceil(cv.x0 / xstep - 1e-9), math.floor(cv.x1 / xstep + 1e-9) + 1)]
+    yticks = [ylo + k * ystep for k in range(round((yhi - ylo) / ystep) + 1)]
+    parts.append('<path class="kd-tick" d="' + "".join(f"M{_num(px(x))} {top + ph}v6" for x in xticks)
+                 + "".join(f"M{left} {_num(py(y))}h-6" for y in yticks) + '"/>')
+    parts += [_text(px(x), top + ph + 22, "kd-cv-tick", _fmt(x)) for x in xticks]
+    parts += [_text(left - 10, py(y) + 4, "kd-cv-tick", _fmt(y), anchor="end") for y in yticks]
+    parts.append(_text(left + pw / 2, top + ph + 44, "kd-cv-title", cv.x_title))
+    taken: list[tuple[float, float, float, float]] = []  # value labels placed so far
+
+    def free(x: float, y: float, text: str) -> bool:
+        box = (x, y - 12, x + CHAR_PX * len(text), y + 2)
+        if any(box[0] < b[2] and b[0] < box[2] and box[1] < b[3] and b[1] < box[3] for b in taken):
+            return False
+        taken.append(box)
+        return True
+
+    def one(vals: Mapping[str, float], pts: list[tuple[float, float]], key: str) -> list[str]:
+        out = []
+        if not cv.discrete:
+            out.append('<polyline class="kd-cv-line" points="'
+                       + " ".join(f"{_num(px(x))},{_num(py(y))}" for x, y in pts) + '"/>')
+        shown = pts if cv.discrete else [(x, cv.at(vals, x)) for x in cv.marks]
+        for x, y in shown:
+            cls = "kd-cv-pt kd-cv-mark" if x in cv.marks else "kd-cv-pt"
+            out.append(f'<circle class="{cls}" cx="{_num(px(x))}" cy="{_num(py(y))}" r="3" '
+                       f'data-x="{_store(x)}" data-y="{_store(y)}"/>')
+            if x in cv.marks and free(px(x) + 6, py(y) - 6, _fmt(y)):
+                out.append(_text(px(x) + 6, py(y) - 6, "kd-cv-val", _fmt(y), anchor="start"))
+        if key:
+            x = key_end
+            y = cv.at(vals, x)
+            ky = py(y) + (4 if x == cv.x1 else 18)
+            while not free(px(x) + 8, ky, key) and ky < top + ph + 40:
+                ky += 14
+            out.append(_text(px(x) + 8, ky, "kd-cv-key", key, anchor="start"))
+        return out
+
+    groups: dict[int, list[str]] = {k: [] for k in range(len(cv.states))}
+    for row, k in enumerate(shaded):  # hatching over the span, a bracket and its label in a row above
+        a, b, name = cv.states[k]["shade"]
+        xa, xb, ym = px(a), px(b), top - 18 * (len(shaded) - row) + 4
+        groups[k].append(f'<path class="kd-cv-shade" d="{_hatch(xa, top, xb - xa, ph, "/", 10)}"/>')
+        groups[k].append(f'<path class="kd-dim" d="M{_num(xa)} {ym - 4}V{ym + 4}M{_num(xa)} {ym}H{_num(xb)}'
+                         f'M{_num(xb)} {ym - 4}V{ym + 4}"/>')
+        groups[k].append(_text(xb + 6, ym + 4, "kd-cv-ann", name, anchor="start"))
+    for k, vals, pts in drawn:
+        if k is None:
+            parts += one(vals, pts, "")
+        else:
+            groups[k] += one(vals, pts, cv.words(k))
+    for k, s in enumerate(cv.states):
+        params = f' data-params="{_esc(",".join(f"{n}={_fmt(v)}" for n, v in s["set"].items()))}"' if s["set"] else ""
+        parts.append(f'<g class="kd-cv-state" id="{ident}-s{k}" data-state="{k}" data-kit-at="{s["at"]}"{params}>'
+                     + "".join(groups[k]) + "</g>")
+    if cv.model.caption:
+        parts.append(_text(8, height - 10, "kd-note", cv.model.caption, anchor="start"))
+    parts.append("</svg>")
+    return "".join(parts) + "\n"
+
+
+def curve_html(cv: Curve, ident: str, label: str) -> str:
+    head = ('<th scope="col">State</th>' if cv.own else "") + (
+        f'<th scope="col">{_esc(cv.x_title)}</th><th scope="col">{_esc(cv.y_title)}</th>')
+    body = ""
+    for k, vals in cv.curves():
+        xs = cv.marks or cv.xs()
+        for x in xs:
+            y = cv.at(vals, x)
+            state = f' data-state="{k}"' if k is not None else ""
+            cells = f"<td>{_fmt(x)}</td><td>{_fmt(y)}</td>"
+            row = (f'<th scope="row">{_esc(cv.words(k))}</th>{cells}' if k is not None
+                   else f'<th scope="row">{_fmt(x)}</th><td>{_fmt(y)}</td>')
+            body += f'<tr data-x="{_store(x)}" data-y="{_store(y)}"{state}>{row}</tr>'
+    return (f'<table class="kd-table kd-cv-table" id="{ident}-table"><caption>{_esc(cv.text(label))}</caption>'
+            f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>\n")
+
+
 # --- schematics: a small circuit, solved at build time -----------------------------------------------
 
 EPS0 = Fraction("8.85e-12")  # F/m, to 3 significant figures, the course's teaching value (K13)
@@ -2510,7 +3461,7 @@ PLOT_MODELS: dict[str, PlotModel] = {
 }
 
 
-def _exact(value: object, what: str) -> Fraction:
+def _plot_exact(value: object, what: str) -> Fraction:
     if isinstance(value, bool) or not isinstance(value, (int, Fraction)):
         raise ValueError(f"{what} must be a number; got {value!r}")
     return Fraction(value)
@@ -2538,9 +3489,9 @@ def series_params(model: str, given: Mapping, who: str) -> dict:
         elif default is list:
             if not isinstance(given[key], list) or not given[key]:
                 raise ValueError(f"{who}: {key} is a list of numbers")
-            p[key] = [_exact(v, f"{who}: {key}") for v in given[key]]
+            p[key] = [_plot_exact(v, f"{who}: {key}") for v in given[key]]
         else:
-            p[key] = _exact(given[key], f"{who}: {key}")
+            p[key] = _plot_exact(given[key], f"{who}: {key}")
     for key, allowed in m.choices.items():
         p[key] = given.get(key, allowed[0])
         if p[key] not in allowed:
@@ -2573,7 +3524,7 @@ def _plot_axis(spec: Mapping, name: str) -> dict:
         raise ValueError(f"{what} is quantity, unit, min, max and tick")
     if not all(isinstance(table[k], str) and table[k].strip() for k in ("quantity", "unit")):
         raise ValueError(f"{what}: quantity and unit are words, such as time and s")
-    lo, hi, tick = (_exact(table[k], f"{what}: {k}") for k in ("min", "max", "tick"))
+    lo, hi, tick = (_plot_exact(table[k], f"{what}: {k}") for k in ("min", "max", "tick"))
     if hi <= lo:
         raise ValueError(f"{what}: max must be above min")
     if tick <= 0 or ((hi - lo) / tick).denominator != 1:
@@ -2642,7 +3593,7 @@ def load_plot(spec: Mapping) -> Plot:
     for items, axis, key in ((hlines, y, "y"), (vlines, x, "x")):
         for item in items:
             label = _plot_label(item, f"{'h' if key == 'y' else 'v'}line")
-            item[key] = _exact(item.get(key), f"{label}: {key}")
+            item[key] = _plot_exact(item.get(key), f"{label}: {key}")
             if not _inside(axis, item[key]):
                 raise ValueError(f"{label}: {key} = {si(item[key], axis['unit'])} is outside the {key} axis")
     bands = _plot_items(spec, "band", {"x", "y", "label"}, MAX_RULES)
@@ -2652,7 +3603,7 @@ def load_plot(spec: Mapping) -> Plot:
         span = item.get(key)
         axis = x if key == "x" else y
         if (("x" in item) == ("y" in item) or not isinstance(span, list) or len(span) != 2
-                or _exact(span[0], label) >= _exact(span[1], label)):
+                or _plot_exact(span[0], label) >= _plot_exact(span[1], label)):
             raise ValueError(f"{label}: give {key} as [from, to], from below to")
         item[key] = [Fraction(span[0]), Fraction(span[1])]
         if not all(_inside(axis, v) for v in item[key]):
@@ -2667,7 +3618,7 @@ def load_plot(spec: Mapping) -> Plot:
         if by_name[item["series"]]["hidden"]:
             raise ValueError(f"{label}: {item['series']} is hidden; mark or read a drawn series")
         key = "x" if "x" in item else "y"
-        item[key] = _exact(item[key], f"{label}: {key}")
+        item[key] = _plot_exact(item[key], f"{label}: {key}")
         axis = x if key == "x" else y
         if not _inside(axis, item[key]):
             raise ValueError(f"{label}: {key} = {si(item[key], axis['unit'])} is outside the {key} axis")
@@ -3055,6 +4006,30 @@ def _rows_arg(text: str) -> list[int]:
         raise ValueError(f"--group lists truth table rows as whole numbers, comma separated: {text!r}") from None
 
 
+def _marked_arg(text: str, count: int) -> list[int]:
+    """``--mark ROWS``: distinct truth table rows, 0 to count - 1."""
+    try:
+        rows = [int(m) for m in text.split(",") if m.strip()]
+    except ValueError:
+        rows = []
+    if not rows:
+        raise ValueError(f"--mark lists truth table rows as whole numbers, comma separated: {text!r}")
+    for r in rows:
+        if not 0 <= r < count:
+            raise ValueError(f"--mark {r}: not a row; give 0 to {count - 1}")
+        if rows.count(r) > 1:
+            raise ValueError(f"--mark names row {r} twice")
+    return rows
+
+
+def stuck_arg(text: str) -> tuple[str, int]:
+    """``--stuck NET=0|1``: one net held at 0 or 1."""
+    match = re.fullmatch(r"([A-Za-z_][A-Za-z0-9_]*)=([01])", text)
+    if not match:
+        raise argparse.ArgumentTypeError(f"give NET=0 or NET=1: {text!r}")
+    return match.group(1), int(match.group(2))
+
+
 def _int(text: str) -> int:
     return int(text, 0)
 
@@ -3080,6 +4055,8 @@ def parser() -> argparse.ArgumentParser:
     tt.add_argument("--out", action="append", required=True, help="NAME=EXPRESSION, for example 'y=a & ~b'")
     tt.add_argument("--expect", action="append", default=[], help="NAME=BITS: the column you expect, row 0 first")
     tt.add_argument("--steps", action="store_true", help="svg only: row k is the stepper's part at step k")
+    tt.add_argument("--mark", metavar="ROWS", help="mark these rows (numbered from 0, comma separated) with a "
+                    "class and the word 'marked'")
     common(tt)
     gate = sub.add_parser("gate", help="a gate symbol (svg) or its truth table (html), for the kit's gates player")
     gate.add_argument("--type", dest="kind", required=True, choices=sorted(GATE_BASE))
@@ -3110,6 +4087,9 @@ def parser() -> argparse.ArgumentParser:
 
     circuit = sub.add_parser("circuit", help="a small circuit of gates (svg) or its table of rows (html)")
     circuit.add_argument("--netlist", required=True, help="a TOML netlist; see knowledge-src/README.md")
+    circuit.add_argument("--stuck", type=stuck_arg, metavar="NET=0|1",
+                         help="draw the circuit with this net stuck at 0 or 1, and (html) the good and faulty "
+                         "outputs with the rows that detect it marked")
     common(circuit)
 
     bits = sub.add_parser("bits", help="a row of bits with weights, read unsigned, signed and hex")
@@ -3155,6 +4135,23 @@ def parser() -> argparse.ArgumentParser:
     fsm.add_argument("--spec", required=True, help="TOML file: kind, inputs, outputs, states, transitions, "
                      "reset, sequence (knowledge-src/README.md)")
     common(fsm)
+    wafer = sub.add_parser("wafer", help="a wafer map: whole dies, defects and bins, counted exactly")
+    wafer.add_argument("--spec", required=True, help="TOML file: radius, die, offset, defects or seed and count, "
+                       "bin, assign, state (knowledge-src/README.md)")
+    common(wafer)
+    cv = sub.add_parser("curve", help="a curve computed from a model, with marked values and states")
+    cv.add_argument("--model", required=True, choices=sorted(CURVE_MODELS))
+    cv.add_argument("--x", required=True, metavar="NAME=START:END", help="the variable along the x axis and its range")
+    cv.add_argument("--param", action="append", default=[], metavar="NAME=VALUE",
+                    help="every other variable of the model (repeatable)")
+    cv.add_argument("--samples", type=int, help=f"intervals along x (default 60, at most {MAX_SAMPLES}); "
+                    "a whole-number x draws every whole value instead")
+    cv.add_argument("--mark", default="", help="x values to mark and list, comma separated")
+    cv.add_argument("--state", action="append", default=[], metavar="KEY=VALUE,...",
+                    help="one stepper state (repeatable): parameters to change, shade=START:END:LABEL, at=STEP")
+    cv.add_argument("--x-label", help="the x axis title (default the variable's name)")
+    cv.add_argument("--y-label", help="the y axis title (default the model's)")
+    common(cv)
     schematic = sub.add_parser("schematic", help="a small electrical circuit, solved at build time (svg), "
                                "or its values (html)")
     schematic.add_argument("--schematic", required=True, help="a TOML file: nodes, parts, states, show "
@@ -3236,9 +4233,10 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
         inputs = [s.strip() for s in args.inputs.split(",") if s.strip()]
         outputs = _pairs(args.out, "--out")
         rows = truth_rows(inputs, outputs, _pairs(args.expect, "--expect"))
+        marked = _marked_arg(args.mark, len(rows)) if args.mark is not None else []
         if args.format == "svg":
-            return truth_table_svg(inputs, list(outputs), rows, args.id, args.label, args.steps)
-        return truth_table_html(inputs, list(outputs), rows, args.id, args.label)
+            return truth_table_svg(inputs, list(outputs), rows, args.id, args.label, args.steps, marked)
+        return truth_table_html(inputs, list(outputs), rows, args.id, args.label, marked)
     if args.command == "kmap":
         inputs = [s.strip() for s in args.inputs.split(",") if s.strip()]
         output = _pairs([args.out], "--out")
@@ -3259,7 +4257,7 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
                                answer_attr(args.answer_for) if args.answer else "")
     if args.command == "circuit":
         c = circuit_from_toml((base / args.netlist).read_text(encoding="utf-8"))
-        return (circuit_svg if args.format == "svg" else circuit_html)(c, args.id, args.label)
+        return (circuit_svg if args.format == "svg" else circuit_html)(c, args.id, args.label, args.stuck)
     if args.command == "bits":
         draw = bits_svg if args.format == "svg" else bits_html
         return draw(args.value, args.width, args.signed, args.id, args.label, args.readings,
@@ -3274,6 +4272,14 @@ def render(args: argparse.Namespace, base: Path = Path(".")) -> str:
         machine = load_fsm(tomllib.loads((base / args.spec).read_text(encoding="utf-8")))
         draw = fsm_svg if args.format == "svg" else fsm_html
         return draw(machine, args.id, args.label)
+    if args.command == "wafer":
+        import tomllib
+
+        wafer = load_wafer(tomllib.loads((base / args.spec).read_text(encoding="utf-8")))
+        return (wafer_svg if args.format == "svg" else wafer_html)(wafer, args.id, args.label)
+    if args.command == "curve":
+        cv = Curve(args.model, args.x, args.param, args.samples, args.mark, args.state, args.x_label, args.y_label)
+        return (curve_svg if args.format == "svg" else curve_html)(cv, args.id, args.label)
     if args.command == "schematic":
         sch = schematic_from_toml((base / args.schematic).read_text(encoding="utf-8"))
         return (schematic_svg if args.format == "svg" else schematic_html)(sch, args.id, args.label)

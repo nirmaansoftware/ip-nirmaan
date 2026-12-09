@@ -1,13 +1,15 @@
 title = "Testbenches from zero"
 level = "S"
 start_with = "checking-a-chip"
+tagline = "How simulators keep time, and benches that drive, check and tell the truth."
+outcomes = "explain how a simulator orders the events of one time step, write a testbench that drives a clock, reset and inputs and checks the outputs against a reference model, drive inputs without races, plan what to check from a specification, find in a waveform the value a flip-flop captured, and catch X and Z in checks."
 
 lessons = [
-  {id = "tb-01", title = "What a simulator does: time, events and delta cycles"},
-  {id = "tb-02", title = "Your first testbench"},
-  {id = "tb-03", title = "Self-checking tests and reference models"},
-  {id = "tb-04", title = "Driving at the right time: races and clocking blocks"},
-  {id = "tb-05", title = "The verification plan"},
-  {id = "tb-06", title = "Reading waveforms"},
-  {id = "tb-07", title = "X and Z in simulation"},
+  {id = "tb-01", slug = "delta-cycles", title = "What a simulator does: time, events and delta cycles", level = "S", status = "planned", tagline = "Simulated time stands still while the simulator works through a queue of events.", prerequisites = ["rtl-04", "rtl-09"], kit = ["stepper", "quiz"]},
+  {id = "tb-02", slug = "your-first-testbench", title = "Your first testbench", level = "S", status = "planned", tagline = "A clock, a reset, inputs and an end: the parts every bench needs.", prerequisites = ["tb-01", "cft-04", "cft-08", "rtl-05", "rtl-09"], kit = ["stepper", "wave", "quiz"]},
+  {id = "tb-03", slug = "self-checking-tests", title = "Self-checking tests and reference models", level = "S", status = "planned", tagline = "Give the bench the right answers, compare every cycle, and count the checks.", prerequisites = ["tb-02"], kit = ["wave", "stepper", "quiz"]},
+  {id = "tb-04", slug = "races-and-clocking-blocks", title = "Driving at the right time: races and clocking blocks", level = "S", status = "planned", tagline = "Change an input on the clock edge, and the answer depends on who runs first.", prerequisites = ["tb-01", "tb-02", "rtl-04"], kit = ["wave", "stepper", "quiz"]},
+  {id = "tb-05", slug = "verification-plan", title = "The verification plan", level = "S", status = "planned", tagline = "Before writing tests, write down what must be shown to work, and how you will know.", prerequisites = ["tb-03"], kit = ["stepper", "quiz"]},
+  {id = "tb-06", slug = "reading-waveforms", title = "Reading waveforms", level = "S", status = "planned", tagline = "Cursor, radix and edges: reading what the run did, at the right instant.", prerequisites = ["tb-01", "tb-03", "dl-01", "cft-03"], kit = ["wave", "quiz"]},
+  {id = "tb-07", slug = "x-and-z", title = "X and Z in simulation", level = "S", status = "planned", tagline = "Unknown and undriven values travel through a design, and slip past a careless check.", prerequisites = ["tb-03", "rtl-05", "rtl-06", "dl-06"], kit = ["wave", "quiz"]},
 ]

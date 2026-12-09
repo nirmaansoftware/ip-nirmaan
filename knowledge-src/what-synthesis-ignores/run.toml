@@ -1,0 +1,46 @@
+# The recorded runs behind /knowledge/what-synthesis-ignores/ and the pictures drawn from them (council
+# record 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/what-synthesis-ignores
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/what-synthesis-ignores --check
+#
+# mixed.v is the page's module: one delay, one start value, one message and one incomplete sensitivity
+# list; it lints clean. only_a.v holds only its last line, always @(a) y2 = a & b;, and Yosys turns it
+# into the netlist only_a_net.v (kept), which the bench simulates beside mixed.v and the always_comb
+# version and_comb.sv. Yosys writes no timescale line, so iverilog reports that only_a_net inherits
+# 1ns/1ns: an expected warning. The last step fails on purpose: Yosys, asked for flip-flops with no
+# start value, stops on mixed.v's initial line, so recording exits 4 by design (knowledge-src/README.md).
+
+inputs = ["mixed.v", "only_a.v", "and_comb.sv", "mixed_tb.sv"]
+outputs = ["only_a_net.v", "mixed_stat.txt", "mixed.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "mixed.v"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "only_a.v"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "and_comb.sv"],
+  ["yosys", "-Q", "-T", "-p", "read_verilog only_a.v"],
+  ["yosys", "-q", "-p", "read_verilog only_a.v; synth -top only_a; rename only_a only_a_net; write_verilog -noattr only_a_net.v"],
+  ["yosys", "-q", "-p", "read_verilog mixed.v; synth -top mixed; tee -q -o mixed_stat.txt stat"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "mixed_tb.sv", "mixed.v", "only_a_net.v", "and_comb.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "mixed.vvp", "mixed.v", "only_a_net.v", "and_comb.sv", "mixed_tb.sv"],
+  ["vvp", "-n", "mixed.vvp"],
+  ["yosys", "-q", "-p", "read_verilog mixed.v; synth -top mixed; dfflegalize -cell $_DFF_P_ x"],
+]
+
+# The central picture: the inputs and y2 from the RTL run and from the netlist run, every change. The two
+# y2 rows are the predict answer, marked by the drawer, so a and b stay in view while the reader predicts.
+[[picture]]
+out = "y2-wave.svg"
+argv = ["wave", "--vcd", "mixed.vcd", "--signals", "mixed_tb.a=a,mixed_tb.b=b,mixed_tb.y2_rtl=y2_rtl,mixed_tb.y2_net=y2_net",
+        "--id", "yw", "--answer", "y2_rtl", "--answer", "y2_net",
+        "--label", "Waveform of the recorded run, 0 to 40 ns. a is 1, falls at 20 ns and rises at 30 ns; b is 0 and rises at 10 ns. The rows y2_rtl and y2_net are told in the last item of the list below."]
+
+# Try it: the same run with the always_comb version added, as a cursor over every change, and its table.
+[[picture]]
+out = "all-wave.svg"
+argv = ["wave", "--vcd", "mixed.vcd", "--signals", "mixed_tb.a=a,mixed_tb.b=b,mixed_tb.y2_rtl=y2_rtl,mixed_tb.y2_net=y2_net,mixed_tb.y2_comb=y2_comb",
+        "--id", "aw",
+        "--label", "Waveform of the recorded run, 0 to 40 ns, with y2 from the RTL run, the netlist run and the always_comb version; every value is in the table below."]
+
+[[picture]]
+out = "all-wave.html"
+argv = ["wave", "--vcd", "mixed.vcd", "--signals", "mixed_tb.a=a,mixed_tb.b=b,mixed_tb.y2_rtl=y2_rtl,mixed_tb.y2_net=y2_net,mixed_tb.y2_comb=y2_comb",
+        "--id", "aw", "--format", "html", "--label", "The run, change by change"]
