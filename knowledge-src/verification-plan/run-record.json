@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "inputs": {
+    "counter.sv": "5cdac74b40ed4a9e8e92759727cfafb52ab01ada77d4aba4d00667e5736ae68a",
+    "counter_fixed.sv": "cb6a3934345e6f94af4bde83e373f55f7d4c7c7019c0b2e965d3ee000fc12f30",
+    "plan_tb.sv": "fcb8b854e07223b4a384da2e621661120a24e555946194a83dc30222ac062709"
+  },
+  "outputs": {},
+  "steps": [
+    {
+      "command": "verilator --lint-only -Wall -j 1 counter.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "5050092cab0754b157241d7377a52dc0142f8e56980b726a184821729b9a33a5",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.016 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 counter_fixed.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "d4a883f46695940a6544148e7e10a5c3d745578308e31ba9c9aee9a8db4d98a4",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.032 MB sources in 3 modules, into 0.017 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "verilator --lint-only -Wall -j 1 --timing plan_tb.sv counter.sv counter_fixed.sv",
+      "exit_code": 0,
+      "log_lines": 3,
+      "log_sha256": "974ded3e9643a9b84b88b2d081484c3f3acb9b37d9f353294236637c1c480c1a",
+      "output": [
+        "- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)",
+        "- Verilator: Built from 0.066 MB sources in 5 modules, into 0.038 MB in 3 C++ files needing 0.000 MB",
+        "- Verilator: Walltime <stripped>"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -o bug.vvp counter.sv counter_fixed.sv plan_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n bug.vvp",
+      "exit_code": 0,
+      "log_lines": 16,
+      "log_sha256": "145ad71e3c6f51ae28ae48466ab670020ef4abfdac1dcc02673218a1d9431d62",
+      "output": [
+        "t_reset checks=3 errors=0 PASS",
+        "t_hold checks=8 errors=0 PASS",
+        "220 ns: count=10 expected=0 MISMATCH",
+        "230 ns: count=0 expected=1 MISMATCH",
+        "240 ns: count=1 expected=2 MISMATCH",
+        "250 ns: count=2 expected=3 MISMATCH",
+        "260 ns: count=3 expected=4 MISMATCH",
+        "270 ns: count=4 expected=5 MISMATCH",
+        "280 ns: count=5 expected=6 MISMATCH",
+        "290 ns: count=6 expected=7 MISMATCH",
+        "300 ns: count=7 expected=8 MISMATCH",
+        "310 ns: count=8 expected=9 MISMATCH",
+        "320 ns: count=9 expected=0 MISMATCH",
+        "t_count20 checks=21 errors=11 FAIL",
+        "t_reset_mid checks=10 errors=0 PASS",
+        "plan_tb.sv:55: $finish called at 420 (1ns)"
+      ]
+    },
+    {
+      "command": "iverilog -g2012 -Wall -P plan_tb.FIXED=1 -o fixed.vvp counter.sv counter_fixed.sv plan_tb.sv",
+      "exit_code": 0,
+      "log_lines": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": []
+    },
+    {
+      "command": "vvp -n fixed.vvp",
+      "exit_code": 0,
+      "log_lines": 5,
+      "log_sha256": "ab40d4061792f9645a2618d361c385bc89aed33581015cb48ca2760ec59df46d",
+      "output": [
+        "t_reset checks=3 errors=0 PASS",
+        "t_hold checks=8 errors=0 PASS",
+        "t_count20 checks=21 errors=0 PASS",
+        "t_reset_mid checks=10 errors=0 PASS",
+        "plan_tb.sv:55: $finish called at 420 (1ns)"
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    },
+    "verilator": {
+      "from": "oss-cad-suite",
+      "version": "Verilator 5.053 devel rev v5.052-119-g014c9820d (mod)"
+    },
+    "vvp": {
+      "from": "oss-cad-suite",
+      "version": "Icarus Verilog runtime version 14.0 (devel) (s20260301-500-g2e81fcccb-dirty)"
+    }
+  }
+}
