@@ -200,7 +200,7 @@ module delta_tb #(parameter [0:0] D = 1'b1);
         #1 $finish;
     end
 endmodule</pre>
-<p>The picture draws the events of that time step as columns called regions: groups of events the simulator empties in a fixed order, left to right. The <dfn id="term-active-region">active region</dfn> holds the work being run now, such as a block woken by the edge or an <code>assign</code> whose input changed. The <dfn id="term-nba-region">NBA region</dfn> holds the updates that nonblocking assignments, <code>&lt;=</code>, have put off. The third column is the end of the step. Rows run down in passes, in the order drawn; stop 6 says which part of that order is fixed.</p>
+<p>The picture draws the events of that time step as columns called regions: groups of events the simulator empties in a fixed order, left to right. The <dfn id="term-active-region">active region</dfn> holds the work being run now, such as a block woken by the edge or an <code>assign</code> whose input changed. The <dfn id="term-nba-region">NBA region</dfn> (NBA: nonblocking assignment) holds the updates that nonblocking assignments, <code>&lt;=</code>, have put off. The third column is the end of the step. Rows run down in passes, in the order drawn; stop 6 says which part of that order is fixed.</p>
 <div class="panel kpic" id="eq-player" data-kit="stepper" data-kit-predict data-kit-dim data-kit-count="Step {k} of {n}.">
 <div data-kit-answer>
 <div class="keq">
@@ -245,13 +245,13 @@ endmodule</pre>
 <h2>One time step, then the next</h2>
 <p>A common picture is that simulation time creeps forward a little with every statement or event. It does not. The simulator takes the earliest time on its list, sets simulation time to it, and runs every event due then, including the new events those events add for the same time. Only when no event is left at that time does it move on, straight to the next time that has one.</p>
 <p>In the picture, six events and four printed lines all happen at 10 ns. Time stood still the whole while.</p>
-<p>Work put off with a delay waits for its own time step. If an event at 10 ns schedules a line <code>#5</code> later, that line runs at 15 ns, after every event at 10 ns, however many there are.</p>
+<p>Work put off with a delay waits for its own time step. In this bench, where <code>#</code> counts nanoseconds, if an event at 10 ns schedules a line <code>#5</code> later, that line runs at 15 ns, after every event at 10 ns, however many there are.</p>
 </div>
 </section>
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>The active region, then the NBA region</h2>
-<p>The simulator runs events from the active region until it is empty. Only then does it move the NBA region's updates in and make them, and the changes they make wake more active work. Inside one region, the language sets no order: the simulator may take its events in any order.</p>
+<p>The simulator runs events from the active region until it is empty. Only then does it move the NBA region's updates in and make them, and the changes they make wake more active work. Inside the active region, the language sets no order: the simulator may run the processes woken there in any order. The NBA updates keep one order: two updates of the same variable are made in the order their assignments ran, so the later one wins.</p>
 <p>This is how <code>&lt;=</code> works, as <a href="/knowledge/blocking-and-nonblocking/">Sequential logic: blocking and nonblocking</a> described it. When <code>q &lt;= d;</code> runs, d is read at once, but q changes only in the NBA region, after every block the edge woke has read the old q. A blocking assignment, <code>=</code>, changes its variable as soon as its line runs, in the active region.</p>
 </div>
 </section>
@@ -259,7 +259,7 @@ endmodule</pre>
 <div class="wrap">
 <h2>Delta cycles: passes at one time</h2>
 <p>At 10 ns the update of q woke the watcher on q and the <code>assign</code>; the <code>assign</code> changed y, which woke the watcher on y. Each round of this is a <dfn id="term-delta-cycle">delta cycle</dfn>: one pass in which the simulator runs the work that is due, then makes the updates that work produced, all at the same simulation time. The picture's time step has two. Pass 1 ran the block and made the update of q; pass 2 ran what that update woke. A pass that wakes nothing new is the step's last.</p>
-<p>Delta cycle is an everyday name; the papers and course notes on Verilog's scheduling cited here describe the same rounds with regions and never use it. cocotb, a Python framework for testbenches, calls one round an evaluation cycle, and a time step is made of one or more such rounds.</p>
+<p>Delta cycle is the everyday name for such a round. The course notes and the paper cited here describe the same rounds in terms of regions instead: the simulator keeps emptying the active region, then the NBA region, until every region is empty. cocotb, a Python framework for testbenches, calls one round an evaluation cycle, and a time step is made of one or more such rounds.</p>
 <p>A delta cycle is not a unit of time. Two passes or twenty, they all happen at 10 ns, and every line they print says 10 ns. The time stamp cannot tell you which pass printed a line; the order of the lines can.</p>
 </div>
 </section>
@@ -273,13 +273,13 @@ endmodule</pre>
 <section class="band" id="stop-6">
 <div class="wrap">
 <h2>What the order does not promise</h2>
-<p>The order of the regions is fixed: active work, then the NBA updates, then the end of the step. The order inside one region is not. At 10 ns the change of q woke the watcher on q and the <code>assign</code> together, and the standard lets a simulator run them in either order. The log shows only what happened in this run, with this simulator: the watcher on q printed before the watcher on y. What cannot change is that y changes after the update of q, because the <code>assign</code> reads q.</p>
+<p>The order of the regions is fixed: active work, then the NBA updates, then the end of the step. The order among processes woken together in the active region is not. At 10 ns the change of q woke the watcher on q and the <code>assign</code> together, and the standard lets a simulator run them in either order. The log shows only what happened in this run, with this simulator: the watcher on q printed before the watcher on y. What cannot change is that y changes after the update of q, because the <code>assign</code> reads q.</p>
 <p>The same freedom applies to two blocks woken by one edge. If one block writes a value with <code>=</code> and the other reads it at that edge, the value read depends on which block the simulator ran first, and either is allowed. With <code>&lt;=</code>, every block reads the old value, whatever the order. A later lesson in this course, Driving at the right time: races and clocking blocks, takes this apart.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: more regions, and what simulators do</summary>
 <ul>
 <li>Verilog's scheduling has one more region before the NBA updates: the inactive region, for work delayed with <code>#0</code>. It runs after the active region is empty and before the NBA updates.</li>
-<li>SystemVerilog divides a time step into 17 regions. Most serve parts of the language this course does not use, such as links to C code.</li>
+<li>SystemVerilog divides a time step into 17 regions. Most serve parts of the language this lesson does not use, such as links to C code.</li>
 <li>Icarus Verilog runs the events of its active region in the order they were added, one paper on Verilog's semantics reports. That is one simulator's choice, which the standard does not ask for, so a bench must not rely on it.</li>
 <li>Verilator may run combinational code when a change is only possible, not certain, so a <code>$display</code> there can print more than once; its manual advises <code>always_comb</code>, and no prints in combinational blocks.</li>
 <li>An <code>always</code> block with no <code>#</code> delay and no <code>@</code> runs again at once, forever, at one time: the time step never ends, and simulation time stops moving.</li>
@@ -329,7 +329,7 @@ vvp -n -l no_change.log no_change.vvp</pre>
 <h2 id="check-title">Check yourself</h2>
 <p>Pick an answer and press Check. Nothing is counted or kept.</p>
 <fieldset class="kit-q">
-<legend>A log shows three lines that all start with 10 ns. Did simulation time pass between the first line and the third?</legend>
+<legend>In this lesson's run, four log lines start with 10 ns. Did simulation time pass between the first line and the fourth?</legend>
 <label><input type="radio" name="q1" value="a"> Yes, a little: each event takes a small step of time.</label>
 <label><input type="radio" name="q1" value="b"> No: they belong to one time step, run in delta cycles, which take no simulation time.</label>
 <label><input type="radio" name="q1" value="c"> Yes: the time is rounded to 10 ns when it is printed.</label>
@@ -339,7 +339,7 @@ vvp -n -l no_change.log no_change.vvp</pre>
 <ul>
 <li data-kit-for="a">Not quite: an event takes no simulation time. Time moves only when no event is left at 10 ns.</li>
 <li data-kit-for="b" data-kit-right>Yes: every event of a time step happens at one simulation time, however many passes it takes.</li>
-<li data-kit-for="c">Not quite: nothing is rounded. Simulation time is exactly 10 ns for every event of that step.</li>
+<li data-kit-for="c">Not quite: every delay in this bench is a whole number of nanoseconds, so there is nothing to round. Simulation time is exactly 10 ns for every event of that step.</li>
 </ul>
 </details>
 </fieldset>
@@ -359,22 +359,22 @@ vvp -n -l no_change.log no_change.vvp</pre>
 </details>
 </fieldset>
 <fieldset class="kit-q">
-<legend>In this lesson's run, the NBA region has just made the update of q. What runs next?</legend>
-<label><input type="radio" name="q3" value="a"> The <code>assign</code> that reads q, in the same time step</label>
-<label><input type="radio" name="q3" value="b"> Nothing at 10 ns: simulation time moves on to 11 ns</label>
+<legend>In this lesson's run, the NBA region has just made the update of q. What happens next?</legend>
+<label><input type="radio" name="q3" value="a"> The blocks waiting on q, the <code>assign</code> among them, run in a new pass, still at 10 ns</label>
+<label><input type="radio" name="q3" value="b"> Nothing more at 10 ns: simulation time moves on to 11 ns</label>
 <label><input type="radio" name="q3" value="c"> The flip-flop's block, once more</label>
 <div class="kit-ctl"><button type="button" data-kit-check>Check</button>
 <p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
-<li data-kit-for="a" data-kit-right>Yes: the change of q wakes what waits on q, in a new pass of the active region, still at 10 ns.</li>
+<li data-kit-for="a" data-kit-right>Yes: the change of q wakes the watcher on q and the <code>assign</code>, in a new pass of the active region, still at 10 ns. Which of the two runs first is the simulator's choice.</li>
 <li data-kit-for="b">Not quite: time moves only when no event is left, and the change of q has just added some.</li>
 <li data-kit-for="c">Not quite: that block waits for a rising edge of <code>clk</code>, and a change of q is not one.</li>
 </ul>
 </details>
 </fieldset>
 <fieldset class="kit-q">
-<legend>At 10 ns an event schedules a line <code>#5</code> later. When does that line run?</legend>
+<legend>In this lesson's bench, where <code>#</code> counts nanoseconds, an event at 10 ns schedules a line <code>#5</code> later. When does that line run?</legend>
 <label><input type="radio" name="q4" value="a"> At 15 ns, after every event at 10 ns</label>
 <label><input type="radio" name="q4" value="b"> At 10 ns, as soon as the current pass ends</label>
 <label><input type="radio" name="q4" value="c"> Later than 15 ns if 10 ns has many events</label>
@@ -399,7 +399,7 @@ vvp -n -l no_change.log no_change.vvp</pre>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: the bench is the top-level module of the run, with the design under test one level below it (<a href="/knowledge/seeing-your-design/">Seeing your design</a>).</li>
 <li data-kit-for="b">Not quite: speed is not the reason. Nothing sits above the bench to connect ports to.</li>
-<li data-kit-for="c">Not quite: a testbench is never synthesized, and synthesis keeps a design's ports.</li>
+<li data-kit-for="c">Not quite: a testbench runs only in the simulator and is never synthesized, so synthesis is not the reason.</li>
 </ul>
 </details>
 </fieldset>
