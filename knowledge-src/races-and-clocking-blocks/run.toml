@@ -1,0 +1,70 @@
+# The recorded runs behind /knowledge/races-and-clocking-blocks/ and the pictures drawn from them (council
+# record 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/races-and-clocking-blocks
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/races-and-clocking-blocks --check
+#
+# One flip-flop (dff.sv), clk rising at 5, 15 and 25 ns, driven five ways. race_tb.sv is wrong on purpose:
+# it sets d1 and d2 with = at the moment the flip-flops sample them; it lints clean (lint does not see a
+# race) and prints the values it saw with no check, since a race has no single right answer. cb_tb.sv uses
+# a clocking block: Verilator lints it (with -Wno-fatal: it reports UNUSEDSIGNAL on the clocking output d
+# and UNDRIVEN on the clocking input q), and the last step shows that this Icarus Verilog does not compile
+# it (syntax error, exit non-zero). The recorder runs no Verilator-built simulation, so no run of cb_tb.sv
+# is recorded.
+
+inputs = ["dff.sv", "drive_tb.sv", "race_tb.sv", "fall_tb.sv", "skew_tb.sv", "round_tb.sv", "cb_tb.sv"]
+outputs = ["drive.vcd", "race.vcd", "skew.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "dff.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "drive_tb.sv", "dff.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "drive.vvp", "dff.sv", "drive_tb.sv"],
+  ["vvp", "-n", "drive.vvp"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "race_tb.sv", "dff.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "race.vvp", "dff.sv", "race_tb.sv"],
+  ["vvp", "-n", "race.vvp"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "fall_tb.sv", "dff.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "fall.vvp", "dff.sv", "fall_tb.sv"],
+  ["vvp", "-n", "fall.vvp"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "skew_tb.sv", "dff.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "skew.vvp", "dff.sv", "skew_tb.sv"],
+  ["vvp", "-n", "skew.vvp"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "round_tb.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "round.vvp", "round_tb.sv"],
+  ["vvp", "-n", "round.vvp"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "--timing", "cb_tb.sv", "dff.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "cb.vvp", "dff.sv", "cb_tb.sv"],
+]
+
+# The central picture: the bench drives d with <= at the edges at 5 and 15 ns. q is the predict answer,
+# marked by the drawer, so clk and d stay in view while the reader predicts.
+[[picture]]
+out = "drive-wave.svg"
+argv = ["wave", "--vcd", "drive.vcd", "--signals", "drive_tb.clk=clk,drive_tb.d=d,drive_tb.q=q",
+        "--id", "drv", "--answer", "q",
+        "--label", "Waveform of the recorded run, 0 to 26 ns. clk rises at 5, 15 and 25 ns; the bench drives d to 1 at the edge at 5 ns and to 0 at the edge at 15 ns. q is in the table below."]
+
+[[picture]]
+out = "drive-wave.html"
+argv = ["wave", "--vcd", "drive.vcd", "--signals", "drive_tb.clk=clk,drive_tb.d=d,drive_tb.q=q",
+        "--id", "drv", "--answer", "q", "--format", "html",
+        "--label", "The run, change by change"]
+
+# The race: d1 set with = after @(posedge clk), d2 set with = after # delays that end on the same edges.
+[[picture]]
+out = "race-wave.svg"
+argv = ["wave", "--vcd", "race.vcd", "--signals", "race_tb.clk=clk,race_tb.d1=d1,race_tb.q1=q1,race_tb.d2=d2,race_tb.q2=q2",
+        "--id", "rce",
+        "--label", "Waveform of the recorded race run in Icarus Verilog, 0 to 26 ns. clk rises at 5, 15 and 25 ns; d1 and d2 both go to 1 at 5 ns and to 0 at 15 ns. q1 is 1 from 5 to 25 ns; q2 is 1 from 5 to 15 ns."]
+
+[[picture]]
+out = "race-wave.html"
+argv = ["wave", "--vcd", "race.vcd", "--signals", "race_tb.clk=clk,race_tb.d1=d1,race_tb.q1=q1,race_tb.d2=d2,race_tb.q2=q2",
+        "--id", "rce", "--format", "html",
+        "--label", "The race run, change by change"]
+
+# Output skew written by hand: d <= #2 after each edge, so d changes 2 ns after the edge.
+[[picture]]
+out = "skew-wave.svg"
+argv = ["wave", "--vcd", "skew.vcd", "--signals", "skew_tb.clk=clk,skew_tb.d=d,skew_tb.q=q",
+        "--id", "skw",
+        "--label", "Waveform of the recorded run, 0 to 26 ns. clk rises at 5, 15 and 25 ns; d rises at 7 ns and falls at 17 ns; q rises at 15 ns and falls at 25 ns."]
+
