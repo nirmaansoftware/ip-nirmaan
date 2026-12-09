@@ -149,7 +149,7 @@
 </div>
 </header>
 <!-- knav:jump -->
-<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Same coverage, different yield</a></li><li><a href="#stop-1">Fault coverage: faults caught over faults listed</a></li><li><a href="#stop-2">Test escapes</a></li><li><a href="#stop-3">Defect level, per million</a></li><li><a href="#stop-4">DL = 1 - Y^((1 - T))</a></li><li><a href="#stop-5">Faults are not defects</a></li><li><a href="#stop-6">Yield loss: the other mistake</a></li><li><a href="#example">Worked example: one yield, three coverages</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Same coverage, different yield</a></li><li><a href="#stop-1">Fault coverage: faults caught over faults listed</a></li><li><a href="#stop-2">Test escapes</a></li><li><a href="#stop-3">Defect level, per million</a></li><li><a href="#stop-4">DL = 1 - Y^(1 - T)</a></li><li><a href="#stop-5">Faults are not defects</a></li><li><a href="#stop-6">Yield loss: the other mistake</a></li><li><a href="#example">Worked example: one yield, three coverages</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
 <!-- /knav:jump -->
 
 <section class="band alt" id="warm-up">
@@ -171,7 +171,7 @@
 <ol data-kit-steps data-kit-answer>
 <li>Yield 0.9: at 99% fault coverage, DL = 1 - 0.9 to the power 0.01 = 0.00105, about 1,053 bad chips in every million that pass.</li>
 <li>Yield 0.8, the same 99% coverage: DL = 0.00223, about 2,229 per million.</li>
-<li>Yield 0.4: DL = 0.00912, about 9,121 per million, more than eight times as many as at 0.9. So yes, more get through: the test did not change, but more of the chips it tested were bad.</li>
+<li>Yield 0.4: DL = 0.00912, about 9,121 per million, more than eight times as many as at 0.9. So more get through: the test did not change, but more of the chips it tested were bad.</li>
 </ol>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Step through the three yields">
@@ -181,7 +181,7 @@
 <p data-kit-readout aria-live="polite">Fault coverage stays at 99%. Predict: if the yield falls from 0.9 to 0.4, do more bad chips get through the test, or fewer? Then press Next.</p>
 </div>
 </div>
-<p class="cap">Simplified model: it treats fault coverage as the chance of catching a defect, and defects as independent of each other; real escape rates come from chips that customers send back. The yields are teaching values, not a real process.</p>
+<p class="cap">Simplified model: it treats fault coverage as the chance of catching a defect, and defects as independent of each other; the real share of bad chips shipped is counted from chips that customers send back. The yields are teaching values, not a real process.</p>
 </div>
 </section>
 <section class="band alt" id="stop-1">
@@ -189,7 +189,7 @@
 <h2>Fault coverage: faults caught over faults listed</h2>
 <p>A factory test sets a chip's inputs to a series of test patterns, each a set of 0s and 1s, and compares every output with the output the design should give. To judge a set of patterns, engineers use a list of faults. A fault is a simple stand-in for a defect, such as one line of the circuit stuck at 0 or stuck at 1 whatever drives it, written A/0 or A/1 (lesson 2 of this course, How a defect looks to a tester: fault models). A pattern detects a fault when the circuit with that fault gives a different output from the good circuit.</p>
 <p>The <dfn id="term-fault-coverage">fault coverage</dfn> of a test set is the number of faults it detects, divided by the number of faults on the list.</p>
-<p>Take lesson 2's circuit, F = AB + C: an AND gate drives the wire n1 from A and B, and an OR gate joins n1 and C into F. Its five lines, A, B, C, n1 and F, give ten single stuck-at faults. The test set is two patterns, 110 and 010, the marked rows:</p>
+<p>Take lesson 2's circuit, F = AB + C: an AND gate drives the wire n1 from A and B, and an OR gate joins n1 and C into F. Its five lines, A, B, C, n1 and F, give ten single stuck-at faults, one faulty line at a time. The test set is two patterns, 110 and 010, the marked rows:</p>
 <div class="kscroll" tabindex="0" role="group" aria-label="Truth table of F = AB + C; scrolls sideways on a narrow screen"><table class="kd-table kd-tt-table" id="tq-tt-table"><caption>Truth table of F = AB + C with the two rows of the test set, 010 and 110, marked. Marked rows: 010, 110.</caption><thead><tr><th scope="col" class="kd-in">A</th><th scope="col" class="kd-in">B</th><th scope="col" class="kd-in">C</th><th scope="col" class="kd-out">F</th><th scope="col">marked</th></tr></thead><tbody><tr data-row="0" data-in="000" data-out="0" data-say="A = 0, B = 0, C = 0, so F = 0"><td>0</td><td>0</td><td>0</td><td>0</td><td>no</td></tr><tr data-row="1" data-in="001" data-out="1" data-say="A = 0, B = 0, C = 1, so F = 1"><td>0</td><td>0</td><td>1</td><td>1</td><td>no</td></tr><tr class="kd-marked" data-row="2" data-in="010" data-out="0" data-say="A = 0, B = 1, C = 0, so F = 0"><td>0</td><td>1</td><td>0</td><td>0</td><td>yes</td></tr><tr data-row="3" data-in="011" data-out="1" data-say="A = 0, B = 1, C = 1, so F = 1"><td>0</td><td>1</td><td>1</td><td>1</td><td>no</td></tr><tr data-row="4" data-in="100" data-out="0" data-say="A = 1, B = 0, C = 0, so F = 0"><td>1</td><td>0</td><td>0</td><td>0</td><td>no</td></tr><tr data-row="5" data-in="101" data-out="1" data-say="A = 1, B = 0, C = 1, so F = 1"><td>1</td><td>0</td><td>1</td><td>1</td><td>no</td></tr><tr class="kd-marked" data-row="6" data-in="110" data-out="1" data-say="A = 1, B = 1, C = 0, so F = 1"><td>1</td><td>1</td><td>0</td><td>1</td><td>yes</td></tr><tr data-row="7" data-in="111" data-out="1" data-say="A = 1, B = 1, C = 1, so F = 1"><td>1</td><td>1</td><td>1</td><td>1</td><td>no</td></tr></tbody></table>
 </div>
 <ul>
@@ -198,7 +198,7 @@
 <li>8 of the 10 faults are detected: a fault coverage of 80%. B/1 and C/0 are missed.</li>
 </ul>
 <p>The denominator is the list, so a coverage figure must say which list. Here it is all ten faults, none merged. Some lists merge equivalent faults, faults that exactly the same patterns detect: A/0, B/0 and n1/0 are one group, C/1, n1/1 and F/1 another, so ten faults become six groups. The same two patterns then detect 4 of 6, 67%, not 80%.</p>
-<p>Test tools may also report a test coverage, which leaves out of the denominator the faults shown to be untestable, the ones no pattern can ever detect; for the same patterns it can then read higher than the fault coverage. On F = AB + C every fault is exposed by some row, so the two are equal here. The course Design for test: scan and ATPG takes this further.</p>
+<p>Test tools may also report a test coverage, which leaves out of the denominator the faults shown to be undetectable, the ones no pattern can ever detect; for the same patterns it can then read higher than the fault coverage. On F = AB + C every fault is exposed by some row, so the two are equal here. The course Design for test: scan and ATPG takes this further.</p>
 </div>
 </section>
 <section class="band" id="stop-2">
@@ -217,7 +217,7 @@
 </section>
 <section class="band" id="stop-4">
 <div class="wrap">
-<h2>DL = 1 - Y<sup>(1 - T)</sup></h2>
+<h2>DL = 1 - Y<sup>1 - T</sup></h2>
 <p>A model links the defect level DL to the yield Y, the share of chips made with no defect, and the fault coverage T, written as a fraction (0.99 for 99%): DL = 1 - Y<sup>(1 - T)</sup>.</p>
 <p>It holds only as far as its assumptions do. Defects land at random, each independently of the others, as in the Poisson yield model of lesson 4, Yield: why big chips fail more often. And the fault coverage stands for the chance that the test catches a defect, so at T = 1 every bad chip is caught.</p>
 <p>Check the two ends. At T = 0 the test catches nothing: DL = 1 - Y, the share of bad chips made, and every one of them ships. At T = 1, DL = 0. In between, a lower yield gives a higher defect level at the same coverage: more bad chips go into the test, so more come out of it.</p>
@@ -297,7 +297,7 @@
 <ul>
 <li data-kit-for="a">Not quite: 50,000 per million is 1 - T = 0.05. The model gives 1 - 0.9<sup>0.05</sup> = 0.00525, about 5,250.</li>
 <li data-kit-for="b">Not quite: 100,000 per million is 1 - Y, every bad chip shipped, which holds only at T = 0. Here DL = 1 - 0.9<sup>0.05</sup> = 0.00525.</li>
-<li data-kit-for="c" data-kit-right>Yes: 1 - 0.9<sup>0.05</sup> = 0.00525, and 0.00525 × 1,000,000 is about 5,254 per million.</li>
+<li data-kit-for="c" data-kit-right>Yes: 1 - 0.9<sup>0.05</sup> = 0.005254, and 0.005254 × 1,000,000 is about 5,254 per million, about 5,250.</li>
 </ul>
 </details>
 </fieldset>
@@ -352,7 +352,7 @@
 <div class="wrap">
 <h2>In one minute</h2>
 <ul class="kmin">
-<li>Fault coverage is the faults detected divided by the faults on the list; change the list and the same patterns get a different percentage.</li>
+<li>Fault coverage is the faults detected divided by the faults on the list; change the list and the same patterns can get a different percentage.</li>
 <li>The defect level is the share of the chips that pass which are bad, written per million. DL = 1 - Y<sup>(1 - T)</sup>: at the same coverage, a lower yield lets more bad chips through.</li>
 <li>Coverage counts modelled faults, not defects: a defect that acts like no listed fault escapes even at 100%. A test can also fail good chips: that is yield loss.</li>
 </ul>
