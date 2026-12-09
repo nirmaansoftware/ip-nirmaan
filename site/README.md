@@ -486,6 +486,36 @@ No forms, cookies, keys or third-party loads, and no new favicon, 404 page or an
 - **Facts:** every claim has a row in `docs/knowledge-factcheck/<slug>.md` for each lesson, with its check
   pass, domain pass decision and browser check recorded there.
 
+Writing hardware in Verilog and SystemVerilog, first lessons published 2026-12-09 (the course page
+`/knowledge/verilog-and-systemverilog/`, its notes `/knowledge/notes/verilog-and-systemverilog/` and lessons
+rtl-03, rtl-04, rtl-05, rtl-09 and rtl-10, set live in `scripts/knowledge_catalog/verilog-and-systemverilog.toml`
+under the founder's per-lesson publishing decision of 2026-12-07; rtl-01, rtl-02 and rtl-06 to rtl-08 stay
+planned and show as coming soon). No forms, cookies, keys or third-party loads, and no new favicon, 404 page or
+analytics, so items 3 to 5, 8, 15 and 17 to 19 are unchanged. What was and was not checked:
+
+- **1, 2 Privacy and terms; 9 Sitemap:** all seven pages have the site footer and are in `sitemap.xml`,
+  each with its own canonical URL, and none keeps `noindex` (tests check the footer and the sitemap). A
+  script run for this change found no planned or draft lesson in the sitemap and no link to one from any
+  page without `noindex`.
+- **6, 7 Meta and preview:** every page has its own title, description, canonical and `og:` tags, read from
+  the files; they reuse `og-image.png` and its alt text.
+- **10 Alt text:** no `<img>`; the four drawings are inline `svg` with `role="img"`, drawn in the HTML (a
+  test checks this), and the accessibility run found none without a label.
+- **11, 12 Size and speed:** speed not measured. Own HTML plus script (`knowledge_nav.own_bytes`, the
+  measure the tests use, equal to `live_bytes` now that they are live): rtl-03 34,345, rtl-04 38,846,
+  rtl-05 42,341, rtl-09 43,671, rtl-10 35,300; course page 10,251; notes 17,569. The glossary grows from
+  37,977 to 44,747 bytes, 253 under its 45,000 budget, and the A to Z from 23,324 to 26,670. No new font or
+  image.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations
+  (contrast it could not determine over gradients and images is listed as not measured); a 360 px run found
+  no sideways page scroll, console errors or off-site requests. Both are recorded in
+  `docs/knowledge-courses/verilog-and-systemverilog.md`. Tap target sizes and a keyboard pass not measured.
+- **16 Links:** a script run for this change over the seven pages found all 494 internal links and
+  fragments resolve to a file and an id in `site/` (no committed test); external links not checked.
+- **20 Single clear CTA:** not separately checked; the lesson pages follow the lesson template.
+- **Facts:** every claim has a row in `docs/knowledge-factcheck/<slug>.md` for each lesson, with its check
+  pass, domain pass decision and browser check recorded there.
+
 ## Deploying
 
 Deploy on Vercel as its own project with **Root Directory** set to `site`
