@@ -247,6 +247,30 @@
     <loc>https://ip.nirmaan.online/knowledge/serial-receiver/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/clock-domain-crossing/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/two-clocks-two-worlds/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/metastability-and-the-two-flop-synchronizer/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/crossing-one-bit/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/crossing-many-bits/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/the-asynchronous-fifo/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/reset-crossings-and-the-reset-synchronizer/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/why-simulation-misses-crossing-bugs/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/testbenches-from-zero/</loc>
   </url>
   <url>
@@ -437,6 +461,9 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/state-machines-in-rtl/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/clock-domain-crossing/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/testbenches-from-zero/</loc>
