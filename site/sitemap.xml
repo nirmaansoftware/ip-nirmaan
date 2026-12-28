@@ -439,6 +439,18 @@
     <loc>https://ip.nirmaan.online/knowledge/flaky-and-unrepeatable-failures/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/is-it-done/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/the-plan-as-the-agreement/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/completion-criteria-and-their-evidence/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/bug-curves-and-what-flat-means/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/verification-beyond-simulation/</loc>
   </url>
   <url>
@@ -521,6 +533,9 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/regressions-debug-and-triage/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/is-it-done/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/verification-beyond-simulation/</loc>

@@ -1,9 +1,11 @@
 title = "Is it done?"
 level = "E"
+tagline = "Agree what finished means, then show the evidence."
+outcomes = "read a verification plan, test a result against completion criteria, and say what a flat bug curve does and does not show."
 start_with = "checking-a-chip"
 
 lessons = [
-  {id = "done-01", title = "The plan as the agreement"},
-  {id = "done-02", title = "Completion criteria and their evidence"},
-  {id = "done-03", title = "Bug curves and what flat means"},
+  {id = "done-01", slug = "the-plan-as-the-agreement", title = "The plan as the agreement", level = "E", status = "live", tagline = "Write down what will be checked, and how, before arguing about whether it was.", prerequisites = ["fv-06", "tb-05"], kit = ["stepper", "quiz"]},
+  {id = "done-02", slug = "completion-criteria-and-their-evidence", title = "Completion criteria and their evidence", level = "E", status = "live", tagline = "Each criterion needs something you can show, not something you can say.", prerequisites = ["done-01"], kit = ["stepper", "quiz"]},
+  {id = "done-03", slug = "bug-curves-and-what-flat-means", title = "Bug curves and what flat means", level = "E", status = "live", tagline = "No new bugs can mean a sound design or a testbench that has stopped looking.", prerequisites = ["done-02"], kit = ["stepper", "quiz"]},
 ]
