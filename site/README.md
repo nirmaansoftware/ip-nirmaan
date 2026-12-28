@@ -701,7 +701,8 @@ not checked:
   course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
   sideways scroll, console errors or off-site requests. No keyboard pass.
 - **16 Links:** 10,719 internal links on the public knowledge pages resolve; external links not checked.
-- **Facts:** no independent check pass. The five examples under `knowledge-src/` were run with Verilator 5.053 and
+- **Facts:** an independent checker (agent check) went through the course on 2026-12-28; the writing session corrected
+  what it found, with no second pass on the changed text. The examples under `knowledge-src/` were run with Verilator 5.053 and
   Python 3; see `docs/knowledge-factcheck/`.
 
 ## Deploying

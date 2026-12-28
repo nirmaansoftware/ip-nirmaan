@@ -182,16 +182,16 @@
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>The problem: symptom and cause are far apart</h2>
-<p>A test compares outputs, often long after something went wrong inside. Debugging has words for the steps. A defect is the wrong code, a fault is a wrong value in the running state, and a <dfn id="term-failure">failure</dfn> is what you can see from outside. These two words mean something else in chip manufacturing, where a <a href="/knowledge/testing-is-not-verification/#term-defect">defect</a> is a physical flaw.</p>
+<p>A test compares outputs, often long after something went wrong inside. Debugging has words for the steps. A defect is the wrong code, a fault is a wrong value in the running state, and a <dfn id="term-failure">failure</dfn> is what you can see from outside. In chip manufacturing test these words differ: a <a href="/knowledge/testing-is-not-verification/#term-defect">defect</a> there is a physical flaw, and a fault is usually a model of one.</p>
 </div>
 </section>
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Walk backwards</h2>
-<p>Start at the failure. Ask which value was wrong, when it was written, and whether the inputs to that write were right. Repeat. Where right inputs give a wrong result, you have found the defect.</p><p>In hardware the history is in a waveform, a recording of every signal over time. Java's debugger shows you one moment; a waveform shows all of them.</p>
+<p>Start at the failure. Ask which value was wrong, when it was written, and whether the inputs to that write were right. Repeat. Where right inputs give a wrong result, you have found the defect.</p><p>In hardware the history is in a waveform, a recording of the chosen signals over time.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: guess, then test</summary>
-<p>State a hypothesis, predict something you have not yet looked at, then look. A prediction that fails removes the guess. It is quicker than reading every signal.</p>
+<p>State a hypothesis, predict something you have not yet looked at, then look. A prediction that fails removes the guess. It can save reading every signal.</p>
 </details>
 </div>
 </section>
@@ -204,7 +204,8 @@
 <section class="band" id="example">
 <div class="wrap">
 <h2>Worked example: the same bug, seen twice</h2>
-<p>This file was run twice for this lesson, plain and with <code>+CHECK</code>.</p><pre class="kcode" tabindex="0" role="group" aria-label="fifo_tb.sv; scrolls sideways on a narrow screen"><code>module fifo_tb;
+<p>This file was run twice for this lesson, plain and with <code>+CHECK</code>.</p><pre class="kcode" tabindex="0" role="group" aria-label="fifo_tb.sv; scrolls sideways on a narrow screen"><code>`timescale 1ns/1ns
+module fifo_tb;
   logic [7:0] mem [4];
   logic [1:0] wp, rp;
   int         count, sent, got;
@@ -249,7 +250,7 @@ endmodule
 </code></pre><p>Plain run:</p><pre>t=560 FAIL: item 1 read as 5
 done, 5 sent, 5 read</pre><p>With <code>+CHECK</code>:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>t=50 CHECK: 5 items in a buffer of 4, writing 5
 t=560 FAIL: item 1 read as 5
-done, 5 sent, 5 read</code></pre><p>The check speaks 510 ns earlier and names the wrong state, so there is nothing to walk back through.</p>
+done, 5 sent, 5 read</code></pre><p>The check speaks 510 ns earlier and names the wrong state, so the walk back is one step.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">
@@ -352,7 +353,7 @@ done, 5 sent, 5 read</code></pre><p>The check speaks 510 ns earlier and names th
 <summary><h2>Sources and dates</h2> <span class="srcs__count">(2)</span></summary>
 <ol>
 <li><a href="https://www.debuggingbook.org/html/Intro_Debugging.html">Introduction to debugging</a>, The Debugging Book, undated. Read on 28 December 2026.</li>
-<li><a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">Verification methodology</a>, OpenTitan, undated. Read on 28 December 2026.</li>
+<li><a href="https://sutherland-hdl.com/papers/2015-SNUG-SV_SVA-for-RTL-Designers_paper.pdf">Who put assertions in my RTL code? And why? (SNUG Silicon Valley)</a>, Sutherland HDL, 2015. Read on 28 December 2026.</li>
 </ol>
 <p class="checked">Last checked: 28 December 2026.</p>
 </details>

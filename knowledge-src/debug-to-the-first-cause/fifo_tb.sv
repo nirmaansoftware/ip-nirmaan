@@ -1,3 +1,4 @@
+`timescale 1ns/1ns
 module fifo_tb;
   logic [7:0] mem [4];
   logic [1:0] wp, rp;

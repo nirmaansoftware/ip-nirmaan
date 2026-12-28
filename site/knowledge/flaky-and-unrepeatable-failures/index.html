@@ -187,7 +187,7 @@
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Where the difference hides</h2>
-<p>In software, a study of 201 commits that fixed flaky tests found the commonest causes to be waiting on asynchronous work, concurrency and dependence on test order.</p><p>In a chip testbench look for the same family: an unlogged seed, two processes that act at the same moment with no defined order, a value never initialised, leftovers from an earlier test, and a time limit that depends on how busy the machine is.</p>
+<p>In software, a study of 201 commits that likely fixed flaky tests found the commonest causes, among those it could classify, to be waiting on asynchronous work, concurrency and dependence on test order.</p><p>In a chip testbench look for the same family: an unlogged seed, two processes that act at the same moment with no defined order, a value never initialised, leftovers from an earlier test, and a time limit that depends on how busy the machine is.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: simulator and version</summary>
 <p>A seed repeats a run only with the same code and simulator. Record both with the seed.</p>
@@ -229,7 +229,7 @@ endmodule
 seed 2: FAIL count is 1, want 3
 seed 3: FAIL count is 6, want 3
 seed 4: FAIL count is 8, want 3
-seed 5: FAIL count is 9, want 3</code></pre><p>The design was wrong all along. The zero start hid it. The fix is to reset the register.</p>
+seed 5: FAIL count is 9, want 3</code></pre><p>This example is not itself flaky: each seed fails the same way every time. It shows how a hidden starting value changes a verdict. The design was wrong all along. The zero start hid it. The fix is to reset the register.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">

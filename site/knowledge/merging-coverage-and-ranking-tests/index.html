@@ -191,7 +191,7 @@
 <p><dfn id="term-test-ranking">Test ranking</dfn> orders tests by how many new points each adds after the ones above it. A test ranked zero adds no point that the others do not already hit.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: what zero does not say</summary>
-<p>Coverage lists only the situations somebody wrote down. A test with rank zero may still be the only one that finds some bug, and a random test reaches different points with another seed.</p>
+<p>Coverage counts only the points it was set up to record: the ones somebody wrote and the ones the tool makes from the code. A test with rank zero may still be the only one that finds some bug, and a random test reaches different points with another seed.</p>
 </details>
 </div>
 </section>
@@ -238,11 +238,11 @@
     $finish;
   end
 endmodule
-</code></pre><p>Each run wrote its own file with <code>+verilator+coverage+file+NAME.dat</code>. Then <code>verilator_coverage --rank FILL.dat DRAIN.dat SHORT.dat</code> printed:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>Tests:
+</code></pre><p>It was built with <code>--coverage-user</code>. Each run wrote its own file with <code>+verilator+coverage+file+NAME.dat</code>. Then <code>verilator_coverage --rank FILL.dat DRAIN.dat SHORT.dat</code> printed:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>Tests:
   Covered,     Rank,  RankPts,  Filename
         1,        2,        1,  "DRAIN.dat"
         2,        1,        2,  "FILL.dat"
-        0,        0,        0,  "SHORT.dat"</code></pre><p>Merging the three files with <code>--write</code> and asking for a summary gave 75.0% (3/4). DRAIN adds one point, although it is the smallest of the useful tests. SHORT adds none.</p>
+        0,        0,        0,  "SHORT.dat"</code></pre><p>Merging the three files with <code>--write</code> and asking for a summary gave 75.0% (3/4). Rank 1 marks the test chosen first: FILL, with two points. DRAIN then added one more, and SHORT none. Verilator calls this report experimental.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">

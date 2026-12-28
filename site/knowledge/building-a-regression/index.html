@@ -147,7 +147,7 @@
 </div>
 </header>
 <!-- knav:jump -->
-<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (9)</summary><ol><li><a href="#picture">One test, ten seeds</a></li><li><a href="#stop-1">The problem: changes break things that worked</a></li><li><a href="#stop-2">Two sizes</a></li><li><a href="#stop-3">What a runner must do</a></li><li><a href="#example">Worked example: a runner in twenty lines</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (9)</summary><ol><li><a href="#picture">One test, ten seeds</a></li><li><a href="#stop-1">The problem: changes break things that worked</a></li><li><a href="#stop-2">Two sizes</a></li><li><a href="#stop-3">What a runner must do</a></li><li><a href="#example">Worked example: a small runner</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
 <!-- /knav:jump -->
 <section class="band" id="picture">
 <div class="wrap">
@@ -197,8 +197,8 @@
 </section>
 <section class="band" id="example">
 <div class="wrap">
-<h2>Worked example: a runner in twenty lines</h2>
-<p>Both files are in the lesson's sources and were run. The block under test should add two bytes and stop at 255, and has a planted bug when the sum is exactly 256.</p><pre class="kcode" tabindex="0" role="group" aria-label="regress.py; scrolls sideways on a narrow screen"><code>"""Build once, run the same test with many seeds, and report."""
+<h2>Worked example: a small runner</h2>
+<p>The script is shown; its testbench, clamp_tb.sv, is in the lesson's sources. Both were run. The block under test should add two bytes and stop at 255, and has a planted bug when the sum is exactly 256.</p><pre class="kcode" tabindex="0" role="group" aria-label="regress.py; scrolls sideways on a narrow screen"><code>"""Build once, run the same test with many seeds, and report."""
 import subprocess
 
 subprocess.run(["verilator", "--binary", "--timing", "-j", "4", "clamp_tb.sv", "-o", "clamp"],
@@ -207,19 +207,24 @@ subprocess.run(["verilator", "--binary", "--timing", "-j", "4", "clamp_tb.sv", "
 failed = []
 seeds = range(1, 11)
 for seed in seeds:
-    out = subprocess.run(["./obj_dir/clamp", f"+verilator+seed+{seed}"],
-                         capture_output=True, text=True, timeout=60).stdout
-    lines = [line for line in out.splitlines() if line.startswith(("PASS", "FAIL"))]
-    verdict = lines[0] if lines else "FAIL no verdict printed"
+    try:
+        run = subprocess.run(["./obj_dir/clamp", f"+verilator+seed+{seed}"],
+                             capture_output=True, text=True, timeout=60)
+        lines = [line for line in run.stdout.splitlines() if line.startswith(("PASS", "FAIL"))]
+        verdict = lines[0] if lines else "FAIL no verdict printed"
+        if run.returncode != 0:
+            verdict = f"FAIL exit code {run.returncode}"
+    except subprocess.TimeoutExpired:
+        verdict = "FAIL time limit reached"
     if verdict != "PASS":
         failed.append(seed)
-        print(f"seed {seed}: {verdict}")
+        print(f"clamp_tb seed {seed}: {verdict}")
 
 print(f"{len(seeds) - len(failed)} of {len(seeds)} seeds passed")
-</code></pre><p>Run with <code>python3 regress.py</code>:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>seed 1: FAIL draw 13: 108 + 148 gave 0, want 255
-seed 3: FAIL draw 197: 21 + 235 gave 0, want 255
-seed 5: FAIL draw 73: 223 + 33 gave 0, want 255
-seed 6: FAIL draw 98: 1 + 255 gave 0, want 255
+</code></pre><p>Run with <code>python3 regress.py</code>:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>clamp_tb seed 1: FAIL draw 13: 108 + 148 gave 0, want 255
+clamp_tb seed 3: FAIL draw 197: 21 + 235 gave 0, want 255
+clamp_tb seed 5: FAIL draw 73: 223 + 33 gave 0, want 255
+clamp_tb seed 6: FAIL draw 98: 1 + 255 gave 0, want 255
 6 of 10 seeds passed</code></pre><p>Every failing pair adds to 256. One seed alone had a good chance of missing it.</p>
 </div>
 </section>
@@ -244,7 +249,7 @@ seed 6: FAIL draw 98: 1 + 255 gave 0, want 255
 <p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
-<li data-kit-for="a">Not quite: the name of the testing, not the bug.</li>
+<li data-kit-for="a">Not quite: something that broke again is also called a regression, but here it means the runs.</li>
 <li data-kit-for="b" data-kit-right>Yes: old tests guard old behaviour.</li>
 <li data-kit-for="c">Not quite: it may collect coverage, but is not one.</li>
 </ul>

@@ -7,10 +7,10 @@ Figures and code: original. Drawn from the concept; nothing traced or copied.
 
 ## Sources
 
-- S1: lowRISC contributors, Verification methodology, OpenTitan, undated, https://opentitan.org/book/doc/contributing/dv/methodology/index.html. Access: free, no login, read on 2026-12-28. Licence: Apache-2.0 (project documentation). Copyright notice: Copyright lowRISC contributors; used as: cited, not quoted.
-- S2: lowRISC contributors, Development checklist, OpenTitan, undated, https://opentitan.org/book/doc/project_governance/checklist/index.html. Access: free, no login, read on 2026-12-28. Licence: Apache-2.0 (project documentation). Copyright notice: Copyright lowRISC contributors; used as: cited, not quoted.
+- S1: lowRISC contributors, Verification methodology, OpenTitan, undated, https://opentitan.org/book/doc/contributing/dv/methodology/index.html. Access: free, no login, read on 2026-12-28. Licence: not stated on the page. Copyright notice: none shown; used as: cited, not quoted.
+- S2: lowRISC contributors, Development checklist, OpenTitan, undated, https://opentitan.org/book/doc/project_governance/checklist/index.html. Access: free, no login, read on 2026-12-28. Licence: not stated on the page. Copyright notice: none shown; used as: cited, not quoted.
 - S3: Wikipedia contributors, Regression testing, Wikipedia, undated, https://en.wikipedia.org/wiki/Regression_testing. Access: free, no login, read on 2026-12-28. Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. Copyright notice: none shown; used as: cited, not quoted.
-- S4: Verilator authors, Verilator user's guide: simulation runtime arguments, Verilator, undated, https://verilator.org/guide/latest/exe_sim.html. Access: free, no login, read on 2026-12-28. Licence: not stated on the page. Copyright notice: none shown; used as: cited, not quoted.
+- S4: Verilator authors, Verilator user's guide: simulation runtime arguments, Verilator, undated, https://verilator.org/guide/latest/exe_sim.html. Access: free, no login, read on 2026-12-28. Licence: LGPL-3.0 or Artistic-2.0. Copyright notice: Copyright 2026 by Wilson Snyder; used as: cited, not quoted.
 
 Quoted words belong to their authors and stay under the licence named for their source; this repository's LICENSE does not cover them.
 
@@ -31,7 +31,7 @@ Quoted words belong to their authors and stay under the licence named for their 
 | 11 | Check yourself Q4: From Seeds and repeatable runs: the same seed, code and simulator give: the same values | S4 | +verilator+seed. | holds |
 
 Runs: knowledge-src/building-a-regression/regress.py, 2026-12-28, Verilator 5.053 devel: python3 regress.py built clamp_tb.sv with --binary --timing and ran seeds 1 to 10. The page shows the output without Verilator's report lines.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
+Check pass: independent checker (agent check), 2026-12-28, sources reopened and examples rerun. The writing session applied the findings; the changed text had no second independent pass.
 Domain pass: not needed.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.
