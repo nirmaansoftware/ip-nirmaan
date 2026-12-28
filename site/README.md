@@ -516,7 +516,7 @@ analytics, so items 3 to 5, 8, 15 and 17 to 19 are unchanged. What was and was n
 - **Facts:** every claim has a row in `docs/knowledge-factcheck/<slug>.md` for each lesson, with its check
   pass, domain pass decision and browser check recorded there.
 
-Writing hardware in Verilog and SystemVerilog, second part published 2026-12-09 (lessons rtl-01, rtl-02, rtl-06,
+Writing hardware in Verilog and SystemVerilog, second part published 2026-12-28 (lessons rtl-01, rtl-02, rtl-06,
 rtl-07 and rtl-08 set live in `scripts/knowledge_catalog/verilog-and-systemverilog.toml`, so all ten lessons are
 live; the course page, its notes, the glossary, the A to Z and the sitemap regenerated). No forms, cookies, keys
 or third-party loads, and no new favicon, 404 page or analytics, so items 3 to 5, 8, 15 and 17 to 19 are
