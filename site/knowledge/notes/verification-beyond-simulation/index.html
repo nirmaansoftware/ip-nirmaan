@@ -136,7 +136,7 @@
           <li aria-current="page">Course notes</li>
         </ol>
       </nav>
-      <p class="eyebrow">Course notes · 3 lessons</p>
+      <p class="eyebrow">Course notes · 4 lessons</p>
       <h1 class="page-head__title display" id="page-title">
         <span class="line"><span class="accent">Course notes</span></span>
       </h1>
@@ -149,7 +149,7 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="section__title display" id="notes-title">Verification beyond simulation</h2>
-      <p class="section__text">3 of 3 lessons have an "In one minute" section and 3 of 3 mark their words. Lessons written before these sections show only their title and link here.</p>
+      <p class="section__text">4 of 4 lessons have an "In one minute" section and 4 of 4 mark their words. Lessons written before these sections show only their title and link here.</p>
     </div>
     <div class="knotes">
     <article class="knotes__lesson" aria-labelledby="n-gate-level-simulation">
@@ -181,6 +181,20 @@
       <div class="kgloss__item"><dt>Isolation cell</dt><dd>An isolation cell on its output holds a known value. <a href="/knowledge/low-power-verification/#term-isolation-cell">From Low-power verification</a></dd></div>
       <div class="kgloss__item"><dt>Power gating</dt><dd>Power gating saves it by cutting the supply to a block that is not in use. <a href="/knowledge/low-power-verification/#term-power-gating">From Low-power verification</a></dd></div>
       <div class="kgloss__item"><dt>Retention register</dt><dd>A retention register keeps chosen state while the rest is off. <a href="/knowledge/low-power-verification/#term-retention-register">From Low-power verification</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-crossing-checks">
+      <h2 class="kroute__course" id="n-crossing-checks">3. <a href="/knowledge/crossing-checks/">Clock domain crossing checks</a></h2>
+      <p class="kroute__tag">Ordinary tests and timing analysis can miss crossing bugs, so crossings get their own checks.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Find crossings by structure, then check the protocol with assertions.</li>
+<li>Every exception needs a reason and a review.</li>
+<li>A clean report does not prove the crossing works.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Structural crossing check</dt><dd>A structural crossing check reads the design without running it. <a href="/knowledge/crossing-checks/#term-structural-crossing-check">From Clock domain crossing checks</a></dd></div>
     </dl>
     </article>
     <article class="knotes__lesson" aria-labelledby="n-emulation-and-fpga-prototypes">
