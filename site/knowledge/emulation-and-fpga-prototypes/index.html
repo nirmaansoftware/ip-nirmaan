@@ -46,7 +46,7 @@
 <link rel="prefetch" href="/knowledge/verification-beyond-simulation/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Verification beyond simulation","item":"https://ip.nirmaan.online/knowledge/verification-beyond-simulation/"},{"@type":"ListItem","position":5,"name":"Emulation and FPGA prototypes","item":"https://ip.nirmaan.online/knowledge/emulation-and-fpga-prototypes/"}]},{"@type":"LearningResource","name":"Emulation and FPGA prototypes","description":"When simulation is too slow, run the design in hardware.","url":"https://ip.nirmaan.online/knowledge/emulation-and-fpga-prototypes/","educationalLevel":"For engineers","timeRequired":"PT2M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Verification beyond simulation","url":"https://ip.nirmaan.online/knowledge/verification-beyond-simulation/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Verification beyond simulation","item":"https://ip.nirmaan.online/knowledge/verification-beyond-simulation/"},{"@type":"ListItem","position":5,"name":"Emulation and FPGA prototypes","item":"https://ip.nirmaan.online/knowledge/emulation-and-fpga-prototypes/"}]},{"@type":"LearningResource","name":"Emulation and FPGA prototypes","description":"When simulation is too slow, run the design in hardware.","url":"https://ip.nirmaan.online/knowledge/emulation-and-fpga-prototypes/","educationalLevel":"For engineers","timeRequired":"PT3M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Verification beyond simulation","url":"https://ip.nirmaan.online/knowledge/verification-beyond-simulation/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -125,7 +125,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/verification-beyond-simulation/">Verification beyond simulation</a></li><li aria-current="page">Emulation and FPGA prototypes</li></ol></nav>
-<p class="eyebrow">Lesson 4 of 4 in Verification beyond simulation · About 2 minutes · For engineers</p>
+<p class="eyebrow">Lesson 4 of 4 in Verification beyond simulation · About 3 minutes · For engineers</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Emulation and FPGA prototypes</h1>
@@ -146,13 +146,13 @@
 </div>
 </header>
 <!-- knav:jump -->
-<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (10)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">The same billion cycles</a></li><li><a href="#stop-1">The problem: software needs billions of cycles</a></li><li><a href="#stop-2">Two kinds of hardware</a></li><li><a href="#stop-3">What you give up</a></li><li><a href="#example">Worked example: working out a run time</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (10)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">The same billion cycles</a></li><li><a href="#stop-1">The problem: software needs a great many cycles</a></li><li><a href="#stop-2">Two kinds of hardware</a></li><li><a href="#stop-3">What you give up</a></li><li><a href="#example">Worked example: working out a run time</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
 <!-- /knav:jump -->
 <section class="band alt" id="warm-up">
 <div class="wrap">
 <h2>Warm-up</h2>
 <div class="quiz kone">
-<details><summary>From Gate-level simulation: why is it run on chosen tests only?</summary><p>It is slow.</p></details>
+<details><summary>From Gate-level simulation: what limits what it can show?</summary><p>It is slow, and only as good as the tests run.</p></details>
 </div>
 </div>
 </section>
@@ -171,7 +171,7 @@
 <button type="button" data-kit-back>Back</button>
 <button type="button" class="go" data-kit-next>Next</button>
 </div>
-<p data-kit-readout aria-live="polite">Predict how long each platform takes, then press Next.</p>
+<p data-kit-readout aria-live="polite">Predict how long each speed takes, then press Next.</p>
 </div>
 </div>
 <p class="cap">Arithmetic on assumed speeds, not measurements. </p>
@@ -179,8 +179,8 @@
 </section>
 <section class="band alt" id="stop-1">
 <div class="wrap">
-<h2>The problem: software needs billions of cycles</h2>
-<p>Booting an operating system takes far more cycles than a simulator can run in reasonable time.</p>
+<h2>The problem: software needs a great many cycles</h2>
+<p>Booting an operating system takes a very large number of cycles, more than a simulator can run in reasonable time.</p>
 </div>
 </section>
 <section class="band" id="stop-2">
@@ -196,7 +196,7 @@
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>What you give up</h2>
-<p>Both usually see only two values, so unknown initial state does not show, and neither models the timing of the real chip. A prototype shows only the signals chosen for probing.</p>
+<p>Both usually see only two values, so unknown initial state does not show, and neither models the timing of the real chip. A prototype usually shows only the signals chosen for probing.</p>
 </div>
 </section>
 <section class="band" id="example">
@@ -210,7 +210,7 @@
 <h2>Try it</h2>
 <p>A bug appears only after reset, because one flip-flop starts unknown. Will the emulator show it?</p>
 <div class="quiz kone">
-<details><summary>Show what happens</summary><p>Probably not: it starts at 0 or 1 like real hardware and carries on. A simulation with unknowns is the place to find it.</p></details>
+<details><summary>Show what happens</summary><p>Not necessarily. It starts at a definite 0 or 1, often the same one every run, so the run may never take the failing value that a real chip could. Look for it with unknowns in gate-level or X propagation simulation.</p></details>
 </div>
 </div>
 </section>
@@ -303,11 +303,12 @@
 <section class="band alt sources" id="sources">
 <div class="wrap">
 <details class="srcs">
-<summary><h2>Sources and dates</h2> <span class="srcs__count">(3)</span></summary>
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(4)</span></summary>
 <ol>
 <li><a href="https://en.wikipedia.org/wiki/Hardware_emulation">Hardware emulation</a>, Wikipedia, undated. Read on 28 December 2026.</li>
 <li><a href="https://en.wikipedia.org/wiki/FPGA_prototyping">FPGA prototyping</a>, Wikipedia, undated. Read on 28 December 2026.</li>
 <li><a href="https://en.wikipedia.org/wiki/Logic_simulation">Logic simulation</a>, Wikipedia, undated. Read on 28 December 2026.</li>
+<li><a href="https://opentitan.org/book/doc/getting_started/setup_fpga.html">FPGA setup</a>, OpenTitan, undated. Read on 28 December 2026.</li>
 </ol>
 <p class="checked">Last checked: 28 December 2026.</p>
 </details>
@@ -324,7 +325,7 @@
 <div class="wrap">
 <p class="pager__where">Lesson 4 of 4 in <a href="/knowledge/verification-beyond-simulation/">Verification beyond simulation</a></p>
 <div class="kpager">
-<a class="kpager__link kpager__prev" href="/knowledge/crossing-checks/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">Clock domain crossing checks</b><span class="kpager__teaser">Ordinary tests and timing analysis miss crossing bugs, so crossings get their own checks.</span></a>
+<a class="kpager__link kpager__prev" href="/knowledge/low-power-verification/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">Low-power verification</b><span class="kpager__teaser">Blocks that switch off bring new ways to fail: check the order of events.</span></a>
 <a class="kpager__link kpager__next" href="/knowledge/verification-beyond-simulation/" rel="next"><span class="kpager__dir">Back to the course</span><b class="kpager__name">Verification beyond simulation</b><span class="kpager__teaser">Every lesson in this course, on one page.</span></a>
 </div>
 </div>

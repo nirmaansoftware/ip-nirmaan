@@ -136,7 +136,7 @@
 <p><b>You will be able to</b></p>
 <ul>
 <li>predict what RTL and gates show for an unknown select</li>
-<li>explain what gate-level simulation adds to equivalence checking and timing analysis</li>
+<li>explain what gate-level simulation adds to equivalence checking</li>
 </ul>
 </div>
 <div class="kbefore" id="before">
@@ -184,7 +184,7 @@
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Unknowns and delays</h2>
-<p>RTL code can give a definite value when a control signal is unknown: this is <a href="/knowledge/widths-signedness-and-x/#term-x-optimism">X-optimism</a>. Gates often let the unknown through.</p><p>Delays can be added from a file in <dfn id="term-standard-delay-format">Standard Delay Format</dfn>, known as SDF. The main timing check is still static timing analysis, which does not depend on the tests.</p>
+<p>RTL code can give a definite value when a control signal is unknown: this is <a href="/knowledge/widths-signedness-and-x/#term-x-optimism">X-optimism</a>. Gates often let the unknown through.</p><p>Delays can be added from a file in <dfn id="term-standard-delay-format">Standard Delay Format</dfn>, known as SDF. The main timing check is still static timing analysis, which works out delays without a simulation run.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: without gates</summary>
 <p>Some simulators offer X propagation modes that show many such problems in RTL simulation.</p>
@@ -201,15 +201,15 @@ module pick (input wire sel, input wire a, input wire b, output reg y);
     else     y = b;    // an unknown sel also lands here
   end
 endmodule
-</code></pre><p>On the RTL it printed <code>sel=x a=0 b=1 y=1</code>. Yosys turned the module into NAND and NOT gates, and the same testbench on that netlist printed:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>sel=x a=0 b=1 y=x</code></pre>
+</code></pre><p>On the RTL it printed <code>sel=x a=0 b=1 y=1</code>. Yosys, told to use NAND gates, made this netlist: <code>y = NAND(NAND(a, sel), NAND(b, NOT sel))</code>. The same testbench on it printed:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>sel=x a=0 b=1 y=x</code></pre>
 </div>
 </section>
 <section class="band alt" id="try-it">
 <div class="wrap">
 <h2>Try it</h2>
-<p>Both a and b are 1 and sel is unknown. What do these gates show?</p>
+<p>In that netlist both a and b are 1 and sel is unknown. What does the simulator show for y?</p>
 <div class="quiz kone">
-<details><summary>Show what happens</summary><p>Still x: each NAND path sees an unknown, although a real circuit built as a plain selector would be expected to give 1. Gate runs can also be too pessimistic.</p></details>
+<details><summary>Show what happens</summary><p>Still x. The simulator treats the unknowns on the two paths separately, but real hardware, with sel either 0 or 1, gives 1. So gate runs can also be too pessimistic, and another choice of gates can show 1 here.</p></details>
 </div>
 </div>
 </section>
@@ -284,7 +284,7 @@ endmodule
 <ul class="kmin">
 <li>Gate-level simulation reruns tests on the netlist.</li>
 <li>It can show unknowns that RTL simulation hides.</li>
-<li>It is slow, so it is used on chosen tests.</li>
+<li>It is slow, and only as good as the tests run.</li>
 </ul>
 </div>
 </section>
@@ -302,13 +302,14 @@ endmodule
 <section class="band alt sources" id="sources">
 <div class="wrap">
 <details class="srcs">
-<summary><h2>Sources and dates</h2> <span class="srcs__count">(5)</span></summary>
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(6)</span></summary>
 <ol>
 <li><a href="https://en.wikipedia.org/wiki/Formal_equivalence_checking">Formal equivalence checking</a>, Wikipedia, undated. Read on 28 December 2026.</li>
 <li><a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">Verification methodology</a>, OpenTitan, undated. Read on 28 December 2026.</li>
 <li><a href="https://en.wikipedia.org/wiki/Standard_Delay_Format">Standard Delay Format</a>, Wikipedia, undated. Read on 28 December 2026.</li>
 <li><a href="https://en.wikipedia.org/wiki/Logic_simulation">Logic simulation</a>, Wikipedia, undated. Read on 28 December 2026.</li>
 <li><a href="https://steveicarus.github.io/iverilog/usage/vvp_flags.html">VVP command line flags</a>, Icarus Verilog documentation, undated. Read on 28 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Static_timing_analysis">Static timing analysis</a>, Wikipedia, undated. Read on 28 December 2026.</li>
 </ol>
 <p class="checked">Last checked: 28 December 2026.</p>
 </details>
