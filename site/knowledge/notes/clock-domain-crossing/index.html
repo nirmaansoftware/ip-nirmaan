@@ -178,7 +178,7 @@
 </ul>
       <h3>Words in this lesson</h3>
     <dl class="kgloss">
-      <div class="kgloss__item"><dt>MTBF</dt><dd>MTBF, mean time between failures, measures how often the second flip-flop still sees an unsettled value. <a href="/knowledge/metastability-and-the-two-flop-synchronizer/#term-mtbf">From Metastability and the two-flop synchronizer</a></dd></div>
+      <div class="kgloss__item"><dt>MTBF</dt><dd>MTBF, mean time between failures, estimates the average time between cases where the second flip-flop still sees an unsettled value. <a href="/knowledge/metastability-and-the-two-flop-synchronizer/#term-mtbf">From Metastability and the two-flop synchronizer</a></dd></div>
       <div class="kgloss__item"><dt>Two-flop synchronizer</dt><dd>A two-flop synchronizer is two flip-flops in a row on the receiving clock, with nothing between them. <a href="/knowledge/metastability-and-the-two-flop-synchronizer/#term-two-flop-synchronizer">From Metastability and the two-flop synchronizer</a></dd></div>
     </dl>
     </article>
@@ -217,7 +217,7 @@
       <ul class="kmin">
 <li>Data stays in memory; pointers cross.</li>
 <li>Gray code plus two flip-flops on each pointer.</li>
-<li>Full and empty may be late, never early.</li>
+<li>Full and empty rise at once and may clear late.</li>
 </ul>
       <h3>Words in this lesson</h3>
     <dl class="kgloss">
@@ -229,7 +229,7 @@
       <p class="kroute__tag">Let reset start at once, and let it end on a clock edge.</p>
       <h3>In one minute</h3>
       <ul class="kmin">
-<li>Assert at once, release on an edge.</li>
+<li>Assert at once, release on an edge, and check what else sees the reset start.</li>
 <li>One reset synchronizer for each clock.</li>
 <li>Resetting one side of a crossing needs thought.</li>
 </ul>
@@ -243,7 +243,7 @@
       <p class="kroute__tag">A simulator changes every bit at one tidy instant. Silicon does not.</p>
       <h3>In one minute</h3>
       <ul class="kmin">
-<li>Ordinary simulation hides crossing bugs.</li>
+<li>Ordinary simulation can hide crossing bugs.</li>
 <li>Random delays give it a chance to see them.</li>
 <li>Also check the structure of every crossing.</li>
 </ul>

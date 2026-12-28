@@ -46,7 +46,7 @@
 <link rel="prefetch" href="/knowledge/the-asynchronous-fifo/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Clock domain crossing","item":"https://ip.nirmaan.online/knowledge/clock-domain-crossing/"},{"@type":"ListItem","position":5,"name":"Crossing many bits","item":"https://ip.nirmaan.online/knowledge/crossing-many-bits/"}]},{"@type":"LearningResource","name":"Crossing many bits","description":"Each bit crosses on its own, so together they can tell a story that never happened.","url":"https://ip.nirmaan.online/knowledge/crossing-many-bits/","educationalLevel":"For engineers","timeRequired":"PT3M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Clock domain crossing","url":"https://ip.nirmaan.online/knowledge/clock-domain-crossing/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Clock domain crossing","item":"https://ip.nirmaan.online/knowledge/clock-domain-crossing/"},{"@type":"ListItem","position":5,"name":"Crossing many bits","item":"https://ip.nirmaan.online/knowledge/crossing-many-bits/"}]},{"@type":"LearningResource","name":"Crossing many bits","description":"Each bit crosses on its own, so together they can tell a story that never happened.","url":"https://ip.nirmaan.online/knowledge/crossing-many-bits/","educationalLevel":"For engineers","timeRequired":"PT4M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Clock domain crossing","url":"https://ip.nirmaan.online/knowledge/clock-domain-crossing/"}}]}</script>
 <!-- /knav:ld -->
 <style>@layer pages{.kcode{margin:var(--s2) 0;max-width:100%;overflow-x:auto;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}}</style>
 </head>
@@ -126,7 +126,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/clock-domain-crossing/">Clock domain crossing</a></li><li aria-current="page">Crossing many bits</li></ol></nav>
-<p class="eyebrow">Lesson 4 of 7 in Clock domain crossing · About 3 minutes · For engineers</p>
+<p class="eyebrow">Lesson 4 of 7 in Clock domain crossing · About 4 minutes · For engineers</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Crossing many bits</h1>
@@ -181,22 +181,22 @@
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>The problem: bits do not arrive together</h2>
-<p>Wires differ in length and each synchronizer decides for itself. A receiver that samples during a change may take some old bits and some new ones.</p>
+<p>Wires differ in length and each synchronizer decides for itself. A receiver that samples during a change may take some old bits and some new ones.</p><p>The same holds for separate control signals that logic needs to change together. And synchronize each signal in one place only, or two copies may disagree.</p>
 </div>
 </section>
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Gray code</h2>
-<p>In <a href="/knowledge/k-maps/#term-gray-code">Gray code</a> neighbouring values differ in one bit. A counter sent in Gray code can only be read as the old count or the new one. It helps only when the value moves one step at a time.</p>
+<p>In <a href="/knowledge/k-maps/#term-gray-code">Gray code</a> neighbouring values differ in one bit. A counter sent in Gray code can only be read as the old count or the new one. It helps only when the value moves one step per sending edge, including from the last value back to the first: a counter from 0 to 9 in ordinary Gray code changes three bits when it wraps.</p><p>Two more rules. Store the Gray value in a flip-flop on the sending clock first, so the synchronizer never reads the glitching XOR gates. And limit the wire delay in the timing tool, so the bits arrive within one sending period of each other. Do not only tell the tool to ignore these paths.</p>
 </div>
 </section>
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Holding the bus</h2>
-<p>For any other data, keep the bus still and send one flag through a synchronizer. When the flag arrives, the bus has long been stable, so the receiver reads it without synchronizers. This is often called a <dfn id="term-mcp-synchronizer">multi-cycle path synchronizer</dfn>.</p>
+<p>For any other data, put it in flip-flops, keep it still and send a flag that toggles through a synchronizer. The receiver copies the data only when it sees the synchronized flag change, so the data needs no synchronizers. The timing tool must check that the data wires are not slower than the flag. This is often called a <dfn id="term-mcp-synchronizer">multi-cycle path synchronizer</dfn>.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: flow</summary>
-<p>The sender must not change the bus until the receiver has taken it, so this suits slow traffic such as settings and status.</p>
+<p>The sender holds the data until an answer flag comes back, so this suits slow traffic such as settings and status.</p>
 </details>
 </div>
 </section>

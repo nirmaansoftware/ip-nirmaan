@@ -17,16 +17,16 @@ Quoted words belong to their authors and stay under the licence named for their 
 | # | Claim as on the page | Source | Where in the source | Verdict |
 |---|---|---|---|---|
 | 1 | A clock domain and a crossing, and that asynchronous domains cause reliability problems | S1 | Opening section and Clock domains. | holds |
-| 2 | Signals between unrelated clocks will sometimes violate setup and hold | S2 | Introduction. | holds |
+| 2 | Signals between unrelated clocks will sometimes violate setup and hold | S2 | Opening section, Clock Domain Crossing. | holds |
 | 3 | The thread comparison | this lesson | Analogy of our own. | holds |
-| 4 | Run output shown | S1 | Own run of drift_tb.sv. | holds |
+| 4 | Run output shown | this lesson | Own run of drift_tb.sv. | holds |
 | 5 | Check yourself Q1: A clock domain is: the flip-flops on one clock and their logic | S1 | Clock domains. | holds |
 | 6 | Check yourself Q2: A crossing is: a signal used in a domain other than the one that drives it | S1 | Opening section. | holds |
-| 7 | Check yourself Q3: With unrelated clocks, a change can arrive: at any point of the other clock's period | S2 | Clock domain crossing, introduction. | holds |
+| 7 | Check yourself Q3: With unrelated clocks, a change can arrive: at any point of the other clock's period | S2 | Opening section, Clock Domain Crossing. | holds |
 | 8 | Check yourself Q4: From Setup and hold time: data must be stable: around the clock edge | this site | Recall of an earlier lesson; see the fact-check file of setup-and-hold. | holds |
 
 Runs: knowledge-src/two-clocks-two-worlds/drift_tb.sv, 2026-12-28, Verilator 5.053 devel: lint with --lint-only -Wall --timing clean; built with --binary --timing and run. The page shows the output without Verilator's report lines.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
-Domain pass: not needed.
+Check pass: independent checker (agent check), 2026-12-28, sources reopened and examples rerun. The writing session applied the findings; the changed text had no second independent pass.
+Domain pass: clock domain crossing reviewer (agent check), 2026-12-28, separate from the check pass. Findings applied by the writing session.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

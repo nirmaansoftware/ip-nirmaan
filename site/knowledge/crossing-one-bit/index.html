@@ -130,7 +130,7 @@
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Crossing one bit</h1>
-<p class="lead" id="in-one-line">A synchronizer passes a signal that stays put long enough; a pulse must first be turned into a change of level.</p>
+<p class="lead" id="in-one-line">A synchronizer passes a signal that stays put long enough, longer than one receiving period with some margin; a pulse must first be turned into a change of level.</p>
 </div>
 <div class="kgoals" id="goals">
 <p><b>You will be able to</b></p>
@@ -153,7 +153,7 @@
 <div class="wrap">
 <h2>Warm-up</h2>
 <div class="quiz kone">
-<details><summary>From Metastability and the two-flop synchronizer: how many destination edges may pass before a change appears?</summary><p>One or two.</p></details>
+<details><summary>From Metastability and the two-flop synchronizer: on which destination edge after a change does it appear?</summary><p>The second, or the third.</p></details>
 </div>
 </div>
 </section>
@@ -182,7 +182,7 @@
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>The problem: the receiver is not looking</h2>
-<p>A one-cycle pulse on a fast clock may be shorter than the slow clock period. No synchronizer can capture what is over before an edge comes.</p>
+<p>A one-cycle pulse on a fast clock may be shorter than the slow clock period. Flip-flops clocked only by the slow clock cannot capture what is over before an edge comes.</p>
 </div>
 </section>
 <section class="band" id="stop-2">
@@ -191,7 +191,7 @@
 <p>A <dfn id="term-toggle-synchronizer">toggle synchronizer</dfn> flips a level on each pulse at the source, synchronizes the level, and makes a pulse again when the level changes at the destination.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: the limit</summary>
-<p>Pulses must be far enough apart for the slow side to see each flip. Two flips between two edges cancel out. A sender that cannot promise a gap needs an acknowledge coming back.</p>
+<p>Pulses must be far enough apart for the slow side to see each flip. Flips need that same gap: two flips between two edges cancel out. A sender that cannot promise a gap needs an acknowledge coming back.</p>
 </details>
 </div>
 </section>

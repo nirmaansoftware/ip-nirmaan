@@ -136,7 +136,7 @@
 <p><b>You will be able to</b></p>
 <ul>
 <li>trace a word from the writing domain to the reading domain</li>
-<li>explain why full and empty may be late but stay safe</li>
+<li>explain why full and empty may clear late and stay safe</li>
 </ul>
 </div>
 <div class="kbefore" id="before">
@@ -197,7 +197,7 @@
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Late is safe</h2>
-<p>Each side sees an old copy of the other's pointer. The writer may think the buffer is still full after a word has left; the reader may think it empty after a word has arrived. Both err toward waiting.</p>
+<p>Full and empty rise at once when your own side fills or drains the buffer. They may be slow to fall, never slow to rise. Each side sees an old copy of the other's pointer. The writer may think the buffer is still full after a word has left; the reader may think it empty after a word has arrived. Both err toward waiting.</p><p>The pointer wires need the same delay limit as any Gray crossing. This model sets its starting values with <code>initial</code>; a real chip needs a reset, and both sides must be in reset at the same time, each released on its own clock. Resetting one side alone corrupts the buffer.</p>
 </div>
 </section>
 <section class="band" id="example">
@@ -265,7 +265,7 @@ writer found the buffer full on 16 edges</code></pre><p>Every word arrived in or
 <h2>Try it</h2>
 <p>The reader has just taken a word from a full buffer. Can the writer write on its very next edge?</p>
 <div class="quiz kone">
-<details><summary>Show what happens</summary><p>Usually not. The new read pointer takes two write edges to arrive, so full stays high for a moment.</p></details>
+<details><summary>Show what happens</summary><p>No. The new read pointer takes two write edges to arrive, so full stays high for a moment.</p></details>
 </div>
 </div>
 </section>
@@ -340,7 +340,7 @@ writer found the buffer full on 16 edges</code></pre><p>Every word arrived in or
 <ul class="kmin">
 <li>Data stays in memory; pointers cross.</li>
 <li>Gray code plus two flip-flops on each pointer.</li>
-<li>Full and empty may be late, never early.</li>
+<li>Full and empty rise at once and may clear late.</li>
 </ul>
 </div>
 </section>

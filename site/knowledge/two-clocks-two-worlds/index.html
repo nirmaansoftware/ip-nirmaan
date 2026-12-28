@@ -46,7 +46,7 @@
 <link rel="prefetch" href="/knowledge/metastability-and-the-two-flop-synchronizer/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Clock domain crossing","item":"https://ip.nirmaan.online/knowledge/clock-domain-crossing/"},{"@type":"ListItem","position":5,"name":"Two clocks, two worlds","item":"https://ip.nirmaan.online/knowledge/two-clocks-two-worlds/"}]},{"@type":"LearningResource","name":"Two clocks, two worlds","description":"When two clocks have no fixed relation, a signal can change at any moment the other side looks.","url":"https://ip.nirmaan.online/knowledge/two-clocks-two-worlds/","educationalLevel":"For engineers","timeRequired":"PT3M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Clock domain crossing","url":"https://ip.nirmaan.online/knowledge/clock-domain-crossing/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Clock domain crossing","item":"https://ip.nirmaan.online/knowledge/clock-domain-crossing/"},{"@type":"ListItem","position":5,"name":"Two clocks, two worlds","item":"https://ip.nirmaan.online/knowledge/two-clocks-two-worlds/"}]},{"@type":"LearningResource","name":"Two clocks, two worlds","description":"When two clocks have no fixed relation, a signal can change at any moment the other side looks.","url":"https://ip.nirmaan.online/knowledge/two-clocks-two-worlds/","educationalLevel":"For engineers","timeRequired":"PT4M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Clock domain crossing","url":"https://ip.nirmaan.online/knowledge/clock-domain-crossing/"}}]}</script>
 <!-- /knav:ld -->
 <style>@layer pages{.kcode{margin:var(--s2) 0;max-width:100%;overflow-x:auto;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}}</style>
 </head>
@@ -126,7 +126,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/clock-domain-crossing/">Clock domain crossing</a></li><li aria-current="page">Two clocks, two worlds</li></ol></nav>
-<p class="eyebrow">Lesson 1 of 7 in Clock domain crossing · About 3 minutes · For engineers</p>
+<p class="eyebrow">Lesson 1 of 7 in Clock domain crossing · About 4 minutes · For engineers</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Two clocks, two worlds</h1>
@@ -153,13 +153,13 @@
 <div class="wrap">
 <h2>Edges that drift</h2>
 <div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 612 72" style="min-width:26rem" role="img" aria-label="With periods 20 and 26, the gap from the last A edge to each B edge is 3, 9, 15, 1, 7 and 13." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Since A edge</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">B at 13</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">3</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">B at 39</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">9</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">B at 65</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">15</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">B at 91</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">1</text></g><g data-kit-at="4"><text x="560" y="22" font-weight="bold">B at 117</text><rect x="511" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="560" y="56">7</text></g></svg></div>
+<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 612 72" style="min-width:26rem" role="img" aria-label="With periods 20 and 26, the gap from the last A edge to the first five B edges is 3, 9, 15, 1 and 7." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Since A edge</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">B at 13</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">3</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">B at 39</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">9</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">B at 65</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">15</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">B at 91</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">1</text></g><g data-kit-at="4"><text x="560" y="22" font-weight="bold">B at 117</text><rect x="511" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="560" y="56">7</text></g></svg></div>
 <ol data-kit-steps>
 <li>B looks 3 time units after A changed.</li>
 <li>Now 9 units after.</li>
 <li>Now 15.</li>
 <li>Now only 1. A change made at that A edge has had almost no time.</li>
-<li>7. The gap keeps moving through every value.</li>
+<li>7. The gap keeps changing, and sometimes it is tiny.</li>
 </ol>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
@@ -191,7 +191,7 @@
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>A software comparison</h2>
-<p>It resembles two threads sharing a variable with no lock: each runs at its own pace. The likeness is limited. A thread reads an old or new value; a flip-flop sampled at the wrong moment can be neither for a while.</p>
+<p>It resembles two threads sharing a variable with no lock: each runs at its own pace. The likeness is limited. A thread usually reads an old or new value; a flip-flop sampled at the wrong moment can be neither for a while.</p>
 </div>
 </section>
 <section class="band" id="example">
@@ -224,7 +224,7 @@ B edge at 39 comes 9 after the latest A edge
 B edge at 65 comes 15 after the latest A edge
 B edge at 91 comes 1 after the latest A edge
 B edge at 117 comes 7 after the latest A edge
-B edge at 143 comes 13 after the latest A edge</code></pre><p>The <a href="/knowledge/setup-and-hold/">setup and hold</a> window of a flip-flop sits at a fixed place around each B edge. A gap that takes every value will sometimes put a change inside it.</p>
+B edge at 143 comes 13 after the latest A edge</code></pre><p>The <a href="/knowledge/setup-and-hold/">setup and hold</a> window of a flip-flop sits at a fixed place around each B edge. The periods 20 and 26 only imitate drift, because this pattern repeats. With truly unrelated clocks the gap can be any value, so a change will sometimes fall inside it.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">

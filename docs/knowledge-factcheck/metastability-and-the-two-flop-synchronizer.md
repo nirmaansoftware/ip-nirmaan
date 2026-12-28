@@ -17,18 +17,19 @@ Quoted words belong to their authors and stay under the licence named for their 
 
 | # | Claim as on the page | Source | Where in the source | Verdict |
 |---|---|---|---|---|
-| 1 | Metastability can persist for an unbounded time | S1 | Opening section. | holds |
-| 2 | Synchronizer chains reduce its likelihood at the cost of latency | S1 | Synchronizer circuits. | holds |
-| 3 | MTBF rises exponentially with settling time and falls with clock and data rates | S2 | MTBF Calculations. | holds |
-| 4 | A two flip-flop synchronizer, and a third stage when MTBF is too low | S3 | 2-FF and 3-FF synchronizer. | holds |
-| 5 | Run output shown | S3 | Own run of sync_tb.sv. | holds |
-| 6 | Check yourself Q1: A synchronizer's job is to: make failure very unlikely | S1 | Synchronizer circuits. | holds |
-| 7 | Check yourself Q2: MTBF grows when: the settling time grows | S2 | Increasing MTBF. | holds |
-| 8 | Check yourself Q3: After a change at the input, the output follows: after one or two destination edges | S3 | 2-FF synchronizer. | holds |
-| 9 | Check yourself Q4: From Flip-flops: a flip-flop takes its input: at a clock edge | this site | Recall of an earlier lesson; see the fact-check file of flip-flops. | holds |
+| 1 | A change appears on the second destination edge after it, or the third; tools must be told which flip-flops form a synchronizer | this lesson | Domain pass reasoning. | holds |
+| 2 | Metastability can persist for an unbounded time | S1 | Opening section. | holds |
+| 3 | Synchronizer chains reduce its likelihood at the cost of latency | S1 | Synchronizer circuits. | holds |
+| 4 | MTBF rises exponentially with settling time and falls with clock and data rates | S2 | MTBF Calculations. | holds |
+| 5 | A two flip-flop synchronizer, and a third stage when MTBF is too low | S3 | 2-FF and 3-FF synchronizer. | holds |
+| 6 | Run output shown | this lesson | Own run of sync_tb.sv. | holds |
+| 7 | Check yourself Q1: A synchronizer's job is to: make failure very unlikely | S1 | Synchronizer circuits. | holds |
+| 8 | Check yourself Q2: MTBF grows when: the settling time grows | S2 | Increasing MTBF. | holds |
+| 9 | Check yourself Q3: After a change at the input, the output follows: on the second destination edge, or the third | S3 | 2-FF synchronizer. | holds |
+| 10 | Check yourself Q4: From Flip-flops: a flip-flop takes its input: at a clock edge | this site | Recall of an earlier lesson; see the fact-check file of flip-flops. | holds |
 
 Runs: knowledge-src/metastability-and-the-two-flop-synchronizer/sync_tb.sv, 2026-12-28, Verilator 5.053 devel: lint with --lint-only -Wall --timing clean; built with --binary --timing and run. The page shows the output without Verilator's report lines.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
-Domain pass: not needed.
+Check pass: independent checker (agent check), 2026-12-28, sources reopened and examples rerun. The writing session applied the findings; the changed text had no second independent pass.
+Domain pass: clock domain crossing reviewer (agent check), 2026-12-28, separate from the check pass. Findings applied by the writing session.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

@@ -198,7 +198,7 @@
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Crossings made by resets</h2>
-<p>Resetting only one side of a crossing is a crossing too. The OpenTitan pulse synchronizer warns that resetting one domain alone may create a pulse at the other.</p>
+<p>Starting a reset can also cause trouble. If only the sender is reset, its outputs change at a random moment, and a receiver that is still running may catch the change. Reset both, or block the path first. The timing tool must also check that a released reset reaches every flip-flop in time.</p><p>Resetting only one side of a crossing is a crossing too. The OpenTitan pulse synchronizer warns that resetting one domain alone may create a pulse at the other.</p>
 </div>
 </section>
 <section class="band" id="example">
@@ -314,7 +314,7 @@ t=65 local reset released</code></pre>
 <div class="wrap">
 <h2>In one minute</h2>
 <ul class="kmin">
-<li>Assert at once, release on an edge.</li>
+<li>Assert at once, release on an edge, and check what else sees the reset start.</li>
 <li>One reset synchronizer for each clock.</li>
 <li>Resetting one side of a crossing needs thought.</li>
 </ul>

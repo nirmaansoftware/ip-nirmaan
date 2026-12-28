@@ -16,18 +16,19 @@ Quoted words belong to their authors and stay under the licence named for their 
 
 | # | Claim as on the page | Source | Where in the source | Verdict |
 |---|---|---|---|---|
-| 1 | Separate synchronizers on a binary value can give incoherent data | S1 | Gray code encoding. | holds |
-| 2 | Gray code makes the received value the current or previous count | S1 | Gray code encoding. | holds |
-| 3 | A held data bus with one synchronized control bit | S1 | Multi-cycle path. | holds |
-| 4 | Multi-bit signals need their own crossing method | S2 | Multi-bit signals. | holds |
-| 5 | Run output shown | S1 | Own run of gray_tb.sv. | holds |
-| 6 | Check yourself Q1: Synchronizing each bit of a binary counter can give: a value that never existed | S1 | Gray code encoding. | holds |
-| 7 | Check yourself Q2: Gray code works for: counting up or down by one | S1 | Gray code encoding. | holds |
-| 8 | Check yourself Q3: With a held bus, what is synchronized?: one control bit | S1 | Multi-cycle path. | holds |
-| 9 | Check yourself Q4: From Metastability and the two-flop synchronizer: the change may appear: at this edge or the next | S2 | Lecture text on multi-bit crossing. | holds |
+| 1 | Gray values are registered before crossing, their wire delay is limited, the wrap must also step one bit, and related control signals are not synchronized separately | this lesson | Domain pass reasoning, tested: a late Gray bit with a shorter sending period gave bad values. | holds |
+| 2 | Separate synchronizers on a binary value can give incoherent data | S1 | Gray code encoding. | holds |
+| 3 | Gray code makes the received value the current or previous count | S1 | Gray code encoding. | holds |
+| 4 | A held data bus with one synchronized control bit | S1 | Multi-cycle path. | holds |
+| 5 | Multi-bit signals need their own crossing method | S2 | Data Coherency. | holds |
+| 6 | Run output shown | this lesson | Own run of gray_tb.sv. | holds |
+| 7 | Check yourself Q1: Synchronizing each bit of a binary counter can give: a value that never existed | S1 | Gray code encoding. | holds |
+| 8 | Check yourself Q2: Gray code works for: counting up or down by one | S1 | Gray code encoding. | holds |
+| 9 | Check yourself Q3: With a held bus, what is synchronized?: one control bit | S1 | Multi-cycle path. | holds |
+| 10 | Check yourself Q4: From Metastability and the two-flop synchronizer: the change may appear: at this edge or the next | S2 | Data Coherency. | holds |
 
 Runs: knowledge-src/crossing-many-bits/gray_tb.sv, 2026-12-28, Verilator 5.053 devel: lint with --lint-only -Wall --timing clean; built with --binary --timing and run. The page shows the output without Verilator's report lines.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
-Domain pass: not needed.
+Check pass: independent checker (agent check), 2026-12-28, sources reopened and examples rerun. The writing session applied the findings; the changed text had no second independent pass.
+Domain pass: clock domain crossing reviewer (agent check), 2026-12-28, separate from the check pass. Findings applied by the writing session.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.
