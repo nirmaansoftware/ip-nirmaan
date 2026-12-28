@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noise, and why digital uses margins · IP Nirmaan Knowledge</title>
+<meta name="description" content="Senders promise more than receivers need, and the gap absorbs the noise.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/noise-margins/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/noise-margins/">
+<meta property="og:title" content="Noise, and why digital uses margins">
+<meta property="og:description" content="Senders promise more than receivers need, and the gap absorbs the noise.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion: plots keep a readable size and scroll sideways on a phone. */
+@layer pages {
+  .kpic svg.kd-plot { display: block; width: 100%; height: auto; min-width: 28rem; max-width: 36rem; font-family: var(--mono); font-size: 12px; }
+  .kpic .kd text { stroke: var(--paper); stroke-width: 3; paint-order: stroke; }
+  .kpic .kd-pl-guide { stroke-width: 1; stroke-dasharray: 4 3; }
+  .kscroll { overflow-x: auto; max-width: 100%; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Noise, and why digital uses margins","item":"https://ip.nirmaan.online/knowledge/noise-margins/"}]},{"@type":"LearningResource","name":"Noise, and why digital uses margins","description":"Senders promise more than receivers need, and the gap absorbs the noise.","url":"https://ip.nirmaan.online/knowledge/noise-margins/","educationalLevel":"For students","timeRequired":"PT11M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Electricity for chips</li><li aria-current="page">Noise, and why digital uses margins</li></ol></nav>
+<p class="eyebrow">Lesson 7 of 7 in Electricity for chips · About 11 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Electricity for chips, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Noise, and why digital uses margins</h1>
+<p class="lead" id="in-one-line">Every wire picks up some unwanted voltage, so a chip's outputs promise levels safely past what its inputs need, and that gap is how much noise a bit can take and still be read right.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute the high and low noise margins from VOH, VIH, VIL and VOL;</li>
+<li>predict whether a signal with added noise is still read correctly;</li>
+<li>explain why outputs have tighter limits than inputs, and compute how long a slow RC edge spends in the forbidden zone.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> RC charging: why every wire is slow and A signal is a voltage: analog and digital.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (12)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">A noisy 0, 1, 0</a></li><li><a href="#stop-1">Noise: voltage nobody sent</a></li><li><a href="#stop-2">What a receiver needs: VIL, VIH and the forbidden zone</a></li><li><a href="#stop-3">What a sender promises: VOL and VOH</a></li><li><a href="#stop-4">Noise margins</a></li><li><a href="#stop-5">A slow edge spends time in the forbidden zone</a></li><li><a href="#example">Worked example: the picture's margins, then a slow edge</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>From A signal is a voltage: with one dividing line at 0.5 V, how is 0.48 V read?</summary><p>As 0, but only just: it is below the line, and 0.02 V of noise would lift it to 0.5 V, which reads 1.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>A noisy 0, 1, 0</h2>
+<p>A sender puts three bits (each a 0 or a 1) on a wire, with a 1.0 V supply: 0.1 V for a 0, 0.9 V for a 1 (teaching model, not a real logic family). The receiver reads 0.35 V or less as 0 and 0.65 V or more as 1; between them no reading is certain (stop 2). On the way, noise, a voltage nobody sent, is added; the receiver reads the wire six times.</p>
+<div class="panel kpic" id="ec07-player" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="Levels plot">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-plot" id="ec07-levels" viewBox="0 0 518.8 324" role="img" aria-label="A 0, 1, 0 sent with no noise: 0.1 V (VOL) for each 0 and 0.9 V (VOH) for the 1, over 3 ns. Between VIL, 0.35 V, and VIH, 0.65 V, lies the forbidden zone. Drawn to explain; not a simulation run."><g class="kd-pl-state" id="ec07-levels-s0" data-state="0"><text class="kd-pl-title" x="4" y="18" text-anchor="start">voltage</text><text class="kd-pl-title" x="276" y="290" text-anchor="middle">time</text><text class="kd-pl-tick" x="76" y="268" text-anchor="middle">0 s</text><text class="kd-pl-tick" x="209.3" y="268" text-anchor="middle">1 ns</text><text class="kd-pl-tick" x="342.7" y="268" text-anchor="middle">2 ns</text><text class="kd-pl-tick" x="476" y="268" text-anchor="middle">3 ns</text><text class="kd-pl-tick" x="68" y="254" text-anchor="end">0 V</text><text class="kd-pl-tick" x="68" y="210" text-anchor="end">200 mV</text><text class="kd-pl-tick" x="68" y="166" text-anchor="end">400 mV</text><text class="kd-pl-tick" x="68" y="122" text-anchor="end">600 mV</text><text class="kd-pl-tick" x="68" y="78" text-anchor="end">800 mV</text><text class="kd-pl-tick" x="68" y="34" text-anchor="end">1 V</text><path class="kd-tick" d="M76 250v5M209.3 250v5M342.7 250v5M476 250v5M76 250h-5M76 206h-5M76 162h-5M76 118h-5M76 74h-5M76 30h-5"/><path class="kd-pl-axis" d="M76 30V250H476"/><g class="kd-pl-band" data-axis="y" data-from="350 mV" data-to="650 mV"><rect class="kd-pl-area" x="76" y="107" width="400" height="66"/><text class="kd-pl-ann" x="82" y="121" text-anchor="start">forbidden zone</text></g><g class="kd-pl-hline" data-y="100 mV"><path class="kd-pl-rule" d="M76 228H476"/><text class="kd-pl-ann" x="472" y="223" text-anchor="end">VOL, 100 mV</text></g><g class="kd-pl-hline" data-y="350 mV"><path class="kd-pl-rule" d="M76 173H476"/><text class="kd-pl-ann" x="472" y="168" text-anchor="end">VIL, 350 mV</text></g><g class="kd-pl-hline" data-y="650 mV"><path class="kd-pl-rule" d="M76 107H476"/><text class="kd-pl-ann" x="472" y="102" text-anchor="end">VIH, 650 mV</text></g><g class="kd-pl-hline" data-y="900 mV"><path class="kd-pl-rule" d="M76 52H476"/><text class="kd-pl-ann" x="472" y="47" text-anchor="end">VOH, 900 mV</text></g><g class="kd-pl-series" data-series="sent" data-model="steps"><polyline class="kd-pl-curve" points="76,228 209.3,228 209.3,52 342.7,52 342.7,228 476,228"/><text class="kd-pl-name" x="482" y="232" text-anchor="start">sent</text></g></g><text class="kd-note" x="4" y="316" text-anchor="start">Drawn to explain; not a simulation run</text></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Pick the noise">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="2">0.1 V</button>
+<button type="button" data-kit-at="0">0.2 V</button>
+<button type="button" data-kit-at="1">0.3 V</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">The 1 is sent at 0.9 V, and the noise pulls it down by as much as 0.2 V. Predict whether the receiver still reads a 1, then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="Noise plots" data-kit-answer>
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-plot" id="ec07-noise" viewBox="0 0 547.6 1062" role="img" aria-label="The same 0, 1, 0 with 0.1, 0.2 and 0.3 V of noise, read at six samples. With 0.1 or 0.2 V every sample reads right: 0, 0, 1, 1, 0, 0. With 0.3 V the first, fourth and fifth samples, at 0.4, 0.6 and 0.4 V, are in the forbidden zone: not certain. Drawn to explain; not a simulation run."><g class="kd-pl-state" id="ec07-noise-s0" data-state="0"><text class="kd-pl-caption" x="4" y="16" text-anchor="start">0.1 V of noise</text><text class="kd-pl-title" x="4" y="42" text-anchor="start">voltage</text><text class="kd-pl-title" x="276" y="336" text-anchor="middle">time</text><text class="kd-pl-tick" x="76" y="314" text-anchor="middle">0 s</text><text class="kd-pl-tick" x="209.3" y="314" text-anchor="middle">1 ns</text><text class="kd-pl-tick" x="342.7" y="314" text-anchor="middle">2 ns</text><text class="kd-pl-tick" x="476" y="314" text-anchor="middle">3 ns</text><text class="kd-pl-tick" x="68" y="278" text-anchor="end">-200 mV</text><text class="kd-pl-tick" x="68" y="246.6" text-anchor="end">0 V</text><text class="kd-pl-tick" x="68" y="215.1" text-anchor="end">200 mV</text><text class="kd-pl-tick" x="68" y="183.7" text-anchor="end">400 mV</text><text class="kd-pl-tick" x="68" y="152.3" text-anchor="end">600 mV</text><text class="kd-pl-tick" x="68" y="120.9" text-anchor="end">800 mV</text><text class="kd-pl-tick" x="68" y="89.4" text-anchor="end">1 V</text><text class="kd-pl-tick" x="68" y="58" text-anchor="end">1.2 V</text><path class="kd-tick" d="M76 274v5M209.3 274v5M342.7 274v5M476 274v5M76 274h-5M76 242.6h-5M76 211.1h-5M76 179.7h-5M76 148.3h-5M76 116.9h-5M76 85.4h-5M76 54h-5"/><path class="kd-pl-axis" d="M76 54V274H476"/><g class="kd-pl-band" data-axis="y" data-from="350 mV" data-to="650 mV"><rect class="kd-pl-area" x="76" y="140.4" width="400" height="47.1"/><text class="kd-pl-ann" x="82" y="154.4" text-anchor="start">forbidden zone</text></g><g class="kd-pl-hline" data-y="350 mV"><path class="kd-pl-rule" d="M76 187.6H476"/><text class="kd-pl-ann" x="472" y="182.6" text-anchor="end">VIL, 350 mV</text></g><g class="kd-pl-hline" data-y="650 mV"><path class="kd-pl-rule" d="M76 140.4H476"/><text class="kd-pl-ann" x="472" y="135.4" text-anchor="end">VIH, 650 mV</text></g><g class="kd-pl-series" data-series="rx" data-model="sum"><polyline class="kd-pl-curve" points="76,226.9 87.1,219 98.2,213.2 109.3,211.1 120.4,213.2 131.6,219 142.7,226.9 153.8,234.7 164.9,240.5 176,242.6 187.1,240.5 198.2,234.7 209.3,226.9 209.3,101.1 220.4,93.3 231.6,87.5 242.7,85.4 253.8,87.5 264.9,93.3 276,101.1 287.1,109 298.2,114.8 309.3,116.9 320.4,114.8 331.6,109 342.7,101.1 342.7,226.9 353.8,219 364.9,213.2 376,211.1 387.1,213.2 398.2,219 409.3,226.9 420.4,234.7 431.6,240.5 442.7,242.6 453.8,240.5 464.9,234.7 476,226.9"/><text class="kd-pl-name" x="482" y="230.9" text-anchor="start">received</text></g><g class="kd-pl-read" id="ec07-noise-s0-r0" data-series="rx" data-label="read" data-vil="350 mV" data-vih="650 mV"><text class="kd-pl-title" x="68" y="296" text-anchor="end">read</text><g class="kd-pl-sample" data-at="250 ps" data-value="200 mV" data-read="0"><path class="kd-pl-guide" d="M109.3 274V211.1"/><circle class="kd-dot" cx="109.3" cy="211.1" r="3.5"/><text class="kd-pl-bit" x="109.3" y="296" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="750 ps" data-value="0 V" data-read="0"><path class="kd-pl-guide" d="M176 274V242.6"/><circle class="kd-dot" cx="176" cy="242.6" r="3.5"/><text class="kd-pl-bit" x="176" y="296" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="1.25 ns" data-value="1 V" data-read="1"><path class="kd-pl-guide" d="M242.7 274V85.4"/><circle class="kd-dot" cx="242.7" cy="85.4" r="3.5"/><text class="kd-pl-bit" x="242.7" y="296" text-anchor="middle">1</text></g><g class="kd-pl-sample" data-at="1.75 ns" data-value="800 mV" data-read="1"><path class="kd-pl-guide" d="M309.3 274V116.9"/><circle class="kd-dot" cx="309.3" cy="116.9" r="3.5"/><text class="kd-pl-bit" x="309.3" y="296" text-anchor="middle">1</text></g><g class="kd-pl-sample" data-at="2.25 ns" data-value="200 mV" data-read="0"><path class="kd-pl-guide" d="M376 274V211.1"/><circle class="kd-dot" cx="376" cy="211.1" r="3.5"/><text class="kd-pl-bit" x="376" y="296" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="2.75 ns" data-value="0 V" data-read="0"><path class="kd-pl-guide" d="M442.7 274V242.6"/><circle class="kd-dot" cx="442.7" cy="242.6" r="3.5"/><text class="kd-pl-bit" x="442.7" y="296" text-anchor="middle">0</text></g></g></g><g class="kd-pl-state" id="ec07-noise-s1" data-state="1"><text class="kd-pl-caption" x="4" y="362" text-anchor="start">0.2 V of noise</text><text class="kd-pl-title" x="4" y="388" text-anchor="start">voltage</text><text class="kd-pl-title" x="276" y="682" text-anchor="middle">time</text><text class="kd-pl-tick" x="76" y="660" text-anchor="middle">0 s</text><text class="kd-pl-tick" x="209.3" y="660" text-anchor="middle">1 ns</text><text class="kd-pl-tick" x="342.7" y="660" text-anchor="middle">2 ns</text><text class="kd-pl-tick" x="476" y="660" text-anchor="middle">3 ns</text><text class="kd-pl-tick" x="68" y="624" text-anchor="end">-200 mV</text><text class="kd-pl-tick" x="68" y="592.6" text-anchor="end">0 V</text><text class="kd-pl-tick" x="68" y="561.1" text-anchor="end">200 mV</text><text class="kd-pl-tick" x="68" y="529.7" text-anchor="end">400 mV</text><text class="kd-pl-tick" x="68" y="498.3" text-anchor="end">600 mV</text><text class="kd-pl-tick" x="68" y="466.9" text-anchor="end">800 mV</text><text class="kd-pl-tick" x="68" y="435.4" text-anchor="end">1 V</text><text class="kd-pl-tick" x="68" y="404" text-anchor="end">1.2 V</text><path class="kd-tick" d="M76 620v5M209.3 620v5M342.7 620v5M476 620v5M76 620h-5M76 588.6h-5M76 557.1h-5M76 525.7h-5M76 494.3h-5M76 462.9h-5M76 431.4h-5M76 400h-5"/><path class="kd-pl-axis" d="M76 400V620H476"/><g class="kd-pl-band" data-axis="y" data-from="350 mV" data-to="650 mV"><rect class="kd-pl-area" x="76" y="486.4" width="400" height="47.1"/><text class="kd-pl-ann" x="82" y="500.4" text-anchor="start">forbidden zone</text></g><g class="kd-pl-hline" data-y="350 mV"><path class="kd-pl-rule" d="M76 533.6H476"/><text class="kd-pl-ann" x="472" y="528.6" text-anchor="end">VIL, 350 mV</text></g><g class="kd-pl-hline" data-y="650 mV"><path class="kd-pl-rule" d="M76 486.4H476"/><text class="kd-pl-ann" x="472" y="481.4" text-anchor="end">VIH, 650 mV</text></g><g class="kd-pl-series" data-series="rx" data-model="sum"><polyline class="kd-pl-curve" points="76,572.9 87.1,557.1 98.2,545.6 109.3,541.4 120.4,545.6 131.6,557.1 142.7,572.9 153.8,588.6 164.9,600.1 176,604.3 187.1,600.1 198.2,588.6 209.3,572.9 209.3,447.1 220.4,431.4 231.6,419.9 242.7,415.7 253.8,419.9 264.9,431.4 276,447.1 287.1,462.9 298.2,474.4 309.3,478.6 320.4,474.4 331.6,462.9 342.7,447.1 342.7,572.9 353.8,557.1 364.9,545.6 376,541.4 387.1,545.6 398.2,557.1 409.3,572.9 420.4,588.6 431.6,600.1 442.7,604.3 453.8,600.1 464.9,588.6 476,572.9"/><text class="kd-pl-name" x="482" y="576.9" text-anchor="start">received</text></g><g class="kd-pl-read" id="ec07-noise-s1-r0" data-series="rx" data-label="read" data-vil="350 mV" data-vih="650 mV"><text class="kd-pl-title" x="68" y="642" text-anchor="end">read</text><g class="kd-pl-sample" data-at="250 ps" data-value="300 mV" data-read="0"><path class="kd-pl-guide" d="M109.3 620V541.4"/><circle class="kd-dot" cx="109.3" cy="541.4" r="3.5"/><text class="kd-pl-bit" x="109.3" y="642" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="750 ps" data-value="-100 mV" data-read="0"><path class="kd-pl-guide" d="M176 620V604.3"/><circle class="kd-dot" cx="176" cy="604.3" r="3.5"/><text class="kd-pl-bit" x="176" y="642" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="1.25 ns" data-value="1.1 V" data-read="1"><path class="kd-pl-guide" d="M242.7 620V415.7"/><circle class="kd-dot" cx="242.7" cy="415.7" r="3.5"/><text class="kd-pl-bit" x="242.7" y="642" text-anchor="middle">1</text></g><g class="kd-pl-sample" data-at="1.75 ns" data-value="700 mV" data-read="1"><path class="kd-pl-guide" d="M309.3 620V478.6"/><circle class="kd-dot" cx="309.3" cy="478.6" r="3.5"/><text class="kd-pl-bit" x="309.3" y="642" text-anchor="middle">1</text></g><g class="kd-pl-sample" data-at="2.25 ns" data-value="300 mV" data-read="0"><path class="kd-pl-guide" d="M376 620V541.4"/><circle class="kd-dot" cx="376" cy="541.4" r="3.5"/><text class="kd-pl-bit" x="376" y="642" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="2.75 ns" data-value="-100 mV" data-read="0"><path class="kd-pl-guide" d="M442.7 620V604.3"/><circle class="kd-dot" cx="442.7" cy="604.3" r="3.5"/><text class="kd-pl-bit" x="442.7" y="642" text-anchor="middle">0</text></g></g></g><g class="kd-pl-state" id="ec07-noise-s2" data-state="2"><text class="kd-pl-caption" x="4" y="708" text-anchor="start">0.3 V of noise</text><text class="kd-pl-title" x="4" y="734" text-anchor="start">voltage</text><text class="kd-pl-title" x="276" y="1028" text-anchor="middle">time</text><text class="kd-pl-tick" x="76" y="1006" text-anchor="middle">0 s</text><text class="kd-pl-tick" x="209.3" y="1006" text-anchor="middle">1 ns</text><text class="kd-pl-tick" x="342.7" y="1006" text-anchor="middle">2 ns</text><text class="kd-pl-tick" x="476" y="1006" text-anchor="middle">3 ns</text><text class="kd-pl-tick" x="68" y="970" text-anchor="end">-200 mV</text><text class="kd-pl-tick" x="68" y="938.6" text-anchor="end">0 V</text><text class="kd-pl-tick" x="68" y="907.1" text-anchor="end">200 mV</text><text class="kd-pl-tick" x="68" y="875.7" text-anchor="end">400 mV</text><text class="kd-pl-tick" x="68" y="844.3" text-anchor="end">600 mV</text><text class="kd-pl-tick" x="68" y="812.9" text-anchor="end">800 mV</text><text class="kd-pl-tick" x="68" y="781.4" text-anchor="end">1 V</text><text class="kd-pl-tick" x="68" y="750" text-anchor="end">1.2 V</text><path class="kd-tick" d="M76 966v5M209.3 966v5M342.7 966v5M476 966v5M76 966h-5M76 934.6h-5M76 903.1h-5M76 871.7h-5M76 840.3h-5M76 808.9h-5M76 777.4h-5M76 746h-5"/><path class="kd-pl-axis" d="M76 746V966H476"/><g class="kd-pl-band" data-axis="y" data-from="350 mV" data-to="650 mV"><rect class="kd-pl-area" x="76" y="832.4" width="400" height="47.1"/><text class="kd-pl-ann" x="82" y="846.4" text-anchor="start">forbidden zone</text></g><g class="kd-pl-hline" data-y="350 mV"><path class="kd-pl-rule" d="M76 879.6H476"/><text class="kd-pl-ann" x="472" y="874.6" text-anchor="end">VIL, 350 mV</text></g><g class="kd-pl-hline" data-y="650 mV"><path class="kd-pl-rule" d="M76 832.4H476"/><text class="kd-pl-ann" x="472" y="827.4" text-anchor="end">VIH, 650 mV</text></g><g class="kd-pl-series" data-series="rx" data-model="sum"><polyline class="kd-pl-curve" points="76,918.9 87.1,895.3 98.2,878 109.3,871.7 120.4,878 131.6,895.3 142.7,918.9 153.8,942.4 164.9,959.7 176,966 187.1,959.7 198.2,942.4 209.3,918.9 209.3,793.1 220.4,769.6 231.6,752.3 242.7,746 253.8,752.3 264.9,769.6 276,793.1 287.1,816.7 298.2,834 309.3,840.3 320.4,834 331.6,816.7 342.7,793.1 342.7,918.9 353.8,895.3 364.9,878 376,871.7 387.1,878 398.2,895.3 409.3,918.9 420.4,942.4 431.6,959.7 442.7,966 453.8,959.7 464.9,942.4 476,918.9"/><text class="kd-pl-name" x="482" y="922.9" text-anchor="start">received</text></g><g class="kd-pl-read" id="ec07-noise-s2-r0" data-series="rx" data-label="read" data-vil="350 mV" data-vih="650 mV"><text class="kd-pl-title" x="68" y="988" text-anchor="end">read</text><g class="kd-pl-sample" data-at="250 ps" data-value="400 mV" data-read="not certain"><path class="kd-pl-guide" d="M109.3 966V871.7"/><circle class="kd-dot" cx="109.3" cy="871.7" r="3.5"/><text class="kd-pl-bit" x="109.3" y="988" text-anchor="middle">?</text></g><g class="kd-pl-sample" data-at="750 ps" data-value="-200 mV" data-read="0"><path class="kd-pl-guide" d="M176 966V966"/><circle class="kd-dot" cx="176" cy="966" r="3.5"/><text class="kd-pl-bit" x="176" y="988" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="1.25 ns" data-value="1.2 V" data-read="1"><path class="kd-pl-guide" d="M242.7 966V746"/><circle class="kd-dot" cx="242.7" cy="746" r="3.5"/><text class="kd-pl-bit" x="242.7" y="988" text-anchor="middle">1</text></g><g class="kd-pl-sample" data-at="1.75 ns" data-value="600 mV" data-read="not certain"><path class="kd-pl-guide" d="M309.3 966V840.3"/><circle class="kd-dot" cx="309.3" cy="840.3" r="3.5"/><text class="kd-pl-bit" x="309.3" y="988" text-anchor="middle">?</text></g><g class="kd-pl-sample" data-at="2.25 ns" data-value="400 mV" data-read="not certain"><path class="kd-pl-guide" d="M376 966V871.7"/><circle class="kd-dot" cx="376" cy="871.7" r="3.5"/><text class="kd-pl-bit" x="376" y="988" text-anchor="middle">?</text></g><g class="kd-pl-sample" data-at="2.75 ns" data-value="-200 mV" data-read="0"><path class="kd-pl-guide" d="M442.7 966V966"/><circle class="kd-dot" cx="442.7" cy="966" r="3.5"/><text class="kd-pl-bit" x="442.7" y="988" text-anchor="middle">0</text></g></g></g><text class="kd-note" x="4" y="1054" text-anchor="start">Drawn to explain; not a simulation run</text><text class="kd-note" x="543.6" y="1054" text-anchor="end">?: not certain</text></svg>
+</div>
+<ol data-kit-steps data-kit-answer>
+<li>0.2 V of noise, the middle plot: yes, still a 1. The 1 dips to 0.9 &minus; 0.2 = 0.7 V, above 0.65 V, and the 0s rise to 0.1 + 0.2 = 0.3 V, below 0.35 V. All six samples read right: 0, 0, 1, 1, 0, 0.</li>
+<li>0.3 V of noise, the bottom plot: the 1 dips to 0.6 V and the 0s rise to 0.4 V, inside the band. Three samples show ?, not certain: the receiver may read either bit, or no clean bit at all.</li>
+<li>0.1 V of noise, the top plot: every sample stays far from the band. Here the levels leave 0.25 V of room each way: 0.9 &minus; 0.65 for the 1 and 0.35 &minus; 0.1 for a 0.</li>
+</ol>
+</div>
+<p class="cap">Every curve, reading and time here is computed when the page is built. Simplified model: fixed levels and a chosen noise shape, added in full even where it takes the wire below 0 V or above the supply. Real levels depend on circuit, supply and temperature.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Noise: voltage nobody sent</h2>
+<p>On a wire, <dfn id="term-noise">noise</dfn> is any unwanted change in a wire's voltage away from the level that was sent. Some of it comes from the chip's own work: a neighbouring wire that switches nudges this one through the capacitance between them, and current in a wire drops a voltage across the wire's own resistance (V = I &times; R), so on a supply wire the supply a gate sees dips. More comes from small differences between one part and the next as they are made, from heat and from outside fields. Much of it cannot be avoided, but its size can be estimated, and the levels are chosen to leave room for it.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>What a receiver needs: VIL, VIH and the forbidden zone</h2>
+<p>A receiver makes two promises. <dfn id="term-vil">VIL</dfn> is the highest input voltage a receiver is sure to read as 0; <dfn id="term-vih">VIH</dfn> is the lowest input voltage a receiver is sure to read as 1. The inputs between them are the <dfn id="term-forbidden-zone">forbidden zone</dfn>: read as neither bit for certain. There the receiver may read 0 or 1, may not read the same way twice, and may give no clean answer at all. It is not a third value; it is a range the rules make no promise about.</p>
+<p>So &ldquo;above half the supply is a safe 1&rdquo; is wrong. With the picture's levels, 0.55 V is above 0.5 V but below VIH, 0.65 V: in the forbidden zone, neither bit is certain.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>What a sender promises: VOL and VOH</h2>
+<p><dfn id="term-vol">VOL</dfn> is the highest voltage a sender puts out for a 0, and <dfn id="term-voh">VOH</dfn> is the lowest voltage a sender puts out for a 1. These output limits are tighter than the input limits: VOL sits below VIL, and VOH above VIH. If a sender only had to meet the input limits, a 0 sent just under VIL would be pushed over it by the smallest noise. Holding outputs to tighter limits leaves room between what is sent and what is needed.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Noise margins</h2>
+<p>That room is the <dfn id="term-noise-margin">noise margin</dfn>: how much noise a bit can pick up and still be read right (NMH = VOH &minus; VIH, NML = VIL &minus; VOL). The high margin, NMH, is how far a 1 sent at VOH can fall before it drops below VIH. The low margin, NML, is how far a 0 sent at VOL can rise before it passes VIL.</p>
+<p>Margins come from the limits, not from typical voltages. A real receiver may tolerate more than its limits promise, but a margin counts on the worst case the limits allow, so every sender and receiver that meet the same set of limits work together. If VOH were not above VIH, NMH would be zero or less: a 1 sent at VOH would sit at the edge of the forbidden zone or inside it, with no room for noise.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: gain, and the static discipline</summary>
+<p>A device whose valid inputs give valid outputs follows the static discipline. Its output must move from at most VOL to at least VOH (or back) while its input crosses only the narrower range from VIL to VIH, so somewhere in the forbidden zone a small change at the input makes a larger change at the output: a gain larger than 1 in size. Devices like this clean up a noisy input and send fresh levels on instead of passing the noise along, and they cannot be built from resistors and capacitors alone.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>A slow edge spends time in the forbidden zone</h2>
+<p>Every change from 0 to 1, an edge, passes through the forbidden zone, and an RC edge takes time to do it. As RC charging showed, a voltage rising from 0 V towards 1.0 V with time constant &tau; reaches v at t = &tau; ln(1.0 V / (1.0 V &minus; v)). While the edge is between VIL and VIH, a receiver's reading of it is not certain. A larger &tau; makes a slower edge, which stays in the zone longer, in step with &tau;.</p>
+<div class="kpic kscroll" tabindex="0" role="group" aria-label="Edge plot">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-plot" id="ec07-edge" viewBox="0 0 518.8 324" role="img" aria-label="A rising RC edge from 0 V towards 1 V with a time constant of 100 ps, over 200 ps. It crosses VIL, 0.35 V, at 43.1 ps and VIH, 0.65 V, at 105 ps, so it spends about 61.9 ps in the forbidden zone between them. Drawn to explain; not a simulation run."><g class="kd-pl-state" id="ec07-edge-s0" data-state="0"><text class="kd-pl-title" x="4" y="18" text-anchor="start">voltage</text><text class="kd-pl-title" x="276" y="290" text-anchor="middle">time</text><text class="kd-pl-tick" x="76" y="268" text-anchor="middle">0 s</text><text class="kd-pl-tick" x="176" y="268" text-anchor="middle">50 ps</text><text class="kd-pl-tick" x="276" y="268" text-anchor="middle">100 ps</text><text class="kd-pl-tick" x="376" y="268" text-anchor="middle">150 ps</text><text class="kd-pl-tick" x="476" y="268" text-anchor="middle">200 ps</text><text class="kd-pl-tick" x="68" y="254" text-anchor="end">0 V</text><text class="kd-pl-tick" x="68" y="210" text-anchor="end">200 mV</text><text class="kd-pl-tick" x="68" y="166" text-anchor="end">400 mV</text><text class="kd-pl-tick" x="68" y="122" text-anchor="end">600 mV</text><text class="kd-pl-tick" x="68" y="78" text-anchor="end">800 mV</text><text class="kd-pl-tick" x="68" y="34" text-anchor="end">1 V</text><path class="kd-tick" d="M76 250v5M176 250v5M276 250v5M376 250v5M476 250v5M76 250h-5M76 206h-5M76 162h-5M76 118h-5M76 74h-5M76 30h-5"/><path class="kd-pl-axis" d="M76 30V250H476"/><g class="kd-pl-band" data-axis="y" data-from="350 mV" data-to="650 mV"><rect class="kd-pl-area" x="76" y="107" width="400" height="66"/><text class="kd-pl-ann" x="82" y="121" text-anchor="start">forbidden zone</text></g><g class="kd-pl-series" data-series="v" data-model="rc"><polyline class="kd-pl-curve" points="76,250 86,239.3 96,229.1 106,219.4 116,210.1 126,201.3 136,193 146,185 156,177.5 166,170.3 176,163.4 186,156.9 196,150.7 206,144.9 216,139.2 226,133.9 236,128.9 246,124 256,119.4 266,115.1 276,110.9 286,107 296,103.2 306,99.7 316,96.3 326,93 336,90 346,87 356,84.3 366,81.6 376,79.1 386,76.7 396,74.4 406,72.3 416,70.2 426,68.2 436,66.4 446,64.6 456,62.9 466,61.3 476,59.8"/><text class="kd-pl-name" x="482" y="63.8" text-anchor="start">v(t)</text></g><g class="kd-pl-mark" id="ec07-edge-s0-m0" data-series="v" data-label="VIL" data-at="43.1 ps" data-value="350 mV"><path class="kd-pl-guide" d="M162.2 250V173H76"/><circle class="kd-dot" cx="162.2" cy="173" r="3.5"/><text class="kd-pl-ann" x="170.2" y="189" text-anchor="start">VIL: 43.1 ps</text></g><g class="kd-pl-mark" id="ec07-edge-s0-m1" data-series="v" data-label="VIH" data-at="105 ps" data-value="650 mV"><path class="kd-pl-guide" d="M286 250V107H76"/><circle class="kd-dot" cx="286" cy="107" r="3.5"/><text class="kd-pl-ann" x="294" y="123" text-anchor="start">VIH: 105 ps</text></g></g><text class="kd-note" x="4" y="316" text-anchor="start">Drawn to explain; not a simulation run</text></svg>
+</div>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: fast edges, and Schmitt triggers</summary>
+<p>Faster is not always better. A fast edge on one wire couples more noise into a neighbour through the capacitance between them, so designers sometimes slow edges on purpose. And most gates switch at one point somewhere inside the forbidden zone, so noise on an input near that point can make the output flip back and forth. A Schmitt trigger input has two thresholds instead, a higher one for a rising input (VT+) and a lower one for a falling input (VT&minus;); this hysteresis adds noise immunity, and such gates are used where noise is expected on an input.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: the picture's margins, then a slow edge</h2>
+<p>Teaching model, 1.0 V supply: VOL = 0.1 V, VIL = 0.35 V, VIH = 0.65 V, VOH = 0.9 V.</p>
+<ul>
+<li>NMH = 0.9 &minus; 0.65 = 0.25 V; NML = 0.35 &minus; 0.1 = 0.25 V.</li>
+<li>A 0 sent at 0.1 V with a 0.2 V bump: 0.3 V, at or below VIL, so still a 0, with 0.05 V to spare.</li>
+<li>An RC edge with &tau; = 100 ps crosses VIL at 100 &times; ln(1 / 0.65), about 43.1 ps, and VIH at 100 &times; ln(1 / 0.35), about 105.0 ps: about 61.9 ps in the forbidden zone, which is &tau; ln(0.65 / 0.35).</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>In the picture, step the noise through 0.1, 0.2 and 0.3 V with its buttons. Before each, say which of the six samples will be not certain. Then: how much of this noise could the wire take with every sample still read right?</p>
+<div class="quiz kone">
+<details><summary>Show what happens</summary><p>None at 0.1 or 0.2 V. At 0.3 V the first, fourth and fifth samples, at 0.4, 0.6 and 0.4 V, turn not certain. Up to 0.25 V, the noise margin: at 0.25 V the samples land exactly on VIL and VIH, which still read 0 and 1. Any more and they enter the forbidden zone.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<fieldset class="kit-q">
+<legend>1. VOH = 1.1 V, VIH = 0.8 V, VIL = 0.4 V and VOL = 0.15 V. What are the noise margins?</legend>
+<label><input type="radio" name="q1" value="a"> NMH 0.3 V, NML 0.25 V</label>
+<label><input type="radio" name="q1" value="b"> NMH 0.25 V, NML 0.3 V</label>
+<label><input type="radio" name="q1" value="c"> Both 0.4 V</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: NMH = VOH &minus; VIH = 1.1 &minus; 0.8 = 0.3 V, and NML = VIL &minus; VOL = 0.4 &minus; 0.15 = 0.25 V.</li>
+<li data-kit-for="b">Not quite: these are swapped. The high margin belongs to the 1s: VOH &minus; VIH = 0.3 V.</li>
+<li data-kit-for="c">Not quite: 0.4 V is VIH &minus; VIL, the width of the forbidden zone, not a margin.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>2. With the same levels, a 0 sent at 0.15 V picks up 0.3 V of noise. How is it read?</legend>
+<label><input type="radio" name="q2" value="a"> As 0</label>
+<label><input type="radio" name="q2" value="b"> Not certain</label>
+<label><input type="radio" name="q2" value="c"> As 1</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 0.15 + 0.3 = 0.45 V, above VIL, 0.4 V. The noise was larger than the 0.25 V margin.</li>
+<li data-kit-for="b" data-kit-right>Yes: 0.45 V is above VIL, 0.4 V, and below VIH, 0.8 V, so it is in the forbidden zone.</li>
+<li data-kit-for="c">Not quite: 0.45 V is below VIH, 0.8 V, so it is not a sure 1 either.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>3. With the picture's levels on a 1.0 V supply, is 0.55 V a valid 1?</legend>
+<label><input type="radio" name="q3" value="a"> Yes: it is above half the supply</label>
+<label><input type="radio" name="q3" value="b"> No: it reads as 0</label>
+<label><input type="radio" name="q3" value="c"> No: no bit is certain</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: half the supply is not a threshold here. A sure 1 needs at least VIH, 0.65 V.</li>
+<li data-kit-for="b">Not quite: a sure 0 needs at most VIL, 0.35 V, and 0.55 V is above it.</li>
+<li data-kit-for="c" data-kit-right>Yes: 0.55 V is between VIL, 0.35 V, and VIH, 0.65 V: in the forbidden zone, read as neither bit for certain.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>4. Why must VOH be above VIH?</legend>
+<label><input type="radio" name="q4" value="a"> So a 1 sent at VOH can lose some voltage to noise and still be at or above VIH</label>
+<label><input type="radio" name="q4" value="b"> So that VIH can sit at half the supply</label>
+<label><input type="radio" name="q4" value="c"> So that the sender needs less current</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: otherwise NMH = VOH &minus; VIH is zero or less, and a 1 sent at its limit has no room for noise.</li>
+<li data-kit-for="b">Not quite: in the picture VIH is 0.65 V on a 1.0 V supply.</li>
+<li data-kit-for="c">Not quite: the reason is room for noise, not current.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>5. With the picture's VIL and VIH, an RC edge rises from 0 V towards 1.0 V with &tau; = 200 ps. How long is it in the forbidden zone?</legend>
+<label><input type="radio" name="q5" value="a"> About 61.9 ps</label>
+<label><input type="radio" name="q5" value="b"> About 123.8 ps</label>
+<label><input type="radio" name="q5" value="c"> About 210.0 ps</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is for &tau; = 100 ps. The time grows in step with &tau;.</li>
+<li data-kit-for="b" data-kit-right>Yes: 200 ps &times; ln(0.65 / 0.35) is about 123.8 ps, twice the 61.9 ps of the worked example.</li>
+<li data-kit-for="c">Not quite: about 210.0 ps is when it reaches VIH, counted from the step. It entered the zone at VIL, about 86.2 ps.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>6. From Power and energy: a 4 fF node is charged from 0 to 1.0 V. How much energy does the supply give?</legend>
+<label><input type="radio" name="q6" value="a"> 2 fJ</label>
+<label><input type="radio" name="q6" value="b"> 4 fJ</label>
+<label><input type="radio" name="q6" value="c"> 4 fC</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 2 fJ, C &times; V<sup>2</sup> / 2, is what the capacitor keeps; the other half becomes heat.</li>
+<li data-kit-for="b" data-kit-right>Yes: C &times; V<sup>2</sup> = 4 fF &times; (1.0 V)<sup>2</sup> = 4 fJ.</li>
+<li data-kit-for="c">Not quite: 4 fC is the charge, Q = C &times; V, not the energy.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>Noise always moves a wire's voltage a little; digital copes by leaving room for it.</li>
+<li>A receiver reads at or below VIL as 0 and at or above VIH as 1; in the forbidden zone between, no bit is certain. Senders promise tighter levels, VOL and VOH.</li>
+<li>The worst-case room is the noise margin, NMH = VOH &minus; VIH and NML = VIL &minus; VOL; a slow edge also spends time in the forbidden zone.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-noise">noise</a></li>
+<li><a href="#term-vil">VIL</a></li>
+<li><a href="#term-vih">VIH</a></li>
+<li><a href="#term-forbidden-zone">forbidden zone</a></li>
+<li><a href="#term-vol">VOL</a></li>
+<li><a href="#term-voh">VOH</a></li>
+<li><a href="#term-noise-margin">noise margin</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(4)</span></summary>
+<ol>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_3.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 3: Logic Gates</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/f648f9566bf6a6c85b52c43afedf2e20_6002_l4.pdf">6.002 Circuits and Electronics, lecture 4: The Digital Abstraction</a>, Anant Agarwal and Jeffrey Lang, MIT OpenCourseWare, Spring 2007. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c2/c2s1/">6.004 Computation Structures, 2.1 Annotated Slides: The Digital Abstraction</a>, Chris Terman, MIT OpenCourseWare, Spring 2017. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/93f7f25de3c5baf4c514b8add531fa3f_6002_l13.pdf">6.002 Circuits and Electronics, lecture 13: Digital Circuit Speed</a>, Anant Agarwal and Jeffrey Lang, MIT OpenCourseWare, Spring 2007. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 7 of 7 in Electricity for chips</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
