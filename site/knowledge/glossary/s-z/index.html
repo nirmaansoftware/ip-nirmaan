@@ -149,7 +149,7 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="section__title display" id="words-title">Words, S-Z</h2>
-      <p class="section__text">91 words from 44 lessons, each with the sentence that defines it and a link to where it is used.</p>
+      <p class="section__text">96 words from 48 lessons, each with the sentence that defines it and a link to where it is used.</p>
     </div>
     <dl class="kgloss">
       <div class="kgloss__item" id="s-r-latch"><dt>S-R latch</dt><dd>That makes an S-R latch: two NOR gates, each output wired back to an input of the other, with a set input S and a reset input R. <a href="/knowledge/why-circuits-need-memory/#term-s-r-latch">From Why circuits need memory</a></dd></div>
@@ -161,6 +161,7 @@
       <div class="kgloss__item" id="sequential-logic"><dt>Sequential logic</dt><dd>A circuit whose outputs depend on its state as well as its present inputs is sequential logic: the same inputs can give different outputs, because the state differs. <a href="/knowledge/why-circuits-need-memory/#term-sequential-logic">From Why circuits need memory</a></dd></div>
       <div class="kgloss__item" id="serial-in-parallel-out"><dt>Serial-in parallel-out</dt><dd>When every stage's output can be read, the shift register is serial-in parallel-out: bits arrive one per edge on one wire, and after n edges all n are there at once, a word on n wires. <a href="/knowledge/registers-and-counters/#term-serial-in-parallel-out">From Registers, counters and shift registers</a></dd></div>
       <div class="kgloss__item" id="series"><dt>Series</dt><dd>Parts joined end to end, so that the current has only one path through them, are in series, as R1 and R2 are on the left. <a href="/knowledge/ohms-law/#term-series">From Resistance and Ohm's law</a></dd></div>
+      <div class="kgloss__item" id="setup-phase"><dt>Setup phase</dt><dd>In the setup phase PSEL, the select signal, is high and the address is put out. <a href="/knowledge/apb-simple-bus/#term-setup-phase">From A simple bus (APB as the example)</a></dd></div>
       <div class="kgloss__item" id="setup-time"><dt>Setup time</dt><dd>The setup time is how long before the clock edge D must already be steady; the hold time is how long after the edge it must stay steady. <a href="/knowledge/setup-and-hold/#term-setup-time">From Setup time and hold time</a></dd></div>
       <div class="kgloss__item" id="setup-violation"><dt>Setup violation</dt><dd>With T = 2.0 ns, D2 must be steady by 2.0 − 0.2 = 1.8 ns, so the data is 0.3 ns late: a setup violation, a path too slow for its clock period. <a href="/knowledge/setup-and-hold/#term-setup-violation">From Setup time and hold time</a></dd></div>
       <div class="kgloss__item" id="shift-register"><dt>Shift register</dt><dd>In a shift register the flip-flops, its stages, are chained: at each rising edge stage 0 copies the input IN, and every other stage copies the stage below it. <a href="/knowledge/registers-and-counters/#term-shift-register">From Registers, counters and shift registers</a></dd></div>
@@ -190,6 +191,7 @@
       <div class="kgloss__item" id="stop-bit"><dt>Stop bit</dt><dd>Eight data bits follow, least significant first, then a stop bit: a 1 lasting one bit, which leaves the line at rest, ready for the next start bit. <a href="/knowledge/serial-receiver/#term-stop-bit">From Worked example: a serial receiver</a></dd></div>
       <div class="kgloss__item" id="stuck-at-fault"><dt>Stuck-at fault</dt><dd>In the stuck-at fault model, one line of the circuit reads 0 (stuck at 0) or 1 (stuck at 1) all the time, whatever drives it. <a href="/knowledge/fault-models/#term-stuck-at-fault">From How a defect looks to a tester: fault models</a></dd></div>
       <div class="kgloss__item" id="style-guide"><dt>Style guide</dt><dd>A style guide is a project's written rules for how code is written, so that everyone's code reads alike. <a href="/knowledge/lint-and-coding-style/#term-style-guide">From Lint and coding style</a></dd></div>
+      <div class="kgloss__item" id="subordinate"><dt>Subordinate</dt><dd>The side that answers is the subordinate. <a href="/knowledge/managers-and-address-maps/#term-subordinate">From Managers, subordinates and the address map</a></dd></div>
       <div class="kgloss__item" id="sum-of-products"><dt>Sum of products</dt><dd>That is a sum of products: an OR of AND terms. <a href="/knowledge/boolean-algebra/#term-sum-of-products">From Boolean algebra and De Morgan's laws</a></dd></div>
       <div class="kgloss__item" id="supply-voltage"><dt>Supply voltage (VDD)</dt><dd>The plus side of that supply is the chip's supply voltage (VDD), and the minus side is ground. <a href="/knowledge/charge-voltage-current/#term-supply-voltage-vdd">From Charge, voltage and current</a></dd></div>
       <div class="kgloss__item" id="synchronous-circuit"><dt>Synchronous circuit</dt><dd>A synchronous circuit is one in which every flip-flop gets the same clock, so they all copy their inputs at the same rising edges. <a href="/knowledge/clock-signal/#term-synchronous-circuit">From The clock</a></dd></div>
@@ -207,6 +209,7 @@
       <div class="kgloss__item" id="time-step"><dt>Time step</dt><dd>All the work a simulator does at one value of simulation time is one time step. <a href="/knowledge/delta-cycles/#term-time-step">From What a simulator does: time, events and delta cycles</a></dd></div>
       <div class="kgloss__item" id="time-unit"><dt>Time unit</dt><dd>The first value is the time unit: what a delay of 1 means in that file, here 1 ns, so #12 waits 12 ns. <a href="/knowledge/your-first-testbench/#term-time-unit">From Your first testbench</a></dd></div>
       <div class="kgloss__item" id="top-level-module"><dt>Top-level module</dt><dd>The top-level module is the root of that tree: the module no other module places. <a href="/knowledge/modules-and-ports/#term-top-level-module">From Modules, ports and hierarchy</a></dd></div>
+      <div class="kgloss__item" id="transaction-id"><dt>Transaction ID</dt><dd>AXI lets a manager label requests with a transaction ID. <a href="/knowledge/ids-and-ordering/#term-transaction-id">From IDs and ordering</a></dd></div>
       <div class="kgloss__item" id="transistors"><dt>Transistors</dt><dd>Inside every chip are tiny switches called transistors. <a href="/knowledge/inside-a-chip/#term-transistors">From What is inside a chip?</a></dd></div>
       <div class="kgloss__item" id="transparent"><dt>Transparent</dt><dd>The latch is then transparent: while it is enabled, D passes through to Q as if the latch were not there, like a window you look straight through. <a href="/knowledge/latches/#term-transparent">From Latches</a></dd></div>
       <div class="kgloss__item" id="truncation"><dt>Truncation</dt><dd>When a result is wider than the signal it goes into, its extra top bits are cut off and the low bits kept: truncation. <a href="/knowledge/widths-signedness-and-x/#term-truncation">From Widths, signedness and X</a></dd></div>
@@ -227,6 +230,7 @@
       <div class="kgloss__item" id="voltage-divider"><dt>Voltage divider</dt><dd>Such a pair, with the middle node as its output, is a voltage divider. <a href="/knowledge/ohms-law/#term-voltage-divider">From Resistance and Ohm's law</a></dd></div>
       <div class="kgloss__item" id="wafer-map"><dt>Wafer map</dt><dd>A wafer map is the record of every die on the wafer: its place, as a column and a row, and its result. <a href="/knowledge/wafer-probe/#term-wafer-map">From Wafer probe and the wafer map</a></dd></div>
       <div class="kgloss__item" id="wafer-probe"><dt>Wafer probe</dt><dd>Testing every die while it is still part of the wafer, before the wafer is cut into chips, is wafer probe, also called wafer sort or wafer test. <a href="/knowledge/wafer-probe/#term-wafer-probe">From Wafer probe and the wafer map</a></dd></div>
+      <div class="kgloss__item" id="wait-state"><dt>Wait state</dt><dd>The completer holds PREADY low to stretch the access phase; each such cycle is a wait state. <a href="/knowledge/apb-simple-bus/#term-wait-state">From A simple bus (APB as the example)</a></dd></div>
       <div class="kgloss__item" id="waiver"><dt>Waiver</dt><dd>A waiver turns one warning off for named lines, with a written reason. <a href="/knowledge/lint-and-coding-style/#term-waiver">From Lint and coding style</a></dd></div>
       <div class="kgloss__item" id="watt"><dt>Watt</dt><dd>Its unit is the watt (W): 1 W is 1 J each second. <a href="/knowledge/power-and-energy/#term-watt">From Power and energy: where the heat comes from</a></dd></div>
       <div class="kgloss__item" id="waveform"><dt>Waveform</dt><dd>A waveform is a picture of signals over time. <a href="/knowledge/latches/#term-waveform">From Latches</a></dd></div>
@@ -234,6 +238,7 @@
       <div class="kgloss__item" id="waveforms"><dt>Waveforms</dt><dd>The engineer reruns the failing test and goes back in time through the recorded signals, called waveforms, to the first moment something went wrong. <a href="/knowledge/checking-a-chip/#term-waveforms">From Checking a chip</a></dd></div>
       <div class="kgloss__item" id="wear-out"><dt>Wear-out</dt><dd>Wear-out: the rate rises as materials wear and the parts degrade. <a href="/knowledge/final-test-and-burn-in/#term-wear-out">From Final test, burn-in and the bathtub curve</a></dd></div>
       <div class="kgloss__item" id="working-memory"><dt>Working memory</dt><dd>Working memory is very fast and holds whatever the phone is busy with right now, but it forgets everything when the power goes off. <a href="/knowledge/kinds-of-chips/#term-working-memory">From Many kinds of chips</a></dd></div>
+      <div class="kgloss__item" id="write-strobe"><dt>Write strobe</dt><dd>A write strobe bit goes with each byte of write data: 1 means write this byte, 0 means leave it. <a href="/knowledge/register-blocks-axi4-lite/#term-write-strobe">From Register blocks on a light bus (AXI4-Lite as the example)</a></dd></div>
       <div class="kgloss__item" id="x"><dt>X</dt><dd>Nothing drives cc2, so it holds no 0 or 1 (lesson 6, Widths, signedness and X, names what it holds), and fa2's sum shows X, printed x: the simulator's mark for a value it cannot know. <a href="/knowledge/modules-and-ports/#term-x">From Modules, ports and hierarchy</a></dd></div>
       <div class="kgloss__item" id="x-propagation"><dt>X propagation</dt><dd>This passing on of unknowns is X propagation. <a href="/knowledge/widths-signedness-and-x/#term-x-propagation">From Widths, signedness and X</a></dd></div>
       <div class="kgloss__item" id="x-optimism"><dt>X-optimism</dt><dd>Turning an unknown into a known value like this is X-optimism. <a href="/knowledge/widths-signedness-and-x/#term-x-optimism">From Widths, signedness and X</a></dd></div>
@@ -249,7 +254,7 @@
 <!-- knav:end -->
 <div class="wrap kend">
 <nav class="kpager" aria-label="Previous and next">
-<a class="kpager__link kpager__prev" href="/knowledge/glossary/m-r/" rel="prev"><span class="kpager__dir">Previous page</span><b class="kpager__name">Glossary: M-R</b><span class="kpager__teaser">60 words</span></a>
+<a class="kpager__link kpager__prev" href="/knowledge/glossary/m-r/" rel="prev"><span class="kpager__dir">Previous page</span><b class="kpager__name">Glossary: M-R</b><span class="kpager__teaser">65 words</span></a>
 </nav>
 </div>
 <div class="knotice">

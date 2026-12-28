@@ -67,7 +67,9 @@ def test_the_first_release_courses_are_seeded() -> None:
     wave_2 = {"verilog-and-systemverilog", "testbenches-from-zero", "electricity-for-chips",
               "state-machines-in-rtl", "testing-chips-in-the-factory"}
     assert wave_2 <= set(CAT.courses)
-    assert {lesson.course for lesson in live[12:]} <= wave_1 | wave_2
+    # Courses published from 2026-12-28 on.
+    later = {"buses-on-a-chip"}
+    assert {lesson.course for lesson in live[12:]} <= wave_1 | wave_2 | later
     assert len(CAT.courses["digital-logic"].lessons) == 8
     assert len(CAT.courses["clocks-flip-flops-and-timing"].lessons) == 9
 
