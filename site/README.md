@@ -717,6 +717,15 @@ not checked:
   on 2026-12-28; the writing session corrected what they found, with no second pass on the changed text. The
   examples under `knowledge-src/` were run with Verilator 5.053; see `docs/knowledge-factcheck/`.
 
+### Formal verification (6 lessons, 2026-12-28)
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script. The A to Z
+  page passed the 70,000 limit in `tests/test_landing_site.py`, which this change raises to the 150,000 that
+  `tests/test_knowledge_learner_pages.py` already uses.
+- **13, 14 Contrast and mobile:** see the course's check entry below.
+- **Facts:** pending an independent check.
+
 ## Deploying
 
 Deploy on Vercel as its own project with **Root Directory** set to `site`

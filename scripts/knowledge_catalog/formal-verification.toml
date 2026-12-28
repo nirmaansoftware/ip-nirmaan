@@ -1,12 +1,14 @@
 title = "Formal verification"
 level = "E"
+tagline = "Ask whether something can ever happen, under every input at once."
+outcomes = "count reachable states, read a counterexample, tell a bounded pass from a proof, spot over-constraint, check two designs for equivalence, and choose where formal fits."
 start_with = "checking-a-chip"
 
 lessons = [
-  {id = "fv-01", title = "All inputs at once: states and reachability"},
-  {id = "fv-02", title = "Bounded model checking and counterexamples"},
-  {id = "fv-03", title = "Full proofs: induction and helper invariants"},
-  {id = "fv-04", title = "Assumptions and over-constraint"},
-  {id = "fv-05", title = "Equivalence checking"},
-  {id = "fv-06", title = "Where formal fits on a real chip"},
+  {id = "fv-01", slug = "states-and-reachability", title = "All inputs at once: states and reachability", level = "E", status = "live", tagline = "A simulator tries the inputs you give it. A formal tool considers all of them.", prerequisites = ["sva-06"], kit = ["stepper", "quiz"]},
+  {id = "fv-02", slug = "bounded-model-checking", title = "Bounded model checking and counterexamples", level = "E", status = "live", tagline = "Search every run up to a chosen length, and get the failing one handed to you.", prerequisites = ["fv-01"], kit = ["stepper", "quiz"]},
+  {id = "fv-03", slug = "induction-and-helper-invariants", title = "Full proofs: induction and helper invariants", level = "E", status = "live", tagline = "Show it is true at the start, and that truth is passed from each step to the next.", prerequisites = ["fv-02"], kit = ["stepper", "quiz"]},
+  {id = "fv-04", slug = "assumptions-and-over-constraint", title = "Assumptions and over-constraint", level = "E", status = "live", tagline = "Telling the tool what cannot happen is necessary, and is the easiest way to fool yourself.", prerequisites = ["fv-03"], kit = ["stepper", "quiz"]},
+  {id = "fv-05", slug = "equivalence-checking", title = "Equivalence checking", level = "E", status = "live", tagline = "Two versions of a circuit, one question: can any input tell them apart?", prerequisites = ["fv-02"], kit = ["stepper", "quiz"]},
+  {id = "fv-06", slug = "where-formal-fits", title = "Where formal fits on a real chip", level = "E", status = "live", tagline = "Use it where the corner cases hide and the state stays manageable.", prerequisites = ["fv-04", "fv-05"], kit = ["stepper", "quiz"]},
 ]

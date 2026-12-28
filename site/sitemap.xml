@@ -400,6 +400,27 @@
     <loc>https://ip.nirmaan.online/knowledge/reading-a-uvm-log/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/formal-verification/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/states-and-reachability/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/bounded-model-checking/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/induction-and-helper-invariants/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/assumptions-and-over-constraint/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/equivalence-checking/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/where-formal-fits/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/regressions-debug-and-triage/</loc>
   </url>
   <url>
@@ -482,6 +503,9 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/reusable-testbenches/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/formal-verification/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/regressions-debug-and-triage/</loc>

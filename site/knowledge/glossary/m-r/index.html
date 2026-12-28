@@ -149,7 +149,7 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="section__title display" id="words-title">Words, M-R</h2>
-      <p class="section__text">77 words from 51 lessons, each with the sentence that defines it and a link to where it is used.</p>
+      <p class="section__text">80 words from 54 lessons, each with the sentence that defines it and a link to where it is used.</p>
     </div>
     <dl class="kgloss">
       <div class="kgloss__item" id="mailbox"><dt>Mailbox</dt><dd>A mailbox is a first-in, first-out channel. put adds, get takes. get waits while it is empty. <a href="/knowledge/fork-join-and-mailboxes/#term-mailbox">From Processes: fork, join and mailboxes</a></dd></div>
@@ -163,6 +163,7 @@
       <div class="kgloss__item" id="minimum-clock-period"><dt>Minimum clock period</dt><dd>The minimum clock period, T_(min), is the largest of the paths' sums of clock-to-q, logic delay and setup time. <a href="/knowledge/critical-path/#term-minimum-clock-period">From How fast can it run? The critical path</a></dd></div>
       <div class="kgloss__item" id="minterm"><dt>Minterm</dt><dd>Each is a minterm: a product of every input, plain or primed, that is 1 in exactly one row of the truth table. <a href="/knowledge/boolean-algebra/#term-minterm">From Boolean algebra and De Morgan's laws</a></dd></div>
       <div class="kgloss__item" id="mirrored-value"><dt>Mirrored value</dt><dd>The mirrored value is the model's belief about what it holds. <a href="/knowledge/register-models/#term-register-mirror">From Register models</a></dd></div>
+      <div class="kgloss__item" id="miter"><dt>Miter</dt><dd>The joined circuit is called a miter. <a href="/knowledge/equivalence-checking/#term-miter">From Equivalence checking</a></dd></div>
       <div class="kgloss__item" id="module"><dt>Module</dt><dd>A module is a named block of hardware, written once between the words module and endmodule. <a href="/knowledge/modules-and-ports/#term-module">From Modules, ports and hierarchy</a></dd></div>
       <div class="kgloss__item" id="monitor"><dt>Monitor</dt><dd>A driver turns a transaction into pin activity; a monitor turns pin activity back into transactions. <a href="/knowledge/why-a-methodology/#term-uvm-monitor">From Why a methodology: the layered testbench</a></dd></div>
       <div class="kgloss__item" id="moore-machine"><dt>Moore machine</dt><dd>A Moore machine is a state machine whose outputs depend on the present state only. <a href="/knowledge/moore-and-mealy/#term-moore-machine">From State machines: Moore and Mealy</a></dd></div>
@@ -188,6 +189,7 @@
       <div class="kgloss__item" id="or-gate"><dt>OR gate</dt><dd>An OR gate gives 1 when any input is 1, including when both are; 0 only when all are 0. <a href="/knowledge/gates-and-truth-tables/#term-or-gate">From Gates and truth tables</a></dd></div>
       <div class="kgloss__item" id="out-of-order"><dt>Out of order</dt><dd>Answering a later request first is called out of order completion. <a href="/knowledge/ids-and-ordering/#term-out-of-order">From IDs and ordering</a></dd></div>
       <div class="kgloss__item" id="output-skew"><dt>Output skew</dt><dd>Its output skew says how long after the edge the bench drives an output. <a href="/knowledge/races-and-clocking-blocks/#term-output-skew">From Driving at the right time: races and clocking blocks</a></dd></div>
+      <div class="kgloss__item" id="over-constraint"><dt>Over-constraint</dt><dd>Over-constraint is assuming more than the real surroundings promise. <a href="/knowledge/assumptions-and-over-constraint/#term-over-constraint">From Assumptions and over-constraint</a></dd></div>
       <div class="kgloss__item" id="overflow"><dt>Overflow</dt><dd>Overflow is when the true signed result lies outside the range, so the n bits kept read a wrong value. <a href="/knowledge/twos-complement/#term-overflow">From Negative numbers: two's complement</a></dd></div>
       <div class="kgloss__item" id="overlapping-detection"><dt>Overlapping detection</dt><dd>A detector with overlapping detection lets the last bits of one match count as the first bits of the next, so it finds both. <a href="/knowledge/sequence-detector/#term-overlapping-detection">From Worked example: a sequence detector</a></dd></div>
       <div class="kgloss__item" id="oversampling"><dt>Oversampling</dt><dd>Running the receiver's clock several times per bit period is oversampling: the receiver finds the falling edge to within one clock and can pick a point near the middle of each bit. <a href="/knowledge/serial-receiver/#term-oversampling">From Worked example: a serial receiver</a></dd></div>
@@ -212,6 +214,7 @@
       <div class="kgloss__item" id="race-condition"><dt>Race condition</dt><dd>When the result depends on that order, the code has a race condition: two processes use one signal in the same time step, here one writing it and one reading it, and what is read depends on which runs first. <a href="/knowledge/races-and-clocking-blocks/#term-race-condition">From Driving at the right time: races and clocking blocks</a></dd></div>
       <div class="kgloss__item" id="radix"><dt>Radix</dt><dd>The radix of a reading is the number base it is written in: 2 for binary, 10 for decimal, 16 for hex. <a href="/knowledge/reading-waveforms/#term-radix">From Reading waveforms</a></dd></div>
       <div class="kgloss__item" id="rc-circuit"><dt>RC circuit</dt><dd>A resistor feeding a capacitor from a source is an RC circuit. <a href="/knowledge/rc-charging/#term-rc-circuit">From RC charging: why every wire is slow</a></dd></div>
+      <div class="kgloss__item" id="reachable"><dt>Reachable</dt><dd>A state is reachable if some sequence of allowed inputs leads there from the start. <a href="/knowledge/states-and-reachability/#term-reachable-state">From All inputs at once: states and reachability</a></dd></div>
       <div class="kgloss__item" id="reference-model"><dt>Reference model</dt><dd>Worked out while the bench runs, by a reference model: a second description of the required behaviour, written for the bench, which takes the same inputs as the design and computes what it should output. <a href="/knowledge/self-checking-tests/#term-reference-model">From Self-checking tests and reference models</a></dd></div>
       <div class="kgloss__item" id="register"><dt>Register</dt><dd>A register is a row of flip-flops that share one clock, each holding one bit of a word. <a href="/knowledge/registers-and-counters/#term-register">From Registers, counters and shift registers</a></dd></div>
       <div class="kgloss__item" id="register-block"><dt>Register block</dt><dd>A register block is a set of registers at offsets from one base address. <a href="/knowledge/register-blocks-axi4-lite/#term-register-block">From Register blocks on a light bus (AXI4-Lite as the example)</a></dd></div>
@@ -235,7 +238,7 @@
 <!-- knav:end -->
 <div class="wrap kend">
 <nav class="kpager" aria-label="Previous and next">
-<a class="kpager__link kpager__prev" href="/knowledge/glossary/g-l/" rel="prev"><span class="kpager__dir">Previous page</span><b class="kpager__name">Glossary: G-L</b><span class="kpager__teaser">47 words</span></a>
+<a class="kpager__link kpager__prev" href="/knowledge/glossary/g-l/" rel="prev"><span class="kpager__dir">Previous page</span><b class="kpager__name">Glossary: G-L</b><span class="kpager__teaser">49 words</span></a>
 <a class="kpager__link kpager__next" href="/knowledge/glossary/s-z/" rel="next"><span class="kpager__dir">Next page</span><b class="kpager__name">Glossary: S-Z</b><span class="kpager__teaser">117 words</span></a>
 </nav>
 </div>
