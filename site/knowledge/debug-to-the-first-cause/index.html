@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debug to the first cause · IP Nirmaan Knowledge</title>
+<meta name="description" content="The failure you see is the end of a chain. Walk it back to the start.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/debug-to-the-first-cause/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/debug-to-the-first-cause/">
+<meta property="og:title" content="Debug to the first cause">
+<meta property="og:description" content="The failure you see is the end of a chain. Walk it back to the start.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<link rel="prefetch" href="/knowledge/flaky-and-unrepeatable-failures/" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Regressions, debug and triage","item":"https://ip.nirmaan.online/knowledge/regressions-debug-and-triage/"},{"@type":"ListItem","position":5,"name":"Debug to the first cause","item":"https://ip.nirmaan.online/knowledge/debug-to-the-first-cause/"}]},{"@type":"LearningResource","name":"Debug to the first cause","description":"The failure you see is the end of a chain. Walk it back to the start.","url":"https://ip.nirmaan.online/knowledge/debug-to-the-first-cause/","educationalLevel":"For engineers","timeRequired":"PT4M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Regressions, debug and triage","url":"https://ip.nirmaan.online/knowledge/regressions-debug-and-triage/"}}]}</script>
+<!-- /knav:ld -->
+<style>@layer pages{.kcode{margin:var(--s2) 0;max-width:100%;overflow-x:auto;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}}</style>
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/regressions-debug-and-triage/">Regressions, debug and triage</a></li><li aria-current="page">Debug to the first cause</li></ol></nav>
+<p class="eyebrow">Lesson 4 of 5 in Regressions, debug and triage · About 4 minutes · For engineers</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Debug to the first cause</h1>
+<p class="lead" id="in-one-line">Debugging traces a visible failure back through wrong values to the line that first produced one.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>trace a late failure back to the first wrong value</li>
+<li>explain what an early check adds to a late one</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> <a href="/knowledge/triage-signatures-and-buckets/">Triage: signatures and buckets</a>.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (10)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">From cause to failure</a></li><li><a href="#stop-1">The problem: symptom and cause are far apart</a></li><li><a href="#stop-2">Walk backwards</a></li><li><a href="#stop-3">Move the check closer</a></li><li><a href="#example">Worked example: the same bug, seen twice</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>From Triage: signatures and buckets: which error of a run do you use for its signature?</summary><p>The first one.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="picture">
+<div class="wrap">
+<h2>From cause to failure</h2>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
+<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 106" style="min-width:26rem" role="img" aria-label="A wrong full test lets a fifth write in, which overwrites the first item, seen much later when read." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">What</text><text x="4" y="90" text-anchor="start">Time</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">Defect</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">&lt;= for &lt;</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">always</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">Bad state</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">5 in 4</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">t=50</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">Silence</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">item 1 lost</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">till 560</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">Failure</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">read is 5</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">t=560</text></g></svg></div>
+<ol data-kit-steps>
+<li>The defect is one character in the full test.</li>
+<li>At 50 ns a fifth item is accepted. The state is now wrong.</li>
+<li>Nothing complains. The first item has been overwritten.</li>
+<li>At 560 ns a read returns 5 where 1 was expected.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the picture">
+<button type="button" data-kit-back>Back</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Predict where the fifth item goes in a buffer of four, then press Next.</p>
+</div>
+</div>
+<p class="cap">Times from the run shown below. Simplified for learning; the specification from its owner is the reference.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>The problem: symptom and cause are far apart</h2>
+<p>A test compares outputs, often long after something went wrong inside. Debugging has words for the steps. A defect is the wrong code, a fault is a wrong value in the running state, and a <dfn id="term-failure">failure</dfn> is what you can see from outside. These two words mean something else in chip manufacturing, where a <a href="/knowledge/testing-is-not-verification/#term-defect">defect</a> is a physical flaw.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Walk backwards</h2>
+<p>Start at the failure. Ask which value was wrong, when it was written, and whether the inputs to that write were right. Repeat. Where right inputs give a wrong result, you have found the defect.</p><p>In hardware the history is in a waveform, a recording of every signal over time. Java's debugger shows you one moment; a waveform shows all of them.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: guess, then test</summary>
+<p>State a hypothesis, predict something you have not yet looked at, then look. A prediction that fails removes the guess. It is quicker than reading every signal.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Move the check closer</h2>
+<p>A check that watches an internal rule reports near the cause. Once you find a defect, ask which assertion would have caught it there, and add it.</p>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: the same bug, seen twice</h2>
+<p>This file was run twice for this lesson, plain and with <code>+CHECK</code>.</p><pre class="kcode" tabindex="0" role="group" aria-label="fifo_tb.sv; scrolls sideways on a narrow screen"><code>module fifo_tb;
+  logic [7:0] mem [4];
+  logic [1:0] wp, rp;
+  int         count, sent, got;
+  bit         check_on;
+
+  // one write; the planted bug lets a fifth item in
+  task automatic put(input logic [7:0] data);
+    if (count &lt;= 4) begin                 // should be: count &lt; 4
+      mem[wp] = data;
+      wp = wp + 2'd1;
+      count = count + 1;
+      sent = sent + 1;
+    end
+    if (check_on &amp;&amp; count &gt; 4)
+      $display("t=%0t CHECK: %0d items in a buffer of 4, writing %0d", $time, count, data);
+  endtask
+
+  initial begin
+    check_on = $test$plusargs("CHECK") != 0;
+    wp = 2'd0;
+    rp = 2'd0;
+    count = 0;
+    sent = 0;
+    got = 0;
+    for (int i = 1; i &lt;= 5; i++) begin
+      #10;
+      put(8'(i));
+    end
+    #500;
+    while (count &gt; 0) begin
+      #10;
+      got = got + 1;
+      if (mem[rp] != 8'(got))
+        $display("t=%0t FAIL: item %0d read as %0d", $time, got, mem[rp]);
+      rp = rp + 2'd1;
+      count = count - 1;
+    end
+    $display("done, %0d sent, %0d read", sent, got);
+    $finish;
+  end
+endmodule
+</code></pre><p>Plain run:</p><pre>t=560 FAIL: item 1 read as 5
+done, 5 sent, 5 read</pre><p>With <code>+CHECK</code>:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>t=50 CHECK: 5 items in a buffer of 4, writing 5
+t=560 FAIL: item 1 read as 5
+done, 5 sent, 5 read</code></pre><p>The check speaks 510 ns earlier and names the wrong state, so there is nothing to walk back through.</p>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Only four items are written, with the same defect. Does the test fail?</p>
+<div class="quiz kone">
+<details><summary>Show what happens</summary><p>No. The defect is there but never produces a wrong state, so there is nothing to see. A passing run does not show that the line is right.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<fieldset class="kit-q">
+<legend>A fault, in these names, is</legend>
+<label><input type="radio" name="q1" value="a"> a wrong value in the running state</label>
+<label><input type="radio" name="q1" value="b"> the wrong line of code</label>
+<label><input type="radio" name="q1" value="c"> the message on screen</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: it may be invisible for a long time.</li>
+<li data-kit-for="b">Not quite: that is the defect.</li>
+<li data-kit-for="c">Not quite: that reports a failure.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>You have found the defect when</legend>
+<label><input type="radio" name="q2" value="a"> the test passes once</label>
+<label><input type="radio" name="q2" value="b"> right inputs to a step give a wrong result</label>
+<label><input type="radio" name="q2" value="c"> the log is short</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that can happen by luck.</li>
+<li data-kit-for="b" data-kit-right>Yes: the error is made in that step.</li>
+<li data-kit-for="c">Not quite: length says nothing.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A prediction that turns out false</legend>
+<label><input type="radio" name="q3" value="a"> wastes the time spent</label>
+<label><input type="radio" name="q3" value="b"> removes or changes the hypothesis</label>
+<label><input type="radio" name="q3" value="c"> proves the hypothesis</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: it told you something.</li>
+<li data-kit-for="b" data-kit-right>Yes: so you form a better one.</li>
+<li data-kit-for="c">Not quite: the opposite.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From Immediate and concurrent assertions: an assertion reports</legend>
+<label><input type="radio" name="q4" value="a"> only at the end of the test</label>
+<label><input type="radio" name="q4" value="b"> when and where the rule broke</label>
+<label><input type="radio" name="q4" value="c"> only in formal tools</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: it speaks at once.</li>
+<li data-kit-for="b" data-kit-right>Yes: which is why it shortens debugging.</li>
+<li data-kit-for="c">Not quite: simulators check them too.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>Defect, fault, failure: cause, wrong state, visible effect.</li>
+<li>Walk back until right inputs give a wrong result.</li>
+<li>Add the check that would have caught it early.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-failure">failure</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(2)</span></summary>
+<ol>
+<li><a href="https://www.debuggingbook.org/html/Intro_Debugging.html">Introduction to debugging</a>, The Debugging Book, undated. Read on 28 December 2026.</li>
+<li><a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">Verification methodology</a>, OpenTitan, undated. Read on 28 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 28 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 4 of 5 in <a href="/knowledge/regressions-debug-and-triage/">Regressions, debug and triage</a></p>
+<div class="kpager">
+<a class="kpager__link kpager__prev" href="/knowledge/triage-signatures-and-buckets/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">Triage: signatures and buckets</b><span class="kpager__teaser">Forty failures are rarely forty bugs. Sort them before you dig.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/flaky-and-unrepeatable-failures/" rel="next"><span class="kpager__dir">Next</span><b class="kpager__name">Flaky and unrepeatable failures</b><span class="kpager__teaser">A failure you cannot repeat is still a failure. Find what was not held still.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>
