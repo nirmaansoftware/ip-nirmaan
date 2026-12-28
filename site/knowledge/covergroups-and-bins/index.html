@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Covergroups, coverpoints and bins · IP Nirmaan Knowledge</title>
+<meta name="description" content="Write down the cases that matter, then count which ones happened.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/covergroups-and-bins/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/covergroups-and-bins/">
+<meta property="og:title" content="Covergroups, coverpoints and bins">
+<meta property="og:description" content="Write down the cases that matter, then count which ones happened.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<link rel="prefetch" href="/knowledge/crosses-and-holes/" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Functional coverage","item":"https://ip.nirmaan.online/knowledge/functional-coverage/"},{"@type":"ListItem","position":5,"name":"Covergroups, coverpoints and bins","item":"https://ip.nirmaan.online/knowledge/covergroups-and-bins/"}]},{"@type":"LearningResource","name":"Covergroups, coverpoints and bins","description":"Write down the cases that matter, then count which ones happened.","url":"https://ip.nirmaan.online/knowledge/covergroups-and-bins/","educationalLevel":"For engineers","timeRequired":"PT3M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Functional coverage","url":"https://ip.nirmaan.online/knowledge/functional-coverage/"}}]}</script>
+<!-- /knav:ld -->
+<style>@layer pages{.kcode{margin:var(--s2) 0;max-width:100%;overflow-x:auto;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}}</style>
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/functional-coverage/">Functional coverage</a></li><li aria-current="page">Covergroups, coverpoints and bins</li></ol></nav>
+<p class="eyebrow">Lesson 2 of 5 in Functional coverage · About 3 minutes · For engineers</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Covergroups, coverpoints and bins</h1>
+<p class="lead" id="in-one-line">Functional coverage is a list you write of situations the tests must reach, counted by the simulator.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute a coverage figure from bins and hits</li>
+<li>explain how functional coverage differs from code coverage</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> <a href="/knowledge/code-coverage/">Code coverage: line, branch, toggle, state</a>.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (10)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Five bins, one empty</a></li><li><a href="#stop-1">The problem: the tool cannot guess what matters</a></li><li><a href="#stop-2">Covergroup, coverpoint, bin</a></li><li><a href="#stop-3">Choose bins from the specification</a></li><li><a href="#example">Worked example: counting burst kinds</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>From Code coverage: can it report a feature nobody wrote?</summary><p>No. It measures only the code that exists.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Five bins, one empty</h2>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
+<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 612 106" style="min-width:26rem" role="img" aria-label="Bins rd, wr, single and short have hits, long has none, so four of five bins are covered." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Hits</text><text x="4" y="90" text-anchor="start">Covered</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">rd</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">3</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">yes</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">wr</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">1</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">yes</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">single</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">3</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">yes</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">short</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">1</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">yes</text></g><g data-kit-at="4"><text x="560" y="22" font-weight="bold">long</text><rect x="511" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="560" y="56">0</text><rect x="511" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="560" y="90">no</text></g></svg></div>
+<ol data-kit-steps>
+<li>rd: reads were seen.</li>
+<li>wr: a write was seen.</li>
+<li>single: one-beat transfers were seen.</li>
+<li>short: a short burst was seen.</li>
+<li>long: never seen. Four of five bins are covered.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the picture">
+<button type="button" data-kit-back>Back</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Predict the figure when one of five bins has no hits, then press Next.</p>
+</div>
+</div>
+<p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>The problem: the tool cannot guess what matters</h2>
+<p>A specification may say: long bursts must work. Code can run fully without ever seeing one. <dfn id="term-functional-coverage">Functional coverage</dfn> is you writing that case down so it can be counted.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Covergroup, coverpoint, bin</h2>
+<p>A <dfn id="term-covergroup">covergroup</dfn> is a set of things to measure, with a moment to measure them. A <dfn id="term-coverpoint">coverpoint</dfn> names one value to watch. A <dfn id="term-coverage-bin">coverage bin</dfn> is one bucket of values; it is covered once it has been hit.</p><p>Think of a <code>Map</code> in Java from category to count. The difference: you declare every category first, so an empty one is visible.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: more than values</summary>
+<p>Bins can also describe a sequence of values, such as a change from one state to another. Verilator lists value and transition bins as supported.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Choose bins from the specification</h2>
+<p>Sixteen lengths can become three bins: single, short, long. Group values the design treats alike and separate the edges it treats differently.</p><p>Too many bins and nobody reads the report. Too few and a corner hides inside a bucket.</p>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: counting burst kinds</h2>
+<p>This file was run for this lesson. <code>len</code> is the number of beats minus one.</p><pre class="kcode" tabindex="0" role="group" aria-label="bins_tb.sv; scrolls sideways on a narrow screen"><code>module bins_tb;
+  logic       clk;
+  logic       write;
+  logic [3:0] len;
+
+  initial begin
+    clk = 1'b0;
+    write = 1'b0;
+    len = 4'd0;
+  end
+  always #5 clk = ~clk;
+
+  covergroup cg @(posedge clk);
+    kind: coverpoint write {
+      bins rd = {0};
+      bins wr = {1};
+    }
+    size: coverpoint len {
+      bins single = {0};
+      bins short_b = {[1:3]};
+      bins long_b = {[4:15]};
+    }
+  endgroup
+
+  cg c = new;
+
+  initial begin
+    @(negedge clk) begin write = 1'b0; len = 4'd0; end
+    @(negedge clk) begin write = 1'b0; len = 4'd2; end
+    @(negedge clk) begin write = 1'b1; len = 4'd0; end
+    @(negedge clk);
+    $display("coverage %0.1f percent", c.get_inst_coverage());
+    $finish;
+  end
+endmodule
+</code></pre><p>Built with <code>verilator --binary --coverage-user --timing -j 1 bins_tb.sv</code> and run:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>coverage 80.0 percent
+  covergroup : 80.0% (4/5)</code></pre><p>The <code>long_b</code> bin had no hits. The next test should send a long burst.</p>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>A coverpoint has bins low, mid and high. The run hits low ten thousand times and nothing else. How much of it is covered?</p>
+<div class="quiz kone">
+<details><summary>Show what happens</summary><p>One of three bins. More hits of the same bin add nothing.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<fieldset class="kit-q">
+<legend>A bin is</legend>
+<label><input type="radio" name="q1" value="a"> a test</label>
+<label><input type="radio" name="q1" value="b"> a bucket of values to count</label>
+<label><input type="radio" name="q1" value="c"> a wire</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: tests fill bins.</li>
+<li data-kit-for="b" data-kit-right>Yes: hit or not hit.</li>
+<li data-kit-for="c">Not quite: no.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Who decides the bins?</legend>
+<label><input type="radio" name="q2" value="a"> The simulator</label>
+<label><input type="radio" name="q2" value="b"> You, from the specification</label>
+<label><input type="radio" name="q2" value="c"> The synthesis tool</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: it only counts.</li>
+<li data-kit-for="b" data-kit-right>Yes: it is your list of what matters.</li>
+<li data-kit-for="c">Not quite: it ignores coverage.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Functional coverage needs extra code</legend>
+<label><input type="radio" name="q3" value="a"> No</label>
+<label><input type="radio" name="q3" value="b"> Yes</label>
+<label><input type="radio" name="q3" value="c"> Only for states</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is code coverage.</li>
+<li data-kit-for="b" data-kit-right>Yes: covergroups and cover points.</li>
+<li data-kit-for="c">Not quite: no.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From Code coverage: which is collected automatically?</legend>
+<label><input type="radio" name="q4" value="a"> Toggle</label>
+<label><input type="radio" name="q4" value="b"> Covergroups</label>
+<label><input type="radio" name="q4" value="c"> Bins</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: it comes from the design code.</li>
+<li data-kit-for="b">Not quite: you write them.</li>
+<li data-kit-for="c">Not quite: you write them.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>You write the cases; the simulator counts them.</li>
+<li>Coverpoints are split into bins.</li>
+<li>An empty bin is a case no test reached.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-functional-coverage">Functional coverage</a></li>
+<li><a href="#term-covergroup">covergroup</a></li>
+<li><a href="#term-coverpoint">coverpoint</a></li>
+<li><a href="#term-coverage-bin">coverage bin</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(2)</span></summary>
+<ol>
+<li><a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">Verification methodology</a>, OpenTitan, undated. Read on 28 December 2026.</li>
+<li><a href="https://verilator.org/guide/latest/simulating.html">Verilator user's guide: Simulating, coverage analysis</a>, Verilator, undated. Read on 28 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 28 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 2 of 5 in <a href="/knowledge/functional-coverage/">Functional coverage</a></p>
+<div class="kpager">
+<a class="kpager__link kpager__prev" href="/knowledge/code-coverage/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">Code coverage: line, branch, toggle, state</b><span class="kpager__teaser">Which parts of the design your tests actually ran, and which they never touched.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/crosses-and-holes/" rel="next"><span class="kpager__dir">Next</span><b class="kpager__name">Crosses and holes</b><span class="kpager__teaser">Every case seen on its own, and two of them never together.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

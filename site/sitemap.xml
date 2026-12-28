@@ -271,6 +271,24 @@
     <loc>https://ip.nirmaan.online/knowledge/x-and-z/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/functional-coverage/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/code-coverage/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/covergroups-and-bins/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/crosses-and-holes/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/when-coverage-samples/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/coverage-closure-and-waivers/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/assertions/</loc>
   </url>
   <url>
@@ -338,6 +356,9 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/testbenches-from-zero/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/functional-coverage/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/assertions/</loc>
