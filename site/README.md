@@ -633,7 +633,7 @@ not checked:
   course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
   sideways scroll, console errors or off-site requests. No keyboard pass.
 - **16 Links:** 7,702 internal links on the public knowledge pages resolve; external links not checked.
-- **Facts:** no independent check pass. The writing session checked claims against the source text as it wrote
+- **Facts:** an independent checker (agent check) went through the course on 2026-12-28 and found errors, which the writing session then corrected. The corrected text had no second independent pass. The writing session checked claims against the source text as it wrote
   them; see `docs/knowledge-factcheck/`.
 
 ### Assertions (6 lessons, 2026-12-28)
@@ -644,7 +644,7 @@ not checked:
   course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
   sideways scroll, console errors or off-site requests. No keyboard pass.
 - **16 Links:** 8,225 internal links on the public knowledge pages resolve; external links not checked.
-- **Facts:** no independent check pass. The five example files under `knowledge-src/` were run with Verilator
+- **Facts:** an independent checker (agent check) went through the course on 2026-12-28 and found errors, which the writing session then corrected. The corrected text had no second independent pass. The five example files under `knowledge-src/` were run with Verilator
   5.053; see `docs/knowledge-factcheck/`.
 
 ### Functional coverage (5 lessons, 2026-12-28)
@@ -655,7 +655,7 @@ not checked:
   course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
   sideways scroll, console errors or off-site requests. No keyboard pass.
 - **16 Links:** 8,674 internal links on the public knowledge pages resolve; external links not checked.
-- **Facts:** no independent check pass. The four example files under `knowledge-src/` were run with Verilator
+- **Facts:** an independent checker (agent check) went through the course on 2026-12-28 and found errors, which the writing session then corrected. The corrected text had no second independent pass. The four example files under `knowledge-src/` were run with Verilator
   5.053; see `docs/knowledge-factcheck/`.
 
 ### SystemVerilog for verification (6 lessons, 2026-12-28)
@@ -668,7 +668,7 @@ not checked:
   course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
   sideways scroll, console errors or off-site requests. No keyboard pass.
 - **16 Links:** 9,185 internal links on the public knowledge pages resolve; external links not checked.
-- **Facts:** no independent check pass. The six examples under `knowledge-src/` were run with Verilator 5.053,
+- **Facts:** an independent checker (agent check) went through the course on 2026-12-28 and found errors, which the writing session then corrected. The corrected text had no second independent pass. The seven examples under `knowledge-src/` were run with Verilator 5.053,
   Icarus Verilog 14.0 and cocotb 2.1.0; see `docs/knowledge-factcheck/`.
 
 ### Constrained random (5 lessons, 2026-12-28)
@@ -679,7 +679,7 @@ not checked:
   course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
   sideways scroll, console errors or off-site requests. No keyboard pass.
 - **16 Links:** 9,615 internal links on the public knowledge pages resolve; external links not checked.
-- **Facts:** no independent check pass. The five examples under `knowledge-src/` were run with Verilator 5.053; see
+- **Facts:** an independent checker (agent check) went through the course on 2026-12-28 and found errors, which the writing session then corrected. The corrected text had no second independent pass. The six examples under `knowledge-src/` were run with Verilator 5.053; see
   `docs/knowledge-factcheck/`.
 
 ### Reusable testbenches (8 lessons, 2026-12-28)
@@ -690,7 +690,7 @@ not checked:
   course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
   sideways scroll, console errors or off-site requests. No keyboard pass.
 - **16 Links:** 10,274 internal links on the public knowledge pages resolve; external links not checked.
-- **Facts:** no independent check pass. The eight examples under `knowledge-src/` were run with Verilator 5.053
+- **Facts:** an independent checker (agent check) went through the course on 2026-12-28 and found errors, which the writing session then corrected. The corrected text had no second independent pass. The eight examples under `knowledge-src/` were run with Verilator 5.053
   and the Accellera UVM library; they are not lint checked. See `docs/knowledge-factcheck/`.
 
 ## Deploying

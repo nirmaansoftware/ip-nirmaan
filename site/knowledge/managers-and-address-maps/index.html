@@ -173,7 +173,7 @@
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>The problem: many blocks, few wires</h2>
-<p>A processor must talk to memory, a serial port, a timer and more. Running a private set of wires to each one grows quickly. A <dfn id="term-bus">bus</dfn> is an agreed set of signals and rules that lets one side ask and the other answer.</p><p>The side that starts a transfer is the <dfn id="term-manager">manager</dfn>. The side that answers is the <dfn id="term-subordinate">subordinate</dfn>. Older documents call them master and slave.</p><p>Think of a Java method call: the caller starts it and the object answers. The likeness stops there, because on a chip every block is running all the time.</p>
+<p>A processor must talk to memory, a serial port, a timer and more. Running a private set of wires to each one grows quickly. A <dfn id="term-bus">bus</dfn> is an agreed set of signals and rules that lets one side ask and the other answer.</p><p>The side that starts a transfer is the <dfn id="term-manager">manager</dfn>. The side that answers is the <dfn id="term-subordinate">subordinate</dfn>. Older documents call them master and slave.</p><p>Think of a Java method call: the caller starts it and the object answers. The likeness stops there: on a chip the two blocks are separate circuits that work side by side, not code that runs only when it is called.</p>
 </div>
 </section>
 <section class="band" id="stop-2">

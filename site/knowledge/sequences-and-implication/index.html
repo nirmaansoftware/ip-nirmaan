@@ -188,7 +188,7 @@
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Many checks in flight</h2>
-<p>A concurrent assertion starts a new check at every edge. If two requests arrive close together, two checks are waiting at once, each counting from its own start.</p><p>One ack can satisfy both if it lands where both are looking. When each request needs its own answer, the rule has to say so, for example by counting.</p>
+<p>A concurrent assertion starts a new check at every edge. If two requests arrive close together, two checks are waiting at once, each counting from its own start.</p><p>With a range such as <code>##[1:3]</code>, one ack can satisfy both if it falls inside both windows. When each request needs its own answer, the rule has to say so, for example by counting.</p>
 </div>
 </section>
 <section class="band" id="example">

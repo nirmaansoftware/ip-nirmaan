@@ -19,14 +19,16 @@ Quoted words belong to their authors and stay under the licence named for their 
 | 1 | AXI4-Lite: burst length 1, full width, 32 or 64 bits, no exclusive accesses | S1 | AXI B1.1. | holds |
 | 2 | No EXOKAY | S1 | AXI B1.1.1. | holds |
 | 3 | One strobe bit per byte of write data | S1 | AXI A1.3, write data channel. | holds |
-| 4 | A subordinate must handle the address and data channels independently | S2 | Article on the write side of an AXI4-lite subordinate. | holds |
-| 5 | Check yourself Q1: Register 0x00000000, data 0xFFFFFFFF, strobe 0001. Result?: 0x000000FF | S1 | AXI A3.4 write strobes and B1.1.1 signal list. | holds |
-| 6 | Check yourself Q2: How long is an AXI4-Lite burst?: 1 beat | S1 | AXI B1.1. | holds |
-| 7 | Check yourself Q3: Does AXI4-Lite change the handshake rules?: No, they are the same | S2 | Article on an AXI4-lite subordinate; AXI B1.1. | holds |
-| 8 | Check yourself Q4: From the bursts lesson: what does the length field hold?: Beats minus one | S1 | AXI A3.4.1. | holds |
+| 4 | An AXI4-Lite subordinate may use the strobes, ignore them and write the full width, or answer an unsupported pattern with an error | S1 | AXI B1.1.3, write strobes. | holds |
+| 5 | A subordinate reports a failed register access with SLVERR | S1 | AXI A3.4.4. | holds |
+| 6 | A subordinate must handle the address and data channels independently | S2 | Article on the write side of an AXI4-lite subordinate. | holds |
+| 7 | Check yourself Q1: A register that supports strobes holds 0x00000000. Data 0xFFFFFFFF, strobe 0001. Result?: 0x000000FF | S1 | AXI A3.4 write strobes and B1.1.1 signal list. | holds |
+| 8 | Check yourself Q2: How long is an AXI4-Lite burst?: 1 beat | S1 | AXI B1.1. | holds |
+| 9 | Check yourself Q3: Does AXI4-Lite change the handshake rules?: No, they are the same | S2 | Article on an AXI4-lite subordinate; AXI B1.1. | holds |
+| 10 | Check yourself Q4: From the bursts lesson: what does the length field hold?: Beats minus one | S1 | AXI A3.4.1. | holds |
 
 Runs: none; the pictures are drawn to explain.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
+Check pass: independent checker (agent check), 2026-12-28. The writing session applied the findings; the changed text had no second independent pass.
 Domain pass: not needed.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

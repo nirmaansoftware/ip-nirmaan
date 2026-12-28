@@ -255,7 +255,7 @@ monitor saw 3c at time 35</code></pre><p>The driver never names a wire in the mo
 <h2>Try it</h2>
 <p>Two driver objects are given the same interface. Are there two sets of wires?</p>
 <div class="quiz kone">
-<details><summary>Show what happens</summary><p>No. Both handles refer to the one set, so the two drivers would fight over it.</p></details>
+<details><summary>Show what happens</summary><p>No. Both handles refer to the one set, so if both drive at the same time, one overwrites the other's values.</p></details>
 </div>
 </div>
 </section>

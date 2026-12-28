@@ -262,6 +262,7 @@ module score_tb;
       super.new(name, parent);
     endfunction
     function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
       mon = monitor::type_id::create("mon", this);
       scb = scoreboard::type_id::create("scb", this);
     endfunction
@@ -273,7 +274,7 @@ module score_tb;
   initial run_test("score_test");
 endmodule
 </code></pre><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>UVM_ERROR score_tb.sv(44) @ 30: uvm_test_top.scb [SCB] 5 + 6 gave 12
-UVM_INFO score_tb.sv(47) @ 30: uvm_test_top.scb [SCB] 3 checks</code></pre><p>The third result was wrong on purpose. The monitor here only stands in for one that would read real wires.</p>
+UVM_INFO score_tb.sv(47) @ 30: uvm_test_top.scb [SCB] 3 checks</code></pre><p>The third result was wrong on purpose. The monitor here only stands in for one that would read real wires. A real monitor loops forever, so the test, not the monitor, usually holds the objection around its sequence.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">
@@ -373,10 +374,11 @@ UVM_INFO score_tb.sv(47) @ 30: uvm_test_top.scb [SCB] 3 checks</code></pre><p>Th
 <section class="band alt sources" id="sources">
 <div class="wrap">
 <details class="srcs">
-<summary><h2>Sources and dates</h2> <span class="srcs__count">(2)</span></summary>
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(3)</span></summary>
 <ol>
 <li><a href="https://www.accellera.org/images/downloads/standards/uvm/uvm_users_guide_1.2.pdf">Universal Verification Methodology (UVM) 1.2 user's guide</a>, Accellera, October 2015. Read on 28 December 2026.</li>
 <li><a href="https://github.com/accellera-official/uvm-core">UVM reference library source (uvm-core, IEEE 1800.2-2020)</a>, Accellera, undated. Read on 28 December 2026.</li>
+<li><a href="https://github.com/lowRISC/style-guides/blob/master/DVCodingStyle.md">Verification coding style guide</a>, lowRISC, undated. Read on 28 December 2026.</li>
 </ol>
 <p class="checked">Last checked: 28 December 2026.</p>
 </details>

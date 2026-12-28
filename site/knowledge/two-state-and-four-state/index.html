@@ -174,7 +174,7 @@
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>The problem: not every wire has a known value</h2>
-<p>Before reset, a flip-flop may hold either 0 or 1. Nobody knows which. A wire with no driver has no value at all.</p><p>Java has no such idea: an <code>int</code> field starts at 0. Hardware simulation can say "unknown" instead, and you want it to.</p>
+<p>Before reset, a flip-flop may hold either 0 or 1. Nobody knows which. A wire with no driver is not held at 0 or 1; simulation shows it as Z.</p><p>Java has no such idea: an <code>int</code> field starts at 0. Hardware simulation can say "unknown" instead, and you want it to.</p>
 </div>
 </section>
 <section class="band" id="stop-2">

@@ -2,42 +2,80 @@
 module layers_tb;
   import uvm_pkg::*;
 
-  // Every component says its own name as it is built.
-  class part extends uvm_component;
-    `uvm_component_utils(part)
+  // Every part says its own name as it is built.
+  class my_sequencer extends uvm_sequencer #(uvm_sequence_item);
+    `uvm_component_utils(my_sequencer)
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction
     function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
       `uvm_info("BUILD", get_full_name(), UVM_LOW)
     endfunction
   endclass
 
-  class agent extends part;
-    `uvm_component_utils(agent)
+  class my_driver extends uvm_driver #(uvm_sequence_item);
+    `uvm_component_utils(my_driver)
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction
     function void build_phase(uvm_phase phase);
-      part p;
       super.build_phase(phase);
-      p = part::type_id::create("sequencer", this);
-      p = part::type_id::create("driver", this);
-      p = part::type_id::create("monitor", this);
+      `uvm_info("BUILD", get_full_name(), UVM_LOW)
     endfunction
   endclass
 
-  class env extends part;
-    `uvm_component_utils(env)
+  class my_monitor extends uvm_monitor;
+    `uvm_component_utils(my_monitor)
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction
     function void build_phase(uvm_phase phase);
-      agent a;
-      part s;
       super.build_phase(phase);
-      a = agent::type_id::create("agent", this);
-      s = part::type_id::create("scoreboard", this);
+      `uvm_info("BUILD", get_full_name(), UVM_LOW)
+    endfunction
+  endclass
+
+  class my_scoreboard extends uvm_scoreboard;
+    `uvm_component_utils(my_scoreboard)
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+    endfunction
+    function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      `uvm_info("BUILD", get_full_name(), UVM_LOW)
+    endfunction
+  endclass
+
+  class my_agent extends uvm_agent;
+    `uvm_component_utils(my_agent)
+    my_sequencer sqr;
+    my_driver drv;
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+    endfunction
+    function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      `uvm_info("BUILD", get_full_name(), UVM_LOW)
+      sqr = my_sequencer::type_id::create("sequencer", this);
+      drv = my_driver::type_id::create("driver", this);
+      void'(my_monitor::type_id::create("monitor", this));
+    endfunction
+    function void connect_phase(uvm_phase phase);
+      drv.seq_item_port.connect(sqr.seq_item_export);
+    endfunction
+  endclass
+
+  class my_env extends uvm_env;
+    `uvm_component_utils(my_env)
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+    endfunction
+    function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      `uvm_info("BUILD", get_full_name(), UVM_LOW)
+      void'(my_agent::type_id::create("agent", this));
+      void'(my_scoreboard::type_id::create("scoreboard", this));
     endfunction
   endclass
 
@@ -47,8 +85,8 @@ module layers_tb;
       super.new(name, parent);
     endfunction
     function void build_phase(uvm_phase phase);
-      env e;
-      e = env::type_id::create("env", this);
+      super.build_phase(phase);
+      void'(my_env::type_id::create("env", this));
     endfunction
   endclass
 

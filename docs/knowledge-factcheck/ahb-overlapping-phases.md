@@ -26,7 +26,7 @@ Quoted words belong to their authors and stay under the licence named for their 
 | 8 | Check yourself Q4: From the APB lesson: does APB overlap transfers?: No | S2 | Section on APB; APB 1.1. | holds |
 
 Runs: none; the pictures are drawn to explain.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
+Check pass: independent checker (agent check), 2026-12-28. The writing session applied the findings; the changed text had no second independent pass.
 Domain pass: not needed.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

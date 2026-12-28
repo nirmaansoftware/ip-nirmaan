@@ -181,7 +181,7 @@
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>Why reset needs a word</h2>
-<p>While a design is in reset its signals are held at starting values or are still unknown. A rule about normal working would report failures that mean nothing.</p><p><code>disable iff (!rst_n)</code> says: while <code>rst_n</code> is 0, do not report. This is <dfn id="term-disable-iff">disable iff</dfn>.</p>
+<p>While a design is in reset its signals are held at starting values or are still unknown. A rule about normal working would report failures that mean nothing.</p><p><code>disable iff (!rst_n)</code> says: while <code>rst_n</code> is 0, do not report. This is <dfn id="term-disable-iff">disable iff</dfn>.</p><p>Unlike the rest of the property, this condition is not sampled at clock edges. It acts on the signal's level: a reset at any moment, even between two edges, should drop a check that is waiting. Verilator 5.053 did not do that for a pulse between edges in a test run for this lesson, so try it on your own tool.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: switching assertions off another way</summary>
 <p>System tasks such as <code>$assertoff</code> and <code>$asserton</code> switch assertions off and on from a testbench, and work on immediate assertions too, which <code>disable iff</code> cannot reach.</p>
@@ -191,7 +191,7 @@
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Write it once</h2>
-<p>Projects commonly wrap the clock and reset into a macro so no rule forgets them. The OpenTitan macro <code>ASSERT</code> takes a property and adds both <code>@(posedge clk)</code> and <code>disable iff</code> for you.</p><p>SystemVerilog also has <code>default disable iff</code>, which applies to all assertions in a scope.</p>
+<p>Projects commonly wrap the clock and reset into a macro so no rule forgets them. The OpenTitan macro <code>ASSERT</code> takes a property and adds both <code>@(posedge clk)</code> and <code>disable iff</code> for you.</p><p>SystemVerilog also has <code>default disable iff</code>, which applies to the concurrent assertions in a scope that do not write their own <code>disable iff</code>.</p>
 </div>
 </section>
 <section class="band alt" id="stop-3">
@@ -245,7 +245,7 @@ done</code></pre>
 <h2>Try it</h2>
 <p>Your reset is <code>rst</code>, active high. Which is right: <code>disable iff (rst)</code> or <code>disable iff (!rst)</code>?</p>
 <div class="quiz kone">
-<details><summary>Show what happens</summary><p><code>disable iff (rst)</code>. The other one switches the assertion off during normal working, and it would pass for ever.</p></details>
+<details><summary>Show what happens</summary><p><code>disable iff (rst)</code>. The other one switches the assertion off during normal working, so it could never report a bug there.</p></details>
 </div>
 </div>
 </section>
@@ -337,11 +337,12 @@ done</code></pre>
 <section class="band alt sources" id="sources">
 <div class="wrap">
 <details class="srcs">
-<summary><h2>Sources and dates</h2> <span class="srcs__count">(3)</span></summary>
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(4)</span></summary>
 <ol>
 <li><a href="https://sutherland-hdl.com/papers/2015-SNUG-SV_SVA-for-RTL-Designers_paper.pdf">Who Put Assertions In My RTL Code? And Why? (SNUG Silicon Valley)</a>, Sutherland HDL, 2015. Read on 28 December 2026.</li>
 <li><a href="https://github.com/lowRISC/opentitan/blob/master/hw/ip/prim/rtl/prim_assert_standard_macros.svh">prim_assert_standard_macros.svh, assertion macros</a>, OpenTitan on GitHub, undated. Read on 28 December 2026.</li>
 <li><a href="https://zipcpu.com/blog/2017/10/19/formal-intro.html">Getting started with formal methods</a>, ZipCPU, 2017. Read on 28 December 2026.</li>
+<li><a href="https://dvcon-proceedings.org/wp-content/uploads/asynchronous-behaviors-meet-their-match-with-systemverilog-assertions.pdf">Asynchronous behaviors meet their match with SystemVerilog assertions</a>, DVCon proceedings, 2010. Read on 28 December 2026.</li>
 </ol>
 <p class="checked">Last checked: 28 December 2026.</p>
 </details>

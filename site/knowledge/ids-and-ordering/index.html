@@ -196,7 +196,7 @@
 <p>Two managers may both use ID 0. The interconnect adds bits to each ID saying which manager sent it, so the answer can find its way home, and removes them on the way back.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: using one ID</summary>
-<p>A manager or subordinate need not use IDs at all. One that handles a single transaction at a time processes them in order.</p>
+<p>A manager need not use different IDs: it can tie the ID to one value, and then its reads stay in order, and so do its writes. A subordinate that handles one transaction at a time need not reorder anything, but it must still send each ID back with its response.</p>
 </details>
 </div>
 </section>

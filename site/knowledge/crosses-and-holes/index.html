@@ -241,7 +241,7 @@
   end
 endmodule
 </code></pre><p>Built with <code>verilator --binary --coverage-user --timing -j 1 group_tb.sv</code> and run:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>coverage 81.8 percent
-  covergroup : 81.8% ( 9/11)</code></pre><p>Both coverpoints are full, yet two of the six cross bins are holes: <code>wr_x_short_b</code> and <code>wr_x_long_b</code>. This simulator reports 9 of 11 bins. Other tools may weigh the figure differently, so read the holes and not only the percentage.</p>
+  covergroup : 81.8% ( 9/11)</code></pre><p>Both coverpoints are full, yet two of the six cross bins are holes: <code>wr_x_short_b</code> and <code>wr_x_long_b</code>. This simulator reports 9 of 11 bins. The SystemVerilog standard, IEEE 1800, instead averages the two coverpoints and the cross: 100, 100 and 66.7 percent give 88.9 percent with default weights. Read the holes and not only the percentage.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">

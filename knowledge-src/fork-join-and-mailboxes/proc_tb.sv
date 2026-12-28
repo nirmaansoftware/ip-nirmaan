@@ -21,19 +21,21 @@ module proc_tb;
       #15 $display("%0t background job ran", $time);
     join_none                    // does not wait at all
 
-    fork : guard
+    fork : isolation
       begin
         fork
-          produce();
-          consume();
-        join                     // waits for both
-        $display("%0t both done", $time);
+          begin
+            fork
+              produce();
+              consume();
+            join                     // waits for both
+            $display("%0t both done", $time);
+          end
+          #1000 $display("timeout");
+        join_any                     // waits for the first of the two
+        disable fork;                // kills only what was started in here
       end
-      begin
-        #1000 $display("timeout");
-      end
-    join_any                     // waits for the first of the two
-    disable fork;
+    join
     $finish;
   end
 endmodule

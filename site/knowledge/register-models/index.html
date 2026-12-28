@@ -161,12 +161,12 @@
 <div class="wrap">
 <h2>What the model believes</h2>
 <div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 106" style="min-width:26rem" role="img" aria-label="The mirror follows resets and accesses, not changes inside the design." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Design</text><text x="4" y="90" text-anchor="start">Mirror</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">reset</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">0</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">0</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">write 1</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">1</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">1</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">hw clears</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">0</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">1</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">read</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">0</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">0</text></g></svg></div>
+<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 106" style="min-width:26rem" role="img" aria-label="The mirror follows resets and predicted accesses, not changes inside the design." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Design</text><text x="4" y="90" text-anchor="start">Mirror</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">reset</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">0</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">0</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">write 1</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">1</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">1</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">hw clears</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">0</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">1</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">read</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">0</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">0</text></g></svg></div>
 <ol data-kit-steps>
 <li>Reset: both are 0.</li>
-<li>A write through the testbench updates both.</li>
+<li>A write through the testbench changes the design, and the mirror too once the access is predicted.</li>
 <li>The design clears the bit itself. The mirror cannot know.</li>
-<li>A read brings the mirror up to date.</li>
+<li>A predicted read brings the mirror up to date.</li>
 </ol>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
@@ -188,7 +188,7 @@
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Model and mirror</h2>
-<p>A <dfn id="term-register-model">register model</dfn> is a tree of blocks, registers and fields. A test names a register, not an address. The <dfn id="term-register-mirror">mirrored value</dfn> is the model's belief about what it holds, updated on reset and on each access.</p>
+<p>A <dfn id="term-register-model">register model</dfn> is a tree of blocks, registers and fields. A test names a register, not an address. The <dfn id="term-register-mirror">mirrored value</dfn> is the model's belief about what it holds. It changes when the model is reset, and when an access is predicted: by the map itself if auto prediction is switched on, or by a predictor that watches the bus.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: front door and back door</summary>
 <p>A front door access goes through the bus like real software. A back door access reaches the storage directly in the simulation, which is faster and checks a different path.</p>
@@ -239,26 +239,32 @@ module reg_tb;
 
   class reg_test extends uvm_test;
     `uvm_component_utils(reg_test)
+    chip_regs regs;
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction
-    task run_phase(uvm_phase phase);
-      chip_regs regs = chip_regs::type_id::create("regs");
+    function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      regs = chip_regs::type_id::create("regs");
       regs.build();
       regs.lock_model();
+    endfunction
+    task run_phase(uvm_phase phase);
+      phase.raise_objection(this);
       regs.reset();
       `uvm_info("REG", $sformatf("after reset: %0d",
                 regs.ctrl.get_mirrored_value()), UVM_LOW)
-      void'(regs.ctrl.predict(8'h01));   // tell the model a 1 was written
+      void'(regs.ctrl.predict(8'h01));   // set the mirror to 1 by hand
       `uvm_info("REG", $sformatf("after predict: %0d",
                 regs.ctrl.get_mirrored_value()), UVM_LOW)
+      phase.drop_objection(this);
     endtask
   endclass
 
   initial run_test("reg_test");
 endmodule
-</code></pre><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>UVM_INFO reg_tb.sv(45) @ 0: uvm_test_top [REG] after reset: 0
-UVM_INFO reg_tb.sv(48) @ 0: uvm_test_top [REG] after predict: 1</code></pre><p>There is no design and no bus here. The model only remembers what it was told, which is exactly what a mirror does.</p>
+</code></pre><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>UVM_INFO reg_tb.sv(50) @ 0: uvm_test_top [REG] after reset: 0
+UVM_INFO reg_tb.sv(53) @ 0: uvm_test_top [REG] after predict: 1</code></pre><p>There is no design and no bus here. The model only remembers what it was told, which is exactly what a mirror does.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">
@@ -266,7 +272,7 @@ UVM_INFO reg_tb.sv(48) @ 0: uvm_test_top [REG] after predict: 1</code></pre><p>T
 <h2>Try it</h2>
 <p>A status bit is set by the hardware. The mirror says 0. Which one is wrong?</p>
 <div class="quiz kone">
-<details><summary>Show what happens</summary><p>Neither, as a model: the mirror is only out of date. A test must read, or a predictor must know the rule.</p></details>
+<details><summary>Show what happens</summary><p>Neither, as a model: the mirror is only out of date. A test must read the register, or testbench code that knows the rule must update the mirror with predict.</p></details>
 </div>
 </div>
 </section>
@@ -340,7 +346,7 @@ UVM_INFO reg_tb.sv(48) @ 0: uvm_test_top [REG] after predict: 1</code></pre><p>T
 <h2>In one minute</h2>
 <ul class="kmin">
 <li>Tests name registers, not addresses.</li>
-<li>The mirror is a belief, updated by reset and accesses.</li>
+<li>The mirror is a belief, updated by reset and by predicted accesses.</li>
 <li>Generate the model from the specification.</li>
 </ul>
 </div>
@@ -359,10 +365,11 @@ UVM_INFO reg_tb.sv(48) @ 0: uvm_test_top [REG] after predict: 1</code></pre><p>T
 <section class="band alt sources" id="sources">
 <div class="wrap">
 <details class="srcs">
-<summary><h2>Sources and dates</h2> <span class="srcs__count">(2)</span></summary>
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(3)</span></summary>
 <ol>
 <li><a href="https://www.accellera.org/images/downloads/standards/uvm/uvm_users_guide_1.2.pdf">Universal Verification Methodology (UVM) 1.2 user's guide</a>, Accellera, October 2015. Read on 28 December 2026.</li>
 <li><a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">Verification methodology</a>, OpenTitan, undated. Read on 28 December 2026.</li>
+<li><a href="https://github.com/accellera-official/uvm-core">UVM reference library source (uvm-core, IEEE 1800.2-2020)</a>, Accellera, undated. Read on 28 December 2026.</li>
 </ol>
 <p class="checked">Last checked: 28 December 2026.</p>
 </details>

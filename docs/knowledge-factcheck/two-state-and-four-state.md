@@ -25,11 +25,11 @@ Quoted words belong to their authors and stay under the licence named for their 
 | 6 | Run output shown | S1 | Own run of types_tb.sv. | holds |
 | 7 | Check yourself Q1: Which of these can hold X?: logic | S1 | Integer and Real Types. | holds |
 | 8 | Check yourself Q2: An uninitialised bit variable starts at: 0 | S2 | Section 3.1. | holds |
-| 9 | Check yourself Q3: X stored into a 2-state variable: becomes 0 | S1 | Two-state types hold 0 or 1 only; own run of types_tb.sv. | holds |
-| 10 | Check yourself Q4: From X and Z in simulation: what does Z mean?: nothing is driving | S1 | Verilog values 0, 1, X, Z. | holds |
+| 9 | Check yourself Q3: X stored into a 2-state variable: becomes 0 | S2 | Section 3.3; own run of types_tb.sv. | holds |
+| 10 | Check yourself Q4: From X and Z in simulation: what does Z mean?: nothing is driving | S2 | Section 3.3, a floating input is high-impedance. | holds |
 
 Runs: knowledge-src/two-state-and-four-state/types_tb.sv, 2026-12-28: lint with verilator --lint-only -Wall --timing clean; run on Icarus Verilog 14.0 devel with iverilog -g2012 and vvp; output shown on the page without the finish line.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
+Check pass: independent checker (agent check), 2026-12-28. The writing session applied the findings; the changed text had no second independent pass.
 Domain pass: not needed.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

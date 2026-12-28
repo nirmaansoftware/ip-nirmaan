@@ -181,7 +181,7 @@
       <h3>Words in this lesson</h3>
     <dl class="kgloss">
       <div class="kgloss__item"><dt>Access phase</dt><dd>In the access phase PENABLE is also high. <a href="/knowledge/apb-simple-bus/#term-access-phase">From A simple bus (APB as the example)</a></dd></div>
-      <div class="kgloss__item"><dt>APB</dt><dd>APB is a APB, the Advanced Peripheral Bus: a low-cost bus for exactly this. <a href="/knowledge/apb-simple-bus/#term-apb">From A simple bus (APB as the example)</a></dd></div>
+      <div class="kgloss__item"><dt>APB</dt><dd>APB, the Advanced Peripheral Bus, is a low-cost bus for exactly this. <a href="/knowledge/apb-simple-bus/#term-apb">From A simple bus (APB as the example)</a></dd></div>
       <div class="kgloss__item"><dt>Setup phase</dt><dd>In the setup phase PSEL, the select signal, is high and the address is put out. <a href="/knowledge/apb-simple-bus/#term-setup-phase">From A simple bus (APB as the example)</a></dd></div>
       <div class="kgloss__item"><dt>Wait state</dt><dd>The completer holds PREADY low to stretch the access phase; each such cycle is a wait state. <a href="/knowledge/apb-simple-bus/#term-wait-state">From A simple bus (APB as the example)</a></dd></div>
     </dl>
@@ -263,7 +263,7 @@
     <dl class="kgloss">
       <div class="kgloss__item"><dt>AXI4-Lite</dt><dd>AXI4-Lite keeps the five channels and the same VALID and READY rules, and drops the rest. <a href="/knowledge/register-blocks-axi4-lite/#term-axi4-lite">From Register blocks on a light bus (AXI4-Lite as the example)</a></dd></div>
       <div class="kgloss__item"><dt>Register block</dt><dd>A register block is a set of registers at offsets from one base address. <a href="/knowledge/register-blocks-axi4-lite/#term-register-block">From Register blocks on a light bus (AXI4-Lite as the example)</a></dd></div>
-      <div class="kgloss__item"><dt>Write strobe</dt><dd>A write strobe bit goes with each byte of write data: 1 means write this byte, 0 means leave it. <a href="/knowledge/register-blocks-axi4-lite/#term-write-strobe">From Register blocks on a light bus (AXI4-Lite as the example)</a></dd></div>
+      <div class="kgloss__item"><dt>Write strobe</dt><dd>A write strobe bit goes with each byte of write data: 1 marks a byte that holds valid data, 0 one that does not. <a href="/knowledge/register-blocks-axi4-lite/#term-write-strobe">From Register blocks on a light bus (AXI4-Lite as the example)</a></dd></div>
     </dl>
     </article>
     <article class="knotes__lesson" aria-labelledby="n-streams-axi-stream">
@@ -295,7 +295,7 @@
     <dl class="kgloss">
       <div class="kgloss__item"><dt>Arbitration</dt><dd>Choosing who goes first is arbitration. <a href="/knowledge/interconnects-and-bridges/#term-arbitration">From Interconnects and bridges</a></dd></div>
       <div class="kgloss__item"><dt>Bridge</dt><dd>A bridge is a subordinate on one bus and the manager on another. <a href="/knowledge/interconnects-and-bridges/#term-bridge">From Interconnects and bridges</a></dd></div>
-      <div class="kgloss__item"><dt>Crossbar</dt><dd>A crossbar gives separate paths, so managers that want different subordinates do not wait for each other. <a href="/knowledge/interconnects-and-bridges/#term-crossbar">From Interconnects and bridges</a></dd></div>
+      <div class="kgloss__item"><dt>Crossbar</dt><dd>A crossbar has separate paths, so managers that want different subordinates can usually be served at the same time. <a href="/knowledge/interconnects-and-bridges/#term-crossbar">From Interconnects and bridges</a></dd></div>
       <div class="kgloss__item"><dt>Interconnect</dt><dd>The block that connects them is the interconnect. <a href="/knowledge/interconnects-and-bridges/#term-interconnect">From Interconnects and bridges</a></dd></div>
     </dl>
     </article>

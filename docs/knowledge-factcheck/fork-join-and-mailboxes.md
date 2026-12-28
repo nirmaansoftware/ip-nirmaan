@@ -23,12 +23,12 @@ Quoted words belong to their authors and stay under the licence named for their 
 | 4 | Untyped mailbox type mismatch is a run-time error | S1 | Section 7.4. | holds |
 | 5 | Run output shown, including blocking put | S1 | Own run of proc_tb.sv. | holds |
 | 6 | Check yourself Q1: join_any continues when: the first branch ends | S2 | Wait and Fork. | holds |
-| 7 | Check yourself Q2: get on an empty mailbox: waits | S3 | Synchronization; own run. | holds |
+| 7 | Check yourself Q2: get on an empty mailbox: waits | S3 | Synchronization; own run of mbx_get.sv, 2026-12-28: get returned only after the later put. | holds |
 | 8 | Check yourself Q3: disable fork: kills the remaining child processes | S2 | Wait and Fork. | holds |
 | 9 | Check yourself Q4: From 2-state and 4-state types: an int that was never written holds: 0 | S1 | Section 3.1. | holds |
 
 Runs: knowledge-src/fork-join-and-mailboxes/proc_tb.sv, 2026-12-28, Verilator 5.053 devel: lint with --lint-only -Wall --timing clean; verilator --binary --timing -j 1, run, output shown on the page without Verilator's report lines.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
+Check pass: independent checker (agent check), 2026-12-28. The writing session applied the findings; the changed text had no second independent pass.
 Domain pass: not needed.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

@@ -174,7 +174,7 @@
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>The problem: what did the tests miss?</h2>
-<p>Tests pass. That says nothing about code they never ran. A bug in an untouched line stays hidden.</p><p><dfn id="term-code-coverage">Code coverage</dfn> is collected by the simulator from the design's own code. You write nothing extra.</p><p>Java tools such as JaCoCo report line and branch coverage in the same way. Hardware adds two more: bits and states.</p>
+<p>Tests pass. That says nothing about code they never ran. A bug in an untouched line stays hidden.</p><p><dfn id="term-code-coverage">Code coverage</dfn> is collected by the simulator from the design's own code. You write nothing extra.</p><p>Software tools report line and branch coverage too. Hardware tools commonly also report bits and state machines.</p>
 </div>
 </section>
 <section class="band" id="stop-2">
@@ -229,7 +229,7 @@
     $finish;
   end
 endmodule
-</code></pre><p>Built with <code>verilator --binary --coverage --coverage-fsm --timing -j 1 fsm_tb.sv</code>, run, then summarised with <code>verilator_coverage</code>:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>final state IDLE
+</code></pre><p>Built with <code>verilator --binary --coverage --coverage-fsm --timing -j 1 fsm_tb.sv</code>, run, then summarised with <code>verilator_coverage</code> (its expression line is left out here):</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>final state IDLE
   line      : 88.9% ( 8/ 9)
   toggle    : 83.3% (10/12)
   branch    : 83.3% ( 5/ 6)

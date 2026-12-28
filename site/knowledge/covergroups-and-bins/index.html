@@ -241,7 +241,7 @@
   end
 endmodule
 </code></pre><p>Built with <code>verilator --binary --coverage-user --timing -j 1 bins_tb.sv</code> and run:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>coverage 80.0 percent
-  covergroup : 80.0% (4/5)</code></pre><p>The <code>long_b</code> bin had no hits. The next test should send a long burst.</p>
+  covergroup : 80.0% (4/5)</code></pre><p>The <code>long_b</code> bin had no hits. The next test should send a long burst. The 80 percent is this Verilator's figure: hit bins over all bins. The SystemVerilog standard, IEEE 1800, instead averages the coverpoints: kind is 2 of 2 and size is 2 of 3, which gives 83.3 percent.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">

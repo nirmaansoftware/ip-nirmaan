@@ -24,10 +24,10 @@ Quoted words belong to their authors and stay under the licence named for their 
 | 6 | Check yourself Q1: What is high in the setup phase?: PSEL but not PENABLE | S1 | APB 3.1.1, write with no wait states. | holds |
 | 7 | Check yourself Q2: A transfer has 2 wait states. How long is it?: 4 cycles | S1 | APB 1.1 and 3.1.2: at least two cycles; PREADY extends. | holds |
 | 8 | Check yourself Q3: Can a transfer finish in one cycle?: No, it takes at least two | S1 | APB 1.1: every transfer takes at least two cycles. | holds |
-| 9 | Check yourself Q4: From the address map lesson: which block turns the address into PSEL?: A decoder | S2 | Address decoding as in the earlier lesson; AMBA system description. | holds |
+| 9 | Check yourself Q4: From the address map lesson: which block turns the address into PSEL?: A decoder | S1 | APB 2.1, the PSELx signal; recall of the address map lesson. | holds |
 
 Runs: none; the pictures are drawn to explain.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
+Check pass: independent checker (agent check), 2026-12-28. The writing session applied the findings; the changed text had no second independent pass.
 Domain pass: not needed.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

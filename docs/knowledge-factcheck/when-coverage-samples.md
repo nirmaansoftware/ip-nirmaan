@@ -17,15 +17,16 @@ Quoted words belong to their authors and stay under the licence named for their 
 | # | Claim as on the page | Source | Where in the source | Verdict |
 |---|---|---|---|---|
 | 1 | Covergroups are sampled in monitors or scoreboards, or inside RTL | S1 | Functional Coverage. | holds |
-| 2 | Verilator builds covergroup points with --coverage-user | S2 | Covergroup Coverage. | holds |
-| 3 | Run output shown | S2 | Own run of sample_tb.sv. | holds |
-| 4 | Check yourself Q1: A covergroup records a value: when it is sampled | S2 | Own run shows the sampling rule deciding the figure. | holds |
-| 5 | Check yourself Q2: For a handshake, sample on: valid and ready | S1 | Sampled in monitors. | holds |
-| 6 | Check yourself Q3: Where is sampling often done?: In monitors and scoreboards | S1 | Functional Coverage. | holds |
-| 7 | Check yourself Q4: From Crosses: a figure of 100 percent sampled on idle wires means: little, without checking the sampling | S1 | Coverage is a measure, not a proof. | holds |
+| 2 | A sampling event with an iff condition decides which edges are recorded | S2 | Own run of sample_tb.sv. | holds |
+| 3 | Verilator builds covergroup points with --coverage-user | S2 | Covergroup Coverage. | holds |
+| 4 | Run output shown | S2 | Own run of sample_tb.sv. | holds |
+| 5 | Check yourself Q1: A covergroup records a value: when it is sampled | S2 | Own run shows the sampling rule deciding the figure. | holds |
+| 6 | Check yourself Q2: For a handshake, sample on: valid and ready | S1 | Sampled in monitors. | holds |
+| 7 | Check yourself Q3: Where is sampling often done?: In monitors and scoreboards | S1 | Functional Coverage. | holds |
+| 8 | Check yourself Q4: From Crosses: a figure of 100 percent sampled on idle wires means: little, without checking the sampling | S1 | Coverage is a measure, not a proof. | holds |
 
 Runs: knowledge-src/when-coverage-samples/sample_tb.sv, 2026-12-28, Verilator 5.053 devel: lint with --lint-only -Wall --timing -Wno-UNDRIVEN -Wno-UNUSEDSIGNAL clean (those two warnings come from the tool's own covergroup internals); --binary --coverage-user. The page shows the output without Verilator's report lines.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
+Check pass: independent checker (agent check), 2026-12-28. The writing session applied the findings; the changed text had no second independent pass.
 Domain pass: not needed.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

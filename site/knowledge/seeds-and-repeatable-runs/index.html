@@ -175,7 +175,7 @@
 <p data-kit-readout aria-live="polite">Predict which two runs match, then press Next.</p>
 </div>
 </div>
-<p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
+<p class="cap">Numbers from the runs shown below. Simplified for learning; the specification from its owner is the reference.</p>
 </div>
 </section>
 <section class="band alt" id="stop-1">
@@ -190,7 +190,7 @@
 <p>Random numbers in a simulator come from a generator. Its starting number is the <dfn id="term-seed">seed</dfn>. Java's <code>new Random(5)</code> is the same idea.</p><p>Run one test with many seeds to get many cases. Print the seed in every log. In Verilator it is given at run time with <code>+verilator+seed+N</code>; other simulators have their own option.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: when a seed stops working</summary>
-<p>The same seed reproduces a run only while the code that draws numbers, and the order it draws in, stay the same. SystemVerilog ties random number generation to threads and objects to limit the damage; this property is called random stability.</p>
+<p>The same seed reproduces a run only while the simulator and its version, the code that draws numbers, and the order it draws in, stay the same. SystemVerilog ties random number generation to threads and objects to limit the damage; this property is called random stability.</p>
 </details>
 </div>
 </section>
@@ -231,7 +231,7 @@ seed 9: lengths: 4 4 7 14 1 2</code></pre>
 <fieldset class="kit-q">
 <legend>To rerun a random failure you need</legend>
 <label><input type="radio" name="q1" value="a"> only the test name</label>
-<label><input type="radio" name="q1" value="b"> the seed and the same code</label>
+<label><input type="radio" name="q1" value="b"> the seed, the same code and simulator</label>
 <label><input type="radio" name="q1" value="c"> a new seed</label>
 <div class="kit-ctl"><button type="button" data-kit-check>Check</button>
 <p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
@@ -295,7 +295,7 @@ seed 9: lengths: 4 4 7 14 1 2</code></pre>
 <h2>In one minute</h2>
 <ul class="kmin">
 <li>The seed starts the generator.</li>
-<li>Same seed and same code give the same draws.</li>
+<li>Same seed, same code and same simulator version give the same draws.</li>
 <li>Print the seed, and keep the failing ones.</li>
 </ul>
 </div>
@@ -313,11 +313,12 @@ seed 9: lengths: 4 4 7 14 1 2</code></pre>
 <section class="band alt sources" id="sources">
 <div class="wrap">
 <details class="srcs">
-<summary><h2>Sources and dates</h2> <span class="srcs__count">(3)</span></summary>
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(4)</span></summary>
 <ol>
 <li><a href="https://www.doulos.com/knowhow/systemverilog/random-stability-in-systemverilog/">Random stability in SystemVerilog (summary page)</a>, Doulos, 2013. Read on 28 December 2026.</li>
 <li><a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">Verification methodology</a>, OpenTitan, undated. Read on 28 December 2026.</li>
 <li><a href="https://verilator.org/guide/latest/exe_verilator.html">Verilator user's guide: verilator arguments</a>, Verilator, undated. Read on 28 December 2026.</li>
+<li><a href="https://verilator.org/guide/latest/exe_sim.html">Verilator user's guide: simulation runtime arguments</a>, Verilator, undated. Read on 28 December 2026.</li>
 </ol>
 <p class="checked">Last checked: 28 December 2026.</p>
 </details>

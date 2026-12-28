@@ -46,7 +46,7 @@
 <link rel="prefetch" href="/knowledge/queues-and-associative-arrays/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"SystemVerilog for verification","item":"https://ip.nirmaan.online/knowledge/systemverilog-for-verification/"},{"@type":"ListItem","position":5,"name":"Processes: fork, join and mailboxes","item":"https://ip.nirmaan.online/knowledge/fork-join-and-mailboxes/"}]},{"@type":"LearningResource","name":"Processes: fork, join and mailboxes","description":"Run several activities at once, pass work between them, and stop when you should.","url":"https://ip.nirmaan.online/knowledge/fork-join-and-mailboxes/","educationalLevel":"For engineers","timeRequired":"PT3M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"SystemVerilog for verification","url":"https://ip.nirmaan.online/knowledge/systemverilog-for-verification/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"SystemVerilog for verification","item":"https://ip.nirmaan.online/knowledge/systemverilog-for-verification/"},{"@type":"ListItem","position":5,"name":"Processes: fork, join and mailboxes","item":"https://ip.nirmaan.online/knowledge/fork-join-and-mailboxes/"}]},{"@type":"LearningResource","name":"Processes: fork, join and mailboxes","description":"Run several activities at once, pass work between them, and stop when you should.","url":"https://ip.nirmaan.online/knowledge/fork-join-and-mailboxes/","educationalLevel":"For engineers","timeRequired":"PT4M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"SystemVerilog for verification","url":"https://ip.nirmaan.online/knowledge/systemverilog-for-verification/"}}]}</script>
 <!-- /knav:ld -->
 <style>@layer pages{.kcode{margin:var(--s2) 0;max-width:100%;overflow-x:auto;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}}</style>
 </head>
@@ -126,7 +126,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/systemverilog-for-verification/">SystemVerilog for verification</a></li><li aria-current="page">Processes: fork, join and mailboxes</li></ol></nav>
-<p class="eyebrow">Lesson 4 of 6 in SystemVerilog for verification · About 3 minutes · For engineers</p>
+<p class="eyebrow">Lesson 4 of 6 in SystemVerilog for verification · About 4 minutes · For engineers</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Processes: fork, join and mailboxes</h1>
@@ -181,7 +181,7 @@
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>The problem: a testbench does several jobs at once</h2>
-<p>Generate stimulus, drive it, watch outputs, and give up if nothing happens. Each is its own loop.</p><p>The simulator runs one process at a time and switches when a process waits. It is closer to cooperative tasks than to Java threads on many cores.</p>
+<p>Generate stimulus, drive it, watch outputs, and give up if nothing happens. Each is its own loop.</p><p>The simulator runs one process at a time, usually until it waits. Do not count on any order between processes that are ready at the same moment. It is closer to tasks taking turns than to Java threads on many cores.</p>
 </div>
 </section>
 <section class="band" id="stop-2">
@@ -197,7 +197,7 @@
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Stopping what is left</h2>
-<p>After <code>join_any</code>, the slower branch is still alive. <code>disable fork</code> kills the remaining child processes. Put the whole thing inside an outer named fork so it cannot kill unrelated ones.</p>
+<p>After <code>join_any</code>, the slower branch is still alive. <code>disable fork</code> kills every child of the process that runs it, including ones started earlier. Put the <code>join_any</code> and the <code>disable fork</code> inside <code>fork begin ... end join</code>, so only processes started in there can be killed. This wrapper is called an isolation fork.</p>
 </div>
 </section>
 <section class="band" id="example">
@@ -226,19 +226,21 @@
       #15 $display("%0t background job ran", $time);
     join_none                    // does not wait at all
 
-    fork : guard
+    fork : isolation
       begin
         fork
-          produce();
-          consume();
-        join                     // waits for both
-        $display("%0t both done", $time);
+          begin
+            fork
+              produce();
+              consume();
+            join                     // waits for both
+            $display("%0t both done", $time);
+          end
+          #1000 $display("timeout");
+        join_any                     // waits for the first of the two
+        disable fork;                // kills only what was started in here
       end
-      begin
-        #1000 $display("timeout");
-      end
-    join_any                     // waits for the first of the two
-    disable fork;
+    join
     $finish;
   end
 endmodule
@@ -334,7 +336,7 @@ endmodule
 <ul class="kmin">
 <li>join waits for all, join_any for one, join_none for none.</li>
 <li>A mailbox passes items and makes processes wait when needed.</li>
-<li>Wrap disable fork in an isolation fork.</li>
+<li>Wrap join_any and disable fork in fork begin ... end join.</li>
 </ul>
 </div>
 </section>

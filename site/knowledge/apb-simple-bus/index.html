@@ -180,7 +180,7 @@
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>The problem: setting up slow blocks</h2>
-<p>A timer or serial port has a few registers that software sets now and then. A fast, complex bus would waste area and power there. APB is a <dfn id="term-apb">APB</dfn>, the Advanced Peripheral Bus: a low-cost bus for exactly this. A bridge starts its transfers, often coming from a faster bus.</p><p>In APB the side that asks is called the requester and the side that answers the completer.</p>
+<p>A timer or serial port has a few registers that software sets now and then. A fast, complex bus would waste area and power there. <dfn id="term-apb">APB</dfn>, the Advanced Peripheral Bus, is a low-cost bus for exactly this. A bridge starts its transfers, often on behalf of a faster bus.</p><p>In APB the side that asks is called the requester and the side that answers the completer.</p>
 </div>
 </section>
 <section class="band" id="stop-2">
@@ -271,7 +271,7 @@
 <p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
-<li data-kit-for="a" data-kit-right>Yes: the decoder selects one completer.</li>
+<li data-kit-for="a" data-kit-right>Yes: a decoder, here inside the requester, selects one completer.</li>
 <li data-kit-for="b">Not quite: a register only holds a value.</li>
 <li data-kit-for="c">Not quite: a clock only times things.</li>
 </ul>

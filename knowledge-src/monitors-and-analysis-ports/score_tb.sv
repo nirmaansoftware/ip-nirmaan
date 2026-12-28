@@ -56,6 +56,7 @@ module score_tb;
       super.new(name, parent);
     endfunction
     function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
       mon = monitor::type_id::create("mon", this);
       scb = scoreboard::type_id::create("scb", this);
     endfunction

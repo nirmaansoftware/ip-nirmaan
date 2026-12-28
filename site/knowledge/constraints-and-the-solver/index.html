@@ -191,7 +191,7 @@
 <p>Mark fields <code>rand</code>. Write rules in <code>constraint</code> blocks. Call <code>randomize()</code>. The <dfn id="term-constraint-solver">constraint solver</dfn> finds values satisfying every rule together, in no order you should rely on.</p><p>Compare a Java validator: it says whether given values are legal. A solver goes the other way and produces legal ones.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: randc and cost</summary>
-<p>randc walks through all values of a variable before repeating any. Solving is in general a hard problem, so complicated constraints can be slow. The lowRISC guide advises avoiding loops inside constraints where possible.</p>
+<p>randc walks through all the values a variable is allowed to take before repeating any. Solving is in general a hard problem, so complicated constraints can be slow. The lowRISC guide advises avoiding loops inside constraints where possible.</p>
 </details>
 </div>
 </section>

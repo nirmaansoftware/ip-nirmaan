@@ -39,6 +39,7 @@ module vip_tb;
     endfunction
     function void build_phase(uvm_phase phase);
       bus_agent a;
+      super.build_phase(phase);
       uvm_config_db#(int)::set(this, "watcher", "is_active", UVM_PASSIVE);
       a = bus_agent::type_id::create("talker", this);
       a = bus_agent::type_id::create("watcher", this);

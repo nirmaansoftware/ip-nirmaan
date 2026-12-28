@@ -167,7 +167,7 @@
 <p data-kit-readout aria-live="polite">Predict how many of 32 the four directed tests reach, then press Next.</p>
 </div>
 </div>
-<p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
+<p class="cap">Numbers from the run shown below. Simplified for learning; the specification from its owner is the reference.</p>
 </div>
 </section>
 <section class="band alt" id="stop-1">
@@ -179,7 +179,7 @@
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Constrained random</h2>
-<p><dfn id="term-constrained-random">Constrained random</dfn> testing draws stimulus at random, inside rules that keep it legal. One test run many times gives many different cases.</p><p>You know a relative of this from Java: property-based testing, which generates inputs and checks a property.</p>
+<p><dfn id="term-constrained-random">Constrained random</dfn> testing draws stimulus at random, inside rules that keep it legal. One test run with many seeds gives many different cases.</p><p>Software has a relative of this, property-based testing, which generates inputs and checks a property.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: directed tests stay</summary>
 <p>A short directed test is still the quickest way to reach one exact scenario and to check that the basic data path works at all. Projects keep both.</p>
@@ -219,7 +219,7 @@
 endmodule
 </code></pre><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>directed: 4 of 32 combinations
 plus 20 random: 16 of 32
-plus 200 random: 32 of 32</code></pre><p>With a different seed the middle number can differ. That is expected.</p>
+plus 200 random: 32 of 32</code></pre><p>With a different seed the middle number can differ, and now and then the last one does too. That is expected.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">

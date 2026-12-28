@@ -152,7 +152,7 @@
 <div class="wrap">
 <h2>Warm-up</h2>
 <div class="quiz kone">
-<details><summary>What does a write strobe bit of 0 mean?</summary><p>Leave that byte as it is.</p></details>
+<details><summary>What does a write strobe bit of 0 mean?</summary><p>That byte of write data is not valid, so a register that supports strobes leaves it as it is.</p></details>
 </div>
 </div>
 </section>
@@ -203,7 +203,7 @@
 <section class="band" id="example">
 <div class="wrap">
 <h2>Worked example: count the cycles</h2>
-<p>10 beats, with TREADY low in 3 cycles while data waits: 13 cycles. All 10 beats arrive, none twice.</p>
+<p>10 beats from a sender that never pauses, with TREADY low in 3 cycles while data waits: 13 cycles. All 10 beats arrive, none twice.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">

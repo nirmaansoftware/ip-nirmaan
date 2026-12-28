@@ -8,6 +8,7 @@ module phase_tb;
       super.new(name, parent);
     endfunction
     function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
       `uvm_info("PH", "child build", UVM_LOW)
     endfunction
     function void connect_phase(uvm_phase phase);
@@ -25,6 +26,7 @@ module phase_tb;
     endfunction
     function void build_phase(uvm_phase phase);
       child c;
+      super.build_phase(phase);
       `uvm_info("PH", "test build", UVM_LOW)
       c = child::type_id::create("c", this);
     endfunction
