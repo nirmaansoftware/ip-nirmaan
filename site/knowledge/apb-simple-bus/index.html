@@ -159,13 +159,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>A write with one wait cycle</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 404 174" style="min-width:26rem" role="img" aria-label="Three cycles of a write: setup with PSEL high and PENABLE low, an access cycle with PREADY low, and a second access cycle with PREADY high." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">PSEL</text><text x="4" y="90" text-anchor="start">PENABLE</text><text x="4" y="124" text-anchor="start">PREADY</text><text x="4" y="158" text-anchor="start">PADDR</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">Setup</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">1</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">0</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">-</text><rect x="95" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="158">0x04</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">Access 1</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">1</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">1</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">0</text><rect x="199" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="158">0x04</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">Access 2</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">1</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">1</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">1</text><rect x="303" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="158">0x04</text></g></svg></div>
-<ol data-kit-steps>
-<li>Setup: PSEL rises with the address, the direction and the write data.</li>
-<li>Access: PENABLE rises. The completer holds PREADY low: not yet.</li>
-<li>PREADY is high, so the transfer completes at this cycle's ending edge.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="Three cycles of a write: setup with PSEL high and PENABLE low, an access cycle with PREADY low, and a second access cycle with PREADY high."><thead><tr><td></td><th scope="col" ><button type="button" data-kit-at="0">Setup</button></th><th scope="col" ><button type="button" data-kit-at="1">Access 1</button></th><th scope="col" ><button type="button" data-kit-at="2">Access 2</button></th></tr></thead><tbody><tr><th scope="row">PSEL</th><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">PENABLE</th><td>0</td><td>1</td><td>1</td></tr><tr><th scope="row">PREADY</th><td><span data-kit-answer>-</span></td><td><span data-kit-answer>0</span></td><td><span data-kit-answer>1</span></td></tr><tr><th scope="row">PADDR</th><td>0x04</td><td>0x04</td><td>0x04</td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -173,6 +168,11 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict in which cycle the write completes, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>Setup: PSEL rises with the address, the direction and the write data.</li>
+<li>Access: PENABLE rises. The completer holds PREADY low: not yet.</li>
+<li>PREADY is high, so the transfer completes at this cycle's ending edge.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

@@ -300,6 +300,35 @@
   .knotes__missing { color: var(--ink-3); font-size: var(--fs-small); }
   .knotes .kgloss { gap: var(--s2); margin-top: 0.5rem; }
   .knotes .kgloss dt { font-size: var(--fs-body); }
+  /* The step pictures: a table, so its text is the page's text on a phone and on a laptop. */
+  .kgrid { width: 100%; max-width: 40rem; border-collapse: collapse; margin-bottom: var(--s2); font-size: var(--fs-small); line-height: 1.35; }
+  .kgrid :is(th, td) { position: relative; padding: 0.5rem; border: 1px solid var(--line-2); text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  .kgrid thead td { border: 0; }
+  .kpic .kscroll { overflow-x: auto; }
+  .kgrid button { width: 100%; min-height: 2.75rem; min-width: 0; padding: 0 0.15rem; border: 0; font: inherit; font-weight: 700; text-align: left; }
+  .kgrid tbody tr:has([aria-current]) td,
+    .kgrid:has(thead th:nth-child(2) [aria-current]) tbody td:nth-child(2),
+    .kgrid:has(thead th:nth-child(3) [aria-current]) tbody td:nth-child(3),
+    .kgrid:has(thead th:nth-child(4) [aria-current]) tbody td:nth-child(4),
+    .kgrid:has(thead th:nth-child(5) [aria-current]) tbody td:nth-child(5),
+    .kgrid:has(thead th:nth-child(6) [aria-current]) tbody td:nth-child(6),
+    .kgrid:has(thead th:nth-child(7) [aria-current]) tbody td:nth-child(7),
+    .kgrid:has(thead th:nth-child(8) [aria-current]) tbody td:nth-child(8) { background: var(--blue-wash); }
+  .kgrid td > span { display: inline-block; }
+  .kgrid td:has(> .kit-hidden)::after { content: "?"; position: absolute; inset: 0.5rem auto auto 0.5rem; color: var(--ink-3); }
+  @media (max-width: 360px) { .page--knowledge main h1 { font-size: 2rem; overflow-wrap: break-word; } .kgrid, .page--knowledge table.truth { font-size: 0.8125rem; } .kgrid :is(th, td) { padding: 0.3rem 0.2rem; } }
+  .kd-wave-table :is(th, td) { white-space: nowrap; }
+  /* Course names are longer than product names: a smaller card title keeps them inside the card. */
+  .page--knowledge .product-card__name { font-size: var(--fs-h3); overflow-wrap: break-word; }
+  .page--knowledge .product-grid { margin-block: var(--s3) var(--s5); }
+  .kpic .kit-ctl + ol { margin-top: var(--s3); }
+  .page--knowledge :not(pre) > code { overflow-wrap: anywhere; }
+  @media (max-width: 420px) { .kgrid :is(th, td), .page--knowledge table.truth :is(th, td) { padding-inline: 0.3rem; } }
+  @media (max-width: 600px) {
+    .ktabs__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ktabs__link { display: flex; width: 100%; justify-content: center; text-align: center; height: 100%; padding-inline: 0.25rem; font-size: var(--fs-small); }
+    .page--knowledge :is(.kaz label, .kaz__kind, .knotes h3, .jump summary, .pager__where, .deeper__tag, .kroute__meta) { font-size: 0.875rem; letter-spacing: 0.06em; }
+  }
   .kroute .klookup { padding-left: 0; list-style: none; }
   /* Print: the page's own words only, Go deeper and the sources open, each source's address shown. The kit's
      core also opens Go deeper before printing where a page loads it; ::details-content covers the rest. */

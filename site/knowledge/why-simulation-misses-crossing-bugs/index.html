@@ -160,12 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>The same design, two models</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 300 106" style="min-width:26rem" role="img" aria-label="The plain simulation reports no errors; with delayed bits the same design shows impossible jumps." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Bits move</text><text x="4" y="90" text-anchor="start">Jumps found</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">plain model</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">together</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">0</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">with delays</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">some late</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">13</text></g></svg></div>
-<ol data-kit-steps>
-<li>All bits change in the same instant, so the receiver never sees a mix.</li>
-<li>Holding some bits back for a short time lets the receiver catch a mix.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="The plain simulation reports no errors; with delayed bits the same design shows impossible jumps."><thead><tr><td></td><th scope="col">Bits move</th><th scope="col">Jumps found</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">plain model</button></th><td>together</td><td><span data-kit-answer>0</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">with delays</button></th><td>some late</td><td><span data-kit-answer>13</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -173,6 +169,10 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which run finds the unsafe crossing, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>All bits change in the same instant, so the receiver never sees a mix.</li>
+<li>Holding some bits back for a short time lets the receiver catch a mix.</li>
+</ol>
 </div>
 <p class="cap">Counts from the runs shown below, seed 1. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

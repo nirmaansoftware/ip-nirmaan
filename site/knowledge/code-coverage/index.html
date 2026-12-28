@@ -152,14 +152,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Four questions about one run</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 106" style="min-width:26rem" role="img" aria-label="Line asks which lines ran, branch which way decisions went, toggle which bits changed both ways, state which states and moves occurred." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Asks</text><text x="4" y="90" text-anchor="start">Hole</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">Line</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">did it run?</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">a default</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">Branch</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">which way?</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">abort true</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">Toggle</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">0 and 1?</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">a stuck bit</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">State</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">visited?</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">BUSY to IDLE</text></g></svg></div>
-<ol data-kit-steps>
-<li>Line: was each line of code executed?</li>
-<li>Branch: did each decision go both ways?</li>
-<li>Toggle: did each bit go from 0 to 1 and from 1 to 0?</li>
-<li>State: was each state visited, and each move between states taken?</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="Line asks which lines ran, branch which way decisions went, toggle which bits changed both ways, state which states and moves occurred."><thead><tr><td></td><th scope="col">Asks</th><th scope="col">Hole</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">Line</button></th><td>did it run?</td><td><span data-kit-answer>a default</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">Branch</button></th><td>which way?</td><td><span data-kit-answer>abort true</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">Toggle</button></th><td>0 and 1?</td><td><span data-kit-answer>a stuck bit</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">State</button></th><td>visited?</td><td><span data-kit-answer>BUSY to IDLE</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -167,6 +161,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which question the BUSY to IDLE move belongs to, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>Line: was each line of code executed?</li>
+<li>Branch: did each decision go both ways?</li>
+<li>Toggle: did each bit go from 0 to 1 and from 1 to 0?</li>
+<li>State: was each state visited, and each move between states taken?</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

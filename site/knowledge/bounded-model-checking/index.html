@@ -160,12 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>A bug five steps deep</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 300 106" style="min-width:26rem" role="img" aria-label="Checking four steps passes; checking ten finds the failure at step five." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Searched</text><text x="4" y="90" text-anchor="start">Result</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">depth 4</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">4 steps</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">pass</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">depth 10</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">up to 10</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">fail at step 5</text></g></svg></div>
-<ol data-kit-steps>
-<li>The buffer needs four pushes to fill. Four steps are too few to reach the bug.</li>
-<li>A longer search finds a run that breaks the rule.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="Checking four steps passes; checking ten finds the failure at step five."><thead><tr><td></td><th scope="col">Searched</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">depth 4</button></th><td>4 steps</td><td><span data-kit-answer>pass</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">depth 10</button></th><td>up to 10</td><td><span data-kit-answer>fail at step 5</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -173,6 +169,10 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict whether a depth of 4 finds it, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>The buffer needs four pushes to fill. Four steps are too few to reach the bug.</li>
+<li>A longer search finds a run that breaks the rule.</li>
+</ol>
 </div>
 <p class="cap">Results from the runs shown below. </p>
 </div>

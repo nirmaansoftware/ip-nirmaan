@@ -159,14 +159,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>A three-beat packet with a pause</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 174" style="min-width:26rem" role="img" aria-label="Beat A moves; beat B waits one cycle while TREADY is low and then moves; beat C moves with TLAST." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">TDATA</text><text x="4" y="90" text-anchor="start">TVALID</text><text x="4" y="124" text-anchor="start">TREADY</text><text x="4" y="158" text-anchor="start">TLAST</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">Cycle 1</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">A</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">1</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">1</text><rect x="95" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="158">0</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">Cycle 2</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">B</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">1</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">0</text><rect x="199" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="158">0</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">Cycle 3</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">B</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">1</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">1</text><rect x="303" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="158">0</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">Cycle 4</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">C</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">1</text><rect x="407" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="124">1</text><rect x="407" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="158">1</text></g></svg></div>
-<ol data-kit-steps>
-<li>A moves: both signals are high.</li>
-<li>The receiver is not ready. B stays on the wires.</li>
-<li>B moves.</li>
-<li>C moves, marked TLAST: the packet ends.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="Beat A moves; beat B waits one cycle while TREADY is low and then moves; beat C moves with TLAST."><thead><tr><td></td><th scope="col">TDATA</th><th scope="col">TVALID</th><th scope="col">TREADY</th><th scope="col">TLAST</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">Cycle 1</button></th><td>A</td><td>1</td><td>1</td><td>0</td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">Cycle 2</button></th><td>B</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">Cycle 3</button></th><td><span data-kit-answer>B</span></td><td><span data-kit-answer>1</span></td><td><span data-kit-answer>1</span></td><td><span data-kit-answer>0</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">Cycle 4</button></th><td><span data-kit-answer>C</span></td><td><span data-kit-answer>1</span></td><td><span data-kit-answer>1</span></td><td><span data-kit-answer>1</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -174,6 +168,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict whether data B is lost when TREADY is low, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>A moves: both signals are high.</li>
+<li>The receiver is not ready. B stays on the wires.</li>
+<li>B moves.</li>
+<li>C moves, marked TLAST: the packet ends.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

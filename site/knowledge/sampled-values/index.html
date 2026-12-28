@@ -160,14 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Four edges of one signal</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 208" style="min-width:26rem" role="img" aria-label="valid is 0, 1, 1, 0 at four edges. rose is 1 at the second edge, fell at the fourth, stable at the first and third." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">valid</text><text x="4" y="90" text-anchor="start">$past</text><text x="4" y="124" text-anchor="start">$rose</text><text x="4" y="158" text-anchor="start">$fell</text><text x="4" y="192" text-anchor="start">$stable</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">t=5</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">0</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">0</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">0</text><rect x="95" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="158">0</text><rect x="95" y="174" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="192">1</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">t=15</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">1</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">0</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">1</text><rect x="199" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="158">0</text><rect x="199" y="174" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="192">0</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">t=25</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">1</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">1</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">0</text><rect x="303" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="158">0</text><rect x="303" y="174" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="192">1</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">t=35</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">0</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">1</text><rect x="407" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="124">0</text><rect x="407" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="158">1</text><rect x="407" y="174" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="192">0</text></g></svg></div>
-<ol data-kit-steps>
-<li>First edge: there is no earlier one. These are the values from this run; a four-state simulator can give different ones.</li>
-<li>valid was 0 and is now 1: $rose is 1.</li>
-<li>valid stayed 1: $stable is 1 and $rose is 0 again.</li>
-<li>valid was 1 and is now 0: $fell is 1.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="valid is 0, 1, 1, 0 at four edges. rose is 1 at the second edge, fell at the fourth, stable at the first and third."><thead><tr><td></td><th scope="col" ><button type="button" data-kit-at="0">t=5</button></th><th scope="col" ><button type="button" data-kit-at="1">t=15</button></th><th scope="col" ><button type="button" data-kit-at="2">t=25</button></th><th scope="col" ><button type="button" data-kit-at="3">t=35</button></th></tr></thead><tbody><tr><th scope="row">valid</th><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><th scope="row">$past</th><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><th scope="row">$rose</th><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row">$fell</th><td><span data-kit-answer>0</span></td><td><span data-kit-answer>0</span></td><td><span data-kit-answer>0</span></td><td><span data-kit-answer>1</span></td></tr><tr><th scope="row">$stable</th><td>1</td><td>0</td><td>1</td><td>0</td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -175,6 +169,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict the edge where $fell is 1, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>First edge: there is no earlier one. These are the values from this run; a four-state simulator can give different ones.</li>
+<li>valid was 0 and is now 1: $rose is 1.</li>
+<li>valid stayed 1: $stable is 1 and $rose is 0 again.</li>
+<li>valid was 1 and is now 0: $fell is 1.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

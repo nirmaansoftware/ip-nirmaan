@@ -160,12 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>A state that never happens</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 300 140" style="min-width:26rem" role="img" aria-label="The induction step may start from a state with a equal to 12, which the design never reaches, and then b becomes 12." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">a</text><text x="4" y="90" text-anchor="start">b</text><text x="4" y="124" text-anchor="start">Rule b != 12</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">any state</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">12</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">0</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">holds</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">next state</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">13</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">12</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">broken</text></g></svg></div>
-<ol data-kit-steps>
-<li>The induction step starts from any state where the rule holds, even one the design never reaches.</li>
-<li>One step later the rule is broken, so the proof does not go through.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="The induction step may start from a state with a equal to 12, which the design never reaches, and then b becomes 12."><thead><tr><td></td><th scope="col" ><button type="button" data-kit-at="0">any state</button></th><th scope="col" ><button type="button" data-kit-at="1">next state</button></th></tr></thead><tbody><tr><th scope="row">a</th><td>12</td><td><span data-kit-answer>13</span></td></tr><tr><th scope="row">b</th><td>0</td><td><span data-kit-answer>12</span></td></tr><tr><th scope="row">Rule b != 12</th><td>holds</td><td><span data-kit-answer>broken</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -173,6 +169,10 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict whether b can be 12, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>The induction step starts from any state where the rule holds, even one the design never reaches.</li>
+<li>One step later the rule is broken, so the proof does not go through.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain the idea; the tool picks its own values. </p>
 </div>

@@ -160,16 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Three requests, three responses</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 716 106" style="min-width:26rem" role="img" aria-label="Ids 3, 7 and 9 are sent. 7 answers correctly, 3 answers wrongly, 3 answers again, and 9 never answers." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Waiting</text><text x="4" y="90" text-anchor="start">Result</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">3 req</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">3</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">-</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">7 req</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">3 7</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">-</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">9 req</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">3 7 9</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">-</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">7 rsp</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">3 9</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">match</text></g><g data-kit-at="4"><text x="560" y="22" font-weight="bold">3 rsp</text><rect x="511" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="560" y="56">9</text><rect x="511" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="560" y="90">wrong</text></g><g data-kit-at="5"><text x="664" y="22" font-weight="bold">3 again</text><rect x="615" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="664" y="56">9</text><rect x="615" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="664" y="90">extra</text></g></svg></div>
-<ol data-kit-steps>
-<li>Id 3 is sent and stored with its expected data.</li>
-<li>Id 7 is stored too.</li>
-<li>Id 9 is stored too.</li>
-<li>7 answers first. That is allowed here, and it matches.</li>
-<li>3 answers with the wrong data: an error, and it is removed.</li>
-<li>3 answers again. Nothing is waiting: another error. 9 is still waiting.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="Ids 3, 7 and 9 are sent. 7 answers correctly, 3 answers wrongly, 3 answers again, and 9 never answers."><thead><tr><td></td><th scope="col">Waiting</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">3 req</button></th><td><span data-kit-answer>3</span></td><td><span data-kit-answer>-</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">7 req</button></th><td><span data-kit-answer>3 7</span></td><td><span data-kit-answer>-</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">9 req</button></th><td><span data-kit-answer>3 7 9</span></td><td><span data-kit-answer>-</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">7 rsp</button></th><td><span data-kit-answer>3 9</span></td><td><span data-kit-answer>match</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="4">3 rsp</button></th><td><span data-kit-answer>9</span></td><td><span data-kit-answer>wrong</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="5">3 again</button></th><td><span data-kit-answer>9</span></td><td><span data-kit-answer>extra</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -177,6 +169,14 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict what is left waiting at the end, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>Id 3 is sent and stored with its expected data.</li>
+<li>Id 7 is stored too.</li>
+<li>Id 9 is stored too.</li>
+<li>7 answers first. That is allowed here, and it matches.</li>
+<li>3 answers with the wrong data: an error, and it is removed.</li>
+<li>3 answers again. Nothing is waiting: another error. 9 is still waiting.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

@@ -151,13 +151,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Where each operator looks</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 404 140" style="min-width:26rem" role="img" aria-label="With the left side true at edge 1, overlapped implication starts the right side at edge 1, non overlapped at edge 2, and ##2 reaches edge 3." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">a |-&gt; b</text><text x="4" y="90" text-anchor="start">a |=&gt; b</text><text x="4" y="124" text-anchor="start">a |-&gt; ##2 b</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">Edge 1</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">a, b here</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">a here</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">a here</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">Edge 2</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">-</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">b here</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">-</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">Edge 3</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">-</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">-</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">b here</text></g></svg></div>
-<ol data-kit-steps>
-<li>Edge 1: a is true. The overlapped form checks b at this same edge.</li>
-<li>Edge 2: the non-overlapped form checks b here, one edge later.</li>
-<li>Edge 3: ##2 counts two edges from edge 1 and checks b here.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="With the left side true at edge 1, overlapped implication starts the right side at edge 1, non overlapped at edge 2, and ##2 reaches edge 3."><thead><tr><td></td><th scope="col">a |-&gt; b</th><th scope="col">a |=&gt; b</th><th scope="col">a |-&gt; ##2 b</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">Edge 1</button></th><td>a, b here</td><td><span data-kit-answer>a here</span></td><td>a here</td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">Edge 2</button></th><td>-</td><td><span data-kit-answer>b here</span></td><td>-</td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">Edge 3</button></th><td>-</td><td><span data-kit-answer>-</span></td><td>b here</td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -165,6 +160,11 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which edge |=> checks, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>Edge 1: a is true. The overlapped form checks b at this same edge.</li>
+<li>Edge 2: the non-overlapped form checks b here, one edge later.</li>
+<li>Edge 3: ##2 counts two edges from edge 1 and checks b here.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

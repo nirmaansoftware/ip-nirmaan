@@ -160,12 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>The same agent at two levels</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 300 174" style="min-width:26rem" role="img" aria-label="At block level the agent is active; at system level it is passive and only the monitor remains." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Mode</text><text x="4" y="90" text-anchor="start">Sequencer</text><text x="4" y="124" text-anchor="start">Driver</text><text x="4" y="158" text-anchor="start">Monitor</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">block test</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">active</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">yes</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">yes</text><rect x="95" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="158">yes</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">system test</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">passive</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">no</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">no</text><rect x="199" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="158">yes</text></g></svg></div>
-<ol data-kit-steps>
-<li>Testing a block alone, the agent plays its neighbour and drives.</li>
-<li>Inside the whole system a real block drives. The agent only watches, and its checks still run.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="At block level the agent is active; at system level it is passive and only the monitor remains."><thead><tr><td></td><th scope="col" ><button type="button" data-kit-at="0">block test</button></th><th scope="col" ><button type="button" data-kit-at="1">system test</button></th></tr></thead><tbody><tr><th scope="row">Mode</th><td>active</td><td><span data-kit-answer>passive</span></td></tr><tr><th scope="row">Sequencer</th><td>yes</td><td><span data-kit-answer>no</span></td></tr><tr><th scope="row">Driver</th><td>yes</td><td><span data-kit-answer>no</span></td></tr><tr><th scope="row">Monitor</th><td>yes</td><td><span data-kit-answer>yes</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -173,6 +169,10 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which parts remain when the design drives the bus itself, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>Testing a block alone, the agent plays its neighbour and drives.</li>
+<li>Inside the whole system a real block drives. The agent only watches, and its checks still run.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

@@ -159,14 +159,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>From processor to timer</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 106" style="min-width:26rem" role="img" aria-label="A processor&#x27;s AXI4-Lite write is routed by a crossbar to a bridge, which turns it into an APB transfer to a timer." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Bus</text><text x="4" y="90" text-anchor="start">Job</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">Manager</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">AXI4-Lite</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">asks</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">Crossbar</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">AXI4-Lite</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">routes</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">Bridge</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">to APB</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">translates</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">Timer</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">APB</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">answers</text></g></svg></div>
-<ol data-kit-steps>
-<li>The processor writes to the timer's address.</li>
-<li>The crossbar decodes the address and picks the path to the bridge.</li>
-<li>The bridge turns the request into an APB setup and access.</li>
-<li>The timer answers, and the response travels back the same way.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="A processor&#x27;s AXI4-Lite write is routed by a crossbar to a bridge, which turns it into an APB transfer to a timer."><thead><tr><td></td><th scope="col">Bus</th><th scope="col">Job</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">Manager</button></th><td>AXI4-Lite</td><td><span data-kit-answer>asks</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">Crossbar</button></th><td>AXI4-Lite</td><td><span data-kit-answer>routes</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">Bridge</button></th><td>to APB</td><td><span data-kit-answer>translates</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">Timer</button></th><td>APB</td><td><span data-kit-answer>answers</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -174,6 +168,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict what the bridge does to the request, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>The processor writes to the timer's address.</li>
+<li>The crossbar decodes the address and picks the path to the bridge.</li>
+<li>The bridge turns the request into an APB setup and access.</li>
+<li>The timer answers, and the response travels back the same way.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

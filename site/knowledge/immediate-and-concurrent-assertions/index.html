@@ -152,14 +152,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>One rule, checked at clock edges</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 140" style="min-width:26rem" role="img" aria-label="Rising edges at 15, 35, 45 and 65. A request at 15 is answered at 35. A request at 45 is not answered at 65, so the assertion fails there." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">req</text><text x="4" y="90" text-anchor="start">ack</text><text x="4" y="124" text-anchor="start">Check</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">t=15</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">1</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">0</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">starts A</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">t=35</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">0</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">1</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">A passes</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">t=45</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">1</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">0</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">starts B</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">t=65</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">0</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">0</text><rect x="407" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="124">B fails</text></g></svg></div>
-<ol data-kit-steps>
-<li>At 15 ns the edge sees a request. A check starts and waits two edges.</li>
-<li>At 35 ns, two edges later, ack is 1. The first check passes and says nothing.</li>
-<li>At 45 ns a second request arrives. A second check starts.</li>
-<li>At 65 ns ack is 0. The second check fails and prints its message.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="Rising edges at 15, 35, 45 and 65. A request at 15 is answered at 35. A request at 45 is not answered at 65, so the assertion fails there."><thead><tr><td></td><th scope="col">req</th><th scope="col">ack</th><th scope="col">Check</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">t=15</button></th><td>1</td><td>0</td><td><span data-kit-answer>starts A</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">t=35</button></th><td>0</td><td>1</td><td><span data-kit-answer>A passes</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">t=45</button></th><td>1</td><td>0</td><td><span data-kit-answer>starts B</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">t=65</button></th><td>0</td><td>0</td><td><span data-kit-answer>B fails</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -167,6 +161,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict at which rising edge the check fails, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>At 15 ns the edge sees a request. A check starts and waits two edges.</li>
+<li>At 35 ns, two edges later, ack is 1. The first check passes and says nothing.</li>
+<li>At 45 ns a second request arrives. A second check starts.</li>
+<li>At 65 ns ack is 0. The second check fails and prints its message.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

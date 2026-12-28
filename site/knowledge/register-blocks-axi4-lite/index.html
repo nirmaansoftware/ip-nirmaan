@@ -159,14 +159,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>A byte write to a register</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 174" style="min-width:26rem" role="img" aria-label="A 32-bit register holding 0xAABBCCDD gets write data 0x11223344 with strobe 0010, and only byte 1 changes, to 0x33." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Old</text><text x="4" y="90" text-anchor="start">WDATA</text><text x="4" y="124" text-anchor="start">WSTRB</text><text x="4" y="158" text-anchor="start">New</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">Byte 3</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">AA</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">11</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">0</text><rect x="95" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="158">AA</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">Byte 2</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">BB</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">22</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">0</text><rect x="199" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="158">BB</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">Byte 1</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">CC</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">33</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">1</text><rect x="303" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="158">33</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">Byte 0</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">DD</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">44</text><rect x="407" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="124">0</text><rect x="407" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="158">DD</text></g></svg></div>
-<ol data-kit-steps>
-<li>Byte 3 has strobe 0, so it keeps AA.</li>
-<li>Byte 2 has strobe 0, so it keeps BB.</li>
-<li>Byte 1 has strobe 1, so it takes 33.</li>
-<li>Byte 0 has strobe 0, so it keeps DD.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="A 32-bit register holding 0xAABBCCDD gets write data 0x11223344 with strobe 0010, and only byte 1 changes, to 0x33."><thead><tr><td></td><th scope="col">Old</th><th scope="col">WDATA</th><th scope="col">WSTRB</th><th scope="col">New</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">Byte 3</button></th><td>AA</td><td>11</td><td>0</td><td><span data-kit-answer>AA</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">Byte 2</button></th><td>BB</td><td>22</td><td>0</td><td><span data-kit-answer>BB</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">Byte 1</button></th><td>CC</td><td>33</td><td>1</td><td><span data-kit-answer>33</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">Byte 0</button></th><td>DD</td><td>44</td><td>0</td><td><span data-kit-answer>DD</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -174,6 +168,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which byte changes when the strobe is 0010, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>Byte 3 has strobe 0, so it keeps AA.</li>
+<li>Byte 2 has strobe 0, so it keeps BB.</li>
+<li>Byte 1 has strobe 1, so it takes 33.</li>
+<li>Byte 0 has strobe 0, so it keeps DD.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

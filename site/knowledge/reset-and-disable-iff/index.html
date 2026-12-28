@@ -160,13 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>The same drop, in reset and out of it</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 404 174" style="min-width:26rem" role="img" aria-label="valid drops while waiting at 15 ns during reset and at 45 ns after reset. The plain check reports both; the one with disable iff reports only the second." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">rst_n</text><text x="4" y="90" text-anchor="start">valid</text><text x="4" y="124" text-anchor="start">Plain</text><text x="4" y="158" text-anchor="start">disable iff</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">t=15</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">0</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">0</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">fails</text><rect x="95" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="158">off</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">t=35</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">1</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">1</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">starts</text><rect x="199" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="158">starts</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">t=45</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">1</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">0</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">fails</text><rect x="303" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="158">fails</text></g></svg></div>
-<ol data-kit-steps>
-<li>15 ns, in reset: valid dropped while waiting. Only the plain check complains.</li>
-<li>35 ns, out of reset: the sender waits again. Both start a check.</li>
-<li>45 ns: valid dropped. Both report: this one is a real bug.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="valid drops while waiting at 15 ns during reset and at 45 ns after reset. The plain check reports both; the one with disable iff reports only the second."><thead><tr><td></td><th scope="col" ><button type="button" data-kit-at="0">t=15</button></th><th scope="col" ><button type="button" data-kit-at="1">t=35</button></th><th scope="col" ><button type="button" data-kit-at="2">t=45</button></th></tr></thead><tbody><tr><th scope="row">rst_n</th><td>0</td><td>1</td><td>1</td></tr><tr><th scope="row">valid</th><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">Plain</th><td><span data-kit-answer>fails</span></td><td><span data-kit-answer>starts</span></td><td><span data-kit-answer>fails</span></td></tr><tr><th scope="row">disable iff</th><td><span data-kit-answer>off</span></td><td><span data-kit-answer>starts</span></td><td><span data-kit-answer>fails</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -174,6 +169,11 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which check reports at 15 ns, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>15 ns, in reset: valid dropped while waiting. Only the plain check complains.</li>
+<li>35 ns, out of reset: the sender waits again. Both start a check.</li>
+<li>45 ns: valid dropped. Both report: this one is a real bug.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

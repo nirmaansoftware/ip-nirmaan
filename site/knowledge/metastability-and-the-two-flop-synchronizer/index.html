@@ -160,14 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Two flip-flops in a row</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 72" style="min-width:26rem" role="img" aria-label="The input rises, the first flip-flop may hover, the second samples it one period later." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Sees</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">input</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">changes any time</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">flop 1</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">may hover</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">flop 2</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">clean, usually</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">logic</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">uses flop 2</text></g></svg></div>
-<ol data-kit-steps>
-<li>The input comes from another clock.</li>
-<li>The first flip-flop may be caught mid change. Its output is not trustworthy.</li>
-<li>One period later the second flip-flop samples it. Nearly always it has settled.</li>
-<li>The logic only ever reads the second flip-flop.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="The input rises, the first flip-flop may hover, the second samples it one period later."><thead><tr><td></td><th scope="col">Sees</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">input</button></th><td><span data-kit-answer>changes any time</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">flop 1</button></th><td><span data-kit-answer>may hover</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">flop 2</button></th><td><span data-kit-answer>clean, usually</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">logic</button></th><td><span data-kit-answer>uses flop 2</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -175,6 +169,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which flip-flop may be caught undecided, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>The input comes from another clock.</li>
+<li>The first flip-flop may be caught mid change. Its output is not trustworthy.</li>
+<li>One period later the second flip-flop samples it. Nearly always it has settled.</li>
+<li>The logic only ever reads the second flip-flop.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

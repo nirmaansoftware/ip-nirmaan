@@ -160,14 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>From cause to failure</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 106" style="min-width:26rem" role="img" aria-label="A wrong full test lets a fifth write in, which overwrites the first item, seen much later when read." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">What</text><text x="4" y="90" text-anchor="start">Time</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">Defect</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">&lt;= for &lt;</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">always</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">Bad state</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">5 in 4</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">t=50</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">Silence</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">item 1 lost</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">till 560</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">Failure</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">read is 5</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">t=560</text></g></svg></div>
-<ol data-kit-steps>
-<li>The defect is one character in the full test.</li>
-<li>At 50 ns a fifth item is accepted. The state is now wrong.</li>
-<li>Nothing complains. The first item has been overwritten.</li>
-<li>At 560 ns a read returns 5 where 1 was expected.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="A wrong full test lets a fifth write in, which overwrites the first item, seen much later when read."><thead><tr><td></td><th scope="col">What</th><th scope="col">Time</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">Defect</button></th><td>&lt;= for &lt;</td><td>always</td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">Bad state</button></th><td><span data-kit-answer>5 in 4</span></td><td><span data-kit-answer>t=50</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">Silence</button></th><td><span data-kit-answer>item 1 lost</span></td><td><span data-kit-answer>till 560</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">Failure</button></th><td><span data-kit-answer>read is 5</span></td><td><span data-kit-answer>t=560</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -175,6 +169,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict where the fifth item goes in a buffer of four, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>The defect is one character in the full test.</li>
+<li>At 50 ns a fifth item is accepted. The state is now wrong.</li>
+<li>Nothing complains. The first item has been overwritten.</li>
+<li>At 560 ns a read returns 5 where 1 was expected.</li>
+</ol>
 </div>
 <p class="cap">Times from the run shown below. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

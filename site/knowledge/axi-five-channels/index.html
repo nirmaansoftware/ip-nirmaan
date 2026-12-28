@@ -159,13 +159,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>One write, one read</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 404 106" style="min-width:26rem" role="img" aria-label="A write uses the write address, write data and write response channels in turn; a read uses the read address and read data channels." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Write</text><text x="4" y="90" text-anchor="start">Read</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">Ask</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">AW: address</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">AR: address</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">Move</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">W: data</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">R: data</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">Finish</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">B: response</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">R: status</text></g></svg></div>
-<ol data-kit-steps>
-<li>The manager sends the address on AW for a write, or AR for a read.</li>
-<li>Write data goes to the subordinate on W; read data comes back on R.</li>
-<li>A write ends with a response on B; a read carries its status on R.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="A write uses the write address, write data and write response channels in turn; a read uses the read address and read data channels."><thead><tr><td></td><th scope="col">Write</th><th scope="col">Read</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">Ask</button></th><td>AW: address</td><td><span data-kit-answer>AR: address</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">Move</button></th><td>W: data</td><td><span data-kit-answer>R: data</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">Finish</button></th><td>B: response</td><td><span data-kit-answer>R: status</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -173,6 +168,11 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict on which channel the read data comes back, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>The manager sends the address on AW for a write, or AR for a read.</li>
+<li>Write data goes to the subordinate on W; read data comes back on R.</li>
+<li>A write ends with a response on B; a read carries its status on R.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

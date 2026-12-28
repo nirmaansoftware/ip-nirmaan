@@ -151,13 +151,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>From a feature to its evidence</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 404 140" style="min-width:26rem" role="img" aria-label="Three features of a FIFO are listed with a check and a result; the reset during traffic row has none." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Check</text><text x="4" y="90" text-anchor="start">Coverage</text><text x="4" y="124" text-anchor="start">Result</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">full</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">test</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">point</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">pass</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">empty</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">test</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">point</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">pass</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">reset in traffic</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">none</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">none</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">?</text></g></svg></div>
-<ol data-kit-steps>
-<li>Full has a test and a coverage point.</li>
-<li>So does empty.</li>
-<li>Reset during traffic is in the specification but has neither. Every test still passes.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="Three features of a FIFO are listed with a check and a result; the reset during traffic row has none."><thead><tr><td></td><th scope="col">Check</th><th scope="col">Coverage</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">full</button></th><td><span data-kit-answer>test</span></td><td><span data-kit-answer>point</span></td><td><span data-kit-answer>pass</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">empty</button></th><td><span data-kit-answer>test</span></td><td><span data-kit-answer>point</span></td><td><span data-kit-answer>pass</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">reset in traffic</button></th><td><span data-kit-answer>none</span></td><td><span data-kit-answer>none</span></td><td><span data-kit-answer>?</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -165,6 +160,11 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which feature has no evidence, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>Full has a test and a coverage point.</li>
+<li>So does empty.</li>
+<li>Reset during traffic is in the specification but has neither. Every test still passes.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. </p>
 </div>

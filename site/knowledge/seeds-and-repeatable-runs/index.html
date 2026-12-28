@@ -160,13 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Three runs, two seeds</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 404 174" style="min-width:26rem" role="img" aria-label="Two runs with seed 5 draw the same lengths; a run with seed 9 draws different ones." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">1st</text><text x="4" y="90" text-anchor="start">2nd</text><text x="4" y="124" text-anchor="start">3rd</text><text x="4" y="158" text-anchor="start">4th</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">seed 5</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">1</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">15</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">7</text><rect x="95" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="158">10</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">seed 5</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">1</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">15</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">7</text><rect x="199" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="158">10</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">seed 9</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">4</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">4</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">7</text><rect x="303" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="158">14</text></g></svg></div>
-<ol data-kit-steps>
-<li>First run with seed 5.</li>
-<li>Again with seed 5: the same values in the same order.</li>
-<li>Seed 9: different values. One may match by chance.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="Two runs with seed 5 draw the same lengths; a run with seed 9 draws different ones."><thead><tr><td></td><th scope="col" ><button type="button" data-kit-at="0">seed 5</button></th><th scope="col" ><button type="button" data-kit-at="1">seed 5</button></th><th scope="col" ><button type="button" data-kit-at="2">seed 9</button></th></tr></thead><tbody><tr><th scope="row">1st</th><td><span data-kit-answer>1</span></td><td><span data-kit-answer>1</span></td><td><span data-kit-answer>4</span></td></tr><tr><th scope="row">2nd</th><td><span data-kit-answer>15</span></td><td><span data-kit-answer>15</span></td><td><span data-kit-answer>4</span></td></tr><tr><th scope="row">3rd</th><td><span data-kit-answer>7</span></td><td><span data-kit-answer>7</span></td><td><span data-kit-answer>7</span></td></tr><tr><th scope="row">4th</th><td><span data-kit-answer>10</span></td><td><span data-kit-answer>10</span></td><td><span data-kit-answer>14</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -174,6 +169,11 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which two runs match, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>First run with seed 5.</li>
+<li>Again with seed 5: the same values in the same order.</li>
+<li>Seed 9: different values. One may match by chance.</li>
+</ol>
 </div>
 <p class="cap">Numbers from the runs shown below. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

@@ -160,15 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>The parts of one line</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 612 72" style="min-width:26rem" role="img" aria-label="Severity, file and line, time, component path, id and message." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Means</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">UVM_ERROR</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">severity</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">tb(15)</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">source</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">@ 30</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">sim time</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">path</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">component</text></g><g data-kit-at="4"><text x="560" y="22" font-weight="bold">[SCB]</text><rect x="511" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="560" y="56">id</text></g></svg></div>
-<ol data-kit-steps>
-<li>Severity: INFO, WARNING, ERROR or FATAL.</li>
-<li>The file and line that printed it.</li>
-<li>The simulation time, to find the same instant in a waveform.</li>
-<li>The component's full path.</li>
-<li>An id that groups messages of one kind.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="Severity, file and line, time, component path, id and message."><thead><tr><td></td><th scope="col">Means</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">UVM_ERROR</button></th><td><span data-kit-answer>severity</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">tb(15)</button></th><td><span data-kit-answer>source</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">@ 30</button></th><td><span data-kit-answer>sim time</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">path</button></th><td><span data-kit-answer>component</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="4">[SCB]</button></th><td><span data-kit-answer>id</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -176,6 +169,13 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which part tells you where in the tree it came from, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>Severity: INFO, WARNING, ERROR or FATAL.</li>
+<li>The file and line that printed it.</li>
+<li>The simulation time, to find the same instant in a waveform.</li>
+<li>The component's full path.</li>
+<li>An id that groups messages of one kind.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

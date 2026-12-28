@@ -152,14 +152,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Who contains whom</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 106" style="min-width:26rem" role="img" aria-label="The test holds the environment, which holds an agent and a scoreboard; the agent holds a sequencer, driver and monitor." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Holds</text><text x="4" y="90" text-anchor="start">Job</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">test</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">env</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">choose</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">env</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">agent, scb</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">connect</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">agent</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">sqr drv mon</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">one bus</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">leaf parts</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">-</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">one task</text></g></svg></div>
-<ol data-kit-steps>
-<li>The test picks what this run does.</li>
-<li>The environment holds the pieces for the design under test.</li>
-<li>An agent groups everything for one interface.</li>
-<li>The driver moves pins, the monitor watches them, the sequencer feeds the driver.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="The test holds the environment, which holds an agent and a scoreboard; the agent holds a sequencer, driver and monitor."><thead><tr><td></td><th scope="col">Holds</th><th scope="col">Job</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">test</button></th><td><span data-kit-answer>env</span></td><td>choose</td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">env</button></th><td><span data-kit-answer>agent, scb</span></td><td>connect</td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">agent</button></th><td><span data-kit-answer>sqr drv mon</span></td><td>one bus</td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">leaf parts</button></th><td><span data-kit-answer>-</span></td><td>one task</td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -167,6 +161,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which part holds the driver, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>The test picks what this run does.</li>
+<li>The environment holds the pieces for the design under test.</li>
+<li>An agent groups everything for one interface.</li>
+<li>The driver moves pins, the monitor watches them, the sequencer feeds the driver.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

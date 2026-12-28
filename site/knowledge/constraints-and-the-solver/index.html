@@ -46,7 +46,7 @@
 <link rel="prefetch" href="/knowledge/seeds-and-repeatable-runs/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Constrained random","item":"https://ip.nirmaan.online/knowledge/constrained-random/"},{"@type":"ListItem","position":5,"name":"Constraints and the solver","item":"https://ip.nirmaan.online/knowledge/constraints-and-the-solver/"}]},{"@type":"LearningResource","name":"Constraints and the solver","description":"You state what must be true. A solver finds values that make it true.","url":"https://ip.nirmaan.online/knowledge/constraints-and-the-solver/","educationalLevel":"For engineers","timeRequired":"PT3M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Constrained random","url":"https://ip.nirmaan.online/knowledge/constrained-random/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Constrained random","item":"https://ip.nirmaan.online/knowledge/constrained-random/"},{"@type":"ListItem","position":5,"name":"Constraints and the solver","item":"https://ip.nirmaan.online/knowledge/constraints-and-the-solver/"}]},{"@type":"LearningResource","name":"Constraints and the solver","description":"You state what must be true. A solver finds values that make it true.","url":"https://ip.nirmaan.online/knowledge/constraints-and-the-solver/","educationalLevel":"For engineers","timeRequired":"PT4M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Constrained random","url":"https://ip.nirmaan.online/knowledge/constrained-random/"}}]}</script>
 <!-- /knav:ld -->
 <style>@layer pages{.kcode{margin:var(--s2) 0;max-width:100%;overflow-x:auto;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}}</style>
 </head>
@@ -126,7 +126,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/constrained-random/">Constrained random</a></li><li aria-current="page">Constraints and the solver</li></ol></nav>
-<p class="eyebrow">Lesson 2 of 5 in Constrained random · About 3 minutes · For engineers</p>
+<p class="eyebrow">Lesson 2 of 5 in Constrained random · About 4 minutes · For engineers</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Constraints and the solver</h1>
@@ -160,14 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Three rules on one burst</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 174" style="min-width:26rem" role="img" aria-label="A burst must have 1 to 8 beats, a word aligned address, and must not pass address 4096." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">1 to 8</text><text x="4" y="90" text-anchor="start">aligned</text><text x="4" y="124" text-anchor="start">in page</text><text x="4" y="158" text-anchor="start">allowed</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">4088, 2</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">yes</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">yes</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">yes</text><rect x="95" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="158">yes</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">4090, 1</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">yes</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">no</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">yes</text><rect x="199" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="158">no</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">4092, 2</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">yes</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">yes</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">no</text><rect x="303" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="158">no</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">0, 8</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">yes</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">yes</text><rect x="407" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="124">yes</text><rect x="407" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="158">yes</text></g></svg></div>
-<ol data-kit-steps>
-<li>4088 with 2 beats ends exactly at 4096: all rules hold.</li>
-<li>4090 is not a multiple of 4: not allowed.</li>
-<li>4092 with 2 beats would pass 4096: not allowed.</li>
-<li>0 with 8 beats holds all three.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="A burst must have 1 to 8 beats, a word aligned address, and must not pass address 4096."><thead><tr><td></td><th scope="col">1 to 8</th><th scope="col">aligned</th><th scope="col">in page</th><th scope="col">allowed</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">4088, 2</button></th><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">4090, 1</button></th><td>yes</td><td>no</td><td>yes</td><td>no</td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">4092, 2</button></th><td><span data-kit-answer>yes</span></td><td><span data-kit-answer>yes</span></td><td><span data-kit-answer>no</span></td><td><span data-kit-answer>no</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">0, 8</button></th><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -175,6 +169,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict whether address 4092 with 2 beats is allowed, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>4088 with 2 beats ends exactly at 4096: all rules hold.</li>
+<li>4090 is not a multiple of 4: not allowed.</li>
+<li>4092 with 2 beats would pass 4096: not allowed.</li>
+<li>0 with 8 beats holds all three.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

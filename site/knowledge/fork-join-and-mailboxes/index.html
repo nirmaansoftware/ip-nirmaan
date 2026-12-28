@@ -160,13 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Who does the parent wait for?</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 404 106" style="min-width:26rem" role="img" aria-label="join waits for all branches, join_any for the first, join_none for none." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Waits for</text><text x="4" y="90" text-anchor="start">Others</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">join</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">all</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">finished</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">join_any</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">first one</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">still run</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">join_none</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">none</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">still run</text></g></svg></div>
-<ol data-kit-steps>
-<li>join: the parent continues when every branch has finished.</li>
-<li>join_any: it continues when the first branch finishes. The others keep running.</li>
-<li>join_none: it continues at once. The branches run alongside it.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="join waits for all branches, join_any for the first, join_none for none."><thead><tr><td></td><th scope="col">Waits for</th><th scope="col">Others</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">join</button></th><td><span data-kit-answer>all</span></td><td><span data-kit-answer>finished</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">join_any</button></th><td><span data-kit-answer>first one</span></td><td><span data-kit-answer>still run</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">join_none</button></th><td><span data-kit-answer>none</span></td><td><span data-kit-answer>still run</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -174,6 +169,11 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which join continues first, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>join: the parent continues when every branch has finished.</li>
+<li>join_any: it continues when the first branch finishes. The others keep running.</li>
+<li>join_none: it continues at once. The branches run alongside it.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>
