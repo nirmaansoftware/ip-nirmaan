@@ -58,8 +58,10 @@ observations on where LLM coding agents go wrong.
 
 ## Pull requests
 
-Work on a branch, open a pull request, and merge it once CI is green
-(`gh pr merge --auto --merge`). There is no review step, review agent or
+Work on a branch, open a pull request, and merge it once the quick checks are green
+(`gh pr merge --auto --merge`). A pull request runs only the
+quick checks; the real-EDA and physical-design tests run on `main` after the
+merge, so look at that run and fix or revert if it fails. There is no review step, review agent or
 council: the founder removed them on 2026-12-28. Past council records stay in
 `council/records/` as history.
 
