@@ -1,11 +1,13 @@
 title = "Regressions, debug and triage"
 level = "E"
+tagline = "Run everything again, sort what failed, and trace it to its cause."
+outcomes = "run a test with many seeds, merge and rank coverage, group failures into buckets, trace a late failure to its defect, and treat a flaky test as a bug to find."
 start_with = "checking-a-chip"
 
 lessons = [
-  {id = "rdt-01", title = "Building a regression"},
-  {id = "rdt-02", title = "Merging coverage and ranking tests"},
-  {id = "rdt-03", title = "Triage: signatures and buckets"},
-  {id = "rdt-04", title = "Debug to the first cause"},
-  {id = "rdt-05", title = "Flaky and unrepeatable failures"},
+  {id = "rdt-01", slug = "building-a-regression", title = "Building a regression", level = "E", status = "live", tagline = "Run every test again, automatically, so that yesterday's working design is still working today.", prerequisites = ["cr-03"], kit = ["stepper", "quiz"]},
+  {id = "rdt-02", slug = "merging-coverage-and-ranking-tests", title = "Merging coverage and ranking tests", level = "E", status = "live", tagline = "Add up what all the runs reached, and see which of them earn their time.", prerequisites = ["rdt-01", "cov-05"], kit = ["stepper", "quiz"]},
+  {id = "rdt-03", slug = "triage-signatures-and-buckets", title = "Triage: signatures and buckets", level = "E", status = "live", tagline = "Forty failures are rarely forty bugs. Sort them before you dig.", prerequisites = ["rdt-01", "uvm-08"], kit = ["stepper", "quiz"]},
+  {id = "rdt-04", slug = "debug-to-the-first-cause", title = "Debug to the first cause", level = "E", status = "live", tagline = "The failure you see is the end of a chain. Walk it back to the start.", prerequisites = ["rdt-03"], kit = ["stepper", "quiz"]},
+  {id = "rdt-05", slug = "flaky-and-unrepeatable-failures", title = "Flaky and unrepeatable failures", level = "E", status = "live", tagline = "A failure you cannot repeat is still a failure. Find what was not held still.", prerequisites = ["rdt-04"], kit = ["stepper", "quiz"]},
 ]

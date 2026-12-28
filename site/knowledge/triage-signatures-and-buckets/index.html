@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triage: signatures and buckets · IP Nirmaan Knowledge</title>
+<meta name="description" content="Forty failures are rarely forty bugs. Sort them before you dig.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/triage-signatures-and-buckets/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/triage-signatures-and-buckets/">
+<meta property="og:title" content="Triage: signatures and buckets">
+<meta property="og:description" content="Forty failures are rarely forty bugs. Sort them before you dig.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<link rel="prefetch" href="/knowledge/debug-to-the-first-cause/" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Regressions, debug and triage","item":"https://ip.nirmaan.online/knowledge/regressions-debug-and-triage/"},{"@type":"ListItem","position":5,"name":"Triage: signatures and buckets","item":"https://ip.nirmaan.online/knowledge/triage-signatures-and-buckets/"}]},{"@type":"LearningResource","name":"Triage: signatures and buckets","description":"Forty failures are rarely forty bugs. Sort them before you dig.","url":"https://ip.nirmaan.online/knowledge/triage-signatures-and-buckets/","educationalLevel":"For engineers","timeRequired":"PT4M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Regressions, debug and triage","url":"https://ip.nirmaan.online/knowledge/regressions-debug-and-triage/"}}]}</script>
+<!-- /knav:ld -->
+<style>@layer pages{.kcode{margin:var(--s2) 0;max-width:100%;overflow-x:auto;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}}</style>
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/regressions-debug-and-triage/">Regressions, debug and triage</a></li><li aria-current="page">Triage: signatures and buckets</li></ol></nav>
+<p class="eyebrow">Lesson 3 of 5 in Regressions, debug and triage · About 4 minutes · For engineers</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Triage: signatures and buckets</h1>
+<p class="lead" id="in-one-line">Triage groups failing runs that look alike, so that each likely cause is investigated once.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>predict which failures share a signature</li>
+<li>explain how a signature can split one bug or join two</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> <a href="/knowledge/building-a-regression/">Building a regression</a> and <a href="/knowledge/reading-a-uvm-log/">Reading a UVM log</a>.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (10)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Six failures, three piles</a></li><li><a href="#stop-1">The problem: a red morning</a></li><li><a href="#stop-2">Signature and bucket</a></li><li><a href="#stop-3">The signature can be wrong</a></li><li><a href="#example">Worked example: six failures, three buckets</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>From Building a regression: what two things does a failure report need to repeat the run?</summary><p>The test and the seed.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Six failures, three piles</h2>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
+<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 404 106" style="min-width:26rem" role="img" aria-label="Three data mismatches, two protocol errors and one timeout form three buckets." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">First error</text><text x="4" y="90" text-anchor="start">Count</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">3, 8, 19</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">mismatch</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">3</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">11, 23</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">valid dropped</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">2</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">31</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">timeout</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">1</text></g></svg></div>
+<ol data-kit-steps>
+<li>Seeds 3, 8 and 19 all report a wrong value.</li>
+<li>Seeds 11 and 23 report a protocol rule broken.</li>
+<li>Seed 31 alone timed out.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the picture">
+<button type="button" data-kit-back>Back</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Predict how many buckets the six runs make, then press Next.</p>
+</div>
+</div>
+<p class="cap">Grouping from the run shown below. Simplified for learning; the specification from its owner is the reference.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>The problem: a red morning</h2>
+<p>A nightly regression may report many failures from one broken line. Reading them one by one repeats the same work.</p><p><dfn id="term-triage">Triage</dfn> is the first pass: group, order by importance and give each group an owner.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Signature and bucket</h2>
+<p>A <dfn id="term-failure-signature">failure signature</dfn> is a short text that stands for a failure, in a testbench often its first error with the parts that change from run to run removed. Failures with the same signature go in one <dfn id="term-failure-bucket">bucket</dfn>.</p><p>Take the first error, because later ones often follow from it.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>The signature can be wrong</h2>
+<p>The aim is one bug per bucket and one bucket per bug. A large study of crash reports from Microsoft says no way is known to reach that exactly. Its system uses rules of thumb: some split buckets, so two bugs are not mixed, and some join them, so one bug is not counted twice.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: choosing what to remove</summary>
+<p>Removing every number would join a fault on port 1 with a fault on port 3. That is right if the ports share their logic, and wrong if they do not.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: six failures, three buckets</h2>
+<p>This script was run for this lesson. The six error lines are written for the example, not taken from a real design.</p><pre class="kcode" tabindex="0" role="group" aria-label="triage.py; scrolls sideways on a narrow screen"><code>"""Group failing runs by a signature made from their first error line."""
+import re
+
+first_errors = {
+    "seed 3":  "ERROR @ 1520 scb: id 4 expected 0x1f got 0x00",
+    "seed 8":  "ERROR @ 9310 scb: id 2 expected 0xa7 got 0x00",
+    "seed 11": "ERROR @ 640 mon: valid dropped before ready on port 1",
+    "seed 19": "ERROR @ 2205 scb: id 7 expected 0x33 got 0x00",
+    "seed 23": "ERROR @ 480 mon: valid dropped before ready on port 3",
+    "seed 31": "FATAL @ 100000 top: timeout, 2 requests still open",
+}
+
+
+def signature(line):
+    line = re.sub(r"@ \d+", "@ T", line)           # the time
+    line = re.sub(r"0x[0-9a-f]+", "HEX", line)     # data values
+    return re.sub(r"\b\d+\b", "N", line)           # ids, ports, counts
+
+
+buckets = {}
+for run, line in first_errors.items():
+    buckets.setdefault(signature(line), []).append(run)
+
+for text, runs in sorted(buckets.items(), key=lambda item: -len(item[1])):
+    print(f"{len(runs)} x {text}")
+    print("    example to open:", runs[0])
+</code></pre><p>Run with <code>python3 triage.py</code>:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>3 x ERROR @ T scb: id N expected HEX got HEX
+    example to open: seed 3
+2 x ERROR @ T mon: valid dropped before ready on port N
+    example to open: seed 11
+1 x FATAL @ T top: timeout, N requests still open
+    example to open: seed 31</code></pre><p>Three jobs instead of six. Start with the largest bucket, and check each member again once it is fixed.</p>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>A scoreboard reports both 'expected 0x1f got 0x00' and 'expected 0x1f got 0x3e' in different seeds. The signature removes all values. What might you miss?</p>
+<div class="quiz kone">
+<details><summary>Show what happens</summary><p>Two different bugs in one bucket: reading zero and reading a doubled value may have different causes. Open more than one member.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<fieldset class="kit-q">
+<legend>A signature should leave out</legend>
+<label><input type="radio" name="q1" value="a"> the message text</label>
+<label><input type="radio" name="q1" value="b"> the time and the random data</label>
+<label><input type="radio" name="q1" value="c"> the severity</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that is what identifies the failure.</li>
+<li data-kit-for="b" data-kit-right>Yes: they change from run to run.</li>
+<li data-kit-for="c">Not quite: it tells fatal from error.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A bucket holds</legend>
+<label><input type="radio" name="q2" value="a"> failures that probably share a cause</label>
+<label><input type="radio" name="q2" value="b"> all tests of one kind</label>
+<label><input type="radio" name="q2" value="c"> only fatal errors</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: probably, not certainly.</li>
+<li data-kit-for="b">Not quite: the grouping is by failure.</li>
+<li data-kit-for="c">Not quite: any failure can be bucketed.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A heuristic that splits buckets guards against</legend>
+<label><input type="radio" name="q3" value="a"> two bugs in one bucket</label>
+<label><input type="radio" name="q3" value="b"> one bug in two buckets</label>
+<label><input type="radio" name="q3" value="c"> slow runs</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: the paper calls these expanding.</li>
+<li data-kit-for="b">Not quite: that is the joining kind.</li>
+<li data-kit-for="c">Not quite: not about speed.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From Reading a UVM log: where do you start reading a failing log?</legend>
+<label><input type="radio" name="q4" value="a"> At the first error</label>
+<label><input type="radio" name="q4" value="b"> At the last line</label>
+<label><input type="radio" name="q4" value="c"> At a random line</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: later errors often follow from it.</li>
+<li data-kit-for="b">Not quite: the summary has counts, not causes.</li>
+<li data-kit-for="c">Not quite: order matters.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>Group failures before debugging them.</li>
+<li>A signature is the first error without the changing parts.</li>
+<li>A bucket is a guess; check its members after the fix.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-triage">Triage</a></li>
+<li><a href="#term-failure-signature">failure signature</a></li>
+<li><a href="#term-failure-bucket">bucket</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(2)</span></summary>
+<ol>
+<li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/sosp153-glerum-web.pdf">Debugging in the (very) large: ten years of implementation and experience</a>, Microsoft Research (SOSP 2009), 2009. Read on 28 December 2026.</li>
+<li><a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">Verification methodology</a>, OpenTitan, undated. Read on 28 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 28 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 3 of 5 in <a href="/knowledge/regressions-debug-and-triage/">Regressions, debug and triage</a></p>
+<div class="kpager">
+<a class="kpager__link kpager__prev" href="/knowledge/merging-coverage-and-ranking-tests/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">Merging coverage and ranking tests</b><span class="kpager__teaser">Add up what all the runs reached, and see which of them earn their time.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/debug-to-the-first-cause/" rel="next"><span class="kpager__dir">Next</span><b class="kpager__name">Debug to the first cause</b><span class="kpager__teaser">The failure you see is the end of a chain. Walk it back to the start.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

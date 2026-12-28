@@ -149,7 +149,7 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="section__title display" id="words-title">Words, S-Z</h2>
-      <p class="section__text">112 words from 63 lessons, each with the sentence that defines it and a link to where it is used.</p>
+      <p class="section__text">115 words from 66 lessons, each with the sentence that defines it and a link to where it is used.</p>
     </div>
     <dl class="kgloss">
       <div class="kgloss__item" id="s-r-latch"><dt>S-R latch</dt><dd>That makes an S-R latch: two NOR gates, each output wired back to an input of the other, with a set input S and a reset input R. <a href="/knowledge/why-circuits-need-memory/#term-s-r-latch">From Why circuits need memory</a></dd></div>
@@ -181,6 +181,7 @@
       <div class="kgloss__item" id="single-fault-assumption"><dt>Single fault assumption</dt><dd>Tests are worked out under the single fault assumption: one faulty line at a time. <a href="/knowledge/fault-models/#term-single-fault-assumption">From How a defect looks to a tester: fault models</a></dd></div>
       <div class="kgloss__item" id="sized-literal"><dt>Sized literal</dt><dd>A sized literal writes a constant with its width in front: 8'd200 is 200 in 8 bits (d for decimal), 4'b1010 is four bits written in binary, and 9'h12C is 300 in 9 bits written in hex. <a href="/knowledge/widths-signedness-and-x/#term-sized-literal">From Widths, signedness and X</a></dd></div>
       <div class="kgloss__item" id="slack"><dt>Slack</dt><dd>The slack of a check is how far the data's arrival is on the safe side of its limit. <a href="/knowledge/setup-and-hold/#term-slack">From Setup time and hold time</a></dd></div>
+      <div class="kgloss__item" id="smoke-regression"><dt>Smoke regression</dt><dd>A smoke regression is a few short tests that show the basics still work. <a href="/knowledge/building-a-regression/#term-smoke-regression">From Building a regression</a></dd></div>
       <div class="kgloss__item" id="soft-bin"><dt>Soft bin</dt><dd>A soft bin records why the part passed or failed. <a href="/knowledge/binning/#term-soft-bin">From Binning: hard bins, soft bins, speed bins</a></dd></div>
       <div class="kgloss__item" id="soft-constraint"><dt>Soft constraint</dt><dd>A soft constraint is a default: it applies unless something stronger contradicts it. randomize() with { ... } adds rules for that one call. <a href="/knowledge/dist-soft-and-inline-constraints/#term-soft-constraint">From dist, soft and inline constraints</a></dd></div>
       <div class="kgloss__item" id="speed-bin"><dt>Speed bin</dt><dd>A speed bin sorts working parts by the fastest test speed at which they pass every test. <a href="/knowledge/binning/#term-speed-bin">From Binning: hard bins, soft bins, speed bins</a></dd></div>
@@ -208,6 +209,7 @@
       <div class="kgloss__item" id="system-task"><dt>System task</dt><dd>$display is a system task: a built-in command whose name starts with $ and that asks the simulator to do something, here print a line. <a href="/knowledge/what-synthesis-ignores/#term-system-task">From What synthesis ignores</a></dd></div>
       <div class="kgloss__item" id="test-escape"><dt>Test escape</dt><dd>A chip that holds a defect but passes every pattern is a test escape: it is shipped as a good chip. <a href="/knowledge/test-quality/#term-test-escape">From Test quality: coverage, escapes and defect level</a></dd></div>
       <div class="kgloss__item" id="test-pattern"><dt>Test pattern</dt><dd>It sets the chip's inputs to one test pattern after another: a set of 0s and 1s for its input pins. <a href="/knowledge/testing-is-not-verification/#term-test-pattern">From Built right, or designed right? Testing is not verification</a></dd></div>
+      <div class="kgloss__item" id="test-ranking"><dt>Test ranking</dt><dd>Test ranking orders tests by how many new points each adds after the ones above it. <a href="/knowledge/merging-coverage-and-ranking-tests/#term-test-ranking">From Merging coverage and ranking tests</a></dd></div>
       <div class="kgloss__item" id="test-vector"><dt>Test vector</dt><dd>Written down in advance: each set of inputs with the outputs it should produce, a test vector. <a href="/knowledge/self-checking-tests/#term-test-vector">From Self-checking tests and reference models</a></dd></div>
       <div class="kgloss__item" id="testbench"><dt>Testbench</dt><dd>A testbench is a module with no ports that runs only in the simulator: it makes a clock, drives the inputs of the module it tests, the design under test (DUT), and records what comes out. <a href="/knowledge/seeing-your-design/#term-testbench">From Seeing your design: a first testbench and waveform</a></dd></div>
       <div class="kgloss__item" id="time-constant"><dt>Time constant</dt><dd>It is the circuit's time constant, written τ (the Greek letter tau): ohms times farads gives seconds. <a href="/knowledge/rc-charging/#term-time-constant">From RC charging: why every wire is slow</a></dd></div>
@@ -220,6 +222,7 @@
       <div class="kgloss__item" id="transaction-object"><dt>Transaction object</dt><dd>A transaction object holds them together. <a href="/knowledge/classes-and-transactions/#term-transaction-object">From Classes and transaction objects</a></dd></div>
       <div class="kgloss__item" id="transistors"><dt>Transistors</dt><dd>Inside every chip are tiny switches called transistors. <a href="/knowledge/inside-a-chip/#term-transistors">From What is inside a chip?</a></dd></div>
       <div class="kgloss__item" id="transparent"><dt>Transparent</dt><dd>The latch is then transparent: while it is enabled, D passes through to Q as if the latch were not there, like a window you look straight through. <a href="/knowledge/latches/#term-transparent">From Latches</a></dd></div>
+      <div class="kgloss__item" id="triage"><dt>Triage</dt><dd>Triage is the first pass: group, order by importance and give each group an owner. <a href="/knowledge/triage-signatures-and-buckets/#term-triage">From Triage: signatures and buckets</a></dd></div>
       <div class="kgloss__item" id="truncation"><dt>Truncation</dt><dd>When a result is wider than the signal it goes into, its extra top bits are cut off and the low bits kept: truncation. <a href="/knowledge/widths-signedness-and-x/#term-truncation">From Widths, signedness and X</a></dd></div>
       <div class="kgloss__item" id="truth-table"><dt>Truth table</dt><dd>A truth table lists every combination of the inputs, one row each, with the output for that row. <a href="/knowledge/gates-and-truth-tables/#term-truth-table">From Gates and truth tables</a></dd></div>
       <div class="kgloss__item" id="twos-complement"><dt>Two's complement</dt><dd>Two's complement stores signed numbers by changing one weight. <a href="/knowledge/twos-complement/#term-twos-complement">From Negative numbers: two's complement</a></dd></div>
@@ -270,7 +273,7 @@
 <!-- knav:end -->
 <div class="wrap kend">
 <nav class="kpager" aria-label="Previous and next">
-<a class="kpager__link kpager__prev" href="/knowledge/glossary/m-r/" rel="prev"><span class="kpager__dir">Previous page</span><b class="kpager__name">Glossary: M-R</b><span class="kpager__teaser">72 words</span></a>
+<a class="kpager__link kpager__prev" href="/knowledge/glossary/m-r/" rel="prev"><span class="kpager__dir">Previous page</span><b class="kpager__name">Glossary: M-R</b><span class="kpager__teaser">74 words</span></a>
 </nav>
 </div>
 <div class="knotice">
