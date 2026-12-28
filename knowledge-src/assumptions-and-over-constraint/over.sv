@@ -1,5 +1,5 @@
-module over (input logic clk, input logic req, input logic full);
-  logic sent = 0;
+/* verilator lint_off UNUSEDSIGNAL */ module over (input logic clk, input logic req, input logic full); /* verilator lint_off PROCASSINIT */
+  /* verilator lint_off UNUSEDSIGNAL */ logic sent = 0;
 
   always_ff @(posedge clk)
     sent <= req;                     // bug: ignores full

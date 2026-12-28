@@ -161,7 +161,7 @@
 <div class="wrap">
 <h2>Same inputs, outputs compared</h2>
 <div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 72" style="min-width:26rem" role="img" aria-label="Both circuits get the same inputs and a comparator raises a flag when the outputs differ." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">a=2 b=10</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">inputs</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">both</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">old</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">10</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">new</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">2</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">differ?</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">yes</text></g></svg></div>
+<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 72" style="min-width:26rem" role="img" aria-label="Both circuits get the same inputs and a comparator raises a flag when the outputs differ." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">a, b, c</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">inputs</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">2, 10, 10</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">old</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">10</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">new</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">2</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">differ?</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">yes</text></g></svg></div>
 <ol data-kit-steps>
 <li>The same inputs feed both circuits.</li>
 <li>The old one answers 10.</li>
@@ -176,7 +176,7 @@
 <p data-kit-readout aria-live="polite">Predict what a difference looks like, then press Next.</p>
 </div>
 </div>
-<p class="cap">Values from the run shown below. Simplified for learning; the specification from its owner is the reference.</p>
+<p class="cap">Values from the run shown below. </p>
 </div>
 </section>
 <section class="band alt" id="stop-1">
@@ -188,10 +188,10 @@
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Miter and solver</h2>
-<p><dfn id="term-equivalence-checking">Equivalence checking</dfn> feeds two versions the same inputs and asks a solver for any case where the outputs differ. The joined circuit is called a <dfn id="term-miter">miter</dfn>.</p><p>On real chips it compares the RTL with the gates made from it, usually matching registers one to one and checking the logic between.</p>
+<p><dfn id="term-equivalence-checking">Equivalence checking</dfn> feeds two versions the same inputs and asks a solver for any case where the outputs differ. The joined circuit is called a <dfn id="term-miter">miter</dfn>.</p><p>On real chips it compares the RTL with the gates made from it.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: when registers move</summary>
-<p>Optimisations that move or recode registers break the one to one match and need more capable sequential checking.</p>
+<p>Optimisations that move or recode registers, such as retiming or a different state encoding, need more general, sequential methods.</p>
 </details>
 </div>
 </section>
@@ -204,7 +204,7 @@
 <section class="band" id="example">
 <div class="wrap">
 <h2>Worked example: a rewrite with a typo</h2>
-<p>These files were checked for this lesson. The original takes the larger of <code>a</code> and <code>b</code>, then compares with <code>c</code>. The rewrite below compares <code>b</code> and <code>c</code> first, and has one wrong letter.</p><pre class="kcode" tabindex="0" role="group" aria-label="bad.sv; scrolls sideways on a narrow screen"><code>module max3 (input logic [3:0] a, input logic [3:0] b, input logic [3:0] c,
+<p>These files were checked for this lesson. The original takes the larger of <code>a</code> and <code>b</code>, then compares with <code>c</code>. The rewrite below compares <code>b</code> and <code>c</code> first, and has one wrong letter.</p><pre class="kcode" tabindex="0" role="group" aria-label="bad.sv; scrolls sideways on a narrow screen"><code>/* verilator lint_off DECLFILENAME */ module max3 (input logic [3:0] a, input logic [3:0] b, input logic [3:0] c,
              output logic [3:0] m);
   logic [3:0] bc;
   assign bc = (b &gt; c) ? b : a;
@@ -214,7 +214,8 @@ endmodule
 gold_m 10
 gate_m  2
 in_a    2
-in_b   10</code></pre><p>With <code>a</code> in place of the wrong letter corrected to <code>c</code>, it reported <code>SUCCESS</code>.</p>
+in_b   10
+in_c   10</code></pre><p>With the wrong letter, <code>a</code>, corrected to <code>c</code>, it reported <code>SUCCESS</code>.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">
@@ -275,7 +276,7 @@ in_b   10</code></pre><p>With <code>a</code> in place of the wrong letter correc
 </details>
 </fieldset>
 <fieldset class="kit-q">
-<legend>From What synthesis does: synthesis output is</legend>
+<legend>From What synthesis ignores: synthesis output is</legend>
 <label><input type="radio" name="q4" value="a"> a netlist of gates</label>
 <label><input type="radio" name="q4" value="b"> a waveform</label>
 <label><input type="radio" name="q4" value="c"> a testbench</label>

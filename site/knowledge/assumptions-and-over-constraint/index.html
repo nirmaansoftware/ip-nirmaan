@@ -175,7 +175,7 @@
 <p data-kit-readout aria-live="polite">Predict whether the bug survives the assumption, then press Next.</p>
 </div>
 </div>
-<p class="cap">Results from the runs shown below. Simplified for learning; the specification from its owner is the reference.</p>
+<p class="cap">Results from the runs shown below. </p>
 </div>
 </section>
 <section class="band alt" id="stop-1">
@@ -190,21 +190,21 @@
 <p><dfn id="term-over-constraint">Over-constraint</dfn> is assuming more than the real surroundings promise. Behaviours that can happen are never examined, and the report turns green.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: contradictions</summary>
-<p>Assumptions that contradict each other leave no runs at all. Then every assertion holds.</p>
+<p>Assumptions that contradict each other leave no runs at all, so there is nothing for an assertion to fail on. The engine used in this course stops with &quot;Assumptions are unsatisfiable&quot; and reports ERROR; some other engines report PASS.</p>
 </details>
 </div>
 </section>
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Guard yourself</h2>
-<p>Cover the situations the block exists for: full, stalled, back to back. An unreached cover means the search never got there. And where an assumption describes a neighbour, assert it on the neighbour.</p>
+<p>Cover the situations the block exists for: full, stalled, back to back. Covers run only in mode <code>cover</code>. An unreached cover means the search never got there. And where an assumption describes a neighbour, assert it on the neighbour.</p>
 </div>
 </section>
 <section class="band" id="example">
 <div class="wrap">
 <h2>Worked example: a bug hidden by one line</h2>
-<p>This file was checked for this lesson. It should never send when the receiver was full.</p><pre class="kcode" tabindex="0" role="group" aria-label="over.sv; scrolls sideways on a narrow screen"><code>module over (input logic clk, input logic req, input logic full);
-  logic sent = 0;
+<p>This file was checked for this lesson. It should never send when the receiver was full.</p><pre class="kcode" tabindex="0" role="group" aria-label="over.sv; scrolls sideways on a narrow screen"><code>/* verilator lint_off UNUSEDSIGNAL */ module over (input logic clk, input logic req, input logic full); /* verilator lint_off PROCASSINIT */
+  /* verilator lint_off UNUSEDSIGNAL */ logic sent = 0;
 
   always_ff @(posedge clk)
     sent &lt;= req;                     // bug: ignores full

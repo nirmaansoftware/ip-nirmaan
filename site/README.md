@@ -723,8 +723,9 @@ not checked:
 - **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script. The A to Z
   page passed the 70,000 limit in `tests/test_landing_site.py`, which this change raises to the 150,000 that
   `tests/test_knowledge_learner_pages.py` already uses.
-- **13, 14 Contrast and mobile:** see the course's check entry below.
-- **Facts:** pending an independent check.
+- **13, 14 Contrast and mobile:** axe: 28 runs, 0 violations. 360 px: 21 of 21 clean. Internal links: all resolve.
+  External links and keyboard use not checked.
+- **Facts:** independent check pass on 2026-12-28; its findings were applied, and the applied text had no second pass.
 
 ## Deploying
 

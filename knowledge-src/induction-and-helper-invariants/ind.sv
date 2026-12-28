@@ -1,6 +1,6 @@
-module ind (input logic clk);
+module ind (input logic clk); /* verilator lint_off PROCASSINIT */
   logic [3:0] a = 0;
-  logic [3:0] b = 0;
+  /* verilator lint_off UNUSEDSIGNAL */ logic [3:0] b = 0;
 
   // a counts 0 to 9; b is a copy one step behind
   always_ff @(posedge clk) begin

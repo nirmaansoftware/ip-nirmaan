@@ -1,4 +1,4 @@
-module reach (input logic clk, input logic en);
+module reach (input logic clk, input logic en); /* verilator lint_off PROCASSINIT */
   logic [3:0] count = 0;
 
   always_ff @(posedge clk)

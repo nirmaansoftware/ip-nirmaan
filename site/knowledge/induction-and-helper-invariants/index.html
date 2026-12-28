@@ -174,7 +174,7 @@
 <p data-kit-readout aria-live="polite">Predict whether b can be 12, then press Next.</p>
 </div>
 </div>
-<p class="cap">Drawn to explain the idea; the tool picks its own values. Simplified for learning; the specification from its owner is the reference.</p>
+<p class="cap">Drawn to explain the idea; the tool picks its own values. </p>
 </div>
 </section>
 <section class="band alt" id="stop-1">
@@ -202,9 +202,9 @@
 <section class="band" id="example">
 <div class="wrap">
 <h2>Worked example: one added line</h2>
-<p>This file was checked for this lesson. <code>b</code> copies <code>a</code>, which counts from 0 to 9.</p><pre class="kcode" tabindex="0" role="group" aria-label="ind.sv; scrolls sideways on a narrow screen"><code>module ind (input logic clk);
+<p>This file was checked for this lesson. <code>b</code> copies <code>a</code>, which counts from 0 to 9.</p><pre class="kcode" tabindex="0" role="group" aria-label="ind.sv; scrolls sideways on a narrow screen"><code>module ind (input logic clk); /* verilator lint_off PROCASSINIT */
   logic [3:0] a = 0;
-  logic [3:0] b = 0;
+  /* verilator lint_off UNUSEDSIGNAL */ logic [3:0] b = 0;
 
   // a counts 0 to 9; b is a copy one step behind
   always_ff @(posedge clk) begin
@@ -219,11 +219,11 @@
 `endif
 `endif
 endmodule
-</code></pre><p>Mode <code>prove</code>, depth 3, without the helper:</p><pre>basecase: passed
-induction: failed, ind.sv:12
-DONE (UNKNOWN, rc=4)</pre><p>With <code>-DHELPER</code>:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>induction: passed
-basecase: passed
-DONE (PASS, rc=0)</code></pre>
+</code></pre><p>Mode <code>prove</code>, depth 3, without the helper:</p><pre class="kcode" tabindex="0" role="group" aria-label="Report without the helper">returned pass for basecase
+returned FAIL for induction
+DONE (UNKNOWN, rc=4)</pre><p>The failing assertion it named was the one at <code>ind.sv:12</code>.</p><p>With <code>-DHELPER</code>:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>returned pass for basecase
+returned pass for induction
+DONE (PASS, rc=0)</code></pre><p>Here a larger depth also works: <code>prove</code> passes without the helper at depth 4. When the chain of unreachable states is long or endless, raising the depth is not enough and a helper is needed.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">

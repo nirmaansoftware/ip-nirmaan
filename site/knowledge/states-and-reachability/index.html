@@ -130,7 +130,7 @@
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>All inputs at once: states and reachability</h1>
-<p class="lead" id="in-one-line">Formal verification reasons about every state a design can reach, under every input allowed.</p>
+<p class="lead" id="in-one-line">Formal verification can reason about every state a design can reach, under every input allowed.</p>
 </div>
 <div class="kgoals" id="goals">
 <p><b>You will be able to</b></p>
@@ -169,7 +169,7 @@
 <p data-kit-readout aria-live="polite">Predict whether count can ever be 12, then press Next.</p>
 </div>
 </div>
-<p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
+<p class="cap">Drawn to explain; not a simulation run. </p>
 </div>
 </section>
 <section class="band alt" id="stop-1">
@@ -197,7 +197,7 @@
 <section class="band" id="example">
 <div class="wrap">
 <h2>Worked example: a counter that stops at nine</h2>
-<p>This file was checked for this lesson. No testbench drives <code>en</code>: the tool considers both values at every step.</p><pre class="kcode" tabindex="0" role="group" aria-label="reach.sv; scrolls sideways on a narrow screen"><code>module reach (input logic clk, input logic en);
+<p>This file was checked for this lesson. No testbench drives <code>en</code>: the tool considers both values at every step.</p><pre class="kcode" tabindex="0" role="group" aria-label="reach.sv; scrolls sideways on a narrow screen"><code>module reach (input logic clk, input logic en); /* verilator lint_off PROCASSINIT */
   logic [3:0] count = 0;
 
   always_ff @(posedge clk)

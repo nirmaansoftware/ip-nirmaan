@@ -165,7 +165,7 @@
 <li>An arbiter has few bits and many orderings.</li>
 <li>Connections can be listed and proved.</li>
 <li>A tool can show some code can never run.</li>
-<li>Millions of flip-flops and long programs: simulate.</li>
+<li>A whole chip running software has far too much state: simulate.</li>
 </ol>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
@@ -175,7 +175,7 @@
 <p data-kit-readout aria-live="polite">Predict which job suits a proof, then press Next.</p>
 </div>
 </div>
-<p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
+<p class="cap">Drawn to explain; not a simulation run. </p>
 </div>
 </section>
 <section class="band alt" id="stop-1">
@@ -187,13 +187,13 @@
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Good targets</h2>
-<p><dfn id="term-formal-property-verification">Formal property verification</dfn> means proving written properties on a block. Arbiters, FIFOs, state machines and protocol interfaces suit it. Other formal jobs are checking that wires connect the listed points, and finding coverage that can never be hit.</p>
+<p><dfn id="term-formal-property-verification">Formal property verification</dfn> means proving written properties on a block. Because size is the limit, it fits blocks with little state and many possible orderings, such as an arbiter, a small FIFO or a state machine. Other formal jobs are checking that wires connect the listed points, and finding coverage that can never be hit.</p>
 </div>
 </section>
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Working with simulation</h2>
-<p>The same assertions can run in both. OpenTitan uses UVM testbenches for its blocks, adds formal testbenches for some, and reuses the formal assertion monitors in simulation.</p>
+<p>The same assertions can run in both. OpenTitan's methodology describes UVM testbenches for its blocks and formal testbenches for some, and reuses the formal assertion monitors in simulation (page read December 2026).</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: stating the result</summary>
 <p>Say what was proved, under which assumptions and to what depth. The words proved and no failure found mean different things.</p>
@@ -303,10 +303,13 @@
 <section class="band alt sources" id="sources">
 <div class="wrap">
 <details class="srcs">
-<summary><h2>Sources and dates</h2> <span class="srcs__count">(2)</span></summary>
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(5)</span></summary>
 <ol>
 <li><a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">Verification methodology</a>, OpenTitan, undated. Read on 28 December 2026.</li>
-<li><a href="https://opentitan.org/book/hw/formal/index.html">Formal property verification</a>, OpenTitan, undated. Read on 28 December 2026.</li>
+<li><a href="https://opentitan.org/book/hw/formal/index.html">Assertions</a>, OpenTitan, undated. Read on 28 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Model_checking">Model checking</a>, Wikipedia, undated. Read on 28 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Formal_verification">Formal verification</a>, Wikipedia, undated. Read on 28 December 2026.</li>
+<li><a href="https://zipcpu.com/blog/2017/10/19/formal-intro.html">Getting started with formal methods</a>, ZipCPU, 2017. Read on 28 December 2026.</li>
 </ol>
 <p class="checked">Last checked: 28 December 2026.</p>
 </details>

@@ -174,7 +174,7 @@
 <p data-kit-readout aria-live="polite">Predict whether a depth of 4 finds it, then press Next.</p>
 </div>
 </div>
-<p class="cap">Results from the runs shown below. Simplified for learning; the specification from its owner is the reference.</p>
+<p class="cap">Results from the runs shown below. </p>
 </div>
 </section>
 <section class="band alt" id="stop-1">
@@ -202,12 +202,12 @@
 <section class="band" id="example">
 <div class="wrap">
 <h2>Worked example: the same file at two depths</h2>
-<p>This file was checked twice for this lesson. A buffer with room for four has a bug when something is pushed and popped while full.</p><pre class="kcode" tabindex="0" role="group" aria-label="bug.sv; scrolls sideways on a narrow screen"><code>module bug (input logic clk, input logic push, input logic pop);
+<p>This file was checked twice for this lesson. A buffer with room for four has a bug when something is pushed and popped while full.</p><pre class="kcode" tabindex="0" role="group" aria-label="bug.sv; scrolls sideways on a narrow screen"><code>module bug (input logic clk, input logic push, input logic pop); /* verilator lint_off PROCASSINIT */
   logic [2:0] used = 0;   // entries in a FIFO with room for 4
 
   always_ff @(posedge clk) begin
-    if (push &amp;&amp; used != 3'd4)      used &lt;= used + 3'd1;
-    else if (pop &amp;&amp; used != 3'd0)  used &lt;= used - 3'd1;
+    if (push &amp;&amp; !pop &amp;&amp; used != 3'd4)      used &lt;= used + 3'd1;
+    else if (pop &amp;&amp; !push &amp;&amp; used != 3'd0)  used &lt;= used - 3'd1;
     if (push &amp;&amp; pop &amp;&amp; used == 3'd4) used &lt;= used + 3'd1;   // the bug
   end
 
@@ -216,7 +216,7 @@
 `endif
 endmodule
 </code></pre><p>Mode <code>bmc</code>, depth 4 passed. Depth 10 gave:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>Assert failed in bug: bug.sv:11
-DONE (FAIL, rc=2)</code></pre>
+DONE (FAIL, rc=2)</code></pre><p>SBY counts from step 0, so depth 10 checks steps 0 to 9. The failure is in step 5, the sixth: depth 5 still passes and depth 6 finds it.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">
