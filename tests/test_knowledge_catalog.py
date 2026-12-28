@@ -71,7 +71,8 @@ def test_the_first_release_courses_are_seeded() -> None:
     later = {"buses-on-a-chip", "assertions", "functional-coverage",
              "systemverilog-for-verification", "constrained-random", "reusable-testbenches",
              "regressions-debug-and-triage", "clock-domain-crossing",
-             "formal-verification"}
+             "formal-verification",
+             "verification-beyond-simulation"}
     assert {lesson.course for lesson in live[12:]} <= wave_1 | wave_2 | later
     assert len(CAT.courses["digital-logic"].lessons) == 8
     assert len(CAT.courses["clocks-flip-flops-and-timing"].lessons) == 9

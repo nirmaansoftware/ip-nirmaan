@@ -1,10 +1,12 @@
 title = "Verification beyond simulation"
 level = "E"
+tagline = "What simulation of the RTL cannot show, and where to look for it."
+outcomes = "explain what gate-level runs add, check a power off sequence, and weigh emulation against prototypes."
 start_with = "checking-a-chip"
 
 lessons = [
-  {id = "vbs-01", title = "Gate-level simulation"},
-  {id = "vbs-02", title = "Low-power verification"},
+  {id = "vbs-01", slug = "gate-level-simulation", title = "Gate-level simulation", level = "E", status = "live", tagline = "Run the tests again on the gates, and see what the RTL run hid.", prerequisites = ["fv-05"], kit = ["stepper", "quiz"]},
+  {id = "vbs-02", slug = "low-power-verification", title = "Low-power verification", level = "E", status = "live", tagline = "Blocks that switch off bring new ways to fail: check the order of events.", prerequisites = ["vbs-01"], kit = ["stepper", "quiz"]},
   {id = "vbs-03", title = "Clock domain crossing checks"},
-  {id = "vbs-04", title = "Emulation and FPGA prototypes"},
+  {id = "vbs-04", slug = "emulation-and-fpga-prototypes", title = "Emulation and FPGA prototypes", level = "E", status = "live", tagline = "When simulation is too slow, run the design in hardware.", prerequisites = ["vbs-02"], kit = ["stepper", "quiz"]},
 ]
