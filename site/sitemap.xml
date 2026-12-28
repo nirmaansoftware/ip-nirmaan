@@ -169,6 +169,36 @@
     <loc>https://ip.nirmaan.online/knowledge/known-good-die/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/buses-on-a-chip/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/managers-and-address-maps/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/apb-simple-bus/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/ahb-overlapping-phases/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/axi-five-channels/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/bursts-and-4kb/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/ids-and-ordering/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/register-blocks-axi4-lite/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/streams-axi-stream/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/interconnects-and-bridges/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/verilog-and-systemverilog/</loc>
   </url>
   <url>
@@ -275,6 +305,9 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/testing-chips-in-the-factory/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/buses-on-a-chip/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/verilog-and-systemverilog/</loc>

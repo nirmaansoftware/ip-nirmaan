@@ -625,6 +625,17 @@ not checked:
 - **Facts:** ec-06 and ec-07 had their check stopped on 2026-12-09; it was completed only as far as
   `docs/knowledge-factcheck/` says.
 
+### Buses on a chip (9 lessons, 2026-12-28)
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
+  sideways scroll, console errors or off-site requests. No keyboard pass.
+- **16 Links:** 7,702 internal links on the public knowledge pages resolve; external links not checked.
+- **Facts:** no independent check pass. The writing session checked claims against the source text as it wrote
+  them; see `docs/knowledge-factcheck/`.
+
 ## Deploying
 
 Deploy on Vercel as its own project with **Root Directory** set to `site`

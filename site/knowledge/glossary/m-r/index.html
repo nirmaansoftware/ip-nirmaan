@@ -149,9 +149,10 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="section__title display" id="words-title">Words, M-R</h2>
-      <p class="section__text">60 words from 35 lessons, each with the sentence that defines it and a link to where it is used.</p>
+      <p class="section__text">65 words from 40 lessons, each with the sentence that defines it and a link to where it is used.</p>
     </div>
     <dl class="kgloss">
+      <div class="kgloss__item" id="manager"><dt>Manager</dt><dd>The side that starts a transfer is the manager. <a href="/knowledge/managers-and-address-maps/#term-manager">From Managers, subordinates and the address map</a></dd></div>
       <div class="kgloss__item" id="manufacturing-test"><dt>Manufacturing test</dt><dd>Manufacturing test, the factory test, checks each built chip against the design. <a href="/knowledge/testing-is-not-verification/#term-manufacturing-test">From Built right, or designed right? Testing is not verification</a></dd></div>
       <div class="kgloss__item" id="master-slave-flip-flop"><dt>Master-slave flip-flop</dt><dd>This pair is a master-slave flip-flop. <a href="/knowledge/flip-flops/#term-master-slave-flip-flop">From Flip-flops: the edge matters</a></dd></div>
       <div class="kgloss__item" id="maximum-clock-frequency"><dt>Maximum clock frequency</dt><dd>The maximum clock frequency is its reciprocal, f_(max) = 1 / T_(min), as f = 1 / T in "The clock". <a href="/knowledge/critical-path/#term-maximum-clock-frequency">From How fast can it run? The critical path</a></dd></div>
@@ -177,14 +178,17 @@
       <div class="kgloss__item" id="one-hot"><dt>One-hot</dt><dd>A group of lines in which exactly one is 1 is called one-hot. <a href="/knowledge/multiplexers-and-decoders/#term-one-hot">From Multiplexers, decoders and encoders</a></dd></div>
       <div class="kgloss__item" id="operation-code"><dt>Operation code</dt><dd>An arithmetic logic unit (ALU) is one block that can do several operations on two numbers; an operation code (op code), a few bits, chooses which. <a href="/knowledge/comparators-and-alu/#term-operation-code">From Comparators and a tiny ALU</a></dd></div>
       <div class="kgloss__item" id="or-gate"><dt>OR gate</dt><dd>An OR gate gives 1 when any input is 1, including when both are; 0 only when all are 0. <a href="/knowledge/gates-and-truth-tables/#term-or-gate">From Gates and truth tables</a></dd></div>
+      <div class="kgloss__item" id="out-of-order"><dt>Out of order</dt><dd>Answering a later request first is called out of order completion. <a href="/knowledge/ids-and-ordering/#term-out-of-order">From IDs and ordering</a></dd></div>
       <div class="kgloss__item" id="output-skew"><dt>Output skew</dt><dd>Its output skew says how long after the edge the bench drives an output. <a href="/knowledge/races-and-clocking-blocks/#term-output-skew">From Driving at the right time: races and clocking blocks</a></dd></div>
       <div class="kgloss__item" id="overflow"><dt>Overflow</dt><dd>Overflow is when the true signed result lies outside the range, so the n bits kept read a wrong value. <a href="/knowledge/twos-complement/#term-overflow">From Negative numbers: two's complement</a></dd></div>
       <div class="kgloss__item" id="overlapping-detection"><dt>Overlapping detection</dt><dd>A detector with overlapping detection lets the last bits of one match count as the first bits of the next, so it finds both. <a href="/knowledge/sequence-detector/#term-overlapping-detection">From Worked example: a sequence detector</a></dd></div>
       <div class="kgloss__item" id="oversampling"><dt>Oversampling</dt><dd>Running the receiver's clock several times per bit period is oversampling: the receiver finds the falling edge to within one clock and can pick a point near the middle of each bit. <a href="/knowledge/serial-receiver/#term-oversampling">From Worked example: a serial receiver</a></dd></div>
+      <div class="kgloss__item" id="packet"><dt>Packet</dt><dd>A group of beats that belongs together is a packet, and TLAST marks its end. <a href="/knowledge/streams-axi-stream/#term-packet">From Streams (AXI-Stream as the example)</a></dd></div>
       <div class="kgloss__item" id="packets"><dt>Packets</dt><dd>A long message is cut into small pieces called packets. <a href="/knowledge/how-chips-talk/#term-packets">From How chips talk to each other</a></dd></div>
       <div class="kgloss__item" id="parallel"><dt>Parallel</dt><dd>Parts joined across the same two nodes, so that each one is its own path, are in parallel, as R1 and R2 are on the right. <a href="/knowledge/ohms-law/#term-parallel">From Resistance and Ohm's law</a></dd></div>
       <div class="kgloss__item" id="parameter"><dt>Parameter</dt><dd>Its width is a parameter, N: a constant number fixed when the module is placed, before any circuit exists. <a href="/knowledge/parameters-and-generate/#term-parameter">From Parameters and generate</a></dd></div>
       <div class="kgloss__item" id="pipeline-register"><dt>Pipeline register</dt><dd>A row of flip-flops, one for each signal that crosses the cut, that splits a long path into two shorter paths is a pipeline register. <a href="/knowledge/critical-path/#term-pipeline-register">From How fast can it run? The critical path</a></dd></div>
+      <div class="kgloss__item" id="pipelining"><dt>Pipelining</dt><dd>This overlap is called pipelining. <a href="/knowledge/ahb-overlapping-phases/#term-pipelining">From Overlapping phases (AHB as the example)</a></dd></div>
       <div class="kgloss__item" id="place-value"><dt>Place value</dt><dd>That worth is the place value, or weight, of the place. <a href="/knowledge/bits-binary-and-hex/#term-place-value">From Bits, binary and hex</a></dd></div>
       <div class="kgloss__item" id="plan-item"><dt>Plan item</dt><dd>Each row of the plan is a plan item: one feature from the specification, with an ID, what the check must see, the tests that exercise it, and its status. <a href="/knowledge/verification-plan/#term-plan-item">From The verification plan</a></dd></div>
       <div class="kgloss__item" id="ports"><dt>Ports</dt><dd>From outside it is a box, and signals go in and out through its ports: the named inputs and outputs listed after its name. <a href="/knowledge/modules-and-ports/#term-port">From Modules, ports and hierarchy</a></dd></div>
@@ -200,6 +204,7 @@
       <div class="kgloss__item" id="rc-circuit"><dt>RC circuit</dt><dd>A resistor feeding a capacitor from a source is an RC circuit. <a href="/knowledge/rc-charging/#term-rc-circuit">From RC charging: why every wire is slow</a></dd></div>
       <div class="kgloss__item" id="reference-model"><dt>Reference model</dt><dd>Worked out while the bench runs, by a reference model: a second description of the required behaviour, written for the bench, which takes the same inputs as the design and computes what it should output. <a href="/knowledge/self-checking-tests/#term-reference-model">From Self-checking tests and reference models</a></dd></div>
       <div class="kgloss__item" id="register"><dt>Register</dt><dd>A register is a row of flip-flops that share one clock, each holding one bit of a word. <a href="/knowledge/registers-and-counters/#term-register">From Registers, counters and shift registers</a></dd></div>
+      <div class="kgloss__item" id="register-block"><dt>Register block</dt><dd>A register block is a set of registers at offsets from one base address. <a href="/knowledge/register-blocks-axi4-lite/#term-register-block">From Register blocks on a light bus (AXI4-Lite as the example)</a></dd></div>
       <div class="kgloss__item" id="register-transfer-level"><dt>Register-transfer level (RTL)</dt><dd>This course writes at the register-transfer level (RTL): a design is described as registers, rows of flip-flops on one clock, and the logic between them that works out what each register takes next. <a href="/knowledge/rtl-is-hardware/#term-register-transfer-level">From RTL is hardware, not a program</a></dd></div>
       <div class="kgloss__item" id="registered-output"><dt>Registered output</dt><dd>A registered output comes straight from a flip-flop, loaded at each edge with what the output should be in the coming cycle: found_q takes whether next is S1101 (a flip-flop fed by found would be a clock late). <a href="/knowledge/sequence-detector/#term-registered-output">From Worked example: a sequence detector</a></dd></div>
       <div class="kgloss__item" id="regression"><dt>Regression</dt><dd>So teams keep a big pile of tests, called a regression, and run all of it again and again, often overnight on a room full of computers. <a href="/knowledge/checking-a-chip/#term-regression">From Checking a chip</a></dd></div>
@@ -218,8 +223,8 @@
 <!-- knav:end -->
 <div class="wrap kend">
 <nav class="kpager" aria-label="Previous and next">
-<a class="kpager__link kpager__prev" href="/knowledge/glossary/g-l/" rel="prev"><span class="kpager__dir">Previous page</span><b class="kpager__name">Glossary: G-L</b><span class="kpager__teaser">40 words</span></a>
-<a class="kpager__link kpager__next" href="/knowledge/glossary/s-z/" rel="next"><span class="kpager__dir">Next page</span><b class="kpager__name">Glossary: S-Z</b><span class="kpager__teaser">91 words</span></a>
+<a class="kpager__link kpager__prev" href="/knowledge/glossary/g-l/" rel="prev"><span class="kpager__dir">Previous page</span><b class="kpager__name">Glossary: G-L</b><span class="kpager__teaser">42 words</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/glossary/s-z/" rel="next"><span class="kpager__dir">Next page</span><b class="kpager__name">Glossary: S-Z</b><span class="kpager__teaser">96 words</span></a>
 </nav>
 </div>
 <div class="knotice">
