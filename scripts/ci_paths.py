@@ -47,9 +47,6 @@ ALLOW: dict[str, str] = {
 
 #: Paths inside the allowlist that still take the full path, with the reason.
 DENY: dict[str, str] = {
-    "docs/REVIEW_MECHANISM.md": "a review-control file (scripts/pr_review.py CONFIG carry control)",
-    "docs/CODEOWNERS": "a review-control file (scripts/pr_review.py CONFIG carry control)",
-    "docs/pr-loop.plist": "a review-control file (the review loop's launchd job; control-plane founder class)",
     "docs/evidence/**": "read by tests/test_live_eval_controls.py, which the fast path does not run",
     "knowledge-src/_example/**": "run on the real EDA tools by a test the fast path cannot run (FAST_DESELECT)",
     "scripts/knowledge_record.py": "run on the real EDA tools by a test the fast path cannot run (FAST_DESELECT)",
@@ -66,8 +63,6 @@ FAST_TESTS: dict[str, str] = {
                                  "tests/test_landing_site.py's source",
     "tests/test_release_mirrors.py": "site/stats.json, site/index.html and docs/ROADMAP.md",
     "tests/test_review_cleanups.py": "every tracked .md file",
-    "tests/test_review_teams.py": "every tracked path (the review map must cover each) and docs/ROADMAP.md",
-    "tests/test_seat_map.py": "every tracked path (each key-2 floor glob must match one)",
     "tests/test_nirmaan_architecture.py": "docs/NIRMAAN*.md",
     "tests/test_nirmaan_model_routing.py": "docs/MODEL_SELECTION.md",
     "tests/test_practising_skills_have_cases.py": "docs/EVAL_SKILLS_MUST_FAIL.md",

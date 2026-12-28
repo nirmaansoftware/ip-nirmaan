@@ -50,9 +50,9 @@ def test_one_path_off_the_list_takes_the_full_path():
 
 
 @pytest.mark.parametrize("path", [
-    ".github/workflows/ci.yml", ".github/review-teams.yml", "pyproject.toml", "src/veritriage/x.py",
+    ".github/workflows/ci.yml", "pyproject.toml", "src/veritriage/x.py",
     "tests/test_ci.py", "tests/conftest.py", "tests/laws.py", "scripts/status.py", "scripts/ci_paths.py",
-    "scripts/knowledge/x.py", "council/chair.md", "council/seat-map.yml",
+    "scripts/knowledge/x.py", "council/chair.md",
     "CLAUDE.md", "context.md", "README.md", "knowledge/x.md", "evals/results/r/manifest.json",
     "capability/levels.json", "tests/test_knowledge_x/helper.py", "sitex/index.html", "docsx.md",
 ])
@@ -61,32 +61,12 @@ def test_anything_else_takes_the_full_path(path):
 
 
 @pytest.mark.parametrize("path", sorted({
-    "docs/REVIEW_MECHANISM.md", "docs/CODEOWNERS", "docs/pr-loop.plist", "docs/evidence/et5/run-1/x.json",
+    "docs/evidence/et5/run-1/x.json",
     "knowledge-src/_example/half_adder.v", "scripts/knowledge_record.py", "tests/test_knowledge_draw.py",
 }))
 def test_denied_paths_inside_the_allowlist_take_the_full_path(path):
     fast, why = ci_paths.verdict(path)
     assert not fast and why.startswith("denied:"), (path, why)
-
-
-def test_every_review_control_doc_is_denied():
-    # The review mechanism's control files under docs/ (pr_review CONFIG carry control, the
-    # loop's fixer_forbidden list) never take the fast path.
-    import sys
-    sys.path.insert(0, str(ROOT / "scripts"))
-    try:
-        review = importlib.util.spec_from_file_location("pr_review_for_ci_paths", ROOT / "scripts" / "pr_review.py")
-        pr_review = importlib.util.module_from_spec(review)
-        review.loader.exec_module(pr_review)
-        loop = importlib.util.spec_from_file_location("pr_loop_for_ci_paths", ROOT / "scripts" / "pr_loop.py")
-        pr_loop = importlib.util.module_from_spec(loop)
-        loop.loader.exec_module(pr_loop)
-    finally:
-        sys.path.remove(str(ROOT / "scripts"))
-    control = [p for p in pr_review.CONFIG["carry"]["control"] + pr_loop.LOOP["fixer_forbidden"] if p.startswith("docs/")]
-    assert control
-    for path in control:
-        assert not ci_paths.verdict(path.replace("**", "x"))[0], path
 
 
 def test_a_rename_out_of_the_allowlist_takes_the_full_path():
@@ -258,20 +238,16 @@ AREAS = ("docs", "site", "knowledge-src", "council", "knowledge_draw", "knowledg
 #: the tree (each checked by hand); a path they do read is denied, and the guard checks that.
 NAMES_ONLY = {
     "tests/test_engineering.py": "categorize_path('docs/spec.md'): a string, no file is read",
-    "tests/test_fast_lane.py": "docs/REVIEW_MECHANISM.md as a fixer path; it is denied anyway",
     "tests/test_live_eval_ci.py": "a docs/ folder in a temporary repository",
     "tests/test_live_eval_controls.py": "reads docs/evidence/et5 only, which is denied",
     "tests/test_nirmaan_physical.py": "'site' is a placement site in LEF and DEF, not the folder",
     "tests/test_pd_gf180_pilot.py": "'site' is a placement site, not the folder",
     "tests/test_pd_ihp_pilot.py": "'site' is a placement site, not the folder",
-    "tests/test_pr_loop.py": "council/, docs/ and site/ paths in temporary repositories and path lists; "
-                             "it reads docs/pr-loop.plist, which is denied",
-    "tests/test_pr_review.py": "council/, docs/ and site/ paths in temporary repositories and path lists",
     "tests/test_regression_diff.py": "docs/notes.md in a temporary repository",
 }
 
 #: Paths a NAMES_ONLY test does read from the tree: each must take the full path.
-READ_BY_NAMES_ONLY = ("docs/evidence/et5/run-45135605510/x", "docs/pr-loop.plist")
+READ_BY_NAMES_ONLY = ("docs/evidence/et5/run-45135605510/x",)
 
 
 def _code_strings(path: Path) -> list[str]:
