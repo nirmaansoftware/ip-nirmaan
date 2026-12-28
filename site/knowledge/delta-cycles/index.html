@@ -44,10 +44,10 @@
 <script src="/knowledge/kit/v1/quiz.js" defer></script>
 <!-- /knav:kit -->
 <!-- knav:head -->
-<meta name="robots" content="noindex" />
+<link rel="prefetch" href="/knowledge/your-first-testbench/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"What a simulator does: time, events and delta cycles","item":"https://ip.nirmaan.online/knowledge/delta-cycles/"}]},{"@type":"LearningResource","name":"What a simulator does: time, events and delta cycles","description":"Simulated time stands still while the simulator works through a queue of events.","url":"https://ip.nirmaan.online/knowledge/delta-cycles/","educationalLevel":"For students","timeRequired":"PT15M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Testbenches from zero","item":"https://ip.nirmaan.online/knowledge/testbenches-from-zero/"},{"@type":"ListItem","position":5,"name":"What a simulator does: time, events and delta cycles","item":"https://ip.nirmaan.online/knowledge/delta-cycles/"}]},{"@type":"LearningResource","name":"What a simulator does: time, events and delta cycles","description":"Simulated time stands still while the simulator works through a queue of events.","url":"https://ip.nirmaan.online/knowledge/delta-cycles/","educationalLevel":"For students","timeRequired":"PT15M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Testbenches from zero","url":"https://ip.nirmaan.online/knowledge/testbenches-from-zero/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -125,9 +125,8 @@
 <header class="band hero">
 <div class="wrap">
 <!-- knav:crumbs -->
-<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Testbenches from zero</li><li aria-current="page">What a simulator does: time, events and delta cycles</li></ol></nav>
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/testbenches-from-zero/">Testbenches from zero</a></li><li aria-current="page">What a simulator does: time, events and delta cycles</li></ol></nav>
 <p class="eyebrow">Lesson 1 of 7 in Testbenches from zero · About 15 minutes · For students</p>
-<p class="kdraft">Draft: this lesson belongs to Testbenches from zero, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>What a simulator does: time, events and delta cycles</h1>
@@ -455,9 +454,10 @@ vvp -n -l no_change.log no_change.vvp</pre>
 </div>
 <nav class="pager" aria-label="Previous and next lesson">
 <div class="wrap">
-<p class="pager__where">Lesson 1 of 7 in Testbenches from zero</p>
+<p class="pager__where">Lesson 1 of 7 in <a href="/knowledge/testbenches-from-zero/">Testbenches from zero</a></p>
 <div class="kpager">
-<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+<a class="kpager__link kpager__prev" href="/knowledge/testbenches-from-zero/" rel="prev"><span class="kpager__dir">Course page</span><b class="kpager__name">Testbenches from zero</b><span class="kpager__teaser">How simulators keep time, and benches that drive, check and tell the truth.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/your-first-testbench/" rel="next"><span class="kpager__dir">Next</span><b class="kpager__name">Your first testbench</b><span class="kpager__teaser">A clock, a reset, inputs and an end: the parts every bench needs.</span></a>
 </div>
 </div>
 </nav>
