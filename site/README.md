@@ -594,6 +594,20 @@ cookies, keys or third-party loads, and no new favicon, 404 page or analytics, s
 - **16 Links:** 657 internal links on the nine pages resolve; external links not checked.
 - **10, 20:** not separately checked. No coherence read across the course was done.
 
+Testing chips in the factory, published 2026-12-28 (the course page
+`/knowledge/testing-chips-in-the-factory/`, its notes and lessons tcf-01 to tcf-08, set live in
+`scripts/knowledge_catalog/testing-chips-in-the-factory.toml`). No forms, cookies, keys or third-party loads, and
+no new favicon, 404 page or analytics, so items 3 to 5, 8, 15 and 17 to 19 are unchanged. What was and was not
+checked:
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Own HTML and script per lesson, up to 44,785 bytes, under 45,000.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  ten pages (contrast over gradients and images could not be determined); a 360 px run found no sideways scroll,
+  console errors or off-site requests. No keyboard pass.
+- **16 Links:** 724 internal links on the ten pages resolve; external links not checked.
+- **10, 20:** not separately checked. No coherence read across the course was done.
+
 ## Deploying
 
 Deploy on Vercel as its own project with **Root Directory** set to `site`
