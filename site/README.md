@@ -736,6 +736,13 @@ not checked:
 - **Facts:** independent check pass on 2026-12-28; its findings were applied, and the applied text had no second pass.
 - **Lesson 3, crossing checks:** not published; it waits for its domain pass.
 
+### Is it done? (3 lessons, 2026-12-28)
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script.
+- **13, 14 Contrast and mobile:** pending.
+- **Facts:** pending an independent check.
+
 ## Deploying
 
 Deploy on Vercel as its own project with **Root Directory** set to `site`
