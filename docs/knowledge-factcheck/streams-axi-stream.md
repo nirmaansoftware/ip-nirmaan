@@ -23,10 +23,10 @@ Quoted words belong to their authors and stay under the licence named for their 
 | 5 | Check yourself Q1: When does a beat move?: When TVALID and TREADY are both high | S1 | AXI4-Stream 2.2.1. | holds |
 | 6 | Check yourself Q2: TREADY is low while TVALID is high. The data must:: Stay the same | S1 | AXI4-Stream 2.2.1. | holds |
 | 7 | Check yourself Q3: Can a receiver make a stream wait?: Yes, by holding TREADY low | S2 | Article on skid buffers and stalls. | holds |
-| 8 | Check yourself Q4: From the IDs lesson: AXI reads with different IDs may return:: In any order | S1 | Recall of AXI ordering. | holds |
+| 8 | Check yourself Q4: From the IDs lesson: AXI reads with different IDs may return:: In any order | this site | Recall of an earlier lesson; see the fact-check file of ids-and-ordering. | holds |
 
 Runs: none; the pictures are drawn to explain.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
+Check pass: independent checker (agent check), 2026-12-28. The writing session applied the findings; the changed text had no second independent pass.
 Domain pass: not needed.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

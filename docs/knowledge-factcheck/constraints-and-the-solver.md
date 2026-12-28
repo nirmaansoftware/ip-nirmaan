@@ -30,7 +30,7 @@ Quoted words belong to their authors and stay under the licence named for their 
 | 10 | Check yourself Q4: From Why random: a directed test: is chosen by the writer | S1 | Directed-Random Verification. | holds |
 
 Runs: knowledge-src/constraints-and-the-solver/solve_tb.sv, 2026-12-28, Verilator 5.053 devel with the z3 solver on the path: lint with --lint-only -Wall --timing -Wno-UNUSEDSIGNAL clean (the tool does not see reads through a class) except one WIDTHEXPAND warning on the deliberate lo < med < hi line, which is the lesson's point; built with -Wno-WIDTHEXPAND; verilator --binary --timing -j 1, run, output shown on the page without Verilator's report lines.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
+Check pass: independent checker (agent check), 2026-12-28. The writing session applied the findings; the changed text had no second independent pass.
 Domain pass: not needed.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

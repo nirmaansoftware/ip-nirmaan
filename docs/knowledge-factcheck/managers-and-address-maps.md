@@ -25,10 +25,10 @@ Quoted words belong to their authors and stay under the licence named for their 
 | 6 | Check yourself Q1: Who starts a transfer?: The manager | S1 | AHB 1.1, about the protocol: managers, interconnects and subordinates; AXI A3.4 calls the starter the master. | holds |
 | 7 | Check yourself Q2: Which block answers 0x4000_1010 in our map?: Timer | S1 | AHB 1.1: the decoder selects by address; the map is our own. | holds |
 | 8 | Check yourself Q3: Does every subordinate decide alone whether an address is its own?: No: in this design a decoder selects one | S1 | AHB 1.1: one address decoder monitors the address and selects the subordinate. | holds |
-| 9 | Check yourself Q4: From Registers, counters and shift registers: what holds a value between clock edges?: A register | S2 | Recall of an earlier lesson of this site. | holds |
+| 9 | Check yourself Q4: From Registers, counters and shift registers: what holds a value between clock edges?: A register | this site | Recall of an earlier lesson; see the fact-check file of registers-and-counters. | holds |
 
 Runs: none; the pictures are drawn to explain.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
+Check pass: independent checker (agent check), 2026-12-28. The writing session applied the findings; the changed text had no second independent pass.
 Domain pass: not needed.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

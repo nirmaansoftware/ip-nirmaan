@@ -14,7 +14,7 @@ module kinds_tb;
   assume property (@(posedge clk) full |-> !push)
     else $display("t=%0t assume broken: push while full", $time);
 
-  // A rule for the block: after a push into the last slot it says full.
+  // A rule for a one-slot block: after a push it says full.
   assert property (@(posedge clk) push |=> full)
     else $display("t=%0t assert broken: not full", $time);
 

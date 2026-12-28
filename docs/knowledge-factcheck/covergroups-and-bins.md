@@ -16,16 +16,17 @@ Quoted words belong to their authors and stay under the licence named for their 
 
 | # | Claim as on the page | Source | Where in the source | Verdict |
 |---|---|---|---|---|
-| 1 | Functional coverage is written by engineers and captures interesting values | S1 | Functional Coverage. | holds |
-| 2 | Verilator supports covergroups, value and transition bins | S2 | Covergroup Coverage. | holds |
-| 3 | Run output shown | S2 | Own run of bins_tb.sv. | holds |
-| 4 | Check yourself Q1: A bin is: a bucket of values to count | S2 | Coverpoints with value bins. | holds |
-| 5 | Check yourself Q2: Who decides the bins?: You, from the specification | S1 | Functional coverage requires writing. | holds |
-| 6 | Check yourself Q3: Functional coverage needs extra code: Yes | S1 | Functional Coverage. | holds |
-| 7 | Check yourself Q4: From Code coverage: which is collected automatically?: Toggle | S1 | Code Coverage. | holds |
+| 1 | This Verilator divides covered bins by all bins, while the standard averages the items of a covergroup | S2 | Own run of bins_tb.sv; the tool's verilated_covergroup.cpp source notes that the IEEE 1800 weighted average is not yet done. | holds |
+| 2 | Functional coverage is written by engineers and captures interesting values | S1 | Functional Coverage. | holds |
+| 3 | Verilator supports covergroups, value and transition bins | S2 | Covergroup Coverage. | holds |
+| 4 | Run output shown | S2 | Own run of bins_tb.sv. | holds |
+| 5 | Check yourself Q1: A bin is: a bucket of values to count | S2 | Coverpoints with value bins. | holds |
+| 6 | Check yourself Q2: Who decides the bins?: You, from the specification | S1 | Functional coverage requires writing. | holds |
+| 7 | Check yourself Q3: Functional coverage needs extra code: Yes | S1 | Functional Coverage. | holds |
+| 8 | Check yourself Q4: From Code coverage: which is collected automatically?: Toggle | S1 | Code Coverage. | holds |
 
 Runs: knowledge-src/covergroups-and-bins/bins_tb.sv, 2026-12-28, Verilator 5.053 devel: lint with --lint-only -Wall --timing -Wno-UNDRIVEN -Wno-UNUSEDSIGNAL clean (those two warnings come from the tool's own covergroup internals); --binary --coverage-user, then verilator_coverage. The page shows the output without Verilator's report lines.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
+Check pass: independent checker (agent check), 2026-12-28. The writing session applied the findings; the changed text had no second independent pass.
 Domain pass: not needed.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

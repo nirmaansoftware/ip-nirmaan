@@ -193,7 +193,7 @@
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Registers and strobes</h2>
-<p>A <dfn id="term-register-block">register block</dfn> is a set of registers at offsets from one base address. A <dfn id="term-write-strobe">write strobe</dfn> bit goes with each byte of write data: 1 means write this byte, 0 means leave it.</p>
+<p>A <dfn id="term-register-block">register block</dfn> is a set of registers at offsets from one base address. A <dfn id="term-write-strobe">write strobe</dfn> bit goes with each byte of write data: 1 marks a byte that holds valid data, 0 one that does not. A register block that supports strobes writes only the marked bytes. AXI4-Lite also lets a block ignore strobes and write the full width, or answer a pattern it does not support with an error. The examples here use a block that supports them.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: address and data may arrive apart</summary>
 <p>AW and W are separate channels, so a subordinate must cope with either arriving first, or both together.</p>
@@ -211,7 +211,7 @@
 <h2>Try it</h2>
 <p>What does strobe 0000 do?</p>
 <div class="quiz kone">
-<details><summary>Show what happens</summary><p>The write completes and gets a response, but no byte changes.</p></details>
+<details><summary>Show what happens</summary><p>In a block that supports strobes, the write completes and gets a response, but no byte changes.</p></details>
 </div>
 </div>
 </section>
@@ -219,7 +219,7 @@
 <div class="wrap">
 <h2 id="check-title">Check yourself</h2>
 <fieldset class="kit-q">
-<legend>Register 0x00000000, data 0xFFFFFFFF, strobe 0001. Result?</legend>
+<legend>A register that supports strobes holds 0x00000000. Data 0xFFFFFFFF, strobe 0001. Result?</legend>
 <label><input type="radio" name="q1" value="a"> 0x000000FF</label>
 <label><input type="radio" name="q1" value="b"> 0xFF000000</label>
 <label><input type="radio" name="q1" value="c"> 0xFFFFFFFF</label>

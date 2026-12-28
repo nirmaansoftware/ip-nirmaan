@@ -184,7 +184,7 @@
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Immediate: check right now</h2>
-<p>An <dfn id="term-immediate-assertion">immediate assertion</dfn> sits inside procedural code, like an <code>if</code>. It is checked the moment execution reaches the line.</p><p><code>assert ($onehot0(grant))</code> says: at most one bit of <code>grant</code> is 1 here.</p>
+<p>An <dfn id="term-immediate-assertion">immediate assertion</dfn> in its simple form sits inside procedural code, like an <code>if</code>. It is checked the moment execution reaches the line.</p><p><code>assert ($onehot0(grant))</code> says: at most one bit of <code>grant</code> is 1 here.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: the glitch problem</summary>
 <p>In combinational code a block can run several times before values settle, so an immediate assertion can report a value that lasts no time. The deferred form <code>assert final</code> waits until values are stable.</p>
@@ -194,7 +194,7 @@
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Concurrent: check across clock edges</h2>
-<p>A <dfn id="term-concurrent-assertion">concurrent assertion</dfn> is written <code>assert property (...)</code>. It names a clock, runs for the whole simulation and looks only at values at that clock's edges.</p><p>The rule inside is called a <dfn id="term-property">property</dfn>. Read <code>req |-> ##2 ack</code> as: if req is 1, then two edges later ack is 1. The next lesson takes this apart.</p><p>The part after <code>else</code> runs when the check fails. With no <code>else</code>, the simulator reports an error by itself.</p>
+<p>A <dfn id="term-concurrent-assertion">concurrent assertion</dfn> is written <code>assert property (...)</code>. It names a clock, runs for the whole simulation and reads the values in its property only at that clock's edges. The reset condition, met in a later lesson, is the exception.</p><p>The rule inside is called a <dfn id="term-property">property</dfn>. Read <code>req |-> ##2 ack</code> as: if req is 1, then two edges later ack is 1. The next lesson takes this apart.</p><p>The part after <code>else</code> runs when the check fails. With no <code>else</code>, the simulator reports an error by itself.</p>
 </div>
 </section>
 <section class="band" id="example">
@@ -236,7 +236,7 @@ done</code></pre><p>The request seen at 45 ns had no answer at 65 ns. The one se
 <h2>Try it</h2>
 <p>An immediate assertion checks <code>$onehot0(grant)</code> at time 0 with grant 01, and again at time 10 with grant 11. How many messages?</p>
 <div class="quiz kone">
-<details><summary>Show what happens</summary><p>One, at time 10. A run of exactly this printed <code>t=10 two grants: 11</code>. A check that passes is silent.</p></details>
+<details><summary>Show what happens</summary><p>One, at time 10. A check that passes is silent.</p></details>
 </div>
 </div>
 </section>

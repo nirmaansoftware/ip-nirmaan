@@ -24,10 +24,10 @@ Quoted words belong to their authors and stay under the licence named for their 
 | 6 | Check yourself Q1: How many channels does AXI have?: Five | S1 | AXI A1.3 and A3.2: five transaction channels. | holds |
 | 7 | Check yourself Q2: VALID rises in cycle 1, READY in cycle 4. When is the transfer?: Cycle 4 | S1 | AXI A3.2.1: transfer when both VALID and READY are high. | holds |
 | 8 | Check yourself Q3: May a sender wait for READY before raising VALID?: No | S2 | AXI-lite article on handshake rules; AXI specification A3.3.1. | holds |
-| 9 | Check yourself Q4: From the AHB lesson: what do its two phases carry?: Address, then data | S1 | AHB recall. | holds |
+| 9 | Check yourself Q4: From the AHB lesson: what do its two phases carry?: Address, then data | this site | Recall of an earlier lesson; see the fact-check file of ahb-overlapping-phases. | holds |
 
 Runs: none; the pictures are drawn to explain.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
+Check pass: independent checker (agent check), 2026-12-28. The writing session applied the findings; the changed text had no second independent pass.
 Domain pass: not needed.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

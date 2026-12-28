@@ -46,7 +46,7 @@
 <link rel="prefetch" href="/knowledge/reading-a-uvm-log/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Reusable testbenches (UVM)","item":"https://ip.nirmaan.online/knowledge/reusable-testbenches/"},{"@type":"ListItem","position":5,"name":"Verification IP","item":"https://ip.nirmaan.online/knowledge/verification-ip/"}]},{"@type":"LearningResource","name":"Verification IP","description":"A ready made agent for one interface, to drive it or only to watch it.","url":"https://ip.nirmaan.online/knowledge/verification-ip/","educationalLevel":"For engineers","timeRequired":"PT3M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Reusable testbenches (UVM)","url":"https://ip.nirmaan.online/knowledge/reusable-testbenches/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Reusable testbenches (UVM)","item":"https://ip.nirmaan.online/knowledge/reusable-testbenches/"},{"@type":"ListItem","position":5,"name":"Verification IP","item":"https://ip.nirmaan.online/knowledge/verification-ip/"}]},{"@type":"LearningResource","name":"Verification IP","description":"A ready made agent for one interface, to drive it or only to watch it.","url":"https://ip.nirmaan.online/knowledge/verification-ip/","educationalLevel":"For engineers","timeRequired":"PT4M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Reusable testbenches (UVM)","url":"https://ip.nirmaan.online/knowledge/reusable-testbenches/"}}]}</script>
 <!-- /knav:ld -->
 <style>@layer pages{.kcode{margin:var(--s2) 0;max-width:100%;overflow-x:auto;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}}</style>
 </head>
@@ -126,7 +126,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/reusable-testbenches/">Reusable testbenches (UVM)</a></li><li aria-current="page">Verification IP</li></ol></nav>
-<p class="eyebrow">Lesson 7 of 8 in Reusable testbenches (UVM) · About 3 minutes · For engineers</p>
+<p class="eyebrow">Lesson 7 of 8 in Reusable testbenches (UVM) · About 4 minutes · For engineers</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Verification IP</h1>
@@ -186,7 +186,7 @@
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Verification IP</h2>
-<p><a href="/knowledge/how-chips-talk/#term-verification-ip">Verification IP</a> packages an agent, its transactions, sequences, checks and coverage for one protocol. It is testbench code and is never manufactured.</p><p>Like a well tested client library in Java: you use its interface rather than rewrite the protocol.</p>
+<p><a href="/knowledge/how-chips-talk/#term-verification-ip">Verification IP</a> packages an agent, its transactions, sequences, checks and coverage for one protocol. It is testbench code and is never manufactured. OpenTitan, an open chip project, keeps reusable agents such as its UART and TileLink agents.</p><p>Like a well tested client library in Java: you use its interface rather than rewrite the protocol.</p>
 </div>
 </section>
 <section class="band alt" id="stop-3">
@@ -195,7 +195,7 @@
 <p>An <dfn id="term-active-agent">active agent</dfn> has a sequencer, driver and monitor. A passive one has only the monitor. A setting chooses, so one package serves block and system testbenches.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: bought or built</summary>
-<p>Protocol IP may be built in house, shared between projects or bought. Whichever it is, someone must confirm it matches the version of the protocol your design follows.</p>
+<p>Verification IP may be built in house, shared between projects or bought. Whichever it is, someone must confirm it matches the version of the protocol your design follows.</p>
 </details>
 </div>
 </section>
@@ -243,6 +243,7 @@ module vip_tb;
     endfunction
     function void build_phase(uvm_phase phase);
       bus_agent a;
+      super.build_phase(phase);
       uvm_config_db#(int)::set(this, "watcher", "is_active", UVM_PASSIVE);
       a = bus_agent::type_id::create("talker", this);
       a = bus_agent::type_id::create("watcher", this);
@@ -260,7 +261,7 @@ UVM_INFO vip_tb.sv(31) @ 0: uvm_test_top.watcher [AGENT] watcher has: monitor</c
 <h2>Try it</h2>
 <p>A passive agent is given a sequence to run. What happens?</p>
 <div class="quiz kone">
-<details><summary>Show what happens</summary><p>There is no sequencer to run it on. Starting it would fail; passive agents only observe.</p></details>
+<details><summary>Show what happens</summary><p>There is no sequencer to run it on. Started on that empty handle, the sequence stops the run with a fatal error at its first start_item. Passive agents only observe.</p></details>
 </div>
 </div>
 </section>

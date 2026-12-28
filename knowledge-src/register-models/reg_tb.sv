@@ -33,19 +33,25 @@ module reg_tb;
 
   class reg_test extends uvm_test;
     `uvm_component_utils(reg_test)
+    chip_regs regs;
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction
-    task run_phase(uvm_phase phase);
-      chip_regs regs = chip_regs::type_id::create("regs");
+    function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      regs = chip_regs::type_id::create("regs");
       regs.build();
       regs.lock_model();
+    endfunction
+    task run_phase(uvm_phase phase);
+      phase.raise_objection(this);
       regs.reset();
       `uvm_info("REG", $sformatf("after reset: %0d",
                 regs.ctrl.get_mirrored_value()), UVM_LOW)
-      void'(regs.ctrl.predict(8'h01));   // tell the model a 1 was written
+      void'(regs.ctrl.predict(8'h01));   // set the mirror to 1 by hand
       `uvm_info("REG", $sformatf("after predict: %0d",
                 regs.ctrl.get_mirrored_value()), UVM_LOW)
+      phase.drop_objection(this);
     endtask
   endclass
 

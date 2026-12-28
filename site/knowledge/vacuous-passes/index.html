@@ -46,7 +46,7 @@
 <link rel="prefetch" href="/knowledge/sampled-values/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Assertions","item":"https://ip.nirmaan.online/knowledge/assertions/"},{"@type":"ListItem","position":5,"name":"Vacuous passes","item":"https://ip.nirmaan.online/knowledge/vacuous-passes/"}]},{"@type":"LearningResource","name":"Vacuous passes","description":"An assertion that never fails may never have checked anything.","url":"https://ip.nirmaan.online/knowledge/vacuous-passes/","educationalLevel":"For engineers","timeRequired":"PT3M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Assertions","url":"https://ip.nirmaan.online/knowledge/assertions/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Assertions","item":"https://ip.nirmaan.online/knowledge/assertions/"},{"@type":"ListItem","position":5,"name":"Vacuous passes","item":"https://ip.nirmaan.online/knowledge/vacuous-passes/"}]},{"@type":"LearningResource","name":"Vacuous passes","description":"An assertion that never fails may never have checked anything.","url":"https://ip.nirmaan.online/knowledge/vacuous-passes/","educationalLevel":"For engineers","timeRequired":"PT4M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Assertions","url":"https://ip.nirmaan.online/knowledge/assertions/"}}]}</script>
 <!-- /knav:ld -->
 <style>@layer pages{.kcode{margin:var(--s2) 0;max-width:100%;overflow-x:auto;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}}</style>
 </head>
@@ -126,7 +126,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/assertions/">Assertions</a></li><li aria-current="page">Vacuous passes</li></ol></nav>
-<p class="eyebrow">Lesson 3 of 6 in Assertions · About 3 minutes · For engineers</p>
+<p class="eyebrow">Lesson 3 of 6 in Assertions · About 4 minutes · For engineers</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Vacuous passes</h1>
@@ -190,7 +190,7 @@
 <p>For each rule, also ask: did its left side ever happen? A <dfn id="term-cover-property">cover property</dfn> records that something was seen at least once.</p><p><code>cover property (@(posedge clk) req);</code></p><p>If the run reports no hit, the assertion beside it was idle.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: with this simulator</summary>
-<p>Verilator builds hand-written cover points into the model when run with <code>--coverage</code> or <code>--coverage-user</code>. Without that option, the cover action in our runs printed nothing even when the event happened.</p>
+<p>Verilator builds hand-written cover points into the model when built with <code>--coverage</code> or <code>--coverage-user</code>. Without that option, the cover action in our runs printed nothing even when the event happened. That is how this tool behaves; in the language a cover runs its action on each match.</p>
 </details>
 </div>
 </section>

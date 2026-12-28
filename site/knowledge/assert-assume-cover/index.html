@@ -187,7 +187,7 @@
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>In simulation and in formal</h2>
-<p>A simulator only sees the values your test drives. It reports a broken <code>assume</code> much as it reports a broken <code>assert</code>: here it means the testbench broke the rules.</p><p>A <dfn id="term-formal-tool">formal tool</dfn> explores inputs by itself. It proves or disproves each assert, but it only considers inputs that obey the assumes. For cover it looks for a way to reach the event.</p>
+<p>A simulator only sees the values your test drives. It reports a broken <code>assume</code> much as it reports a broken <code>assert</code>: here it means the testbench broke the rules.</p><p>A <dfn id="term-formal-tool">formal tool</dfn> explores inputs by itself. It tries to prove or disprove each assert, and it only considers inputs that obey the assumes. A bounded run shows only that there is no failure within that many steps. For cover it looks for a way to reach the event.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: one block's assume</summary>
 <p>When blocks are connected, the assumption on one block's input is something the neighbour should assert on its output. Then every trust is checked somewhere.</p>
@@ -197,7 +197,7 @@
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Assume too much and you prove nothing</h2>
-<p>If you assume <code>push</code> is never 1, a formal tool never pushes, and every rule about pushing holds without being tested. The proof is real and worthless.</p><p>Covers guard against this: if "the buffer fills" cannot be reached, an assumption is in the way.</p>
+<p>If you assume <code>push</code> is never 1, a formal tool never pushes, and every rule about pushing holds without being tested. The proof is real and worthless.</p><p>Covers guard against this: if "the buffer fills" cannot be reached, something is in the way: an assumption, the reset, the design itself or too short a search.</p>
 </div>
 </section>
 <section class="band" id="example">
@@ -219,7 +219,7 @@
   assume property (@(posedge clk) full |-&gt; !push)
     else $display("t=%0t assume broken: push while full", $time);
 
-  // A rule for the block: after a push into the last slot it says full.
+  // A rule for a one-slot block: after a push it says full.
   assert property (@(posedge clk) push |=&gt; full)
     else $display("t=%0t assert broken: not full", $time);
 
@@ -240,7 +240,7 @@ endmodule
 </code></pre><p>Command: <code>verilator --binary --assert --timing -j 1 --coverage-user kinds_tb.sv</code>, then the program. Output, without Verilator's report lines:</p><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>t=25 cover hit: the block filled up
 t=35 assume broken: push while full
 t=45 cover hit: the block filled up
-done</code></pre><p>The cover was hit twice. The assume line says the stimulus was illegal at 35 ns, so look at the testbench before blaming the block. This is a simulation, not a formal proof.</p>
+done</code></pre><p>The cover was hit twice; the second hit comes from the illegal push into a block that was already full. The assume line says the stimulus was illegal at 35 ns, so look at the testbench before blaming the block. This is a simulation, not a formal proof.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">

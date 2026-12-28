@@ -254,6 +254,7 @@ module seq_tb;
       super.new(name, parent);
     endfunction
     function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
       sqr = uvm_sequencer#(item)::type_id::create("sqr", this);
       drv = driver::type_id::create("drv", this);
     endfunction
@@ -283,7 +284,7 @@ UVM_INFO seq_tb.sv(24) @ 30: uvm_test_top.sqr@@s [SEQ] done with 30</code></pre>
 <h2>Try it</h2>
 <p>The driver forgets item_done. What happens?</p>
 <div class="quiz kone">
-<details><summary>Show what happens</summary><p>The sequence stays in finish_item and no further item is sent. The run hangs or times out.</p></details>
+<details><summary>Show what happens</summary><p>The sequence stays in finish_item. The driver's next get_next_item returns the same item, so it drives it again, and the library reports an error each time. No new item arrives, and the run goes on until a time limit or an error limit stops it.</p></details>
 </div>
 </div>
 </section>
@@ -376,10 +377,11 @@ UVM_INFO seq_tb.sv(24) @ 30: uvm_test_top.sqr@@s [SEQ] done with 30</code></pre>
 <section class="band alt sources" id="sources">
 <div class="wrap">
 <details class="srcs">
-<summary><h2>Sources and dates</h2> <span class="srcs__count">(2)</span></summary>
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(3)</span></summary>
 <ol>
 <li><a href="https://www.accellera.org/images/downloads/standards/uvm/uvm_users_guide_1.2.pdf">Universal Verification Methodology (UVM) 1.2 user's guide</a>, Accellera, October 2015. Read on 28 December 2026.</li>
 <li><a href="https://github.com/accellera-official/uvm-core">UVM reference library source (uvm-core, IEEE 1800.2-2020)</a>, Accellera, undated. Read on 28 December 2026.</li>
+<li><a href="https://github.com/lowRISC/style-guides/blob/master/DVCodingStyle.md">Verification coding style guide</a>, lowRISC, undated. Read on 28 December 2026.</li>
 </ol>
 <p class="checked">Last checked: 28 December 2026.</p>
 </details>

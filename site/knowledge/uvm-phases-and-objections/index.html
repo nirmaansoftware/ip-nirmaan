@@ -214,6 +214,7 @@ module phase_tb;
       super.new(name, parent);
     endfunction
     function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
       `uvm_info("PH", "child build", UVM_LOW)
     endfunction
     function void connect_phase(uvm_phase phase);
@@ -231,6 +232,7 @@ module phase_tb;
     endfunction
     function void build_phase(uvm_phase phase);
       child c;
+      super.build_phase(phase);
       `uvm_info("PH", "test build", UVM_LOW)
       c = child::type_id::create("c", this);
     endfunction
@@ -249,12 +251,12 @@ module phase_tb;
 
   initial run_test("phase_test");
 endmodule
-</code></pre><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>UVM_INFO phase_tb.sv(28) @ 0: uvm_test_top [PH] test build
-UVM_INFO phase_tb.sv(11) @ 0: uvm_test_top.c [PH] child build
-UVM_INFO phase_tb.sv(14) @ 0: uvm_test_top.c [PH] child connect
-UVM_INFO phase_tb.sv(32) @ 0: uvm_test_top [PH] test connect
-UVM_INFO phase_tb.sv(36) @ 20: uvm_test_top [PH] test drops its objection
-UVM_INFO phase_tb.sv(40) @ 20: uvm_test_top [PH] report</code></pre><p>Build ran parent first and connect child first. The child's message at time 50 never appeared: the run phase ended at 20.</p>
+</code></pre><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>UVM_INFO phase_tb.sv(30) @ 0: uvm_test_top [PH] test build
+UVM_INFO phase_tb.sv(12) @ 0: uvm_test_top.c [PH] child build
+UVM_INFO phase_tb.sv(15) @ 0: uvm_test_top.c [PH] child connect
+UVM_INFO phase_tb.sv(34) @ 0: uvm_test_top [PH] test connect
+UVM_INFO phase_tb.sv(38) @ 20: uvm_test_top [PH] test drops its objection
+UVM_INFO phase_tb.sv(42) @ 20: uvm_test_top [PH] report</code></pre><p>Build ran parent first and connect child first. The child's message at time 50 never appeared: the run phase ended at 20.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">

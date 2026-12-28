@@ -12,6 +12,7 @@ module factory_tb;
       return "hello";
     endfunction
     function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
       if (!uvm_config_db#(int)::get(this, "", "times", times))
         `uvm_fatal("CFG", "times was not set")
     endfunction
@@ -37,6 +38,7 @@ module factory_tb;
     endfunction
     function void build_phase(uvm_phase phase);
       greeter g;
+      super.build_phase(phase);
       greeter::type_id::set_type_override(loud_greeter::get_type());
       uvm_config_db#(int)::set(this, "g", "times", 2);
       g = greeter::type_id::create("g", this);   // asks for a greeter

@@ -23,13 +23,14 @@ Quoted words belong to their authors and stay under the licence named for their 
 | 4 | Antecedent and consequent; overlapped and non-overlapped forms | S1 | Section 2.2. | holds |
 | 5 | [*n] is consecutive repetition | S1 | Section 3.1. | holds |
 | 6 | ##[min:max] gives a range | S1 | Section 2.2, property example. | holds |
-| 7 | Check yourself Q1: In ##2, the 2 counts: clock edges | S1 | Section 2.2: ## is a cycle delay. | holds |
-| 8 | Check yourself Q2: a |=> b checks b: one edge after a | S1 | Section 2.2. | holds |
-| 9 | Check yourself Q3: The left side of an implication is the: antecedent | S1 | Section 2.2. | holds |
-| 10 | Check yourself Q4: What does req ##2 ack with no implication demand?: req at every edge and ack two later | S1 | Section 2.2, false failures. | holds |
+| 7 | Production assertion macros write rules as assert property with a clock | S3 | ASSERT macro. | holds |
+| 8 | Check yourself Q1: In ##2, the 2 counts: clock edges | S1 | Section 2.2: ## is a cycle delay. | holds |
+| 9 | Check yourself Q2: a |=> b checks b: one edge after a | S1 | Section 2.2. | holds |
+| 10 | Check yourself Q3: The left side of an implication is the: antecedent | S1 | Section 2.2. | holds |
+| 11 | Check yourself Q4: What does req ##2 ack with no implication demand?: req at every edge and ack two later | S1 | Section 2.2, false failures. | holds |
 
 Runs: none; the pictures are drawn to explain.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
+Check pass: independent checker (agent check), 2026-12-28. The writing session applied the findings; the changed text had no second independent pass.
 Domain pass: not needed.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

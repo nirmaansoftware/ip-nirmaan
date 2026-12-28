@@ -187,7 +187,7 @@
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Sharing: arbitration</h2>
-<p>Two managers may want the same subordinate at once. Choosing who goes first is <dfn id="term-arbitration">arbitration</dfn>. A <dfn id="term-crossbar">crossbar</dfn> gives separate paths, so managers that want different subordinates do not wait for each other.</p>
+<p>Two managers may want the same subordinate at once. Choosing who goes first is <dfn id="term-arbitration">arbitration</dfn>. A <dfn id="term-crossbar">crossbar</dfn> has separate paths, so managers that want different subordinates can usually be served at the same time.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: IDs and width</summary>
 <p>Real interconnects also widen or narrow data and change ID widths, so parts built differently can be joined.</p>
@@ -197,13 +197,13 @@
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Translating: bridges</h2>
-<p>A <dfn id="term-bridge">bridge</dfn> is a subordinate on one bus and the manager on another. The usual example is a bridge from a fast bus to APB for the slow blocks.</p><p>As the number of blocks grows, chips move to a network on chip, where data travels as packets through routers. That is a later subject; the ideas here, routing, arbitration and waiting without deadlock, carry over.</p>
+<p>A <dfn id="term-bridge">bridge</dfn> is a subordinate on one bus and the manager on another. The usual example is a bridge from a fast bus to APB for the slow blocks.</p><p>As the number of blocks grows, many chips use a network on chip, where data travels as packets through routers. That is a later subject; the ideas here, routing, arbitration and waiting without deadlock, carry over.</p>
 </div>
 </section>
 <section class="band" id="example">
 <div class="wrap">
 <h2>Worked example: who waits</h2>
-<p>A processor wants memory and a data mover wants the timer. On a crossbar both go at once. If both want memory, the arbiter picks one and the other keeps VALID high until its turn.</p>
+<p>A processor wants memory and a data mover wants the timer. A crossbar has separate paths, so both can usually be served at once. If both want memory, the arbiter picks one and the other keeps VALID high until its turn.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">
@@ -306,11 +306,13 @@
 <section class="band alt sources" id="sources">
 <div class="wrap">
 <details class="srcs">
-<summary><h2>Sources and dates</h2> <span class="srcs__count">(3)</span></summary>
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(5)</span></summary>
 <ol>
 <li><a href="https://documentation-service.arm.com/static/60d5b505677cf7536a55c245">AMBA APB Protocol Specification (ARM IHI 0024D)</a>, Arm, 2021. Read on 28 December 2026.</li>
 <li><a href="https://documentation-service.arm.com/static/6141bf0d674a052ae36ca811">AMBA AHB Protocol Specification (ARM IHI 0033C)</a>, Arm, 2021. Read on 28 December 2026.</li>
 <li><a href="https://github.com/pulp-platform/axi">AXI SystemVerilog modules, README</a>, GitHub, undated. Read on 28 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Crossbar_switch">Crossbar switch</a>, Wikipedia, undated. Read on 28 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Network_on_a_chip">Network on a chip</a>, Wikipedia, undated. Read on 28 December 2026.</li>
 </ol>
 <p class="checked">Last checked: 28 December 2026.</p>
 </details>

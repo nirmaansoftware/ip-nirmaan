@@ -46,7 +46,7 @@
 <link rel="prefetch" href="/knowledge/register-models/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Reusable testbenches (UVM)","item":"https://ip.nirmaan.online/knowledge/reusable-testbenches/"},{"@type":"ListItem","position":5,"name":"Factory and configuration database","item":"https://ip.nirmaan.online/knowledge/factory-and-configuration/"}]},{"@type":"LearningResource","name":"Factory and configuration database","description":"Change what a testbench builds, and how it is set, without editing it.","url":"https://ip.nirmaan.online/knowledge/factory-and-configuration/","educationalLevel":"For engineers","timeRequired":"PT3M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Reusable testbenches (UVM)","url":"https://ip.nirmaan.online/knowledge/reusable-testbenches/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Reusable testbenches (UVM)","item":"https://ip.nirmaan.online/knowledge/reusable-testbenches/"},{"@type":"ListItem","position":5,"name":"Factory and configuration database","item":"https://ip.nirmaan.online/knowledge/factory-and-configuration/"}]},{"@type":"LearningResource","name":"Factory and configuration database","description":"Change what a testbench builds, and how it is set, without editing it.","url":"https://ip.nirmaan.online/knowledge/factory-and-configuration/","educationalLevel":"For engineers","timeRequired":"PT4M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Reusable testbenches (UVM)","url":"https://ip.nirmaan.online/knowledge/reusable-testbenches/"}}]}</script>
 <!-- /knav:ld -->
 <style>@layer pages{.kcode{margin:var(--s2) 0;max-width:100%;overflow-x:auto;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}}</style>
 </head>
@@ -126,7 +126,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/reusable-testbenches/">Reusable testbenches (UVM)</a></li><li aria-current="page">Factory and configuration database</li></ol></nav>
-<p class="eyebrow">Lesson 5 of 8 in Reusable testbenches (UVM) · About 3 minutes · For engineers</p>
+<p class="eyebrow">Lesson 5 of 8 in Reusable testbenches (UVM) · About 4 minutes · For engineers</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Factory and configuration database</h1>
@@ -164,7 +164,7 @@
 <div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 106" style="min-width:26rem" role="img" aria-label="Test sets an override and a setting; create returns the override; the component reads the setting." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Who</text><text x="4" y="90" text-anchor="start">Result</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">override</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">test</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">noted</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">set times=2</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">test</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">stored</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">create</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">factory</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">loud one</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">get</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">component</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">2</text></g></svg></div>
 <ol data-kit-steps>
 <li>The test tells the factory: when greeter is asked for, give loud_greeter.</li>
-<li>It stores times = 2 for the path ending in g.</li>
+<li>It stores times = 2 for its child named g.</li>
 <li>create asks for a greeter and gets the loud one.</li>
 <li>In its build phase the component reads times.</li>
 </ol>
@@ -198,7 +198,7 @@
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>The configuration database</h2>
-<p>The <dfn id="term-config-db">configuration database</dfn> stores a named value for a path. <code>set</code> it higher up, <code>get</code> it in the component. It is how a virtual interface usually reaches a driver.</p><p>Always check that <code>get</code> succeeded and stop with a fatal if not.</p>
+<p>The <dfn id="term-config-db">configuration database</dfn> stores a named value for a path. <code>set</code> it higher up, <code>get</code> it in the component. It is how a virtual interface usually reaches a driver.</p><p>Always check that <code>get</code> succeeded and stop with a fatal if not.</p><p>The example below passes a plain number to stay short. Larger testbenches usually pass a configuration object.</p>
 </div>
 </section>
 <section class="band" id="example">
@@ -218,6 +218,7 @@ module factory_tb;
       return "hello";
     endfunction
     function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
       if (!uvm_config_db#(int)::get(this, "", "times", times))
         `uvm_fatal("CFG", "times was not set")
     endfunction
@@ -243,6 +244,7 @@ module factory_tb;
     endfunction
     function void build_phase(uvm_phase phase);
       greeter g;
+      super.build_phase(phase);
       greeter::type_id::set_type_override(loud_greeter::get_type());
       uvm_config_db#(int)::set(this, "g", "times", 2);
       g = greeter::type_id::create("g", this);   // asks for a greeter
@@ -251,8 +253,8 @@ module factory_tb;
 
   initial run_test("swap_test");
 endmodule
-</code></pre><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>UVM_INFO factory_tb.sv(19) @ 0: uvm_test_top.g [GREET] HELLO
-UVM_INFO factory_tb.sv(19) @ 0: uvm_test_top.g [GREET] HELLO</code></pre><p>The test asked for a <code>greeter</code> and received a <code>loud_greeter</code>. The count of 2 came from the configuration database.</p>
+</code></pre><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>UVM_INFO factory_tb.sv(20) @ 0: uvm_test_top.g [GREET] HELLO
+UVM_INFO factory_tb.sv(20) @ 0: uvm_test_top.g [GREET] HELLO</code></pre><p>The test asked for a <code>greeter</code> and received a <code>loud_greeter</code>. The count of 2 came from the configuration database.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">

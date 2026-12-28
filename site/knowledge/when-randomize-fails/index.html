@@ -181,23 +181,23 @@
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>The problem: silence</h2>
-<p>A test meant to send long bursts sends the old value again and again, and still passes. The only sign was a return value nobody read.</p>
+<p>A test meant to send long bursts sends the old value again and again, and still passes. The return value said so, and nobody read it. Some simulators also print a warning, which is easy to miss in a long log.</p>
 </div>
 </section>
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Check every call</h2>
-<p>Test the result and stop the run if it is 0. A <dfn id="term-constraint-conflict">constraint conflict</dfn> is a test bug: fix it before trusting any result.</p><p>Do not hide the call inside <code>assert()</code>. If assertions are switched off, the call may vanish with them.</p>
+<p>Test the result and stop the run if it is 0. A <dfn id="term-constraint-conflict">constraint conflict</dfn> is a test bug: fix it before trusting any result.</p><p>Do not hide the call inside <code>assert()</code>. If assertions are switched off, the call may vanish with them: in a run for this lesson, after <code>$assertoff</code>, <code>assert (c.randomize());</code> left the field as it was.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: switching rules off</summary>
-<p>constraint_mode(0) turns one named constraint off for one object, for example to send an illegal value on purpose.</p>
+<p>constraint_mode(0) turns one named constraint off for one object (for a static constraint, for all of them), for example to send an illegal value on purpose.</p>
 </details>
 </div>
 </section>
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Finding the pair</h2>
-<p>Name every constraint. Many simulators report the ones in conflict. Otherwise switch them off one at a time until the call succeeds.</p>
+<p>Name every constraint. Some simulators report the ones in conflict, as Verilator did here. Otherwise switch them off one at a time until the call succeeds.</p>
 </div>
 </section>
 <section class="band" id="example">
@@ -233,9 +233,9 @@ with small_c off it returned 1, len above 20: yes</code></pre><p>Verilator named
 <section class="band alt" id="try-it">
 <div class="wrap">
 <h2>Try it</h2>
-<p>The class also has a second rand field with no conflict. After the failed call, does it change?</p>
+<p>Suppose the class also had a second rand field with no conflict. After the failed call, should it change?</p>
 <div class="quiz kone">
-<details><summary>Show what happens</summary><p>No. When the set of rules cannot be solved, the call fails as a whole and the object keeps its old values.</p></details>
+<details><summary>Show what happens</summary><p>No, by the language rules: when the rules cannot be solved, the call fails as a whole and the object keeps its old values. The Verilator build used here did not follow this: such a field still changed. Do not use any field after a failed call.</p></details>
 </div>
 </div>
 </section>

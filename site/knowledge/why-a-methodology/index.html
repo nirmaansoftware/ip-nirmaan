@@ -46,7 +46,7 @@
 <link rel="prefetch" href="/knowledge/sequences-sequencer-and-driver/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Reusable testbenches (UVM)","item":"https://ip.nirmaan.online/knowledge/reusable-testbenches/"},{"@type":"ListItem","position":5,"name":"Why a methodology: the layered testbench","item":"https://ip.nirmaan.online/knowledge/why-a-methodology/"}]},{"@type":"LearningResource","name":"Why a methodology: the layered testbench","description":"One agreed shape for testbenches, so parts can be read, reused and swapped.","url":"https://ip.nirmaan.online/knowledge/why-a-methodology/","educationalLevel":"For engineers","timeRequired":"PT4M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Reusable testbenches (UVM)","url":"https://ip.nirmaan.online/knowledge/reusable-testbenches/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Reusable testbenches (UVM)","item":"https://ip.nirmaan.online/knowledge/reusable-testbenches/"},{"@type":"ListItem","position":5,"name":"Why a methodology: the layered testbench","item":"https://ip.nirmaan.online/knowledge/why-a-methodology/"}]},{"@type":"LearningResource","name":"Why a methodology: the layered testbench","description":"One agreed shape for testbenches, so parts can be read, reused and swapped.","url":"https://ip.nirmaan.online/knowledge/why-a-methodology/","educationalLevel":"For engineers","timeRequired":"PT5M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Reusable testbenches (UVM)","url":"https://ip.nirmaan.online/knowledge/reusable-testbenches/"}}]}</script>
 <!-- /knav:ld -->
 <style>@layer pages{.kcode{margin:var(--s2) 0;max-width:100%;overflow-x:auto;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}}</style>
 </head>
@@ -126,7 +126,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/reusable-testbenches/">Reusable testbenches (UVM)</a></li><li aria-current="page">Why a methodology: the layered testbench</li></ol></nav>
-<p class="eyebrow">Lesson 1 of 8 in Reusable testbenches (UVM) · About 4 minutes · For engineers</p>
+<p class="eyebrow">Lesson 1 of 8 in Reusable testbenches (UVM) · About 5 minutes · For engineers</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Why a methodology: the layered testbench</h1>
@@ -190,7 +190,7 @@
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>One job each</h2>
-<p>The monitor never asks the driver what it sent. It reads the wires. So the same monitor still works when another block drives those wires.</p>
+<p>The monitor never asks the driver what it sent. It reads the wires. So the same monitor still works when another block drives those wires.</p><p>OpenTitan, an open chip project, keeps reusable agents such as its UART and TileLink agents.</p>
 </div>
 </section>
 <section class="band" id="example">
@@ -200,42 +200,80 @@
 module layers_tb;
   import uvm_pkg::*;
 
-  // Every component says its own name as it is built.
-  class part extends uvm_component;
-    `uvm_component_utils(part)
+  // Every part says its own name as it is built.
+  class my_sequencer extends uvm_sequencer #(uvm_sequence_item);
+    `uvm_component_utils(my_sequencer)
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction
     function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
       `uvm_info("BUILD", get_full_name(), UVM_LOW)
     endfunction
   endclass
 
-  class agent extends part;
-    `uvm_component_utils(agent)
+  class my_driver extends uvm_driver #(uvm_sequence_item);
+    `uvm_component_utils(my_driver)
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction
     function void build_phase(uvm_phase phase);
-      part p;
       super.build_phase(phase);
-      p = part::type_id::create("sequencer", this);
-      p = part::type_id::create("driver", this);
-      p = part::type_id::create("monitor", this);
+      `uvm_info("BUILD", get_full_name(), UVM_LOW)
     endfunction
   endclass
 
-  class env extends part;
-    `uvm_component_utils(env)
+  class my_monitor extends uvm_monitor;
+    `uvm_component_utils(my_monitor)
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction
     function void build_phase(uvm_phase phase);
-      agent a;
-      part s;
       super.build_phase(phase);
-      a = agent::type_id::create("agent", this);
-      s = part::type_id::create("scoreboard", this);
+      `uvm_info("BUILD", get_full_name(), UVM_LOW)
+    endfunction
+  endclass
+
+  class my_scoreboard extends uvm_scoreboard;
+    `uvm_component_utils(my_scoreboard)
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+    endfunction
+    function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      `uvm_info("BUILD", get_full_name(), UVM_LOW)
+    endfunction
+  endclass
+
+  class my_agent extends uvm_agent;
+    `uvm_component_utils(my_agent)
+    my_sequencer sqr;
+    my_driver drv;
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+    endfunction
+    function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      `uvm_info("BUILD", get_full_name(), UVM_LOW)
+      sqr = my_sequencer::type_id::create("sequencer", this);
+      drv = my_driver::type_id::create("driver", this);
+      void'(my_monitor::type_id::create("monitor", this));
+    endfunction
+    function void connect_phase(uvm_phase phase);
+      drv.seq_item_port.connect(sqr.seq_item_export);
+    endfunction
+  endclass
+
+  class my_env extends uvm_env;
+    `uvm_component_utils(my_env)
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+    endfunction
+    function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      `uvm_info("BUILD", get_full_name(), UVM_LOW)
+      void'(my_agent::type_id::create("agent", this));
+      void'(my_scoreboard::type_id::create("scoreboard", this));
     endfunction
   endclass
 
@@ -245,19 +283,19 @@ module layers_tb;
       super.new(name, parent);
     endfunction
     function void build_phase(uvm_phase phase);
-      env e;
-      e = env::type_id::create("env", this);
+      super.build_phase(phase);
+      void'(my_env::type_id::create("env", this));
     endfunction
   endclass
 
   initial run_test("base_test");
 endmodule
-</code></pre><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>UVM_INFO layers_tb.sv(12) @ 0: uvm_test_top.env [BUILD] uvm_test_top.env
-UVM_INFO layers_tb.sv(12) @ 0: uvm_test_top.env.agent [BUILD] uvm_test_top.env.agent
-UVM_INFO layers_tb.sv(12) @ 0: uvm_test_top.env.agent.driver [BUILD] uvm_test_top.env.agent.driver
-UVM_INFO layers_tb.sv(12) @ 0: uvm_test_top.env.agent.monitor [BUILD] uvm_test_top.env.agent.monitor
-UVM_INFO layers_tb.sv(12) @ 0: uvm_test_top.env.agent.sequencer [BUILD] uvm_test_top.env.agent.sequencer
-UVM_INFO layers_tb.sv(12) @ 0: uvm_test_top.env.scoreboard [BUILD] uvm_test_top.env.scoreboard</code></pre><p>Each line is one component announcing its place in the tree. The names are the paths you see in a UVM log.</p>
+</code></pre><pre class="kcode" tabindex="0" role="group" aria-label="Output of the run"><code>UVM_INFO layers_tb.sv(76) @ 0: uvm_test_top.env [BUILD] uvm_test_top.env
+UVM_INFO layers_tb.sv(59) @ 0: uvm_test_top.env.agent [BUILD] uvm_test_top.env.agent
+UVM_INFO layers_tb.sv(24) @ 0: uvm_test_top.env.agent.driver [BUILD] uvm_test_top.env.agent.driver
+UVM_INFO layers_tb.sv(35) @ 0: uvm_test_top.env.agent.monitor [BUILD] uvm_test_top.env.agent.monitor
+UVM_INFO layers_tb.sv(13) @ 0: uvm_test_top.env.agent.sequencer [BUILD] uvm_test_top.env.agent.sequencer
+UVM_INFO layers_tb.sv(46) @ 0: uvm_test_top.env.scoreboard [BUILD] uvm_test_top.env.scoreboard</code></pre><p>Each line is one component announcing its place in the tree. The names are the paths you see in a UVM log.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">

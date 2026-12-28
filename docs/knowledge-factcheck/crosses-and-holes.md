@@ -25,7 +25,7 @@ Quoted words belong to their authors and stay under the licence named for their 
 | 7 | Check yourself Q4: From Covergroups: more hits in an already covered bin: change nothing in the figure | S2 | Bin threshold. | holds |
 
 Runs: knowledge-src/crosses-and-holes/group_tb.sv, 2026-12-28, Verilator 5.053 devel: lint with --lint-only -Wall --timing -Wno-UNDRIVEN -Wno-UNUSEDSIGNAL clean (those two warnings come from the tool's own covergroup internals); --binary --coverage-user, then verilator_coverage; the two empty cross bins are read from its coverage file. The page shows the output without Verilator's report lines.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
+Check pass: independent checker (agent check), 2026-12-28. The writing session applied the findings; the changed text had no second independent pass.
 Domain pass: not needed.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

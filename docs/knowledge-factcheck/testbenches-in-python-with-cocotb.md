@@ -28,7 +28,7 @@ Quoted words belong to their authors and stay under the licence named for their 
 | 10 | Check yourself Q4: From Processes: fork, join and mailboxes: which cocotb call is closest to join_none?: start_soon | S1 | Concurrent and sequential execution. | holds |
 
 Runs: knowledge-src/testbenches-in-python-with-cocotb/test_counter.py with counter.sv and run.py, 2026-12-28: cocotb 2.1.0 on Icarus Verilog 14.0 devel, python run.py; the page shows the test name, its message and the totals taken from the log, without times. counter.sv lint with verilator --lint-only -Wall clean.
-Check pass: no independent pass. The writing session checked the claims against the source text as it wrote them.
+Check pass: independent checker (agent check), 2026-12-28. The writing session applied the findings; the changed text had no second independent pass.
 Domain pass: not needed.
 Browser check: see the course's entry in site/README.md.
 Review by: none, textbook only.

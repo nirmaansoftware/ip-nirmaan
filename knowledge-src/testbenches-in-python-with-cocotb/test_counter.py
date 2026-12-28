@@ -5,7 +5,7 @@ from cocotb.triggers import FallingEdge
 
 @cocotb.test()
 async def counts_only_when_enabled(dut):
-    cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
+    Clock(dut.clk, 10, unit="ns").start()
     dut.rst_n.value = 0
     dut.en.value = 0
     await FallingEdge(dut.clk)
