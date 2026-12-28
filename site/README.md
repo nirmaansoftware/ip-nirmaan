@@ -682,6 +682,17 @@ not checked:
 - **Facts:** no independent check pass. The five examples under `knowledge-src/` were run with Verilator 5.053; see
   `docs/knowledge-factcheck/`.
 
+### Reusable testbenches (8 lessons, 2026-12-28)
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
+  sideways scroll, console errors or off-site requests. No keyboard pass.
+- **16 Links:** 10,274 internal links on the public knowledge pages resolve; external links not checked.
+- **Facts:** no independent check pass. The eight examples under `knowledge-src/` were run with Verilator 5.053
+  and the Accellera UVM library; they are not lint checked. See `docs/knowledge-factcheck/`.
+
 ## Deploying
 
 Deploy on Vercel as its own project with **Root Directory** set to `site`

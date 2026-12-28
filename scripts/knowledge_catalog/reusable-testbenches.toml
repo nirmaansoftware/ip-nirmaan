@@ -1,14 +1,16 @@
 title = "Reusable testbenches (UVM)"
 level = "E"
 start_with = "checking-a-chip"
+tagline = "The shape most large testbenches share, shown with small runs."
+outcomes = "read the parts of a UVM testbench, follow an item from a sequence to a driver, connect checkers to monitors, predict phase order, override a class for one test, and read a log."
 
 lessons = [
-  {id = "uvm-01", title = "Why a methodology: the layered testbench"},
-  {id = "uvm-02", title = "Sequences, sequencer and driver"},
-  {id = "uvm-03", title = "Monitors, analysis ports and scoreboards"},
-  {id = "uvm-04", title = "Phases and objections"},
-  {id = "uvm-05", title = "Factory and configuration database"},
-  {id = "uvm-06", title = "Register models"},
-  {id = "uvm-07", title = "Verification IP"},
-  {id = "uvm-08", title = "Reading a UVM log"},
+  {id = "uvm-01", slug = "why-a-methodology", title = "Why a methodology: the layered testbench", level = "E", status = "live", tagline = "One agreed shape for testbenches, so parts can be read, reused and swapped.", prerequisites = ["svv-02", "svv-03"], kit = ["stepper", "quiz"]},
+  {id = "uvm-02", slug = "sequences-sequencer-and-driver", title = "Sequences, sequencer and driver", level = "E", status = "live", tagline = "What to send is written in one place, how to send it in another.", prerequisites = ["uvm-01", "cr-02"], kit = ["stepper", "quiz"]},
+  {id = "uvm-03", slug = "monitors-and-analysis-ports", title = "Monitors, analysis ports and scoreboards", level = "E", status = "live", tagline = "The monitor publishes what it saw, and anything interested can listen.", prerequisites = ["uvm-01", "svv-05"], kit = ["stepper", "quiz"]},
+  {id = "uvm-04", slug = "uvm-phases-and-objections", title = "Phases and objections", level = "E", status = "live", tagline = "Every component moves through the same stages, and objections decide when the run ends.", prerequisites = ["uvm-01"], kit = ["stepper", "quiz"]},
+  {id = "uvm-05", slug = "factory-and-configuration", title = "Factory and configuration database", level = "E", status = "live", tagline = "Change what a testbench builds, and how it is set, without editing it.", prerequisites = ["uvm-01"], kit = ["stepper", "quiz"]},
+  {id = "uvm-06", slug = "register-models", title = "Register models", level = "E", status = "live", tagline = "A software picture of the design's registers, used to read, write and predict them.", prerequisites = ["uvm-02"], kit = ["stepper", "quiz"]},
+  {id = "uvm-07", slug = "verification-ip", title = "Verification IP", level = "E", status = "live", tagline = "A ready made agent for one interface, to drive it or only to watch it.", prerequisites = ["uvm-02", "uvm-03"], kit = ["stepper", "quiz"]},
+  {id = "uvm-08", slug = "reading-a-uvm-log", title = "Reading a UVM log", level = "E", status = "live", tagline = "Each line says how bad, where, when and who. Start from the first error.", prerequisites = ["uvm-01"], kit = ["stepper", "quiz"]},
 ]

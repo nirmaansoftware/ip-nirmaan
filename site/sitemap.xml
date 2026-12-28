@@ -349,6 +349,33 @@
     <loc>https://ip.nirmaan.online/knowledge/assert-assume-cover/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/reusable-testbenches/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/why-a-methodology/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/sequences-sequencer-and-driver/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/monitors-and-analysis-ports/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/uvm-phases-and-objections/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/factory-and-configuration/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/register-models/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/verification-ip/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/reading-a-uvm-log/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/a-z/</loc>
   </url>
   <url>
@@ -407,5 +434,8 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/assertions/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/reusable-testbenches/</loc>
   </url>
 </urlset>
