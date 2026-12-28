@@ -73,7 +73,9 @@ def test_runners_are_pinned_and_pull_request_runs_cancel_older_ones():
 # event field expanded inside `run:` is shell injection from a branch name or PR title.
 
 WORKFLOW_FILES = sorted(p for p in (ROOT / ".github" / "workflows").iterdir() if p.suffix in (".yml", ".yaml"))
-REQUIRED_JOBS = ("test", "no-tools", "physical-design", "test-union", "dashes")
+REQUIRED_JOBS = ("no-tools", "dashes")  # what a pull request waits for
+#: Run on the push to main only (the founder, 2026-12-28): pull requests do not wait for these.
+AFTER_MERGE = "github.event_name == 'push'"
 _INJECTABLE = re.compile(r"\$\{\{\s*github\.(event\.|head_ref)")
 
 
@@ -179,6 +181,8 @@ def test_required_jobs_run_on_every_pull_request_and_cannot_be_skipped():
         # The one job-level `if:` allowed is `always()`, which never skips (CI shards, below).
         conditions = re.findall(r"^    if: (.*)$", jobs[job], re.MULTILINE)
         assert conditions in ([], ["always()"]), f"required job {job} has a job-level if: {conditions}"
+    for job in ("test", "physical-design", "test-union"):
+        assert f"\n    if: always() && {AFTER_MERGE}\n" in jobs[job], job
 
 
 # --- CI shards (scripts/shards.py, tests/conftest.py) ---------------------------------------
@@ -270,14 +274,14 @@ def test_the_required_test_jobs_gather_their_shards_and_fail_unless_all_passed()
         assert f"name: {job} (shard ${{{{ matrix.shard }}}}/{count})" in shard_job
         assert job in weights
         fast_job = ", test-fast" if job == "test" else ""
-        assert f"needs: [classify, {job}-shard{fast_job}]" in body and "\n    if: always()\n" in body
+        assert f"needs: [classify, {job}-shard{fast_job}]" in body and f"\n    if: always() && {AFTER_MERGE}\n" in body
         assert f"RESULT: ${{{{ needs.{job}-shard.result }}}}" in body
         assert 'test "$RESULT" = success' in body and "python3 scripts/shards.py shards/*.json" in body
         assert f"pattern: shards-{job}-*" in body
         assert f"junit-{job}-${{{{ matrix.shard }}}}" in shard_job
     # test-union needs `test`, which needs a job one of the two paths skips, so without
     # `if: always()` GitHub skips it on both paths and the required check never passes.
-    assert "    needs: [classify, test, no-tools, physical-design]\n    if: always()\n" in jobs["test-union"]
+    assert "    needs: [classify, test, no-tools, physical-design]\n    if: always() && " + AFTER_MERGE + "\n" in jobs["test-union"]
     assert 'test "$TEST" = success && test "$NO_TOOLS" = success && test "$PD" = success' in jobs["test-union"]
     assert "pattern: junit-*" in jobs["test-union"]
 
@@ -304,7 +308,7 @@ def test_the_fast_path_skips_only_the_eda_jobs_and_every_required_job_still_repo
     assert "BASE_SHA: ${{ github.event.pull_request.base.sha }}" in classify
     # The heavy jobs run unless the classifier said fast; the fast job only when it did.
     for job in ("test-shard", "physical-design-shard"):
-        assert "    needs: [classify]\n    if: needs.classify.outputs.path != 'fast'\n" in jobs[job], job
+        assert "    needs: [classify]\n    if: " + AFTER_MERGE + " && needs.classify.outputs.path != 'fast'\n" in jobs[job], job
     assert "    needs: [classify]\n    if: needs.classify.outputs.path == 'fast'\n" in jobs["test-fast"]
     assert "    needs: [classify]\n    if: always()\n" in jobs["no-tools"]
     assert "NIRMAAN_REQUIRE_EDA" not in jobs["test-fast"] and "apt-get" not in jobs["test-fast"]

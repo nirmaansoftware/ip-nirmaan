@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
 
+# 2026-12-28, the founder's call: a pull request runs only the quick checks (no-tools and
+# dashes, the two the ruleset requires). The real-EDA and physical-design jobs run after
+# merge, on the push to main.
+
 # M46: a newer push to a pull request cancels its older run; runs on main always finish.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -59,7 +63,7 @@ jobs:
   test-shard:
     name: test (shard ${{ matrix.shard }}/4)
     needs: [classify]
-    if: needs.classify.outputs.path != 'fast'
+    if: github.event_name == 'push' && needs.classify.outputs.path != 'fast'
     timeout-minutes: 45
     # The full suite with every EDA tool required, once, on Python 3.12 (M46), split by
     # test file across four runners (scripts/shards.py); the `test` job below checks
@@ -154,7 +158,7 @@ jobs:
   # shard ran.
   test:
     needs: [classify, test-shard, test-fast]
-    if: always()
+    if: always() && github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -280,7 +284,7 @@ jobs:
   physical-design-shard:
     name: physical-design (shard ${{ matrix.shard }}/2)
     needs: [classify]
-    if: needs.classify.outputs.path != 'fast'
+    if: github.event_name == 'push' && needs.classify.outputs.path != 'fast'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     # Split by test file across two runners (scripts/shards.py); the
@@ -426,7 +430,7 @@ jobs:
   # ran, and the log says so.
   physical-design:
     needs: [classify, physical-design-shard]
-    if: always()
+    if: always() && github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -470,7 +474,7 @@ jobs:
   # its first step fails unless test, no-tools and physical-design passed.
   test-union:
     needs: [classify, test, no-tools, physical-design]
-    if: always()
+    if: always() && github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
