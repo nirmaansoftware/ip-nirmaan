@@ -160,13 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Only the pointers cross</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 404 106" style="min-width:26rem" role="img" aria-label="The writer stores data and sends its pointer across; the reader sends its pointer back." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Does</text><text x="4" y="90" text-anchor="start">Learns</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">writer</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">writes, counts</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">read pointer, late</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">memory</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">holds data</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">-</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">reader</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">reads, counts</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">write pointer, late</text></g></svg></div>
-<ol data-kit-steps>
-<li>The writer puts a word in the memory and moves its pointer.</li>
-<li>The word stays where it is.</li>
-<li>The reader sees the new pointer two edges later, then reads the word.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="The writer stores data and sends its pointer across; the reader sends its pointer back."><thead><tr><td></td><th scope="col">Does</th><th scope="col">Learns</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">writer</button></th><td>writes, counts</td><td><span data-kit-answer>read pointer, late</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">memory</button></th><td>holds data</td><td><span data-kit-answer>-</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">reader</button></th><td>reads, counts</td><td><span data-kit-answer>write pointer, late</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -174,6 +169,11 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict what goes through synchronizers, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>The writer puts a word in the memory and moves its pointer.</li>
+<li>The word stays where it is.</li>
+<li>The reader sees the new pointer two edges later, then reads the word.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

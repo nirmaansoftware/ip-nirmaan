@@ -160,14 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>One item's journey</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 106" style="min-width:26rem" role="img" aria-label="The sequence offers an item, the driver asks for it, drives it, and reports it done." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Sequence</text><text x="4" y="90" text-anchor="start">Driver</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">start_item</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">waits</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">-</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">get_next</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">fills item</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">asks</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">drive</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">waits</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">busy</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">item_done</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">goes on</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">reports</text></g></svg></div>
-<ol data-kit-steps>
-<li>The sequence offers an item and waits to be chosen.</li>
-<li>The driver asks for the next item. The sequence sets its values and hands it over.</li>
-<li>The driver drives it. The sequence waits.</li>
-<li>item_done releases the sequence, which starts the next one.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="The sequence offers an item, the driver asks for it, drives it, and reports it done."><thead><tr><td></td><th scope="col">Sequence</th><th scope="col">Driver</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">start_item</button></th><td><span data-kit-answer>waits</span></td><td><span data-kit-answer>-</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">get_next</button></th><td><span data-kit-answer>fills item</span></td><td><span data-kit-answer>asks</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">drive</button></th><td><span data-kit-answer>waits</span></td><td><span data-kit-answer>busy</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">item_done</button></th><td><span data-kit-answer>goes on</span></td><td><span data-kit-answer>reports</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -175,6 +169,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict who waits while the driver is busy, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>The sequence offers an item and waits to be chosen.</li>
+<li>The driver asks for the next item. The sequence sets its values and hands it over.</li>
+<li>The driver drives it. The sequence waits.</li>
+<li>item_done releases the sequence, which starts the next one.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

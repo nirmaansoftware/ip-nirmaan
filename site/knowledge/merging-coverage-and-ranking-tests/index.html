@@ -160,14 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Four points, three tests</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 174" style="min-width:26rem" role="img" aria-label="Fill hits two points, drain hits one other, short hits none; together three of four." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">fill</text><text x="4" y="90" text-anchor="start">drain</text><text x="4" y="124" text-anchor="start">short</text><text x="4" y="158" text-anchor="start">merged</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">full</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">hit</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">-</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">-</text><rect x="95" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="158">hit</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">push when full</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">hit</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">-</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">-</text><rect x="199" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="158">hit</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">pop when empty</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">-</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">hit</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">-</text><rect x="303" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="158">hit</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">both at once</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">-</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">-</text><rect x="407" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="124">-</text><rect x="407" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="158">-</text></g></svg></div>
-<ol data-kit-steps>
-<li>The fill test reaches full.</li>
-<li>It also pushes while full.</li>
-<li>Only the drain test pops while empty.</li>
-<li>No test pushes and pops together. That is the hole. Three of four is 75 percent.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="Fill hits two points, drain hits one other, short hits none; together three of four."><thead><tr><td></td><th scope="col">fill</th><th scope="col">drain</th><th scope="col">short</th><th scope="col">merged</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">full</button></th><td>hit</td><td>-</td><td>-</td><td><span data-kit-answer>hit</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">push when full</button></th><td>hit</td><td>-</td><td>-</td><td><span data-kit-answer>hit</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">pop when empty</button></th><td>-</td><td>hit</td><td>-</td><td><span data-kit-answer>hit</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">both at once</button></th><td>-</td><td>-</td><td>-</td><td><span data-kit-answer>-</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -175,6 +169,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict the merged figure, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>The fill test reaches full.</li>
+<li>It also pushes while full.</li>
+<li>Only the drain test pops while empty.</li>
+<li>No test pushes and pops together. That is the hole. Three of four is 75 percent.</li>
+</ol>
 </div>
 <p class="cap">Hits from the run shown below. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

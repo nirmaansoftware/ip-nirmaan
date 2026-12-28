@@ -160,14 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Order matters</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 106" style="min-width:26rem" role="img" aria-label="With the clamp on before power off the neighbour sees zero; with power off and no clamp it sees unknown." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">power</text><text x="4" y="90" text-anchor="start">seen</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">running</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">on</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">1</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">clamp on</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">on</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">0</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">power off</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">off</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">0</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">no clamp</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">off</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">x</text></g></svg></div>
-<ol data-kit-steps>
-<li>The block drives 1.</li>
-<li>The clamp goes on first.</li>
-<li>Power goes off. The neighbour still sees 0.</li>
-<li>Without the clamp the neighbour sees an unknown.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="With the clamp on before power off the neighbour sees zero; with power off and no clamp it sees unknown."><thead><tr><td></td><th scope="col">power</th><th scope="col">seen</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">running</button></th><td>on</td><td><span data-kit-answer>1</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">clamp on</button></th><td>on</td><td><span data-kit-answer>0</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">power off</button></th><td>off</td><td><span data-kit-answer>0</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">no clamp</button></th><td>off</td><td><span data-kit-answer>x</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -175,6 +169,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict what the neighbour sees if power goes first, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>The block drives 1.</li>
+<li>The clamp goes on first.</li>
+<li>Power goes off. The neighbour still sees 0.</li>
+<li>Without the clamp the neighbour sees an unknown.</li>
+</ol>
 </div>
 <p class="cap">Values from the model below. </p>
 </div>

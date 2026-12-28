@@ -152,14 +152,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Two handles, one object</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 140" style="min-width:26rem" role="img" aria-label="a and b point at the first object, c points at a copy. Changing a.len changes what b reads, not c." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">a.len</text><text x="4" y="90" text-anchor="start">b.len</text><text x="4" y="124" text-anchor="start">c.len</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">a = new</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">4</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">-</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">-</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">b = a</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">4</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">4</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">-</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">c = copy</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">4</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">4</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">4</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">a.len = 8</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">8</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">8</text><rect x="407" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="124">4</text></g></svg></div>
-<ol data-kit-steps>
-<li><code>new</code> makes one object and a holds its handle.</li>
-<li>b = a gives b the same handle. There is still one object.</li>
-<li>copy() makes a second object with the same values.</li>
-<li>Changing the first object is seen through a and through b, not through c.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="a and b point at the first object, c points at a copy. Changing a.len changes what b reads, not c."><thead><tr><td></td><th scope="col">a.len</th><th scope="col">b.len</th><th scope="col">c.len</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">a = new</button></th><td>4</td><td>-</td><td>-</td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">b = a</button></th><td>4</td><td>4</td><td>-</td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">c = copy</button></th><td>4</td><td>4</td><td>4</td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">a.len = 8</button></th><td><span data-kit-answer>8</span></td><td><span data-kit-answer>8</span></td><td><span data-kit-answer>4</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -167,6 +161,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict what b.len reads after a.len changes, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li><code>new</code> makes one object and a holds its handle.</li>
+<li>b = a gives b the same handle. There is still one object.</li>
+<li>copy() makes a second object with the same values.</li>
+<li>Changing the first object is seen through a and through b, not through c.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

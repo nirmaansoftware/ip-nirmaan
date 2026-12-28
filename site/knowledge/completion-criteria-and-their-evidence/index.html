@@ -159,13 +159,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Claim and evidence</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 404 140" style="min-width:26rem" role="img" aria-label="Three criteria are compared with their evidence; code coverage has an unexplained gap." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Evidence</text><text x="4" y="90" text-anchor="start">Gaps</text><text x="4" y="124" text-anchor="start">Met?</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">tests pass</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">nightly</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">none</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">yes</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">coverage full</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">report</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">3 open</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">no</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">bugs closed</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">tracker</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">none</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">yes</text></g></svg></div>
-<ol data-kit-steps>
-<li>The nightly report shows the planned tests passing.</li>
-<li>Three coverage gaps are neither closed nor waived, so this is not met.</li>
-<li>The bug list shows none open.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="Three criteria are compared with their evidence; code coverage has an unexplained gap."><thead><tr><td></td><th scope="col">Evidence</th><th scope="col">Gaps</th><th scope="col">Met?</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">tests pass</button></th><td>nightly</td><td>none</td><td><span data-kit-answer>yes</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">coverage full</button></th><td>report</td><td>3 open</td><td><span data-kit-answer>no</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">bugs closed</button></th><td>tracker</td><td>none</td><td><span data-kit-answer>yes</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -173,6 +168,11 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which criterion is not met, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>The nightly report shows the planned tests passing.</li>
+<li>Three coverage gaps are neither closed nor waived, so this is not met.</li>
+<li>The bug list shows none open.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. </p>
 </div>

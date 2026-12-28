@@ -159,14 +159,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Three reads, two IDs</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 106" style="min-width:26rem" role="img" aria-label="Reads 1 and 2 use ID 0 and must return in order; read 3 uses ID 1 and may return first." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">ID 0</text><text x="4" y="90" text-anchor="start">ID 1</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">Send</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">reads 1, 2</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">read 3</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">Return 1</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">-</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">read 3</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">Return 2</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">read 1</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">-</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">Return 3</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">read 2</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">-</text></g></svg></div>
-<ol data-kit-steps>
-<li>The manager sends reads 1 and 2 with ID 0 to a slow memory, then read 3 with ID 1 to a fast block.</li>
-<li>Read 3 returns first. Its ID differs, so that is allowed.</li>
-<li>Read 1 returns.</li>
-<li>Read 2 returns after read 1: same ID, same order.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="Reads 1 and 2 use ID 0 and must return in order; read 3 uses ID 1 and may return first."><thead><tr><td></td><th scope="col">ID 0</th><th scope="col">ID 1</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">Send</button></th><td>reads 1, 2</td><td>read 3</td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">Return 1</button></th><td><span data-kit-answer>-</span></td><td><span data-kit-answer>read 3</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">Return 2</button></th><td><span data-kit-answer>read 1</span></td><td><span data-kit-answer>-</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">Return 3</button></th><td><span data-kit-answer>read 2</span></td><td><span data-kit-answer>-</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -174,6 +168,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict whether read 3 can return before read 1, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>The manager sends reads 1 and 2 with ID 0 to a slow memory, then read 3 with ID 1 to a fast block.</li>
+<li>Read 3 returns first. Its ID differs, so that is allowed.</li>
+<li>Read 1 returns.</li>
+<li>Read 2 returns after read 1: same ID, same order.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

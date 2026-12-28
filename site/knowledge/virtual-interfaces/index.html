@@ -160,14 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>From a class to a wire</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 106" style="min-width:26rem" role="img" aria-label="The driver object holds a handle to the interface, whose signals are wired to the design." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">What</text><text x="4" y="90" text-anchor="start">Made</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">Driver</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">an object</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">at run</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">vif</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">a handle</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">at run</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">Interface</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">real wires</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">at build</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">Design</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">pins</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">at build</text></g></svg></div>
-<ol data-kit-steps>
-<li>The driver is an object created while the simulation runs.</li>
-<li>It holds a virtual interface: a handle.</li>
-<li>The handle refers to one real interface instance with real signals.</li>
-<li>Those signals connect to the design, so writing through the handle drives the design.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="The driver object holds a handle to the interface, whose signals are wired to the design."><thead><tr><td></td><th scope="col">What</th><th scope="col">Made</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">Driver</button></th><td><span data-kit-answer>an object</span></td><td>at run</td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">vif</button></th><td><span data-kit-answer>a handle</span></td><td>at run</td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">Interface</button></th><td><span data-kit-answer>real wires</span></td><td>at build</td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">Design</button></th><td><span data-kit-answer>pins</span></td><td>at build</td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -175,6 +169,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict what the driver object touches when it writes vif.data, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>The driver is an object created while the simulation runs.</li>
+<li>It holds a virtual interface: a handle.</li>
+<li>The handle refers to one real interface instance with real signals.</li>
+<li>Those signals connect to the design, so writing through the handle drives the design.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

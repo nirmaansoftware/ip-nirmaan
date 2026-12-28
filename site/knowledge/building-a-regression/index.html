@@ -152,16 +152,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>One test, ten seeds</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 716 72" style="min-width:26rem" role="img" aria-label="Seeds 2 and 4 pass while seeds 1, 3, 5 and 6 fail the same test." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Result</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">seed 1</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">fail</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">seed 2</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">pass</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">seed 3</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">fail</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">seed 4</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">pass</text></g><g data-kit-at="4"><text x="560" y="22" font-weight="bold">seed 5</text><rect x="511" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="560" y="56">fail</text></g><g data-kit-at="5"><text x="664" y="22" font-weight="bold">seed 6</text><rect x="615" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="664" y="56">fail</text></g></svg></div>
-<ol data-kit-steps>
-<li>Seed 1 draws a pair that reaches the bug.</li>
-<li>Seed 2 passes. Alone, it would look like success.</li>
-<li>Seed 3 fails, though late in its run.</li>
-<li>Seed 4 passes.</li>
-<li>Seed 5 fails.</li>
-<li>Seed 6 fails. Six of ten seeds in the full run passed.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="Seeds 2 and 4 pass while seeds 1, 3, 5 and 6 fail the same test."><thead><tr><td></td><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">seed 1</button></th><td><span data-kit-answer>fail</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">seed 2</button></th><td><span data-kit-answer>pass</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">seed 3</button></th><td><span data-kit-answer>fail</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">seed 4</button></th><td><span data-kit-answer>pass</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="4">seed 5</button></th><td><span data-kit-answer>fail</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="5">seed 6</button></th><td><span data-kit-answer>fail</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -169,6 +161,14 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict whether one passing seed means the block is right, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>Seed 1 draws a pair that reaches the bug.</li>
+<li>Seed 2 passes. Alone, it would look like success.</li>
+<li>Seed 3 fails, though late in its run.</li>
+<li>Seed 4 passes.</li>
+<li>Seed 5 fails.</li>
+<li>Seed 6 fails. Six of ten seeds in the full run passed.</li>
+</ol>
 </div>
 <p class="cap">Verdicts from the run shown below. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

@@ -160,15 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>The same wires, two sampling rules</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 612 174" style="min-width:26rem" role="img" aria-label="id takes values 0, 1, 1, 2, 3 at five edges but only one edge has both valid and ready." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">id</text><text x="4" y="90" text-anchor="start">valid, ready</text><text x="4" y="124" text-anchor="start">every edge</text><text x="4" y="158" text-anchor="start">transfer</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">Edge 1</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">0</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">0, 0</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">counts</text><rect x="95" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="158">skips</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">Edge 2</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">1</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">1, 0</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">counts</text><rect x="199" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="158">skips</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">Edge 3</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">1</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">1, 1</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">counts</text><rect x="303" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="158">counts</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">Edge 4</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">2</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">0, 0</text><rect x="407" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="124">counts</text><rect x="407" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="158">skips</text></g><g data-kit-at="4"><text x="560" y="22" font-weight="bold">Edge 5</text><rect x="511" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="560" y="56">3</text><rect x="511" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="560" y="90">0, 0</text><rect x="511" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="560" y="124">counts</text><rect x="511" y="140" width="98" height="26" fill="none" stroke="currentColor"/><text x="560" y="158">skips</text></g></svg></div>
-<ol data-kit-steps>
-<li>Nothing has been driven yet, but the every-edge group already records id 0.</li>
-<li>The sender waits. Only the every-edge group records id 1.</li>
-<li>Valid and ready are both 1: a real transfer. Both record id 1.</li>
-<li>Nothing is sent, yet every-edge records id 2.</li>
-<li>The same for id 3.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="id takes values 0, 1, 1, 2, 3 at five edges but only one edge has both valid and ready."><thead><tr><td></td><th scope="col">id</th><th scope="col">valid, ready</th><th scope="col">every edge</th><th scope="col">transfer</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">Edge 1</button></th><td>0</td><td>0, 0</td><td>counts</td><td><span data-kit-answer>skips</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">Edge 2</button></th><td>1</td><td>1, 0</td><td>counts</td><td><span data-kit-answer>skips</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">Edge 3</button></th><td>1</td><td>1, 1</td><td>counts</td><td><span data-kit-answer>counts</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">Edge 4</button></th><td>2</td><td>0, 0</td><td>counts</td><td><span data-kit-answer>skips</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="4">Edge 5</button></th><td>3</td><td>0, 0</td><td>counts</td><td><span data-kit-answer>skips</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -176,6 +169,13 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict how many IDs the transfer rule records, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>Nothing has been driven yet, but the every-edge group already records id 0.</li>
+<li>The sender waits. Only the every-edge group records id 1.</li>
+<li>Valid and ready are both 1: a real transfer. Both record id 1.</li>
+<li>Nothing is sent, yet every-edge records id 2.</li>
+<li>The same for id 3.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

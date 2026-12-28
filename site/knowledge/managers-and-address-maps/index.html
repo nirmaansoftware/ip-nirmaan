@@ -151,14 +151,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>One read, from question to answer</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 508 140" style="min-width:26rem" role="img" aria-label="Four steps of a read: the manager puts out an address, the decoder picks the timer, the timer answers, the data returns to the manager." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Manager</text><text x="4" y="90" text-anchor="start">Decoder</text><text x="4" y="124" text-anchor="start">Timer</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">Ask</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">address</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">sees it</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">idle</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">Decode</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">waits</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">picks timer</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">selected</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">Answer</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">waits</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">-</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">drives data</text></g><g data-kit-at="3"><text x="456" y="22" font-weight="bold">Return</text><rect x="407" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="56">gets data</text><rect x="407" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="90">-</text><rect x="407" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="456" y="124">done</text></g></svg></div>
-<ol data-kit-steps>
-<li>The manager puts out the address 0x4000_1004 and says it wants to read.</li>
-<li>The decoder compares the address with the map and selects the timer.</li>
-<li>The timer drives the value of its register at offset 4.</li>
-<li>A multiplexer carries the timer's data back to the manager.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="Four steps of a read: the manager puts out an address, the decoder picks the timer, the timer answers, the data returns to the manager."><thead><tr><td></td><th scope="col">Manager</th><th scope="col">Decoder</th><th scope="col">Timer</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">Ask</button></th><td>address</td><td><span data-kit-answer>sees it</span></td><td><span data-kit-answer>idle</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">Decode</button></th><td>waits</td><td><span data-kit-answer>picks timer</span></td><td><span data-kit-answer>selected</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">Answer</button></th><td>waits</td><td><span data-kit-answer>-</span></td><td><span data-kit-answer>drives data</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="3">Return</button></th><td>gets data</td><td><span data-kit-answer>-</span></td><td><span data-kit-answer>done</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -166,6 +160,12 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which block answers address 0x4000_1004, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>The manager puts out the address 0x4000_1004 and says it wants to read.</li>
+<li>The decoder compares the address with the map and selects the timer.</li>
+<li>The timer drives the value of its register at offset 4.</li>
+<li>A multiplexer carries the timer's data back to the manager.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

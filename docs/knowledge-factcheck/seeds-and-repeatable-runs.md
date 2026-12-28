@@ -9,8 +9,8 @@ Figures and code: original. Drawn from the concept; nothing traced or copied.
 
 - S1: Doug Smith, Random stability in SystemVerilog (summary page), Doulos, 2013, https://www.doulos.com/knowhow/systemverilog/random-stability-in-systemverilog/. Access: free, no login, read on 2026-12-28. Licence: not stated on the page. Copyright notice: company page; used as: cited, not quoted.
 - S2: lowRISC contributors, Verification methodology, OpenTitan, undated, https://opentitan.org/book/doc/contributing/dv/methodology/index.html. Access: free, no login, read on 2026-12-28. Licence: Apache-2.0 (project documentation). Copyright notice: Copyright lowRISC contributors; used as: cited, not quoted.
-- S3: Verilator authors, Verilator user's guide: verilator arguments, Verilator, undated, https://verilator.org/guide/latest/exe_verilator.html. Access: free, no login, read on 2026-12-28. Licence: not stated on the page. Copyright notice: none shown; used as: cited, not quoted.
-- S4: Verilator authors, Verilator user's guide: simulation runtime arguments, Verilator, undated, https://verilator.org/guide/latest/exe_sim.html. Access: free, no login, read on 2026-12-28. Licence: not stated on the page. Copyright notice: none shown; used as: cited, not quoted.
+- S3: Verilator authors, Verilator user's guide: verilator arguments, Verilator, undated, https://verilator.org/guide/latest/exe_verilator.html. Access: free, no login, read on 2026-12-28. Licence: LGPL-3.0 or Artistic-2.0, as the page footer states. Copyright notice: Copyright 2026 by Wilson Snyder; used as: cited, not quoted.
+- S4: Verilator authors, Verilator user's guide: simulation runtime arguments, Verilator, undated, https://verilator.org/guide/latest/exe_sim.html. Access: free, no login, read on 2026-12-28. Licence: LGPL-3.0 or Artistic-2.0, as the page footer states. Copyright notice: Copyright 2026 by Wilson Snyder; used as: cited, not quoted.
 
 Quoted words belong to their authors and stay under the licence named for their source; this repository's LICENSE does not cover them.
 

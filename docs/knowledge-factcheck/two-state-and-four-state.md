@@ -9,7 +9,7 @@ Figures and code: original. Drawn from the concept; nothing traced or copied.
 
 - S1: Doulos, SystemVerilog data types, Doulos, undated, https://www.doulos.com/knowhow/systemverilog/systemverilog-tutorials/systemverilog-data-types/. Access: free, no login, read on 2026-12-28. Licence: not stated on the page. Copyright notice: none taken as a licence; company page; used as: cited, not quoted.
 - S2: Stuart Sutherland and Don Mills, Standard gotchas in Verilog and SystemVerilog, SNUG Boston, hosted by Sutherland HDL, 2006, https://sutherland-hdl.com/papers/2006-SNUG-Boston_standard_gotchas_paper.pdf. Access: free, no login, read on 2026-12-28. Licence: not stated in the paper. Copyright notice: authors' paper; used as: cited, not quoted.
-- S3: Verilator authors, Verilator user's guide: Input languages, Verilator, undated, https://verilator.org/guide/latest/languages.html. Access: free, no login, read on 2026-12-28. Licence: not stated on the page. Copyright notice: none shown; used as: cited, not quoted.
+- S3: Verilator authors, Verilator user's guide: Input languages, Verilator, undated, https://verilator.org/guide/latest/languages.html. Access: free, no login, read on 2026-12-28. Licence: LGPL-3.0 or Artistic-2.0, as the page footer states. Copyright notice: Copyright 2026 by Wilson Snyder; used as: cited, not quoted.
 
 Quoted words belong to their authors and stay under the licence named for their source; this repository's LICENSE does not cover them.
 

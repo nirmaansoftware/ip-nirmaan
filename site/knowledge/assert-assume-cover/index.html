@@ -160,13 +160,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>One property, three jobs</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 404 140" style="min-width:26rem" role="img" aria-label="assert is checked in simulation and proved in formal; assume is checked in simulation and taken as true in formal; cover is counted in simulation and searched for in formal." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">About</text><text x="4" y="90" text-anchor="start">Simulation</text><text x="4" y="124" text-anchor="start">Formal</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">assert</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">the block</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">checked</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">proved</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">assume</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">its inputs</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">checked</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">trusted</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">cover</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">a scenario</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">counted</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">searched</text></g></svg></div>
-<ol data-kit-steps>
-<li>assert: the block promises this. A violation is a bug in the block.</li>
-<li>assume: the surroundings promise this. Formal does not try to prove it.</li>
-<li>cover: show that this can happen at all.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="assert is checked in simulation and proved in formal; assume is checked in simulation and taken as true in formal; cover is counted in simulation and searched for in formal."><thead><tr><td></td><th scope="col">About</th><th scope="col">Simulation</th><th scope="col">Formal</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">assert</button></th><td>the block</td><td>checked</td><td><span data-kit-answer>proved</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">assume</button></th><td>its inputs</td><td>checked</td><td><span data-kit-answer>trusted</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">cover</button></th><td>a scenario</td><td>counted</td><td><span data-kit-answer>searched</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -174,6 +169,11 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which keyword a formal tool does not try to prove, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>assert: the block promises this. A violation is a bug in the block.</li>
+<li>assume: the surroundings promise this. Formal does not try to prove it.</li>
+<li>cover: show that this can happen at all.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>

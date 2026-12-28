@@ -159,13 +159,8 @@
 <section class="band" id="picture">
 <div class="wrap">
 <h2>Three gaps, three answers</h2>
-<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-dim>
-<div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 404 140" style="min-width:26rem" role="img" aria-label="A missing test is written, unreachable code is waived with a reason, and a gap that shows a design bug is fixed." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Why empty</text><text x="4" y="90" text-anchor="start">Action</text><text x="4" y="124" text-anchor="start">Record</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">Gap 1</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">no test</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">add a test</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">the test</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">Gap 2</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">cannot occur</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">waive</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">the reason</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">Gap 3</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">design bug</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">fix design</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">the bug</text></g></svg></div>
-<ol data-kit-steps>
-<li>Long writes were never driven: write a test.</li>
-<li>A default branch that no input can reach: waive it, and say why.</li>
-<li>A state that should be reachable, but that no legal input can reach: the design is wrong.</li>
-</ol>
+<div class="panel kpic" data-kit="stepper" data-kit-count="Step {k} of {n}." data-kit-predict>
+<div class="kscroll" tabindex="0" role="group" aria-label="Table; scrolls sideways on a narrow screen"><table class="kgrid" aria-label="A missing test is written, unreachable code is waived with a reason, and a gap that shows a design bug is fixed."><thead><tr><td></td><th scope="col">Why empty</th><th scope="col">Action</th><th scope="col">Record</th></tr></thead><tbody><tr><th scope="row" ><button type="button" data-kit-at="0">Gap 1</button></th><td>no test</td><td><span data-kit-answer>add a test</span></td><td><span data-kit-answer>the test</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="1">Gap 2</button></th><td>cannot occur</td><td><span data-kit-answer>waive</span></td><td><span data-kit-answer>the reason</span></td></tr><tr><th scope="row" ><button type="button" data-kit-at="2">Gap 3</button></th><td>design bug</td><td><span data-kit-answer>fix design</span></td><td><span data-kit-answer>the bug</span></td></tr></tbody></table></div>
 <div class="kit-ctl">
 <div class="kit-btns" role="group" aria-label="Walk through the picture">
 <button type="button" data-kit-back>Back</button>
@@ -173,6 +168,11 @@
 </div>
 <p data-kit-readout aria-live="polite">Predict which gap gets a waiver, then press Next.</p>
 </div>
+<ol data-kit-steps data-kit-answer>
+<li>Long writes were never driven: write a test.</li>
+<li>A default branch that no input can reach: waive it, and say why.</li>
+<li>A state that should be reachable, but that no legal input can reach: the design is wrong.</li>
+</ol>
 </div>
 <p class="cap">Drawn to explain; not a simulation run. Simplified for learning; the specification from its owner is the reference.</p>
 </div>
