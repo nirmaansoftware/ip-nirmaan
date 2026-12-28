@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <title>Course notes: Testing chips in the factory · IP Nirmaan Knowledge</title>
+  <meta name="description" content="Every lesson of Testing chips in the factory on one page, to read or print." />
+  <link rel="canonical" href="https://ip.nirmaan.online/knowledge/notes/testing-chips-in-the-factory/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="IP Nirmaan" />
+  <meta property="og:url" content="https://ip.nirmaan.online/knowledge/notes/testing-chips-in-the-factory/" />
+  <meta property="og:title" content="Course notes: Testing chips in the factory · IP Nirmaan Knowledge" />
+  <meta property="og:description" content="Every lesson of Testing chips in the factory on one page, to read or print." />
+  <meta property="og:image" content="https://ip.nirmaan.online/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Nirmaansoftware" />
+
+
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/nirmaan.css" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Testing chips in the factory","item":"https://ip.nirmaan.online/knowledge/testing-chips-in-the-factory/"},{"@type":"ListItem","position":4,"name":"Course notes","item":"https://ip.nirmaan.online/knowledge/notes/testing-chips-in-the-factory/"}]}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/" aria-current="true">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<section class="page-head" aria-labelledby="page-title">
+  <div class="page-head__grid" aria-hidden="true"></div>
+  <div class="wrap page-head__inner">
+    <div class="page-head__copy">
+      <nav aria-label="Breadcrumb" class="crumbs mono">
+        <ol role="list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+          <li><a href="/knowledge/testing-chips-in-the-factory/">Testing chips in the factory</a></li>
+          <li aria-current="page">Course notes</li>
+        </ol>
+      </nav>
+      <p class="eyebrow">Course notes · 8 lessons</p>
+      <h1 class="page-head__title display" id="page-title">
+        <span class="line"><span class="accent">Course notes</span></span>
+      </h1>
+      <p class="lede">Every lesson of Testing chips in the factory on one page, to read or print.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="notes-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title display" id="notes-title">Testing chips in the factory</h2>
+      <p class="section__text">8 of 8 lessons have an "In one minute" section and 8 of 8 mark their words. Lessons written before these sections show only their title and link here.</p>
+    </div>
+    <div class="knotes">
+    <article class="knotes__lesson" aria-labelledby="n-testing-is-not-verification">
+      <h2 class="kroute__course" id="n-testing-is-not-verification">1. <a href="/knowledge/testing-is-not-verification/">Built right, or designed right? Testing is not verification</a></h2>
+      <p class="kroute__tag">Verification checks the design once; test checks every chip that is built.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Verification asks if the design does what was asked. It works on the one design, before any chip is made.</li>
+<li>The factory test asks if each chip matches the design. It runs on every chip, so it is kept short.</li>
+<li>Expected responses come from the design, so a design bug passes the factory test. It finds defects, not bugs.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Automatic test equipment (ATE)</dt><dd>The tester is automatic test equipment (ATE), also called automated test equipment: a machine run by a computer program. <a href="/knowledge/testing-is-not-verification/#term-automatic-test-equipment-ate">From Built right, or designed right? Testing is not verification</a></dd></div>
+      <div class="kgloss__item"><dt>Defect</dt><dd>Or one chip can have a defect: a flaw made while that chip was built, such as extra or missing material left by a speck of dust, a short between two wires, or a break in one. <a href="/knowledge/testing-is-not-verification/#term-defect">From Built right, or designed right? Testing is not verification</a></dd></div>
+      <div class="kgloss__item"><dt>Expected response</dt><dd>It reads what the chip puts out, and compares it with the expected response: what the design gives for that pattern, worked out in advance by simulating the design. <a href="/knowledge/testing-is-not-verification/#term-expected-response">From Built right, or designed right? Testing is not verification</a></dd></div>
+      <div class="kgloss__item"><dt>Manufacturing test</dt><dd>Manufacturing test, the factory test, checks each built chip against the design. <a href="/knowledge/testing-is-not-verification/#term-manufacturing-test">From Built right, or designed right? Testing is not verification</a></dd></div>
+      <div class="kgloss__item"><dt>Test pattern</dt><dd>It sets the chip's inputs to one test pattern after another: a set of 0s and 1s for its input pins. <a href="/knowledge/testing-is-not-verification/#term-test-pattern">From Built right, or designed right? Testing is not verification</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-fault-models">
+      <h2 class="kroute__course" id="n-fault-models">2. <a href="/knowledge/fault-models/">How a defect looks to a tester: fault models</a></h2>
+      <p class="kroute__tag">A real defect is messy; a fault model turns it into a wire stuck at 0 or 1.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A defect is a physical flaw; a fault model describes only what it does to the logic, such as one line stuck at 0 or 1. It stands in for many defects, not for all of them.</li>
+<li>A pattern detects a fault only when the good and faulty outputs differ: it must set the line opposite to its stuck value and let the error through to an output.</li>
+<li>Each line gives two single stuck-at faults, so n lines give 2n. F = (A AND B) OR C has 10, and four patterns catch them all.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Bridging fault</dt><dd>A bridging fault models a short between two signal wires: both read the AND of the two values driving them (wired-AND), or their OR (wired-OR). <a href="/knowledge/fault-models/#term-bridging-fault">From How a defect looks to a tester: fault models</a></dd></div>
+      <div class="kgloss__item"><dt>Fault</dt><dd>A fault is that change, described at the level of gates and wires: not the speck of dust, but what it does to the 0s and 1s. <a href="/knowledge/fault-models/#term-fault">From How a defect looks to a tester: fault models</a></dd></div>
+      <div class="kgloss__item"><dt>Fault model</dt><dd>A fault model is a set of faults that all rest on the same assumption about how defects behave, for example, that a wire reads a fixed value. <a href="/knowledge/fault-models/#term-fault-model">From How a defect looks to a tester: fault models</a></dd></div>
+      <div class="kgloss__item"><dt>Single fault assumption</dt><dd>Tests are worked out under the single fault assumption: one faulty line at a time. <a href="/knowledge/fault-models/#term-single-fault-assumption">From How a defect looks to a tester: fault models</a></dd></div>
+      <div class="kgloss__item"><dt>Stuck-at fault</dt><dd>In the stuck-at fault model, one line of the circuit reads 0 (stuck at 0) or 1 (stuck at 1) all the time, whatever drives it. <a href="/knowledge/fault-models/#term-stuck-at-fault">From How a defect looks to a tester: fault models</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-wafer-probe">
+      <h2 class="kroute__course" id="n-wafer-probe">3. <a href="/knowledge/wafer-probe/">Wafer probe and the wafer map</a></h2>
+      <p class="kroute__tag">Needles touch every die, and a map remembers which ones passed.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A prober moves the wafer under a probe card; its needles touch each die in turn while a tester checks it, and a wafer map records each die's place and result.</li>
+<li>Probe yield is the dies that passed over the dies tested: 51 of 60 is 85%. A shape of failures on the map suggests a cause in the process.</li>
+<li>Probe picks the dies worth packing; it does not pick the chips to ship. Every packed chip is tested again.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Probe card</dt><dd>The probe card holds many fine needles that touch the die's pads, the small metal contacts that carry its signals, and connect them to the tester. <a href="/knowledge/wafer-probe/#term-probe-card">From Wafer probe and the wafer map</a></dd></div>
+      <div class="kgloss__item"><dt>Prober</dt><dd>The prober loads the wafer, lines it up using optics that recognise the pattern on it, and moves it under the probe card. <a href="/knowledge/wafer-probe/#term-prober">From Wafer probe and the wafer map</a></dd></div>
+      <div class="kgloss__item"><dt>Wafer map</dt><dd>A wafer map is the record of every die on the wafer: its place, as a column and a row, and its result. <a href="/knowledge/wafer-probe/#term-wafer-map">From Wafer probe and the wafer map</a></dd></div>
+      <div class="kgloss__item"><dt>Wafer probe</dt><dd>Testing every die while it is still part of the wafer, before the wafer is cut into chips, is wafer probe, also called wafer sort or wafer test. <a href="/knowledge/wafer-probe/#term-wafer-probe">From Wafer probe and the wafer map</a></dd></div>
+      <div class="kgloss__item"><dt>Yield</dt><dd>The share of dies that are good is the yield. <a href="/knowledge/wafer-probe/#term-yield">From Wafer probe and the wafer map</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-yield-and-die-size">
+      <h2 class="kroute__course" id="n-yield-and-die-size">4. <a href="/knowledge/yield-and-die-size/">Yield: why big chips fail more often</a></h2>
+      <p class="kroute__tag">The same specks of dust cost a big chip far more than a small one.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>In this model a die is good only if it holds no defect, so yield is the chance of zero defects: Y = e<sup>-AD</sup> when defects land at random.</li>
+<li>Multiply the area by k and the yield becomes Y<sup>k</sup>: four times the area takes 0.82 to 0.45, not to a quarter of 0.82.</li>
+<li>Clustered defects share dies and leave more dies clean. Testing only sorts dies; correcting the process raises yield.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Defect clustering</dt><dd>This is defect clustering. <a href="/knowledge/yield-and-die-size/#term-defect-clustering">From Yield: why big chips fail more often</a></dd></div>
+      <div class="kgloss__item"><dt>Defect density</dt><dd>The defect density, D, says how many defects land, on average, on each square centimetre (cm²) of wafer. <a href="/knowledge/yield-and-die-size/#term-defect-density">From Yield: why big chips fail more often</a></dd></div>
+      <div class="kgloss__item"><dt>Yield model</dt><dd>This is the Poisson yield model, a formula that predicts yield from defect density and die area. <a href="/knowledge/yield-and-die-size/#term-yield-model">From Yield: why big chips fail more often</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-final-test-and-burn-in">
+      <h2 class="kroute__course" id="n-final-test-and-burn-in">5. <a href="/knowledge/final-test-and-burn-in/">Final test, burn-in and the bathtub curve</a></h2>
+      <p class="kroute__tag">Packed chips are tested again, and weak ones are made to fail early.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Final test checks every packed chip again: the package, hot and cold, and at full speed.</li>
+<li>The bathtub curve is a model of failure rate over a life: early failures, a long flat useful life, then wear-out.</li>
+<li>Burn-in makes weak chips fail in the factory. It removes them; it never makes the survivors stronger, and it costs time, parts and some life.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Bathtub curve</dt><dd>Because of it, a plot of failure rate against age is called a bathtub curve. <a href="/knowledge/final-test-and-burn-in/#term-bathtub-curve">From Final test, burn-in and the bathtub curve</a></dd></div>
+      <div class="kgloss__item"><dt>Burn-in</dt><dd>Burn-in runs chips at a high temperature and a raised supply voltage for a while in the factory, while all or part of the factory test runs on them, so that weak chips fail there, under watch, and are thrown out. <a href="/knowledge/final-test-and-burn-in/#term-burn-in">From Final test, burn-in and the bathtub curve</a></dd></div>
+      <div class="kgloss__item"><dt>Failure rate</dt><dd>To talk about when chips fail, engineers use the failure rate: out of the chips still working at some age, the share that fail in the next stretch of time, for example per hour. <a href="/knowledge/final-test-and-burn-in/#term-failure-rate">From Final test, burn-in and the bathtub curve</a></dd></div>
+      <div class="kgloss__item"><dt>Final test</dt><dd>Final test is that test of the finished, packed chip. <a href="/knowledge/final-test-and-burn-in/#term-final-test">From Final test, burn-in and the bathtub curve</a></dd></div>
+      <div class="kgloss__item"><dt>Handler</dt><dd>A handler is the machine that carries packed chips to the tester: it puts each one into a socket that touches its pins, holds it at the test temperature, and sorts it by its result. <a href="/knowledge/final-test-and-burn-in/#term-handler">From Final test, burn-in and the bathtub curve</a></dd></div>
+      <div class="kgloss__item"><dt>Infant mortality</dt><dd>This part is also called infant mortality, a name from the life tables first used to draw such curves. <a href="/knowledge/final-test-and-burn-in/#term-infant-mortality">From Final test, burn-in and the bathtub curve</a></dd></div>
+      <div class="kgloss__item"><dt>Wear-out</dt><dd>Wear-out: the rate rises as materials wear and the parts degrade. <a href="/knowledge/final-test-and-burn-in/#term-wear-out">From Final test, burn-in and the bathtub curve</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-binning">
+      <h2 class="kroute__course" id="n-binning">6. <a href="/knowledge/binning/">Binning: hard bins, soft bins, speed bins</a></h2>
+      <p class="kroute__tag">One design, one wafer, several products: sorting chips by what they can do.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A test program puts every part in a bin. The soft bin records why it passed or failed; the hard bin says where it goes: a code in the wafer map, or a handler's tray.</li>
+<li>Many soft bins can belong to one hard bin: three reasons for failing, one reject tray, and the reasons are kept.</li>
+<li>Speed bins sort working parts by the fastest rating they pass. A slow part works and is the same design, sold at a slower rating.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Bin</dt><dd>At the end, the program puts the part in a bin: a named group for parts that ended the test the same way. <a href="/knowledge/binning/#term-bin">From Binning: hard bins, soft bins, speed bins</a></dd></div>
+      <div class="kgloss__item"><dt>Hard bin</dt><dd>A hard bin says where the part physically goes. <a href="/knowledge/binning/#term-hard-bin">From Binning: hard bins, soft bins, speed bins</a></dd></div>
+      <div class="kgloss__item"><dt>Soft bin</dt><dd>A soft bin records why the part passed or failed. <a href="/knowledge/binning/#term-soft-bin">From Binning: hard bins, soft bins, speed bins</a></dd></div>
+      <div class="kgloss__item"><dt>Speed bin</dt><dd>A speed bin sorts working parts by the fastest test speed at which they pass every test. <a href="/knowledge/binning/#term-speed-bin">From Binning: hard bins, soft bins, speed bins</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-test-quality">
+      <h2 class="kroute__course" id="n-test-quality">7. <a href="/knowledge/test-quality/">Test quality: coverage, escapes and defect level</a></h2>
+      <p class="kroute__tag">Why 99% fault coverage does not mean 99% of bad chips are caught.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Fault coverage is the faults detected divided by the faults on the list; change the list and the same patterns can get a different percentage.</li>
+<li>The defect level is the share of the chips that pass which are bad, written per million. DL = 1 - Y<sup>(1 - T)</sup>: at the same coverage, a lower yield lets more bad chips through.</li>
+<li>Coverage counts modelled faults, not defects: a defect that acts like no listed fault escapes even at 100%. A test can also fail good chips: that is yield loss.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Defect level</dt><dd>The defect level is the share of bad chips among the chips that pass the test: the escapes divided by every chip that passes. <a href="/knowledge/test-quality/#term-defect-level">From Test quality: coverage, escapes and defect level</a></dd></div>
+      <div class="kgloss__item"><dt>Fault coverage</dt><dd>The fault coverage of a test set is the number of faults it detects, divided by the number of faults on the list. <a href="/knowledge/test-quality/#term-fault-coverage">From Test quality: coverage, escapes and defect level</a></dd></div>
+      <div class="kgloss__item"><dt>Test escape</dt><dd>A chip that holds a defect but passes every pattern is a test escape: it is shipped as a good chip. <a href="/knowledge/test-quality/#term-test-escape">From Test quality: coverage, escapes and defect level</a></dd></div>
+      <div class="kgloss__item"><dt>Yield loss</dt><dd>The yield loss is the share of good chips that a test rejects. <a href="/knowledge/test-quality/#term-yield-loss">From Test quality: coverage, escapes and defect level</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-known-good-die">
+      <h2 class="kroute__course" id="n-known-good-die">8. <a href="/knowledge/known-good-die/">Known good die: testing chiplets before stacking</a></h2>
+      <p class="kroute__tag">One bad die spoils a whole stack, so every die is tested first.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A stack is good only if every die is: with dies failing independently, stack yield = y<sup>n</sup>; four dies at 0.9 give 0.656.</li>
+<li>Bonded dies cannot be taken apart, so a bad die scraps the good dies joined to it. Test first; stack only known good dies.</li>
+<li>Known good means passed a stated test, not perfect: escapes and stacking itself still leave some bad stacks.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Chiplet</dt><dd>A chiplet is a small die that holds one part of a system's function, made to be joined with other dies in one package. <a href="/knowledge/known-good-die/#term-chiplet">From Known good die: testing chiplets before stacking</a></dd></div>
+      <div class="kgloss__item"><dt>Die stack</dt><dd>Chiplets can sit side by side on a thin shared base, an interposer, or be piled one on another and bonded into a die stack. <a href="/knowledge/known-good-die/#term-die-stack">From Known good die: testing chiplets before stacking</a></dd></div>
+      <div class="kgloss__item"><dt>Known good die</dt><dd>A known good die is a die that has passed such a test before it is joined to others. <a href="/knowledge/known-good-die/#term-known-good-die">From Known good die: testing chiplets before stacking</a></dd></div>
+      <div class="kgloss__item"><dt>Stack yield</dt><dd>The stack yield is the share of stacks in which every die is good. <a href="/knowledge/known-good-die/#term-stack-yield">From Known good die: testing chiplets before stacking</a></dd></div>
+    </dl>
+    </article>
+    </div>
+  </div>
+</section>
+<!-- knav:end -->
+<div class="wrap kend">
+<nav class="kpager" aria-label="Previous and next">
+<a class="kpager__link kpager__prev" href="/knowledge/testing-chips-in-the-factory/" rel="prev"><span class="kpager__dir">Back to the course</span><b class="kpager__name">Testing chips in the factory</b><span class="kpager__teaser">How every chip is checked after it is made: probe, yield, burn-in, binning and stacking.</span></a>
+</nav>
+</div>
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<!-- /knav:end -->
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

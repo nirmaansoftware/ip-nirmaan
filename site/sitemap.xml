@@ -118,6 +118,33 @@
     <loc>https://ip.nirmaan.online/knowledge/moore-and-mealy/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/testing-chips-in-the-factory/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/testing-is-not-verification/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/fault-models/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/wafer-probe/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/yield-and-die-size/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/final-test-and-burn-in/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/binning/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/test-quality/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/known-good-die/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/verilog-and-systemverilog/</loc>
   </url>
   <url>
@@ -209,6 +236,9 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/clocks-flip-flops-and-timing/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/testing-chips-in-the-factory/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/verilog-and-systemverilog/</loc>
