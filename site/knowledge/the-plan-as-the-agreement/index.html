@@ -172,13 +172,13 @@
 <section class="band alt" id="stop-1">
 <div class="wrap">
 <h2>The problem: passing what was written</h2>
-<p>Tests report on what they try. A feature nobody listed is never missed by a green run.</p>
+<p>Tests report on what they try. A green run cannot tell you that a feature was never listed.</p>
 </div>
 </section>
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>The plan</h2>
-<p>A <a href="/knowledge/verification-plan/#term-verification-plan">verification plan</a> starts from the specification. For each feature it says how it will be checked: a test, an assertion, a proof, and which <a href="/knowledge/covergroups-and-bins/">coverage</a> will show it happened.</p><p>It also records what is left out, and why.</p>
+<p>A <a href="/knowledge/verification-plan/#term-verification-plan">verification plan</a> starts from the specification. For each feature it says how it will be checked, usually a test, and which <a href="/knowledge/covergroups-and-bins/">coverage</a> will show it happened.</p><p>Good practice is to record what is left out, and why; some test plan templates have a section for features not to be tested.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: keeping it alive</summary>
 <p>Projects can keep the plan in a machine readable file, so that nightly results are placed beside each planned test.</p>
@@ -188,19 +188,19 @@
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Why call it an agreement</h2>
-<p>In a <dfn id="term-plan-review">plan review</dfn> the designer, the verification engineer and the people who will use the block read it together. They agree what done means while there is still time to change it.</p><p>The specification changes during a project, so the plan changes with it. A row is added, changed or dropped where the reviewers can see it.</p>
+<p>In a <dfn id="term-plan-review">plan review</dfn> the designer, the verification engineer and the people who will use the block read it together. They agree what will be checked, and so what done means.</p><p>The specification changes during a project, so the plan changes with it. A row is added, changed or dropped where the reviewers can see it.</p>
 </div>
 </section>
 <section class="band" id="example">
 <div class="wrap">
 <h2>Worked example: three rows of a plan</h2>
-<p>No run here. A small FIFO:</p><ul><li>Writes when full are ignored: directed test and assertion; cover full with a write.</li><li>Reads when empty return nothing new: random test; cover empty with a read.</li><li>Reset in the middle of traffic empties it: test; cover reset while not empty.</li></ul><p>Each row names a behaviour, a check and the proof that the case occurred.</p>
+<p>No run here. A small FIFO:</p><ul><li>Writes when full are ignored: directed test and assertion; cover full with a write.</li><li>Reads when empty return nothing new: random test; cover empty with a read.</li><li>Reset in the middle of traffic empties it: test; cover reset while not empty.</li></ul><p>Each row names a behaviour, a check and the evidence that the case occurred. A full plan also gives each row an ID and a status.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">
 <div class="wrap">
 <h2>Try it</h2>
-<p>The specification gains an almost full flag. All tests still pass. What is wrong?</p>
+<p>The specification gains an almost full flag and nobody touches the plan. All tests still pass. What is wrong?</p>
 <div class="quiz kone">
 <details><summary>Show what happens</summary><p>The plan has no row for it. Passing says nothing about a flag that nothing checks.</p></details>
 </div>
@@ -225,7 +225,7 @@
 </details>
 </fieldset>
 <fieldset class="kit-q">
-<legend>A coverage entry beside a test shows</legend>
+<legend>A coverage point that was hit shows</legend>
 <label><input type="radio" name="q2" value="a"> the case actually happened</label>
 <label><input type="radio" name="q2" value="b"> the design is correct</label>
 <label><input type="radio" name="q2" value="c"> the test is fast</label>
@@ -255,8 +255,8 @@
 </details>
 </fieldset>
 <fieldset class="kit-q">
-<legend>From Where formal fits: a proof result needs beside it</legend>
-<label><input type="radio" name="q4" value="a"> its assumptions and depth</label>
+<legend>From Where formal fits: a formal result needs beside it</legend>
+<label><input type="radio" name="q4" value="a"> its mode, assumptions and any depth limit</label>
 <label><input type="radio" name="q4" value="b"> a seed</label>
 <label><input type="radio" name="q4" value="c"> a netlist</label>
 <div class="kit-ctl"><button type="button" data-kit-check>Check</button>
@@ -294,11 +294,13 @@
 <section class="band alt sources" id="sources">
 <div class="wrap">
 <details class="srcs">
-<summary><h2>Sources and dates</h2> <span class="srcs__count">(3)</span></summary>
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(5)</span></summary>
 <ol>
 <li><a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">Verification methodology</a>, OpenTitan, undated. Read on 28 December 2026.</li>
 <li><a href="https://en.wikipedia.org/wiki/Test_plan">Test plan</a>, Wikipedia, undated. Read on 28 December 2026.</li>
 <li><a href="https://en.wikipedia.org/wiki/Functional_verification">Functional verification</a>, Wikipedia, undated. Read on 28 December 2026.</li>
+<li><a href="https://opentitan.org/book/doc/project_governance/checklist/index.html">Signoff checklist</a>, OpenTitan, undated. Read on 28 December 2026.</li>
+<li><a href="https://dvcon-proceedings.org/wp-content/uploads/power-aware-verification-strategy-for-socs.pdf">Power aware verification strategy for SoCs</a>, DVCon 2013 proceedings, 2013. Read on 28 December 2026.</li>
 </ol>
 <p class="checked">Last checked: 28 December 2026.</p>
 </details>

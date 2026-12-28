@@ -46,7 +46,7 @@
 <link rel="prefetch" href="/knowledge/bug-curves-and-what-flat-means/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Is it done?","item":"https://ip.nirmaan.online/knowledge/is-it-done/"},{"@type":"ListItem","position":5,"name":"Completion criteria and their evidence","item":"https://ip.nirmaan.online/knowledge/completion-criteria-and-their-evidence/"}]},{"@type":"LearningResource","name":"Completion criteria and their evidence","description":"Each criterion needs something you can show, not something you can say.","url":"https://ip.nirmaan.online/knowledge/completion-criteria-and-their-evidence/","educationalLevel":"For engineers","timeRequired":"PT2M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Is it done?","url":"https://ip.nirmaan.online/knowledge/is-it-done/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Is it done?","item":"https://ip.nirmaan.online/knowledge/is-it-done/"},{"@type":"ListItem","position":5,"name":"Completion criteria and their evidence","item":"https://ip.nirmaan.online/knowledge/completion-criteria-and-their-evidence/"}]},{"@type":"LearningResource","name":"Completion criteria and their evidence","description":"Each criterion needs something you can show, not something you can say.","url":"https://ip.nirmaan.online/knowledge/completion-criteria-and-their-evidence/","educationalLevel":"For engineers","timeRequired":"PT3M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Is it done?","url":"https://ip.nirmaan.online/knowledge/is-it-done/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -125,7 +125,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/is-it-done/">Is it done?</a></li><li aria-current="page">Completion criteria and their evidence</li></ol></nav>
-<p class="eyebrow">Lesson 2 of 3 in Is it done? · About 2 minutes · For engineers</p>
+<p class="eyebrow">Lesson 2 of 3 in Is it done? · About 3 minutes · For engineers</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Completion criteria and their evidence</h1>
@@ -163,7 +163,7 @@
 <div class="kscroll" style="overflow-x:auto" tabindex="0" role="group" aria-label="Diagram, scrolls sideways"><svg viewBox="0 0 404 140" style="min-width:26rem" role="img" aria-label="Three criteria are compared with their evidence; code coverage has an unexplained gap." font-size="12" fill="currentColor" text-anchor="middle"><text x="4" y="56" text-anchor="start">Evidence</text><text x="4" y="90" text-anchor="start">Gaps</text><text x="4" y="124" text-anchor="start">Met?</text><g data-kit-at="0"><text x="144" y="22" font-weight="bold">tests pass</text><rect x="95" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="56">nightly</text><rect x="95" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="90">none</text><rect x="95" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="144" y="124">yes</text></g><g data-kit-at="1"><text x="248" y="22" font-weight="bold">coverage full</text><rect x="199" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="56">report</text><rect x="199" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="90">3 open</text><rect x="199" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="248" y="124">no</text></g><g data-kit-at="2"><text x="352" y="22" font-weight="bold">bugs closed</text><rect x="303" y="38" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="56">tracker</text><rect x="303" y="72" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="90">none</text><rect x="303" y="106" width="98" height="26" fill="none" stroke="currentColor"/><text x="352" y="124">yes</text></g></svg></div>
 <ol data-kit-steps>
 <li>The nightly report shows the planned tests passing.</li>
-<li>Three coverage holes are neither closed nor waived, so this is not met.</li>
+<li>Three coverage gaps are neither closed nor waived, so this is not met.</li>
 <li>The bug list shows none open.</li>
 </ol>
 <div class="kit-ctl">
@@ -186,23 +186,23 @@
 <section class="band" id="stop-2">
 <div class="wrap">
 <h2>Criteria in stages</h2>
-<p><dfn id="term-exit-criteria">Exit criteria</dfn> are what must be met before a task is called complete. OpenTitan, an open chip project, uses stages: testing complete needs the planned tests written and passing and the serious bugs fixed; verification complete needs all bugs addressed, all tests passing with all seeds, and full coverage with waivers.</p>
+<p><dfn id="term-exit-criteria">Exit criteria</dfn> are what must be met before a task is called complete. OpenTitan, an open chip project, uses stages: for simulation, testing complete includes all planned tests written and passing, high priority bugs addressed, low priority bugs root-caused, more than 90 percent of the nightly regression passing over several seeds, and 90 percent code and functional coverage. Verification complete includes all bugs addressed, all tests passing with all seeds, and 100 percent code and functional coverage, with waivers. These are one project&#39;s rules as of December 2026.</p>
 </div>
 </section>
 <section class="band alt" id="stop-3">
 <div class="wrap">
 <h2>Evidence and waivers</h2>
-<p>Evidence is a report, a log or a review record that someone else can open. A <a href="/knowledge/coverage-closure-and-waivers/">waiver</a> leaves one item out on purpose and gives the reason. Reviewers read the waivers too.</p>
+<p>Good practice is that evidence is a report, a log or a review record that someone else can open. A <a href="/knowledge/coverage-closure-and-waivers/">waiver</a> leaves one item out on purpose and gives the reason. Reviewers read the waivers too.</p>
 <details class="deeper">
 <summary><span class="deeper__tag">For engineers</span> Go deeper: moving a criterion</summary>
-<p>Criteria can change, but in the open, with the reason written down, not by quietly counting something else.</p>
+<p>When criteria have to change, good practice is to do it in the open and write down the reason, not to count something else quietly.</p>
 </details>
 </div>
 </section>
 <section class="band" id="example">
 <div class="wrap">
 <h2>Worked example: reading a status line</h2>
-<p>No run here. A report says: tests 120 of 120 passing, functional coverage 100 percent with 14 waivers, one low priority bug open with its root cause known. Against the stages above this can meet testing complete. It does not meet verification complete, which asks for all bugs addressed.</p>
+<p>No run here. A report says: tests 120 of 120 passing, functional coverage 100 percent with 14 waivers, one low priority bug open with its root cause known. Nothing here rules out testing complete, but the line does not show it: code coverage is missing, and it needs at least 90 percent. It does not meet verification complete, which asks for all bugs addressed and also 100 percent code coverage.</p>
 </div>
 </section>
 <section class="band alt" id="try-it">
@@ -210,7 +210,7 @@
 <h2>Try it</h2>
 <p>Every test passed last night, each run with one seed. Is all tests passing with all seeds shown?</p>
 <div class="quiz kone">
-<details><summary>Show what happens</summary><p>No. One seed per test shows that seed. The criterion needs the runs the project defines as all seeds, usually many.</p></details>
+<details><summary>Show what happens</summary><p>No. One seed per test shows that seed. OpenTitan&#39;s checklist accepts at least one seed per test at testing complete, and asks for a nightly run with many seeds, all passing, at verification complete.</p></details>
 </div>
 </div>
 </section>
@@ -257,7 +257,7 @@
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a">Not quite: no.</li>
-<li data-kit-for="b" data-kit-right>Yes: the V3 rule.</li>
+<li data-kit-for="b" data-kit-right>Yes: the verification complete rule.</li>
 <li data-kit-for="c">Not quite: no.</li>
 </ul>
 </details>
@@ -302,12 +302,14 @@
 <section class="band alt sources" id="sources">
 <div class="wrap">
 <details class="srcs">
-<summary><h2>Sources and dates</h2> <span class="srcs__count">(4)</span></summary>
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(6)</span></summary>
 <ol>
 <li><a href="https://en.wikipedia.org/wiki/Exit_criteria">Exit criteria</a>, Wikipedia, undated. Read on 28 December 2026.</li>
 <li><a href="https://opentitan.org/book/doc/project_governance/development_stages.html">Hardware development stages</a>, OpenTitan, undated. Read on 28 December 2026.</li>
 <li><a href="https://opentitan.org/book/doc/project_governance/checklist/index.html">Signoff checklist</a>, OpenTitan, undated. Read on 28 December 2026.</li>
 <li><a href="https://en.wikipedia.org/wiki/Functional_verification">Functional verification</a>, Wikipedia, undated. Read on 28 December 2026.</li>
+<li><a href="https://opentitan.org/book/doc/contributing/dv/methodology/index.html">Verification methodology</a>, OpenTitan, undated. Read on 28 December 2026.</li>
+<li><a href="https://dvcon-proceedings.org/wp-content/uploads/power-aware-verification-strategy-for-socs.pdf">Power aware verification strategy for SoCs</a>, DVCon 2013 proceedings, 2013. Read on 28 December 2026.</li>
 </ol>
 <p class="checked">Last checked: 28 December 2026.</p>
 </details>
