@@ -580,6 +580,20 @@ and was not checked:
 - **Facts:** every claim has a row in `docs/knowledge-factcheck/<slug>.md` for each lesson, with its check
   pass, domain pass decision and browser check recorded there.
 
+Testbenches from zero, published 2026-12-28 (the course page `/knowledge/testbenches-from-zero/`, its notes
+and lessons tb-01 to tb-07, set live in `scripts/knowledge_catalog/testbenches-from-zero.toml`). No forms,
+cookies, keys or third-party loads, and no new favicon, 404 page or analytics, so items 3 to 5, 8, 15 and 17 to
+19 are unchanged. What was and was not checked:
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Own HTML and script per lesson, 34,203 to 44,998 bytes, under
+  45,000. The A to Z page passed its 45,000 limit, which this change raises to 70,000.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  nine pages (contrast over gradients and images could not be determined); a 360 px run found no sideways
+  scroll, console errors or off-site requests. No keyboard pass.
+- **16 Links:** 657 internal links on the nine pages resolve; external links not checked.
+- **10, 20:** not separately checked. No coherence read across the course was done.
+
 ## Deploying
 
 Deploy on Vercel as its own project with **Root Directory** set to `site`

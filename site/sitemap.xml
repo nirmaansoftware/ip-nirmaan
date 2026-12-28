@@ -166,6 +166,30 @@
     <loc>https://ip.nirmaan.online/knowledge/serial-receiver/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/testbenches-from-zero/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/delta-cycles/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/your-first-testbench/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/self-checking-tests/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/races-and-clocking-blocks/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/verification-plan/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/reading-waveforms/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/x-and-z/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/a-z/</loc>
   </url>
   <url>
@@ -191,5 +215,8 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/state-machines-in-rtl/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/testbenches-from-zero/</loc>
   </url>
 </urlset>

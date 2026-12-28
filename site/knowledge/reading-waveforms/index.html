@@ -45,10 +45,10 @@
 <script src="/knowledge/kit/v1/quiz.js" defer></script>
 <!-- /knav:kit -->
 <!-- knav:head -->
-<meta name="robots" content="noindex" />
+<link rel="prefetch" href="/knowledge/x-and-z/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Reading waveforms","item":"https://ip.nirmaan.online/knowledge/reading-waveforms/"}]},{"@type":"LearningResource","name":"Reading waveforms","description":"Cursor, radix and edges: reading what the run did, at the right instant.","url":"https://ip.nirmaan.online/knowledge/reading-waveforms/","educationalLevel":"For students","timeRequired":"PT11M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Testbenches from zero","item":"https://ip.nirmaan.online/knowledge/testbenches-from-zero/"},{"@type":"ListItem","position":5,"name":"Reading waveforms","item":"https://ip.nirmaan.online/knowledge/reading-waveforms/"}]},{"@type":"LearningResource","name":"Reading waveforms","description":"Cursor, radix and edges: reading what the run did, at the right instant.","url":"https://ip.nirmaan.online/knowledge/reading-waveforms/","educationalLevel":"For students","timeRequired":"PT11M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Testbenches from zero","url":"https://ip.nirmaan.online/knowledge/testbenches-from-zero/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -126,9 +126,8 @@
 <header class="band hero">
 <div class="wrap">
 <!-- knav:crumbs -->
-<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Testbenches from zero</li><li aria-current="page">Reading waveforms</li></ol></nav>
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/testbenches-from-zero/">Testbenches from zero</a></li><li aria-current="page">Reading waveforms</li></ol></nav>
 <p class="eyebrow">Lesson 6 of 7 in Testbenches from zero · About 11 minutes · For students</p>
-<p class="kdraft">Draft: this lesson belongs to Testbenches from zero, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Reading waveforms</h1>
@@ -144,7 +143,7 @@
 </div>
 <div class="kbefore" id="before">
 <!-- knav:before -->
-<p><b>Before this:</b> What a simulator does: time, events and delta cycles, Self-checking tests and reference models, <a href="/knowledge/bits-binary-and-hex/">Bits, binary and hex</a> and <a href="/knowledge/flip-flops/">Flip-flops: the edge matters</a>.</p>
+<p><b>Before this:</b> <a href="/knowledge/delta-cycles/">What a simulator does: time, events and delta cycles</a>, <a href="/knowledge/self-checking-tests/">Self-checking tests and reference models</a>, <a href="/knowledge/bits-binary-and-hex/">Bits, binary and hex</a> and <a href="/knowledge/flip-flops/">Flip-flops: the edge matters</a>.</p>
 <!-- /knav:before -->
 </div>
 </div>
@@ -157,7 +156,7 @@
 <div class="wrap">
 <h2>Warm-up</h2>
 <div class="quiz kone">
-<details><summary>From <a href="/knowledge/bits-binary-and-hex/">Bits, binary and hex</a>: write the bits 1010 in hex and in decimal.</summary><p>Hex A: four bits make one hex digit, and 1010 is ten. Decimal 10: 8 + 2.</p></details>
+<details><summary>From Bits, binary and hex: write the bits 1010 in hex and in decimal.</summary><p>Hex A: four bits make one hex digit, and 1010 is ten. Decimal 10: 8 + 2.</p></details>
 </div>
 </div>
 </section>
@@ -459,9 +458,10 @@ endmodule</code></pre>
 </div>
 <nav class="pager" aria-label="Previous and next lesson">
 <div class="wrap">
-<p class="pager__where">Lesson 6 of 7 in Testbenches from zero</p>
+<p class="pager__where">Lesson 6 of 7 in <a href="/knowledge/testbenches-from-zero/">Testbenches from zero</a></p>
 <div class="kpager">
-<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+<a class="kpager__link kpager__prev" href="/knowledge/verification-plan/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">The verification plan</b><span class="kpager__teaser">Before writing tests, write down what must be shown to work, and how you will know.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/x-and-z/" rel="next"><span class="kpager__dir">Next</span><b class="kpager__name">X and Z in simulation</b><span class="kpager__teaser">Unknown and undriven values travel through a design, and slip past a careless check.</span></a>
 </div>
 </div>
 </nav>
