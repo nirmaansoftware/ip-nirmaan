@@ -439,6 +439,21 @@
     <loc>https://ip.nirmaan.online/knowledge/flaky-and-unrepeatable-failures/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/verification-beyond-simulation/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/gate-level-simulation/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/low-power-verification/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/crossing-checks/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/emulation-and-fpga-prototypes/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/a-z/</loc>
   </url>
   <url>
@@ -509,5 +524,8 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/regressions-debug-and-triage/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/verification-beyond-simulation/</loc>
   </url>
 </urlset>
