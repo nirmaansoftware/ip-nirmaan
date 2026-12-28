@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X and Z in simulation · IP Nirmaan Knowledge</title>
+<meta name="description" content="Unknown and undriven values travel through a design, and slip past a careless check.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/x-and-z/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/x-and-z/">
+<meta property="og:title" content="X and Z in simulation">
+<meta property="og:description" content="Unknown and undriven values travel through a design, and slip past a careless check.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>@layer pages{.kscroll{overflow-x:auto}.kscroll svg{display:block;width:100%;height:auto}.kwave svg{min-width:46rem}.ksmall svg{max-width:30rem}.kcode{margin:var(--s2) 0 0;padding:.75rem;overflow-x:auto;border:1px solid var(--line-2);font-size:var(--fs-small);line-height:1.45}.kcode,main code{font-variant-ligatures:none}.kfig{margin:var(--s2) 0 0}.kd-table{margin-top:.5rem}.kd-table caption{font-size:var(--fs-small)}.kd-table :is(th,td){text-align:center;white-space:nowrap}}</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<link rel="stylesheet" href="/knowledge/kit/v1/wave.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/wave.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"X and Z in simulation","item":"https://ip.nirmaan.online/knowledge/x-and-z/"}]},{"@type":"LearningResource","name":"X and Z in simulation","description":"Unknown and undriven values travel through a design, and slip past a careless check.","url":"https://ip.nirmaan.online/knowledge/x-and-z/","educationalLevel":"For students","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/" aria-current="true">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Testbenches from zero</li><li aria-current="page">X and Z in simulation</li></ol></nav>
+<p class="eyebrow">Lesson 7 of 7 in Testbenches from zero · About 12 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Testbenches from zero, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>X and Z in simulation</h1>
+<p class="lead" id="in-one-line">A simulator shows a wire as X when it does not know the wire's value and as Z when nothing drives it, and a check has to be written so that an unknown output counts as a failure.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>predict, bit by bit, what the conditional operator <code>?:</code> gives when its select is X;</li>
+<li>explain why a check written with <code>!=</code> can let an X output through, and why <code>!==</code> catches it;</li>
+<li>explain why a simulator that keeps only 0 and 1 can hide a missing reset that a four-state run shows.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Self-checking tests and reference models, <a href="/knowledge/resets/">Resets</a>, Widths, signedness and X and <a href="/knowledge/multiplexers-and-decoders/">Multiplexers, decoders and encoders</a>.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">The counter with no reset, checked two ways</a></li><li><a href="#stop-1">Where X and Z come from</a></li><li><a href="#stop-2">Recap: a known input can stop an X</a></li><li><a href="#stop-3">A multiplexer with an X select</a></li><li><a href="#stop-4">Checks: != against !==</a></li><li><a href="#stop-5">A simulator that keeps only 0 and 1</a></li><li><a href="#stop-6">X means the simulator does not know</a></li><li><a href="#example">Worked example: the no-reset run, check by check</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>From Self-checking tests and reference models: a bench prints errors=0. What else must you see before calling the run a pass?</summary><p>The number of checks, and it must be more than 0. A bench that never compares anything prints no errors either.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>The counter with no reset, checked two ways</h2>
+<p>The course's 4-bit <a href="/knowledge/registers-and-counters/#term-counter">counter</a> counts 0 to 9 and starts again at 0, with a <a href="/knowledge/resets/#term-synchronous-reset">synchronous reset</a> rst and an enable en. Its bench here never pulses rst. A four-state simulator such as Icarus Verilog keeps four values for each bit of a <code>logic</code> signal: 0, 1, x for a value it does not know, and z for a wire that nothing drives. With no reset, count starts as x.</p>
+<p>The bench's reference model, expected, gives the values the counter should have, starting from 0. Two compares are kept as signals: <code>ne</code> is <code>count != expected</code> and <code>cne</code> is <code>count !== expected</code>. At each falling edge of clk one checker counts an error when ne is 1, the other when cne is 1. The cursor stops at each <a href="/knowledge/flip-flops/#term-rising-edge">rising edge</a>; the check 5 ns later reads the values shown.</p>
+<figure class="kfig" id="nr-player" data-kit="wave" data-kit-predict data-kit-say="At {t}: {v}.">
+<div class="kscroll kwave" tabindex="0" role="group" aria-label="The waveform; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="nr" viewBox="0 0 764 264" role="img" aria-label="The run with no reset, a point at each rising edge of clk from 5 to 95 ns. count is x throughout; expected counts 1 to 9, then 0 at 95 ns. ne and cne are in the table."><g class="kd-cycle" id="nr-c0" data-cycle="0" data-t0="5" data-t1="15" data-x0="96" data-x1="160" data-time="5 ns" data-values="clk=1;count=x;expected=1;ne=x;cne=1"><rect class="kd-slot" x="96" y="8" width="64" height="220"/></g><g class="kd-cycle" id="nr-c1" data-cycle="1" data-t0="15" data-t1="25" data-x0="160" data-x1="224" data-time="15 ns" data-values="clk=1;count=x;expected=2;ne=x;cne=1"><rect class="kd-slot" x="160" y="8" width="64" height="220"/></g><g class="kd-cycle" id="nr-c2" data-cycle="2" data-t0="25" data-t1="35" data-x0="224" data-x1="288" data-time="25 ns" data-values="clk=1;count=x;expected=3;ne=x;cne=1"><rect class="kd-slot" x="224" y="8" width="64" height="220"/></g><g class="kd-cycle" id="nr-c3" data-cycle="3" data-t0="35" data-t1="45" data-x0="288" data-x1="352" data-time="35 ns" data-values="clk=1;count=x;expected=4;ne=x;cne=1"><rect class="kd-slot" x="288" y="8" width="64" height="220"/></g><g class="kd-cycle" id="nr-c4" data-cycle="4" data-t0="45" data-t1="55" data-x0="352" data-x1="416" data-time="45 ns" data-values="clk=1;count=x;expected=5;ne=x;cne=1"><rect class="kd-slot" x="352" y="8" width="64" height="220"/></g><g class="kd-cycle" id="nr-c5" data-cycle="5" data-t0="55" data-t1="65" data-x0="416" data-x1="480" data-time="55 ns" data-values="clk=1;count=x;expected=6;ne=x;cne=1"><rect class="kd-slot" x="416" y="8" width="64" height="220"/></g><g class="kd-cycle" id="nr-c6" data-cycle="6" data-t0="65" data-t1="75" data-x0="480" data-x1="544" data-time="65 ns" data-values="clk=1;count=x;expected=7;ne=x;cne=1"><rect class="kd-slot" x="480" y="8" width="64" height="220"/></g><g class="kd-cycle" id="nr-c7" data-cycle="7" data-t0="75" data-t1="85" data-x0="544" data-x1="608" data-time="75 ns" data-values="clk=1;count=x;expected=8;ne=x;cne=1"><rect class="kd-slot" x="544" y="8" width="64" height="220"/></g><g class="kd-cycle" id="nr-c8" data-cycle="8" data-t0="85" data-t1="95" data-x0="608" data-x1="672" data-time="85 ns" data-values="clk=1;count=x;expected=9;ne=x;cne=1"><rect class="kd-slot" x="608" y="8" width="64" height="220"/></g><g class="kd-cycle" id="nr-c9" data-cycle="9" data-t0="95" data-t1="100" data-x0="672" data-x1="736" data-time="95 ns" data-values="clk=1;count=x;expected=0;ne=x;cne=1"><rect class="kd-slot" x="672" y="8" width="64" height="220"/></g><g class="kd-sig kd-clk" data-signal="clk"><text class="kd-name" x="84" y="35" text-anchor="end">clk</text><path class="kd-line" d="M96 16H128"/><path class="kd-line" d="M128 44H160"/><path class="kd-line kd-edge" d="M128 16V44"/><path class="kd-line" d="M160 16H192"/><path class="kd-line kd-edge" d="M160 16V44"/><path class="kd-line" d="M192 44H224"/><path class="kd-line kd-edge" d="M192 16V44"/><path class="kd-line" d="M224 16H256"/><path class="kd-line kd-edge" d="M224 16V44"/><path class="kd-line" d="M256 44H288"/><path class="kd-line kd-edge" d="M256 16V44"/><path class="kd-line" d="M288 16H320"/><path class="kd-line kd-edge" d="M288 16V44"/><path class="kd-line" d="M320 44H352"/><path class="kd-line kd-edge" d="M320 16V44"/><path class="kd-line" d="M352 16H384"/><path class="kd-line kd-edge" d="M352 16V44"/><path class="kd-line" d="M384 44H416"/><path class="kd-line kd-edge" d="M384 16V44"/><path class="kd-line" d="M416 16H448"/><path class="kd-line kd-edge" d="M416 16V44"/><path class="kd-line" d="M448 44H480"/><path class="kd-line kd-edge" d="M448 16V44"/><path class="kd-line" d="M480 16H512"/><path class="kd-line kd-edge" d="M480 16V44"/><path class="kd-line" d="M512 44H544"/><path class="kd-line kd-edge" d="M512 16V44"/><path class="kd-line" d="M544 16H576"/><path class="kd-line kd-edge" d="M544 16V44"/><path class="kd-line" d="M576 44H608"/><path class="kd-line kd-edge" d="M576 16V44"/><path class="kd-line" d="M608 16H640"/><path class="kd-line kd-edge" d="M608 16V44"/><path class="kd-line" d="M640 44H672"/><path class="kd-line kd-edge" d="M640 16V44"/><path class="kd-line" d="M672 16H736"/><path class="kd-line kd-edge" d="M672 16V44"/></g><g class="kd-sig kd-sig-bus" data-signal="count"><text class="kd-name" x="84" y="79" text-anchor="end">count</text><polygon class="kd-bus kd-x" points="96,74 100,60 732,60 736,74 732,88 100,88"/><text class="kd-val" x="416" y="79" text-anchor="middle">x</text></g><g class="kd-sig kd-sig-bus" data-signal="expected"><text class="kd-name" x="84" y="123" text-anchor="end">expected</text><polygon class="kd-bus" points="96,118 100,104 156,104 160,118 156,132 100,132"/><text class="kd-val" x="128" y="123" text-anchor="middle">1</text><polygon class="kd-bus" points="160,118 164,104 220,104 224,118 220,132 164,132"/><text class="kd-val" x="192" y="123" text-anchor="middle">2</text><polygon class="kd-bus" points="224,118 228,104 284,104 288,118 284,132 228,132"/><text class="kd-val" x="256" y="123" text-anchor="middle">3</text><polygon class="kd-bus" points="288,118 292,104 348,104 352,118 348,132 292,132"/><text class="kd-val" x="320" y="123" text-anchor="middle">4</text><polygon class="kd-bus" points="352,118 356,104 412,104 416,118 412,132 356,132"/><text class="kd-val" x="384" y="123" text-anchor="middle">5</text><polygon class="kd-bus" points="416,118 420,104 476,104 480,118 476,132 420,132"/><text class="kd-val" x="448" y="123" text-anchor="middle">6</text><polygon class="kd-bus" points="480,118 484,104 540,104 544,118 540,132 484,132"/><text class="kd-val" x="512" y="123" text-anchor="middle">7</text><polygon class="kd-bus" points="544,118 548,104 604,104 608,118 604,132 548,132"/><text class="kd-val" x="576" y="123" text-anchor="middle">8</text><polygon class="kd-bus" points="608,118 612,104 668,104 672,118 668,132 612,132"/><text class="kd-val" x="640" y="123" text-anchor="middle">9</text><polygon class="kd-bus" points="672,118 676,104 732,104 736,118 732,132 676,132"/><text class="kd-val" x="704" y="123" text-anchor="middle">0</text></g><g class="kd-sig kd-sig-bit" data-signal="ne" data-kit-answer=""><text class="kd-name" x="84" y="167" text-anchor="end">ne</text><rect class="kd-x" x="96" y="148" width="640" height="28"/></g><g class="kd-sig kd-sig-bit" data-signal="cne" data-kit-answer=""><text class="kd-name" x="84" y="211" text-anchor="end">cne</text><path class="kd-line" d="M96 192H736"/></g><path class="kd-tick" d="M96 228v6M160 228v6M224 228v6M288 228v6M352 228v6M416 228v6M480 228v6M544 228v6M608 228v6M672 228v6M736 228v6"/><text class="kd-time" x="96" y="252" text-anchor="middle">5 ns</text><text class="kd-time" x="160" y="252" text-anchor="middle">15 ns</text><text class="kd-time" x="224" y="252" text-anchor="middle">25 ns</text><text class="kd-time" x="288" y="252" text-anchor="middle">35 ns</text><text class="kd-time" x="352" y="252" text-anchor="middle">45 ns</text><text class="kd-time" x="416" y="252" text-anchor="middle">55 ns</text><text class="kd-time" x="480" y="252" text-anchor="middle">65 ns</text><text class="kd-time" x="544" y="252" text-anchor="middle">75 ns</text><text class="kd-time" x="608" y="252" text-anchor="middle">85 ns</text><text class="kd-time" x="672" y="252" text-anchor="middle">95 ns</text><text class="kd-time" x="736" y="252" text-anchor="middle">100 ns</text><path class="kd-cursor" id="nr-cursor" d="M0 8V228"/></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Move the cursor along the run">
+<button type="button" data-kit-back>Previous</button>
+<button type="button" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Predict whether ne is 1, so that the first checker counts an error, when count is x and expected is 1, then press Next.</p>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run as a table; scrolls sideways on a narrow screen">
+<table class="kd-table kd-wave-table" id="nr-table"><caption>The run with no reset, at each rising edge</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">clk</th><th scope="col">count</th><th scope="col">expected</th><th scope="col" data-kit-answer="">ne</th><th scope="col" data-kit-answer="">cne</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>5 ns</td><td>1</td><td>x</td><td>1</td><td data-kit-answer="">x</td><td data-kit-answer="">1</td></tr><tr data-cycle="1"><th scope="row">1</th><td>15 ns</td><td>1</td><td>x</td><td>2</td><td data-kit-answer="">x</td><td data-kit-answer="">1</td></tr><tr data-cycle="2"><th scope="row">2</th><td>25 ns</td><td>1</td><td>x</td><td>3</td><td data-kit-answer="">x</td><td data-kit-answer="">1</td></tr><tr data-cycle="3"><th scope="row">3</th><td>35 ns</td><td>1</td><td>x</td><td>4</td><td data-kit-answer="">x</td><td data-kit-answer="">1</td></tr><tr data-cycle="4"><th scope="row">4</th><td>45 ns</td><td>1</td><td>x</td><td>5</td><td data-kit-answer="">x</td><td data-kit-answer="">1</td></tr><tr data-cycle="5"><th scope="row">5</th><td>55 ns</td><td>1</td><td>x</td><td>6</td><td data-kit-answer="">x</td><td data-kit-answer="">1</td></tr><tr data-cycle="6"><th scope="row">6</th><td>65 ns</td><td>1</td><td>x</td><td>7</td><td data-kit-answer="">x</td><td data-kit-answer="">1</td></tr><tr data-cycle="7"><th scope="row">7</th><td>75 ns</td><td>1</td><td>x</td><td>8</td><td data-kit-answer="">x</td><td data-kit-answer="">1</td></tr><tr data-cycle="8"><th scope="row">8</th><td>85 ns</td><td>1</td><td>x</td><td>9</td><td data-kit-answer="">x</td><td data-kit-answer="">1</td></tr><tr data-cycle="9"><th scope="row">9</th><td>95 ns</td><td>1</td><td>x</td><td>0</td><td data-kit-answer="">x</td><td data-kit-answer="">1</td></tr></tbody></table>
+</div>
+</figure>
+<ul class="kfig" data-kit-answer="nr-player">
+<li>ne is x at every point, never 1, so the first checker counts nothing.</li>
+<li>cne is 1 at every point, so the second checker counts every check.</li>
+</ul>
+<p>The run's last line:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="The last line the run printed">checks=10, != errors 0, !== errors 10: FAIL</pre>
+<p class="cap">Drawn from a recorded run of this counter and bench in Icarus Verilog, 5 to 100 ns of a run that lasted 105 ns. The table writes an all-x value as one x. Simplified model: the values a four-state simulator keeps. A real wire always has some voltage.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Where X and Z come from</h2>
+<p>Three of the ways, in a run:</p>
+<ul>
+<li><b>No reset.</b> A <a href="/knowledge/flip-flops/#term-flip-flop">flip-flop</a> that nothing has set holds x. In a chip its flip-flops power up as 0s and 1s that nobody can predict, which is why they get a reset.</li>
+<li><b>No driver.</b> A wire that nothing drives is z, high impedance: nothing connects it to a 0 or a 1.</li>
+<li><b>Two drivers that disagree.</b> When one driver puts 1 and another puts 0 on one wire at the same time, that is <dfn id="term-bus-contention">bus contention</dfn>; the simulator shows the wire as x.</li>
+</ul>
+<p>This small bench makes the last two on purpose, and a multiplexer for later:</p>
+<p class="cap">Wrong on purpose: lint reports UNDRIVEN.</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="x_table_tb.sv"><code>`timescale 1ns/1ns
+// Wrong on purpose: w_none has no driver, and w_two has two drivers
+// that disagree. Lint reports UNDRIVEN for w_none only.
+module x_table_tb;
+  logic       s;
+  logic [3:0] y;
+  wire        w_one, w_two, w_none, g;
+
+  assign y     = s ? 4'b0110 : 4'b0100;  // a multiplexer
+  assign w_one = 1'b1;                   // one driver
+  assign w_two = 1'b1;                   // two drivers
+  assign w_two = 1'b0;
+  assign g     = w_none &amp; 1'b1;          // a gate reads the undriven wire
+
+  initial begin
+    $dumpfile("x_table.vcd");
+    $dumpvars(0, x_table_tb);
+    s = 1'b0;
+    #10 s = 1'b1;
+    #10 s = 1'bx;
+    #10 $display("y=%b w_one=%b w_two=%b w_none=%b g=%b",
+                 y, w_one, w_two, w_none, g);
+    $display("x &amp; 0 = %b, x | 1 = %b", 1'bx &amp; 1'b0, 1'bx | 1'b1);
+    $display("0x11 != 0111 is %b, 0x11 !== 0111 is %b",
+             4'b0x11 != 4'b0111, 4'b0x11 !== 4'b0111);
+    $display("1x01 != 0000 is %b", 4'b1x01 != 4'b0000);
+    if (y === 4'b01x0 &amp;&amp; w_two === 1'bx &amp;&amp; w_none === 1'bz &amp;&amp; g === 1'bx)
+      $display("PASS");
+    else
+      $display("FAIL");
+    $finish;
+  end
+endmodule</code></pre>
+<div class="kscroll ksmall" tabindex="0" role="group" aria-label="The x-table run as a waveform">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-wave" id="xt" viewBox="0 0 316 308" role="img" aria-label="The x-table run from 0 to 30 ns. s is 0, then 1 from 10 ns, then x from 20 ns; y is 0100, then 0110, then 01x0. w_one is 1, w_two is x, w_none is z and g is x throughout."><g class="kd-cycle" id="xt-c0" data-cycle="0" data-t0="0" data-t1="10" data-x0="96" data-x1="160" data-time="0 ns" data-values="s=0;y=0100;w_one=1;w_two=x;w_none=z;g=x"><rect class="kd-slot" x="96" y="8" width="64" height="264"/></g><g class="kd-cycle" id="xt-c1" data-cycle="1" data-t0="10" data-t1="20" data-x0="160" data-x1="224" data-time="10 ns" data-values="s=1;y=0110;w_one=1;w_two=x;w_none=z;g=x"><rect class="kd-slot" x="160" y="8" width="64" height="264"/></g><g class="kd-cycle" id="xt-c2" data-cycle="2" data-t0="20" data-t1="30" data-x0="224" data-x1="288" data-time="20 ns" data-values="s=x;y=01x0;w_one=1;w_two=x;w_none=z;g=x"><rect class="kd-slot" x="224" y="8" width="64" height="264"/></g><g class="kd-sig kd-sig-bit" data-signal="s"><text class="kd-name" x="84" y="35" text-anchor="end">s</text><path class="kd-line" d="M96 44H160"/><path class="kd-line" d="M160 16H224"/><path class="kd-line kd-edge" d="M160 16V44"/><rect class="kd-x" x="224" y="16" width="64" height="28"/><path class="kd-line kd-edge" d="M224 16V44"/></g><g class="kd-sig kd-sig-bus" data-signal="y"><text class="kd-name" x="84" y="79" text-anchor="end">y</text><polygon class="kd-bus" points="96,74 100,60 156,60 160,74 156,88 100,88"/><text class="kd-val" x="128" y="79" text-anchor="middle">0100</text><polygon class="kd-bus" points="160,74 164,60 220,60 224,74 220,88 164,88"/><text class="kd-val" x="192" y="79" text-anchor="middle">0110</text><polygon class="kd-bus" points="224,74 228,60 284,60 288,74 284,88 228,88"/><text class="kd-val" x="256" y="79" text-anchor="middle">01x0</text></g><g class="kd-sig kd-sig-bit" data-signal="w_one"><text class="kd-name" x="84" y="123" text-anchor="end">w_one</text><path class="kd-line" d="M96 104H288"/></g><g class="kd-sig kd-sig-bit" data-signal="w_two"><text class="kd-name" x="84" y="167" text-anchor="end">w_two</text><rect class="kd-x" x="96" y="148" width="192" height="28"/></g><g class="kd-sig kd-sig-bit" data-signal="w_none"><text class="kd-name" x="84" y="211" text-anchor="end">w_none</text><path class="kd-line kd-z" d="M96 206H288"/></g><g class="kd-sig kd-sig-bit" data-signal="g"><text class="kd-name" x="84" y="255" text-anchor="end">g</text><rect class="kd-x" x="96" y="236" width="192" height="28"/></g><path class="kd-tick" d="M96 272v6M160 272v6M224 272v6M288 272v6"/><text class="kd-time" x="96" y="296" text-anchor="middle">0 ns</text><text class="kd-time" x="160" y="296" text-anchor="middle">10 ns</text><text class="kd-time" x="224" y="296" text-anchor="middle">20 ns</text><text class="kd-time" x="288" y="296" text-anchor="middle">30 ns</text><path class="kd-cursor" id="xt-cursor" d="M0 8V272"/></svg>
+</div>
+<div class="kscroll" tabindex="0" role="group" aria-label="The x-table run as a table">
+<table class="kd-table kd-wave-table" id="xt-table"><caption>The x-table run, change by change</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">s</th><th scope="col">y</th><th scope="col">w_one</th><th scope="col">w_two</th><th scope="col">w_none</th><th scope="col">g</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>0 ns</td><td>0</td><td>0100</td><td>1</td><td>x</td><td>z</td><td>x</td></tr><tr data-cycle="1"><th scope="row">1</th><td>10 ns</td><td>1</td><td>0110</td><td>1</td><td>x</td><td>z</td><td>x</td></tr><tr data-cycle="2"><th scope="row">2</th><td>20 ns</td><td>x</td><td>01x0</td><td>1</td><td>x</td><td>z</td><td>x</td></tr></tbody></table>
+</div>
+<p>w_none is z, and w_two, with its two drivers, is x. g reads its z input as unknown, since it cannot tell 0 from 1; with its other input at 1, g is x. Here Verilator's lint reported the undriven wire and said nothing about the two drivers. The bench printed these lines at 30 ns:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="The lines the x-table run printed">y=01x0 w_one=1 w_two=x w_none=z g=x
+x &amp; 0 = 0, x | 1 = 1
+0x11 != 0111 is x, 0x11 !== 0111 is 1
+1x01 != 0000 is 1</pre>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: contention on a real bus</summary>
+<p>On a real shared wire, a driver pulling up while another pulls down draws a large current through both, and the wire's voltage is uncertain. Shared buses use three-state outputs so that one device drives at a time and the rest let go (high impedance); when all let go, the wire floats unless a pull-up or pull-down resistor holds it.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Recap: a known input can stop an X</h2>
+<p>An <a href="/knowledge/gates-and-truth-tables/#term-and-gate">AND gate</a> with one input at 0 gives 0 whatever the other input is, so in the run <code>x &amp; 0</code> is 0. An <a href="/knowledge/gates-and-truth-tables/#term-or-gate">OR gate</a> with one input at 1 gives 1, so <code>x | 1</code> is 1. With the other values, <code>x &amp; 1</code> and <code>x | 0</code>, the output depends on the unknown input and stays x: the unknown passes on, which Widths, signedness and X calls X propagation.</p>
+</div>
+</section>
+
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>A multiplexer with an X select</h2>
+<p>In the bench, <code>y = s ? 4'b0110 : 4'b0100</code> is a <a href="/knowledge/multiplexers-and-decoders/#term-multiplexer">multiplexer</a>: s = 1 picks 0110, s = 0 picks 0100. With s at x the simulator cannot pick, so it compares the two inputs bit by bit. Where they agree, that bit is known whichever input is picked, and it passes; where they differ, the bit becomes x. The run gave 01x0: only bit 1 differs.</p>
+<p>An <code>if</code> on an x select does something else: it takes its <code>else</code> branch, as if the select were 0, which Widths, signedness and X calls X-optimism.</p>
+</div>
+</section>
+
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Checks: <code>!=</code> against <code>!==</code></h2>
+<p><code>==</code> and <code>!=</code> compare numbers. When some bit is x or z they look at the bits that are known: if a known bit differs, <code>!=</code> gives 1 (the run's <code>1x01 != 0000</code>); if every known bit agrees, the values might still be equal, so the result is x (<code>0x11 != 0111</code>). A count of xxxx has no known bit, so <code>count != expected</code> is x on every check.</p>
+<p>An <code>if</code> treats x as false, so <code>if (ne)</code> never takes its error branch: the first checker passed a counter that never had a value. <dfn id="term-case-equality">Case equality</dfn>, <code>===</code> and its opposite <code>!==</code>, compares x and z as values of their own, bit for bit, and always gives 0 or 1. xxxx is not 0001, so <code>cne</code> is 1 and the second checker counts every check. Write a bench's compare with <code>!==</code>:</p>
+<pre class="kcode" tabindex="0" role="group" aria-label="counter_tb.sv, the bench"><code>`timescale 1ns/1ns
+// RESET = 0: the bench never pulses rst (the bug this run shows).
+// RESET = 1: rst is 1 until 10 ns.
+module counter_tb;
+  parameter bit RESET = 1'b0;
+  logic       clk, rst, en;
+  logic [3:0] count;     // from the design
+  logic [3:0] expected;  // from the reference model
+  logic       ne, cne;   // the two compares
+  int         checks, ne_errors, cne_errors;
+
+  counter dut (.clk(clk), .rst(rst), .en(en), .count(count));
+
+  assign ne  = (count != expected);
+  assign cne = (count !== expected);
+
+  initial clk = 1'b0;
+  always #5 clk = ~clk;  // rising edges at 5, 15, 25 ... ns
+
+  // Reference model: starts at 0, as a reset counter does.
+  initial expected = 4'd0;
+  always @(posedge clk)
+    if (rst)     expected &lt;= 4'd0;
+    else if (en) expected &lt;= (expected == 4'd9) ? 4'd0 : expected + 4'd1;
+
+  // Two checkers at every falling edge: one reads ne, one cne.
+  always @(negedge clk) begin
+    checks &lt;= checks + 1;
+    if (ne)  ne_errors  &lt;= ne_errors + 1;
+    if (cne) cne_errors &lt;= cne_errors + 1;
+  end
+
+  initial begin
+    $dumpfile(RESET ? "with_reset.vcd" : "no_reset.vcd");
+    $dumpvars(0, counter_tb);
+    checks = 0; ne_errors = 0; cne_errors = 0;
+    rst = RESET; en = 1'b1;
+    #10 rst = 1'b0;
+    #95;  // to 105 ns: checks at 10 to 100 ns
+    $display("checks=%0d, != errors %0d, !== errors %0d: %s", checks,
+             ne_errors, cne_errors,
+             (checks &gt; 0 &amp;&amp; ne_errors == 0 &amp;&amp; cne_errors == 0) ? "PASS" : "FAIL");
+    $finish;
+  end
+endmodule</code></pre>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: <code>===</code> in Verilator</summary>
+<p>Verilator's manual says it turns <code>===</code> and <code>!==</code> into <code>==</code> and <code>!=</code> unless one side is a constant, so a result can differ from a four-state simulator's, and a <code>===</code> compare with X is always false there.</p>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>A simulator that keeps only 0 and 1</h2>
+<p>Verilator, for the most part, keeps only 0 and 1, as its manual says, and gives a variable with no start value one of its own; under its default settings that value is 0. So in Verilator this counter would start at 0 and count 1, 2, 3 in step with expected, and both checks would find no error: the run would pass, with the missing reset hidden.</p>
+<p>The Icarus run, which keeps x, shows the real problem: the counter has no defined start. In a chip it would start from whatever its flip-flops powered up as. The same can happen inside one simulator: a variable declared to hold only 0 and 1 also turns x and z into 0, without a word.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: start values in Verilator</summary>
+<p><code>--x-initial</code> sets how Verilator starts variables that have no start value, and <code>--x-assign</code> what it puts where the code writes an x. With <code>--x-initial unique</code>, its default, the runtime option <code>+verilator+rand+reset+</code> picks zeros (0, the default), all ones (1) or random values (2). Its manual suggests running a design several times, from zeros, from ones and from random values: if the results agree, the reset works.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>X means the simulator does not know</h2>
+<p>X is not a third voltage. A real wire is always at some voltage; x says only that the simulator cannot tell whether it is a 0 or a 1. Nor does X reach the chip: synthesis treats an x written in the code as a free choice of 0 or 1. What a run shows is what this simulator did in this run.</p>
+</div>
+</section>
+
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: the no-reset run, check by check</h2>
+<ol>
+<li>rst is never 1, so count never gets a value: xxxx from 0 ns. expected starts at 0 and is 1 after the edge at 5 ns.</li>
+<li>Check at 10 ns: <code>count != expected</code> is xxxx against 0001. No bit of count is known, so the result is x, and <code>if (ne)</code> skips the error.</li>
+<li><code>count !== expected</code>: x is not 0 and x is not 1, so the result is 1: the second checker counts an error.</li>
+<li>The same at each check from 10 to 100 ns, 10 checks: <code>!=</code> errors 0, <code>!==</code> errors 10.</li>
+<li>The multiplexer, s = x: <code>s ? 4'b0110 : 4'b0100</code>, bit 3: 0 and 0 give 0; bit 2: 1 and 1 give 1; bit 1: 1 and 0 give x; bit 0: 0 and 0 give 0. Result 01x0.</li>
+<li>Recap: x &amp; 0 = 0 and x | 1 = 1. On one wire, drivers of 1 and 0 give x, one driver of 1 gives 1, no driver gives z.</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Put the reset pulse back: run the same bench with RESET = 1, so rst is 1 until 10 ns. Say what count reads at the first three edges and what the two checks find, then open the stored run.</p>
+<div class="quiz kone">
+<details><summary>The run with the reset pulse</summary>
+<div class="kscroll" tabindex="0" role="group" aria-label="The run with the reset pulse as a table">
+<table class="kd-table kd-wave-table" id="wr-table"><caption>The run with the reset pulse, at each rising edge</caption><thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">count</th><th scope="col">expected</th><th scope="col">ne</th><th scope="col">cne</th></tr></thead><tbody><tr data-cycle="0"><th scope="row">0</th><td>5 ns</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-cycle="1"><th scope="row">1</th><td>15 ns</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr data-cycle="2"><th scope="row">2</th><td>25 ns</td><td>2</td><td>2</td><td>0</td><td>0</td></tr><tr data-cycle="3"><th scope="row">3</th><td>35 ns</td><td>3</td><td>3</td><td>0</td><td>0</td></tr><tr data-cycle="4"><th scope="row">4</th><td>45 ns</td><td>4</td><td>4</td><td>0</td><td>0</td></tr><tr data-cycle="5"><th scope="row">5</th><td>55 ns</td><td>5</td><td>5</td><td>0</td><td>0</td></tr><tr data-cycle="6"><th scope="row">6</th><td>65 ns</td><td>6</td><td>6</td><td>0</td><td>0</td></tr><tr data-cycle="7"><th scope="row">7</th><td>75 ns</td><td>7</td><td>7</td><td>0</td><td>0</td></tr><tr data-cycle="8"><th scope="row">8</th><td>85 ns</td><td>8</td><td>8</td><td>0</td><td>0</td></tr><tr data-cycle="9"><th scope="row">9</th><td>95 ns</td><td>9</td><td>9</td><td>0</td><td>0</td></tr></tbody></table>
+</div>
+<p>count reads 0, 1, 2 and follows expected, ne and cne stay 0, and the run printed <code>checks=10, != errors 0, !== errors 0: PASS</code>. With known values the two checks agree.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check; nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>out = 4'b10x1 and expected = 4'b1001. What are <code>out != expected</code> and <code>out !== expected</code>?</legend>
+<label><input type="radio" name="q1" value="a"> 1 and 1</label>
+<label><input type="radio" name="q1" value="b"> x and 1</label>
+<label><input type="radio" name="q1" value="c"> 0 and 0</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: every known bit agrees, so <code>!=</code> cannot say they differ. It gives x, and a check written <code>if (out != expected)</code> skips its error.</li>
+<li data-kit-for="b" data-kit-right>Yes: the known bits agree, so <code>!=</code> gives x and an <code>if</code> on it skips the error; <code>!==</code> sees x against 0 and gives 1.</li>
+<li data-kit-for="c">Not quite: bit 1 is x in out and 0 in expected; <code>!==</code> counts that as a difference.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>s is x. What does <code>s ? 4'b0110 : 4'b0110</code> give?</legend>
+<label><input type="radio" name="q2" value="a"> xxxx</label>
+<label><input type="radio" name="q2" value="b"> 01x0</label>
+<label><input type="radio" name="q2" value="c"> 0110</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: an x select makes x only where the two inputs differ.</li>
+<li data-kit-for="b">Not quite: that is the bench's multiplexer, whose inputs differ in bit 1. Here they agree everywhere.</li>
+<li data-kit-for="c" data-kit-right>Yes: both inputs are 0110, so every bit is known whichever is picked.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>s is x. What does <code>s ? 4'b1010 : 4'b1001</code> give?</legend>
+<label><input type="radio" name="q3" value="a"> 10xx</label>
+<label><input type="radio" name="q3" value="b"> xxxx</label>
+<label><input type="radio" name="q3" value="c"> 1001</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: bits 3 and 2 agree (1 and 0) and pass; bits 1 and 0 differ and become x.</li>
+<li data-kit-for="b">Not quite: the two bits where the inputs agree stay known.</li>
+<li data-kit-for="c">Not quite: that treats x as 0, as an <code>if</code> would; <code>?:</code> combines the inputs.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Under its default settings Verilator would pass the no-reset counter; Icarus fails it with <code>!==</code>. Which shows the real problem?</legend>
+<label><input type="radio" name="q4" value="a"> Verilator: it would pass</label>
+<label><input type="radio" name="q4" value="b"> Icarus: the counter has no defined start</label>
+<label><input type="radio" name="q4" value="c"> Neither: two simulators disagree only by chance</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: Verilator starts count at 0 under its default settings; the design never set it.</li>
+<li data-kit-for="b" data-kit-right>Yes: nothing gives count a value, and Icarus keeps it x; Verilator starts it at 0 under its default settings.</li>
+<li data-kit-for="c">Not quite: they differ because one keeps x and the other gives count a start value.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Two drivers put 1 and 0 on one wire at the same time. What does the simulator show?</legend>
+<label><input type="radio" name="q5" value="a"> z</label>
+<label><input type="radio" name="q5" value="b"> x</label>
+<label><input type="radio" name="q5" value="c"> 1</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: z is a wire with no driver; this one has two.</li>
+<li data-kit-for="b" data-kit-right>Yes: bus contention; the simulator cannot say which wins, so it shows x.</li>
+<li data-kit-for="c">Not quite: neither driver wins; the simulator shows x.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A test resets the 0 to 9 counter, then gives it 6 enabled edges. Which corner case does it never reach?</legend>
+<label><input type="radio" name="q6" value="a"> The wrap from 9 to 0</label>
+<label><input type="radio" name="q6" value="b"> The reset</label>
+<label><input type="radio" name="q6" value="c"> The step from 0 to 1</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes: 6 edges from 0 reach 6; the wrap needs a tenth edge.</li>
+<li data-kit-for="b">Not quite: the test starts with a reset.</li>
+<li data-kit-for="c">Not quite: the first edge makes that step.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>x means the simulator does not know a value; z means nothing drives the wire. They can come from flip-flops never reset, wires with no driver and wires whose drivers disagree.</li>
+<li>With an x select, <code>?:</code> keeps the bits where both inputs agree and makes the rest x. <code>!=</code> can give x, and an <code>if</code> treats x as false, so write checks with <code>!==</code>.</li>
+<li>A simulator that keeps only 0 and 1 gives a missing reset a start value, and the run can pass; a four-state run shows the x.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-bus-contention">bus contention</a></li>
+<li><a href="#term-case-equality">Case equality</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(6)</span></summary>
+<ol>
+<li><a href="https://www.ece.lsu.edu/v/2001/l030-operators.html">l030-operators.v</a>, course notes and demos for EE 4702-1, Louisiana State University, 2001. Read on 9 December 2026.</li>
+<li><a href="https://people.ece.ubc.ca/edc/2117.jan2021/lec3.pdf">System Verilog</a>, ELEX 2117 Digital Techniques 2 lecture notes, E. Casas, 2021. Read on 9 December 2026.</li>
+<li><a href="https://verilator.org/guide/latest/languages.html">Input Languages</a>, Verilator manual, Wilson Snyder, 2026. Read on 9 December 2026.</li>
+<li><a href="https://verilator.org/guide/latest/exe_verilator.html">verilator Arguments</a>, Verilator manual, Wilson Snyder, 2026. Read on 9 December 2026.</li>
+<li><a href="https://verilator.org/guide/latest/exe_sim.html">Simulation Runtime Arguments</a>, Verilator manual, Wilson Snyder, 2026. Read on 9 December 2026.</li>
+<li><a href="https://en.wikipedia.org/wiki/Three-state_logic">Three-state logic</a>, Wikipedia, last edited 10 September 2025; background only. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 7 of 7 in Testbenches from zero</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

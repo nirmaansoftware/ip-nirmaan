@@ -1,0 +1,59 @@
+# The recorded runs behind /knowledge/x-and-z/ and the pictures drawn from them (council record
+# 2026-12-07, C10 and C17). Paths are relative to this folder; see knowledge-src/README.md and README.md here.
+# Record: python3 scripts/knowledge_record.py --suite ~/oss-cad-suite knowledge-src/x-and-z
+# Check:  python3 scripts/knowledge_draw.py folder knowledge-src/x-and-z --check
+#
+# Wrong on purpose (blueprint builder rules): x_table_tb.sv only warns, so it is linted with -Wno-fatal
+# (exit 0) as the last step; the warning it must report (UNDRIVEN) is listed in
+# docs/knowledge-factcheck/x-and-z.md, "Runs".
+
+inputs = ["counter.sv", "counter_tb.sv", "x_table_tb.sv", "checks_tb.sv"]
+outputs = ["no_reset.vcd", "with_reset.vcd", "x_table.vcd"]
+steps = [
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "counter.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "counter_tb.sv", "counter.sv"],
+  ["verilator", "--lint-only", "-Wall", "-j", "1", "--timing", "checks_tb.sv"],
+  ["iverilog", "-g2012", "-Wall", "-o", "no_reset.vvp", "counter.sv", "counter_tb.sv"],
+  ["vvp", "-n", "no_reset.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-P", "counter_tb.RESET=1", "-o", "with_reset.vvp", "counter.sv", "counter_tb.sv"],
+  ["vvp", "-n", "with_reset.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "x_table.vvp", "x_table_tb.sv"],
+  ["vvp", "-n", "x_table.vvp"],
+  ["iverilog", "-g2012", "-Wall", "-o", "checks.vvp", "checks_tb.sv"],
+  ["vvp", "-n", "checks.vvp"],
+  ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "-j", "1", "--timing", "x_table_tb.sv"],
+]
+
+# The central picture: the no-reset run, one cursor point per rising edge of clk from 5 to 95 ns.
+# ne and cne are the predict answer, marked by the drawer, so clk, count and expected stay in view.
+[[picture]]
+out = "no-reset.svg"
+argv = ["wave", "--vcd", "no_reset.vcd", "--signals", "counter_tb.clk=clk,counter_tb.count=count,counter_tb.expected=expected,counter_tb.ne=ne,counter_tb.cne=cne",
+        "--clock", "counter_tb.clk", "--from", "5", "--to", "100", "--id", "nr", "--answer", "ne", "--answer", "cne",
+        "--label", "The run with no reset, a point at each rising edge of clk from 5 to 95 ns. count is x throughout; expected counts 1 to 9, then 0 at 95 ns. ne and cne are in the table."]
+
+[[picture]]
+out = "no-reset.html"
+argv = ["wave", "--vcd", "no_reset.vcd", "--signals", "counter_tb.clk=clk,counter_tb.count=count,counter_tb.expected=expected,counter_tb.ne=ne,counter_tb.cne=cne",
+        "--clock", "counter_tb.clk", "--from", "5", "--to", "100", "--id", "nr", "--answer", "ne", "--answer", "cne", "--format", "html",
+        "--label", "The run with no reset, at each rising edge"]
+
+# Stops 1 and 3: the x-table bench, every change from 0 to 30 ns, y in binary.
+[[picture]]
+out = "x-table.svg"
+argv = ["wave", "--vcd", "x_table.vcd", "--signals", "x_table_tb.s=s,x_table_tb.y=y,x_table_tb.w_one=w_one,x_table_tb.w_two=w_two,x_table_tb.w_none=w_none,x_table_tb.g=g",
+        "--radix", "bin", "--id", "xt",
+        "--label", "The x-table run from 0 to 30 ns. s is 0, then 1 from 10 ns, then x from 20 ns; y is 0100, then 0110, then 01x0. w_one is 1, w_two is x, w_none is z and g is x throughout."]
+
+[[picture]]
+out = "x-table.html"
+argv = ["wave", "--vcd", "x_table.vcd", "--signals", "x_table_tb.s=s,x_table_tb.y=y,x_table_tb.w_one=w_one,x_table_tb.w_two=w_two,x_table_tb.w_none=w_none,x_table_tb.g=g",
+        "--radix", "bin", "--id", "xt", "--format", "html",
+        "--label", "The x-table run, change by change"]
+
+# Try it: the same bench with the reset pulse put back (RESET = 1), as the drawer's table.
+[[picture]]
+out = "with-reset.html"
+argv = ["wave", "--vcd", "with_reset.vcd", "--signals", "counter_tb.count=count,counter_tb.expected=expected,counter_tb.ne=ne,counter_tb.cne=cne",
+        "--clock", "counter_tb.clk", "--from", "5", "--to", "100", "--id", "wr", "--format", "html",
+        "--label", "The run with the reset pulse, at each rising edge"]

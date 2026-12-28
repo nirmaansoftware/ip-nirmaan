@@ -1,0 +1,83 @@
+# ec-05's circuit (docs/knowledge-blueprints/electricity-for-chips.md): V1 charges C1 through R1 while S1 is
+# closed and S2 open (drawn); C1 then empties through R2 with S1 open and S2 closed (told in the page's text,
+# one state only, for the page budget). Drawn and labelled without solving (solve = false): the energies are
+# the plots' (charge.toml, charge-2r.toml). Teaching model values.
+solve = false
+
+[[node]]
+name = "p"
+x = 0
+y = 0
+[[node]]
+name = "s"
+x = 1
+y = 0
+[[node]]
+name = "c"
+x = 2
+y = 0
+[[node]]
+name = "k"
+x = 3
+y = 0
+[[node]]
+name = "m"
+x = 3
+y = 1
+[[node]]
+name = "e"
+x = 2
+y = 1
+[[node]]
+name = "gnd"
+x = 0
+y = 1
+
+[[part]]
+kind = "source"
+a = "p"
+b = "gnd"
+value = 1.0
+label = "V1"
+[[part]]
+kind = "switch"
+a = "p"
+b = "s"
+closed = true
+label = "S1"
+[[part]]
+kind = "resistor"
+a = "s"
+b = "c"
+value = 5000
+label = "R1"
+[[part]]
+kind = "capacitor"
+a = "c"
+b = "e"
+value = 2e-15
+label = "C1"
+[[part]]
+kind = "switch"
+a = "c"
+b = "k"
+closed = false
+label = "S2"
+[[part]]
+kind = "resistor"
+a = "k"
+b = "m"
+value = 5000
+label = "R2"
+[[part]]
+kind = "wire"
+a = "m"
+b = "e"
+[[part]]
+kind = "wire"
+a = "e"
+b = "gnd"
+
+
+[[state]]
+name = "Charging: S1 closed, S2 open"

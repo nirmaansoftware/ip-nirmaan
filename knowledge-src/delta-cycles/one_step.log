@@ -1,0 +1,7 @@
+5 ns q changed: q=0
+5 ns y changed: y=1
+10 ns $display in the block: q=0
+10 ns q changed: q=1
+10 ns y changed: y=0
+10 ns $strobe: q=1 y=0
+delta_tb.v:19: $finish called at 11 (1ns)

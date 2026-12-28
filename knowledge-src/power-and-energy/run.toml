@@ -1,0 +1,22 @@
+# Drawings only: no simulator run applies to this lesson (blueprint row ec-05, "Recorded run: none").
+# The circuit is drawn without solving; every curve and mark is computed at build time by knowledge_draw.py plot.
+# See knowledge-src/README.md, "Schematics" and "Plots".
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/power-and-energy --check
+
+# The circuit while C1 charges through R1; the page's text tells the discharge through R2.
+[[picture]]
+out = "cycle-schematic.svg"
+argv = ["schematic", "--schematic", "cycle.toml", "--id", "ec05-cyc",
+        "--label", "The circuit while it charges: a 1 V source V1, switch S1 closed, a 5 kilohm resistor R1 and a 2 fF capacitor C1 to ground; switch S2 is open, so the 5 kilohm resistor R2 beyond it carries nothing. To discharge, S1 opens and S2 closes, and C1 empties through R2 to ground."]
+
+# The predict question: energy while C1 charges through R1 = 5 kOhm.
+[[picture]]
+out = "charge-plot.svg"
+argv = ["plot", "--spec", "charge.toml", "--id", "ec05-q",
+        "--label", "Energy against time while C1 charges through R1 = 5 kilohm, from 0 to 100 ps. The energy V1 has given rises to 2 fJ; the energy stored in C1 and the heat in R1 each rise to 1 fJ, the heat faster at first. The heat reaches 0.9 fJ at 11.5 ps."]
+
+# The answer: the same with R1 = 10 kOhm. Hidden until the first Next.
+[[picture]]
+out = "charge-2r-plot.svg"
+argv = ["plot", "--spec", "charge-2r.toml", "--id", "ec05-a",
+        "--label", "The same with R1 doubled to 10 kilohm. The curves rise half as fast: the heat reaches 0.9 fJ at 23 ps instead of 11.5 ps, but it still ends at 1 fJ, and the energy given still heads for 2 fJ."]

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power and energy: where the heat comes from · IP Nirmaan Knowledge</title>
+<meta name="description" content="Every switch fills and empties a capacitor, and half the energy turns to heat each way.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/power-and-energy/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/power-and-energy/">
+<meta property="og:title" content="Power and energy: where the heat comes from">
+<meta property="og:description" content="Every switch fills and empties a capacitor, and half the energy turns to heat each way.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion: the question beside its answer on wide screens; on a phone the drawings keep a
+readable size and scroll sideways. */
+@layer pages {
+  .kpair { display: grid; gap: var(--s2); align-items: start; }
+  @media (min-width: 56rem) { .kpair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .kcirc svg { max-width: 24rem; }
+  .kscroll { overflow-x: auto; max-width: 100%; }
+  @media (max-width: 24rem) { .kscroll svg { min-width: 20rem; } }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"Power and energy: where the heat comes from","item":"https://ip.nirmaan.online/knowledge/power-and-energy/"}]},{"@type":"LearningResource","name":"Power and energy: where the heat comes from","description":"Every switch fills and empties a capacitor, and half the energy turns to heat each way.","url":"https://ip.nirmaan.online/knowledge/power-and-energy/","educationalLevel":"For students","timeRequired":"PT14M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Electricity for chips</li><li aria-current="page">Power and energy: where the heat comes from</li></ol></nav>
+<p class="eyebrow">Lesson 5 of 7 in Electricity for chips · About 14 minutes · For students</p>
+<p class="kdraft">Draft: this lesson belongs to Electricity for chips, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>Power and energy: where the heat comes from</h1>
+<p class="lead" id="in-one-line">Power is how fast energy is used, and each time a chip fills and empties one of its tiny capacitors, the energy it takes from its supply ends up as heat.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>compute the power in a resistor (P = V &times; I = I<sup>2</sup> &times; R = V<sup>2</sup> / R) and the energy used in a time (E = P &times; t);</li>
+<li>compute the energy of one charge and discharge of a capacitor (C &times; V<sup>2</sup>) and a node's dynamic power, &alpha; &times; C &times; V<sup>2</sup> &times; f;</li>
+<li>explain dynamic and static power, and predict how each changes with the supply voltage and the switching rate.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Resistance and Ohm's law and RC charging: why every wire is slow.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (13)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">Filling a capacitor: where the energy goes</a></li><li><a href="#stop-1">Power is energy per second</a></li><li><a href="#stop-2">A resistor turns energy into heat</a></li><li><a href="#stop-3">Filling a capacitor takes C × V^2 from the supply</a></li><li><a href="#stop-4">Emptying it turns the stored half into heat</a></li><li><a href="#stop-5">Dynamic power: α × C × V^2 × f</a></li><li><a href="#stop-6">Static power: the current that leaks</a></li><li><a href="#example">Worked example: a resistor, one node and a whole chip</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>From Capacitors store charge: a 4 fF capacitor is charged to 1.0 V. How much charge does it hold?</summary><p>Q = C &times; V = 4 fF &times; 1.0 V = 4 fC: 4 femtocoulombs, 4 &times; 10<sup>-15</sup> C. This lesson needs that charge: moving it through the supply's voltage is what costs energy.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="picture">
+<div class="wrap">
+<h2>Filling a capacitor: where the energy goes</h2>
+<p>The circuit is a model of one wire on a chip switching. While S1 is closed and S2 open, the 1 V source V1 fills the 2 fF capacitor C1 through the 5 k&Omega; resistor R1. Then S1 opens, S2 closes, and C1 empties through R2. As RC charging showed, C1 fills along a curve whose pace is set by the time constant &tau; = R &times; C, here 5 k&Omega; &times; 2 fF = 10 ps.</p>
+<div class="kcirc kscroll" tabindex="0" role="group" aria-label="The circuit; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-schematic" id="ec05-cyc" viewBox="0 0 550 292" role="img" aria-label="The circuit while it charges: a 1 V source V1, switch S1 closed, a 5 kilohm resistor R1 and a 2 fF capacitor C1 to ground; switch S2 is open, so the 5 kilohm resistor R2 beyond it carries nothing. To discharge, S1 opens and S2 closes, and C1 empties through R2 to ground."><g class="kd-sch-state" id="ec05-cyc-s0" data-state="0"><text class="kd-sch-caption" x="20" y="22" text-anchor="start">Charging: S1 closed, S2 open</text><g class="kd-part kd-part-source" id="ec05-cyc-s0-p0" data-part="V1" data-kind="source" data-a="p" data-b="gnd"><path class="kd-wire" d="M60 76L60 120"/><path class="kd-wire" d="M60 152L60 196"/><circle class="kd-sym" cx="60" cy="136" r="16"/><path class="kd-sign" d="M56 128L64 128M60 124L60 132M56 144L64 144"/><text class="kd-sch-name" x="80" y="132" text-anchor="start">V1 1 V</text></g><g class="kd-part kd-part-switch" id="ec05-cyc-s0-p1" data-part="S1" data-kind="switch" data-a="p" data-b="s" data-closed="true"><path class="kd-wire" d="M60 76L104 76"/><path class="kd-wire" d="M136 76L180 76"/><path class="kd-sym" d="M104 76L136 76"/><circle class="kd-dot" cx="104" cy="76" r="2.5"/><circle class="kd-dot" cx="136" cy="76" r="2.5"/><text class="kd-sch-name" x="120" y="56" text-anchor="middle">S1 closed</text></g><g class="kd-part kd-part-resistor" id="ec05-cyc-s0-p2" data-part="R1" data-kind="resistor" data-a="s" data-b="c"><path class="kd-wire" d="M180 76L220 76"/><path class="kd-wire" d="M260 76L300 76"/><path class="kd-sym" d="M220 76L223.3 69L230 83L236.7 69L243.3 83L250 69L256.7 83L260 76"/><text class="kd-sch-name" x="240" y="56" text-anchor="middle">R1 5 kΩ</text></g><g class="kd-part kd-part-capacitor" id="ec05-cyc-s0-p3" data-part="C1" data-kind="capacitor" data-a="c" data-b="e"><path class="kd-wire" d="M300 76L300 131"/><path class="kd-wire" d="M300 141L300 196"/><path class="kd-sym" d="M286 131L314 131"/><path class="kd-sym" d="M286 141L314 141"/><text class="kd-sch-name" x="320" y="132" text-anchor="start">C1 2 fF</text></g><g class="kd-part kd-part-switch" id="ec05-cyc-s0-p4" data-part="S2" data-kind="switch" data-a="c" data-b="k" data-closed="false"><path class="kd-wire" d="M300 76L344 76"/><path class="kd-wire" d="M376 76L420 76"/><path class="kd-sym" d="M344 76L372 62"/><circle class="kd-dot" cx="344" cy="76" r="2.5"/><circle class="kd-dot" cx="376" cy="76" r="2.5"/><text class="kd-sch-name" x="360" y="56" text-anchor="middle">S2 open</text></g><g class="kd-part kd-part-resistor" id="ec05-cyc-s0-p5" data-part="R2" data-kind="resistor" data-a="k" data-b="m"><path class="kd-wire" d="M420 76L420 116"/><path class="kd-wire" d="M420 156L420 196"/><path class="kd-sym" d="M420 116L413 119.3L427 126L413 132.7L427 139.3L413 146L427 152.7L420 156"/><text class="kd-sch-name" x="440" y="132" text-anchor="start">R2 5 kΩ</text></g><g class="kd-part kd-part-wire" id="ec05-cyc-s0-p6" data-part="" data-kind="wire" data-a="m" data-b="e"><path class="kd-wire" d="M420 196L300 196"/></g><g class="kd-part kd-part-wire" id="ec05-cyc-s0-p7" data-part="" data-kind="wire" data-a="e" data-b="gnd"><path class="kd-wire" d="M300 196L60 196"/></g><circle class="kd-dot" cx="300" cy="76" r="3"/><circle class="kd-dot" cx="300" cy="196" r="3"/><path class="kd-ground" d="M60 196L60 208M48 208L72 208M52 213L68 213M56 218L64 218"/></g></svg>
+</div>
+<p>The plots follow the energy while C1 fills: given, the energy V1 has given; stored, the energy in C1; and heat, given off in R1. Energy is counted in joules (J); 1 fJ, a femtojoule, is 10<sup>-15</sup> J.</p>
+<div class="panel kpic" id="ec05-player" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<div class="kpair">
+<div class="kscroll" tabindex="0" role="group" aria-label="Plot with R1 = 5 kilohm; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-plot" id="ec05-q" viewBox="0 0 533.2 348" role="img" aria-label="Energy against time while C1 charges through R1 = 5 kilohm, from 0 to 100 ps. The energy V1 has given rises to 2 fJ; the energy stored in C1 and the heat in R1 each rise to 1 fJ, the heat faster at first. The heat reaches 0.9 fJ at 11.5 ps. Drawn to explain; not a simulation run."><g class="kd-pl-state" id="ec05-q-s0" data-state="0"><text class="kd-pl-caption" x="4" y="16" text-anchor="start">R1 = 5 kΩ, τ = 10 ps</text><text class="kd-pl-title" x="4" y="42" text-anchor="start">energy</text><text class="kd-pl-title" x="276" y="314" text-anchor="middle">time</text><text class="kd-pl-tick" x="76" y="292" text-anchor="middle">0 s</text><text class="kd-pl-tick" x="156" y="292" text-anchor="middle">20 ps</text><text class="kd-pl-tick" x="236" y="292" text-anchor="middle">40 ps</text><text class="kd-pl-tick" x="316" y="292" text-anchor="middle">60 ps</text><text class="kd-pl-tick" x="396" y="292" text-anchor="middle">80 ps</text><text class="kd-pl-tick" x="476" y="292" text-anchor="middle">100 ps</text><text class="kd-pl-tick" x="68" y="278" text-anchor="end">0 J</text><text class="kd-pl-tick" x="68" y="168" text-anchor="end">1 fJ</text><text class="kd-pl-tick" x="68" y="58" text-anchor="end">2 fJ</text><path class="kd-tick" d="M76 274v5M156 274v5M236 274v5M316 274v5M396 274v5M476 274v5M76 274h-5M76 164h-5M76 54h-5"/><path class="kd-pl-axis" d="M76 54V274H476"/><g class="kd-pl-series" data-series="supply" data-model="rc"><polyline class="kd-pl-curve" points="76,274 86,225.3 96,187.4 106,157.9 116,134.9 126,117 136,103.1 146,92.2 156,83.8 166,77.2 176,72.1 186,68.1 196,65 206,62.5 216,60.6 226,59.2 236,58 246,57.1 256,56.4 266,55.9 276,55.5 286,55.2 296,54.9 306,54.7 316,54.5 326,54.4 336,54.3 346,54.3 356,54.2 366,54.2 376,54.1 386,54.1 396,54.1 406,54.1 416,54 426,54 436,54 446,54 456,54 466,54 476,54"/><text class="kd-pl-name" x="482" y="58" text-anchor="start">given</text></g><g class="kd-pl-series" data-series="stored" data-model="rc"><polyline class="kd-pl-curve" points="76,274 86,268.6 96,257 106,243.4 116,230 126,218 136,207.6 146,198.9 156,191.8 166,186 176,181.3 186,177.6 196,174.7 206,172.4 216,170.5 226,169.1 236,168 246,167.1 256,166.4 266,165.9 276,165.5 286,165.2 296,164.9 306,164.7 316,164.5 326,164.4 336,164.3 346,164.3 356,164.2 366,164.2 376,164.1 386,164.1 396,164.1 406,164.1 416,164 426,164 436,164 446,164 456,164 466,164 476,164"/><text class="kd-pl-name" x="482" y="182" text-anchor="start">stored</text></g><g class="kd-pl-series" data-series="heat" data-model="rc"><polyline class="kd-pl-curve" points="76,274 86,230.7 96,204.5 106,188.5 116,178.9 126,173 136,169.5 146,167.3 156,166 166,165.2 176,164.7 186,164.4 196,164.3 206,164.2 216,164.1 226,164.1 236,164 246,164 256,164 266,164 276,164 286,164 296,164 306,164 316,164 326,164 336,164 346,164 356,164 366,164 376,164 386,164 396,164 406,164 416,164 426,164 436,164 446,164 456,164 466,164 476,164"/><text class="kd-pl-name" x="482" y="168" text-anchor="start">heat</text></g><g class="kd-pl-mark" id="ec05-q-s0-m0" data-series="heat" data-label="0.9 fJ" data-at="11.5 ps" data-value="900 aJ"><path class="kd-pl-guide" d="M122.1 274V175H76"/><circle class="kd-dot" cx="122.1" cy="175" r="3.5"/><text class="kd-pl-ann" x="130.1" y="153" text-anchor="start">0.9 fJ: 11.5 ps</text></g></g><text class="kd-note" x="4" y="340" text-anchor="start">Drawn to explain; not a simulation run</text></svg>
+</div>
+<div data-kit-answer>
+<div class="kscroll" tabindex="0" role="group" aria-label="Plot with R1 = 10 kilohm; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-plot" id="ec05-a" viewBox="0 0 533.2 348" role="img" aria-label="The same with R1 doubled to 10 kilohm. The curves rise half as fast: the heat reaches 0.9 fJ at 23 ps instead of 11.5 ps, but it still ends at 1 fJ, and the energy given still heads for 2 fJ. Drawn to explain; not a simulation run."><g class="kd-pl-state" id="ec05-a-s0" data-state="0"><text class="kd-pl-caption" x="4" y="16" text-anchor="start">R1 = 10 kΩ, τ = 20 ps</text><text class="kd-pl-title" x="4" y="42" text-anchor="start">energy</text><text class="kd-pl-title" x="276" y="314" text-anchor="middle">time</text><text class="kd-pl-tick" x="76" y="292" text-anchor="middle">0 s</text><text class="kd-pl-tick" x="156" y="292" text-anchor="middle">20 ps</text><text class="kd-pl-tick" x="236" y="292" text-anchor="middle">40 ps</text><text class="kd-pl-tick" x="316" y="292" text-anchor="middle">60 ps</text><text class="kd-pl-tick" x="396" y="292" text-anchor="middle">80 ps</text><text class="kd-pl-tick" x="476" y="292" text-anchor="middle">100 ps</text><text class="kd-pl-tick" x="68" y="278" text-anchor="end">0 J</text><text class="kd-pl-tick" x="68" y="168" text-anchor="end">1 fJ</text><text class="kd-pl-tick" x="68" y="58" text-anchor="end">2 fJ</text><path class="kd-tick" d="M76 274v5M156 274v5M236 274v5M316 274v5M396 274v5M476 274v5M76 274h-5M76 164h-5M76 54h-5"/><path class="kd-pl-axis" d="M76 54V274H476"/><g class="kd-pl-series" data-series="supply" data-model="rc"><polyline class="kd-pl-curve" points="76,274 86,248.1 96,225.3 106,205.2 116,187.4 126,171.8 136,157.9 146,145.7 156,134.9 166,125.4 176,117 186,109.6 196,103.1 206,97.3 216,92.2 226,87.7 236,83.8 246,80.3 256,77.2 266,74.5 276,72.1 286,69.9 296,68.1 306,66.4 316,65 326,63.7 336,62.5 346,61.5 356,60.6 366,59.9 376,59.2 386,58.6 396,58 406,57.6 416,57.1 426,56.8 436,56.4 446,56.2 456,55.9 466,55.7 476,55.5"/><text class="kd-pl-name" x="482" y="59.5" text-anchor="start">given</text></g><g class="kd-pl-series" data-series="stored" data-model="rc"><polyline class="kd-pl-curve" points="76,274 86,272.5 96,268.6 106,263.2 116,257 126,250.2 136,243.4 146,236.6 156,230 166,223.8 176,218 186,212.6 196,207.6 206,203.1 216,198.9 226,195.2 236,191.8 246,188.7 256,186 266,183.5 276,181.3 286,179.4 296,177.6 306,176.1 316,174.7 326,173.5 336,172.4 346,171.4 356,170.5 366,169.8 376,169.1 386,168.5 396,168 406,167.5 416,167.1 426,166.8 436,166.4 446,166.1 456,165.9 466,165.7 476,165.5"/><text class="kd-pl-name" x="482" y="182" text-anchor="start">stored</text></g><g class="kd-pl-series" data-series="heat" data-model="rc"><polyline class="kd-pl-curve" points="76,274 86,249.7 96,230.7 106,216 116,204.5 126,195.5 136,188.5 146,183.1 156,178.9 166,175.6 176,173 186,171 196,169.5 206,168.3 216,167.3 226,166.6 236,166 246,165.6 256,165.2 266,165 276,164.7 286,164.6 296,164.4 306,164.4 316,164.3 326,164.2 336,164.2 346,164.1 356,164.1 366,164.1 376,164.1 386,164 396,164 406,164 416,164 426,164 436,164 446,164 456,164 466,164 476,164"/><text class="kd-pl-name" x="482" y="168" text-anchor="start">heat</text></g><g class="kd-pl-mark" id="ec05-a-s0-m0" data-series="heat" data-label="0.9 fJ" data-at="23 ps" data-value="900 aJ"><path class="kd-pl-guide" d="M168.1 274V175H76"/><circle class="kd-dot" cx="168.1" cy="175" r="3.5"/><text class="kd-pl-ann" x="176.1" y="153" text-anchor="start">0.9 fJ: 23 ps</text></g></g><text class="kd-note" x="4" y="340" text-anchor="start">Drawn to explain; not a simulation run</text></svg>
+</div>
+</div>
+</div>
+<ol data-kit-steps data-kit-answer>
+<li>Still 1 fJ. Doubling R1 doubles &tau; to 20 ps, so every curve rises half as fast: the heat reaches 0.9 fJ at about 23 ps, not about 11.5 ps. The totals do not change. R1 sets how fast, not how much.</li>
+<li>Why: whatever R1 is, the same charge, Q = C &times; V = 2 fC, leaves V1 at its full 1 V, so V1 gives Q &times; V = 2 fJ. C1 keeps 1 fJ of it; the other 1 fJ can only have become heat in R1.</li>
+<li>Now S1 opens and S2 closes. C1 empties through R2, and the 1 fJ it stored becomes heat in R2, whatever R2 is. V1 gives nothing.</li>
+<li>One full cycle, empty to full to empty, took 2 fJ from V1 and turned all of it into heat: 1 fJ in R1 and 1 fJ in R2. C1 is back where it started.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the energy">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">10 k&Omega;</button>
+<button type="button" data-kit-at="1">Why</button>
+<button type="button" data-kit-at="2">Emptying</button>
+<button type="button" data-kit-at="3">Full cycle</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">With R1 = 5 k&Omega;, V1 gives 2 fJ: C1 stores 1 fJ and R1 gives off 1 fJ as heat. Predict how much heat R1 gives off in all if R1 is doubled to 10 k&Omega;, then press Next.</p>
+</div>
+</div>
+<p class="cap">Every curve and mark is computed from the RC charging equations when the page is built. The values are a teaching model, not a real process. Simplified model: full charge and discharge, no current through both switches at once.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Power is energy per second</h2>
+<p><dfn id="term-energy">Energy</dfn> is what lets something do work: lift a weight, push a charge, warm a wire. It is measured in the <dfn id="term-joule">joule</dfn> (J), the work of a 1 newton force pushing through 1 metre. As Charge, voltage and current showed, a charge Q that moves across a voltage V gains or gives up E = Q &times; V.</p>
+<p><dfn id="term-power">Power</dfn> is how fast energy is given or used: the energy per second. Its unit is the <dfn id="term-watt">watt</dfn> (W): 1 W is 1 J each second. So the energy used in a time t is</p>
+<p class="mono">E = P &times; t.</p>
+<p>A current I moves a charge Q = I &times; t in a time t. Across a voltage V that charge gives up Q &times; V = V &times; I &times; t, so the power is</p>
+<p class="mono">P = V &times; I.</p>
+<p>This holds for any part, a source, a resistor, a capacitor or a whole chip, with V the voltage across the part and I the current through it.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>A resistor turns energy into heat</h2>
+<p>In a resistor, the energy the charge gives up becomes heat. With Ohm's law, V = I &times; R (from Resistance and Ohm's law), its power can be written three ways:</p>
+<p class="mono">P = V &times; I = I<sup>2</sup> &times; R = V<sup>2</sup> / R.</p>
+<p>The last two use Ohm's law, so they hold only for a resistor; P = V &times; I holds for any part. With 1.0 V across 2 k&Omega;, I = 0.5 mA and P = 1.0 V &times; 0.5 mA = 0.5 mW, and V<sup>2</sup> / R = 1 / 2000 W gives the same. Double the voltage and the current doubles too, so the power grows four times.</p>
+<p>Heat that is not carried away makes a part hotter. That is why resistors are rated for the power they can take, and why a chip needs a package and cooling that carry its heat away.</p>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Filling a capacitor takes C &times; V<sup>2</sup> from the supply</h2>
+<p>Fill an empty capacitor C through a resistor from a source that holds a fixed voltage V, and wait until the capacitor is full, at V. The charge that moves is Q = C &times; V, and all of it leaves the source at the source's full voltage V, so the source gives</p>
+<p class="mono">E = Q &times; V = C &times; V<sup>2</sup>.</p>
+<p>The capacitor keeps only half. As charge arrives its voltage climbs from 0 to V, so on average the charge was lifted through only V / 2, and the stored energy is Q &times; V / 2 = C &times; V<sup>2</sup> / 2. The other half, C &times; V<sup>2</sup> / 2, became heat in the resistor on the way. The resistance is in neither answer, as long as the capacitor has time to fill: a bigger R makes the filling slower (&tau; = R &times; C), not cheaper, as the picture showed.</p>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Emptying it turns the stored half into heat</h2>
+<p>Empty the full capacitor through a resistor and the source gives nothing: the stored C &times; V<sup>2</sup> / 2 becomes heat in that resistor. So each charge and discharge, 0 to 1 to 0, takes C &times; V<sup>2</sup> from the supply and turns all of it into heat, half while charging and half while discharging. Keep the two numbers apart: C &times; V<sup>2</sup> / 2 is what a full capacitor holds; C &times; V<sup>2</sup> is what one charge and discharge draws from the supply.</p>
+<p>On a chip, each <a href="/knowledge/gates-and-truth-tables/#term-logic-gate">logic gate</a> drives a node: its output wire and the gate inputs the wire feeds, which together act as a small capacitor to ground. The <a href="/knowledge/inside-a-chip/#term-transistors">transistors</a> that join the node to VDD play S1 and R1, and those that join it to ground play S2 and R2.</p>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Dynamic power: &alpha; &times; C &times; V<sup>2</sup> &times; f</h2>
+<p>A chip's logic switches in steps, or cycles, set by its clock: f of them each second, counted in hertz (Hz), its <a href="/knowledge/clock-signal/#term-clock-frequency">clock frequency</a>. 1 GHz is 10<sup>9</sup> cycles each second. (f alone is this rate; the f in fF and fJ is the prefix femto.) Not every node switches every cycle. The <dfn id="term-activity-factor">activity factor</dfn>, &alpha;, is the share of cycles in which a node charges from 0 to 1. Each charge, with the discharge that follows it, costs C &times; V<sup>2</sup>, so on average the node draws</p>
+<p class="mono">P = &alpha; &times; C &times; V<sup>2</sup> &times; f.</p>
+<p>That is the node's <dfn id="term-dynamic-power">dynamic power</dfn>: power drawn because wires switch between 0 and 1, mostly to charge and discharge capacitance. A chip's dynamic power is the sum over its nodes. It is a model, not a law of nature: &alpha; and C are averages that depend on what the chip is doing.</p>
+<p>The square is what a common mistake misses: halving the supply voltage does not halve the power. Each charge then costs a quarter as much, so dynamic power falls to a quarter. Halving f instead halves the power, but each operation costs the same energy as before; the work just takes twice as long.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: other ways to count, and to cut</summary>
+<p>Some texts count every switch, up or down, at C &times; V<sup>2</sup> / 2 each, with an activity in switches per cycle. A node that charges once and discharges once makes two switches, 2 &times; C &times; V<sup>2</sup> / 2 = C &times; V<sup>2</sup>, the same as one charge counted here: use one way throughout. To cut dynamic power, switch less, drive less capacitance, lower the voltage or lower the rate. A lower voltage also makes transistors slower, so the rate usually has to come down with it. Left out here: while a gate switches, its transistors to VDD and to ground can both be partly on for a moment, and a short-circuit current flows straight through them.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-6">
+<div class="wrap">
+<h2>Static power: the current that leaks</h2>
+<p>Stop every node and the dynamic power is zero, but the chip still draws power. A transistor that is off is not a perfect open switch: a small current, <dfn id="term-leakage">leakage</dfn>, still flows through it. Leakage flows whether or not anything switches, and the power it draws, V &times; I, is the chip's <dfn id="term-static-power">static power</dfn>: power drawn while nothing switches. It does not depend on f, and it too becomes heat. In this lesson's model, a chip's power is its dynamic power plus its static power.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: where leakage flows, and heat</summary>
+<p>Leakage has more than one path, named here only: a small current through the transistor itself while it is off, a current through the very thin insulator inside it, and a current from its terminals into the silicon beneath. Leakage, above all the current through the transistor while it is off, rises steeply with temperature, so a hot chip leaks more, and the extra heat warms it further; heat removal matters for that reason too. This lesson treats leakage as one fixed number.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Worked example: a resistor, one node and a whole chip</h2>
+<ol>
+<li>1.0 V across 2 k&Omega;: I = 0.5 mA and P = 0.5 mW. For an hour, 3600 s: E = P &times; t = 0.5 &times; 10<sup>-3</sup> W &times; 3600 s = 1.8 J.</li>
+<li>A 2 fF node at 1.0 V: each charge takes C &times; V<sup>2</sup> = 2 fJ from the supply. 1 fJ becomes heat while it charges, and the stored 1 fJ becomes heat when it discharges.</li>
+<li>At &alpha; = 0.1 and f = 1 GHz: P = 0.1 &times; 2 &times; 10<sup>-15</sup> F &times; (1.0 V)<sup>2</sup> &times; 10<sup>9</sup> Hz = 0.2 &micro;W.</li>
+<li>10<sup>8</sup> such nodes: 10<sup>8</sup> &times; 0.2 &micro;W = 20 W. At 0.5 V instead of 1.0 V: a quarter, 5 W.</li>
+<li>Leakage of 10 nA per gate at 1.0 V, for 10<sup>8</sup> gates: 10<sup>8</sup> &times; 10 nA &times; 1.0 V = 1 W, with nothing switching at all.</li>
+</ol>
+<p class="cap">Teaching model, not a real process. Simplified model: full charge and discharge, no current through both switches at once, leakage one fixed number.</p>
+</div>
+</section>
+<section class="band" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Change the supply voltage and the rate for the worked example's nodes (&alpha; = 0.1, C = 2 fF, 10<sup>8</sup> of them; a teaching model, not a real process), and compare the power. Step through the four stored settings, or pick one.</p>
+<div class="panel kpic" id="ec05-try" data-kit="stepper" data-kit-count="Setting {k} of {n}.">
+<ol data-kit-steps>
+<li>1.0 V, 1 GHz: 0.2 &micro;W per node, 20 W in all.</li>
+<li>1.0 V, 0.5 GHz: 0.1 &micro;W per node, 10 W. Half the rate, half the power.</li>
+<li>0.5 V, 1 GHz: 0.05 &micro;W per node, 5 W. Half the voltage, a quarter of the power.</li>
+<li>0.5 V, 0.5 GHz: 0.025 &micro;W per node, 2.5 W. An eighth of the power, but each operation also takes twice as long.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Choose a voltage and a rate">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">1.0 V, 1 GHz</button>
+<button type="button" data-kit-at="1">1.0 V, 0.5 GHz</button>
+<button type="button" data-kit-at="2">0.5 V, 1 GHz</button>
+<button type="button" data-kit-at="3">0.5 V, 0.5 GHz</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Pick a setting, or press Next.</p>
+</div>
+</div>
+<div class="quiz kone">
+<details><summary>What to look for</summary><p>Halving f halves the power; halving V quarters it. The energy of each charge, C &times; V<sup>2</sup>, depends on V only, so lowering f saves power but not energy per operation, while lowering V saves both.</p></details>
+</div>
+</div>
+</section>
+<section class="band alt" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept. The numbers are a teaching model, not a real process.</p>
+<fieldset class="kit-q">
+<legend>A current of 3 mA flows through a 200 &Omega; resistor. What power does it turn into heat?</legend>
+<label><input type="radio" name="q1" value="a"> 0.6 mW</label>
+<label><input type="radio" name="q1" value="b"> 1.8 mW</label>
+<label><input type="radio" name="q1" value="c"> 15 &micro;W</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 3 mA &times; 200 &Omega; = 0.6 V is the voltage across it. Multiply by the current again: 0.6 V &times; 3 mA = 1.8 mW.</li>
+<li data-kit-for="b" data-kit-right>Yes. P = I<sup>2</sup> &times; R = (3 &times; 10<sup>-3</sup> A)<sup>2</sup> &times; 200 &Omega; = 1.8 &times; 10<sup>-3</sup> W = 1.8 mW.</li>
+<li data-kit-for="c">Not quite: that divides the current by the resistance. For a resistor, P = I<sup>2</sup> &times; R.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A 5 fF node is charged from 0 to 0.8 V. How much energy does the supply give, and how much of it becomes heat while charging?</legend>
+<label><input type="radio" name="q2" value="a"> 3.2 fJ given, 1.6 fJ heat</label>
+<label><input type="radio" name="q2" value="b"> 1.6 fJ given, no heat</label>
+<label><input type="radio" name="q2" value="c"> 4 fJ given, 2 fJ heat</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. C &times; V<sup>2</sup> = 5 fF &times; 0.64 V<sup>2</sup> = 3.2 fJ from the supply; half, 1.6 fJ, is stored and half becomes heat in the resistance.</li>
+<li data-kit-for="b">Not quite: 1.6 fJ is what the node stores. The supply gives twice that, and the difference becomes heat.</li>
+<li data-kit-for="c">Not quite: 5 fF &times; 0.8 V = 4 fC is the charge. The energy is that charge times the voltage: 4 fC &times; 0.8 V = 3.2 fJ.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A chip's supply is lowered from 1.2 V to 0.6 V; &alpha;, C and f stay the same. What happens to its dynamic power?</legend>
+<label><input type="radio" name="q3" value="a"> It halves</label>
+<label><input type="radio" name="q3" value="b"> It falls to a quarter</label>
+<label><input type="radio" name="q3" value="c"> It stays the same</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: dynamic power goes with V<sup>2</sup>, not V. Half the voltage gives (1/2)<sup>2</sup> = a quarter.</li>
+<li data-kit-for="b" data-kit-right>Yes. (0.6 / 1.2)<sup>2</sup> = 1/4: each charge costs a quarter of the energy, and the rate is the same.</li>
+<li data-kit-for="c">Not quite: each charge costs C &times; V<sup>2</sup>, so a lower V means less energy per charge.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A node has &alpha; = 0.2 and C = 10 fF, on a 1 V supply at f = 500 MHz. What is its dynamic power?</legend>
+<label><input type="radio" name="q4" value="a"> 0.5 &micro;W</label>
+<label><input type="radio" name="q4" value="b"> 5 &micro;W</label>
+<label><input type="radio" name="q4" value="c"> 1 &micro;W</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: that counts only the C &times; V<sup>2</sup> / 2 stored. Each charge and discharge draws C &times; V<sup>2</sup> from the supply.</li>
+<li data-kit-for="b">Not quite: that leaves out &alpha;. The node charges in only a fifth of the cycles.</li>
+<li data-kit-for="c" data-kit-right>Yes. 0.2 &times; 10 &times; 10<sup>-15</sup> F &times; (1 V)<sup>2</sup> &times; 5 &times; 10<sup>8</sup> Hz = 10<sup>-6</sup> W = 1 &micro;W.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A chip is powered but nothing in it switches. What power does it still draw?</legend>
+<label><input type="radio" name="q5" value="a"> None: no switching, no power</label>
+<label><input type="radio" name="q5" value="b"> Static power, from leakage</label>
+<label><input type="radio" name="q5" value="c"> Dynamic power at its last rate</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: transistors that are off still leak a small current, and V &times; I of it is power.</li>
+<li data-kit-for="b" data-kit-right>Yes. With nothing switching the dynamic power is zero, but leakage still flows, and its power becomes heat.</li>
+<li data-kit-for="c">Not quite: dynamic power is drawn only when nodes charge. With no switching, &alpha; is 0.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From Capacitors store charge: a 6 fF capacitor is charged to 0.5 V. How much charge does it hold?</legend>
+<label><input type="radio" name="q6" value="a"> 3 fC</label>
+<label><input type="radio" name="q6" value="b"> 12 fC</label>
+<label><input type="radio" name="q6" value="c"> 1.5 fC</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. Q = C &times; V = 6 fF &times; 0.5 V = 3 fC.</li>
+<li data-kit-for="b">Not quite: that divides C by V. Charge is capacitance times voltage.</li>
+<li data-kit-for="c">Not quite: 6 fF &times; (0.5 V)<sup>2</sup> = 1.5 fJ is an energy, C &times; V<sup>2</sup>, not a charge.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>Power is energy per second, in watts: P = V &times; I for any part, and E = P &times; t. For a resistor, P = I<sup>2</sup> &times; R = V<sup>2</sup> / R, and all of it becomes heat.</li>
+<li>Filling a capacitor fully from a fixed supply takes C &times; V<sup>2</sup> and stores half; the other half heats the resistor, whatever its size. Emptying it turns the stored half into heat.</li>
+<li>Dynamic power, &alpha; &times; C &times; V<sup>2</sup> &times; f, goes with V<sup>2</sup>: half the voltage, a quarter of the power. Static power, from leakage, flows even when nothing switches.</li>
+</ul>
+</div>
+</section>
+<section class="band alt" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-energy">Energy</a></li>
+<li><a href="#term-joule">joule</a></li>
+<li><a href="#term-power">Power</a></li>
+<li><a href="#term-watt">watt</a></li>
+<li><a href="#term-activity-factor">activity factor</a></li>
+<li><a href="#term-dynamic-power">dynamic power</a></li>
+<li><a href="#term-leakage">leakage</a></li>
+<li><a href="#term-static-power">static power</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(7)</span></summary>
+<ol>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_2.html">Lessons in Electric Circuits, Volume I (DC), chapter 2: Ohm's Law</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_13.html">Lessons in Electric Circuits, Volume I (DC), chapter 13: Capacitors</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_16.html">Lessons in Electric Circuits, Volume I (DC), chapter 16: RC and L/R Time Constants</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/84f4b553fc6a1ddd7007465041c4e213_6002_l12.pdf">6.002 Circuits and Electronics, lecture 12: Capacitors and First-Order Systems</a>, MIT OpenCourseWare, Spring 2007. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/62cc78db14ad37dede55c361711ba2ae_6002_l22.pdf">6.002 Circuits and Electronics, lecture 22: Energy and Power</a>, MIT OpenCourseWare, Spring 2007. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-884-complex-digital-systems-spring-2005/a5b7f72687b2d269fed647330d539f48_l11_power.pdf">6.884 Complex Digital Systems, lecture 11: Power</a>, MIT OpenCourseWare, Spring 2005. Read on 9 December 2026.</li>
+<li><a href="https://ocw.ece.cornell.edu/files/2019/06/4740_lecture08-CMOS-fabrication.pdf">ECE 4740 Digital VLSI Design, lecture 8: Static Power Consumption and CMOS Fabrication</a>, Cornell ECE Open Courseware, 2018. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 5 of 7 in Electricity for chips</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

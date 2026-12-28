@@ -11,10 +11,15 @@
 * The registry: a test adds a kind (solved, and drawn only) without editing the core.
 * Both formats, byte-for-byte determinism, ``folder --check``, and every committed drawing under
   knowledge-src unchanged.
+* ``--phone``: no two label boxes meet (worked out from the SVG's own geometry), the text is at least
+  12 px when the picture is 315 px wide (a lesson on a 390 px phone), a crowded layout is refused, and
+  without the option every drawing keeps the bytes it had before it. ``--answer`` marks exactly the
+  named parts' readings, in the picture and in the table.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -453,3 +458,171 @@ def test_the_committed_example_is_ec01s_loop() -> None:
 @pytest.mark.parametrize("folder", sorted(p.parent.name for p in (ROOT / "knowledge-src").glob("*/run.toml")))
 def test_every_committed_drawing_is_unchanged(folder: str) -> None:
     assert kd.run_folder(ROOT / "knowledge-src" / folder, check=True) == 0
+
+
+# --- the phone layout and --answer ------------------------------------------------------------------
+
+# The divider with its resistors two grid units from the source, room for their labels on a phone.
+SPREAD = DIVIDER.replace('"t1", x = 1', '"t1", x = 2').replace('"mid", x = 1', '"mid", x = 2').replace(
+    '"b1", x = 1', '"b1", x = 2')
+PHONE = {"ec01": EC01, "spread": SPREAD, "chain": CHAIN, "wire": WIRE, "capacitor": capacitor(value=2e-15)}
+
+
+def test_without_the_new_options_every_drawing_keeps_its_bytes() -> None:
+    """sha256 of the svg then the html of each test circuit, as drawn by the drawer on main before
+    ``--phone`` and ``--answer`` existed."""
+    before = {
+        "capacitor": "a1e5e6d6cf9a7a65f279a88c64ca72530448c16c8e5c7233bf5aae2c5fdf140a",
+        "chain": "b90e1edd2fbef075eb5b0271d27128b8051bc33d360ff0e12ee9d04548e0d1a4",
+        "divider": "5ac2ccee104089d4099c80b4971a66df8d9466817ebc1edc3fd3317ee658eb54",
+        "ec01": "b8fd76a6441b8547bfbe20041a5066abb2be692416c02ce63dbd259cec065278",
+        "parallel": "c4172b4c5051756f986932ca852faa76b11f9ffa1c0a48a40fbf0363f81c02b4",
+        "wire": "706cf30c1fedd8b8966d16e0fd9edf0e695bfe0734ad060b3fdd432de5d89db7",
+    }
+    for name, want in before.items():
+        sch = kd.schematic_from_toml(SOLVED[name])
+        drawn = kd.schematic_svg(sch, "s", "A circuit") + kd.schematic_html(sch, "s", "A circuit")
+        assert hashlib.sha256(drawn.encode()).hexdigest() == want, name
+
+
+def phone(text: str, tmp_path: Path, *extra: str, fmt: str = "svg") -> str:
+    (tmp_path / "c.toml").write_text(text, encoding="utf-8")
+    argv = ["schematic", "--schematic", "c.toml", "--id", "ph", "--label", "A circuit", "--format", fmt]
+    return kd.render(kd.parse(argv + (["--phone"] if fmt == "svg" else []) + list(extra)), base=tmp_path)
+
+
+def label_boxes(svg: str) -> dict[str, list[tuple[str, tuple[float, float, float, float]]]]:
+    """Each state's labels with their boxes, from the SVG alone: x, y, text-anchor and font-size of
+    every text but a meter's letter."""
+    root = ET.fromstring(svg)
+    out = {}
+    for g in root.iter(f"{SVG}g"):
+        if "kd-sch-state" not in (g.get("class") or ""):
+            continue
+        out[g.get("id")] = [(t.text, kd._text_box(float(t.get("x")), float(t.get("y")), t.get("text-anchor"),
+                                                   t.text, float(t.get("font-size"))))
+                            for t in g.iter(f"{SVG}text") if t.get("class") != "kd-sch-m"]
+    return out
+
+
+@pytest.mark.parametrize("name", sorted(PHONE))
+def test_in_the_phone_layout_no_two_labels_meet(name: str, tmp_path: Path) -> None:
+    svg = phone(PHONE[name], tmp_path)
+    states = label_boxes(svg)
+    assert len(states) == len(kd.schematic_from_toml(PHONE[name]).states)
+    for labels in states.values():
+        assert labels
+        for j, (text, box) in enumerate(labels):
+            for other, b in labels[:j]:
+                assert not (box[0] < b[2] and b[0] < box[2] and box[1] < b[3] and b[1] < box[3]), (text, other)
+    _assert_accessible(svg, "A circuit")
+    assert phone(PHONE[name], tmp_path) == svg
+
+
+@pytest.mark.parametrize("name", sorted(PHONE))
+def test_in_the_phone_layout_text_is_12_px_on_a_390_px_phone(name: str, tmp_path: Path) -> None:
+    root = ET.fromstring(phone(PHONE[name], tmp_path))
+    width = float(root.get("viewBox").split()[2])
+    sizes = {float(t.get("font-size")) for t in root.iter(f"{SVG}text") if t.get("class") != "kd-sch-m"}
+    assert len(sizes) == 1 and sizes.pop() * kd.SCH_PHONE_PX / width >= kd.SCH_PHONE_TEXT
+
+
+def test_ec01s_phone_layout_puts_names_values_and_readings_on_lines_of_their_own(tmp_path: Path) -> None:
+    root = ET.fromstring(phone(EC01, tmp_path))
+    first = next(g for g in root.iter(f"{SVG}g") if g.get("id") == "ph-s0")
+    lines = {g.get("data-part"): [(t.get("class"), t.text) for t in g.iter(f"{SVG}text")
+                                  if t.get("class") != "kd-sch-m"] for g in first.iter(f"{SVG}g") if g.get("data-part")}
+    assert lines["S1"] == [("kd-sch-name", "S1"), ("kd-sch-val", "closed")]
+    assert lines["A1"] == [("kd-sch-name", "A1"), ("kd-sch-read", "3 mA")]
+    assert lines["R1"] == [("kd-sch-name", "R1"), ("kd-sch-val", "500 Ω"), ("kd-sch-read", "I = 3 mA")]
+    assert lines["V1"] == [("kd-sch-name", "V1"), ("kd-sch-val", "1.5 V"), ("kd-sch-read", "I = 3 mA")]
+    second = next(g for g in root.iter(f"{SVG}g") if g.get("id") == "ph-s1")
+    assert sorted(t.text for t in second.iter(f"{SVG}text") if t.get("class") == "kd-sch-v") == ["0 V", "1.5 V"]
+
+
+def test_a_crowded_phone_layout_is_refused(tmp_path: Path) -> None:
+    for text in (PARALLEL, DIVIDER):
+        with pytest.raises(ValueError, match="in the phone layout .* touches .*spread the nodes"):
+            phone(text, tmp_path)
+
+
+def marked(svg: str) -> list[tuple[str, str, str]]:
+    """Every marked element: (its part, or "node", its class, its text or "arrow")."""
+    root = ET.fromstring(svg)
+    out = []
+    for g in root.iter(f"{SVG}g"):
+        if "kd-sch-state" in (g.get("class") or ""):
+            for e in g:
+                for x in e.iter():
+                    if x.get("data-kit-answer") is not None:
+                        who = e.get("data-part") or "node"
+                        out.append((who, x.get("class"), x.text if x.tag == f"{SVG}text" else "arrow"))
+    return out
+
+
+def test_answer_marks_exactly_the_named_parts_readings(tmp_path: Path) -> None:
+    svg = phone(EC01, tmp_path, "--answer", "A1", "--answer", "R1")
+    assert sorted(marked(svg)) == sorted([
+        ("A1", "kd-sch-read", "3 mA"), ("A1", "kd-sch-read", "0 A"),
+        ("R1", "kd-sch-read", "I = 3 mA"), ("R1", "kd-sch-read", "I = 0 A"), ("R1", "kd-sch-i", "arrow")])
+    assert svg.count('data-kit-answer=""') == 5
+    assert phone(EC01, tmp_path, "--answer", "A1,R1") == svg
+    unmarked = phone(EC01, tmp_path)
+    assert svg.replace(' data-kit-answer=""', "") == unmarked and marked(unmarked) == []
+
+
+def test_answer_all_marks_every_solved_value_and_nothing_given(tmp_path: Path) -> None:
+    svg = phone(EC01, tmp_path, "--answer", "all")
+    marks = marked(svg)
+    root = ET.fromstring(svg)
+    solved = [t for t in root.iter(f"{SVG}text") if t.get("class") in ("kd-sch-read", "kd-sch-v")]
+    arrows = [g for g in root.iter(f"{SVG}g") if g.get("class") == "kd-sch-i"]
+    assert len(marks) == len(solved) + len(arrows) == 15
+    assert {c for _, c, _ in marks} == {"kd-sch-read", "kd-sch-v", "kd-sch-i"}
+    given = [t for t in root.iter(f"{SVG}text") if t.get("class") in ("kd-sch-name", "kd-sch-val", "kd-sch-caption")]
+    assert given and all(t.get("data-kit-answer") is None for t in given)
+    held = phone(EC01, tmp_path, "--answer", "all", "--answer-for", "ec01-player")
+    assert held.count('data-kit-answer="ec01-player"') == 15 and 'data-kit-answer=""' not in held
+
+
+def test_answer_marks_the_same_values_in_the_table(tmp_path: Path) -> None:
+    table = phone(EC01, tmp_path, "--answer", "A1,R1", fmt="html")
+    rows = re.findall(r'<tr data-state="\d" data-item="([^"]+)">(.*?)</tr>', table)
+    assert [(item, cell) for item, body in rows for cell in re.findall(r'<td data-kit-answer="">([^<]*)</td>', body)] == [
+        ("A1", "3 mA"), ("R1", "3 mA, a to q"), ("A1", "0 A"), ("R1", "0 A")]
+    assert table.replace(' data-kit-answer=""', "") == phone(EC01, tmp_path, fmt="html")
+    every = phone(EC01, tmp_path, "--answer", "all", fmt="html")  # the 15 of the svg less its 2 arrows
+    assert every.count("data-kit-answer") == 13 and '<td data-kit-answer="">closed</td>' not in every
+    assert '<td data-kit-answer="">1.5 V</td><td></td></tr><tr data-state="0" data-item="V1">' in every
+
+
+@pytest.mark.parametrize("argv, says", [
+    (["--answer", "A1"], "--answer needs --phone"),
+    (["--phone", "--format", "html"], "--phone lays out the svg picture"),
+    (["--answer-for", "p1"], "--answer-for needs --answer"),
+])
+def test_the_new_options_are_refused_out_of_place(argv: list[str], says: str, tmp_path: Path, capsys) -> None:
+    (tmp_path / "c.toml").write_text(EC01, encoding="utf-8")
+    with pytest.raises(SystemExit):
+        kd.parse(["schematic", "--schematic", "c.toml", "--id", "s", "--label", "x"] + argv)
+    assert says in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("text, answer, says", [
+    (EC01, "Z9", "--answer Z9: not a part with a solved reading; these have one: A1, A2, A3, R1, V1"),
+    (EC01, "S1", "--answer S1: not a part with a solved reading"),
+    ("solve = false\n" + spec([node("p", 0, 0), node("gnd", 0, 1)], [part("resistor", "p", "gnd", "R1", value=1)]),
+     "R1", "this file says solve = false"),
+])
+def test_answer_names_a_part_with_a_solved_reading(text: str, answer: str, says: str, tmp_path: Path, capsys) -> None:
+    (tmp_path / "c.toml").write_text(text, encoding="utf-8")
+    assert kd.main(["schematic", "--schematic", str(tmp_path / "c.toml"), "--id", "s", "--label", "x",
+                    "--phone", "--answer", answer]) == 2
+    assert says in capsys.readouterr().err
+
+
+def test_the_committed_phone_example_is_ec01s_loop_with_every_value_held() -> None:
+    svg = (EXAMPLE / "loop-phone-schematic.svg").read_text(encoding="utf-8")
+    assert marked(svg) and {c for _, c, _ in marked(svg)} == {"kd-sch-read", "kd-sch-v", "kd-sch-i"}
+    assert 'data-kit-answer=""' in (EXAMPLE / "loop-phone-schematic.html").read_text(encoding="utf-8")
+    assert kd.run_folder(EXAMPLE, check=True) == 0

@@ -1,0 +1,54 @@
+# ec-05's central picture (docs/knowledge-blueprints/electricity-for-chips.md): C1 = 2 fF charged from 0 to
+# 1.0 V through R1 = 5000 ohm. knowledge_draw.py plot computes, for the rc model, the energy V1 has given
+# (vf c (v - v0)), the energy stored in C1 (c (v^2 - v0^2) / 2) and their difference, the heat in R1.
+# Nothing here is a simulator run, and the drawing says so. Teaching model values.
+samples = 41
+
+[x]
+quantity = "time"
+unit = "s"
+min = 0
+max = 1e-10
+tick = 2e-11
+
+[y]
+quantity = "energy"
+unit = "J"
+min = 0
+max = 2e-15
+tick = 1e-15
+
+[[series]]
+name = "supply"
+label = "given"
+model = "rc"
+quantity = "supply-energy"
+vf = 1.0
+r = 5000
+c = 2e-15
+
+[[series]]
+name = "stored"
+label = "stored"
+model = "rc"
+quantity = "stored-energy"
+vf = 1.0
+r = 5000
+c = 2e-15
+
+[[series]]
+name = "heat"
+label = "heat"
+model = "rc"
+quantity = "heat"
+vf = 1.0
+r = 5000
+c = 2e-15
+
+[[mark]]
+series = "heat"
+label = "0.9 fJ"
+y = 0.9e-15
+
+[[state]]
+name = "R1 = 5 kΩ, τ = 10 ps"
