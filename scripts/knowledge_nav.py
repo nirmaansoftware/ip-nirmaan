@@ -674,12 +674,11 @@ LEARNER = {"a-z": ("A to Z", "Every lesson, course and defined word, in one list
 NOTES_DIR = "notes"
 AZ_SCRIPT = "/knowledge/a-z/filter.js"
 JUMP_SCRIPT = "/knowledge/glossary/jump.js"  # moves an old /knowledge/glossary/#<word> link to its range page
-# The glossary's pages, each a range of the first character of a word's slug (its entry id): "a-l" holds a to l,
-# a range may be one character ("s"). Together they cover 0 to 9 and a to z once; a and m halve the 138 words
-# of 2026-12-09 (69 each), and "0-9" has none, so it writes no page yet. Two pages keep this change within the
-# review's diff size. When a range page nears the 45,000-byte budget (the glossary budget test names it), a
-# later pull request splits that range.
-GLOSSARY_RANGES = ("0-9", "a-l", "m-z")
+# The glossary's pages, each a range of the first character of a word's slug (its entry id): "a-c" holds a to c.
+# Together they cover 0 to 9 and a to z once; a range with no word writes no page. When a range page nears the
+# 45,000-byte budget (the glossary budget test names it), split that range, and redirect its old address in
+# site/vercel.json: jump.js then moves a "#word" link on to the word's new page.
+GLOSSARY_RANGES = ("0-9", "a-c", "d-f", "g-l", "m-r", "s-z")
 DFN = re.compile(r'(?:<(\w+)\b[^>]*\bid="([^"]+)"[^>]*>\s*)?<dfn\b([^>]*)>(.*?)</dfn>', re.S)
 BLOCK = re.compile(r"</?(?:p|li|dd|dt|td|th|h[1-6]|figcaption|div|section|summary|blockquote|ol|ul)\b[^>]*>")
 PROVIDER = {"@type": "Organization", "name": "IP Nirmaan", "url": SITE_URL + "/"}

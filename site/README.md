@@ -608,6 +608,23 @@ checked:
 - **16 Links:** 724 internal links on the ten pages resolve; external links not checked.
 - **10, 20:** not separately checked. No coherence read across the course was done.
 
+Electricity for chips, published 2026-12-28 (the course page `/knowledge/electricity-for-chips/`, its notes and
+lessons ec-01 to ec-07, set live in `scripts/knowledge_catalog/electricity-for-chips.toml`). The glossary's two
+range pages became five (a-c, d-f, g-l, m-r, s-z), and the old addresses redirect to the glossary index. No
+forms, cookies, keys or third-party loads, so items 3 to 5, 8, 15 and 17 to 19 are unchanged. What was and was
+not checked:
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every page under 45,000 bytes of own HTML and script, except A
+  to Z, whose limit is 70,000.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  course, notes, lesson, A to Z and glossary pages (contrast over gradients and images could not be determined);
+  a 360 px run found no sideways scroll, console errors or off-site requests. No keyboard pass.
+- **16 Links:** 7,102 internal links on the 94 public knowledge pages resolve; external links not checked. The
+  redirects are not checked until deployed.
+- **Facts:** ec-06 and ec-07 had their check stopped on 2026-12-09; it was completed only as far as
+  `docs/knowledge-factcheck/` says.
+
 ## Deploying
 
 Deploy on Vercel as its own project with **Root Directory** set to `site`
