@@ -5,9 +5,9 @@ tagline = "Let the machine make legal stimulus, repeat any run, and steer it whe
 outcomes = "say when random stimulus helps, write constraints and spot a broken one, repeat a run from its seed, weight and override values, and catch a randomization that failed."
 
 lessons = [
-  {id = "cr-01", slug = "why-random", title = "Why random", level = "E", status = "planned", tagline = "Tests you wrote cover the cases you thought of. Random ones reach others.", prerequisites = ["svv-02"], kit = ["stepper", "quiz"]},
-  {id = "cr-02", slug = "constraints-and-the-solver", title = "Constraints and the solver", level = "E", status = "planned", tagline = "You state what must be true. A solver finds values that make it true.", prerequisites = ["cr-01"], kit = ["stepper", "quiz"]},
-  {id = "cr-03", slug = "seeds-and-repeatable-runs", title = "Seeds and repeatable runs", level = "E", status = "planned", tagline = "The same seed gives the same run again, which is how a random failure is debugged.", prerequisites = ["cr-01"], kit = ["stepper", "quiz"]},
-  {id = "cr-04", slug = "dist-soft-and-inline-constraints", title = "dist, soft and inline constraints", level = "E", status = "planned", tagline = "Steer how often values appear, set defaults, and add a rule for one call.", prerequisites = ["cr-02"], kit = ["stepper", "quiz"]},
-  {id = "cr-05", slug = "when-randomize-fails", title = "When randomize fails", level = "E", status = "planned", tagline = "Contradicting rules give no values, and the run carries on unless you look.", prerequisites = ["cr-02"], kit = ["stepper", "quiz"]},
+  {id = "cr-01", slug = "why-random", title = "Why random", level = "E", status = "live", tagline = "Tests you wrote cover the cases you thought of. Random ones reach others.", prerequisites = ["svv-02"], kit = ["stepper", "quiz"]},
+  {id = "cr-02", slug = "constraints-and-the-solver", title = "Constraints and the solver", level = "E", status = "live", tagline = "You state what must be true. A solver finds values that make it true.", prerequisites = ["cr-01"], kit = ["stepper", "quiz"]},
+  {id = "cr-03", slug = "seeds-and-repeatable-runs", title = "Seeds and repeatable runs", level = "E", status = "live", tagline = "The same seed gives the same run again, which is how a random failure is debugged.", prerequisites = ["cr-01"], kit = ["stepper", "quiz"]},
+  {id = "cr-04", slug = "dist-soft-and-inline-constraints", title = "dist, soft and inline constraints", level = "E", status = "live", tagline = "Steer how often values appear, set defaults, and add a rule for one call.", prerequisites = ["cr-02"], kit = ["stepper", "quiz"]},
+  {id = "cr-05", slug = "when-randomize-fails", title = "When randomize fails", level = "E", status = "live", tagline = "Contradicting rules give no values, and the run carries on unless you look.", prerequisites = ["cr-02"], kit = ["stepper", "quiz"]},
 ]

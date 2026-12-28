@@ -678,7 +678,7 @@ not checked:
 - **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
   course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
   sideways scroll, console errors or off-site requests. No keyboard pass.
-- **16 Links:** 9462 internal links on the public knowledge pages resolve; external links not checked.
+- **16 Links:** 9,615 internal links on the public knowledge pages resolve; external links not checked.
 - **Facts:** no independent check pass. The five examples under `knowledge-src/` were run with Verilator 5.053; see
   `docs/knowledge-factcheck/`.
 

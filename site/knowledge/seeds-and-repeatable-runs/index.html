@@ -43,10 +43,10 @@
 <script src="/knowledge/kit/v1/quiz.js" defer></script>
 <!-- /knav:kit -->
 <!-- knav:head -->
-<meta name="robots" content="noindex" />
+<link rel="prefetch" href="/knowledge/dist-soft-and-inline-constraints/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Seeds and repeatable runs","item":"https://ip.nirmaan.online/knowledge/seeds-and-repeatable-runs/"}]},{"@type":"LearningResource","name":"Seeds and repeatable runs","description":"The same seed gives the same run again, which is how a random failure is debugged.","url":"https://ip.nirmaan.online/knowledge/seeds-and-repeatable-runs/","educationalLevel":"For engineers","timeRequired":"PT3M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Constrained random","item":"https://ip.nirmaan.online/knowledge/constrained-random/"},{"@type":"ListItem","position":5,"name":"Seeds and repeatable runs","item":"https://ip.nirmaan.online/knowledge/seeds-and-repeatable-runs/"}]},{"@type":"LearningResource","name":"Seeds and repeatable runs","description":"The same seed gives the same run again, which is how a random failure is debugged.","url":"https://ip.nirmaan.online/knowledge/seeds-and-repeatable-runs/","educationalLevel":"For engineers","timeRequired":"PT3M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Constrained random","url":"https://ip.nirmaan.online/knowledge/constrained-random/"}}]}</script>
 <!-- /knav:ld -->
 <style>@layer pages{.kcode{margin:var(--s2) 0;max-width:100%;overflow-x:auto;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}}</style>
 </head>
@@ -125,9 +125,8 @@
 <header class="band hero">
 <div class="wrap">
 <!-- knav:crumbs -->
-<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Constrained random</li><li aria-current="page">Seeds and repeatable runs</li></ol></nav>
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/constrained-random/">Constrained random</a></li><li aria-current="page">Seeds and repeatable runs</li></ol></nav>
 <p class="eyebrow">Lesson 3 of 5 in Constrained random · About 3 minutes · For engineers</p>
-<p class="kdraft">Draft: this lesson belongs to Constrained random, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Seeds and repeatable runs</h1>
@@ -142,7 +141,7 @@
 </div>
 <div class="kbefore" id="before">
 <!-- knav:before -->
-<p><b>Before this:</b> Why random.</p>
+<p><b>Before this:</b> <a href="/knowledge/why-random/">Why random</a>.</p>
 <!-- /knav:before -->
 </div>
 </div>
@@ -333,9 +332,10 @@ seed 9: lengths: 4 4 7 14 1 2</code></pre>
 </div>
 <nav class="pager" aria-label="Previous and next lesson">
 <div class="wrap">
-<p class="pager__where">Lesson 3 of 5 in Constrained random</p>
+<p class="pager__where">Lesson 3 of 5 in <a href="/knowledge/constrained-random/">Constrained random</a></p>
 <div class="kpager">
-<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+<a class="kpager__link kpager__prev" href="/knowledge/constraints-and-the-solver/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">Constraints and the solver</b><span class="kpager__teaser">You state what must be true. A solver finds values that make it true.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/dist-soft-and-inline-constraints/" rel="next"><span class="kpager__dir">Next</span><b class="kpager__name">dist, soft and inline constraints</b><span class="kpager__teaser">Steer how often values appear, set defaults, and add a rule for one call.</span></a>
 </div>
 </div>
 </nav>

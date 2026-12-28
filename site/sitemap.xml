@@ -292,6 +292,24 @@
     <loc>https://ip.nirmaan.online/knowledge/testbenches-in-python-with-cocotb/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/constrained-random/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/why-random/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/constraints-and-the-solver/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/seeds-and-repeatable-runs/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/dist-soft-and-inline-constraints/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/when-randomize-fails/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/functional-coverage/</loc>
   </url>
   <url>
@@ -380,6 +398,9 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/systemverilog-for-verification/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/constrained-random/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/functional-coverage/</loc>
