@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A signal is a voltage: analog and digital · IP Nirmaan Knowledge</title>
+<meta name="description" content="One wire, one voltage, and two ways to read it.">
+<link rel="canonical" href="https://ip.nirmaan.online/knowledge/analog-and-digital/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IP Nirmaan">
+<meta property="og:url" content="https://ip.nirmaan.online/knowledge/analog-and-digital/">
+<meta property="og:title" content="A signal is a voltage: analog and digital">
+<meta property="og:description" content="One wire, one voltage, and two ways to read it.">
+<meta property="og:image" content="https://ip.nirmaan.online/og-image.png">
+<meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/nirmaan.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/knowledge/explainer.css">
+<style>
+/* Layout only, no motion: plots keep a readable size and scroll sideways on a phone; the dividing line dashed. */
+@layer pages {
+  .kpic svg.kd-plot { min-width: 28rem; max-width: 36rem; font-family: var(--mono); font-size: 12px; }
+  .kpic .kd text { stroke: var(--paper); stroke-width: 3; paint-order: stroke; }
+  .kpic .kd-pl-hline .kd-pl-rule { stroke-dasharray: 6 4; }
+  .kpic .kd-pl-guide { stroke-dasharray: 2 3; }
+  .kpic [data-series="digital"] .kd-pl-curve { stroke-width: 3; }
+  .kscroll { overflow-x: auto; max-width: 100%; }
+}
+</style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:kit -->
+<link rel="stylesheet" href="/knowledge/kit/v1/kit.css">
+<script src="/knowledge/kit/v1/core.js" defer></script>
+<script src="/knowledge/kit/v1/stepper.js" defer></script>
+<script src="/knowledge/kit/v1/quiz.js" defer></script>
+<!-- /knav:kit -->
+<!-- knav:head -->
+<meta name="robots" content="noindex" />
+<!-- /knav:head -->
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"How chips work","item":"https://ip.nirmaan.online/knowledge/how-chips-work/"},{"@type":"ListItem","position":4,"name":"A signal is a voltage: analog and digital","item":"https://ip.nirmaan.online/knowledge/analog-and-digital/"}]},{"@type":"LearningResource","name":"A signal is a voltage: analog and digital","description":"One wire, one voltage, and two ways to read it.","url":"https://ip.nirmaan.online/knowledge/analog-and-digital/","educationalLevel":"For anyone","timeRequired":"PT14M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge explainer" id="top">
+<!-- knav:top -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/" aria-current="true">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /knav:top -->
+<main id="main" tabindex="-1">
+<header class="band hero">
+<div class="wrap">
+<!-- knav:crumbs -->
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/how-chips-work/">How chips work</a></li><li>Electricity for chips</li><li aria-current="page">A signal is a voltage: analog and digital</li></ol></nav>
+<p class="eyebrow">Lesson 6 of 7 in Electricity for chips · About 14 minutes · For anyone</p>
+<p class="kdraft">Draft: this lesson belongs to Electricity for chips, a course that is not yet published.</p>
+<!-- /knav:crumbs -->
+<div class="top">
+<h1>A signal is a voltage: analog and digital</h1>
+<p class="lead" id="in-one-line">A wire carries information as its voltage changes; read as analog, every voltage means a different amount, and read as digital, the voltage is only checked against a line and read as 0 or 1.</p>
+</div>
+<div class="kgoals" id="goals">
+<p><b>You will be able to</b></p>
+<ul>
+<li>explain how a voltage that changes in time carries information on one wire;</li>
+<li>predict the bit a receiver reads, given one dividing line at half the supply;</li>
+<li>explain why a digital value survives many copies while an analog value gathers error at each.</li>
+</ul>
+</div>
+<div class="kbefore" id="before">
+<!-- knav:before -->
+<p><b>Before this:</b> Charge, voltage and current.</p>
+<!-- /knav:before -->
+</div>
+</div>
+</header>
+<!-- knav:jump -->
+<nav class="jump" aria-label="Stops on this page"><div class="wrap"><details><summary>Jump to a stop (12)</summary><ol><li><a href="#warm-up">Warm-up</a></li><li><a href="#picture">One wire, read as bits</a></li><li><a href="#stop-1">Information on a wire: a voltage that changes in time</a></li><li><a href="#stop-2">Analog: every voltage means something</a></li><li><a href="#stop-3">Digital: two ranges, read as 0 and 1</a></li><li><a href="#stop-4">Copying: analog errors add up, digital stages send fresh levels</a></li><li><a href="#stop-5">Many wires carry a number, one bit each</a></li><li><a href="#example">Worked example: reading samples, and five copies</a></li><li><a href="#try-it">Try it</a></li><li><a href="#check">Check yourself</a></li><li><a href="#in-one-minute">In one minute</a></li><li><a href="#words">Words in this lesson</a></li></ol></details></div></nav>
+<!-- /knav:jump -->
+<section class="band alt" id="warm-up">
+<div class="wrap">
+<h2>Warm-up</h2>
+<div class="quiz kone">
+<details><summary>From lesson 1, Charge, voltage and current: a wire is at 0.8 V. Measured from which point?</summary><p>From ground. A voltage is always between two points, so a single voltage given for a wire is measured from ground, the point the circuit treats as 0 V.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="picture">
+<div class="wrap">
+<h2>One wire, read as bits</h2>
+<p>Words from lesson 1 of this course, Charge, voltage and current: <b>voltage</b> is the push on charge between two points, in volts (V); <b>ground</b> is the shared point the circuit measures every other point's voltage from, 0 V by choice; and a chip's <b>supply voltage</b>, VDD, is how far its supply's plus side sits above ground. In this lesson VDD is 1.0 V, a teaching value, not a real process.</p>
+<p>The picture shows the voltage on one wire, measured from ground, over 12 ms (a millisecond, ms, is a thousandth of a second). A receiver reads the wire at six moments, its samples, and compares each with a dividing line at half the supply, 0.5 V, drawn dashed: at or above the line it reads 1, below it 0. Each 0 or 1 it reads is a bit, one binary digit.</p>
+<div class="panel kpic" id="ec06-player" data-kit="stepper" data-kit-predict data-kit-count="Step {k} of {n}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="The voltage on the wire, one sample marked; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-plot" id="ec06-q" viewBox="0 0 506 324" role="img" aria-label="The voltage on one wire over 12 ms, between 0 V and 1 V, rising and falling smoothly. A dashed line runs across at 500 mV. One point on the curve is marked with a question mark: at 3 ms the voltage is 620 mV, that is 0.62 V. Drawn to explain; not a simulation run."><g class="kd-pl-state" id="ec06-q-s0" data-state="0"><text class="kd-pl-title" x="4" y="18" text-anchor="start">voltage</text><text class="kd-pl-title" x="276" y="290" text-anchor="middle">time</text><text class="kd-pl-tick" x="76" y="268" text-anchor="middle">0 s</text><text class="kd-pl-tick" x="142.7" y="268" text-anchor="middle">2 ms</text><text class="kd-pl-tick" x="209.3" y="268" text-anchor="middle">4 ms</text><text class="kd-pl-tick" x="276" y="268" text-anchor="middle">6 ms</text><text class="kd-pl-tick" x="342.7" y="268" text-anchor="middle">8 ms</text><text class="kd-pl-tick" x="409.3" y="268" text-anchor="middle">10 ms</text><text class="kd-pl-tick" x="476" y="268" text-anchor="middle">12 ms</text><text class="kd-pl-tick" x="68" y="254" text-anchor="end">0 V</text><text class="kd-pl-tick" x="68" y="210" text-anchor="end">200 mV</text><text class="kd-pl-tick" x="68" y="166" text-anchor="end">400 mV</text><text class="kd-pl-tick" x="68" y="122" text-anchor="end">600 mV</text><text class="kd-pl-tick" x="68" y="78" text-anchor="end">800 mV</text><text class="kd-pl-tick" x="68" y="34" text-anchor="end">1 V</text><path class="kd-tick" d="M76 250v5M142.7 250v5M209.3 250v5M276 250v5M342.7 250v5M409.3 250v5M476 250v5M76 250h-5M76 206h-5M76 162h-5M76 118h-5M76 74h-5M76 30h-5"/><path class="kd-pl-axis" d="M76 30V250H476"/><g class="kd-pl-hline" data-y="500 mV"><path class="kd-pl-rule" d="M76 140H476"/><text class="kd-pl-ann" x="82" y="135" text-anchor="start">line, 500 mV</text></g><g class="kd-pl-series" data-series="v" data-model="sines"><polyline class="kd-pl-curve" points="76,53.4 82.7,49.3 89.3,46.7 96,45.5 102.7,45.9 109.3,47.6 116,50.6 122.7,54.8 129.3,60.1 136,66.3 142.7,73.2 149.3,80.7 156,88.6 162.7,96.8 169.3,105.2 176,113.6 182.7,121.9 189.3,130.1 196,138.1 202.7,145.8 209.3,153.2 216,160.3 222.7,167.2 229.3,173.8 236,180.1 242.7,186.2 249.3,192.1 256,197.7 262.7,203.2 269.3,208.4 276,213.4 282.7,218.1 289.3,222.4 296,226.3 302.7,229.7 309.3,232.4 316,234.4 322.7,235.6 329.3,235.9 336,235.1 342.7,233.2 349.3,230.2 356,225.9 362.7,220.5 369.3,213.8 376,206 382.7,197.1 389.3,187.2 396,176.5 402.7,165.1 409.3,153.2 416,141 422.7,128.8 429.3,116.7 436,104.9 442.7,93.8 449.3,83.5 456,74.1 462.7,65.9 469.3,58.9 476,53.4"/><text class="kd-pl-name" x="482" y="57.4" text-anchor="start">v</text></g><g class="kd-pl-mark" id="ec06-q-s0-m0" data-series="v" data-label="?" data-at="3 ms" data-value="620 mV"><path class="kd-pl-guide" d="M176 250V113.6H76"/><circle class="kd-dot" cx="176" cy="113.6" r="3.5"/><text class="kd-pl-ann" x="184" y="105.6" text-anchor="start">?: 620 mV</text></g></g><text class="kd-note" x="4" y="316" text-anchor="start">Drawn to explain; not a simulation run</text></svg>
+</div>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Walk through the samples">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">Marked</button>
+<button type="button" data-kit-at="1">All six</button>
+<button type="button" data-kit-at="2">Between</button>
+<button type="button" data-kit-at="3">Analog</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">The marked sample, at 3 ms, is 0.62 V. Predict the bit the receiver reads there, then press Next.</p>
+</div>
+<div class="kscroll" data-kit-answer tabindex="0" role="group" aria-label="The same voltage read at six samples; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-plot" id="ec06-sig" viewBox="0 0 506 346" role="img" aria-label="The same voltage read at six samples against the 500 mV line. At 1, 3, 5, 7, 9 and 11 ms the voltage is 920, 620, 290, 80, 200 and 710 mV, and the row under the plot reads the bits 1, 1, 0, 0, 0, 1. Drawn to explain; not a simulation run."><g class="kd-pl-state" id="ec06-sig-s0" data-state="0"><text class="kd-pl-title" x="4" y="18" text-anchor="start">voltage</text><text class="kd-pl-title" x="276" y="312" text-anchor="middle">time</text><text class="kd-pl-tick" x="76" y="290" text-anchor="middle">0 s</text><text class="kd-pl-tick" x="142.7" y="290" text-anchor="middle">2 ms</text><text class="kd-pl-tick" x="209.3" y="290" text-anchor="middle">4 ms</text><text class="kd-pl-tick" x="276" y="290" text-anchor="middle">6 ms</text><text class="kd-pl-tick" x="342.7" y="290" text-anchor="middle">8 ms</text><text class="kd-pl-tick" x="409.3" y="290" text-anchor="middle">10 ms</text><text class="kd-pl-tick" x="476" y="290" text-anchor="middle">12 ms</text><text class="kd-pl-tick" x="68" y="254" text-anchor="end">0 V</text><text class="kd-pl-tick" x="68" y="210" text-anchor="end">200 mV</text><text class="kd-pl-tick" x="68" y="166" text-anchor="end">400 mV</text><text class="kd-pl-tick" x="68" y="122" text-anchor="end">600 mV</text><text class="kd-pl-tick" x="68" y="78" text-anchor="end">800 mV</text><text class="kd-pl-tick" x="68" y="34" text-anchor="end">1 V</text><path class="kd-tick" d="M76 250v5M142.7 250v5M209.3 250v5M276 250v5M342.7 250v5M409.3 250v5M476 250v5M76 250h-5M76 206h-5M76 162h-5M76 118h-5M76 74h-5M76 30h-5"/><path class="kd-pl-axis" d="M76 30V250H476"/><g class="kd-pl-hline" data-y="500 mV"><path class="kd-pl-rule" d="M76 140H476"/><text class="kd-pl-ann" x="82" y="135" text-anchor="start">line, 500 mV</text></g><g class="kd-pl-series" data-series="v" data-model="sines"><polyline class="kd-pl-curve" points="76,53.4 82.7,49.3 89.3,46.7 96,45.5 102.7,45.9 109.3,47.6 116,50.6 122.7,54.8 129.3,60.1 136,66.3 142.7,73.2 149.3,80.7 156,88.6 162.7,96.8 169.3,105.2 176,113.6 182.7,121.9 189.3,130.1 196,138.1 202.7,145.8 209.3,153.2 216,160.3 222.7,167.2 229.3,173.8 236,180.1 242.7,186.2 249.3,192.1 256,197.7 262.7,203.2 269.3,208.4 276,213.4 282.7,218.1 289.3,222.4 296,226.3 302.7,229.7 309.3,232.4 316,234.4 322.7,235.6 329.3,235.9 336,235.1 342.7,233.2 349.3,230.2 356,225.9 362.7,220.5 369.3,213.8 376,206 382.7,197.1 389.3,187.2 396,176.5 402.7,165.1 409.3,153.2 416,141 422.7,128.8 429.3,116.7 436,104.9 442.7,93.8 449.3,83.5 456,74.1 462.7,65.9 469.3,58.9 476,53.4"/><text class="kd-pl-name" x="482" y="57.4" text-anchor="start">v</text></g><g class="kd-pl-read" id="ec06-sig-s0-r0" data-series="v" data-label="bit" data-line="500 mV"><text class="kd-pl-title" x="68" y="272" text-anchor="end">bit</text><g class="kd-pl-sample" data-at="1 ms" data-value="920 mV" data-read="1"><path class="kd-pl-guide" d="M109.3 250V47.6"/><circle class="kd-dot" cx="109.3" cy="47.6" r="3.5"/><text class="kd-pl-bit" x="109.3" y="272" text-anchor="middle">1</text></g><g class="kd-pl-sample" data-at="3 ms" data-value="620 mV" data-read="1"><path class="kd-pl-guide" d="M176 250V113.6"/><circle class="kd-dot" cx="176" cy="113.6" r="3.5"/><text class="kd-pl-bit" x="176" y="272" text-anchor="middle">1</text></g><g class="kd-pl-sample" data-at="5 ms" data-value="290 mV" data-read="0"><path class="kd-pl-guide" d="M242.7 250V186.2"/><circle class="kd-dot" cx="242.7" cy="186.2" r="3.5"/><text class="kd-pl-bit" x="242.7" y="272" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="7 ms" data-value="80 mV" data-read="0"><path class="kd-pl-guide" d="M309.3 250V232.4"/><circle class="kd-dot" cx="309.3" cy="232.4" r="3.5"/><text class="kd-pl-bit" x="309.3" y="272" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="9 ms" data-value="200 mV" data-read="0"><path class="kd-pl-guide" d="M376 250V206"/><circle class="kd-dot" cx="376" cy="206" r="3.5"/><text class="kd-pl-bit" x="376" y="272" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="11 ms" data-value="710 mV" data-read="1"><path class="kd-pl-guide" d="M442.7 250V93.8"/><circle class="kd-dot" cx="442.7" cy="93.8" r="3.5"/><text class="kd-pl-bit" x="442.7" y="272" text-anchor="middle">1</text></g></g></g><text class="kd-note" x="4" y="338" text-anchor="start">Drawn to explain; not a simulation run</text></svg>
+</div>
+<ol data-kit-steps data-kit-answer>
+<li>The receiver reads 1. 0.62 V is above the 0.5 V line, and that is all it checks: 0.62 V is far from 1.0 V, but every voltage from the line up to VDD is read as 1.</li>
+<li>All six samples: 0.92 V and 0.62 V read 1, then 0.29, 0.08 and 0.20 V read 0, then 0.71 V reads 1. Three different voltages are each read as 1, and three as 0: each bit is a range of voltages.</li>
+<li>Between the samples the voltage still moves smoothly, through every value on the way. Reading the wire as bits changes nothing on the wire: the bits are what the receiver makes of its voltage.</li>
+<li>Read as analog instead, the same six samples are six amounts: 0.92, 0.62, 0.29, 0.08, 0.20 and 0.71 V, each meaning something different. One wire, one voltage, two ways to read it.</li>
+</ol>
+</div>
+<p class="cap">Every point is computed when the page is built, from a fixed sum of two sine waves chosen for this lesson. Simplified model: one dividing line at half the supply; real inputs have a band between.</p>
+</div>
+</section>
+<section class="band alt" id="stop-1">
+<div class="wrap">
+<h2>Information on a wire: a voltage that changes in time</h2>
+<p>A <dfn id="term-signal">signal</dfn> is a quantity that carries information. In a chip it is the voltage on a wire, measured from ground, and the information is in how that voltage changes in time. (A current can carry information too; in this course a signal is a voltage.)</p>
+<p>A sensor makes a signal. It turns the quantity it measures, such as light or temperature, into a voltage: more light, a higher voltage, say. Whoever reads the voltage at the other end of the wire learns the light level, and when the light changes, the voltage changes with it.</p>
+<p>One wire has one voltage at a time, so it carries information by changing: its voltage at each moment is the message at that moment. To carry more at once, a chip uses more wires (stop 5), or sends values one after another on the same wire.</p>
+</div>
+</section>
+<section class="band" id="stop-2">
+<div class="wrap">
+<h2>Analog: every voltage means something</h2>
+<p>An <dfn id="term-analog-signal">analog signal</dfn> is one whose voltage can take any value in a range, and every value means a different amount. If a light sensor's 0.62 V means one light level, 0.63 V means a slightly brighter one. In the picture, read this way, the six samples are six amounts, not six bits.</p>
+<p>That is the strength of analog: one wire can carry fine detail. It is also its weakness. Every wire and circuit adds small errors, from noise (small unwanted changes in voltage) picked up on the way or from circuits that are not quite exact. An error turns the voltage into another valid voltage, one that means a different amount, so the receiver cannot tell an error from a real change.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: how many values can one wire hold?</summary>
+<p>To carry as much as N bits on one wire at once, a receiver would have to tell 2<sup>N</sup> voltages apart: 4 for 2 bits, 1,024 for 10 bits. Spread evenly over 0 to 1.0 V, 1,024 voltages sit about 1 mV apart, and noise of that size blurs them: noise limits how finely an analog voltage can be read.</p>
+</details>
+</div>
+</section>
+<section class="band alt" id="stop-3">
+<div class="wrap">
+<h2>Digital: two ranges, read as 0 and 1</h2>
+<p>A <dfn id="term-digital-signal">digital signal</dfn> is a signal read as one of only two values, 0 or 1, by checking which range its voltage is in. Each value is a <a href="/knowledge/bits-binary-and-hex/#term-bit">bit</a>, one binary digit. In this lesson's model the receiver has one dividing line at half the supply, 0.5 V: a voltage at or above the line reads 1, a voltage below it reads 0.</p>
+<p>Each of the two ranges is a <dfn id="term-logic-level">logic level</dfn>: the range of voltages read as one bit. Here the low level, from 0 V up to just below 0.5 V, is read as 0, and the high level, from 0.5 V up to VDD, 1.0 V, is read as 1.</p>
+<p>A common mistake is to think a 1 is exactly the supply voltage and a 0 exactly 0 V. A logic level is a range, not one voltage: on this 1.0 V chip an output at 0.94 V and one at 0.88 V are both 1, and 0.05 V and 0.12 V are both 0. Real circuits rarely put out exactly VDD or exactly 0 V, because some voltage is lost inside them, so receivers are built to accept a range.</p>
+<p>Digital is a way of reading a voltage, not a different kind of voltage. A wire carrying bits is still at some voltage at every moment, and that voltage changes smoothly: going from 0 to 1, it passes through every voltage in between. The receiver only asks which side of the line it is on.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: one line is not enough</summary>
+<p>A voltage right at the line, 0.499 V or 0.501 V, may be read either way: a trace of noise flips the bit, and a receiver that judges voltages that finely is slow and costly to build. So real logic uses two limits with a band between them, where no bit is promised: below the lower limit an input is a 0, above the upper limit a 1. Lesson 7 of this course, Noise, and why digital uses margins, works out how wide the band must be.</p>
+</details>
+</div>
+</section>
+<section class="band" id="stop-4">
+<div class="wrap">
+<h2>Copying: analog errors add up, digital stages send fresh levels</h2>
+<p>On its way a signal passes through many circuits, and each one, a stage, receives it and sends it on. Say each wire between stages adds 0.03 V of error.</p>
+<p>An analog stage copies the voltage it receives, error and all. Start at 0.40 V and after five stages the voltage is 0.40 + 5 &times; 0.03 = 0.55 V: 0.15 V wrong. No stage can notice, because 0.55 V is a valid analog voltage too, and the error keeps growing with every stage.</p>
+<p>A digital stage reads the bit and sends a fresh voltage for it: near 0 V for a 0 and near VDD for a 1, and in this lesson's model exactly 0 V or VDD. The error picked up on one wire is thrown away at the next stage instead of passed on, as long as it is too small to push the voltage across the line. Start the same 0.40 V, a 0: stage 1 receives 0.43 V, reads 0 and sends 0 V; stage 2 receives 0 + 0.03 = 0.03 V, reads 0 and sends 0 V again, and so does every stage after it. The error never builds past one wire's 0.03 V. Try it, below, draws both chains.</p>
+</div>
+</section>
+<section class="band alt" id="stop-5">
+<div class="wrap">
+<h2>Many wires carry a number, one bit each</h2>
+<p>One digital wire carries one bit at a time. To carry a larger number at once, a chip puts its bits on several wires side by side, one bit on each. Four wires read as 1, 0, 1 and 1 hold the binary pattern 1011. In binary the weights of the places, from the right, are 1, 2, 4 and 8, so 1011 is 8 + 2 + 1 = 11 (<a href="/knowledge/bits-binary-and-hex/">Bits, binary and hex</a> works through binary).</p>
+<p>Four wires have 2<sup>4</sup> = 16 patterns, the numbers 0 to 15, and each extra wire doubles the count. Every wire is read on its own against the line, so each one keeps the digital strength of stop 4.</p>
+<details class="deeper">
+<summary><span class="deeper__tag">For engineers</span> Go deeper: crossing between analog and digital</summary>
+<p>A sensor's voltage is analog, and a chip's logic works on bits. An analog-to-digital converter (ADC) turns an analog voltage into a binary number; a digital-to-analog converter (DAC) does the reverse.</p>
+</details>
+</div>
+</section>
+<section class="band" id="example">
+<div class="wrap">
+<h2>Worked example: reading samples, and five copies</h2>
+<ol>
+<li>Line at 0.5 V, samples 0.12, 0.47, 0.53 and 0.91 V. 0.12 V and 0.47 V are below the line: 0 and 0. 0.53 V and 0.91 V are at or above it: 1 and 1. 0.47 V and 0.53 V are only 0.06 V apart, yet they read as different bits, while 0.53 V and 0.91 V, 0.38 V apart, read the same.</li>
+<li>Analog, 0.40 V copied through five stages, each wire adding 0.03 V: 0.43, 0.46, 0.49, 0.52, then 0.55 V. It ends 0.15 V too high, now above the line: read as a bit, the 0 it started as would now be a 1.</li>
+<li>Digital, starting at the same 0.40 V: stage 1 receives 0.40 + 0.03 = 0.43 V, reads 0 and sends 0 V. Each later stage receives 0 + 0.03 = 0.03 V, reads 0 and sends 0 V again. No error builds up.</li>
+</ol>
+</div>
+</section>
+<section class="band alt" id="try-it">
+<div class="wrap">
+<h2>Try it</h2>
+<p>Step along the five stages of both chains: the analog voltage climbs, the digital one falls back to 0.03 V and stays.</p>
+<div class="panel kpic" id="ec06-try" data-kit="stepper" data-kit-count="Stage {k} of {n}.">
+<div class="kscroll" tabindex="0" role="group" aria-label="The analog and digital chains; scrolls sideways on a narrow screen">
+<svg xmlns="http://www.w3.org/2000/svg" class="kd kd-plot" id="ec06-copies" viewBox="0 0 540.4 368" role="img" aria-label="A value of 400 mV passed along stages 0 to 5, each wire adding 30 mV. The analog chain copies what it receives: stage 0 sends 400 mV and stages 1 to 5 receive 430, 460, 490, 520 and 550 mV, read against the 500 mV line as 0, 0, 0, 1, 1. The digital chain sends 400 mV, stage 1 receives 430 mV and every later stage 30 mV, all read as 0. Drawn to explain; not a simulation run."><g class="kd-pl-state" id="ec06-copies-s0" data-state="0"><text class="kd-pl-title" x="4" y="18" text-anchor="start">voltage</text><text class="kd-pl-title" x="276" y="334" text-anchor="middle">stage</text><text class="kd-pl-tick" x="76" y="312" text-anchor="middle">0 stage</text><text class="kd-pl-tick" x="156" y="312" text-anchor="middle">1 stage</text><text class="kd-pl-tick" x="236" y="312" text-anchor="middle">2 stage</text><text class="kd-pl-tick" x="316" y="312" text-anchor="middle">3 stage</text><text class="kd-pl-tick" x="396" y="312" text-anchor="middle">4 stage</text><text class="kd-pl-tick" x="476" y="312" text-anchor="middle">5 stage</text><text class="kd-pl-tick" x="68" y="254" text-anchor="end">0 V</text><text class="kd-pl-tick" x="68" y="210" text-anchor="end">200 mV</text><text class="kd-pl-tick" x="68" y="166" text-anchor="end">400 mV</text><text class="kd-pl-tick" x="68" y="122" text-anchor="end">600 mV</text><text class="kd-pl-tick" x="68" y="78" text-anchor="end">800 mV</text><text class="kd-pl-tick" x="68" y="34" text-anchor="end">1 V</text><path class="kd-tick" d="M76 250v5M156 250v5M236 250v5M316 250v5M396 250v5M476 250v5M76 250h-5M76 206h-5M76 162h-5M76 118h-5M76 74h-5M76 30h-5"/><path class="kd-pl-axis" d="M76 30V250H476"/><g class="kd-pl-hline" data-y="500 mV"><path class="kd-pl-rule" d="M76 140H476"/><text class="kd-pl-ann" x="82" y="135" text-anchor="start">line, 500 mV</text></g><g class="kd-pl-series" data-series="analog" data-model="steps"><polyline class="kd-pl-curve" points="76,162 116,162 156,162 156,155.4 196,155.4 236,155.4 236,148.8 276,148.8 316,148.8 316,142.2 356,142.2 396,142.2 396,135.6 436,135.6 476,135.6 476,129"/><text class="kd-pl-name" x="482" y="133" text-anchor="start">analog</text></g><g class="kd-pl-series" data-series="digital" data-model="steps"><polyline class="kd-pl-curve" points="76,162 116,162 156,162 156,155.4 196,155.4 236,155.4 236,243.4 276,243.4 316,243.4 356,243.4 396,243.4 436,243.4 476,243.4"/><text class="kd-pl-name" x="482" y="247.4" text-anchor="start">digital</text></g><g class="kd-pl-read" id="ec06-copies-s0-r0" data-series="analog" data-label="analog" data-line="500 mV"><text class="kd-pl-title" x="68" y="272" text-anchor="end">analog</text><g class="kd-pl-sample" data-at="1 stage" data-value="430 mV" data-read="0"><path class="kd-pl-guide" d="M156 250V155.4"/><circle class="kd-dot" cx="156" cy="155.4" r="3.5"/><text class="kd-pl-bit" x="156" y="272" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="2 stage" data-value="460 mV" data-read="0"><path class="kd-pl-guide" d="M236 250V148.8"/><circle class="kd-dot" cx="236" cy="148.8" r="3.5"/><text class="kd-pl-bit" x="236" y="272" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="3 stage" data-value="490 mV" data-read="0"><path class="kd-pl-guide" d="M316 250V142.2"/><circle class="kd-dot" cx="316" cy="142.2" r="3.5"/><text class="kd-pl-bit" x="316" y="272" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="4 stage" data-value="520 mV" data-read="1"><path class="kd-pl-guide" d="M396 250V135.6"/><circle class="kd-dot" cx="396" cy="135.6" r="3.5"/><text class="kd-pl-bit" x="396" y="272" text-anchor="middle">1</text></g><g class="kd-pl-sample" data-at="5 stage" data-value="550 mV" data-read="1"><path class="kd-pl-guide" d="M476 250V129"/><circle class="kd-dot" cx="476" cy="129" r="3.5"/><text class="kd-pl-bit" x="476" y="272" text-anchor="middle">1</text></g></g><g class="kd-pl-read" id="ec06-copies-s0-r1" data-series="digital" data-label="digital" data-line="500 mV"><text class="kd-pl-title" x="68" y="294" text-anchor="end">digital</text><g class="kd-pl-sample" data-at="1 stage" data-value="430 mV" data-read="0"><path class="kd-pl-guide" d="M156 250V155.4"/><circle class="kd-dot" cx="156" cy="155.4" r="3.5"/><text class="kd-pl-bit" x="156" y="294" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="2 stage" data-value="30 mV" data-read="0"><path class="kd-pl-guide" d="M236 250V243.4"/><circle class="kd-dot" cx="236" cy="243.4" r="3.5"/><text class="kd-pl-bit" x="236" y="294" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="3 stage" data-value="30 mV" data-read="0"><path class="kd-pl-guide" d="M316 250V243.4"/><circle class="kd-dot" cx="316" cy="243.4" r="3.5"/><text class="kd-pl-bit" x="316" y="294" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="4 stage" data-value="30 mV" data-read="0"><path class="kd-pl-guide" d="M396 250V243.4"/><circle class="kd-dot" cx="396" cy="243.4" r="3.5"/><text class="kd-pl-bit" x="396" y="294" text-anchor="middle">0</text></g><g class="kd-pl-sample" data-at="5 stage" data-value="30 mV" data-read="0"><path class="kd-pl-guide" d="M476 250V243.4"/><circle class="kd-dot" cx="476" cy="243.4" r="3.5"/><text class="kd-pl-bit" x="476" y="294" text-anchor="middle">0</text></g></g></g><text class="kd-note" x="4" y="360" text-anchor="start">Drawn to explain; not a simulation run</text></svg>
+</div>
+<ol data-kit-steps>
+<li>Stage 0, the first sender: both chains start at 0.40 V, below the line, a 0.</li>
+<li>Stage 1: both receive 0.43 V. The analog stage passes 0.43 V on; the digital stage reads 0 and sends a fresh 0 V.</li>
+<li>Stage 2: analog receives 0.46 V. Digital receives 0 + 0.03 = 0.03 V, reads 0 and sends 0 V again.</li>
+<li>Stage 3: analog receives 0.49 V, only 0.01 V below the line. Digital receives 0.03 V and reads 0.</li>
+<li>Stage 4: analog receives 0.52 V, above the line: read as a bit it is now a 1. Digital receives 0.03 V, still a 0.</li>
+<li>Stage 5: analog receives 0.55 V, 0.15 V from where it started. Digital receives 0.03 V, still a 0.</li>
+</ol>
+<div class="kit-ctl">
+<div class="kit-btns" role="group" aria-label="Choose a stage">
+<button type="button" data-kit-back>Back</button>
+<button type="button" data-kit-at="0">0</button>
+<button type="button" data-kit-at="1">1</button>
+<button type="button" data-kit-at="2">2</button>
+<button type="button" data-kit-at="3">3</button>
+<button type="button" data-kit-at="4">4</button>
+<button type="button" data-kit-at="5">5</button>
+<button type="button" class="go" data-kit-next>Next</button>
+</div>
+<p data-kit-readout aria-live="polite">Pick a stage, or press Next.</p>
+</div>
+</div>
+<div class="quiz kone">
+<details><summary>What to look for</summary><p>The chains match at stages 0 and 1, so their lines lie on top of each other there. From stage 2 the analog error grows by 0.03 V a stage, unseen, while the digital error never passes one wire's 0.03 V.</p></details>
+</div>
+</div>
+</section>
+<section class="band" id="check" data-kit="quiz" aria-labelledby="check-title">
+<div class="wrap">
+<h2 id="check-title">Check yourself</h2>
+<p>Pick an answer and press Check. Nothing is counted or kept.</p>
+<fieldset class="kit-q">
+<legend>A receiver's dividing line is at 0.5 V. A sample is 0.71 V. Which bit does it read?</legend>
+<label><input type="radio" name="q1" value="a"> 0</label>
+<label><input type="radio" name="q1" value="b"> 1</label>
+<label><input type="radio" name="q1" value="c"> Neither: 0.71 V is not 1.0 V</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: 0.71 V is above the 0.5 V line, and the receiver reads 0 only below the line.</li>
+<li data-kit-for="b" data-kit-right>Yes. 0.71 V is at or above the 0.5 V line, so it reads 1.</li>
+<li data-kit-for="c">Not quite: with one dividing line every voltage reads as one bit or the other; the receiver checks only which side of the line it is on.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>On a chip whose supply is 1.0 V, an output sits at 0.94 V. Is it a 1?</legend>
+<label><input type="radio" name="q2" value="a"> No: a 1 is exactly 1.0 V</label>
+<label><input type="radio" name="q2" value="b"> No: it is somewhere between 0 and 1</label>
+<label><input type="radio" name="q2" value="c"> Yes: a 1 is a range of voltages</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: a logic level is a range, not one voltage. Real outputs rarely reach exactly the supply voltage.</li>
+<li data-kit-for="b">Not quite: the voltage is between 0 V and 1.0 V, but the bit is not. Read against the line, 0.94 V is a 1.</li>
+<li data-kit-for="c" data-kit-right>Yes. With the line at 0.5 V, everything from 0.5 V up to 1.0 V is the high level, read as 1.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>An analog 0.20 V and a digital 0 each pass through four stages, every wire adding 0.05 V. What does the analog value become, and the digital one?</legend>
+<label><input type="radio" name="q3" value="a"> 0.40 V; the digital value is still a 0</label>
+<label><input type="radio" name="q3" value="b"> 0.25 V; the digital value is still a 0</label>
+<label><input type="radio" name="q3" value="c"> 0.40 V; the digital value has drifted to 0.20 V</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. Analog: 0.20 + 4 &times; 0.05 = 0.40 V. Digital: each stage receives at most one wire's 0.05 V, reads 0 and sends a fresh 0 V, so it stays a 0.</li>
+<li data-kit-for="b">Not quite: 0.25 V counts only one wire. An analog stage passes every earlier error on, so four wires add 4 &times; 0.05 = 0.20 V.</li>
+<li data-kit-for="c">Not quite: that is how an analog copy behaves. A digital stage sends a fresh 0 V, so the error never adds up.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>A light sensor's output voltage rises from 0.30 V to 0.36 V. What has changed?</legend>
+<label><input type="radio" name="q4" value="a"> The light it measures</label>
+<label><input type="radio" name="q4" value="b"> Its supply voltage</label>
+<label><input type="radio" name="q4" value="c"> Nothing: a signal's voltage stays the same</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. The sensor turns the light level into a voltage, so a change in the voltage carries the change in the light.</li>
+<li data-kit-for="b">Not quite: the supply powers the sensor; the information is in its output voltage, which follows what it measures.</li>
+<li data-kit-for="c">Not quite: a signal carries information by changing. A voltage that never changed would tell the receiver nothing new.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>Why does a digital value not drift as it is copied from stage to stage?</legend>
+<label><input type="radio" name="q5" value="a"> Its wires add no error</label>
+<label><input type="radio" name="q5" value="b"> Each stage reads the bit and sends a fresh level</label>
+<label><input type="radio" name="q5" value="c"> A digital voltage cannot change between 0 and 1</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a">Not quite: every wire adds some error, digital or not. What differs is what the next stage does with it.</li>
+<li data-kit-for="b" data-kit-right>Yes. A stage reads 0 or 1 and sends a fresh level near 0 V or near VDD, so the small error from one wire is dropped instead of passed on.</li>
+<li data-kit-for="c">Not quite: the wire's voltage is continuous and passes through every value between. Digital is a way of reading it.</li>
+</ul>
+</details>
+</fieldset>
+<fieldset class="kit-q">
+<legend>From lesson 4, RC charging: a resistor R charging a capacitor C has the time constant &tau; = R &times; C. What is &tau; for 4 k&Omega; and 25 fF? (1 k&Omega; is 10<sup>3</sup> &Omega;; 1 fF is 10<sup>-15</sup> F.)</legend>
+<label><input type="radio" name="q6" value="a"> 100 ps</label>
+<label><input type="radio" name="q6" value="b"> 100 ns</label>
+<label><input type="radio" name="q6" value="c"> 6.25 ps</label>
+<div class="kit-ctl"><button type="button" data-kit-check>Check</button>
+<p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
+<details class="kit-reveal"><summary>Show the answer</summary>
+<ul>
+<li data-kit-for="a" data-kit-right>Yes. 4 &times; 10<sup>3</sup> &Omega; &times; 25 &times; 10<sup>-15</sup> F = 100 &times; 10<sup>-12</sup> s = 100 ps (a picosecond, ps, is 10<sup>-12</sup> s).</li>
+<li data-kit-for="b">Not quite: 10<sup>3</sup> &times; 10<sup>-15</sup> is 10<sup>-12</sup>, so the answer is in picoseconds, not nanoseconds (10<sup>-9</sup> s).</li>
+<li data-kit-for="c">Not quite: 6.25 is 25 / 4. The time constant multiplies R and C.</li>
+</ul>
+</details>
+</fieldset>
+</div>
+</section>
+<section class="band alt" id="in-one-minute">
+<div class="wrap">
+<h2>In one minute</h2>
+<ul class="kmin">
+<li>A signal is a voltage on a wire, measured from ground, that carries information as it changes in time. One wire has one voltage at a time.</li>
+<li>Analog: every voltage means a different amount. Digital: the receiver reads only which range the voltage is in. A logic level is a range, so on a 1.0 V chip 0.94 V and 0.88 V are both 1, and the wire's voltage is still continuous.</li>
+<li>Copied through stages, analog errors add up; a digital stage reads the bit and sends a fresh level, so small errors do not build up. Several wires carry a number, one bit each.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words in this lesson</h2>
+<!-- knav:words -->
+<ul class="kwords" role="list">
+<li><a href="#term-signal">signal</a></li>
+<li><a href="#term-analog-signal">analog signal</a></li>
+<li><a href="#term-digital-signal">digital signal</a></li>
+<li><a href="#term-logic-level">logic level</a></li>
+</ul>
+<!-- /knav:words -->
+</div>
+</section>
+<section class="band alt sources" id="sources">
+<div class="wrap">
+<details class="srcs">
+<summary><h2>Sources and dates</h2> <span class="srcs__count">(7)</span></summary>
+<ol>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_9.html">Lessons in Electric Circuits, Volume I (DC), chapter 9: Electrical Instrumentation Signals</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_13.html">Lessons in Electric Circuits, Volume I (DC), chapter 13: Capacitors</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_16.html">Lessons in Electric Circuits, Volume I (DC), chapter 16: RC and L/R Time Constants</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_3.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 3: Logic Gates</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_13.html">Lessons in Electric Circuits, Volume IV (Digital), chapter 13: Digital-Analog Conversion</a>, Tony R. Kuphaldt, ibiblio, 2000 to 2023. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/f648f9566bf6a6c85b52c43afedf2e20_6002_l4.pdf">6.002 Circuits and Electronics, lecture 4: The Digital Abstraction</a>, MIT OpenCourseWare, Spring 2007. Read on 9 December 2026.</li>
+<li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c2/c2s1/">6.004 Computation Structures, 2.1 Annotated Slides: The Digital Abstraction</a>, MIT OpenCourseWare, Spring 2017. Read on 9 December 2026.</li>
+</ol>
+<p class="checked">Last checked: 9 December 2026.</p>
+</details>
+</div>
+</section>
+<!-- knav:end -->
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next lesson">
+<div class="wrap">
+<p class="pager__where">Lesson 6 of 7 in Electricity for chips</p>
+<div class="kpager">
+<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+</div>
+</div>
+</nav>
+<!-- /knav:end -->
+</main>
+<!-- knav:foot -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /knav:foot -->
+</body>
+</html>

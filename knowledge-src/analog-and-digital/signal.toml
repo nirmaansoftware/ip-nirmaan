@@ -1,0 +1,38 @@
+# ec-06's central picture (docs/knowledge-blueprints/electricity-for-chips.md): a slowly changing voltage
+# on one wire, a dashed line at half the 1.0 V supply, and the bit a receiver reads at six samples. The
+# voltage is a fixed sum of two sines, not a recording: v = 0.47 + 0.42 sin(30 t + 60) + 0.06 sin(60 t + 90),
+# t in ms, angles in degrees. Every sample falls on a whole twelfth of a turn of both sines, so its value is
+# exact: 0.92, 0.62, 0.29, 0.08, 0.20 and 0.71 V at 1, 3, 5, 7, 9 and 11 ms.
+samples = 61
+
+[x]
+quantity = "time"
+unit = "s"
+min = 0
+max = 12e-3
+tick = 2e-3
+
+[y]
+quantity = "voltage"
+unit = "V"
+min = 0
+max = 1
+tick = 0.2
+
+[[series]]
+name = "v"
+model = "sines"
+offset = 0.47
+amplitude = [0.42, 0.06]
+period = [12e-3, 6e-3]
+phase = [60, 90]
+
+[[hline]]
+y = 0.5
+label = "line"
+
+[[read]]
+series = "v"
+label = "bit"
+x = [1e-3, 3e-3, 5e-3, 7e-3, 9e-3, 11e-3]
+line = 0.5
