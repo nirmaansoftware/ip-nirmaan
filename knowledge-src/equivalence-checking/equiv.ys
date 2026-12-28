@@ -1,0 +1,6 @@
+read_verilog -sv gold.sv
+rename max3 gold
+read_verilog -sv other.sv
+rename max3 gate
+miter -equiv -make_outputs -flatten gold gate miter
+sat -prove trigger 0 -show-inputs -show-outputs miter
