@@ -271,6 +271,27 @@
     <loc>https://ip.nirmaan.online/knowledge/x-and-z/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/assertions/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/immediate-and-concurrent-assertions/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/sequences-and-implication/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/vacuous-passes/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/sampled-values/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/reset-and-disable-iff/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/assert-assume-cover/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/a-z/</loc>
   </url>
   <url>
@@ -317,5 +338,8 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/testbenches-from-zero/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/assertions/</loc>
   </url>
 </urlset>
