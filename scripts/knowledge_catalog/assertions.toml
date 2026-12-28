@@ -1,12 +1,14 @@
 title = "Assertions"
 level = "E"
+tagline = "Rules written into the code that report, at the edge where it happens, that something broke."
+outcomes = "predict when an assertion fails, turn a written rule into a property, spot a check that never ran, and use assert, assume and cover."
 start_with = "checking-a-chip"
 
 lessons = [
-  {id = "sva-01", title = "Immediate and concurrent assertions"},
-  {id = "sva-02", title = "Sequences, delays and implication"},
-  {id = "sva-03", title = "Vacuous passes"},
-  {id = "sva-04", title = "Sampled values: $rose, $fell, $stable, $past"},
-  {id = "sva-05", title = "Resets and disable iff"},
-  {id = "sva-06", title = "Assert, assume, cover"},
+  {id = "sva-01", slug = "immediate-and-concurrent-assertions", title = "Immediate and concurrent assertions", level = "E", status = "live", tagline = "Two ways to write down what must be true: check it now, or check it at every clock edge.", prerequisites = ["tb-03"], kit = ["stepper", "quiz"]},
+  {id = "sva-02", slug = "sequences-and-implication", title = "Sequences, delays and implication", level = "E", status = "live", tagline = "Say what follows what, and how many clock edges apart.", prerequisites = ["sva-01"], kit = ["stepper", "quiz"]},
+  {id = "sva-03", slug = "vacuous-passes", title = "Vacuous passes", level = "E", status = "live", tagline = "An assertion that never fails may never have checked anything.", prerequisites = ["sva-02"], kit = ["stepper", "quiz"]},
+  {id = "sva-04", slug = "sampled-values", title = "Sampled values: $rose, $fell, $stable, $past", level = "E", status = "live", tagline = "An assertion compares what it saw at this edge with what it saw at the last one.", prerequisites = ["sva-03"], kit = ["stepper", "quiz"]},
+  {id = "sva-05", slug = "reset-and-disable-iff", title = "Resets and disable iff", level = "E", status = "live", tagline = "During reset the rules do not apply yet. Say so, and say no more than that.", prerequisites = ["sva-04"], kit = ["stepper", "quiz"]},
+  {id = "sva-06", slug = "assert-assume-cover", title = "Assert, assume, cover", level = "E", status = "live", tagline = "One property, three jobs: check the block, constrain its surroundings, or record that something happened.", prerequisites = ["sva-05"], kit = ["stepper", "quiz"]},
 ]
