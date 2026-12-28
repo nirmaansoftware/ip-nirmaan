@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <title>Course notes: Electricity for chips · IP Nirmaan Knowledge</title>
+  <meta name="description" content="Every lesson of Electricity for chips on one page, to read or print." />
+  <link rel="canonical" href="https://ip.nirmaan.online/knowledge/notes/electricity-for-chips/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="IP Nirmaan" />
+  <meta property="og:url" content="https://ip.nirmaan.online/knowledge/notes/electricity-for-chips/" />
+  <meta property="og:title" content="Course notes: Electricity for chips · IP Nirmaan Knowledge" />
+  <meta property="og:description" content="Every lesson of Electricity for chips on one page, to read or print." />
+  <meta property="og:image" content="https://ip.nirmaan.online/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Nirmaansoftware" />
+
+
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/nirmaan.css" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Electricity for chips","item":"https://ip.nirmaan.online/knowledge/electricity-for-chips/"},{"@type":"ListItem","position":4,"name":"Course notes","item":"https://ip.nirmaan.online/knowledge/notes/electricity-for-chips/"}]}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/" aria-current="true">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<section class="page-head" aria-labelledby="page-title">
+  <div class="page-head__grid" aria-hidden="true"></div>
+  <div class="wrap page-head__inner">
+    <div class="page-head__copy">
+      <nav aria-label="Breadcrumb" class="crumbs mono">
+        <ol role="list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+          <li><a href="/knowledge/electricity-for-chips/">Electricity for chips</a></li>
+          <li aria-current="page">Course notes</li>
+        </ol>
+      </nav>
+      <p class="eyebrow">Course notes · 7 lessons</p>
+      <h1 class="page-head__title display" id="page-title">
+        <span class="line"><span class="accent">Course notes</span></span>
+      </h1>
+      <p class="lede">Every lesson of Electricity for chips on one page, to read or print.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="notes-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title display" id="notes-title">Electricity for chips</h2>
+      <p class="section__text">7 of 7 lessons have an "In one minute" section and 7 of 7 mark their words. Lessons written before these sections show only their title and link here.</p>
+    </div>
+    <div class="knotes">
+    <article class="knotes__lesson" aria-labelledby="n-charge-voltage-current">
+      <h2 class="kroute__course" id="n-charge-voltage-current">1. <a href="/knowledge/charge-voltage-current/">Charge, voltage and current</a></h2>
+      <p class="kroute__tag">What moves in a wire, what pushes it, and how fast it flows.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Charge is counted in coulombs; one electron carries about 1.6 &times; 10<sup>-19</sup> C. Current is charge per second, I = Q / t, in amperes.</li>
+<li>Voltage is energy per coulomb between two points, so E = Q &times; V. Ground is the shared zero, and on a chip VDD is the supply above it.</li>
+<li>Current needs a closed loop, and in one loop it is the same everywhere. Conventional current runs out of plus, round the loop, into minus; the electrons drift the other way.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Ampere</dt><dd>The unit of current is the ampere (A, often called the amp): 1 A is 1 coulomb passing each second. <a href="/knowledge/charge-voltage-current/#term-ampere">From Charge, voltage and current</a></dd></div>
+      <div class="kgloss__item"><dt>Conventional current</dt><dd>Current counted in that direction is conventional current: out of a source's plus terminal, round the loop, and back into its minus terminal. <a href="/knowledge/charge-voltage-current/#term-conventional-current">From Charge, voltage and current</a></dd></div>
+      <div class="kgloss__item"><dt>Coulomb</dt><dd>Charge is measured in the coulomb (C). <a href="/knowledge/charge-voltage-current/#term-coulomb">From Charge, voltage and current</a></dd></div>
+      <div class="kgloss__item"><dt>Current</dt><dd>The rate at which charge passes a point in a circuit is the current: the charge Q that passes, divided by the time t it takes. <a href="/knowledge/charge-voltage-current/#term-current">From Charge, voltage and current</a></dd></div>
+      <div class="kgloss__item"><dt>Electric charge</dt><dd>The property that makes these particles push and pull on each other is electric charge: two negative charges repel, two positive charges repel, and a negative and a positive charge attract. <a href="/knowledge/charge-voltage-current/#term-electric-charge">From Charge, voltage and current</a></dd></div>
+      <div class="kgloss__item"><dt>Ground</dt><dd>To give every point one number, a circuit picks one point as the shared zero and measures every voltage from it: that point is ground, at 0 V by choice. <a href="/knowledge/charge-voltage-current/#term-ground">From Charge, voltage and current</a></dd></div>
+      <div class="kgloss__item"><dt>Supply voltage (VDD)</dt><dd>The plus side of that supply is the chip's supply voltage (VDD), and the minus side is ground. <a href="/knowledge/charge-voltage-current/#term-supply-voltage-vdd">From Charge, voltage and current</a></dd></div>
+      <div class="kgloss__item"><dt>Volt</dt><dd>The unit of voltage is the volt (V): 1 V is 1 joule (J, the unit of energy) for each coulomb. <a href="/knowledge/charge-voltage-current/#term-volt">From Charge, voltage and current</a></dd></div>
+      <div class="kgloss__item"><dt>Voltage</dt><dd>The energy each coulomb of charge gains or gives up in moving between two points is the voltage between them. <a href="/knowledge/charge-voltage-current/#term-voltage">From Charge, voltage and current</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-ohms-law">
+      <h2 class="kroute__course" id="n-ohms-law">2. <a href="/knowledge/ohms-law/">Resistance and Ohm's law</a></h2>
+      <p class="kroute__tag">The push, the flow, and what holds it back, wires included.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Ohm's law, V = I &times; R, links the voltage across a resistor, the current through it and its resistance in ohms. It holds for resistors, not for every part.</li>
+<li>In series: one current, resistances add, voltages add up to the source (KVL); a divider's middle node is at V &times; R2 / (R1 + R2). In parallel: one voltage, currents add at a node (KCL), total resistance below the smallest.</li>
+<li>A wire's resistance is R = &rho;L / A: longer or thinner means more. An ordinary metal wire is never a perfect conductor; in this course's teaching model 1 mm of chip wire has about 840 &Omega;.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Kirchhoff's current law</dt><dd>The second is Kirchhoff's current law (KCL): no charge piles up at a node, so the currents flowing into a node add up to the currents flowing out of it. <a href="/knowledge/ohms-law/#term-kirchhoffs-current-law">From Resistance and Ohm's law</a></dd></div>
+      <div class="kgloss__item"><dt>Kirchhoff's voltage law</dt><dd>The last is one case of Kirchhoff's voltage law (KVL): go round any closed loop, add each voltage rise and subtract each drop, and the total is zero. <a href="/knowledge/ohms-law/#term-kirchhoffs-voltage-law">From Resistance and Ohm's law</a></dd></div>
+      <div class="kgloss__item"><dt>Ohm</dt><dd>Resistance is measured in the ohm (Ω): a part has 1 Ω when 1 V across it drives 1 A through it, and 1 kΩ is 1,000 Ω. <a href="/knowledge/ohms-law/#term-ohm">From Resistance and Ohm's law</a></dd></div>
+      <div class="kgloss__item"><dt>Ohm's law</dt><dd>That is Ohm's law: <a href="/knowledge/ohms-law/#term-ohms-law">From Resistance and Ohm's law</a></dd></div>
+      <div class="kgloss__item"><dt>Parallel</dt><dd>Parts joined across the same two nodes, so that each one is its own path, are in parallel, as R1 and R2 are on the right. <a href="/knowledge/ohms-law/#term-parallel">From Resistance and Ohm's law</a></dd></div>
+      <div class="kgloss__item"><dt>Resistance</dt><dd>How much a part holds back current is its resistance, R: the voltage across the part divided by the current through it. <a href="/knowledge/ohms-law/#term-resistance">From Resistance and Ohm's law</a></dd></div>
+      <div class="kgloss__item"><dt>Resistivity</dt><dd>ρ (rho) is the material's resistivity, also called specific resistance: a constant for the material, in ohm-metres (Ω·m) when L is in metres and A in square metres. <a href="/knowledge/ohms-law/#term-resistivity">From Resistance and Ohm's law</a></dd></div>
+      <div class="kgloss__item"><dt>Resistor</dt><dd>A resistor is a part made to have a set resistance, as R1 and R2 are. <a href="/knowledge/ohms-law/#term-resistor">From Resistance and Ohm's law</a></dd></div>
+      <div class="kgloss__item"><dt>Series</dt><dd>Parts joined end to end, so that the current has only one path through them, are in series, as R1 and R2 are on the left. <a href="/knowledge/ohms-law/#term-series">From Resistance and Ohm's law</a></dd></div>
+      <div class="kgloss__item"><dt>Voltage divider</dt><dd>Such a pair, with the middle node as its output, is a voltage divider. <a href="/knowledge/ohms-law/#term-voltage-divider">From Resistance and Ohm's law</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-capacitors">
+      <h2 class="kroute__course" id="n-capacitors">3. <a href="/knowledge/capacitors/">Capacitors store charge</a></h2>
+      <p class="kroute__tag">Two plates, a gap, and why voltage cannot jump.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A capacitor is two conductors with an insulator, the dielectric, between them. It holds +Q on one and &minus;Q on the other, and Q = C &times; V, with C in farads; on chips, femtofarads.</li>
+<li>Capacitance grows with plate area and with the dielectric constant, and falls as the gap widens: C = &kappa; &times; &epsilon;<sub>0</sub> &times; area / gap for ideal parallel plates.</li>
+<li>A capacitor's voltage cannot jump: charge arrives only as a current, so a change takes &Delta;t = C &times; &Delta;V / I at an average current I. More load capacitance on a gate means a slower change.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Capacitance</dt><dd>The fixed ratio between them is the capacitor's capacitance, C: how much charge it holds for each volt. <a href="/knowledge/capacitors/#term-capacitance">From Capacitors store charge</a></dd></div>
+      <div class="kgloss__item"><dt>Capacitor</dt><dd>A capacitor is two conductors kept apart by an insulator: often two flat metal plates with a thin layer of insulating material between them. <a href="/knowledge/capacitors/#term-capacitor">From Capacitors store charge</a></dd></div>
+      <div class="kgloss__item"><dt>Dielectric</dt><dd>The insulator between the plates is the dielectric. <a href="/knowledge/capacitors/#term-dielectric">From Capacitors store charge</a></dd></div>
+      <div class="kgloss__item"><dt>Farad</dt><dd>Capacitance is measured in the farad (F): 1 F holds 1 coulomb for each volt. <a href="/knowledge/capacitors/#term-farad">From Capacitors store charge</a></dd></div>
+      <div class="kgloss__item"><dt>Load capacitance</dt><dd>Everything a gate's output drives is capacitance it must fill or empty to change its output; together this is the gate's load capacitance, often written C_L. <a href="/knowledge/capacitors/#term-load-capacitance">From Capacitors store charge</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-rc-charging">
+      <h2 class="kroute__course" id="n-rc-charging">4. <a href="/knowledge/rc-charging/">RC charging: why every wire is slow</a></h2>
+      <p class="kroute__tag">A resistor filling a capacitor: fast at first, then slower and slower.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A resistor filling a capacitor gives v = V(1 &minus; e<sup>&minus;t/RC</sup>): fast at first, then slower and slower, because the current falls as the capacitor's voltage rises.</li>
+<li>The time constant &tau; = RC: about 63% after one &tau;, 99.3% after five, never quite all. Halfway takes about 0.69RC; the 10% to 90% rise time is about 2.2RC.</li>
+<li>A wire is an R and a C that both grow with its length, so twice the length gives about four times the wire's own RC.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>RC circuit</dt><dd>A resistor feeding a capacitor from a source is an RC circuit. <a href="/knowledge/rc-charging/#term-rc-circuit">From RC charging: why every wire is slow</a></dd></div>
+      <div class="kgloss__item"><dt>Rise time</dt><dd>A rising edge is often measured by its rise time: the time a rising edge takes to go from 10% to 90% of its step. <a href="/knowledge/rc-charging/#term-rise-time">From RC charging: why every wire is slow</a></dd></div>
+      <div class="kgloss__item"><dt>Time constant</dt><dd>It is the circuit's time constant, written τ (the Greek letter tau): ohms times farads gives seconds. <a href="/knowledge/rc-charging/#term-time-constant">From RC charging: why every wire is slow</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-power-and-energy">
+      <h2 class="kroute__course" id="n-power-and-energy">5. <a href="/knowledge/power-and-energy/">Power and energy: where the heat comes from</a></h2>
+      <p class="kroute__tag">Every switch fills and empties a capacitor, and half the energy turns to heat each way.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Power is energy per second, in watts: P = V &times; I for any part, and E = P &times; t. For a resistor, P = I<sup>2</sup> &times; R = V<sup>2</sup> / R, and all of it becomes heat.</li>
+<li>Filling a capacitor fully from a fixed supply takes C &times; V<sup>2</sup> and stores half; the other half heats the resistor, whatever its size. Emptying it turns the stored half into heat.</li>
+<li>Dynamic power, &alpha; &times; C &times; V<sup>2</sup> &times; f, goes with V<sup>2</sup>: half the voltage, a quarter of the power. Static power, from leakage, flows even when nothing switches.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Activity factor</dt><dd>The activity factor, α, is the share of cycles in which a node charges from 0 to 1. <a href="/knowledge/power-and-energy/#term-activity-factor">From Power and energy: where the heat comes from</a></dd></div>
+      <div class="kgloss__item"><dt>Dynamic power</dt><dd>That is the node's dynamic power: power drawn because wires switch between 0 and 1, mostly to charge and discharge capacitance. <a href="/knowledge/power-and-energy/#term-dynamic-power">From Power and energy: where the heat comes from</a></dd></div>
+      <div class="kgloss__item"><dt>Energy</dt><dd>Energy is what lets something do work: lift a weight, push a charge, warm a wire. <a href="/knowledge/power-and-energy/#term-energy">From Power and energy: where the heat comes from</a></dd></div>
+      <div class="kgloss__item"><dt>Joule</dt><dd>It is measured in the joule (J), the work of a 1 newton force pushing through 1 metre. <a href="/knowledge/power-and-energy/#term-joule">From Power and energy: where the heat comes from</a></dd></div>
+      <div class="kgloss__item"><dt>Leakage</dt><dd>A transistor that is off is not a perfect open switch: a small current, leakage, still flows through it. <a href="/knowledge/power-and-energy/#term-leakage">From Power and energy: where the heat comes from</a></dd></div>
+      <div class="kgloss__item"><dt>Power</dt><dd>Power is how fast energy is given or used: the energy per second. <a href="/knowledge/power-and-energy/#term-power">From Power and energy: where the heat comes from</a></dd></div>
+      <div class="kgloss__item"><dt>Static power</dt><dd>Leakage flows whether or not anything switches, and the power it draws, V × I, is the chip's static power: power drawn while nothing switches. <a href="/knowledge/power-and-energy/#term-static-power">From Power and energy: where the heat comes from</a></dd></div>
+      <div class="kgloss__item"><dt>Watt</dt><dd>Its unit is the watt (W): 1 W is 1 J each second. <a href="/knowledge/power-and-energy/#term-watt">From Power and energy: where the heat comes from</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-analog-and-digital">
+      <h2 class="kroute__course" id="n-analog-and-digital">6. <a href="/knowledge/analog-and-digital/">A signal is a voltage: analog and digital</a></h2>
+      <p class="kroute__tag">One wire, one voltage, and two ways to read it.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A signal is a voltage on a wire, measured from ground, that carries information as it changes in time. One wire has one voltage at a time.</li>
+<li>Analog: every voltage means a different amount. Digital: the receiver reads only which range the voltage is in. A logic level is a range, so on a 1.0 V chip 0.94 V and 0.88 V are both 1, and the wire's voltage is still continuous.</li>
+<li>Copied through stages, analog errors add up; a digital stage reads the bit and sends a fresh level, so small errors do not build up. Several wires carry a number, one bit each.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Analog signal</dt><dd>An analog signal is one whose voltage can take any value in a range, and every value means a different amount. <a href="/knowledge/analog-and-digital/#term-analog-signal">From A signal is a voltage: analog and digital</a></dd></div>
+      <div class="kgloss__item"><dt>Digital signal</dt><dd>A digital signal is a signal read as one of only two values, 0 or 1, by checking which range its voltage is in. <a href="/knowledge/analog-and-digital/#term-digital-signal">From A signal is a voltage: analog and digital</a></dd></div>
+      <div class="kgloss__item"><dt>Logic level</dt><dd>Each of the two ranges is a logic level: the range of voltages read as one bit. <a href="/knowledge/analog-and-digital/#term-logic-level">From A signal is a voltage: analog and digital</a></dd></div>
+      <div class="kgloss__item"><dt>Signal</dt><dd>A signal is a quantity that carries information. <a href="/knowledge/analog-and-digital/#term-signal">From A signal is a voltage: analog and digital</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-noise-margins">
+      <h2 class="kroute__course" id="n-noise-margins">7. <a href="/knowledge/noise-margins/">Noise, and why digital uses margins</a></h2>
+      <p class="kroute__tag">Senders promise more than receivers need, and the gap absorbs the noise.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Noise always moves a wire's voltage a little; digital copes by leaving room for it.</li>
+<li>A receiver reads at or below VIL as 0 and at or above VIH as 1; in the forbidden zone between, no bit is certain. Senders promise tighter levels, VOL and VOH.</li>
+<li>The worst-case room is the noise margin, NMH = VOH &minus; VIH and NML = VIL &minus; VOL; a slow edge also spends time in the forbidden zone.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Forbidden zone</dt><dd>The inputs between them are the forbidden zone: read as neither bit for certain. <a href="/knowledge/noise-margins/#term-forbidden-zone">From Noise, and why digital uses margins</a></dd></div>
+      <div class="kgloss__item"><dt>Noise</dt><dd>On a wire, noise is any unwanted change in a wire's voltage away from the level that was sent. <a href="/knowledge/noise-margins/#term-noise">From Noise, and why digital uses margins</a></dd></div>
+      <div class="kgloss__item"><dt>Noise margin</dt><dd>That room is the noise margin: how much noise a bit can pick up and still be read right (NMH = VOH − VIH, NML = VIL − VOL). <a href="/knowledge/noise-margins/#term-noise-margin">From Noise, and why digital uses margins</a></dd></div>
+      <div class="kgloss__item"><dt>VIH</dt><dd>VIL is the highest input voltage a receiver is sure to read as 0; VIH is the lowest input voltage a receiver is sure to read as 1. <a href="/knowledge/noise-margins/#term-vih">From Noise, and why digital uses margins</a></dd></div>
+      <div class="kgloss__item"><dt>VIL</dt><dd>VIL is the highest input voltage a receiver is sure to read as 0; VIH is the lowest input voltage a receiver is sure to read as 1. <a href="/knowledge/noise-margins/#term-vil">From Noise, and why digital uses margins</a></dd></div>
+      <div class="kgloss__item"><dt>VOH</dt><dd>VOL is the highest voltage a sender puts out for a 0, and VOH is the lowest voltage a sender puts out for a 1. <a href="/knowledge/noise-margins/#term-voh">From Noise, and why digital uses margins</a></dd></div>
+      <div class="kgloss__item"><dt>VOL</dt><dd>VOL is the highest voltage a sender puts out for a 0, and VOH is the lowest voltage a sender puts out for a 1. <a href="/knowledge/noise-margins/#term-vol">From Noise, and why digital uses margins</a></dd></div>
+    </dl>
+    </article>
+    </div>
+  </div>
+</section>
+<!-- knav:end -->
+<div class="wrap kend">
+<nav class="kpager" aria-label="Previous and next">
+<a class="kpager__link kpager__prev" href="/knowledge/electricity-for-chips/" rel="prev"><span class="kpager__dir">Back to the course</span><b class="kpager__name">Electricity for chips</b><span class="kpager__teaser">Charge, voltage, resistors and capacitors: the electricity under every gate, wire and watt.</span></a>
+</nav>
+</div>
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<!-- /knav:end -->
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

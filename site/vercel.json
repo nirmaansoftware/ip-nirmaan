@@ -6,6 +6,12 @@
       "**": false
     }
   },
+  "redirects": [
+    { "source": "/knowledge/glossary/a-l", "destination": "/knowledge/glossary/", "permanent": false },
+    { "source": "/knowledge/glossary/a-l/", "destination": "/knowledge/glossary/", "permanent": false },
+    { "source": "/knowledge/glossary/m-z", "destination": "/knowledge/glossary/", "permanent": false },
+    { "source": "/knowledge/glossary/m-z/", "destination": "/knowledge/glossary/", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",

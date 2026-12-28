@@ -1,0 +1,49 @@
+# ec-06's second view: a value of 0.40 V passed along five stages, each wire adding 0.03 V on the way.
+# The dot at stage 0 is what the first sender puts out; the dot at stage k (1 to 5) is the voltage stage k
+# receives, and a step holds it until the next stage. The analog chain copies what it receives, so the
+# error adds up: 0.40, 0.43, 0.46, 0.49, 0.52, 0.55 V. The digital chain starts at the same 0.40 V: stage 1
+# receives 0.43 V, reads 0 and sends a fresh 0 V, so every later stage receives 0 + 0.03 = 0.03 V. The two
+# rows read what stages 1 to 5 receive against the 0.5 V line, as a digital receiver would; stage 0 only sends.
+samples = 11
+
+[x]
+quantity = "stage"
+unit = "stage"
+min = 0
+max = 5
+tick = 1
+
+[y]
+quantity = "voltage"
+unit = "V"
+min = 0
+max = 1
+tick = 0.2
+
+[[series]]
+name = "analog"
+model = "steps"
+at = [0, 1, 2, 3, 4, 5]
+level = [0.40, 0.43, 0.46, 0.49, 0.52, 0.55]
+
+[[series]]
+name = "digital"
+model = "steps"
+at = [0, 1, 2, 3, 4, 5]
+level = [0.40, 0.43, 0.03, 0.03, 0.03, 0.03]
+
+[[hline]]
+y = 0.5
+label = "line"
+
+[[read]]
+series = "analog"
+label = "analog"
+x = [1, 2, 3, 4, 5]
+line = 0.5
+
+[[read]]
+series = "digital"
+label = "digital"
+x = [1, 2, 3, 4, 5]
+line = 0.5

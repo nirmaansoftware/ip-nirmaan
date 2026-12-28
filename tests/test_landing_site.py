@@ -586,7 +586,8 @@ def test_knowledge_pages_stay_within_the_weight_budget() -> None:
     # on every page) is not counted.
     for folder in sorted(p.parent for p in KNOWLEDGE.glob("*/index.html")):
         weight = NAV.own_bytes(folder)
-        assert weight <= 45_000, (folder.name, weight)
+        # The A to Z page lists every lesson and word, so it grows with each course.
+        assert weight <= (70_000 if folder.name == "a-z" else 45_000), (folder.name, weight)
 
 
 BANNED_ON_KNOWLEDGE = [

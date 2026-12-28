@@ -1,0 +1,23 @@
+# Drawings only: no simulator run applies to this lesson (blueprint row ec-07, "Recorded run: none; the
+# noise is a fixed sum of sines"). Every curve, read value and crossing time is computed at build time by
+# knowledge_draw.py plot. See knowledge-src/README.md, "Plots".
+# Check: python3 scripts/knowledge_draw.py folder knowledge-src/noise-margins --check
+
+# The central picture's question: the four levels and the clean 0, 1, 0, before any noise.
+[[picture]]
+out = "levels-plot.svg"
+argv = ["plot", "--spec", "levels.toml", "--id", "ec07-levels",
+        "--label", "A 0, 1, 0 sent with no noise: 0.1 V (VOL) for each 0 and 0.9 V (VOH) for the 1, over 3 ns. Between VIL, 0.35 V, and VIH, 0.65 V, lies the forbidden zone."]
+
+# The central picture's answer, and Try it: the same 0, 1, 0 with 0.1, 0.2 and 0.3 V of noise, read at six
+# samples. Hidden until the first Next.
+[[picture]]
+out = "noise-plot.svg"
+argv = ["plot", "--spec", "noise.toml", "--id", "ec07-noise",
+        "--label", "The same 0, 1, 0 with 0.1, 0.2 and 0.3 V of noise, read at six samples. With 0.1 or 0.2 V every sample reads right: 0, 0, 1, 1, 0, 0. With 0.3 V the first, fourth and fifth samples, at 0.4, 0.6 and 0.4 V, are in the forbidden zone: not certain."]
+
+# Stop 5: a slow RC edge and the time it spends between VIL and VIH.
+[[picture]]
+out = "edge-plot.svg"
+argv = ["plot", "--spec", "edge.toml", "--id", "ec07-edge",
+        "--label", "A rising RC edge from 0 V towards 1 V with a time constant of 100 ps, over 200 ps. It crosses VIL, 0.35 V, at 43.1 ps and VIH, 0.65 V, at 105 ps, so it spends about 61.9 ps in the forbidden zone between them."]
