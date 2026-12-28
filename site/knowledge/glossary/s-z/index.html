@@ -149,11 +149,12 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="section__title display" id="words-title">Words, S-Z</h2>
-      <p class="section__text">99 words from 51 lessons, each with the sentence that defines it and a link to where it is used.</p>
+      <p class="section__text">101 words from 53 lessons, each with the sentence that defines it and a link to where it is used.</p>
     </div>
     <dl class="kgloss">
       <div class="kgloss__item" id="s-r-latch"><dt>S-R latch</dt><dd>That makes an S-R latch: two NOR gates, each output wired back to an input of the other, with a set input S and a reset input R. <a href="/knowledge/why-circuits-need-memory/#term-s-r-latch">From Why circuits need memory</a></dd></div>
       <div class="kgloss__item" id="sampled-value"><dt>Sampled value</dt><dd>At a clock edge, a concurrent assertion reads each signal's sampled value: the value it held just before that edge. <a href="/knowledge/sampled-values/#term-sampled-value">From Sampled values: $rose, $fell, $stable, $past</a></dd></div>
+      <div class="kgloss__item" id="sampling-event"><dt>Sampling event</dt><dd>A covergroup can name a sampling event, such as a clock edge, with a condition after iff. <a href="/knowledge/when-coverage-samples/#term-sampling-event">From When coverage samples</a></dd></div>
       <div class="kgloss__item" id="scoreboard"><dt>Scoreboard</dt><dd>In larger benches the design's results are collected as they come out and checked later: the model's predictions wait in a queue, and a scoreboard compares each result with the prediction it belongs to. <a href="/knowledge/self-checking-tests/#term-scoreboard">From Self-checking tests and reference models</a></dd></div>
       <div class="kgloss__item" id="select-line"><dt>Select line</dt><dd>A multiplexer (mux) has several data inputs, one output and a few select lines. <a href="/knowledge/multiplexers-and-decoders/#term-select-line">From Multiplexers, decoders and encoders</a></dd></div>
       <div class="kgloss__item" id="self-checking-testbench"><dt>Self-checking testbench</dt><dd>A self-checking testbench does the judging itself: it knows the right output for every moment it checks, compares the design's output with it, reports each difference, and ends with one verdict. <a href="/knowledge/self-checking-tests/#term-self-checking-testbench">From Self-checking tests and reference models</a></dd></div>
@@ -210,6 +211,7 @@
       <div class="kgloss__item" id="time-precision"><dt>Time precision</dt><dd>The second is the time precision: the smallest step of time the simulator keeps for that file, here 1 ps. <a href="/knowledge/your-first-testbench/#term-time-precision">From Your first testbench</a></dd></div>
       <div class="kgloss__item" id="time-step"><dt>Time step</dt><dd>All the work a simulator does at one value of simulation time is one time step. <a href="/knowledge/delta-cycles/#term-time-step">From What a simulator does: time, events and delta cycles</a></dd></div>
       <div class="kgloss__item" id="time-unit"><dt>Time unit</dt><dd>The first value is the time unit: what a delay of 1 means in that file, here 1 ns, so #12 waits 12 ns. <a href="/knowledge/your-first-testbench/#term-time-unit">From Your first testbench</a></dd></div>
+      <div class="kgloss__item" id="toggle-coverage"><dt>Toggle coverage</dt><dd>Toggle coverage asks whether each bit changed in both directions. <a href="/knowledge/code-coverage/#term-toggle-coverage">From Code coverage: line, branch, toggle, state</a></dd></div>
       <div class="kgloss__item" id="top-level-module"><dt>Top-level module</dt><dd>The top-level module is the root of that tree: the module no other module places. <a href="/knowledge/modules-and-ports/#term-top-level-module">From Modules, ports and hierarchy</a></dd></div>
       <div class="kgloss__item" id="transaction-id"><dt>Transaction ID</dt><dd>AXI lets a manager label requests with a transaction ID. <a href="/knowledge/ids-and-ordering/#term-transaction-id">From IDs and ordering</a></dd></div>
       <div class="kgloss__item" id="transistors"><dt>Transistors</dt><dd>Inside every chip are tiny switches called transistors. <a href="/knowledge/inside-a-chip/#term-transistors">From What is inside a chip?</a></dd></div>

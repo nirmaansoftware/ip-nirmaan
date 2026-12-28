@@ -1,11 +1,13 @@
 title = "Functional coverage"
 level = "E"
+tagline = "Measuring what the tests reached, and deciding what to do about what they did not."
+outcomes = "read code coverage, write bins and crosses, choose when to sample, and close or waive each gap."
 start_with = "checking-a-chip"
 
 lessons = [
-  {id = "cov-01", title = "Code coverage: line, branch, toggle, state"},
-  {id = "cov-02", title = "Covergroups, coverpoints and bins"},
-  {id = "cov-03", title = "Crosses and holes"},
-  {id = "cov-04", title = "When coverage samples"},
-  {id = "cov-05", title = "Coverage closure and waivers"},
+  {id = "cov-01", slug = "code-coverage", title = "Code coverage: line, branch, toggle, state", level = "E", status = "live", tagline = "Which parts of the design your tests actually ran, and which they never touched.", prerequisites = ["tb-05"], kit = ["stepper", "quiz"]},
+  {id = "cov-02", slug = "covergroups-and-bins", title = "Covergroups, coverpoints and bins", level = "E", status = "live", tagline = "Write down the cases that matter, then count which ones happened.", prerequisites = ["cov-01"], kit = ["stepper", "quiz"]},
+  {id = "cov-03", slug = "crosses-and-holes", title = "Crosses and holes", level = "E", status = "live", tagline = "Every case seen on its own, and two of them never together.", prerequisites = ["cov-02"], kit = ["stepper", "quiz"]},
+  {id = "cov-04", slug = "when-coverage-samples", title = "When coverage samples", level = "E", status = "live", tagline = "A count is only as good as the moment it was taken.", prerequisites = ["cov-03"], kit = ["stepper", "quiz"]},
+  {id = "cov-05", slug = "coverage-closure-and-waivers", title = "Coverage closure and waivers", level = "E", status = "live", tagline = "Turn every gap into a test or a written reason.", prerequisites = ["cov-04"], kit = ["stepper", "quiz"]},
 ]

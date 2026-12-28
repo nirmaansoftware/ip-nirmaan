@@ -149,7 +149,7 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="section__title display" id="words-title">Words, A-C</h2>
-      <p class="section__text">77 words from 50 lessons, each with the sentence that defines it and a link to where it is used.</p>
+      <p class="section__text">84 words from 54 lessons, each with the sentence that defines it and a link to where it is used.</p>
     </div>
     <dl class="kgloss">
       <div class="kgloss__item" id="access-phase"><dt>Access phase</dt><dd>In the access phase PENABLE is also high. <a href="/knowledge/apb-simple-bus/#term-access-phase">From A simple bus (APB as the example)</a></dd></div>
@@ -210,6 +210,7 @@
       <div class="kgloss__item" id="clock-skew"><dt>Clock skew</dt><dd>That difference in arrival time is the clock skew. <a href="/knowledge/clock-signal/#term-clock-skew">From The clock</a></dd></div>
       <div class="kgloss__item" id="clock-to-q-delay"><dt>Clock-to-q delay</dt><dd>In a master-slave flip-flop, the slave latch has just opened and needs a short time to pass the new value through to Q. (The two-latch circuit in the run changed at the edge only because its latches were given no delay.) The clock-to-q delay is the time from the rising edge to the change on Q. <a href="/knowledge/flip-flops/#term-clock-to-q-delay">From Flip-flops: the edge matters</a></dd></div>
       <div class="kgloss__item" id="clocking-block"><dt>Clocking block</dt><dd>A clocking block is a part of a testbench that names a clock edge and the signals the bench samples and drives on it, with when each is sampled or driven. <a href="/knowledge/races-and-clocking-blocks/#term-clocking-block">From Driving at the right time: races and clocking blocks</a></dd></div>
+      <div class="kgloss__item" id="code-coverage"><dt>Code coverage</dt><dd>Code coverage is collected by the simulator from the design's own code. <a href="/knowledge/code-coverage/#term-code-coverage">From Code coverage: line, branch, toggle, state</a></dd></div>
       <div class="kgloss__item" id="combinational-logic"><dt>Combinational logic</dt><dd>Every circuit in Digital logic was combinational logic: its outputs depend only on the inputs it has right now. <a href="/knowledge/why-circuits-need-memory/#term-combinational-logic">From Why circuits need memory</a></dd></div>
       <div class="kgloss__item" id="comparator"><dt>Comparator</dt><dd>A comparator is a circuit that tells whether two numbers are equal, or which is larger. <a href="/knowledge/comparators-and-alu/#term-comparator">From Comparators and a tiny ALU</a></dd></div>
       <div class="kgloss__item" id="complement"><dt>Complement</dt><dd>It is the complement of A, its opposite: 1 when A is 0, and 0 when A is 1. <a href="/knowledge/boolean-algebra/#term-complement">From Boolean algebra and De Morgan's laws</a></dd></div>
@@ -224,8 +225,14 @@
       <div class="kgloss__item" id="counter"><dt>Counter</dt><dd>A counter is a register that steps through a fixed sequence of values, one step per edge. <a href="/knowledge/registers-and-counters/#term-counter">From Registers, counters and shift registers</a></dd></div>
       <div class="kgloss__item" id="cover-property"><dt>Cover property</dt><dd>A cover property records that something was seen at least once. <a href="/knowledge/vacuous-passes/#term-cover-property">From Vacuous passes</a></dd></div>
       <div class="kgloss__item" id="coverage"><dt>Coverage</dt><dd>Coverage is a checklist that fills itself in while tests run. <a href="/knowledge/checking-a-chip/#term-coverage">From Checking a chip</a></dd></div>
+      <div class="kgloss__item" id="coverage-bin"><dt>Coverage bin</dt><dd>A coverage bin is one bucket of values; it is covered once it has been hit. <a href="/knowledge/covergroups-and-bins/#term-coverage-bin">From Covergroups, coverpoints and bins</a></dd></div>
+      <div class="kgloss__item" id="coverage-closure"><dt>Coverage closure</dt><dd>Coverage closure is bringing that report to the goal with every gap understood. <a href="/knowledge/coverage-closure-and-waivers/#term-coverage-closure">From Coverage closure and waivers</a></dd></div>
+      <div class="kgloss__item" id="coverage-waiver"><dt>Coverage waiver</dt><dd>A coverage waiver is a recorded decision that a point does not need covering, with the reason. <a href="/knowledge/coverage-closure-and-waivers/#term-coverage-waiver">From Coverage closure and waivers</a></dd></div>
+      <div class="kgloss__item" id="covergroup"><dt>Covergroup</dt><dd>A covergroup is a set of things to measure, with a moment to measure them. <a href="/knowledge/covergroups-and-bins/#term-covergroup">From Covergroups, coverpoints and bins</a></dd></div>
+      <div class="kgloss__item" id="coverpoint"><dt>Coverpoint</dt><dd>A coverpoint names one value to watch. <a href="/knowledge/covergroups-and-bins/#term-coverpoint">From Covergroups, coverpoints and bins</a></dd></div>
       <div class="kgloss__item" id="cpu"><dt>CPU</dt><dd>A CPU is the all-rounder: it can do many different jobs, one step after another, very fast. <a href="/knowledge/kinds-of-chips/#term-cpu">From Many kinds of chips</a></dd></div>
       <div class="kgloss__item" id="critical-path"><dt>Critical path</dt><dd>The critical path is the slowest path between two flip-flops: the one with the largest sum, which sets the minimum clock period. <a href="/knowledge/critical-path/#term-critical-path">From How fast can it run? The critical path</a></dd></div>
+      <div class="kgloss__item" id="cross"><dt>Cross</dt><dd>A cross makes one bin for each combination of the bins of two or more coverpoints. <a href="/knowledge/crosses-and-holes/#term-cross">From Crosses and holes</a></dd></div>
       <div class="kgloss__item" id="crossbar"><dt>Crossbar</dt><dd>A crossbar gives separate paths, so managers that want different subordinates do not wait for each other. <a href="/knowledge/interconnects-and-bridges/#term-crossbar">From Interconnects and bridges</a></dd></div>
       <div class="kgloss__item" id="current"><dt>Current</dt><dd>The rate at which charge passes a point in a circuit is the current: the charge Q that passes, divided by the time t it takes. <a href="/knowledge/charge-voltage-current/#term-current">From Charge, voltage and current</a></dd></div>
       <div class="kgloss__item" id="cursor"><dt>Cursor</dt><dd>A cursor is a line placed at one instant of a waveform; the viewer then gives every signal's value at that instant. <a href="/knowledge/reading-waveforms/#term-cursor">From Reading waveforms</a></dd></div>
@@ -236,7 +243,7 @@
 <div class="wrap kend">
 <nav class="kpager" aria-label="Previous and next">
 <a class="kpager__link kpager__prev" href="/knowledge/glossary/" rel="prev"><span class="kpager__dir">Back to the glossary</span><b class="kpager__name">Glossary</b><span class="kpager__teaser">Every range of letters.</span></a>
-<a class="kpager__link kpager__next" href="/knowledge/glossary/d-f/" rel="next"><span class="kpager__dir">Next page</span><b class="kpager__name">Glossary: D-F</b><span class="kpager__teaser">49 words</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/glossary/d-f/" rel="next"><span class="kpager__dir">Next page</span><b class="kpager__name">Glossary: D-F</b><span class="kpager__teaser">50 words</span></a>
 </nav>
 </div>
 <div class="knotice">
