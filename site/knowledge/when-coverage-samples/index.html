@@ -46,7 +46,7 @@
 <link rel="prefetch" href="/knowledge/coverage-closure-and-waivers/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Functional coverage","item":"https://ip.nirmaan.online/knowledge/functional-coverage/"},{"@type":"ListItem","position":5,"name":"When coverage samples","item":"https://ip.nirmaan.online/knowledge/when-coverage-samples/"}]},{"@type":"LearningResource","name":"When coverage samples","description":"A count is only as good as the moment it was taken.","url":"https://ip.nirmaan.online/knowledge/when-coverage-samples/","educationalLevel":"For engineers","timeRequired":"PT3M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Functional coverage","url":"https://ip.nirmaan.online/knowledge/functional-coverage/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Functional coverage","item":"https://ip.nirmaan.online/knowledge/functional-coverage/"},{"@type":"ListItem","position":5,"name":"When coverage samples","item":"https://ip.nirmaan.online/knowledge/when-coverage-samples/"}]},{"@type":"LearningResource","name":"When coverage samples","description":"A count is only as good as the moment it was taken.","url":"https://ip.nirmaan.online/knowledge/when-coverage-samples/","educationalLevel":"For engineers","timeRequired":"PT4M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Functional coverage","url":"https://ip.nirmaan.online/knowledge/functional-coverage/"}}]}</script>
 <!-- /knav:ld -->
 <style>@layer pages{.kcode{margin:var(--s2) 0;max-width:100%;overflow-x:auto;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}}</style>
 </head>
@@ -126,7 +126,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/functional-coverage/">Functional coverage</a></li><li aria-current="page">When coverage samples</li></ol></nav>
-<p class="eyebrow">Lesson 4 of 5 in Functional coverage · About 3 minutes · For engineers</p>
+<p class="eyebrow">Lesson 4 of 5 in Functional coverage · About 4 minutes · For engineers</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>When coverage samples</h1>
@@ -266,7 +266,7 @@ endmodule
 <ul>
 <li data-kit-for="a">Not quite: changes alone do nothing.</li>
 <li data-kit-for="b" data-kit-right>Yes: by its sampling event.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: it records each time it is sampled, not only at the start.</li>
 </ul>
 </details>
 </fieldset>
@@ -295,8 +295,8 @@ endmodule
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: parts that watch.</li>
-<li data-kit-for="b">Not quite: no.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="b">Not quite: synthesis builds hardware and does not collect functional coverage.</li>
+<li data-kit-for="c">Not quite: a netlist only describes gates, while covergroups are written in the testbench or in the RTL.</li>
 </ul>
 </details>
 </fieldset>

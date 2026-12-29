@@ -269,7 +269,7 @@ seed 9: lengths: 4 4 7 14 1 2</code></pre>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: +verilator+seed+N.</li>
 <li data-kit-for="b">Not quite: constraints say what is legal.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: the specification says what the design must do; the seed is given to the simulation.</li>
 </ul>
 </details>
 </fieldset>
@@ -283,8 +283,8 @@ seed 9: lengths: 4 4 7 14 1 2</code></pre>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: the seed picks among them.</li>
-<li data-kit-for="b">Not quite: no.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="b">Not quite: the seed is chosen when the test is run; constraints limit the values it can lead to.</li>
+<li data-kit-for="c">Not quite: constraints restrict random values; the clock is driven separately.</li>
 </ul>
 </details>
 </fieldset>

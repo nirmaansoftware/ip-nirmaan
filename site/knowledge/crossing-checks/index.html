@@ -227,8 +227,8 @@
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: by reading the design and its clock constraints, without running it.</li>
-<li data-kit-for="b">Not quite: no.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="b">Not quite: a structural check runs no tests, so seeds play no part.</li>
+<li data-kit-for="c">Not quite: coverage comes from running tests; a structural check looks at the design without running it.</li>
 </ul>
 </details>
 </fieldset>
@@ -243,7 +243,7 @@
 <ul>
 <li data-kit-for="a">Not quite: the signal is left unchecked.</li>
 <li data-kit-for="b" data-kit-right>Yes: which is why it needs checking.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: the declaration is information given to the checking tool; it changes nothing in the chip's speed.</li>
 </ul>
 </details>
 </fieldset>
@@ -257,8 +257,8 @@
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: it depends on what happens over time.</li>
-<li data-kit-for="b">Not quite: no.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="b">Not quite: counting gates cannot show whether a value stayed stable over time.</li>
+<li data-kit-for="c">Not quite: SDF carries delays; it does not say whether the data was held.</li>
 </ul>
 </details>
 </fieldset>
@@ -272,8 +272,8 @@
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: values change cleanly there.</li>
-<li data-kit-for="b">Not quite: no.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="b">Not quite: an ordinary simulation gives each flip-flop a clean value and does not model metastability.</li>
+<li data-kit-for="c">Not quite: the simulation runs straight through crossings, which is why the bug can be missed.</li>
 </ul>
 </details>
 </fieldset>

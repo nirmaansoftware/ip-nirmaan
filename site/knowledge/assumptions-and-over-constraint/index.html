@@ -261,7 +261,7 @@ DONE (FAIL, rc=2)</code></pre>
 <ul>
 <li data-kit-for="a">Not quite: it may hide the bug.</li>
 <li data-kit-for="b" data-kit-right>Yes: and cover the cases it touches.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: the assertion states what should hold; deleting it removes the check instead of explaining the pass.</li>
 </ul>
 </details>
 </fieldset>
@@ -275,7 +275,7 @@ DONE (FAIL, rc=2)</code></pre>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: perhaps an assumption forbids it.</li>
-<li data-kit-for="b">Not quite: no.</li>
+<li data-kit-for="b">Not quite: an unreached cover means the search found no way there, not that gate delays or setup and hold failed.</li>
 <li data-kit-for="c">Not quite: it says nothing good.</li>
 </ul>
 </details>
@@ -290,8 +290,8 @@ DONE (FAIL, rc=2)</code></pre>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: and proves nothing.</li>
-<li data-kit-for="b">Not quite: no.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="b">Not quite: with the left side never true, the right side is never checked, so nothing can fail.</li>
+<li data-kit-for="c">Not quite: the rule compiles and is evaluated; its left side is never true, so nothing is checked.</li>
 </ul>
 </details>
 </fieldset>

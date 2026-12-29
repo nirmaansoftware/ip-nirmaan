@@ -242,7 +242,7 @@ endmodule
 <ul>
 <li data-kit-for="a">Not quite: there is far more to evaluate.</li>
 <li data-kit-for="b" data-kit-right>Yes: much slower.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: a gate netlist has far more events to compute, so it runs slower.</li>
 </ul>
 </details>
 </fieldset>
@@ -256,8 +256,8 @@ endmodule
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: for cells and wires.</li>
-<li data-kit-for="b">Not quite: no.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="b">Not quite: test vectors come from the testbench; SDF holds timing.</li>
+<li data-kit-for="c">Not quite: power intent is written in UPF; SDF holds timing.</li>
 </ul>
 </details>
 </fieldset>
@@ -271,8 +271,8 @@ endmodule
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: that is its whole job.</li>
-<li data-kit-for="b">Not quite: no.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="b">Not quite: a miter compares logic values; path delay is checked by timing analysis.</li>
+<li data-kit-for="c">Not quite: it does not look for dead code; it looks for an input that makes the two outputs differ.</li>
 </ul>
 </details>
 </fieldset>
