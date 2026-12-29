@@ -46,7 +46,7 @@
 <link rel="prefetch" href="/knowledge/crossing-checks/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Verification beyond simulation","item":"https://ip.nirmaan.online/knowledge/verification-beyond-simulation/"},{"@type":"ListItem","position":5,"name":"Low-power verification","item":"https://ip.nirmaan.online/knowledge/low-power-verification/"}]},{"@type":"LearningResource","name":"Low-power verification","description":"Blocks that switch off bring new ways to fail: check the order of events.","url":"https://ip.nirmaan.online/knowledge/low-power-verification/","educationalLevel":"For engineers","timeRequired":"PT3M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Verification beyond simulation","url":"https://ip.nirmaan.online/knowledge/verification-beyond-simulation/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Verification beyond simulation","item":"https://ip.nirmaan.online/knowledge/verification-beyond-simulation/"},{"@type":"ListItem","position":5,"name":"Low-power verification","item":"https://ip.nirmaan.online/knowledge/low-power-verification/"}]},{"@type":"LearningResource","name":"Low-power verification","description":"Blocks that switch off bring new ways to fail: check the order of events.","url":"https://ip.nirmaan.online/knowledge/low-power-verification/","educationalLevel":"For engineers","timeRequired":"PT4M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Verification beyond simulation","url":"https://ip.nirmaan.online/knowledge/verification-beyond-simulation/"}}]}</script>
 <!-- /knav:ld -->
 <style>@layer pages{.kcode{margin:var(--s2) 0;max-width:100%;overflow-x:auto;box-sizing:border-box;padding:var(--s2);font-family:var(--mono);font-size:var(--fs-small);line-height:1.5;background:var(--paper-2);border:1px solid var(--line)}}</style>
 </head>
@@ -126,7 +126,7 @@
 <div class="wrap">
 <!-- knav:crumbs -->
 <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/verification-beyond-simulation/">Verification beyond simulation</a></li><li aria-current="page">Low-power verification</li></ol></nav>
-<p class="eyebrow">Lesson 2 of 4 in Verification beyond simulation · About 3 minutes · For engineers</p>
+<p class="eyebrow">Lesson 2 of 4 in Verification beyond simulation · About 4 minutes · For engineers</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Low-power verification</h1>
@@ -254,7 +254,7 @@ wrong order power=0 clamp=0 seen=x</code></pre><p>This model drives 1 as soon as
 <ul>
 <li data-kit-for="a">Not quite: that is retention.</li>
 <li data-kit-for="b" data-kit-right>Yes: while the block is off.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: switching clocks off is clock gating, while isolation holds a known value on an unpowered block's outputs.</li>
 </ul>
 </details>
 </fieldset>
@@ -268,8 +268,8 @@ wrong order power=0 clamp=0 seen=x</code></pre><p>This model drives 1 as soon as
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: so it need not be rebuilt.</li>
-<li data-kit-for="b">Not quite: no.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="b">Not quite: isolation is the job of an isolation cell; a retention register holds state.</li>
+<li data-kit-for="c">Not quite: it does not measure anything; it saves values across power off.</li>
 </ul>
 </details>
 </fieldset>
@@ -283,8 +283,8 @@ wrong order power=0 clamp=0 seen=x</code></pre><p>This model drives 1 as soon as
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: supplies, switches, isolation, retention.</li>
-<li data-kit-for="b">Not quite: no.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="b">Not quite: test programs are testbench code; UPF describes supplies and power states.</li>
+<li data-kit-for="c">Not quite: pin locations belong to physical design constraints, not to power intent.</li>
 </ul>
 </details>
 </fieldset>

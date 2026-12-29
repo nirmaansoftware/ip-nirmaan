@@ -279,7 +279,7 @@ UVM_INFO vip_tb.sv(31) @ 0: uvm_test_top.watcher [AGENT] watcher has: monitor</c
 <ul>
 <li data-kit-for="a">Not quite: it is not manufactured.</li>
 <li data-kit-for="b" data-kit-right>Yes: reused across testbenches.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: a constraint limits random values; verification IP is a reusable block of testbench code.</li>
 </ul>
 </details>
 </fieldset>
@@ -309,7 +309,7 @@ UVM_INFO vip_tb.sv(31) @ 0: uvm_test_top.watcher [AGENT] watcher has: monitor</c
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: it emulates the neighbour.</li>
 <li data-kit-for="b">Not quite: that is passive.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: after the run nothing is driven; active mode matters while the test runs.</li>
 </ul>
 </details>
 </fieldset>
@@ -323,8 +323,8 @@ UVM_INFO vip_tb.sv(31) @ 0: uvm_test_top.watcher [AGENT] watcher has: monitor</c
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: set by the test or environment.</li>
-<li data-kit-for="b">Not quite: no.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="b">Not quite: the mode is a setting of the testbench, not something a clock carries.</li>
+<li data-kit-for="c">Not quite: a waveform records a run; it does not configure the agent.</li>
 </ul>
 </details>
 </fieldset>

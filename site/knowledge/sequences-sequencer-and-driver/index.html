@@ -302,7 +302,7 @@ UVM_INFO seq_tb.sv(24) @ 30: uvm_test_top.sqr@@s [SEQ] done with 30</code></pre>
 <ul>
 <li data-kit-for="a">Not quite: it is not part of the tree.</li>
 <li data-kit-for="b" data-kit-right>Yes: it has a body task.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: a signal is a wire in the design; a sequence is a class object in the testbench.</li>
 </ul>
 </details>
 </fieldset>
@@ -316,8 +316,8 @@ UVM_INFO seq_tb.sv(24) @ 30: uvm_test_top.sqr@@s [SEQ] done with 30</code></pre>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: the driver waits for work.</li>
-<li data-kit-for="b">Not quite: no.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="b">Not quite: it is waiting for a transaction from the sequencer, not for the clock to stop.</li>
+<li data-kit-for="c">Not quite: the driver uses it during the test to fetch the next item; it does not wait for the end.</li>
 </ul>
 </details>
 </fieldset>
@@ -347,7 +347,7 @@ UVM_INFO seq_tb.sv(24) @ 30: uvm_test_top.sqr@@s [SEQ] done with 30</code></pre>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: in the item class.</li>
 <li data-kit-for="b">Not quite: it only drives.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: a log records what happened; the rules are code in the class.</li>
 </ul>
 </details>
 </fieldset>

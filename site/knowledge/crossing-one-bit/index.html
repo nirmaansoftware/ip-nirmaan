@@ -296,7 +296,7 @@ endmodule
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: so it changes once.</li>
 <li data-kit-for="b">Not quite: they can glitch.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: a signal built from two clock domains can change on either clock and may glitch, so use one flip-flop.</li>
 </ul>
 </details>
 </fieldset>
@@ -311,7 +311,7 @@ endmodule
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: caused by paths of different delay.</li>
 <li data-kit-for="b">Not quite: not that.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: a reset is a deliberate signal; a glitch is an unintended brief change.</li>
 </ul>
 </details>
 </fieldset>

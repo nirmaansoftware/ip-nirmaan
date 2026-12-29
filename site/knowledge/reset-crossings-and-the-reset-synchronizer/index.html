@@ -259,7 +259,7 @@ t=65 local reset released</code></pre>
 <ul>
 <li data-kit-for="a">Not quite: the start is immediate.</li>
 <li data-kit-for="b" data-kit-right>Yes: on the local clock.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: the clock is not passed through it; the reset signal's release is timed to the clock.</li>
 </ul>
 </details>
 </fieldset>
@@ -289,7 +289,7 @@ t=65 local reset released</code></pre>
 <ul>
 <li data-kit-for="a">Not quite: release would be random to two.</li>
 <li data-kit-for="b" data-kit-right>Yes: timed to its own clock.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: each domain releases reset against its own clock, so one is needed in each.</li>
 </ul>
 </details>
 </fieldset>
@@ -304,7 +304,7 @@ t=65 local reset released</code></pre>
 <ul>
 <li data-kit-for="a">Not quite: that is synchronous.</li>
 <li data-kit-for="b" data-kit-right>Yes: without waiting for the clock.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: an asynchronous reset does act; it takes effect without a clock edge.</li>
 </ul>
 </details>
 </fieldset>

@@ -270,7 +270,7 @@ t=35 valid=0 past=1 rose=0 fell=1 stable=0</code></pre>
 <ul>
 <li data-kit-for="a">Not quite: it was never sampled.</li>
 <li data-kit-for="b" data-kit-right>Yes: both samples are 0.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: $rose compares samples taken at clock edges, and the pulse fell between them.</li>
 </ul>
 </details>
 </fieldset>
@@ -300,7 +300,7 @@ t=35 valid=0 past=1 rose=0 fell=1 stable=0</code></pre>
 <ul>
 <li data-kit-for="a">Not quite: there is no new rise.</li>
 <li data-kit-for="b" data-kit-right>Yes: level is not a rise.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: a rule whose left side does not happen does not fail.</li>
 </ul>
 </details>
 </fieldset>

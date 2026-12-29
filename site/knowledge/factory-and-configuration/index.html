@@ -308,9 +308,9 @@ UVM_INFO factory_tb.sv(20) @ 0: uvm_test_top.g [GREET] HELLO</code></pre><p>The 
 <p data-kit-feedback aria-live="polite" data-kit-empty="Choose an answer, then press Check."></p></div>
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
-<li data-kit-for="a">Not quite: no.</li>
+<li data-kit-for="a">Not quite: a waveform is a record of a run, not something the testbench hands to its components.</li>
 <li data-kit-for="b" data-kit-right>Yes: from the top module downwards.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="c">Not quite: compiler flags are set before the run starts; config_db works while the testbench is running.</li>
 </ul>
 </details>
 </fieldset>
@@ -324,8 +324,8 @@ UVM_INFO factory_tb.sv(20) @ 0: uvm_test_top.g [GREET] HELLO</code></pre><p>The 
 <details class="kit-reveal"><summary>Show the answer</summary>
 <ul>
 <li data-kit-for="a" data-kit-right>Yes: it cannot wait.</li>
-<li data-kit-for="b">Not quite: no.</li>
-<li data-kit-for="c">Not quite: no.</li>
+<li data-kit-for="b">Not quite: write is a function, so it cannot wait before it returns.</li>
+<li data-kit-for="c">Not quite: analysis ports call write as a function implemented by the receiver; it is not just a macro.</li>
 </ul>
 </details>
 </fieldset>
