@@ -45,6 +45,16 @@ def test_a_bus_decoder_and_a_bus_clock_crossing_are_small_blocks(nirmaan_org, fi
     assert Orchestrator(nirmaan_org, clock=fixed_clock).plan(request_text).state.project.analysis.intent == intent
 
 
+@pytest.mark.parametrize("request_text, intent", [
+    ("Design an AXI4-Lite to APB bridge with a timeout.", "block_design"),
+    ("Design an AXI4-Lite interconnect.", "block_design"),
+    ("Design an AXI4 to AXI4-Lite bridge.", "block_design"),
+    ("Design an AXI bridge.", "new_ip"),
+    ("Design a controller with an AXI4-Lite interconnect.", "new_ip")])
+def test_the_axi4_lite_bridges_and_interconnect_are_small_blocks(nirmaan_org, fixed_clock, request_text, intent):
+    assert Orchestrator(nirmaan_org, clock=fixed_clock).plan(request_text).state.project.analysis.intent == intent
+
+
 def _cli(*args: str):
     return CliRunner().invoke(app, list(args))
 
