@@ -29,6 +29,14 @@ def test_a_controller_with_a_synchronizer_is_still_new_ip(nirmaan_org, fixed_clo
     assert engine.state.project.analysis.intent == "new_ip"
 
 
+@pytest.mark.parametrize("request_text, intent", [
+    ("Design a memory wrapper with one write port and one read port.", "block_design"),
+    ("Create a clock gate with a test enable.", "block_design"),
+    ("Design a controller with a memory wrapper and a clock gate.", "new_ip")])
+def test_a_memory_wrapper_and_a_clock_gate_are_small_blocks(nirmaan_org, fixed_clock, request_text, intent):
+    assert Orchestrator(nirmaan_org, clock=fixed_clock).plan(request_text).state.project.analysis.intent == intent
+
+
 def _cli(*args: str):
     return CliRunner().invoke(app, list(args))
 
