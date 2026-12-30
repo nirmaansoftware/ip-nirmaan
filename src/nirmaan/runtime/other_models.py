@@ -21,11 +21,13 @@ import hashlib
 import http.client
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -58,6 +60,27 @@ def _int(value: Any) -> int | None:
 def _last_line(text: str) -> str:
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     return lines[-1][:300] if lines else "no output"
+
+
+def log_usage(done: Completion) -> Completion:
+    """Add one line to the person's own usage log (``scripts/model_usage.py`` reads it), and pass ``done`` on.
+
+    These calls leave no session behind, so nothing else on the machine counts them. Only the time, the model and
+    the token counts are written, never a prompt or an answer. A log that cannot be written changes nothing.
+    """
+    if (done.error or "").startswith(NO_CALL):
+        return done
+    path = Path(os.environ.get("NIRMAAN_USAGE_LOG") or Path.home() / ".nirmaan" / "model-usage.jsonl")
+    line = json.dumps({"at": datetime.now(timezone.utc).isoformat(), "provider": done.provider, "model": done.model,
+                       "input": done.input_tokens, "cached": done.cache_read_tokens, "output": done.output_tokens,
+                       "ok": done.error is None})
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as log:
+            log.write(line + "\n")
+    except OSError:
+        pass
+    return done
 
 
 class _Cli:
@@ -95,6 +118,9 @@ class _Cli:
         raise NotImplementedError
 
     def complete(self, prompt: WorkPrompt) -> Completion:
+        return log_usage(self._complete(prompt))
+
+    def _complete(self, prompt: WorkPrompt) -> Completion:
         executable = self.find()
         if not executable:
             return Completion("", error=f"{NO_CALL}no {self.program} executable (set {self.variable} or put "
@@ -204,6 +230,10 @@ def read_key(name: str) -> str | None:
     return None
 
 
+#: The account a provider names in an error (OpenRouter's user, Groq's organization); records may be public.
+ACCOUNT = re.compile(r"\b(?:user|org)_\w{8,}")
+
+
 class ChatApiLLM:
     """An open model behind an OpenAI-style chat API. The key goes in the header and into no message."""
 
@@ -218,6 +248,9 @@ class ChatApiLLM:
         return connection()
 
     def complete(self, prompt: WorkPrompt) -> Completion:
+        return log_usage(self._complete(prompt))
+
+    def _complete(self, prompt: WorkPrompt) -> Completion:
         from nirmaan.integrations.veritriage import render_parts
 
         key = read_key(self._key_name)
@@ -231,8 +264,9 @@ class ChatApiLLM:
         common: dict[str, Any] = dict(provider=self.name, priced=False)
 
         def failed(why: object) -> Completion:
-            """A recorded failure; whatever the provider said, the key is taken out before it is cut short."""
-            return Completion("", self.model, error=f"{self.name} {str(why).replace(key, '<key>')[:400]}", **common)
+            """A recorded failure; the key and account IDs a provider names are taken out before it is cut short."""
+            said = ACCOUNT.sub("<account>", str(why).replace(key, "<key>"))
+            return Completion("", self.model, error=f"{self.name} {said[:400]}", **common)
 
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as reply:
