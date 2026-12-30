@@ -17,6 +17,7 @@ Tokens are recorded as reported, and the cost as unknown: none of these calls ha
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import shutil
@@ -102,7 +103,7 @@ class _Cli:
             except OSError as exc:
                 return Completion("", error=f"{NO_CALL}{self.program} could not start: {exc}")
         answer = self.read(proc.stdout)
-        if answer.error or answer.text:
+        if answer.error or (answer.text and proc.returncode == 0):
             return answer
         return self.failed(f"{self.program} exited {proc.returncode} without an answer: "
                            f"{_last_line(proc.stderr or proc.stdout)}")
@@ -123,7 +124,7 @@ class CodexLLM(_Cli):
                 "-c", 'model_reasoning_effort="high"', *off, "-"], text
 
     def read(self, stdout: str) -> Completion:
-        text, error, usage = "", None, {}
+        text, error, usage, finished = "", None, {}, False
         for line in stdout.splitlines():
             try:
                 event = json.loads(line)
@@ -135,7 +136,7 @@ class CodexLLM(_Cli):
             if event.get("type") == "item.completed" and item.get("type") == "agent_message":
                 text = str(item.get("text") or "")  # the last message is the answer
             elif event.get("type") == "turn.completed":
-                usage = event.get("usage") or {}
+                usage, finished = event.get("usage") or {}, True
             elif event.get("type") in ("turn.failed", "error"):
                 error = str((event.get("error") or {}).get("message") or event.get("message") or "a failed turn")[:300]
         cached, total = _int(usage.get("cached_input_tokens")), _int(usage.get("input_tokens"))
@@ -143,6 +144,8 @@ class CodexLLM(_Cli):
                       output_tokens=_int(usage.get("output_tokens")), cache_read_tokens=cached)
         if error:
             return self.failed(f"codex reported: {error}", **counts)
+        if not finished:  # what it had said so far is not an answer
+            return self.failed("codex stopped before its turn was complete", **counts)
         return Completion(text, self.model, provider=self.name, priced=False, **counts)
 
 
@@ -215,22 +218,34 @@ class ChatApiLLM:
         request = urllib.request.Request(self._url, body, {
             "Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "nirmaan"})
         common: dict[str, Any] = dict(provider=self.name, priced=False)
+
+        def failed(why: object) -> Completion:
+            """A recorded failure; whatever the provider said, the key is taken out before it is cut short."""
+            return Completion("", self.model, error=f"{self.name} {str(why).replace(key, '<key>')[:400]}", **common)
+
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as reply:
                 data = json.loads(reply.read())
         except urllib.error.HTTPError as exc:
-            detail = exc.read(400).decode("utf-8", "replace").replace(key, "<key>")
-            return Completion("", self.model, error=f"{self.name} answered HTTP {exc.code}: {detail}", **common)
-        except (OSError, ValueError) as exc:
-            return Completion("", self.model, error=f"{self.name} gave no answer: {exc}", **common)
-        choices, usage = data.get("choices") or [{}], data.get("usage") or {}
+            try:
+                detail = exc.read().decode("utf-8", "replace")
+            except (OSError, http.client.HTTPException):
+                detail = "no readable reason"
+            return failed(f"answered HTTP {exc.code}: {detail}")
+        except (OSError, ValueError, http.client.HTTPException) as exc:
+            return failed(f"gave no answer: {exc!r}")
+        data = data if isinstance(data, dict) else {}
+        usage = data.get("usage") if isinstance(data.get("usage"), dict) else {}
         common |= dict(input_tokens=_int(usage.get("prompt_tokens")),
                        output_tokens=_int(usage.get("completion_tokens")))
-        text = (choices[0].get("message") or {}).get("content")
-        if not text or choices[0].get("finish_reason") == "length":
-            why = choices[0].get("finish_reason") or data.get("error") or "nothing"
-            return Completion("", self.model, error=f"{self.name} gave no complete answer: {str(why)[:300]}", **common)
-        return Completion(str(text), str(data.get("model") or self.model), **common)
+        try:
+            choice = data["choices"][0]
+            text, reason = choice["message"]["content"], choice.get("finish_reason")
+        except (KeyError, IndexError, TypeError, AttributeError):
+            return failed(f"gave no complete answer: {data.get('error') or 'an unexpected reply'}")
+        if not isinstance(text, str) or not text or reason == "length":
+            return failed(f"gave no complete answer: {reason or 'it was empty'}")
+        return Completion(text, str(data.get("model") or self.model), **common)
 
 
 def openrouter() -> ChatApiLLM:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.client
 import io
 import json
 import stat
@@ -83,7 +84,10 @@ def test_antigravity_denies_every_action_by_name(prompt, tmp_path):
 @pytest.mark.parametrize("llm, stdout, says", [
     (CodexLLM, '{"type":"turn.failed","error":{"message":"usage limit reached"}}', "usage limit reached"),
     (AntigravityLLM, '{"status":"ERROR","error":"quota exhausted"}', "quota exhausted"),
-    (CodexLLM, "", "without an answer"),
+    (CodexLLM, "", "before its turn was complete"),
+    (CodexLLM, '{"type":"item.completed","item":{"type":"agent_message","text":"so far"}}', "before its turn"),
+    (CodexLLM, CODEX_OK, "exited 1"),
+    (AntigravityLLM, AGY_OK, "exited 1"),
     (AntigravityLLM, "not json", "without an answer"),
 ])
 def test_a_call_with_no_answer_is_a_recorded_failure(prompt, tmp_path, llm, stdout, says):
@@ -136,6 +140,10 @@ def test_a_chat_api_answer_is_recorded_with_its_tokens(prompt, monkeypatch):
     (urllib.error.HTTPError("u", 429, "slow down", {}, io.BytesIO(b"limit for sk-test")), "HTTP 429"),
     ({"choices": [{"message": {"content": "half"}, "finish_reason": "length"}]}, "length"),
     ({"choices": []}, "no complete answer"),
+    ({"choices": [None]}, "no complete answer"),
+    (None, "no complete answer"),
+    ({"error": {"message": "invalid key sk-test"}}, "invalid key <key>"),
+    (http.client.IncompleteRead(b""), "IncompleteRead"),
 ])
 def test_a_refused_or_cut_chat_answer_is_a_failure_without_the_key(prompt, monkeypatch, data, says):
     _reply(monkeypatch, data)
