@@ -37,11 +37,13 @@ NOT_HARNESS = {
     "nirmaan/runtime/__init__.py": "re-exports only",
     "nirmaan/runtime/harness.py": "the settings themselves, in the fingerprint by value",
     "nirmaan/runtime/loop.py": "the drive loop over many tasks; an eval seat runs through run_task alone",
+    "nirmaan/runtime/other_models.py": "in its own trials' fingerprint, as the digest in cli_version (M92)",
     "nirmaan/runtime/tools.py": "the tool broker: every tool run is recorded on its own",
     "nirmaan/runtime/writer.py": "the concurrency writer, which keeps the order of state the same for any jobs",
 }
 #: Module-level constants those files may hold; any other is a harness setting until shown otherwise.
-NOT_HARNESS_CONSTANTS = {"_OWNER_STATES", "_DONE_STATES", "T", "_BINDINGS", "_PROBES"}
+NOT_HARNESS_CONSTANTS = {"_OWNER_STATES", "_DONE_STATES", "T", "_BINDINGS", "_PROBES",
+                         "TIMEOUT", "CODEX_OFF", "AGY_DENY", "CLEARED"}  # M92: in the digest above
 
 
 def _constants(path: Path) -> set[str]:

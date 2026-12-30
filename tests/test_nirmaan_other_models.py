@@ -149,3 +149,14 @@ def test_a_refused_or_cut_chat_answer_is_a_failure_without_the_key(prompt, monke
     _reply(monkeypatch, data)
     done = openrouter().complete(prompt)
     assert done.text == "" and says in done.error and "sk-test" not in done.error
+
+
+@pytest.mark.parametrize("name", ["codex", "antigravity", "openrouter", "groq"])
+def test_a_changed_connection_is_a_changed_harness(name, monkeypatch):
+    from nirmaan.evals.runner import runtime_cli
+    from nirmaan.runtime.harness import harness_sha256
+
+    seat = get_runtime(name)
+    before = harness_sha256(cli=runtime_cli(seat))
+    monkeypatch.setattr(other_models, "connection", lambda: "connection sha256:edited")
+    assert harness_sha256(cli=runtime_cli(seat)) != before

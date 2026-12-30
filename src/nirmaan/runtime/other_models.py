@@ -17,6 +17,7 @@ Tokens are recorded as reported, and the cost as unknown: none of these calls ha
 
 from __future__ import annotations
 
+import hashlib
 import http.client
 import json
 import os
@@ -42,6 +43,12 @@ AGY_DENY = ("read_file(*)", "write_file(*)", "command(*)", "read_url(*)", "execu
 #: Credentials a command-line model never sees: it answers on the person's plan login, not on a metered key.
 CLEARED = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY", "GEMINI_API_KEY",
            "GOOGLE_API_KEY", "OPENROUTER_API_KEY", "GROQ_API_KEY")
+
+
+def connection() -> str:
+    """This file's digest. It goes in the trial's harness fingerprint, as every way of calling a model does; kept
+    out of ``harness.CODE``, since a change here is no change for a ``claude-code`` trial."""
+    return "connection sha256:" + hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]
 
 
 def _int(value: Any) -> int | None:
@@ -70,7 +77,7 @@ class _Cli:
     def find(self) -> str | None:
         return self._executable or os.environ.get(self.variable) or shutil.which(self.program)
 
-    def cli_version(self) -> str | None:
+    def cli_version(self) -> str:
         """``<program> <version>``, asked once: it enters the harness fingerprint, as Claude Code's does."""
         executable = self.find()
         if executable and self._version is None:
@@ -79,7 +86,7 @@ class _Cli:
                 self._version = f"{self.program} {_last_line(proc.stdout)}"
             except (OSError, subprocess.TimeoutExpired):
                 self._version = f"{self.program} unknown"
-        return self._version
+        return f"{self._version or self.program + ' not found'}; {connection()}"
 
     def command(self, executable: str, text: str) -> tuple[list[str], str | None]:
         raise NotImplementedError
@@ -205,6 +212,10 @@ class ChatApiLLM:
         self.context_chars = context_chars
         self.name, self._url, self._key_name, self.timeout = name, url, key_name, timeout
         self.model = os.environ.get(f"NIRMAAN_{name.upper()}_MODEL") or model
+
+    def cli_version(self) -> str:
+        """No program is called: the connection alone (see :func:`connection`)."""
+        return connection()
 
     def complete(self, prompt: WorkPrompt) -> Completion:
         from nirmaan.integrations.veritriage import render_parts
