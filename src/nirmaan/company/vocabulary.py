@@ -50,7 +50,8 @@ INTENTS: list[IntentRule] = [
                          # controller "with a timer" stays new IP.
                          r"\b(create|build|design|develop|implement|write)\s+(an?\s+|the\s+)?"
                          r"((?!(with|and|for|of|to|in|on)\b)[\w/-]+\s+){0,3}"
-                         r"(timers?|gpios?|skid[- ]buffers?|register slices?|synchroni[sz]ers?)\b")),
+                         r"(timers?|gpios?|skid[- ]buffers?|register slices?|synchroni[sz]ers?|memory wrappers?|"
+                         r"clock[- ]gates?)\b")),
     IntentRule(intent="new_ip", priority=60, description="Build something new.",
                patterns=(r"\b(create|build|design|develop|implement|architect)\b.*\b(ip|bridge|controller|router|block|"
                          r"interconnect|fabric|core|engine|phy|interface|subsystem|accelerator)\b",)),
