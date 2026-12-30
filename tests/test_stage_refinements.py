@@ -78,3 +78,12 @@ def test_a_new_refinement_is_data_alone(fixed_clock):
 def test_a_bad_refinement_fails_validation(refinement, expected):
     with pytest.raises(OrganizationError, match=expected):
         _org_refining("rtl-implementation", refinement)
+
+
+@pytest.mark.parametrize("stage", ["microarchitecture", "rtl-implementation"])
+def test_a_block_s_design_stages_are_given_the_approved_requirements(nirmaan_org, fixed_clock, stage):
+    """An interface spec may refer to a requirement by its tag. Eight of the timer case's twenty whole-flow
+    trials stopped at the microarchitecture because the text behind the tags never reached that seat."""
+    engine = Orchestrator(nirmaan_org, clock=fixed_clock).plan("Create an AXI4-Lite timer peripheral with an interrupt.")
+    task = _stage_task(engine, stage)
+    assert any(dep.endswith(":requirements") for dep in task.depends_on), task.depends_on
