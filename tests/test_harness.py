@@ -35,6 +35,7 @@ BOOKKEEPING = {"FORMAT", "VERSION", "SETTINGS", "SOURCE_ROOT", "CODE", "OUTPUT_W
 #: The runtime files that are not harness code, and why. A new runtime file must be put in ``CODE`` or here.
 NOT_HARNESS = {
     "nirmaan/runtime/__init__.py": "re-exports only",
+    "nirmaan/runtime/fallback.py": "asks other runtimes in order; an evaluation refuses it (M92)",
     "nirmaan/runtime/harness.py": "the settings themselves, in the fingerprint by value",
     "nirmaan/runtime/loop.py": "the drive loop over many tasks; an eval seat runs through run_task alone",
     "nirmaan/runtime/other_models.py": "in its own trials' fingerprint, as the digest in cli_version (M92)",
@@ -43,7 +44,8 @@ NOT_HARNESS = {
 }
 #: Module-level constants those files may hold; any other is a harness setting until shown otherwise.
 NOT_HARNESS_CONSTANTS = {"_OWNER_STATES", "_DONE_STATES", "T", "_BINDINGS", "_PROBES",
-                         "TIMEOUT", "CODEX_OFF", "AGY_DENY", "CLEARED"}  # M92: in the digest above
+                         "TIMEOUT", "CODEX_OFF", "AGY_DENY", "CLEARED", "ACCOUNT",  # M92: in the digest above
+                         "ORDER", "REST"}  # M92: fallback.py, never in an evaluation
 
 
 def _constants(path: Path) -> set[str]:
