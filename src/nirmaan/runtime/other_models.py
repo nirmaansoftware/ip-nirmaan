@@ -25,6 +25,7 @@ import subprocess
 import tempfile
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -51,6 +52,27 @@ def _int(value: Any) -> int | None:
 def _last_line(text: str) -> str:
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     return lines[-1][:300] if lines else "no output"
+
+
+def log_usage(done: Completion) -> Completion:
+    """Add one line to the person's own usage log (``scripts/model_usage.py`` reads it), and pass ``done`` on.
+
+    These calls leave no session behind, so nothing else on the machine counts them. Only the time, the model and
+    the token counts are written, never a prompt or an answer. A log that cannot be written changes nothing.
+    """
+    if (done.error or "").startswith(NO_CALL):
+        return done
+    path = Path(os.environ.get("NIRMAAN_USAGE_LOG") or Path.home() / ".nirmaan" / "model-usage.jsonl")
+    line = json.dumps({"at": datetime.now(timezone.utc).isoformat(), "provider": done.provider, "model": done.model,
+                       "input": done.input_tokens, "cached": done.cache_read_tokens, "output": done.output_tokens,
+                       "ok": done.error is None})
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as log:
+            log.write(line + "\n")
+    except OSError:
+        pass
+    return done
 
 
 class _Cli:
@@ -88,6 +110,9 @@ class _Cli:
         raise NotImplementedError
 
     def complete(self, prompt: WorkPrompt) -> Completion:
+        return log_usage(self._complete(prompt))
+
+    def _complete(self, prompt: WorkPrompt) -> Completion:
         executable = self.find()
         if not executable:
             return Completion("", error=f"{NO_CALL}no {self.program} executable (set {self.variable} or put "
@@ -207,6 +232,9 @@ class ChatApiLLM:
         self.model = os.environ.get(f"NIRMAAN_{name.upper()}_MODEL") or model
 
     def complete(self, prompt: WorkPrompt) -> Completion:
+        return log_usage(self._complete(prompt))
+
+    def _complete(self, prompt: WorkPrompt) -> Completion:
         from nirmaan.integrations.veritriage import render_parts
 
         key = read_key(self._key_name)

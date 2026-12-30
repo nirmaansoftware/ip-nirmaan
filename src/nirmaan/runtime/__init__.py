@@ -38,5 +38,6 @@ from nirmaan.runtime.tools import (
 from nirmaan.runtime import selection as _selection  # noqa: E402,F401  (registers the auto runtime)
 from nirmaan.runtime import claude_code as _claude_code  # noqa: E402,F401  (registers the claude-code runtime)
 from nirmaan.runtime import other_models as _other_models  # noqa: E402,F401  (codex, antigravity, openrouter, groq)
+from nirmaan.runtime import fallback as _fallback  # noqa: E402,F401  (registers the fallback runtime)
 
 __all__ = [name for name in dir() if not name.startswith("_")]
