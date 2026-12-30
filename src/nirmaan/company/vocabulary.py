@@ -50,7 +50,7 @@ INTENTS: list[IntentRule] = [
                          # controller "with a timer" stays new IP.
                          r"\b(create|build|design|develop|implement|write)\s+(an?\s+|the\s+)?"
                          r"((?!(with|and|for|of|to|in|on)\b)[\w/-]+\s+){0,3}"
-                         r"(timers?|gpios?|skid[- ]buffers?|register slices?)\b")),
+                         r"(timers?|gpios?|skid[- ]buffers?|register slices?|synchroni[sz]ers?)\b")),
     IntentRule(intent="new_ip", priority=60, description="Build something new.",
                patterns=(r"\b(create|build|design|develop|implement|architect)\b.*\b(ip|bridge|controller|router|block|"
                          r"interconnect|fabric|core|engine|phy|interface|subsystem|accelerator)\b",)),
@@ -103,7 +103,7 @@ FEATURES: list[FeatureRule] = [
                 description="The failure reproduced by a testbench the gate runs on the RTL (M71)"),
     FeatureRule(feature="multi_port", skills=("buffering_flow_control", "arbitration"), patterns=(r"\b\d+[- ]port\b", r"\bmulti[- ]?port\b")),
     FeatureRule(feature="configurable", patterns=(r"\bconfigurable\b", r"\bparameteri[sz]\w*")),
-    FeatureRule(feature="cdc", skills=("cdc_design", "cdc_verification"), patterns=(r"\bcdc\b", r"\bclock[- ]domains?\b", r"\basync\w*\b",
+    FeatureRule(feature="cdc", skills=("cdc_design", "cdc_verification"), patterns=(r"\bcdc\b", r"\bsynchroni[sz]ers?\b", r"\bclock[- ]domains?\b", r"\basync\w*\b",
                                          r"\b(multi|dual)[- ]clock\b")),
     FeatureRule(feature="single_clock", patterns=(r"\bsingle[- ]clock\b", r"\bone clock\b", r"\bfully synchronous\b")),
     FeatureRule(feature="low_power", skills=("low_power_design", "power_architecture"), patterns=(r"\blow[- ]power\b", r"\bpower[- ]gat\w*", r"\bretention\b", r"\bupf\b")),

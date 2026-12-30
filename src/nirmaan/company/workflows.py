@@ -621,7 +621,9 @@ BLOCK_DESIGN = WorkflowTemplate(
                         Refinement(when=when("fifo"), skills=("buffering_flow_control",)),
                         Refinement(when=when("register_slice"), skills=("pipeline_design", "buffering_flow_control")),
                         Refinement(when=when("timer"), skills=("fsm_design",)),
-                        Refinement(when=when("gpio"), skills=("control_logic_design",))),
+                        Refinement(when=when("gpio"), skills=("control_logic_design",)),
+                        # A synchronizer or an asynchronous FIFO is all crossing: its RTL seat knows the crossing rules.
+                        Refinement(when=when("cdc"), skills=("cdc_design",))),
            outputs=("rtl_source", "testbench"),
            evidence=(REVIEWED,
                      checked("Lint-clean under the RTL lint rules", "lint.run",
