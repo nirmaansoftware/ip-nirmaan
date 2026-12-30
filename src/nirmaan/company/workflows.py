@@ -593,8 +593,10 @@ BLOCK_DESIGN = WorkflowTemplate(
            evidence=(REVIEWED,
                      checked("The register map is valid", "regmap.check",
                              FileInput(param="map", kinds=("register_map",))))),
+        # The approved requirements reach this seat and the RTL seat too: an interface spec refers to them by tag,
+        # and without their text the seat stops instead of guessing (found by the timer case's whole-flow trials).
         st("microarchitecture", "Microarchitecture", "Architecture", "arch.microarchitecture",
-           depends_on=("interface-spec",), criticality=H, review=rv("arch.review"),
+           depends_on=("requirements", "interface-spec"), criticality=H, review=rv("arch.review"),
            outputs=("microarchitecture_spec",), evidence=(REVIEWED,)),
         # M29: when the request asks for a verification plan, it is written from the approved spec,
         # checked against it before review, and recorded on approval. Nothing waits on it: its items
@@ -609,7 +611,7 @@ BLOCK_DESIGN = WorkflowTemplate(
         # The RTL seat works from the approved interface spec as well as the microarchitecture: port names,
         # parameters, and responses are the spec's (found by the first live evaluation, which named ports freely).
         st("rtl-implementation", "RTL implementation and testbench", "RTL", "rtl.implement",
-           depends_on=("interface-spec", "register-map", "microarchitecture"), criticality=H,
+           depends_on=("requirements", "interface-spec", "register-map", "microarchitecture"), criticality=H,
            review=rv("rtl.review"),
            # M65: an arbiter is one block, not a fan-out: its one RTL task carries the arbitration skill.
            # M66: so do the pilot's other blocks and bus interfaces (docs/RTL_PILOT_ROUTING.md).

@@ -24,8 +24,10 @@ or report those checks yourself.
 TASK: Produce rtl_source, testbench for task prj-<id>:rtl-implementation.
 
 CITE ONLY THESE ARTIFACTS, using the token exactly as written:
+  [evidence:prj-<id>.requirements.e1]  review_record: Independent review by product.management.customer.senior: looks right
   [evidence:prj-<id>.interface-spec.e1]  review_record: Independent review by architecture.interface.ace.staff: looks right
   [evidence:prj-<id>.microarchitecture.e1]  review_record: Independent review by design.rtl.architecture.staff: looks right
+  [artifact:prj-<id>.requirements.a1]  requirements_spec: requirements_spec.md (approved)
   [artifact:prj-<id>.interface-spec.a1]  interface_spec: Interface specification (interface_spec) (approved)
   [artifact:prj-<id>.microarchitecture.a1]  microarchitecture_spec: Microarchitecture (microarchitecture_spec) (approved)
   [requirement:req-83359f354b]  the project requirement: Create a 4-bit wrapping counter.
@@ -220,8 +222,26 @@ and its proof setup. Tags in brackets name the sources above. A line marked
 - Evidence requirement: The proof is not vacuous: every cover is reached (accepts: tool_run; tools: formal.cover; run by the platform over your formal_spec, rtl_source files; must be met before review; applies only if you produce a formal_spec file)
 - Input contract of formal.cover, from its definition: Parameter sby takes one path, required: The proof's SymbiYosys job file, run in cover mode, a single-task setup: one with a [tasks] section is refused before anything runs. The platform fills it from your formal_spec files, so submit exactly one formal_spec file: two or more make a list, and formal.cover refuses the run (sby takes one path, not a list). Parameter sources takes a list of paths: RTL the setup reads. The platform fills it from your rtl_source files.
 - Permitted tools: project.read, status.read, artifact.read, trace.read, escalation.raise, spec.read, knowledge.search, git.read, code.search, review.create, git.write, lint.run, simulator.run, synth.run, formal.run, formal.cover, regmap.check, regmap.verify, git.merge
+- Upstream artifact [artifact:prj-<id>.requirements.a1] requirements_spec.md (requirements_spec, approved)
+- Content of [artifact:prj-<id>.requirements.a1] (sha256:deb239f61f31a2102a05a54ae0638b3f371a77da12d8b62230544b875cf49458):
+=== FILE: requirements_spec.md ===
+# Requirements: `counter`
+
+The requirements specification `drive` writes for every requirements stage
+(M38). Each requirement a verification plan must cover ends with its tag.
+
+## 1. Function
+
+* The count resets to zero while `rst` is high. [req:CNT-RESET]
+* While `en` is high the count advances by one each clock and wraps to zero after `LIMIT`. [req:CNT-COUNT]
+
+## 2. Implementation
+
+* The design synthesizes with no latches. [req:CNT-SYNTH]
+=== END FILE ===
 - Upstream artifact [artifact:prj-<id>.interface-spec.a1] Interface specification (interface_spec) (interface_spec, approved)
 - Upstream artifact [artifact:prj-<id>.microarchitecture.a1] Microarchitecture (microarchitecture_spec) (microarchitecture_spec, approved)
+- Evidence [evidence:prj-<id>.requirements.e1] on prj-<id>:requirements: review_record, substantiated: Independent review by product.management.customer.senior: looks right
 - Evidence [evidence:prj-<id>.interface-spec.e1] on prj-<id>:interface-spec: review_record, substantiated: Independent review by architecture.interface.ace.staff: looks right
 - Evidence [evidence:prj-<id>.microarchitecture.e1] on prj-<id>:microarchitecture: review_record, substantiated: Independent review by design.rtl.architecture.staff: looks right
 - Escalation path: design.rtl.architecture.staff -> design.rtl.architecture.manager -> design.rtl.director -> design.vp -> exec.cto -> exec.ceo -> exec.board
