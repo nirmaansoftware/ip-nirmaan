@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import copy
 import importlib.util
 import json
+import subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -88,6 +90,31 @@ def test_a_model_never_called_is_passed_over_but_not_rested():
     assert small.asked == 2 and second.asked == 2
 
 
+def test_a_lone_model_that_takes_the_packet_is_asked_again_while_it_rests():
+    only, never = Seat("a", False), Seat("b", takes=False)
+    runtime = FallbackRuntime([only, never])
+    runtime.execute(None, None)
+    runtime.execute(None, None)
+    assert only.asked == 2 and never.asked == 0
+
+
+def test_tasks_of_a_batch_have_their_own_runtimes_and_share_the_rests():
+    limited, second = Seat("a", False), Seat("b", True)
+    runtime = FallbackRuntime([limited, second])
+    one, two = copy.copy(runtime), copy.copy(runtime)  # what runtime.writer.private does for each task
+    assert one._runtimes[0] is not two._runtimes[0]
+    one.execute(None, None)
+    assert _models(two.execute(None, None)) == ["b"]
+
+
+def test_an_evaluation_refuses_a_seat_that_mixes_models(tmp_path):
+    from nirmaan.evals import EvalError, record_run
+
+    with pytest.raises(EvalError, match="name the model"):
+        record_run(None, [], "fallback", trials=1, repo=ROOT, out=tmp_path, purpose="calibration")
+    assert not list(tmp_path.iterdir())
+
+
 def test_the_order_is_the_persons_to_set(monkeypatch):
     monkeypatch.delenv("NIRMAAN_FALLBACK", raising=False)
     assert [r.runtime_id for r in get_runtime("fallback")._runtimes] == list(ORDER)
@@ -140,3 +167,17 @@ def test_the_scoreboard_counts_a_trial_with_no_answer_apart(tmp_path):
     assert len(board.rtl_cases()) == 8
     with pytest.raises(SystemExit):
         board.main(["run", "--out", str(tmp_path), "--runtimes", "codex,fallback"])
+
+
+def test_the_scoreboard_says_when_a_command_wrote_no_trial(monkeypatch, tmp_path, capsys):
+    board = _script("model_scoreboard")
+    broken = subprocess.CompletedProcess([], 1, "", "Unknown runtime 'nope'")
+    monkeypatch.setattr(board.subprocess, "run", lambda *a, **k: broken)
+    assert board.main(["run", "--out", str(tmp_path), "--runtimes", "nope", "rtl/x"]) == 1
+    assert "Unknown runtime 'nope'" in capsys.readouterr().out
+
+
+def test_an_error_names_no_account():
+    said = 'answered HTTP 429: in organization `org_01abcdefgh2345`, "user_id":"user_3Nabcdefgh"'
+    assert other_models.ACCOUNT.sub("<account>", said).count("<account>") == 2
+    assert "_01" not in other_models.ACCOUNT.sub("<account>", said)

@@ -261,6 +261,8 @@ def record_run(org: Organization, cases: Sequence[EvalCase], runtime: str | None
     now = clock or (lambda: datetime.now(timezone.utc))
     started = now()
     probe = get_runtime(runtime) if runtime else None
+    if getattr(probe, "mixes_models", False):
+        raise EvalError(f"{runtime} answers with whichever model is free, and a record names one model: name the model")
     runtime_id, model = (probe.runtime_id, model_of(probe)) if probe else (REPLAY, REPLAY)
     label = (("" if knowledge else f"-{WITHOUT_KNOWLEDGE}") + ("-calibration" if purpose == "calibration" else "")
              + ("" if variant == "default" else f"-harness-{_safe(variant)}") + ("-whole-flow" if whole else ""))

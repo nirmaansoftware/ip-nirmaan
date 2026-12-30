@@ -20,6 +20,7 @@ from __future__ import annotations
 import http.client
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -222,6 +223,10 @@ def read_key(name: str) -> str | None:
     return None
 
 
+#: The account a provider names in an error (OpenRouter's user, Groq's organization); records may be public.
+ACCOUNT = re.compile(r"\b(?:user|org)_\w{8,}")
+
+
 class ChatApiLLM:
     """An open model behind an OpenAI-style chat API. The key goes in the header and into no message."""
 
@@ -248,8 +253,9 @@ class ChatApiLLM:
         common: dict[str, Any] = dict(provider=self.name, priced=False)
 
         def failed(why: object) -> Completion:
-            """A recorded failure; whatever the provider said, the key is taken out before it is cut short."""
-            return Completion("", self.model, error=f"{self.name} {str(why).replace(key, '<key>')[:400]}", **common)
+            """A recorded failure; the key and account IDs a provider names are taken out before it is cut short."""
+            said = ACCOUNT.sub("<account>", str(why).replace(key, "<key>"))
+            return Completion("", self.model, error=f"{self.name} {said[:400]}", **common)
 
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as reply:

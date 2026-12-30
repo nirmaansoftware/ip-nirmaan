@@ -7,6 +7,7 @@ tools judge it. Every call, failed ones included, is in the result, so the recor
 
 from __future__ import annotations
 
+import copy
 import dataclasses
 import os
 import time
@@ -30,6 +31,8 @@ class FallbackRuntime:
     """Asks each runtime in order until one answers."""
 
     runtime_id = "fallback"
+    #: Any of several models may answer, so an evaluation refuses this seat: its record names one model.
+    mixes_models = True
 
     def __init__(self, runtimes: Sequence[AgentRuntime], clock: Callable[[], float] = time.monotonic) -> None:
         if not runtimes:
@@ -40,16 +43,20 @@ class FallbackRuntime:
     def accepts(self, packet: Any) -> bool:
         return any(r.accepts(packet) for r in self._runtimes)
 
-    def _order(self) -> list[AgentRuntime]:
-        """The runtimes to ask now: those not resting, in order; all of them when every one is resting."""
-        now = self._clock()
-        return [r for r in self._runtimes if self._resting.get(r.runtime_id, now) <= now] or self._runtimes
+    def __copy__(self) -> FallbackRuntime:
+        """For one task of a batch: its own runtimes, since each keeps its calls on itself; the rests are shared."""
+        other = FallbackRuntime([copy.copy(r) for r in self._runtimes], self._clock)
+        other._resting = self._resting
+        return other
+
+    def _order(self, packet: Any) -> list[AgentRuntime]:
+        """The runtimes to ask now: those that take the packet and are not resting; if all are resting, all of them."""
+        now, able = self._clock(), [r for r in self._runtimes if r.accepts(packet)]
+        return [r for r in able if self._resting.get(r.runtime_id, now) <= now] or able
 
     def _ask(self, packet: Any, ask: Callable[[AgentRuntime], Any]) -> Any:
         calls, why, result = [], [], None
-        for runtime in self._order():
-            if not runtime.accepts(packet):
-                continue
+        for runtime in self._order(packet):
             result = ask(runtime)
             calls += result.model_calls
             if answered(result):

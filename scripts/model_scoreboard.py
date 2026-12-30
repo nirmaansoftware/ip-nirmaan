@@ -30,16 +30,19 @@ def rtl_cases() -> list[str]:
     return sorted(json.loads(p.read_text(encoding="utf-8"))["id"] for p in (ROOT / "evals" / "rtl").glob("*.json"))
 
 
-def run_one(runtime: str, cases: list[str], trials: int, out: Path) -> str:
+def run_one(runtime: str, cases: list[str], trials: int, out: Path) -> tuple[bool, str]:
+    """Whether every case ran (a failed trial is a result; a command that wrote no trial is an error), and a line."""
     for case in cases:
-        code = subprocess.run([sys.executable, "-m", "nirmaan.cli", "eval", "run", case, "--runtime", runtime,
+        before = len(list(out.rglob("trial-*.json")))
+        done = subprocess.run([sys.executable, "-m", "nirmaan.cli", "eval", "run", case, "--runtime", runtime,
                                "--trials", str(trials), "--purpose", "calibration", "--out", str(out)], cwd=ROOT,
-                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
-        print(f"{runtime}: {case} {'passed' if code == 0 else 'stopped, no answer' if code == STOPPED else 'failed'}",
-              flush=True)
-        if code == STOPPED:
-            return f"{runtime} stopped at {case}: no answer from the model"
-    return f"{runtime} finished"
+                              capture_output=True, text=True)
+        if done.returncode == STOPPED:
+            return True, f"{runtime} stopped at {case}: no answer from the model"
+        if len(list(out.rglob("trial-*.json"))) - before < trials:
+            return False, f"{runtime} broke at {case}: {(done.stderr or done.stdout).strip()[-600:]}"
+        print(f"{runtime}: {case} {'passed' if done.returncode == 0 else 'failed'}", flush=True)
+    return True, f"{runtime} finished"
 
 
 def read(out: Path) -> dict[tuple[str, str], list[dict]]:
@@ -74,17 +77,19 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--trials", type=int, default=1)
     sub.add_parser("show").add_argument("out", type=Path)
     args = parser.parse_args(argv)
+    ran = True
     if args.command == "run":
         names = list(dict.fromkeys(n.strip() for n in args.runtimes.split(",") if n.strip()))
         if "fallback" in names:
             parser.error("fallback answers with whichever model is free, so it cannot be scored: name each model")
         cases, out = args.cases or rtl_cases(), args.out.resolve()
         with ThreadPoolExecutor(len(names)) as pool:
-            for line in pool.map(lambda name: run_one(name, cases, args.trials, out / name), names):
+            for ok, line in pool.map(lambda name: run_one(name, cases, args.trials, out / name), names):
+                ran = ran and ok
                 print(line)
         args.out = out
     print(show(args.out))
-    return 0
+    return 0 if ran else 1
 
 
 if __name__ == "__main__":
