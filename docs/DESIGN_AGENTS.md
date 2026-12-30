@@ -73,6 +73,12 @@ A new intent, `block_design`, recognizes register blocks, register files,
 FIFOs, arbiters, and counters, ahead of `new_ip`. "Create a 4-port AXI-to-NoC
 bridge" still plans `new-ip`. Demo 8 is "Create an AXI4-Lite register block."
 
+Synchronizers and asynchronous FIFOs plan this workflow too, and their RTL
+seat carries the clock-crossing skill. When the customer has written
+requirements, hand them to the first stage: `nirmaan drive <project>
+requirements --document requirements=block.md` (also on `nirmaan run`). The
+seat reads the file as customer input, checked against its digest.
+
 The RTL seat writes the testbench as well as the RTL. A separate verification
 seat for the testbench is the natural next refinement (it is one more stage);
 for now the independent RTL reviewer reads both.

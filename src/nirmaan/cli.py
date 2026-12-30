@@ -891,6 +891,25 @@ def task_resolve(project: str, escalation: str, resolution: str, role: str = AS_
 # --- Agents (M20) ------------------------------------------------------------------------
 
 
+DOCUMENT_OPTION = typer.Option([], "--document", help="name=path of a customer document the task's seat reads as "
+                                                      "given, e.g. requirements=block.md (needs a task).")
+
+
+def _give_documents(engine: TaskEngine, tid: str, documents: List[str]) -> None:
+    """Customer documents for a task's seat, each with the digest of its bytes (``runtime/context.py``)."""
+    from nirmaan.models import MemoryScope
+    from nirmaan.runtime.context import DOCUMENT
+    from nirmaan.runtime.files import digest
+
+    for spec in documents:
+        name, sep, path = spec.partition("=")
+        if not sep or not name or not Path(path).is_file():
+            _fail(f"--document must be name=path of a file, got {spec!r}")
+        file = Path(path).resolve()
+        engine.remember(MemoryScope.TASK, tid, f"{DOCUMENT}{name}", f"{digest(file.read_bytes())} {file}",
+                        _actor(engine.task(tid).owner, False))
+
+
 @app.command("run")
 def run_cmd(
     project: str, task: str,
@@ -898,6 +917,7 @@ def run_cmd(
     review: bool = typer.Option(False, "--review", help="Seat the runtime as the task's reviewer instead."),
     dry_run: bool = typer.Option(False, "--dry-run", help="Print the exact prompt; run nothing, change nothing."),
     inputs: List[str] = typer.Option([], "--input", help="key=value for the task's tools, e.g. paths=fail.log"),
+    documents: List[str] = DOCUMENT_OPTION,
     attempts: Optional[int] = typer.Option(None, "--attempts", min=1,
                                            help="Attempts when a submission is refused (default: the stage's, "
                                                 "else the capability's)."),
@@ -931,6 +951,7 @@ def run_cmd(
             if not sep:
                 _fail(f"--input must be key=value, got {spec!r}")
             engine.remember(MemoryScope.TASK, tid, f"input.{key}", value, _actor(target.owner, False))
+        _give_documents(engine, tid, documents)
         report = review_task(engine, tid, agent) if review else run_task(engine, tid, agent, attempts=attempts,
                                                                     review_rounds=review_rounds)
     except (WorkError, PolicyViolationError, PermissionError) as exc:
@@ -963,6 +984,7 @@ def drive_cmd(
     review_rounds: Optional[int] = typer.Option(None, "--review-rounds", min=1, help="As for nirmaan run."),
     dry_run: bool = typer.Option(False, "--dry-run", help="Print the plan of calls; run nothing, change nothing."),
     inputs: List[str] = typer.Option([], "--input", help="key=value for the task's tools (needs TASK)."),
+    documents: List[str] = DOCUMENT_OPTION,
     jobs: int = typer.Option(1, "--jobs", min=1, help="Model calls in flight at once across independent tasks."),
     root: Path = ROOT_OPTION,
 ) -> None:
@@ -977,8 +999,8 @@ def drive_cmd(
     tid = _task_id(engine, task) if task else None
     if tid is not None and tid not in engine.state.tasks:
         _fail(f"Unknown task {task!r}")
-    if inputs and tid is None:
-        _fail("--input needs a TASK")
+    if (inputs or documents) and tid is None:
+        _fail(f"--{'input' if inputs else 'document'} needs a TASK")
     reviewer_id = reviewer_runtime or runtime
     try:
         owner, reviewer = get_runtime(runtime), get_runtime(reviewer_id)
@@ -1029,6 +1051,7 @@ def drive_cmd(
                 if not sep:
                     _fail(f"--input must be key=value, got {spec!r}")
                 engine.remember(MemoryScope.TASK, tid, f"input.{key}", value, _actor(target.owner, False))
+            _give_documents(engine, tid, documents)
         store = ProjectStore(root)
         before = len(engine.state.audit)
         try:
