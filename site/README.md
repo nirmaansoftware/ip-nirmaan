@@ -11,7 +11,7 @@ Three files, self-hosted fonts and icons; no build step, no dependencies, no tra
 | `stats.json` | The numbers on the stat tiles, generated at release by `scripts/status.py --release`. |
 | `nirmaan.css`, `site.js`, `hero.js` | **nirmaan.online's own files, copied unchanged** (`nirmaansoftware/Nirmaan`: `styles.css`, `site.js`, `hero.js`). They give this site the same tokens, type, nav, phone menu, theme toggle, buttons, section heads, cards, hero and falling-blocks N, scroll scene engine, closing band, footer and phone dock, so the two sites cannot drift. Change them there first, then copy them here. |
 
-**Vendored source commit:** `nirmaansoftware/Nirmaan` `bac3965b2d98388df7cb29a34e95992c86140ec0` (`website/src/static/`). `tests/test_landing_site.py` pins each copy's SHA-256 to that commit, so a change of even one byte fails CI. To sync: change Nirmaan first, copy the three files unchanged from the new commit, then update this line and the pins together.
+**Vendored source commit:** `nirmaansoftware/Nirmaan` `4f6deb0fe7aa0feab69a3733fe54de559a15ae82` (`website/src/static/`). `tests/test_landing_site.py` pins each copy's SHA-256 to that commit, so a change of even one byte fails CI. To sync: change Nirmaan first, copy the three files unchanged from the new commit, then update this line and the pins together.
 | `styles.css` | Only IP Nirmaan's own components: the plan terminal, the assurance ladder, the machine inside the scene, the organization numbers, the constitution articles, the VeriTriage graph and the status columns. It uses nirmaan.css's tokens and type, never its own. |
 | `motion.js` | Plays those components (terminal, ladder, counters, graph). It only animates toward what the HTML already says. |
 | `assets/fonts/`, `assets/motion/` | The self-hosted fonts (with their OFL licenses) and the page-transition masks, at the same paths as on nirmaan.online. |
@@ -277,7 +277,7 @@ first run, not re-run since (only the page copy changed):
 | 10 | Image alt text | PASS: no `<img>`; the graph SVG has a title, glyphs are `aria-hidden` |
 | 11 | Image compression | PASS: the largest image is the 77 KB preview; the largest font is 90 KB |
 | 12 | Page load speed | FIXED: the first live run scored 79 (LCP 3.6 s): Google Fonts blocked the first paint and the terminal hid the plan until printed. Fonts are now self-hosted and preloaded, and the plan is painted from the first frame (printing only lights it). Lighthouse mobile: performance 99, LCP 2.3 s, CLS 0.006, TBT 0 ms |
-| 13 | Color contrast | PASS: Lighthouse accessibility 100 (before the `bac3965` sync; see the note below for the sync) |
+| 13 | Color contrast | PASS: Lighthouse accessibility 100 (before the `4f6deb0` sync; see the note below for the sync) |
 | 14 | Mobile responsiveness | PASS: checked at a true 390 px viewport |
 | 15 | Custom 404 page | PASS: `404.html` (Vercel serves it with status 404) |
 | 16 | Broken links | PASS: every link on the live page returns 200 |
@@ -286,7 +286,7 @@ first run, not re-run since (only the page copy changed):
 | 19 | Analytics | None, per the brief ("no tracking"). Open for the owner to revisit |
 | 20 | Single clear CTA | PASS: "Talk to us" (nirmaan.online contact page). The page links nowhere on GitHub, by the owner's decision |
 
-Shared-layer sync from Nirmaan `bac3965` (Nirmaan #110, 2026-10-18). What the
+Shared-layer sync from Nirmaan `4f6deb0` (Nirmaan #110, 2026-10-18). What the
 repository itself shows, without any unrecorded tool run:
 
 - **13 Color contrast.** Light `--ink-3` is now `#62625C` (dark is unchanged at
@@ -489,8 +489,8 @@ No forms, cookies, keys or third-party loads, and no new favicon, 404 page or an
 Writing hardware in Verilog and SystemVerilog, first lessons published 2026-12-09 (the course page
 `/knowledge/verilog-and-systemverilog/`, its notes `/knowledge/notes/verilog-and-systemverilog/` and lessons
 rtl-03, rtl-04, rtl-05, rtl-09 and rtl-10, set live in `scripts/knowledge_catalog/verilog-and-systemverilog.toml`
-under the founder's per-lesson publishing decision of 2026-12-07; rtl-01, rtl-02 and rtl-06 to rtl-08 stay
-planned and show as coming soon). No forms, cookies, keys or third-party loads, and no new favicon, 404 page or
+under the founder's per-lesson publishing decision of 2026-12-07; rtl-01, rtl-02 and rtl-06 to rtl-08 were
+published later, in the second part below). No forms, cookies, keys or third-party loads, and no new favicon, 404 page or
 analytics, so items 3 to 5, 8, 15 and 17 to 19 are unchanged. What was and was not checked:
 
 - **1, 2 Privacy and terms; 9 Sitemap:** all seven pages have the site footer and are in `sitemap.xml`,
@@ -512,6 +512,39 @@ analytics, so items 3 to 5, 8, 15 and 17 to 19 are unchanged. What was and was n
   `docs/knowledge-courses/verilog-and-systemverilog.md`. Tap target sizes and a keyboard pass not measured.
 - **16 Links:** a script run for this change over the seven pages found all 494 internal links and
   fragments resolve to a file and an id in `site/` (no committed test); external links not checked.
+- **20 Single clear CTA:** not separately checked; the lesson pages follow the lesson template.
+- **Facts:** every claim has a row in `docs/knowledge-factcheck/<slug>.md` for each lesson, with its check
+  pass, domain pass decision and browser check recorded there.
+
+Writing hardware in Verilog and SystemVerilog, second part published 2026-12-28 (lessons rtl-01, rtl-02, rtl-06,
+rtl-07 and rtl-08 set live in `scripts/knowledge_catalog/verilog-and-systemverilog.toml`, so all ten lessons are
+live; the course page, its notes, the glossary, the A to Z and the sitemap regenerated). No forms, cookies, keys
+or third-party loads, and no new favicon, 404 page or analytics, so items 3 to 5, 8, 15 and 17 to 19 are
+unchanged. What was and was not checked:
+
+- **1, 2 Privacy and terms; 9 Sitemap:** the five lessons have the site footer and are in `sitemap.xml`, each
+  with its own canonical URL, and none keeps `noindex` (tests check the footer and the sitemap). A script run
+  for this change found no planned or draft lesson in the sitemap and no link to one from any page without
+  `noindex`.
+- **6, 7 Meta and preview:** every page has its own title, description, canonical and `og:` tags, read from
+  the files; they reuse `og-image.png` and its alt text.
+- **10 Alt text:** no `<img>`; the eleven drawings are inline `svg` with `role="img"`, drawn in the HTML (a
+  test checks this), and the accessibility run found none without a label.
+- **11, 12 Size and speed:** speed not measured. Own HTML plus script as the tests measure it
+  (`knowledge_nav.live_bytes`): rtl-01 32,628, rtl-02 44,191, rtl-06 44,023, rtl-07 39,405, rtl-08 39,983;
+  course page 11,147 (was 10,251); notes 31,818 (was 17,569, `own_bytes`). The glossary index grows from 8,370
+  to 8,796 bytes, its A-L page from 26,883 to 30,480 and its M-Z page from 28,212 to 34,569; the A to Z from
+  29,294 to 33,681. Pages already live change only in their generated links: rtl-03 34,336, rtl-04 38,846,
+  rtl-05 42,320, rtl-09 43,774, rtl-10 35,448, and fsm-01 from 44,889 to 44,933 (its Before this line now
+  links Modules, ports and hierarchy). No new font or image.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on
+  the five lessons, the course page and the notes (contrast it could not determine over gradients and images is
+  listed as not measured); a 360 px run found no sideways page scroll, console errors or off-site requests.
+  Both are recorded in `docs/knowledge-courses/verilog-and-systemverilog.md`. Tap target sizes and a keyboard
+  pass not measured.
+- **16 Links:** a script run for this change over the seven pages (five lessons, course page, notes) found all
+  548 internal links and resources (453 `a`, 69 `link`, 26 `script`; 290 with a fragment) resolve to a file
+  and an id in `site/` (no committed test); external links not checked.
 - **20 Single clear CTA:** not separately checked; the lesson pages follow the lesson template.
 - **Facts:** every claim has a row in `docs/knowledge-factcheck/<slug>.md` for each lesson, with its check
   pass, domain pass decision and browser check recorded there.
@@ -546,6 +579,170 @@ and was not checked:
 - **20 Single clear CTA:** not separately checked; the lesson pages follow the lesson template.
 - **Facts:** every claim has a row in `docs/knowledge-factcheck/<slug>.md` for each lesson, with its check
   pass, domain pass decision and browser check recorded there.
+
+Testbenches from zero, published 2026-12-28 (the course page `/knowledge/testbenches-from-zero/`, its notes
+and lessons tb-01 to tb-07, set live in `scripts/knowledge_catalog/testbenches-from-zero.toml`). No forms,
+cookies, keys or third-party loads, and no new favicon, 404 page or analytics, so items 3 to 5, 8, 15 and 17 to
+19 are unchanged. What was and was not checked:
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Own HTML and script per lesson, 34,203 to 44,998 bytes, under
+  45,000. The A to Z page passed its 45,000 limit, which this change raises to 70,000.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  nine pages (contrast over gradients and images could not be determined); a 360 px run found no sideways
+  scroll, console errors or off-site requests. No keyboard pass.
+- **16 Links:** 657 internal links on the nine pages resolve; external links not checked.
+- **10, 20:** not separately checked. No coherence read across the course was done.
+
+Testing chips in the factory, published 2026-12-28 (the course page
+`/knowledge/testing-chips-in-the-factory/`, its notes and lessons tcf-01 to tcf-08, set live in
+`scripts/knowledge_catalog/testing-chips-in-the-factory.toml`). No forms, cookies, keys or third-party loads, and
+no new favicon, 404 page or analytics, so items 3 to 5, 8, 15 and 17 to 19 are unchanged. What was and was not
+checked:
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Own HTML and script per lesson, up to 44,785 bytes, under 45,000.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  ten pages (contrast over gradients and images could not be determined); a 360 px run found no sideways scroll,
+  console errors or off-site requests. No keyboard pass.
+- **16 Links:** 724 internal links on the ten pages resolve; external links not checked.
+- **10, 20:** not separately checked. No coherence read across the course was done.
+
+Electricity for chips, published 2026-12-28 (the course page `/knowledge/electricity-for-chips/`, its notes and
+lessons ec-01 to ec-07, set live in `scripts/knowledge_catalog/electricity-for-chips.toml`). The glossary's two
+range pages became five (a-c, d-f, g-l, m-r, s-z), and the old addresses redirect to the glossary index. No
+forms, cookies, keys or third-party loads, so items 3 to 5, 8, 15 and 17 to 19 are unchanged. What was and was
+not checked:
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every page under 45,000 bytes of own HTML and script, except A
+  to Z, whose limit is 70,000.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  course, notes, lesson, A to Z and glossary pages (contrast over gradients and images could not be determined);
+  a 360 px run found no sideways scroll, console errors or off-site requests. No keyboard pass.
+- **16 Links:** 7,102 internal links on the 94 public knowledge pages resolve; external links not checked. The
+  redirects are not checked until deployed.
+- **Facts:** ec-06 and ec-07 had their check stopped on 2026-12-09; it was completed only as far as
+  `docs/knowledge-factcheck/` says.
+
+### Buses on a chip (9 lessons, 2026-12-28)
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
+  sideways scroll, console errors or off-site requests. No keyboard pass.
+- **16 Links:** 7,702 internal links on the public knowledge pages resolve; external links not checked.
+- **Facts:** an independent checker (agent check) went through the course on 2026-12-28 and found errors, which the writing session then corrected. The corrected text had no second independent pass. The writing session checked claims against the source text as it wrote
+  them; see `docs/knowledge-factcheck/`.
+
+### Assertions (6 lessons, 2026-12-28)
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
+  sideways scroll, console errors or off-site requests. No keyboard pass.
+- **16 Links:** 8,225 internal links on the public knowledge pages resolve; external links not checked.
+- **Facts:** an independent checker (agent check) went through the course on 2026-12-28 and found errors, which the writing session then corrected. The corrected text had no second independent pass. The five example files under `knowledge-src/` were run with Verilator
+  5.053; see `docs/knowledge-factcheck/`.
+
+### Functional coverage (5 lessons, 2026-12-28)
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
+  sideways scroll, console errors or off-site requests. No keyboard pass.
+- **16 Links:** 8,674 internal links on the public knowledge pages resolve; external links not checked.
+- **Facts:** an independent checker (agent check) went through the course on 2026-12-28 and found errors, which the writing session then corrected. The corrected text had no second independent pass. The four example files under `knowledge-src/` were run with Verilator
+  5.053; see `docs/knowledge-factcheck/`.
+
+### SystemVerilog for verification (6 lessons, 2026-12-28)
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script. The A to Z
+  page passed its 70,000 limit, which this change raises to 150,000: it is one plain list that grows with every
+  lesson and word.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
+  sideways scroll, console errors or off-site requests. No keyboard pass.
+- **16 Links:** 9,185 internal links on the public knowledge pages resolve; external links not checked.
+- **Facts:** an independent checker (agent check) went through the course on 2026-12-28 and found errors, which the writing session then corrected. The corrected text had no second independent pass. The seven examples under `knowledge-src/` were run with Verilator 5.053,
+  Icarus Verilog 14.0 and cocotb 2.1.0; see `docs/knowledge-factcheck/`.
+
+### Constrained random (5 lessons, 2026-12-28)
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
+  sideways scroll, console errors or off-site requests. No keyboard pass.
+- **16 Links:** 9,615 internal links on the public knowledge pages resolve; external links not checked.
+- **Facts:** an independent checker (agent check) went through the course on 2026-12-28 and found errors, which the writing session then corrected. The corrected text had no second independent pass. The six examples under `knowledge-src/` were run with Verilator 5.053; see
+  `docs/knowledge-factcheck/`.
+
+### Reusable testbenches (8 lessons, 2026-12-28)
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
+  sideways scroll, console errors or off-site requests. No keyboard pass.
+- **16 Links:** 10,274 internal links on the public knowledge pages resolve; external links not checked.
+- **Facts:** an independent checker (agent check) went through the course on 2026-12-28 and found errors, which the writing session then corrected. The corrected text had no second independent pass. The eight examples under `knowledge-src/` were run with Verilator 5.053
+  and the Accellera UVM library; they are not lint checked. See `docs/knowledge-factcheck/`.
+
+### Regressions, debug and triage (5 lessons, 2026-12-28)
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
+  sideways scroll, console errors or off-site requests. No keyboard pass.
+- **16 Links:** 10,719 internal links on the public knowledge pages resolve; external links not checked.
+- **Facts:** an independent checker (agent check) went through the course on 2026-12-28; the writing session corrected
+  what it found, with no second pass on the changed text. The examples under `knowledge-src/` were run with Verilator 5.053 and
+  Python 3; see `docs/knowledge-factcheck/`.
+
+### Clock domain crossing (7 lessons, 2026-12-28)
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script.
+- **13, 14 Contrast and mobile:** axe-core 4.14.1 at 390 and 1280 px, light and dark, found no violations on the
+  course and lesson pages (contrast over gradients and images could not be determined); a 360 px run found no
+  sideways scroll, console errors or off-site requests. No keyboard pass.
+- **16 Links:** 11,294 internal links on the public knowledge pages resolve; external links not checked.
+- **Facts:** an independent checker and a separate crossing specialist (both agent checks) went through the course
+  on 2026-12-28; the writing session corrected what they found, with no second pass on the changed text. The
+  examples under `knowledge-src/` were run with Verilator 5.053; see `docs/knowledge-factcheck/`.
+
+### Formal verification (6 lessons, 2026-12-28)
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script. The A to Z
+  page passed the 70,000 limit in `tests/test_landing_site.py`, which this change raises to the 150,000 that
+  `tests/test_knowledge_learner_pages.py` already uses.
+- **13, 14 Contrast and mobile:** axe: 28 runs, 0 violations. 360 px: 21 of 21 clean. Internal links: all resolve.
+  External links and keyboard use not checked.
+- **Facts:** independent check pass on 2026-12-28; its findings were applied, and the applied text had no second pass.
+
+### Verification beyond simulation (4 lessons, 2026-12-28)
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script.
+- **13, 14 Contrast and mobile:** axe: 0 violations. 360 px: all runs clean. Internal links: all resolve.
+  External links and keyboard use not checked.
+- **Facts:** independent check pass on 2026-12-28; its findings were applied, and the applied text had no second pass.
+- **Lesson 3, crossing checks:** separate clock domain crossing pass on 2026-12-28; findings applied, no second pass.
+
+### Is it done? (3 lessons, 2026-12-28)
+
+- **1, 2, 6, 7, 9:** the generated footer, canonical, meta tags and sitemap rows are covered by the site tests.
+- **11, 12 Size and speed:** speed not measured. Every lesson under 45,000 bytes of own HTML and script.
+- **13, 14 Contrast and mobile:** axe: 0 violations. 360 px: all runs clean. Internal links: all resolve.
+  External links and keyboard use not checked.
+- **Facts:** independent check pass on 2026-12-28; its findings were applied, and the applied text had no second pass.
 
 ## Deploying
 

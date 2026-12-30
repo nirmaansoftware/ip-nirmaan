@@ -45,10 +45,10 @@
 <script src="/knowledge/kit/v1/quiz.js" defer></script>
 <!-- /knav:kit -->
 <!-- knav:head -->
-<meta name="robots" content="noindex" />
+<link rel="prefetch" href="/knowledge/systemverilog-for-verification/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"X and Z in simulation","item":"https://ip.nirmaan.online/knowledge/x-and-z/"}]},{"@type":"LearningResource","name":"X and Z in simulation","description":"Unknown and undriven values travel through a design, and slip past a careless check.","url":"https://ip.nirmaan.online/knowledge/x-and-z/","educationalLevel":"For students","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Testbenches from zero","item":"https://ip.nirmaan.online/knowledge/testbenches-from-zero/"},{"@type":"ListItem","position":5,"name":"X and Z in simulation","item":"https://ip.nirmaan.online/knowledge/x-and-z/"}]},{"@type":"LearningResource","name":"X and Z in simulation","description":"Unknown and undriven values travel through a design, and slip past a careless check.","url":"https://ip.nirmaan.online/knowledge/x-and-z/","educationalLevel":"For students","timeRequired":"PT12M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Testbenches from zero","url":"https://ip.nirmaan.online/knowledge/testbenches-from-zero/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -126,9 +126,8 @@
 <header class="band hero">
 <div class="wrap">
 <!-- knav:crumbs -->
-<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Testbenches from zero</li><li aria-current="page">X and Z in simulation</li></ol></nav>
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/testbenches-from-zero/">Testbenches from zero</a></li><li aria-current="page">X and Z in simulation</li></ol></nav>
 <p class="eyebrow">Lesson 7 of 7 in Testbenches from zero · About 12 minutes · For students</p>
-<p class="kdraft">Draft: this lesson belongs to Testbenches from zero, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>X and Z in simulation</h1>
@@ -144,7 +143,7 @@
 </div>
 <div class="kbefore" id="before">
 <!-- knav:before -->
-<p><b>Before this:</b> Self-checking tests and reference models, <a href="/knowledge/resets/">Resets</a>, Widths, signedness and X and <a href="/knowledge/multiplexers-and-decoders/">Multiplexers, decoders and encoders</a>.</p>
+<p><b>Before this:</b> <a href="/knowledge/self-checking-tests/">Self-checking tests and reference models</a>, <a href="/knowledge/resets/">Resets</a>, <a href="/knowledge/widths-signedness-and-x/">Widths, signedness and X</a> and <a href="/knowledge/multiplexers-and-decoders/">Multiplexers, decoders and encoders</a>.</p>
 <!-- /knav:before -->
 </div>
 </div>
@@ -515,9 +514,10 @@ endmodule</code></pre>
 </div>
 <nav class="pager" aria-label="Previous and next lesson">
 <div class="wrap">
-<p class="pager__where">Lesson 7 of 7 in Testbenches from zero</p>
+<p class="pager__where">Lesson 7 of 7 in <a href="/knowledge/testbenches-from-zero/">Testbenches from zero</a></p>
 <div class="kpager">
-<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+<a class="kpager__link kpager__prev" href="/knowledge/reading-waveforms/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">Reading waveforms</b><span class="kpager__teaser">Cursor, radix and edges: reading what the run did, at the right instant.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/systemverilog-for-verification/" rel="next"><span class="kpager__dir">Next course</span><b class="kpager__name">SystemVerilog for verification</b><span class="kpager__teaser">The parts of the language a testbench is built from, and a Python way to do the same.</span></a>
 </div>
 </div>
 </nav>

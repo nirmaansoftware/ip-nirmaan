@@ -1,12 +1,14 @@
 title = "Clock domain crossing"
 level = "E"
+tagline = "What goes wrong between two clocks, and the structures that make it safe."
+outcomes = "explain metastability and synchronizers, carry a bit, a word or a stream between clocks, release reset safely, and say why simulation misses crossing bugs."
 
 lessons = [
-  {id = "cdc-01", title = "Two clocks, two worlds"},
-  {id = "cdc-02", title = "Metastability and the two-flop synchronizer"},
-  {id = "cdc-03", title = "Crossing one bit"},
-  {id = "cdc-04", title = "Crossing many bits"},
-  {id = "cdc-05", title = "The asynchronous FIFO"},
-  {id = "cdc-06", title = "Reset crossings and the reset synchronizer"},
-  {id = "cdc-07", title = "Why simulation misses crossing bugs"},
+  {id = "cdc-01", slug = "two-clocks-two-worlds", title = "Two clocks, two worlds", level = "E", status = "live", tagline = "When two clocks have no fixed relation, a signal can change at any moment the other side looks.", prerequisites = ["cft-06"], kit = ["stepper", "quiz"]},
+  {id = "cdc-02", slug = "metastability-and-the-two-flop-synchronizer", title = "Metastability and the two-flop synchronizer", level = "E", status = "live", tagline = "Give an undecided flip-flop one more cycle to make up its mind.", prerequisites = ["cdc-01"], kit = ["stepper", "quiz"]},
+  {id = "cdc-03", slug = "crossing-one-bit", title = "Crossing one bit", level = "E", status = "live", tagline = "A level crosses easily. A short pulse can fall between two edges and be lost.", prerequisites = ["cdc-02"], kit = ["stepper", "quiz"]},
+  {id = "cdc-04", slug = "crossing-many-bits", title = "Crossing many bits", level = "E", status = "live", tagline = "Each bit crosses on its own, so together they can tell a story that never happened.", prerequisites = ["cdc-03"], kit = ["stepper", "quiz"]},
+  {id = "cdc-05", slug = "the-asynchronous-fifo", title = "The asynchronous FIFO", level = "E", status = "live", tagline = "A queue with one clock on the way in and another on the way out.", prerequisites = ["cdc-04"], kit = ["stepper", "quiz"]},
+  {id = "cdc-06", slug = "reset-crossings-and-the-reset-synchronizer", title = "Reset crossings and the reset synchronizer", level = "E", status = "live", tagline = "Let reset start at once, and let it end on a clock edge.", prerequisites = ["cdc-02", "cdc-05"], kit = ["stepper", "quiz"]},
+  {id = "cdc-07", slug = "why-simulation-misses-crossing-bugs", title = "Why simulation misses crossing bugs", level = "E", status = "live", tagline = "A simulator changes every bit at one tidy instant. Silicon does not.", prerequisites = ["cdc-05"], kit = ["stepper", "quiz"]},
 ]

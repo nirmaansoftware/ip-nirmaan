@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <title>Course notes: Buses on a chip · IP Nirmaan Knowledge</title>
+  <meta name="description" content="Every lesson of Buses on a chip on one page, to read or print." />
+  <link rel="canonical" href="https://ip.nirmaan.online/knowledge/notes/buses-on-a-chip/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="IP Nirmaan" />
+  <meta property="og:url" content="https://ip.nirmaan.online/knowledge/notes/buses-on-a-chip/" />
+  <meta property="og:title" content="Course notes: Buses on a chip · IP Nirmaan Knowledge" />
+  <meta property="og:description" content="Every lesson of Buses on a chip on one page, to read or print." />
+  <meta property="og:image" content="https://ip.nirmaan.online/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Nirmaansoftware" />
+
+
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/nirmaan.css" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Buses on a chip","item":"https://ip.nirmaan.online/knowledge/buses-on-a-chip/"},{"@type":"ListItem","position":4,"name":"Course notes","item":"https://ip.nirmaan.online/knowledge/notes/buses-on-a-chip/"}]}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/" aria-current="true">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<section class="page-head" aria-labelledby="page-title">
+  <div class="page-head__grid" aria-hidden="true"></div>
+  <div class="wrap page-head__inner">
+    <div class="page-head__copy">
+      <nav aria-label="Breadcrumb" class="crumbs mono">
+        <ol role="list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+          <li><a href="/knowledge/buses-on-a-chip/">Buses on a chip</a></li>
+          <li aria-current="page">Course notes</li>
+        </ol>
+      </nav>
+      <p class="eyebrow">Course notes · 9 lessons</p>
+      <h1 class="page-head__title display" id="page-title">
+        <span class="line"><span class="accent">Course notes</span></span>
+      </h1>
+      <p class="lede">Every lesson of Buses on a chip on one page, to read or print.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="notes-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title display" id="notes-title">Buses on a chip</h2>
+      <p class="section__text">9 of 9 lessons have an "In one minute" section and 9 of 9 mark their words. Lessons written before these sections show only their title and link here.</p>
+    </div>
+    <div class="knotes">
+    <article class="knotes__lesson" aria-labelledby="n-managers-and-address-maps">
+      <h2 class="kroute__course" id="n-managers-and-address-maps">1. <a href="/knowledge/managers-and-address-maps/">Managers, subordinates and the address map</a></h2>
+      <p class="kroute__tag">One block asks, another answers, and an address picks which one.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A manager starts a transfer and a subordinate answers it.</li>
+<li>The address map gives each subordinate a range, and a decoder picks by address.</li>
+<li>An address nobody owns should still get an answer: an error.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Address map</dt><dd>The list of ranges is the address map. <a href="/knowledge/managers-and-address-maps/#term-address-map">From Managers, subordinates and the address map</a></dd></div>
+      <div class="kgloss__item"><dt>Bus</dt><dd>A bus is an agreed set of signals and rules that lets one side ask and the other answer. <a href="/knowledge/managers-and-address-maps/#term-bus">From Managers, subordinates and the address map</a></dd></div>
+      <div class="kgloss__item"><dt>Manager</dt><dd>The side that starts a transfer is the manager. <a href="/knowledge/managers-and-address-maps/#term-manager">From Managers, subordinates and the address map</a></dd></div>
+      <div class="kgloss__item"><dt>Subordinate</dt><dd>The side that answers is the subordinate. <a href="/knowledge/managers-and-address-maps/#term-subordinate">From Managers, subordinates and the address map</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-apb-simple-bus">
+      <h2 class="kroute__course" id="n-apb-simple-bus">2. <a href="/knowledge/apb-simple-bus/">A simple bus (APB as the example)</a></h2>
+      <p class="kroute__tag">Two steps for every transfer, and a way to say: not yet.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>APB is a small bus for control registers.</li>
+<li>Every transfer is a setup cycle and at least one access cycle.</li>
+<li>PREADY low adds wait states; PSLVERR counts only at the end.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Access phase</dt><dd>In the access phase PENABLE is also high. <a href="/knowledge/apb-simple-bus/#term-access-phase">From A simple bus (APB as the example)</a></dd></div>
+      <div class="kgloss__item"><dt>APB</dt><dd>APB, the Advanced Peripheral Bus, is a low-cost bus for exactly this. <a href="/knowledge/apb-simple-bus/#term-apb">From A simple bus (APB as the example)</a></dd></div>
+      <div class="kgloss__item"><dt>Setup phase</dt><dd>In the setup phase PSEL, the select signal, is high and the address is put out. <a href="/knowledge/apb-simple-bus/#term-setup-phase">From A simple bus (APB as the example)</a></dd></div>
+      <div class="kgloss__item"><dt>Wait state</dt><dd>The completer holds PREADY low to stretch the access phase; each such cycle is a wait state. <a href="/knowledge/apb-simple-bus/#term-wait-state">From A simple bus (APB as the example)</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-ahb-overlapping-phases">
+      <h2 class="kroute__course" id="n-ahb-overlapping-phases">3. <a href="/knowledge/ahb-overlapping-phases/">Overlapping phases (AHB as the example)</a></h2>
+      <p class="kroute__tag">Send the next address while the last data is still moving.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>AHB splits a transfer into an address phase and a data phase.</li>
+<li>The next address goes out during the current data phase.</li>
+<li>A wait state holds both.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Address phase</dt><dd>A transfer has an address phase, then a data phase. <a href="/knowledge/ahb-overlapping-phases/#term-address-phase">From Overlapping phases (AHB as the example)</a></dd></div>
+      <div class="kgloss__item"><dt>AHB</dt><dd>AHB, the Advanced High-performance Bus, overlaps the work. <a href="/knowledge/ahb-overlapping-phases/#term-ahb">From Overlapping phases (AHB as the example)</a></dd></div>
+      <div class="kgloss__item"><dt>Data phase</dt><dd>A transfer has an address phase, then a data phase. <a href="/knowledge/ahb-overlapping-phases/#term-data-phase">From Overlapping phases (AHB as the example)</a></dd></div>
+      <div class="kgloss__item"><dt>Pipelining</dt><dd>This overlap is called pipelining. <a href="/knowledge/ahb-overlapping-phases/#term-pipelining">From Overlapping phases (AHB as the example)</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-axi-five-channels">
+      <h2 class="kroute__course" id="n-axi-five-channels">4. <a href="/knowledge/axi-five-channels/">Five channels (AXI as the example)</a></h2>
+      <p class="kroute__tag">Separate lanes for asking, sending and answering, each with a handshake.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>AXI has five channels: AW, W, B, AR and R.</li>
+<li>A transfer happens when VALID and READY are both high at a clock edge.</li>
+<li>VALID never waits for READY, and it holds until the transfer.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>AXI</dt><dd>AXI, the Advanced eXtensible Interface, gives each kind of information its own channel: write address (AW), write data (W), write response (B), read address (AR) and read data (R). <a href="/knowledge/axi-five-channels/#term-axi">From Five channels (AXI as the example)</a></dd></div>
+      <div class="kgloss__item"><dt>Channel</dt><dd>AXI, the Advanced eXtensible Interface, gives each kind of information its own channel: write address (AW), write data (W), write response (B), read address (AR) and read data (R). <a href="/knowledge/axi-five-channels/#term-channel">From Five channels (AXI as the example)</a></dd></div>
+      <div class="kgloss__item"><dt>Deadlock</dt><dd>If both sides waited for each other, nothing would ever move: a deadlock. <a href="/knowledge/axi-five-channels/#term-deadlock">From Five channels (AXI as the example)</a></dd></div>
+      <div class="kgloss__item"><dt>Handshake</dt><dd>This is a handshake. <a href="/knowledge/axi-five-channels/#term-handshake">From Five channels (AXI as the example)</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-bursts-and-4kb">
+      <h2 class="kroute__course" id="n-bursts-and-4kb">5. <a href="/knowledge/bursts-and-4kb/">Bursts and the 4 KB rule</a></h2>
+      <p class="kroute__tag">One address, many data beats, and a line they may not cross.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A burst is one address followed by many beats.</li>
+<li>Beats equal the length field plus one, and LAST marks the final one.</li>
+<li>No burst may cross a 4 KB boundary.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Beat</dt><dd>A burst sends one address for many transfers, each called a beat. <a href="/knowledge/bursts-and-4kb/#term-beat">From Bursts and the 4 KB rule</a></dd></div>
+      <div class="kgloss__item"><dt>Burst</dt><dd>A burst sends one address for many transfers, each called a beat. <a href="/knowledge/bursts-and-4kb/#term-burst">From Bursts and the 4 KB rule</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-ids-and-ordering">
+      <h2 class="kroute__course" id="n-ids-and-ordering">6. <a href="/knowledge/ids-and-ordering/">IDs and ordering</a></h2>
+      <p class="kroute__tag">Which answers must keep their order, and which may overtake.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Same ID, same direction: order is kept.</li>
+<li>Different IDs, or a read against a write: no order is promised.</li>
+<li>Interconnects extend IDs to route answers back.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Out of order</dt><dd>Answering a later request first is called out of order completion. <a href="/knowledge/ids-and-ordering/#term-out-of-order">From IDs and ordering</a></dd></div>
+      <div class="kgloss__item"><dt>Transaction ID</dt><dd>AXI lets a manager label requests with a transaction ID. <a href="/knowledge/ids-and-ordering/#term-transaction-id">From IDs and ordering</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-register-blocks-axi4-lite">
+      <h2 class="kroute__course" id="n-register-blocks-axi4-lite">7. <a href="/knowledge/register-blocks-axi4-lite/">Register blocks on a light bus (AXI4-Lite as the example)</a></h2>
+      <p class="kroute__tag">The five channels, cut down for reading and writing registers.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>AXI4-Lite is AXI with single-beat, full-width transfers and no IDs.</li>
+<li>The handshake rules are unchanged.</li>
+<li>Write strobes choose which bytes of a register change.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>AXI4-Lite</dt><dd>AXI4-Lite keeps the five channels and the same VALID and READY rules, and drops the rest. <a href="/knowledge/register-blocks-axi4-lite/#term-axi4-lite">From Register blocks on a light bus (AXI4-Lite as the example)</a></dd></div>
+      <div class="kgloss__item"><dt>Register block</dt><dd>A register block is a set of registers at offsets from one base address. <a href="/knowledge/register-blocks-axi4-lite/#term-register-block">From Register blocks on a light bus (AXI4-Lite as the example)</a></dd></div>
+      <div class="kgloss__item"><dt>Write strobe</dt><dd>A write strobe bit goes with each byte of write data: 1 marks a byte that holds valid data, 0 one that does not. <a href="/knowledge/register-blocks-axi4-lite/#term-write-strobe">From Register blocks on a light bus (AXI4-Lite as the example)</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-streams-axi-stream">
+      <h2 class="kroute__course" id="n-streams-axi-stream">8. <a href="/knowledge/streams-axi-stream/">Streams (AXI-Stream as the example)</a></h2>
+      <p class="kroute__tag">Data that flows one way, with no address at all.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A stream carries data one way with no address.</li>
+<li>TVALID and TREADY control each beat, so the receiver can hold the sender.</li>
+<li>TLAST ends a packet.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>AXI4-Stream</dt><dd>AXI4-Stream is a one-way link for this. <a href="/knowledge/streams-axi-stream/#term-axi-stream">From Streams (AXI-Stream as the example)</a></dd></div>
+      <div class="kgloss__item"><dt>Back-pressure</dt><dd>The receiver slowing the sender down is called back-pressure. <a href="/knowledge/streams-axi-stream/#term-back-pressure">From Streams (AXI-Stream as the example)</a></dd></div>
+      <div class="kgloss__item"><dt>Packet</dt><dd>A group of beats that belongs together is a packet, and TLAST marks its end. <a href="/knowledge/streams-axi-stream/#term-packet">From Streams (AXI-Stream as the example)</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-interconnects-and-bridges">
+      <h2 class="kroute__course" id="n-interconnects-and-bridges">9. <a href="/knowledge/interconnects-and-bridges/">Interconnects and bridges</a></h2>
+      <p class="kroute__tag">The blocks in the middle that route, share and translate.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>An interconnect decodes, arbitrates and routes.</li>
+<li>A crossbar lets unrelated pairs talk at once.</li>
+<li>A bridge translates one bus into another.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Arbitration</dt><dd>Choosing who goes first is arbitration. <a href="/knowledge/interconnects-and-bridges/#term-arbitration">From Interconnects and bridges</a></dd></div>
+      <div class="kgloss__item"><dt>Bridge</dt><dd>A bridge is a subordinate on one bus and the manager on another. <a href="/knowledge/interconnects-and-bridges/#term-bridge">From Interconnects and bridges</a></dd></div>
+      <div class="kgloss__item"><dt>Crossbar</dt><dd>A crossbar has separate paths, so managers that want different subordinates can usually be served at the same time. <a href="/knowledge/interconnects-and-bridges/#term-crossbar">From Interconnects and bridges</a></dd></div>
+      <div class="kgloss__item"><dt>Interconnect</dt><dd>The block that connects them is the interconnect. <a href="/knowledge/interconnects-and-bridges/#term-interconnect">From Interconnects and bridges</a></dd></div>
+    </dl>
+    </article>
+    </div>
+  </div>
+</section>
+<!-- knav:end -->
+<div class="wrap kend">
+<nav class="kpager" aria-label="Previous and next">
+<a class="kpager__link kpager__prev" href="/knowledge/buses-on-a-chip/" rel="prev"><span class="kpager__dir">Back to the course</span><b class="kpager__name">Buses on a chip</b><span class="kpager__teaser">How blocks on a chip ask each other for data: addresses, handshakes, bursts and the blocks in between.</span></a>
+</nav>
+</div>
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<!-- /knav:end -->
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

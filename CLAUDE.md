@@ -56,27 +56,14 @@ observations on where LLM coding agents go wrong.
 - **Commit messages** end with the Co-Authored-By line from the session's
   attribution instructions. Never amend or force-push.
 
-## Business and product decisions
+## Pull requests
 
-Pricing, launches, naming, public pages and legal questions about IP Nirmaan
-go to the council: `council/README.md` (the `council-meeting` skill runs a
-meeting). It is separate from the product's own engineering decisions.
-
-## Pull request review
-
-Pull requests are reviewed by teams of council seats (key 1 per owning team,
-then the chair as key 2); see `docs/REVIEW_MECHANISM.md` and the teams in
-`council/README.md`. It is IMPLEMENTED: the ruleset on `main` requires both
-review checks from the review App, and founder-class pull requests also get
-the Founder Proxy (agent, `council/founder-proxy.md`) after key 2, under the
-founder's delegation of 2026-10-18; what only the founder decides waits for the
-founder (`needs-founder`).
-An agent review is never a sign-off or an approval by a person. A session never
-reviews or posts a review status for a pull request it wrote.
-Before opening a pull request, or pushing a fix to one, the author session
-runs Claude's code review on its own diff (the `code-review` skill, effort
-`low`) and fixes the findings. That pre-check is the author's own, posts nothing
-and is not a key; its output does not go in the PR text.
+Work on a branch, open a pull request, and merge it once the quick checks are green
+(`gh pr merge --auto --merge`). A pull request runs only the
+quick checks; the real-EDA and physical-design tests run on `main` after the
+merge, so look at that run and fix or revert if it fails. There is no review step, review agent or
+council: the founder removed them on 2026-12-28. Past council records stay in
+`council/records/` as history.
 
 ## Running tests
 

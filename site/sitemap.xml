@@ -61,6 +61,30 @@
     <loc>https://ip.nirmaan.online/knowledge/india-chip-companies/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/electricity-for-chips/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/charge-voltage-current/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/ohms-law/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/capacitors/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/rc-charging/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/power-and-energy/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/analog-and-digital/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/noise-margins/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/digital-logic/</loc>
   </url>
   <url>
@@ -118,7 +142,70 @@
     <loc>https://ip.nirmaan.online/knowledge/moore-and-mealy/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/testing-chips-in-the-factory/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/testing-is-not-verification/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/fault-models/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/wafer-probe/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/yield-and-die-size/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/final-test-and-burn-in/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/binning/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/test-quality/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/known-good-die/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/buses-on-a-chip/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/managers-and-address-maps/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/apb-simple-bus/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/ahb-overlapping-phases/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/axi-five-channels/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/bursts-and-4kb/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/ids-and-ordering/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/register-blocks-axi4-lite/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/streams-axi-stream/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/interconnects-and-bridges/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/verilog-and-systemverilog/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/rtl-is-hardware/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/modules-and-ports/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/accidental-latch/</loc>
@@ -128,6 +215,15 @@
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/resets/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/widths-signedness-and-x/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/parameters-and-generate/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/what-synthesis-ignores/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/seeing-your-design/</loc>
@@ -151,19 +247,250 @@
     <loc>https://ip.nirmaan.online/knowledge/serial-receiver/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/clock-domain-crossing/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/two-clocks-two-worlds/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/metastability-and-the-two-flop-synchronizer/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/crossing-one-bit/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/crossing-many-bits/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/the-asynchronous-fifo/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/reset-crossings-and-the-reset-synchronizer/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/why-simulation-misses-crossing-bugs/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/testbenches-from-zero/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/delta-cycles/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/your-first-testbench/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/self-checking-tests/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/races-and-clocking-blocks/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/verification-plan/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/reading-waveforms/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/x-and-z/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/systemverilog-for-verification/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/two-state-and-four-state/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/classes-and-transactions/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/virtual-interfaces/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/fork-join-and-mailboxes/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/queues-and-associative-arrays/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/testbenches-in-python-with-cocotb/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/constrained-random/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/why-random/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/constraints-and-the-solver/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/seeds-and-repeatable-runs/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/dist-soft-and-inline-constraints/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/when-randomize-fails/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/functional-coverage/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/code-coverage/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/covergroups-and-bins/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/crosses-and-holes/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/when-coverage-samples/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/coverage-closure-and-waivers/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/assertions/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/immediate-and-concurrent-assertions/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/sequences-and-implication/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/vacuous-passes/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/sampled-values/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/reset-and-disable-iff/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/assert-assume-cover/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/reusable-testbenches/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/why-a-methodology/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/sequences-sequencer-and-driver/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/monitors-and-analysis-ports/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/uvm-phases-and-objections/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/factory-and-configuration/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/register-models/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/verification-ip/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/reading-a-uvm-log/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/formal-verification/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/states-and-reachability/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/bounded-model-checking/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/induction-and-helper-invariants/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/assumptions-and-over-constraint/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/equivalence-checking/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/where-formal-fits/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/regressions-debug-and-triage/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/building-a-regression/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/merging-coverage-and-ranking-tests/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/triage-signatures-and-buckets/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/debug-to-the-first-cause/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/flaky-and-unrepeatable-failures/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/is-it-done/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/the-plan-as-the-agreement/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/completion-criteria-and-their-evidence/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/bug-curves-and-what-flat-means/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/verification-beyond-simulation/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/gate-level-simulation/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/low-power-verification/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/crossing-checks/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/emulation-and-fpga-prototypes/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/a-z/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/glossary/</loc>
   </url>
   <url>
-    <loc>https://ip.nirmaan.online/knowledge/glossary/a-l/</loc>
+    <loc>https://ip.nirmaan.online/knowledge/glossary/a-c/</loc>
   </url>
   <url>
-    <loc>https://ip.nirmaan.online/knowledge/glossary/m-z/</loc>
+    <loc>https://ip.nirmaan.online/knowledge/glossary/d-f/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/glossary/g-l/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/glossary/m-r/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/glossary/s-z/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/chips-for-everyone/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/electricity-for-chips/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/digital-logic/</loc>
@@ -172,9 +499,48 @@
     <loc>https://ip.nirmaan.online/knowledge/notes/clocks-flip-flops-and-timing/</loc>
   </url>
   <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/testing-chips-in-the-factory/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/buses-on-a-chip/</loc>
+  </url>
+  <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/verilog-and-systemverilog/</loc>
   </url>
   <url>
     <loc>https://ip.nirmaan.online/knowledge/notes/state-machines-in-rtl/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/clock-domain-crossing/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/testbenches-from-zero/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/systemverilog-for-verification/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/constrained-random/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/functional-coverage/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/assertions/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/reusable-testbenches/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/formal-verification/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/regressions-debug-and-triage/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/is-it-done/</loc>
+  </url>
+  <url>
+    <loc>https://ip.nirmaan.online/knowledge/notes/verification-beyond-simulation/</loc>
   </url>
 </urlset>

@@ -46,10 +46,10 @@
 <script src="/knowledge/kit/v1/quiz.js" defer></script>
 <!-- /knav:kit -->
 <!-- knav:head -->
-<meta name="robots" content="noindex" />
+<link rel="prefetch" href="/knowledge/self-checking-tests/" />
 <!-- /knav:head -->
 <!-- knav:ld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Your first testbench","item":"https://ip.nirmaan.online/knowledge/your-first-testbench/"}]},{"@type":"LearningResource","name":"Your first testbench","description":"A clock, a reset, inputs and an end: the parts every bench needs.","url":"https://ip.nirmaan.online/knowledge/your-first-testbench/","educationalLevel":"For students","timeRequired":"PT13M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Chip design","item":"https://ip.nirmaan.online/knowledge/designing-chips/"},{"@type":"ListItem","position":4,"name":"Testbenches from zero","item":"https://ip.nirmaan.online/knowledge/testbenches-from-zero/"},{"@type":"ListItem","position":5,"name":"Your first testbench","item":"https://ip.nirmaan.online/knowledge/your-first-testbench/"}]},{"@type":"LearningResource","name":"Your first testbench","description":"A clock, a reset, inputs and an end: the parts every bench needs.","url":"https://ip.nirmaan.online/knowledge/your-first-testbench/","educationalLevel":"For students","timeRequired":"PT13M","inLanguage":"en-IN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"IP Nirmaan","url":"https://ip.nirmaan.online/"},"isPartOf":{"@type":"Course","name":"Testbenches from zero","url":"https://ip.nirmaan.online/knowledge/testbenches-from-zero/"}}]}</script>
 <!-- /knav:ld -->
 </head>
 <body class="page page--knowledge explainer" id="top">
@@ -127,9 +127,8 @@
 <header class="band hero">
 <div class="wrap">
 <!-- knav:crumbs -->
-<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li>Testbenches from zero</li><li aria-current="page">Your first testbench</li></ol></nav>
+<nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/knowledge/designing-chips/">Chip design</a></li><li><a href="/knowledge/testbenches-from-zero/">Testbenches from zero</a></li><li aria-current="page">Your first testbench</li></ol></nav>
 <p class="eyebrow">Lesson 2 of 7 in Testbenches from zero · About 13 minutes · For students</p>
-<p class="kdraft">Draft: this lesson belongs to Testbenches from zero, a course that is not yet published.</p>
 <!-- /knav:crumbs -->
 <div class="top">
 <h1>Your first testbench</h1>
@@ -145,7 +144,7 @@
 </div>
 <div class="kbefore" id="before">
 <!-- knav:before -->
-<p><b>Before this:</b> What a simulator does: time, events and delta cycles, <a href="/knowledge/clock-signal/">The clock</a>, <a href="/knowledge/registers-and-counters/">Registers, counters and shift registers</a>, <a href="/knowledge/resets/">Resets</a> and <a href="/knowledge/seeing-your-design/">Seeing your design: a first testbench and waveform</a>.</p>
+<p><b>Before this:</b> <a href="/knowledge/delta-cycles/">What a simulator does: time, events and delta cycles</a>, <a href="/knowledge/clock-signal/">The clock</a>, <a href="/knowledge/registers-and-counters/">Registers, counters and shift registers</a>, <a href="/knowledge/resets/">Resets</a> and <a href="/knowledge/seeing-your-design/">Seeing your design: a first testbench and waveform</a>.</p>
 <!-- /knav:before -->
 </div>
 </div>
@@ -496,9 +495,10 @@ endmodule
 </div>
 <nav class="pager" aria-label="Previous and next lesson">
 <div class="wrap">
-<p class="pager__where">Lesson 2 of 7 in Testbenches from zero</p>
+<p class="pager__where">Lesson 2 of 7 in <a href="/knowledge/testbenches-from-zero/">Testbenches from zero</a></p>
 <div class="kpager">
-<a class="kpager__link kpager__next" href="/knowledge/" rel="next"><span class="kpager__dir">Back to</span><b class="kpager__name">Knowledge home</b><span class="kpager__teaser">Every track and course.</span></a>
+<a class="kpager__link kpager__prev" href="/knowledge/delta-cycles/" rel="prev"><span class="kpager__dir">Previous</span><b class="kpager__name">What a simulator does: time, events and delta cycles</b><span class="kpager__teaser">Simulated time stands still while the simulator works through a queue of events.</span></a>
+<a class="kpager__link kpager__next" href="/knowledge/self-checking-tests/" rel="next"><span class="kpager__dir">Next</span><b class="kpager__name">Self-checking tests and reference models</b><span class="kpager__teaser">Give the bench the right answers, compare every cycle, and count the checks.</span></a>
 </div>
 </div>
 </nav>

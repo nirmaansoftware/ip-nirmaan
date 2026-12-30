@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <title>Course notes: Formal verification · IP Nirmaan Knowledge</title>
+  <meta name="description" content="Every lesson of Formal verification on one page, to read or print." />
+  <link rel="canonical" href="https://ip.nirmaan.online/knowledge/notes/formal-verification/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="IP Nirmaan" />
+  <meta property="og:url" content="https://ip.nirmaan.online/knowledge/notes/formal-verification/" />
+  <meta property="og:title" content="Course notes: Formal verification · IP Nirmaan Knowledge" />
+  <meta property="og:description" content="Every lesson of Formal verification on one page, to read or print." />
+  <meta property="og:image" content="https://ip.nirmaan.online/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Nirmaansoftware" />
+
+
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/nirmaan.css" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Formal verification","item":"https://ip.nirmaan.online/knowledge/formal-verification/"},{"@type":"ListItem","position":4,"name":"Course notes","item":"https://ip.nirmaan.online/knowledge/notes/formal-verification/"}]}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/" aria-current="true">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<section class="page-head" aria-labelledby="page-title">
+  <div class="page-head__grid" aria-hidden="true"></div>
+  <div class="wrap page-head__inner">
+    <div class="page-head__copy">
+      <nav aria-label="Breadcrumb" class="crumbs mono">
+        <ol role="list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+          <li><a href="/knowledge/formal-verification/">Formal verification</a></li>
+          <li aria-current="page">Course notes</li>
+        </ol>
+      </nav>
+      <p class="eyebrow">Course notes · 6 lessons</p>
+      <h1 class="page-head__title display" id="page-title">
+        <span class="line"><span class="accent">Course notes</span></span>
+      </h1>
+      <p class="lede">Every lesson of Formal verification on one page, to read or print.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="notes-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title display" id="notes-title">Formal verification</h2>
+      <p class="section__text">6 of 6 lessons have an "In one minute" section and 6 of 6 mark their words. Lessons written before these sections show only their title and link here.</p>
+    </div>
+    <div class="knotes">
+    <article class="knotes__lesson" aria-labelledby="n-states-and-reachability">
+      <h2 class="kroute__course" id="n-states-and-reachability">1. <a href="/knowledge/states-and-reachability/">All inputs at once: states and reachability</a></h2>
+      <p class="kroute__tag">A simulator tries the inputs you give it. A formal tool considers all of them.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>State: the value of all flip-flops.</li>
+<li>Formal asks what is reachable under all allowed inputs.</li>
+<li>Size is the limit.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Formal verification</dt><dd>Formal verification asks whether a bad state is reachable. <a href="/knowledge/states-and-reachability/#term-formal-verification">From All inputs at once: states and reachability</a></dd></div>
+      <div class="kgloss__item"><dt>Reachable</dt><dd>A state is reachable if some sequence of allowed inputs leads there from the start. <a href="/knowledge/states-and-reachability/#term-reachable-state">From All inputs at once: states and reachability</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-bounded-model-checking">
+      <h2 class="kroute__course" id="n-bounded-model-checking">2. <a href="/knowledge/bounded-model-checking/">Bounded model checking and counterexamples</a></h2>
+      <p class="kroute__tag">Search every run up to a chosen length, and get the failing one handed to you.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A bounded check searches all inputs, for a limited number of steps.</li>
+<li>A failure comes with the inputs that cause it.</li>
+<li>A pass covers only the depth.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Bounded model checking</dt><dd>Bounded model checking follows the design for a chosen number of steps, the depth, and asks whether any allowed inputs break a property within them. <a href="/knowledge/bounded-model-checking/#term-bounded-model-checking">From Bounded model checking and counterexamples</a></dd></div>
+      <div class="kgloss__item"><dt>Counterexample</dt><dd>When it fails, the tool returns a counterexample: the inputs, step by step, that break the rule. <a href="/knowledge/bounded-model-checking/#term-counterexample">From Bounded model checking and counterexamples</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-induction-and-helper-invariants">
+      <h2 class="kroute__course" id="n-induction-and-helper-invariants">3. <a href="/knowledge/induction-and-helper-invariants/">Full proofs: induction and helper invariants</a></h2>
+      <p class="kroute__tag">Show it is true at the start, and that truth is passed from each step to the next.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Base case plus step covers every length.</li>
+<li>The step can start in impossible states.</li>
+<li>Assert helper invariants to exclude them.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Induction</dt><dd>Induction has two parts. <a href="/knowledge/induction-and-helper-invariants/#term-k-induction">From Full proofs: induction and helper invariants</a></dd></div>
+      <div class="kgloss__item"><dt>Invariant</dt><dd>An invariant is something true in every reachable state. <a href="/knowledge/induction-and-helper-invariants/#term-invariant">From Full proofs: induction and helper invariants</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-assumptions-and-over-constraint">
+      <h2 class="kroute__course" id="n-assumptions-and-over-constraint">4. <a href="/knowledge/assumptions-and-over-constraint/">Assumptions and over-constraint</a></h2>
+      <p class="kroute__tag">Telling the tool what cannot happen is necessary, and is the easiest way to fool yourself.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Assume only what the surroundings promise.</li>
+<li>A pass with a strong assumption can be empty.</li>
+<li>Cover the important cases, assert assumptions on neighbours.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Over-constraint</dt><dd>Over-constraint is assuming more than the real surroundings promise. <a href="/knowledge/assumptions-and-over-constraint/#term-over-constraint">From Assumptions and over-constraint</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-equivalence-checking">
+      <h2 class="kroute__course" id="n-equivalence-checking">5. <a href="/knowledge/equivalence-checking/">Equivalence checking</a></h2>
+      <p class="kroute__tag">Two versions of a circuit, one question: can any input tell them apart?</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Same inputs, any difference is a failure.</li>
+<li>Used between RTL and gates.</li>
+<li>Agreement is not correctness.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Equivalence checking</dt><dd>Equivalence checking feeds two versions the same inputs and asks a solver for any case where the outputs differ. <a href="/knowledge/equivalence-checking/#term-equivalence-checking">From Equivalence checking</a></dd></div>
+      <div class="kgloss__item"><dt>Miter</dt><dd>The joined circuit is called a miter. <a href="/knowledge/equivalence-checking/#term-miter">From Equivalence checking</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-where-formal-fits">
+      <h2 class="kroute__course" id="n-where-formal-fits">6. <a href="/knowledge/where-formal-fits/">Where formal fits on a real chip</a></h2>
+      <p class="kroute__tag">Use it where the corner cases hide and the state stays manageable.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Formal for small, ordering-heavy logic and wiring.</li>
+<li>Simulation for large systems and software.</li>
+<li>Report depth and assumptions with every result.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Formal property verification</dt><dd>Formal property verification means proving written properties on a block. <a href="/knowledge/where-formal-fits/#term-formal-property-verification">From Where formal fits on a real chip</a></dd></div>
+    </dl>
+    </article>
+    </div>
+  </div>
+</section>
+<!-- knav:end -->
+<div class="wrap kend">
+<nav class="kpager" aria-label="Previous and next">
+<a class="kpager__link kpager__prev" href="/knowledge/formal-verification/" rel="prev"><span class="kpager__dir">Back to the course</span><b class="kpager__name">Formal verification</b><span class="kpager__teaser">Ask whether something can ever happen, under every input at once.</span></a>
+</nav>
+</div>
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<!-- /knav:end -->
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -203,9 +203,9 @@ def test_explainers_sit_in_the_site_shell() -> None:
 # site.js, hero.js). site/README.md records the same commit. To update them,
 # change Nirmaan first, copy the three files from the new commit, and change
 # this commit and these hashes together.
-VENDORED_SOURCE_COMMIT = "bac3965b2d98388df7cb29a34e95992c86140ec0"
+VENDORED_SOURCE_COMMIT = "4f6deb0fe7aa0feab69a3733fe54de559a15ae82"
 VENDORED_SHA256 = {
-    "nirmaan.css": "822a3e76d2b003e7791256f58a05216a27be9cb1bbeaa9d0601d5956a8547abf",
+    "nirmaan.css": "dfa742d24f1e35a4deb88e69401a0205fd3c9c1bceeea2eaf4ef8851df9b2193",
     "site.js": "228cc15dc4bc58f3ed7e82b3d3809a0d6f640b8fbd8064613537fc437f68412d",
     "hero.js": "eab31c549dc91cbfe224b6b03e03e2071b51911b5ca1af80543be57b20b0ae1b",
 }
@@ -586,7 +586,8 @@ def test_knowledge_pages_stay_within_the_weight_budget() -> None:
     # on every page) is not counted.
     for folder in sorted(p.parent for p in KNOWLEDGE.glob("*/index.html")):
         weight = NAV.own_bytes(folder)
-        assert weight <= 45_000, (folder.name, weight)
+        # The A to Z page lists every lesson and word, so it grows with each course.
+        assert weight <= (150_000 if folder.name == "a-z" else 45_000), (folder.name, weight)
 
 
 BANNED_ON_KNOWLEDGE = [

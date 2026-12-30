@@ -1,14 +1,16 @@
 title = "Buses on a chip"
 level = "S/E"
+tagline = "How blocks on a chip ask each other for data: addresses, handshakes, bursts and the blocks in between."
+outcomes = "trace a transfer on APB, AHB, AXI and a stream, predict when a handshake moves data, compute the addresses of a burst, and explain what an interconnect does."
 
 lessons = [
-  {id = "bus-01", title = "Managers, subordinates and the address map"},
-  {id = "bus-02", title = "A simple bus (APB as the example)"},
-  {id = "bus-03", title = "Overlapping phases (AHB as the example)"},
-  {id = "bus-04", title = "Five channels (AXI as the example)"},
-  {id = "bus-05", title = "Bursts and the 4 KB rule"},
-  {id = "bus-06", title = "IDs and ordering"},
-  {id = "bus-07", title = "Register blocks on a light bus (AXI4-Lite as the example)"},
-  {id = "bus-08", title = "Streams (AXI-Stream as the example)"},
-  {id = "bus-09", title = "Interconnects and bridges"},
+  {id = "bus-01", slug = "managers-and-address-maps", title = "Managers, subordinates and the address map", level = "S", status = "live", tagline = "One block asks, another answers, and an address picks which one.", prerequisites = ["cft-08"], kit = ["stepper", "quiz"]},
+  {id = "bus-02", slug = "apb-simple-bus", title = "A simple bus (APB as the example)", level = "S", status = "live", tagline = "Two steps for every transfer, and a way to say: not yet.", prerequisites = ["bus-01"], kit = ["stepper", "quiz"]},
+  {id = "bus-03", slug = "ahb-overlapping-phases", title = "Overlapping phases (AHB as the example)", level = "S", status = "live", tagline = "Send the next address while the last data is still moving.", prerequisites = ["bus-02"], kit = ["stepper", "quiz"]},
+  {id = "bus-04", slug = "axi-five-channels", title = "Five channels (AXI as the example)", level = "S", status = "live", tagline = "Separate lanes for asking, sending and answering, each with a handshake.", prerequisites = ["bus-03"], kit = ["stepper", "quiz"]},
+  {id = "bus-05", slug = "bursts-and-4kb", title = "Bursts and the 4 KB rule", level = "S", status = "live", tagline = "One address, many data beats, and a line they may not cross.", prerequisites = ["bus-04"], kit = ["stepper", "quiz"]},
+  {id = "bus-06", slug = "ids-and-ordering", title = "IDs and ordering", level = "S", status = "live", tagline = "Which answers must keep their order, and which may overtake.", prerequisites = ["bus-05"], kit = ["stepper", "quiz"]},
+  {id = "bus-07", slug = "register-blocks-axi4-lite", title = "Register blocks on a light bus (AXI4-Lite as the example)", level = "S", status = "live", tagline = "The five channels, cut down for reading and writing registers.", prerequisites = ["bus-06"], kit = ["stepper", "quiz"]},
+  {id = "bus-08", slug = "streams-axi-stream", title = "Streams (AXI-Stream as the example)", level = "S", status = "live", tagline = "Data that flows one way, with no address at all.", prerequisites = ["bus-07"], kit = ["stepper", "quiz"]},
+  {id = "bus-09", slug = "interconnects-and-bridges", title = "Interconnects and bridges", level = "S", status = "live", tagline = "The blocks in the middle that route, share and translate.", prerequisites = ["bus-08"], kit = ["stepper", "quiz"]},
 ]

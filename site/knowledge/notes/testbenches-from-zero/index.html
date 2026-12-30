@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <title>Course notes: Testbenches from zero · IP Nirmaan Knowledge</title>
+  <meta name="description" content="Every lesson of Testbenches from zero on one page, to read or print." />
+  <link rel="canonical" href="https://ip.nirmaan.online/knowledge/notes/testbenches-from-zero/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="IP Nirmaan" />
+  <meta property="og:url" content="https://ip.nirmaan.online/knowledge/notes/testbenches-from-zero/" />
+  <meta property="og:title" content="Course notes: Testbenches from zero · IP Nirmaan Knowledge" />
+  <meta property="og:description" content="Every lesson of Testbenches from zero on one page, to read or print." />
+  <meta property="og:image" content="https://ip.nirmaan.online/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="IP Nirmaan: a semiconductor IP company, as software. Planned, executed, verified, approved." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Nirmaansoftware" />
+
+
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/nirmaan.css" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+<!-- knav:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ip.nirmaan.online/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://ip.nirmaan.online/knowledge/"},{"@type":"ListItem","position":3,"name":"Testbenches from zero","item":"https://ip.nirmaan.online/knowledge/testbenches-from-zero/"},{"@type":"ListItem","position":4,"name":"Course notes","item":"https://ip.nirmaan.online/knowledge/notes/testbenches-from-zero/"}]}]}</script>
+<!-- /knav:ld -->
+</head>
+<body class="page page--knowledge" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/#veritriage">VeriTriage</a></li>
+        <li><a href="/#status">Status</a></li>
+        <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/#veritriage">VeriTriage</a></li>
+      <li><a href="/#status">Status</a></li>
+      <li><a href="/knowledge/" aria-current="page">Knowledge</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+
+<nav class="ktabs" aria-label="Knowledge topics">
+  <div class="wrap">
+    <ul class="ktabs__list" role="list">
+      <li><a class="ktabs__link" href="/knowledge/" aria-current="true">Start</a></li>
+      <li><a class="ktabs__link" href="/knowledge/how-chips-work/">How chips work</a></li>
+      <li><a class="ktabs__link" href="/knowledge/making-chips/">Making chips</a></li>
+      <li><a class="ktabs__link" href="/knowledge/chip-ip/">Chip IP</a></li>
+      <li><a class="ktabs__link" href="/knowledge/designing-chips/">Chip design</a></li>
+      <li><a class="ktabs__link" href="/knowledge/who-makes-what/">Who makes what</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<section class="page-head" aria-labelledby="page-title">
+  <div class="page-head__grid" aria-hidden="true"></div>
+  <div class="wrap page-head__inner">
+    <div class="page-head__copy">
+      <nav aria-label="Breadcrumb" class="crumbs mono">
+        <ol role="list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+          <li><a href="/knowledge/testbenches-from-zero/">Testbenches from zero</a></li>
+          <li aria-current="page">Course notes</li>
+        </ol>
+      </nav>
+      <p class="eyebrow">Course notes · 7 lessons</p>
+      <h1 class="page-head__title display" id="page-title">
+        <span class="line"><span class="accent">Course notes</span></span>
+      </h1>
+      <p class="lede">Every lesson of Testbenches from zero on one page, to read or print.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="notes-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title display" id="notes-title">Testbenches from zero</h2>
+      <p class="section__text">7 of 7 lessons have an "In one minute" section and 7 of 7 mark their words. Lessons written before these sections show only their title and link here.</p>
+    </div>
+    <div class="knotes">
+    <article class="knotes__lesson" aria-labelledby="n-delta-cycles">
+      <h2 class="kroute__course" id="n-delta-cycles">1. <a href="/knowledge/delta-cycles/">What a simulator does: time, events and delta cycles</a></h2>
+      <p class="kroute__tag">Simulated time stands still while the simulator works through a queue of events.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>Simulation time stands still during a time step: every event due at 10 ns runs at 10 ns, and time jumps to the next due event only when none is left.</li>
+<li>In each pass the active region runs first; the updates of <code>&lt;=</code> wait in the NBA region and are made after it. A change they make wakes more work in a new pass, a delta cycle, at the same time.</li>
+<li><code>$display</code> prints when its line runs; <code>$strobe</code> prints at the end of the step. Blocks woken together have no promised order: read a log as this run, with this simulator.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Active region</dt><dd>The active region holds the work being run now, such as a block woken by the edge or an assign whose input changed. <a href="/knowledge/delta-cycles/#term-active-region">From What a simulator does: time, events and delta cycles</a></dd></div>
+      <div class="kgloss__item"><dt>Delta cycle</dt><dd>Each round of this is a delta cycle: one pass in which the simulator runs the work that is due, then makes the updates that work produced, all at the same simulation time. <a href="/knowledge/delta-cycles/#term-delta-cycle">From What a simulator does: time, events and delta cycles</a></dd></div>
+      <div class="kgloss__item"><dt>NBA region</dt><dd>The NBA region (NBA: nonblocking assignment) holds the updates that nonblocking assignments, &lt;=, have put off. <a href="/knowledge/delta-cycles/#term-nba-region">From What a simulator does: time, events and delta cycles</a></dd></div>
+      <div class="kgloss__item"><dt>Simulation event</dt><dd>One item is a simulation event: a block or statement to run or resume, or a change of a value to make. <a href="/knowledge/delta-cycles/#term-simulation-event">From What a simulator does: time, events and delta cycles</a></dd></div>
+      <div class="kgloss__item"><dt>Simulation time</dt><dd>It keeps a clock of its own, simulation time: the time inside the simulated design, the value $time gives and the number at the start of each line this run prints. <a href="/knowledge/delta-cycles/#term-simulation-time">From What a simulator does: time, events and delta cycles</a></dd></div>
+      <div class="kgloss__item"><dt>Time step</dt><dd>All the work a simulator does at one value of simulation time is one time step. <a href="/knowledge/delta-cycles/#term-time-step">From What a simulator does: time, events and delta cycles</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-your-first-testbench">
+      <h2 class="kroute__course" id="n-your-first-testbench">2. <a href="/knowledge/your-first-testbench/">Your first testbench</a></h2>
+      <p class="kroute__tag">A clock, a reset, inputs and an end: the parts every bench needs.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A bench is several <code>initial</code> and <code>always</code> blocks that all start at time 0 and run side by side: delays add up inside one block, never across blocks.</li>
+<li><code>`timescale</code> gives the time unit, what a delay of 1 means, and the time precision, the step every delay is rounded to: <code>#2.5</code> under 1ns/1ns waits 3 ns, so the clock's period is 6 ns, not 5.</li>
+<li>A clock generator never runs out of changes. Hold reset across the first edge, change inputs between edges, and end the run with <code>$finish</code>.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Clock generator</dt><dd>A clock generator is the part of a bench that makes the clock: a starting value, and an always block that inverts the clock after a fixed delay, over and over. <a href="/knowledge/your-first-testbench/#term-clock-generator">From Your first testbench</a></dd></div>
+      <div class="kgloss__item"><dt>Time precision</dt><dd>The second is the time precision: the smallest step of time the simulator keeps for that file, here 1 ps. <a href="/knowledge/your-first-testbench/#term-time-precision">From Your first testbench</a></dd></div>
+      <div class="kgloss__item"><dt>Time unit</dt><dd>The first value is the time unit: what a delay of 1 means in that file, here 1 ns, so #12 waits 12 ns. <a href="/knowledge/your-first-testbench/#term-time-unit">From Your first testbench</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-self-checking-tests">
+      <h2 class="kroute__course" id="n-self-checking-tests">3. <a href="/knowledge/self-checking-tests/">Self-checking tests and reference models</a></h2>
+      <p class="kroute__tag">Give the bench the right answers, compare every cycle, and count the checks.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A self-checking testbench knows the expected value for every check, from test vectors or a reference model written differently from the design, and compares it with the design's output by itself.</li>
+<li>Compare when the design's outputs are steady (here at the falling edge), count both checks and errors, and end with one line: PASS only with checks above 0 and no errors.</li>
+<li>Read the first mismatch first: one bug can make every later check fail. A PASS says these checks passed on these cycles, not that the design has no bugs.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Expected value</dt><dd>An expected value is the output the specification, the written description of what the design must do, says it should give at that moment. <a href="/knowledge/self-checking-tests/#term-expected-value">From Self-checking tests and reference models</a></dd></div>
+      <div class="kgloss__item"><dt>Reference model</dt><dd>Worked out while the bench runs, by a reference model: a second description of the required behaviour, written for the bench, which takes the same inputs as the design and computes what it should output. <a href="/knowledge/self-checking-tests/#term-reference-model">From Self-checking tests and reference models</a></dd></div>
+      <div class="kgloss__item"><dt>Scoreboard</dt><dd>In larger benches the design's results are collected as they come out and checked later: the model's predictions wait in a queue, and a scoreboard compares each result with the prediction it belongs to. <a href="/knowledge/self-checking-tests/#term-scoreboard">From Self-checking tests and reference models</a></dd></div>
+      <div class="kgloss__item"><dt>Self-checking testbench</dt><dd>A self-checking testbench does the judging itself: it knows the right output for every moment it checks, compares the design's output with it, reports each difference, and ends with one verdict. <a href="/knowledge/self-checking-tests/#term-self-checking-testbench">From Self-checking tests and reference models</a></dd></div>
+      <div class="kgloss__item"><dt>Test vector</dt><dd>Written down in advance: each set of inputs with the outputs it should produce, a test vector. <a href="/knowledge/self-checking-tests/#term-test-vector">From Self-checking tests and reference models</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-races-and-clocking-blocks">
+      <h2 class="kroute__course" id="n-races-and-clocking-blocks">4. <a href="/knowledge/races-and-clocking-blocks/">Driving at the right time: races and clocking blocks</a></h2>
+      <p class="kroute__tag">Change an input on the clock edge, and the answer depends on who runs first.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>At a clock edge the flip-flop and the bench wake in the same time step, and the simulator may run them in either order. If the bench writes the input with <code>=</code> then, the flip-flop may read the old value or the new one: a race.</li>
+<li>Drive with <code>&lt;=</code> (the flip-flop reads first, whatever the order), drive at the falling edge, or use a clocking block, which samples inputs just before the edge and drives outputs a set time after it.</li>
+<li>A simulator's order is one legal order, not the rule: a racing bench can pass in one run and fail in another, and Verilator's lint did not flag it here.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Clocking block</dt><dd>A clocking block is a part of a testbench that names a clock edge and the signals the bench samples and drives on it, with when each is sampled or driven. <a href="/knowledge/races-and-clocking-blocks/#term-clocking-block">From Driving at the right time: races and clocking blocks</a></dd></div>
+      <div class="kgloss__item"><dt>Input skew</dt><dd>Its input skew says how long before the edge the bench samples an input; #1step means the last value just before the edge. <a href="/knowledge/races-and-clocking-blocks/#term-input-skew">From Driving at the right time: races and clocking blocks</a></dd></div>
+      <div class="kgloss__item"><dt>Output skew</dt><dd>Its output skew says how long after the edge the bench drives an output. <a href="/knowledge/races-and-clocking-blocks/#term-output-skew">From Driving at the right time: races and clocking blocks</a></dd></div>
+      <div class="kgloss__item"><dt>Race condition</dt><dd>When the result depends on that order, the code has a race condition: two processes use one signal in the same time step, here one writing it and one reading it, and what is read depends on which runs first. <a href="/knowledge/races-and-clocking-blocks/#term-race-condition">From Driving at the right time: races and clocking blocks</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-verification-plan">
+      <h2 class="kroute__course" id="n-verification-plan">5. <a href="/knowledge/verification-plan/">The verification plan</a></h2>
+      <p class="kroute__tag">Before writing tests, write down what must be shown to work, and how you will know.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>A verification plan is written from the specification before the testbench: one row per feature, with an ID, what the check must see, the tests and a status.</li>
+<li>Corner cases get rows of their own: smallest and largest values, the value where behaviour turns, and events at awkward moments such as a reset mid-count.</li>
+<li>A row closes when every linked test ran with checks above 0 and no errors; one failing test keeps all its rows open. All rows closed means every listed feature passed its checks, not that the design has no bugs.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Corner case</dt><dd>A corner case is a situation at the edge of what a design handles: the smallest or largest value, the value where its behaviour turns, or two events at an awkward moment, such as a reset while the design is busy. <a href="/knowledge/verification-plan/#term-corner-case">From The verification plan</a></dd></div>
+      <div class="kgloss__item"><dt>Directed test</dt><dd>A directed test is a test whose inputs are written out by hand, step by step, to reach the situations the plan names. <a href="/knowledge/verification-plan/#term-directed-test">From The verification plan</a></dd></div>
+      <div class="kgloss__item"><dt>Plan item</dt><dd>Each row of the plan is a plan item: one feature from the specification, with an ID, what the check must see, the tests that exercise it, and its status. <a href="/knowledge/verification-plan/#term-plan-item">From The verification plan</a></dd></div>
+      <div class="kgloss__item"><dt>Verification plan</dt><dd>The result is a verification plan: a document, written from the specification before the testbench, that lists every feature that must be shown to work, how each one will be checked, which tests exercise it, and whether it has been shown yet. <a href="/knowledge/verification-plan/#term-verification-plan">From The verification plan</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-reading-waveforms">
+      <h2 class="kroute__course" id="n-reading-waveforms">6. <a href="/knowledge/reading-waveforms/">Reading waveforms</a></h2>
+      <p class="kroute__tag">Cursor, radix and edges: reading what the run did, at the right instant.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>At a clock edge's time, the dump already shows what the edge did; a flip-flop captured its input as it was just before the edge.</li>
+<li>The radix changes only how bits are written: 1010 is A in hex and 10 in decimal. In these drawings one unknown bit makes its hex digit x, so read such a value in binary.</li>
+<li>Work back from the first mismatch: the edge that made the checked value, the inputs just before it, then the logic between.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Cursor</dt><dd>A cursor is a line placed at one instant of a waveform; the viewer then gives every signal's value at that instant. <a href="/knowledge/reading-waveforms/#term-cursor">From Reading waveforms</a></dd></div>
+      <div class="kgloss__item"><dt>Radix</dt><dd>The radix of a reading is the number base it is written in: 2 for binary, 10 for decimal, 16 for hex. <a href="/knowledge/reading-waveforms/#term-radix">From Reading waveforms</a></dd></div>
+    </dl>
+    </article>
+    <article class="knotes__lesson" aria-labelledby="n-x-and-z">
+      <h2 class="kroute__course" id="n-x-and-z">7. <a href="/knowledge/x-and-z/">X and Z in simulation</a></h2>
+      <p class="kroute__tag">Unknown and undriven values travel through a design, and slip past a careless check.</p>
+      <h3>In one minute</h3>
+      <ul class="kmin">
+<li>x means the simulator does not know a value; z means nothing drives the wire. They can come from flip-flops never reset, wires with no driver and wires whose drivers disagree.</li>
+<li>With an x select, <code>?:</code> keeps the bits where both inputs agree and makes the rest x. <code>!=</code> can give x, and an <code>if</code> treats x as false, so write checks with <code>!==</code>.</li>
+<li>A simulator that keeps only 0 and 1 gives a missing reset a start value, and the run can pass; a four-state run shows the x.</li>
+</ul>
+      <h3>Words in this lesson</h3>
+    <dl class="kgloss">
+      <div class="kgloss__item"><dt>Bus contention</dt><dd>When one driver puts 1 and another puts 0 on one wire at the same time, that is bus contention; the simulator shows the wire as x. <a href="/knowledge/x-and-z/#term-bus-contention">From X and Z in simulation</a></dd></div>
+      <div class="kgloss__item"><dt>Case equality</dt><dd>Case equality, === and its opposite !==, compares x and z as values of their own, bit for bit, and always gives 0 or 1. xxxx is not 0001, so cne is 1 and the second checker counts every check. <a href="/knowledge/x-and-z/#term-case-equality">From X and Z in simulation</a></dd></div>
+    </dl>
+    </article>
+    </div>
+  </div>
+</section>
+<!-- knav:end -->
+<div class="wrap kend">
+<nav class="kpager" aria-label="Previous and next">
+<a class="kpager__link kpager__prev" href="/knowledge/testbenches-from-zero/" rel="prev"><span class="kpager__dir">Back to the course</span><b class="kpager__name">Testbenches from zero</b><span class="kpager__teaser">How simulators keep time, and benches that drive, check and tell the truth.</span></a>
+</nav>
+</div>
+<div class="knotice">
+<div class="wrap">
+<p>Free self-study notes. Not a qualification and not recognised by AICTE, UGC or any university.</p>
+<p>Company, product, protocol and tool names are trademarks of their owners.</p>
+</div>
+</div>
+<!-- /knav:end -->
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/#veritriage">VeriTriage</a></li>
+          <li><a href="/#status">Status</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
