@@ -222,7 +222,7 @@ SKILLS: list[Skill] = [
     sk("interface_specification", "Interface specification", "architecture", "interface",
        provides=("arch.interface", "arch.review"), includes=("digital_design",),
        procedures=("Specify signals, channels, parameters, ordering, and error responses.",
-                   "Write a register map as data (register_map.json, the nirmaan.models.RegisterMap format): block, "
+                   "When the block has registers behind a bus, write a register map as data (register_map.json, the nirmaan.models.RegisterMap format): block, "
                    "bus (axi4-lite or apb), addr_width, data_width 32, unmapped response, and each register's name, "
                    "offset, access (rw, ro, wo, w1c), reset, and optional fields (name, lsb, msb, access, reset), "
                    "exactly as the interface spec states them."),
