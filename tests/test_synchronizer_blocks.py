@@ -37,6 +37,14 @@ def test_a_memory_wrapper_and_a_clock_gate_are_small_blocks(nirmaan_org, fixed_c
     assert Orchestrator(nirmaan_org, clock=fixed_clock).plan(request_text).state.project.analysis.intent == intent
 
 
+@pytest.mark.parametrize("request_text, intent", [
+    ("Design an APB decoder that connects one APB master to N targets with a timeout.", "block_design"),
+    ("Design an APB clock crossing.", "block_design"),
+    ("Design a controller with an APB decoder.", "new_ip")])
+def test_a_bus_decoder_and_a_bus_clock_crossing_are_small_blocks(nirmaan_org, fixed_clock, request_text, intent):
+    assert Orchestrator(nirmaan_org, clock=fixed_clock).plan(request_text).state.project.analysis.intent == intent
+
+
 def _cli(*args: str):
     return CliRunner().invoke(app, list(args))
 
