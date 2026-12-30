@@ -285,9 +285,12 @@ SKILLS: list[Skill] = [
        provides=("rtl.implement", "rtl.review", "signoff.rtl"),
        includes=("systemverilog", "digital_design"),
        tools=("git.write", "lint.run", "simulator.run", "synth.run", "formal.run", "formal.cover",
-              "regmap.check", "regmap.verify"),
+              "regmap.check", "regmap.verify", "sizes.check"),
        standards=("NIP-STD-020 RTL Coding Standard",),
        procedures=("Implement from the microarchitecture spec.", "Keep lint clean.", "Write design-intent assertions.",
+                   # M93 (docs/SIZE_SWEEP.md): a parameterized block is judged at its sizes, not its default alone.
+                   "When the module has parameters, submit a parameter_sizes file with the sizes the specification "
+                   "supports and the ones it refuses.",
                    # M53 (docs/GATE_INTEGRITY.md): the simulation gate passes only on the testbench's own verdict.
                    "Write a self-checking testbench: report every failed check with $error (or $fatal), never "
                    "with $display alone, and count the checks that pass.",

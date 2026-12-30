@@ -153,6 +153,7 @@ The original preface of the section:
 - [M90-fw-test-seat-account](M90-fw-test-seat-account.md): Milestone 90 - Seat C as the seat account: the program fw.test builds runs as nirmaan-seat, and the credential test in C is a gate
 - [M91-compile-screen](M91-compile-screen.md): Milestone 91 - The compile screen: what C a job compiles may pull in, refused before anything compiles
 - [M92-other-models](M92-other-models.md): Milestone 92 - Other companies' models in a seat
+- [M93-every-size](M93-every-size.md): Milestone 93 - Every size of a parameterized block
 
 ## Before M43
 

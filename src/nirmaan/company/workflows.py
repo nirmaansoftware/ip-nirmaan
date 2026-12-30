@@ -97,6 +97,13 @@ NOT_VACUOUS = checked("The proof is not vacuous: every cover is reached", "forma
                       FileInput(param="sources", kinds=("rtl_source",)),
                       when=(produced("formal_spec"),))
 
+#: M93: a parameterized block is checked at every size its seat lists, not only its default (docs/SIZE_SWEEP.md).
+EVERY_SIZE = checked("Every listed size builds, and every size that must be refused is", "sizes.check",
+                     FileInput(param="sizes", kinds=("parameter_sizes",)),
+                     FileInput(param="sources", kinds=("rtl_source",)),
+                     FileInput(param="top", kinds=("rtl_source",), entry=True),
+                     when=(produced("parameter_sizes"),))
+
 #: M27: the checks produced RTL passes before review on the new-ip, feature-addition, and rtl-change RTL
 #: stages, the same ones block-design's RTL stage carries: real lint and simulation, synthesis with no
 #: latches, and, when the seat writes a proof setup, a proof that passes and is not vacuous. M29: also on
@@ -118,6 +125,7 @@ RTL_GATES = (
             when=(produced("formal_spec"),),
             bounds=(at_least("proven", 1),)),  # M53: a proof, not a bounded check (docs/GATE_INTEGRITY.md)
     NOT_VACUOUS,
+    EVERY_SIZE,
 )
 
 
@@ -642,6 +650,7 @@ BLOCK_DESIGN = WorkflowTemplate(
                              when=(produced("formal_spec"),),
                              bounds=(at_least("proven", 1),)),  # M53: a proof, not a bounded check
                      NOT_VACUOUS,  # M27
+                     EVERY_SIZE,  # M93
                      # M41: the approved register map's generated test, over the map's bus, on the RTL.
                      checked("The RTL implements the approved register map, in co-simulation", "regmap.verify",
                              FileInput(param="map", kinds=("register_map",), upstream=True),

@@ -58,7 +58,7 @@ snapshot, refreshed by `python scripts/status.py --release`.
 | Skills | 151 | `skills`, every PR |
 | Workflows | 10 | `workflows`, every PR |
 | Constitution principles | 12 | `principles`, every PR |
-| Tools `AVAILABLE` | 38 | `tools_available`, every PR |
+| Tools `AVAILABLE` | 39 | `tools_available`, every PR |
 | Tools `CONTRACT_ONLY` | 15 | `tools_contract_only`, every PR |
 | Verification knowledge packs | 44 | `knowledge_packs`, every PR |
 | Tests collected | 1987 | `tests`, at release (v1.25.0) |
@@ -145,6 +145,7 @@ new number. M1 to M42 are taken; see `docs/history/README.md`.
 | M90 | Seat C as the seat account: the program `fw.test` builds from seat C runs as `nirmaan-seat` in the live-eval jobs, and the credential test in C, given every target of the reach test, gates every whole-flow and firmware job that runs seat C, the re-judge included (gate WF17; no fingerprint changes) | reserved |
 | M91 | The compile screen: before anything is compiled, every backend that compiles a job's C refuses `#line`, absolute and `..` includes, files pulled in from outside the run's folders, and asm or file-reading assembler directives (gate SC1, council record 2026-11-19) | reserved |
 | M92 | Other companies' models in a seat: runtimes for Codex, Antigravity, OpenRouter and Groq, one shared `AGENTS.md`, and (second pull request) fallback between them with a scoreboard | reserved |
+| M93 | Every size of a parameterized block: `sizes.check` builds each size the seat lists and shows each forbidden one is refused, before review | reserved |
 
 <!-- review:milestone-numbers:end -->
 

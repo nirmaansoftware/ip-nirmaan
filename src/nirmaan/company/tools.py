@@ -182,6 +182,15 @@ TOOLS: list[ToolSpec] = [
            _p("tie_low", TEXT, "Tie-low cell as CELL/PORT (backend yosys-liberty)."),
            _p("buffer_cell", TEXT, "Buffer as CELL/IN/OUT, inserted where one port drives another "
                                    "(backend yosys-liberty)."), *RUNNER)),
+    # M93 (docs/SIZE_SWEEP.md): the other RTL gates read a block at its default parameters only.
+    _tool("sizes.check", "Size sweep", "eda", EXE, AV,
+          "Every size of a parameterized block: each accepted size lints clean and synthesizes with no latches, and "
+          "each refused size stops elaboration with an error.",
+          (_p("sizes", PATH, 'A JSON file of integer parameter values, e.g. {"accept": [{"DEPTH": 2}, {"DEPTH": 16}], '
+                             '"refuse": [{"DEPTH": 1}]}: the default, smallest and largest supported sizes and one '
+                             "that is not a power of two where allowed; refuse holds sizes the specification says "
+                             "must not build", required=True),
+           SOURCES, TOP_REQUIRED, *RUNNER)),
     _tool("sta.run", "Static timing", "eda", EXE, AV,
           "Static timing of a netlist under an SDC (OpenSTA); given RTL instead, synthesized to the Liberty first "
           "(M37).",
