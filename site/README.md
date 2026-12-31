@@ -9,7 +9,7 @@ Static HTML, self-hosted fonts and icons; no build step, no dependencies, no ser
 |---|---|
 | `index.html` | All content. Every number and every line of the plan is in the HTML, so the page is complete without JavaScript. |
 | `veritriage/index.html`, `evidence/index.html` | Product details, a captured deterministic AXI fixture analysis, reproducible reference checks and honest pilot boundaries. |
-| `knowledge/route-filter.js` | Local search, level filtering and optional completion marks on the Knowledge overview; only completion marks use browser storage and can be cleared. No account or network request. |
+| `knowledge/route-filter.js` | Local search, level filtering and optional completion marks on the Knowledge overview; marks reset on reload. No account or network request. |
 | `stats.json` | The numbers on the stat tiles, generated at release by `scripts/status.py --release`. |
 | `nirmaan.css`, `site.js`, `hero.js` | **nirmaan.online's own files, copied unchanged** (`nirmaansoftware/Nirmaan`: `styles.css`, `site.js`, `hero.js`). They give this site the same tokens, type, nav, phone menu, theme toggle, buttons, section heads, cards, hero and falling-blocks N, scroll scene engine, closing band, footer and phone dock, so the two sites cannot drift. Change them there first, then copy them here. |
 
@@ -92,7 +92,7 @@ preference, and every animated rule is scoped to it (a test checks this).
 
 | Piece | What moves | Why |
 |---|---|---|
-| Hero | A static engineering workflow replaces the oversized mark. The command is typed, then the plan (already on screen in dim grey) lights up line by line and each GATE stamps in | The flow is illustrative; the terminal is real planning output |
+| Hero | Shared falling-blocks N and original headline sizing | Static N fallback and real plan output below the hero |
 | Assurance ladder | A token climbs planned, executed, verified, approved; each rung latches as it arrives; then a self-approval is refused | "Planned is not done" and "an AI cannot approve its own work", shown rather than told |
 | How it works | A complete diagram in normal page flow; the scroll-pinned scene is no longer used on this page | Every step and illustration is readable with or without motion |
 | Organization | Stats count up to their real values; the org chart's root lands, the trunk draws, divisions drop in | Built from the top down, like the org itself |

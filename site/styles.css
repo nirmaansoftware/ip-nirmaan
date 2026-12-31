@@ -58,21 +58,7 @@
   /* Sized so the graph labels sit near body-text size. */
   .graph { max-width: 38rem; margin-inline: auto; }
 
-  /* The homepage shows the engineering flow instead of a second oversized mark. */
-  .hero--workflow .hero__grid-fallback { display: block; }
-  .hero--workflow .hero__inner { min-height: 0; padding-block: clamp(2.5rem, 5vw, 5rem); pointer-events: auto; }
-  .hero--workflow .hero__title { font-size: min(clamp(2.2rem, 1.2rem + 3vw, 4.5rem), 12cqi); }
-  .hero--workflow .hero__side { align-self: center; order: 0; }
-  .hero-workflow { min-width: 0; border: 1px solid var(--line-2); padding: var(--s3); background: var(--paper); }
-  .hero-workflow ol { display: grid; gap: var(--s1); margin: var(--s2) 0; }
-  .hero-workflow li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s2); align-items: center; padding: var(--s2); border: 1px solid var(--line-2); }
-  .hero-workflow li > span { color: var(--blue); font: 500 0.875rem var(--mono); }
-  .hero-workflow li p, .hero-workflow__note, .partner-note { color: var(--ink-2); font-size: var(--fs-small); }
-  .hero-workflow li:last-child { border-color: var(--blue); }
-  .page--home:has(.hero--workflow) .section { padding-block: clamp(2.5rem, 5vw, 5rem); }
-  .page--home:has(.hero--workflow) .section__head { margin-bottom: var(--s4); }
-  .page--home:has(.hero--workflow) .build { margin-bottom: 0; }
-  .partner-note { margin-top: var(--s2); max-width: 70ch; }
+  .partner-note { color: var(--ink-2); font-size: var(--fs-small); margin-top: var(--s2); max-width: 70ch; }
   .product-detail .section { padding-block: clamp(2.5rem, 5vw, 5rem); }
   .product-detail .page-head__inner { min-height: 0; padding-block: var(--s6); }
   .product-detail .page-head__title { font-size: clamp(2.4rem, 6vw, 5rem); }
@@ -97,9 +83,6 @@
   .route-progress input, .route-mark input { appearance: auto; width: 1.15rem; height: 1.15rem; accent-color: var(--blue); }
   .route-mark { margin-left: 0.65rem; font-size: var(--fs-small); color: var(--ink-2); }
   .product-detail .page-head__inner { grid-template-columns: minmax(0, 1fr); }
-  @media (max-width: 60rem) {
-    .hero--workflow .hero__inner { align-content: start; }
-  }
 
   /* ---- Terminal ---- */
   .term { min-width: 0; }

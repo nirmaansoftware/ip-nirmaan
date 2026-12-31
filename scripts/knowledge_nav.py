@@ -571,7 +571,7 @@ def write_home(cat: Catalog) -> tuple[Path, str]:
                 '</select></label>\n      <output aria-live="polite"></output>\n    </div>\n'
                 '    <div class="route-progress" data-route-progress hidden>\n'
                 '      <label><input type="checkbox" id="route-progress-toggle" /> Show completion checkboxes</label>\n'
-                '      <p>Marks are stored only in this browser, not sent to Nirmaan.</p>\n'
+                '      <p>Marks reset when you reload this page.</p>\n'
                 '      <output aria-live="polite"></output><button type="button" class="replay">Clear marks</button>\n'
                 '    </div>\n'
                 '    <ol class="kroute" id="lesson-route" role="list">\n' + route

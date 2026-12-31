@@ -30,14 +30,14 @@ All three are technical. Write for engineers: concrete, specific, and without hy
 
 A shorter tagline for the hero: **"A semiconductor IP company, as software."**
 
-The homepage proposal changes the headline to "From spec to chip IP. With evidence." and clarifies the platform and its current early-stage scope. The final workflow diagram is explicitly illustrative; the real planning output remains separate.
+The homepage keeps "Chip IP, built as software." and clarifies the platform and its current early-stage scope. The final workflow diagram is explicitly illustrative; the real planning output remains separate.
 
 ## 4. Sections, in order
 
 ### Hero
 - Tagline, the platform pitch, and two buttons: **Become a design partner** (the on-page partner section) and **See a real plan** (the terminal example).
 - The page links to the source once, in the footer ("All rights reserved. Source on GitHub."; it follows the founder decision of 2026-10-30, recorded in `council/records/2026-10-18-capability-buildout.md`), never from the hero, the navigation or a call to action (founder decision, 2026-10-16, replacing the 2026-09-28 decision not to link it).
-- A compact workflow illustration in the hero, with an excerpt of a real plan tree (sample in section 6) immediately below, styled as a terminal.
+- The shared falling-blocks N in the hero, with an excerpt of a real plan tree (sample in section 6) immediately below, styled as a terminal.
 
 ### The idea
 Three short points:
@@ -137,4 +137,4 @@ The assurance ladder, as a visual: `planned -> executed -> verified -> approved`
 
 - `/veritriage/`: input formats, evidence and reasoning, the reproducible AXI timeout test fixture, and the offline pilot. The example reports actual deterministic analysis output, not a simulator run or measured diagnosis accuracy.
 - `/evidence/`: reference-block scope, exact downloadable fixture files, test commands and known limits. No aggregate performance numbers or customer-delivered IP claims.
-- Knowledge home: direct A to Z search, local title and level filtering, optional local-only completion marks.
+- Knowledge home: direct A to Z search, local title and level filtering, optional completion marks that reset on reload.

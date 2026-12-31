@@ -53,6 +53,7 @@
     })();
   </script>
   <script src="/site.js" defer></script>
+  <script src="/hero.js" defer></script>
   <script src="/motion.js" defer></script>
 </head>
 <body class="page page--home" id="top">
@@ -85,7 +86,7 @@
         <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
         <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
       </button>
-      <a class="btn btn--sm nav__cta" href="#partners">Design partners <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
       <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
         <span class="visually-hidden">Menu</span>
         <span class="nav__burger-bar" aria-hidden="true"></span>
@@ -119,16 +120,17 @@
 <main id="main" tabindex="-1">
 
 <!-- review:hero:begin (Product and Site; the hero's name and claims: founder class public names and claims, .github/review-teams.yml sections) -->
-<section class="hero hero--workflow" aria-labelledby="hero-title">
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
   <div class="hero__grid-fallback" aria-hidden="true"></div>
 
   <div class="wrap hero__inner">
     <div class="hero__copy">
-      <p class="hero__meaning">AI-native semiconductor IP · Early stage</p>
+      <p class="hero__meaning">Semiconductor IP · Early stage</p>
       <h1 class="hero__title display" id="hero-title">
-        <span class="line"><span>From spec</span></span>
-        <span class="line"><span>to chip IP.</span></span>
-        <span class="line"><span class="accent">With evidence.</span></span>
+        <span class="line"><span>Chip IP,</span></span>
+        <span class="line"><span>built as</span></span>
+        <span class="line"><span class="accent">software.</span></span>
       </h1>
       <p class="lede hero__lede">IP Nirmaan is an AI-native semiconductor engineering platform. It turns requirements into owned tasks for architecture, RTL design and verification, with tool evidence, independent reviews and <strong>human approval gates</strong>.</p>
       <div class="actions">
@@ -138,17 +140,9 @@
     </div>
 
     <div class="hero__side">
-      <figure class="hero-workflow">
-        <figcaption class="eyebrow">Engineering workflow</figcaption>
-        <ol role="list">
-          <li><span>01</span><div><strong>Requirement</strong><p>4-port AXI-to-NoC bridge</p></div></li>
-          <li><span>02</span><div><strong>Architecture</strong><p>Interface spec and microarchitecture</p></div></li>
-          <li><span>03</span><div><strong>RTL</strong><p>Implementation by assigned roles</p></div></li>
-          <li><span>04</span><div><strong>Verification</strong><p>Independent checks and evidence</p></div></li>
-          <li><span>05</span><div><strong>Human approval</strong><p>Authorized sign-off at gates</p></div></li>
-        </ol>
-        <p class="hero-workflow__note">Illustrative flow, not completed IP. <a href="/evidence/">Explore recorded engineering evidence.</a></p>
-      </figure>
+      <div class="hero__slot" data-hero-slot>
+        <svg class="logo hero__mark-fallback" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      </div>
     </div>
   </div>
 </section>

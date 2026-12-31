@@ -18,9 +18,15 @@ def test_product_paths_and_canonical_metadata():
         assert 'name="robots" content="noindex"' not in page
 
 
-def test_home_has_accessible_workflow_and_partner_path():
+def test_home_keeps_shared_hero_and_partner_path():
     home = (SITE / "index.html").read_text()
-    assert 'class="hero-workflow"' in home
+    assert '<script src="/hero.js" defer></script>' in home
+    assert 'class="hero" data-hero' in home
+    assert 'data-hero-canvas' in home and 'data-hero-slot' in home
+    assert 'hero__mark-fallback' in home
+    headline = re.search(r"<h1[^>]*>(.*?)</h1>", home, re.S).group(1)
+    assert " ".join(re.sub(r"<[^>]+>", "", headline).split()) == "Chip IP, built as software."
+    assert ".hero__title" not in (SITE / "styles.css").read_text()
     assert 'href="#partners"' in home.split('id="plan"', 1)[0]
     assert 'data-scene="build"' not in home
     assert 'data-reveal' not in home
