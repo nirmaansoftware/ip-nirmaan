@@ -154,6 +154,16 @@ def test_a_new_kind_of_device_needs_no_change_to_the_resolver():
         assert _resolve(intent).instances[-1].base == 0x40007000
 
 
+def test_a_new_cpu_needs_no_change_to_the_resolver():
+    intent = _intent() | {"cpu": "own_core"}
+    assert "own_core" in _refused(intent)
+    from nirmaan.registry import Registries
+    with Registries.scoped():
+        soc.register_cpu("own_core")
+        assert _resolve(intent).cpu == "own_core"
+    assert "own_core" in _refused(intent)
+
+
 def test_revisions_are_carried_and_a_missing_one_is_left_open():
     system = soc.resolve(soc.loads(json.dumps(_intent())), revisions={"apb_timer": "r7"})
     found = {i.kind: i.revision for i in system.instances}
