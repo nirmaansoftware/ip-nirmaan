@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "preset": "mcu32-sim",
+  "cpu": "serv",
+  "clocks": {
+    "sys": {
+      "hz": 25000000
+    }
+  },
+  "control": {
+    "clock": "sys",
+    "base": 1073741824,
+    "size": 65536,
+    "slot_bytes": 4096,
+    "bridge": {
+      "kind": "axil_to_apb",
+      "timeout_cycles": 256
+    },
+    "decoder": {
+      "kind": "apb_decoder",
+      "timeout_cycles": 0
+    },
+    "devices": [
+      {
+        "name": "uart0",
+        "kind": "apb_uart",
+        "slot": 0,
+        "irq": 1
+      },
+      {
+        "name": "timer0",
+        "kind": "apb_timer",
+        "slot": 1,
+        "irq": 2
+      },
+      {
+        "name": "gpio0",
+        "kind": "apb_gpio",
+        "slot": 2,
+        "irq": 3
+      },
+      {
+        "name": "intc0",
+        "kind": "apb_intc",
+        "slot": 3,
+        "output": "cpu_irq"
+      },
+      {
+        "name": "uart1",
+        "kind": "apb_uart",
+        "slot": 4,
+        "irq": 4
+      }
+    ]
+  }
+}

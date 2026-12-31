@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "G0.1",
+      "role": "platform",
+      "section": 3,
+      "title": "Synthetic catalog reader",
+      "needs": [],
+      "output": "catalog.json",
+      "accept": "Join claims on component, revision, parameters and target. Reject evidence reuse across RAM depths.",
+      "negative": "Change only depth from 64 to 128. The result must be unknown."
+    },
+    {
+      "id": "G0.2",
+      "role": "integration",
+      "section": 7,
+      "title": "Reconcile catalog",
+      "needs": [
+        "G0.1"
+      ],
+      "output": "inventory.json",
+      "accept": "List missing, extra and excluded configurations without changing source RTL. Use a synthetic inventory for public planning. Track private integration separately before S1 hardware qualification.",
+      "negative": "Remove a report. Preserve unknown status and a reason."
+    },
+    {
+      "id": "G1.1",
+      "role": "platform",
+      "section": 3,
+      "title": "Resolve versioned system intent",
+      "needs": [
+        "G0.2"
+      ],
+      "output": "resolved.json",
+      "accept": "Resolve both S0 fixtures deterministically and reject every invalid edit before output.",
+      "negative": "Duplicate a slot. Name both device paths."
+    },
+    {
+      "id": "G1.2",
+      "role": "platform",
+      "section": 3,
+      "title": "Lower system addresses",
+      "needs": [
+        "G1.1"
+      ],
+      "output": "address_map.h",
+      "accept": "Emit decoder, header and table. Relocate timer0 to slot 5 and check old address stops decoding.",
+      "negative": "Leave one stale header value and require a comparison failure."
+    },
+    {
+      "id": "S0.1",
+      "role": "integration",
+      "section": 8,
+      "title": "Boot two control systems",
+      "needs": [
+        "G1.2"
+      ],
+      "output": "boot.log",
+      "accept": "Compile and boot each CPU adapter with the intended device map and timer IRQ.",
+      "negative": "Disconnect IRQ 2. The bounded interrupt test must fail."
+    },
+    {
+      "id": "S0.2",
+      "role": "DV",
+      "section": 8,
+      "title": "Control fault policy",
+      "needs": [
+        "S0.1"
+      ],
+      "output": "control-results.json",
+      "accept": "Check sparse holes, byte enables, unmapped writes, debug isolation and timeout recovery.",
+      "negative": "Deliver a late response after timeout and ensure it cannot satisfy a newer request."
+    },
+    {
+      "id": "F1.1",
+      "role": "DV",
+      "section": 6,
+      "title": "Independent AXI4 monitor",
+      "needs": [
+        "G1.2"
+      ],
+      "output": "axi-scoreboard.json",
+      "accept": "Reconstruct accepted transactions with independent AW and W timing and per-ID response order.",
+      "negative": "Drop LAST and then swap two responses for one ID. Detect both."
+    },
+    {
+      "id": "F1.2",
+      "role": "fabric",
+      "section": 6,
+      "title": "Generate a 2 by 2 crossbar",
+      "needs": [
+        "F1.1"
+      ],
+      "output": "crossbar.sv",
+      "accept": "Prove decode exclusivity, stable stalled payloads and response accounting. Exercise two masters using the same local ID.",
+      "negative": "Block one target. Unrelated traffic must still progress under fair arbitration."
+    },
+    {
+      "id": "S1.1",
+      "role": "integration",
+      "section": 8,
+      "title": "Two-clock DMA simulation",
+      "needs": [
+        "S0.2",
+        "F1.2",
+        "B1.3"
+      ],
+      "output": "dma.log",
+      "accept": "Boot, transfer memory and paced UART data, take IRQ and recover after reset at two clock ratios.",
+      "negative": "Reset while a DMA acknowledgement is crossing. Reject a duplicated transfer."
+    },
+    {
+      "id": "S1.2",
+      "role": "implementation",
+      "section": 10,
+      "title": "FPGA proof",
+      "needs": [
+        "S1.1"
+      ],
+      "output": "board-report.md",
+      "accept": "Record cold boot, checksum, UART loopback and watchdog restart with board and bitstream identity.",
+      "negative": "A simulated transcript cannot satisfy the board gate."
+    },
+    {
+      "id": "S1.3",
+      "role": "implementation",
+      "section": 10,
+      "title": "Physical implementation",
+      "needs": [
+        "S1.1"
+      ],
+      "output": "layout-report.md",
+      "accept": "Check macro availability, equivalence, constraints, extracted timing, DRC and LVS on the locked design.",
+      "negative": "An unconstrained clock must block closure."
+    },
+    {
+      "id": "C0.1",
+      "role": "DV",
+      "section": 9,
+      "title": "RV64 trace and loader",
+      "needs": [
+        "G1.2"
+      ],
+      "output": "trace-results.json",
+      "accept": "Load a tiny ELF and compare two ordered event lanes against an independent reference.",
+      "negative": "Reject a missing event, wrong value and killed store separately."
+    },
+    {
+      "id": "E1.1",
+      "role": "CPU",
+      "section": 4,
+      "title": "Generate E0 then E1",
+      "needs": [
+        "C0.1",
+        "S0.2"
+      ],
+      "output": "embedded-core.sv",
+      "accept": "Test integer decode, hazards, redirects, interrupts, then enable M and C with separate manifests.",
+      "negative": "Exercise a load-use hazard coincident with redirect."
+    },
+    {
+      "id": "E1.2",
+      "role": "firmware",
+      "section": 8,
+      "title": "Compare firmware observables",
+      "needs": [
+        "E1.1"
+      ],
+      "output": "firmware-diff.json",
+      "accept": "Run the same application on E1 and a reference CPU. Compare output bytes and IRQ counts.",
+      "negative": "An extra UART write must fail equivalence."
+    },
+    {
+      "id": "P0.1",
+      "role": "CPU",
+      "section": 4,
+      "title": "Rename and retire",
+      "needs": [
+        "C0.1"
+      ],
+      "output": "rename-rob.sv",
+      "accept": "Test two capacities, intra-pair RAW and WAW, x0, free-list conservation, wrap and flush.",
+      "negative": "Deliver a stale completion after tag reuse. It must not retire."
+    },
+    {
+      "id": "P0.2",
+      "role": "CPU",
+      "section": 4,
+      "title": "Schedule and recover",
+      "needs": [
+        "P0.1"
+      ],
+      "output": "p0-trace.json",
+      "accept": "Execute the delayed-load scenario with observed early completion, ordered retirement and zero wrong-path MMIO.",
+      "negative": "Inject an older trap on a dual-retire cycle. Suppress lane one."
+    },
+    {
+      "id": "P1.1",
+      "role": "CPU",
+      "section": 4,
+      "title": "Cached performance tile",
+      "needs": [
+        "P0.2",
+        "F1.2"
+      ],
+      "output": "p1-results.json",
+      "accept": "Add predictor, M, A and C in independently tested steps. Run differential, cache and IRQ regressions.",
+      "negative": "Invalidate a reservation between LR and SC."
+    },
+    {
+      "id": "P1.2",
+      "role": "memory",
+      "section": 5,
+      "title": "DMA and 64-bit MMIO",
+      "needs": [
+        "P1.1",
+        "B1.2"
+      ],
+      "output": "ownership.log",
+      "accept": "Verify uncached DMA ownership and byte lanes on the 32-bit control path.",
+      "negative": "A 64-bit access to a 32-bit side-effect register must follow the documented rejection policy."
+    },
+    {
+      "id": "U1.1",
+      "role": "memory",
+      "section": 5,
+      "title": "Supervisor translation",
+      "needs": [
+        "P1.2"
+      ],
+      "output": "translation.log",
+      "accept": "Verify permissions, page walks, access faults and translation invalidation.",
+      "negative": "Invalidate while a walk is pending. Reject a stale refill."
+    },
+    {
+      "id": "U1.2",
+      "role": "firmware",
+      "section": 8,
+      "title": "A1 Linux boot",
+      "needs": [
+        "U1.1"
+      ],
+      "output": "linux.log",
+      "accept": "Boot one hart and test user faults, timers and device I/O on a pinned image.",
+      "negative": "A device tree with the wrong IRQ must fail the device test."
+    },
+    {
+      "id": "U2.1",
+      "role": "uncore",
+      "section": 5,
+      "title": "Two-agent directory model",
+      "needs": [
+        "P1.2"
+      ],
+      "output": "coherence-report.md",
+      "accept": "Check ownership, latest data and progress under explicit fairness assumptions.",
+      "negative": "Remove one invalidation acknowledgement and require a progress failure."
+    },
+    {
+      "id": "U2.2",
+      "role": "uncore",
+      "section": 5,
+      "title": "Coherent two-hart RTL",
+      "needs": [
+        "U2.1"
+      ],
+      "output": "litmus-results.json",
+      "accept": "Run memory-model litmus, dirty eviction, LR/SC and interprocessor interrupt tests.",
+      "negative": "Detect stale data from a dirty owner under concurrent access."
+    },
+    {
+      "id": "X1.1",
+      "role": "CPU",
+      "section": 8,
+      "title": "A2 SMP then wide X1",
+      "needs": [
+        "U1.2",
+        "U2.2"
+      ],
+      "output": "matched-benchmarks.json",
+      "accept": "Boot SMP and compare matched workloads at two and four issue slots with timing and area.",
+      "negative": "Reject comparisons with different compiler flags."
+    },
+    {
+      "id": "N1.1",
+      "role": "fabric",
+      "section": 6,
+      "title": "Crossbar versus mesh",
+      "needs": [
+        "U2.2"
+      ],
+      "output": "network-report.md",
+      "accept": "Demonstrate credit conservation and progress. Measure saturation and latency on identical traffic.",
+      "negative": "Withhold a credit. Detect the accounting error."
+    },
+    {
+      "id": "R1.1",
+      "role": "CPU",
+      "section": 4,
+      "title": "Bounded latency E1 derivative",
+      "needs": [
+        "E1.2"
+      ],
+      "output": "latency.md",
+      "accept": "Document wait bounds and measure interrupt service under worst-case arbitration.",
+      "negative": "Remove a wait bound and refuse a finite latency claim."
+    },
+    {
+      "id": "R2.1",
+      "role": "DV",
+      "section": 4,
+      "title": "Lockstep and ECC experiment",
+      "needs": [
+        "R1.1"
+      ],
+      "output": "faults.json",
+      "accept": "Record fault injection, detection latency and uncovered cases.",
+      "negative": "Inject a divergent retirement value and observe a mismatch."
+    },
+    {
+      "id": "V1.1",
+      "role": "CPU",
+      "section": 4,
+      "title": "Vector execution research",
+      "needs": [
+        "U1.2"
+      ],
+      "output": "vector.json",
+      "accept": "Compare masks, tails and restart points against an independent oracle.",
+      "negative": "Modify one masked-off undisturbed element and require failure."
+    },
+    {
+      "id": "B1.1",
+      "role": "fabric",
+      "section": 6,
+      "title": "Uncached TileLink adapters",
+      "needs": [
+        "F1.2"
+      ],
+      "output": "bridge-results.json",
+      "accept": "Test denied, corrupt, combined error, masks and ID mapping in both directions.",
+      "negative": "Return SLVERR on a denied read and require the policy test to fail."
+    },
+    {
+      "id": "B1.2",
+      "role": "fabric",
+      "section": 6,
+      "title": "Width and burst conversion",
+      "needs": [
+        "F1.2"
+      ],
+      "output": "lane-results.json",
+      "accept": "Verify byte strobes, read reassembly, unsupported transfers and response reduction.",
+      "negative": "Swap upper and lower bytes on an unaligned request."
+    },
+    {
+      "id": "B1.3",
+      "role": "fabric",
+      "section": 6,
+      "title": "Clock and reset adapters",
+      "needs": [
+        "F1.2"
+      ],
+      "output": "cdc-report.md",
+      "accept": "Check synchronizer structure and reset sequencing for payload and sidebands.",
+      "negative": "Release one side early and reject phantom transfers."
+    }
+  ]
+}

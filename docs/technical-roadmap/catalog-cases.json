@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "records": [
+    {
+      "component": "demo_ram",
+      "revision": "r1",
+      "parameters": {
+        "width": 32,
+        "depth": 64
+      },
+      "target": "sim",
+      "claim": "readback",
+      "fixture_id": "sample-A"
+    },
+    {
+      "component": "demo_ram",
+      "revision": "r1",
+      "parameters": {
+        "width": 32,
+        "depth": 256
+      },
+      "target": "sim",
+      "claim": "readback",
+      "excluded_reason": "fixture only"
+    }
+  ],
+  "queries": [
+    {
+      "overrides": {},
+      "expected": "match"
+    },
+    {
+      "overrides": {
+        "parameters": {
+          "width": 32,
+          "depth": 128
+        }
+      },
+      "expected": "unknown"
+    },
+    {
+      "overrides": {
+        "parameters": {
+          "width": 32,
+          "depth": 256
+        }
+      },
+      "expected": "excluded"
+    },
+    {
+      "overrides": {
+        "target": "fpga"
+      },
+      "expected": "unknown"
+    },
+    {
+      "overrides": {
+        "revision": "r2"
+      },
+      "expected": "unknown"
+    },
+    {
+      "overrides": {
+        "claim": "timing"
+      },
+      "expected": "unknown"
+    }
+  ]
+}

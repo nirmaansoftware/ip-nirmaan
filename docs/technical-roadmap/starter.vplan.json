@@ -1,0 +1,152 @@
+{
+  "format": "nirmaan.vplan",
+  "version": 1,
+  "requirements": [
+    {
+      "id": "G0.1",
+      "text": "Join claims on component, revision, parameters and target. Reject evidence reuse across RAM depths.",
+      "source": "tasks.json",
+      "section": "G0.1"
+    },
+    {
+      "id": "G1.1",
+      "text": "Resolve both S0 fixtures deterministically and reject every invalid edit before output.",
+      "source": "tasks.json",
+      "section": "G1.1"
+    },
+    {
+      "id": "G1.2",
+      "text": "Emit decoder, header and table. Relocate timer0 to slot 5 and check old address stops decoding.",
+      "source": "tasks.json",
+      "section": "G1.2"
+    },
+    {
+      "id": "S0.1",
+      "text": "Compile and boot each CPU adapter with the intended device map and timer IRQ.",
+      "source": "tasks.json",
+      "section": "S0.1"
+    },
+    {
+      "id": "S0.2",
+      "text": "Check sparse holes, byte enables, unmapped writes, debug isolation and timeout recovery.",
+      "source": "tasks.json",
+      "section": "S0.2"
+    },
+    {
+      "id": "C0.1",
+      "text": "Load a tiny ELF and compare two ordered event lanes against an independent reference.",
+      "source": "tasks.json",
+      "section": "C0.1"
+    },
+    {
+      "id": "P0.1",
+      "text": "Test two capacities, intra-pair RAW and WAW, x0, free-list conservation, wrap and flush.",
+      "source": "tasks.json",
+      "section": "P0.1"
+    },
+    {
+      "id": "P0.2",
+      "text": "Execute the delayed-load scenario with observed early completion, ordered retirement and zero wrong-path MMIO.",
+      "source": "tasks.json",
+      "section": "P0.2"
+    },
+    {
+      "id": "B1.1",
+      "text": "Test denied, corrupt, combined error, masks and ID mapping in both directions.",
+      "source": "tasks.json",
+      "section": "B1.1"
+    }
+  ],
+  "items": [
+    {
+      "id": "test-G0.1",
+      "kind": "test",
+      "file": "planned_G0_1.py",
+      "name": "Synthetic catalog reader",
+      "proves": [
+        "G0.1"
+      ],
+      "rationale": "Change only depth from 64 to 128. The result must be unknown."
+    },
+    {
+      "id": "test-G1.1",
+      "kind": "test",
+      "file": "planned_G1_1.py",
+      "name": "Resolve versioned system intent",
+      "proves": [
+        "G1.1"
+      ],
+      "rationale": "Duplicate a slot. Name both device paths."
+    },
+    {
+      "id": "test-G1.2",
+      "kind": "test",
+      "file": "planned_G1_2.py",
+      "name": "Lower system addresses",
+      "proves": [
+        "G1.2"
+      ],
+      "rationale": "Leave one stale header value and require a comparison failure."
+    },
+    {
+      "id": "test-S0.1",
+      "kind": "test",
+      "file": "planned_S0_1.py",
+      "name": "Boot two control systems",
+      "proves": [
+        "S0.1"
+      ],
+      "rationale": "Disconnect IRQ 2. The bounded interrupt test must fail."
+    },
+    {
+      "id": "test-S0.2",
+      "kind": "test",
+      "file": "planned_S0_2.py",
+      "name": "Control fault policy",
+      "proves": [
+        "S0.2"
+      ],
+      "rationale": "Deliver a late response after timeout and ensure it cannot satisfy a newer request."
+    },
+    {
+      "id": "test-C0.1",
+      "kind": "test",
+      "file": "planned_C0_1.py",
+      "name": "RV64 trace and loader",
+      "proves": [
+        "C0.1"
+      ],
+      "rationale": "Reject a missing event, wrong value and killed store separately."
+    },
+    {
+      "id": "test-P0.1",
+      "kind": "test",
+      "file": "planned_P0_1.py",
+      "name": "Rename and retire",
+      "proves": [
+        "P0.1"
+      ],
+      "rationale": "Deliver a stale completion after tag reuse. It must not retire."
+    },
+    {
+      "id": "test-P0.2",
+      "kind": "test",
+      "file": "planned_P0_2.py",
+      "name": "Schedule and recover",
+      "proves": [
+        "P0.2"
+      ],
+      "rationale": "Inject an older trap on a dual-retire cycle. Suppress lane one."
+    },
+    {
+      "id": "test-B1.1",
+      "kind": "test",
+      "file": "planned_B1_1.py",
+      "name": "Uncached TileLink adapters",
+      "proves": [
+        "B1.1"
+      ],
+      "rationale": "Return SLVERR on a denied read and require the policy test to fail."
+    }
+  ]
+}
