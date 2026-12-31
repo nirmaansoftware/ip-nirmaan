@@ -318,8 +318,8 @@ These are work packages for future pull requests. Start with the first unchecked
 
 - [x] **G0.1, platform and DV.** Build the read-only synthetic catalog reader using [catalog-cases.json](docs/technical-roadmap/catalog-cases.json). Match the 64-word RAM fixture, report 128 words as unknown and 256 as excluded. Check all six queries without private RTL.
 - [ ] **G0.2, IP owners.** Reconcile the 35 catalog targets with available blocks, starting with a FIFO, UART and RAM. Report missing metadata, unsupported parameters and missing evidence without changing RTL.
-- [ ] **G1.1, platform.** Commit the two S0 fixtures and negative cases. Validate before writing files. Snapshot the resolved IR.
-- [ ] **G1.2, platform and firmware.** Emit the timer address, IRQ constants, C header, integration table and decode wrapper. Run the relocation test.
+- [x] **G1.1, platform.** Commit the two S0 fixtures and negative cases. Validate before writing files. Snapshot the resolved IR.
+- [x] **G1.2, platform and firmware.** Emit the timer address, IRQ constants, C header, integration table and decode wrapper. Run the relocation test.
 - [ ] **S0.1, integration.** Connect PicoRV32, boot firmware and test UART, timer, GPIO and holes. Repeat on SERV without a hand-edited wrapper.
 - [ ] **F1.1, DV.** Build a passive AXI4 checker and scoreboard. Detect dropped final beats, swapped responses and premature ID reuse under stalls.
 - [ ] **F1.2, fabric.** Implement decoder, arbiter and 2-by-2 crossbar in that order. Include a slow target and simultaneous independent traffic.

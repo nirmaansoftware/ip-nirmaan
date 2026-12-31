@@ -25,6 +25,7 @@ from nirmaan.registry import Registry
 _STRICT = ConfigDict(frozen=True, extra="forbid", strict=True)
 _NAME = re.compile(r"^[a-z][a-z0-9_]*$")
 _ADDRESS_SPACE = 1 << 32
+_MAX_SLOTS = 32  # what the APB decoder takes
 _IRQS = range(1, 32)  # what the interrupt controller takes; 0 means no interrupt
 
 PRESETS = ("mcu32-sim",)
@@ -228,8 +229,12 @@ def _devices(c: Control) -> list[str]:
         me = f"{path} ({d.name})"
         if not _NAME.match(d.name):
             problems.append(f"{path}.name: {d.name!r} is not a lower-case identifier")
+        elif d.name.startswith("soc_"):
+            problems.append(f"{path}.name: {d.name!r} starts with soc_, which the generated header keeps for itself")
         if not 0 <= d.slot < slots:
             problems.append(f"{path}.slot ({d.name}): {d.slot} is outside slots 0 to {slots - 1}")
+        elif d.slot >= _MAX_SLOTS:
+            problems.append(f"{path}.slot ({d.name}): {d.slot}, but the decoder has {_MAX_SLOTS} at most")
         for what, value in (("name", d.name), ("slot", d.slot), ("irq", d.irq)):
             if value is None:
                 continue
