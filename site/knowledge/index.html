@@ -153,6 +153,212 @@
   </div>
 </section>
 
+<section class="section study" aria-labelledby="study-title">
+  <script src="/knowledge/study.js" defer></script>
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title display" id="study-title">What do you want to figure out?</h2>
+      <p class="section__text">Pick a question, try a prediction and follow three lessons. Or <a href="#route-title">browse every course</a>.</p>
+    </div>
+    <div class="study-grid">
+      <article>
+        <span class="mono">Chip IP</span>
+        <h3 id="study-what-is-chip-ip">What does a chip designer buy?</h3>
+        <details class="study-path">
+          <summary id="try-study-what-is-chip-ip" aria-labelledby="try-study-what-is-chip-ip study-what-is-chip-ip">Try the question</summary>
+          <p>A team needs a USB interface. It licenses an IP block to put into a larger design. What arrives, and what work remains?</p>
+          <fieldset class="study-question">
+            <legend>What does the licence let the team use?</legend>
+            <button hidden type="button" data-correct data-hint="The licence sets the terms for using the design files.">A design</button>
+            <button hidden type="button" data-hint="A finished chip is a physical part. The team is still designing its own chip.">A finished chip</button>
+            <p role="status"></p>
+          </fieldset>
+          <details class="study-work">
+            <summary>See the reasoning</summary>
+            <p>Think of a floor plan for one room. You can reuse the plan, but you still have to check where its doors lead. Here the team gets design files and permission to use them. It must check how the block connects to the rest of the chip.</p>
+            <p><a href="/knowledge/what-is-chip-ip/#sources">Sources for chip IP</a></p>
+          </details>
+          <ol>
+            <li><a href="/knowledge/inside-a-chip/">Look inside a chip</a></li>
+            <li><a href="/knowledge/what-is-chip-ip/">Fit an IP block into a design</a></li>
+            <li><a href="/knowledge/checking-a-chip/">See how engineers check the result</a></li>
+          </ol>
+        </details>
+      </article>
+      <article>
+        <span class="mono">Digital logic</span>
+        <h3 id="study-gates-and-truth-tables">When do OR and XOR disagree?</h3>
+        <details class="study-path">
+          <summary id="try-study-gates-and-truth-tables" aria-labelledby="try-study-gates-and-truth-tables study-gates-and-truth-tables">Try the question</summary>
+          <p>Two switches feed two gates. OR lights a lamp if at least one switch is on. XOR lights another if exactly one is on. Predict the two lamps in order.</p>
+          <fieldset class="study-question">
+            <legend>A = 1, B = 0. Which lamps light?</legend>
+            <button hidden type="button" data-correct data-hint="One switch satisfies both rules.">Both</button>
+            <button hidden type="button" data-hint="Exactly one switch is on, so XOR lights too.">OR only</button>
+            <button hidden type="button" data-hint="One input is enough for OR.">Neither</button>
+            <p role="status"></p>
+          </fieldset>
+          <fieldset class="study-question">
+            <legend>Now A = 1, B = 1. Which lamps light?</legend>
+            <button hidden type="button" data-hint="XOR needs exactly one, and now there are two.">Both</button>
+            <button hidden type="button" data-correct data-hint="Two still counts as at least one.">OR only</button>
+            <button hidden type="button" data-hint="OR stays on when both inputs are high.">Neither</button>
+            <p role="status"></p>
+          </fieldset>
+          <details class="study-work">
+            <summary>See the reasoning</summary>
+            <table>
+              <caption>Lamp outputs</caption>
+              <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">OR</th><th scope="col">XOR</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0</th><td>0</td><td>0</td><td>0</td></tr>
+                <tr><th scope="row">0</th><td>1</td><td>1</td><td>1</td></tr>
+                <tr><th scope="row">1</th><td>0</td><td>1</td><td>1</td></tr>
+                <tr><th scope="row">1</th><td>1</td><td>1</td><td>0</td></tr>
+              </tbody>
+            </table>
+            <p>Compare the last two columns. Only the last row separates the gates. With both switches on, the OR rule is met but the exactly-one rule for XOR is not.</p>
+            <p><a href="/knowledge/gates-and-truth-tables/#sources">Sources for gate logic</a></p>
+          </details>
+          <ol>
+            <li><a href="/knowledge/bits-binary-and-hex/">Read 0 and 1 as bits</a></li>
+            <li><a href="/knowledge/gates-and-truth-tables/">Toggle the gate inputs</a></li>
+            <li><a href="/knowledge/adders/">Find XOR inside an adder</a></li>
+          </ol>
+        </details>
+      </article>
+      <article>
+        <span class="mono">Manufacturing</span>
+        <h3 id="study-known-good-die">Why test dies before assembly?</h3>
+        <details class="study-path">
+          <summary id="try-study-known-good-die" aria-labelledby="try-study-known-good-die study-known-good-die">Try the question</summary>
+          <p>A package needs two working dies. Imagine each die independently has a 90% chance of working. Ignore assembly faults. What fraction of pairs work before any screening?</p>
+          <fieldset class="study-question">
+            <legend>What is the expected yield?</legend>
+            <button hidden type="button" data-hint="That describes one die. Both must work.">90%</button>
+            <button hidden type="button" data-correct data-hint="Multiply 0.9 by 0.9 because the outcomes are independent.">81%</button>
+            <button hidden type="button" data-hint="Subtracting both failure rates double counts pairs with two failures.">80%</button>
+            <p role="status"></p>
+          </fieldset>
+          <details class="study-work">
+            <summary>See the reasoning</summary>
+            <p>Out of 100 pairs, expect 90 with a good first die. Of those 90, expect 90% to have a good second die too. That leaves 81 working pairs. Testing first can keep a bad die from wasting a good partner.</p>
+            <p><a href="/knowledge/known-good-die/#sources">Sources for die yield</a></p>
+          </details>
+          <ol>
+            <li><a href="/knowledge/wafer-to-chip/">Follow a die into a package</a></li>
+            <li><a href="/knowledge/wafer-probe/">Watch a wafer test</a></li>
+            <li><a href="/knowledge/known-good-die/">Explore how stack yield changes</a></li>
+          </ol>
+        </details>
+      </article>
+      <article>
+        <span class="mono">RTL</span>
+        <h3 id="study-accidental-latch">How can a missing line create memory?</h3>
+        <details class="study-path">
+          <summary id="try-study-accidental-latch" aria-labelledby="try-study-accidental-latch study-accidental-latch">Try the question</summary>
+          <p>A designer wants logic that always produces an output from the current inputs. The only assignment is <code>if (enable) y = a;</code> inside an always_comb block. First enable and a are both 1. Then enable falls to 0, then a falls to 0.</p>
+          <fieldset class="study-question">
+            <legend>What is y in simulation now?</legend>
+            <button hidden type="button" data-hint="Changing a does not assign y while enable is low.">0</button>
+            <button hidden type="button" data-correct data-hint="The last assignment wrote 1. No later assignment replaced it.">1</button>
+            <p role="status"></p>
+          </fieldset>
+          <details class="study-work">
+            <summary>See the reasoning</summary>
+            <p>When enabled, y took the value 1. The disabled path never writes y, so it keeps that old value. If the specification calls for zero when disabled, add <code>else y = 0;</code>. Now both paths say what to drive.</p>
+            <p><a href="/knowledge/accidental-latch/#sources">Sources for latches</a></p>
+          </details>
+          <ol>
+            <li><a href="/knowledge/why-circuits-need-memory/">Distinguish state from logic</a></li>
+            <li><a href="/knowledge/rtl-is-hardware/">Read RTL as hardware</a></li>
+            <li><a href="/knowledge/accidental-latch/">Compare the original and repaired traces</a></li>
+          </ol>
+        </details>
+      </article>
+      <article>
+        <span class="mono">AXI</span>
+        <h3 id="study-axi-five-channels">Which clock edge moves the data?</h3>
+        <details class="study-path">
+          <summary id="try-study-axi-five-channels" aria-labelledby="try-study-axi-five-channels study-axi-five-channels">Try the question</summary>
+          <p><strong>Simplified for learning.</strong> The Arm AXI specification is the reference.</p>
+          <p>On one AXI channel, VALID means the sender has data and READY means the receiver can take it. Read the signals at each rising edge. The sender holds the same data from edge 2 through edge 3.</p>
+          <fieldset class="study-question">
+            <legend>Edge 1 · VALID 0 · READY 1. Transfer or wait?</legend>
+            <button hidden type="button" data-hint="The receiver is waiting for data.">Transfer</button>
+            <button hidden type="button" data-correct data-hint="READY alone cannot send data.">Wait</button>
+            <p role="status"></p>
+          </fieldset>
+          <fieldset class="study-question">
+            <legend>Edge 2 · VALID 1 · READY 0. Transfer or wait?</legend>
+            <button hidden type="button" data-hint="The receiver cannot accept data yet.">Transfer</button>
+            <button hidden type="button" data-correct data-hint="The sender holds VALID and the data steady.">Wait</button>
+            <p role="status"></p>
+          </fieldset>
+          <fieldset class="study-question">
+            <legend>Edge 3 · VALID 1 · READY 1. Transfer or wait?</legend>
+            <button hidden type="button" data-correct data-hint="Both signals are high at this edge.">Transfer</button>
+            <button hidden type="button" data-hint="Both signals are high, so the transfer happens at this edge.">Wait</button>
+            <p role="status"></p>
+          </fieldset>
+          <details class="study-work">
+            <summary>See the reasoning</summary>
+            <table>
+              <caption>AXI handshake</caption>
+              <thead><tr><th scope="col">Edge</th><th scope="col">VALID</th><th scope="col">READY</th><th scope="col">Result</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>0</td><td>1</td><td>Wait</td></tr>
+                <tr><th scope="row">2</th><td>1</td><td>0</td><td>Wait</td></tr>
+                <tr><th scope="row">3</th><td>1</td><td>1</td><td>Transfer</td></tr>
+              </tbody>
+            </table>
+            <p>Edge 1 has a willing receiver but no data. Edge 2 has data but no willing receiver. Only edge 3 has both. A READY from an earlier edge cannot be saved for later.</p>
+            <p><a href="/knowledge/axi-five-channels/#sources">Sources for AXI handshakes</a></p>
+          </details>
+          <ol>
+            <li><a href="/knowledge/how-chips-talk/">See how blocks communicate</a></li>
+            <li><a href="/knowledge/ahb-overlapping-phases/">Trace overlapping bus phases</a></li>
+            <li><a href="/knowledge/axi-five-channels/">Step through an AXI handshake</a></li>
+          </ol>
+        </details>
+      </article>
+      <article>
+        <span class="mono">Verification</span>
+        <h3 id="study-crosses-and-holes">What did the tests miss?</h3>
+        <details class="study-path">
+          <summary id="try-study-crosses-and-holes" aria-labelledby="try-study-crosses-and-holes study-crosses-and-holes">Try the question</summary>
+          <p>A bus accepts short and long reads and writes. A run records a short read, a long read, a short write and another short read. Which of the four possible combinations is missing?</p>
+          <fieldset class="study-question">
+            <legend>Which case would add coverage?</legend>
+            <button hidden type="button" data-hint="The second observation already covers that pair.">Long read</button>
+            <button hidden type="button" data-correct data-hint="Writes were seen only at the short size.">Long write</button>
+            <button hidden type="button" data-hint="That was the third observation.">Short write</button>
+            <p role="status"></p>
+          </fieldset>
+          <details class="study-work">
+            <summary>See the reasoning</summary>
+            <table>
+              <caption>Hits per combination</caption>
+              <thead><tr><th scope="col">Operation</th><th scope="col">Short</th><th scope="col">Long</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Read</th><td>2</td><td>1</td></tr>
+                <tr><th scope="row">Write</th><td>1</td><td>0</td></tr>
+              </tbody>
+            </table>
+            <p>Each row and column has a hit, but only three of four cells do. The repeated short read adds no new combination.</p>
+            <p><a href="/knowledge/crosses-and-holes/#sources">Sources for coverage crosses</a></p>
+          </details>
+          <ol>
+            <li><a href="/knowledge/covergroups-and-bins/">Group observations into bins</a></li>
+            <li><a href="/knowledge/crosses-and-holes/">Build a cross of operation and size</a></li>
+            <li><a href="/knowledge/coverage-closure-and-waivers/">Investigate a hole before closing it</a></li>
+          </ol>
+        </details>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="section" aria-label="Tracks">
   <div class="wrap">
 <!-- knav:tracks -->

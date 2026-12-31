@@ -261,6 +261,43 @@
   .status__col--now .mark { background: var(--blue); }
   .status__col--next .mark { background: linear-gradient(90deg, var(--blue) 50%, transparent 50%); }
 
+  /* Worked examples on Knowledge Start. Each disclosure is independent. */
+  .study-grid { display: grid; gap: var(--s2); margin-top: var(--s4); }
+  @media (min-width: 54rem) {
+    .study-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .study a { color: var(--ink); text-underline-offset: 0.18em; }
+  .study a:hover { color: var(--blue); }
+  .study-grid { align-items: start; }
+  .study-grid article { border: 1px solid var(--line-2); background: var(--paper-2); padding: var(--s3); }
+  .study-grid article:has(.study-path[open]) { border-color: var(--blue); }
+  .study-grid article > span { color: var(--ink-2); font-size: 0.875rem; }
+  .study-grid h3 { font: 700 1.25rem/1.25 var(--display); margin: 0.5rem 0 0; }
+  .study-path summary { cursor: pointer; font-weight: 700; padding-block: 0.85rem; }
+  .study-path > summary { display: flex; align-items: center; justify-content: space-between; list-style: none; }
+  .study-path > summary::-webkit-details-marker { display: none; }
+  .study-path > summary::after {
+    content: "+"; color: var(--blue);
+    font: 500 1.6rem var(--mono); margin-left: 0.5rem;
+  }
+  .study-path[open] > summary::after { content: "−"; }
+  .study-question { min-width: 0; border: 0; padding: 0; margin: var(--s3) 0 0; }
+  .study-question legend { font-weight: 700; padding: 0; margin-bottom: 0.5rem; }
+  .study-question button {
+    color: var(--ink); background: var(--paper); cursor: pointer; font: inherit;
+    min-height: 44px; border: 1px solid var(--ink-2); padding: 0.45rem 0.8rem; margin: 0 0.25rem 0.5rem 0;
+  }
+  .study-question button:hover { border-color: var(--blue); }
+  .study-question button[aria-pressed="true"] { background: var(--ink); color: var(--paper); text-decoration: underline; }
+  .study :is(summary, button, a):focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .study-work { border-block: 1px solid var(--line-2); margin-block: var(--s3); }
+  .study-work table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: 0.875rem; }
+  .study-work :is(th, td) { text-align: center; padding-block: 0.4rem; border: 1px solid var(--line-2); }
+  .study-work caption { padding-bottom: 0.5rem; font-weight: 700; }
+  .study-work p { padding-bottom: var(--s3); }
+  .study-path ol { padding-left: 1.5rem; margin: 0; }
+  .study-path li + li { margin-top: 0.5rem; }
+
   /* ---- Knowledge: the topic tabs (links to pages, not a tablist) ----
      Wraps onto a second line on phones; never scrolls sideways. */
   .ktabs { border-block: 1px solid var(--line-2); background: var(--paper); }
