@@ -11,6 +11,6 @@ for (const question of document.querySelectorAll('.study-question')) {
       const result = choice.hasAttribute('data-correct') ? 'Correct. ' : 'Try again. ';
       status.textContent = result + choice.dataset.hint;
     });
-    choice.hidden = false;
+    choice.removeAttribute('hidden');
   }
 }

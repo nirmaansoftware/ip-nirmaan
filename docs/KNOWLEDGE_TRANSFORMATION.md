@@ -41,6 +41,8 @@ choose where to start and gives them a reason to open the next lesson.
 
 ## Teaching map and evidence
 
+See the [answer-by-answer fact check](knowledge-factcheck/home/study.md) for source rows and worked calculations.
+
 The examples are exercises derived from existing lessons. The numerical
 inputs and bus trace are teaching examples. The linked lessons carry the
 technical background and sources.

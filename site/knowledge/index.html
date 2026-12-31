@@ -160,8 +160,10 @@
     </div>
     <div class="study-grid">
       <article>
+        <span class="mono">Chip IP</span>
+        <h3 id="study-what-is-chip-ip">What does a chip designer buy?</h3>
         <details class="study-path">
-          <summary><span class="mono">Chip IP</span>What does a chip designer buy?</summary>
+          <summary id="try-study-what-is-chip-ip" aria-labelledby="try-study-what-is-chip-ip study-what-is-chip-ip">Try the question</summary>
           <p>A team needs a USB interface. It licenses an IP block to put into a larger design. What arrives, and what work remains?</p>
           <fieldset class="study-question">
             <legend>What does the licence let the team use?</legend>
@@ -172,6 +174,7 @@
           <details class="study-work">
             <summary>See the reasoning</summary>
             <p>Think of a floor plan for one room. You can reuse the plan, but you still have to check where its doors lead. Here the team gets design files and permission to use them. It must check how the block connects to the rest of the chip.</p>
+            <p><a href="/knowledge/what-is-chip-ip/#sources">Sources for chip IP</a></p>
           </details>
           <ol>
             <li><a href="/knowledge/inside-a-chip/">Look inside a chip</a></li>
@@ -181,8 +184,10 @@
         </details>
       </article>
       <article>
+        <span class="mono">Digital logic</span>
+        <h3 id="study-gates-and-truth-tables">When do OR and XOR disagree?</h3>
         <details class="study-path">
-          <summary><span class="mono">Digital logic</span>When do OR and XOR disagree?</summary>
+          <summary id="try-study-gates-and-truth-tables" aria-labelledby="try-study-gates-and-truth-tables study-gates-and-truth-tables">Try the question</summary>
           <p>Two switches feed two gates. OR lights a lamp if at least one switch is on. XOR lights another if exactly one is on. Predict the two lamps in order.</p>
           <fieldset class="study-question">
             <legend>A = 1, B = 0. Which lamps light?</legend>
@@ -211,6 +216,7 @@
               </tbody>
             </table>
             <p>Compare the last two columns. Only the last row separates the gates. Two switches meet the OR rule but break the exactly-one rule for XOR.</p>
+            <p><a href="/knowledge/gates-and-truth-tables/#sources">Sources for gate logic</a></p>
           </details>
           <ol>
             <li><a href="/knowledge/bits-binary-and-hex/">Read 0 and 1 as bits</a></li>
@@ -220,8 +226,10 @@
         </details>
       </article>
       <article>
+        <span class="mono">Manufacturing</span>
+        <h3 id="study-known-good-die">Why test dies before assembly?</h3>
         <details class="study-path">
-          <summary><span class="mono">Manufacturing</span>Why test dies before assembly?</summary>
+          <summary id="try-study-known-good-die" aria-labelledby="try-study-known-good-die study-known-good-die">Try the question</summary>
           <p>A package needs two working dies. Imagine each die independently has a 90% chance of working. Ignore assembly faults. What fraction of pairs work before any screening?</p>
           <fieldset class="study-question">
             <legend>What is the expected yield?</legend>
@@ -233,6 +241,7 @@
           <details class="study-work">
             <summary>See the reasoning</summary>
             <p>Out of 100 pairs, expect 90 with a good first die. Of those 90, expect 90% to have a good second die too. That leaves 81 working pairs. Testing first can keep a bad die from wasting a good partner.</p>
+            <p><a href="/knowledge/known-good-die/#sources">Sources for die yield</a></p>
           </details>
           <ol>
             <li><a href="/knowledge/wafer-to-chip/">Follow a die into a package</a></li>
@@ -242,8 +251,10 @@
         </details>
       </article>
       <article>
+        <span class="mono">RTL</span>
+        <h3 id="study-accidental-latch">How can a missing line create memory?</h3>
         <details class="study-path">
-          <summary><span class="mono">RTL</span>How can a missing line create memory?</summary>
+          <summary id="try-study-accidental-latch" aria-labelledby="try-study-accidental-latch study-accidental-latch">Try the question</summary>
           <p>A designer wants logic that always produces an output from the current inputs. The only assignment is <code>if (enable) y = a;</code> inside an always_comb block. First enable and a are both 1. Then enable falls to 0, then a falls to 0.</p>
           <fieldset class="study-question">
             <legend>What is y in simulation now?</legend>
@@ -254,6 +265,7 @@
           <details class="study-work">
             <summary>See the reasoning</summary>
             <p>When enabled, y took the value 1. The disabled path never writes y, so it keeps that old value. If the specification calls for zero when disabled, add <code>else y = 0;</code>. Now both paths say what to drive.</p>
+            <p><a href="/knowledge/accidental-latch/#sources">Sources for latches</a></p>
           </details>
           <ol>
             <li><a href="/knowledge/why-circuits-need-memory/">Distinguish state from logic</a></li>
@@ -263,8 +275,11 @@
         </details>
       </article>
       <article>
+        <span class="mono">AXI</span>
+        <h3 id="study-axi-five-channels">Which clock edge moves the data?</h3>
         <details class="study-path">
-          <summary><span class="mono">AXI</span>Which clock edge moves the data?</summary>
+          <summary id="try-study-axi-five-channels" aria-labelledby="try-study-axi-five-channels study-axi-five-channels">Try the question</summary>
+          <p><strong>Simplified for learning.</strong> The Arm AXI specification is the reference.</p>
           <p>On one AXI channel, VALID means the sender has data and READY means the receiver can take it. Read the signals at each rising edge. The sender holds the same data from edge 2 through edge 3.</p>
           <fieldset class="study-question">
             <legend>Edge 1 · VALID 0 · READY 1. Transfer or wait?</legend>
@@ -296,6 +311,7 @@
               </tbody>
             </table>
             <p>Edge 1 has a willing receiver but no data. Edge 2 has data but no willing receiver. Only edge 3 has both. A READY from an earlier edge cannot be saved for later.</p>
+            <p><a href="/knowledge/axi-five-channels/#sources">Sources for AXI handshakes</a></p>
           </details>
           <ol>
             <li><a href="/knowledge/how-chips-talk/">See how blocks communicate</a></li>
@@ -305,8 +321,10 @@
         </details>
       </article>
       <article>
+        <span class="mono">Verification</span>
+        <h3 id="study-crosses-and-holes">What did the tests miss?</h3>
         <details class="study-path">
-          <summary><span class="mono">Verification</span>What did the tests miss?</summary>
+          <summary id="try-study-crosses-and-holes" aria-labelledby="try-study-crosses-and-holes study-crosses-and-holes">Try the question</summary>
           <p>A bus accepts short and long reads and writes. A run records a short read, a long read, a short write and another short read. Which of the four possible combinations is missing?</p>
           <fieldset class="study-question">
             <legend>Which case would add coverage?</legend>
@@ -326,6 +344,7 @@
               </tbody>
             </table>
             <p>Each row and column has a hit, but only three of four cells do. The repeated short read adds no new combination.</p>
+            <p><a href="/knowledge/crosses-and-holes/#sources">Sources for coverage crosses</a></p>
           </details>
           <ol>
             <li><a href="/knowledge/covergroups-and-bins/">Group observations into bins</a></li>
