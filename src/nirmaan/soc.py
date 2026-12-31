@@ -28,7 +28,8 @@ _ADDRESS_SPACE = 1 << 32
 _MAX_SLOTS = 32  # what the APB decoder takes
 _IRQS = range(1, 32)  # what the interrupt controller takes; 0 means no interrupt
 
-PRESETS = ("mcu32-sim",)
+#: Each preset, with the number of clocks its devices may be spread over.
+PRESETS = {"mcu32-sim": 1, "mcu32-dma-sim": 2}
 CPUS = ("picorv32", "serv")
 
 
@@ -48,6 +49,7 @@ class DeviceKind(BaseModel):
     bytes: int  # the address window it decodes
     interrupts: bool = False  # it raises an interrupt, which needs a number
     controller: bool = False  # it collects the interrupts for the CPU
+    movable: bool = True  # it may have another clock than the window
 
 
 _DEVICES: MutableMapping[str, DeviceKind] = Registry("soc.devices")
@@ -59,9 +61,10 @@ def register_device(name: str, kind: DeviceKind) -> None:
     _DEVICES[name] = kind
 
 
-for _name in ("apb_uart", "apb_timer", "apb_gpio"):
+for _name in ("apb_uart", "apb_timer", "apb_gpio", "apb_spi", "apb_i2c", "apb_watchdog"):
     register_device(_name, DeviceKind(bytes=4096, interrupts=True))
-register_device("apb_intc", DeviceKind(bytes=4096, controller=True))
+register_device("apb_intc", DeviceKind(bytes=4096, controller=True, movable=False))
+register_device("axi_dma", DeviceKind(bytes=4096, interrupts=True, movable=False))  # one clock with the memory it copies
 
 
 # --- Intent -----------------------------------------------------------------------------------------
@@ -91,6 +94,7 @@ class Device(BaseModel):
     slot: int
     irq: int | None = None
     output: Literal["cpu_irq"] | None = None
+    clock: str | None = None  # None: the clock of the window
 
 
 class Control(BaseModel):
@@ -174,12 +178,13 @@ class System(BaseModel):
 
 
 def resolve(intent: Intent, revisions: Mapping[str, str] | None = None) -> System:
-    problems = [*_references(intent), *_window(intent.control), *_timeouts(intent.control), *_devices(intent.control)]
+    problems = [*_references(intent), *_window(intent.control), *_timeouts(intent.control), *_devices(intent.control),
+                *_clocks(intent)]
     if problems:
         raise IntentError(problems)
     c, revisions = intent.control, revisions or {}
     canonical = json.dumps(intent.model_dump(by_alias=True, exclude_unset=True), sort_keys=True, separators=(",", ":"))
-    instances = [Instance(path=f"control.{d.name}", kind=d.kind, revision=revisions.get(d.kind), clock=c.clock, slot=d.slot,
+    instances = [Instance(path=f"control.{d.name}", kind=d.kind, revision=revisions.get(d.kind), clock=d.clock or c.clock, slot=d.slot,
                           base=c.base + d.slot * c.slot_bytes, end=c.base + (d.slot + 1) * c.slot_bytes, irq=d.irq)
                  for d in c.devices]
     return System(intent_sha256=hashlib.sha256(canonical.encode()).hexdigest(), preset=intent.preset, cpu=intent.cpu,
@@ -194,6 +199,23 @@ def _references(intent: Intent) -> list[str]:
                                ("control.clock", intent.control.clock, tuple(intent.clocks))):
         if value not in known:
             problems.append(f"{path}: {value!r} is not one of {', '.join(known) or 'none'}")
+    return problems
+
+
+def _clocks(intent: Intent) -> list[str]:
+    """A device on another clock than the window is reached through a crossing, which the preset must have."""
+    problems, window = [], intent.control.clock
+    for i, d in enumerate(intent.control.devices):
+        path = f"control.devices[{i}].clock ({d.name})"
+        if d.clock is None or d.clock == window:
+            continue
+        if d.clock not in intent.clocks:
+            problems.append(f"{path}: {d.clock!r} is not one of {', '.join(intent.clocks) or 'none'}")
+        elif d.kind in _DEVICES and not _DEVICES[d.kind].movable:
+            problems.append(f"{path}: {d.clock!r}, but {d.kind} must have the clock of the window, {window!r}")
+    used = {window, *(d.clock for d in intent.control.devices if d.clock)}
+    if len(used) > PRESETS.get(intent.preset, len(used)):
+        problems.append(f"control.devices: clocks {', '.join(sorted(used))} are used, and preset {intent.preset!r} has {PRESETS[intent.preset]}")
     return problems
 
 

@@ -67,6 +67,12 @@ def _name(instance: Instance) -> str:
     return instance.path.rpartition(".")[2]
 
 
+def _elsewhere(system: System, instance: Instance) -> str:
+    """Which clock a device has, where that is not the clock of the interrupt controller and so of the window."""
+    window = next(i.clock for i in system.instances if i.path == system.interrupt_controller)
+    return "" if instance.clock == window else f", on clock {instance.clock}"
+
+
 @register_output("resolved.json")
 def resolved(system: System) -> str:
     return system.text()
@@ -80,7 +86,7 @@ def header(system: System) -> str:
     lines += [f"#define SOC_CLOCK_{name.upper()}_HZ {hz}UL" for name, hz in sorted(system.clocks.items())]
     for i in system.instances:
         name = _name(i).upper()
-        lines += ["", f"/* {i.kind} */", f"#define {name}_BASE 0x{i.base:08X}UL", f"#define {name}_SIZE 0x{i.end - i.base:X}UL"]
+        lines += ["", f"/* {i.kind}{_elsewhere(system, i)} */", f"#define {name}_BASE 0x{i.base:08X}UL", f"#define {name}_SIZE 0x{i.end - i.base:X}UL"]
         if i.irq is not None:
             lines.append(f"#define {name}_IRQ {i.irq}")
     return "\n".join([*lines, "", "#endif", ""])
@@ -94,7 +100,7 @@ def table(system: System) -> str:
         if i.base > at:
             rows.append(hole.format(at, i.base - 1))
         source = i.irq if i.irq is not None else "drives the CPU" if i.path == system.interrupt_controller else ""
-        rows.append(f"| `0x{i.base:08X}` | `0x{i.end - 1:08X}` | `{_name(i)}` | `{i.kind}` | {source} |")
+        rows.append(f"| `0x{i.base:08X}` | `0x{i.end - 1:08X}` | `{_name(i)}` | `{i.kind}`{_elsewhere(system, i)} | {source} |")
         at = i.end
     if at < system.end:
         rows.append(hole.format(at, system.end - 1))
