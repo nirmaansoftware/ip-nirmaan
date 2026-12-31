@@ -42,6 +42,9 @@ CODEX_OFF = ("shell_tool", "unified_exec", "code_mode_host", "apps", "plugins", 
              "image_generation", "view_image", "hooks")
 #: Antigravity actions refused by name (checked on agy 1.6.6, where ``*`` alone let a file read through).
 AGY_DENY = ("read_file(*)", "write_file(*)", "command(*)", "read_url(*)", "execute_url(*)", "mcp(*)")
+#: The most bytes of prompt sent to ``agy`` in one message. ``agy`` 1.6.6 cuts a message after about 191,600 bytes
+#: and goes on without an error, so a longer prompt goes in several messages of one conversation.
+AGY_MESSAGE = 150_000
 #: Credentials a command-line model never sees: it answers on the person's plan login, not on a metered key.
 CLEARED = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY", "GEMINI_API_KEY",
            "GOOGLE_API_KEY", "OPENROUTER_API_KEY", "GROQ_API_KEY")
@@ -114,7 +117,7 @@ class _Cli:
     def command(self, executable: str, text: str) -> tuple[list[str], str | None]:
         raise NotImplementedError
 
-    def read(self, stdout: str) -> Completion:
+    def read(self, stdout: str, sent: str = "") -> Completion:
         raise NotImplementedError
 
     def complete(self, prompt: WorkPrompt) -> Completion:
@@ -135,7 +138,7 @@ class _Cli:
                 return self.failed(f"{self.program} did not answer within {self.timeout}s")
             except OSError as exc:
                 return Completion("", error=f"{NO_CALL}{self.program} could not start: {exc}")
-        answer = self.read(proc.stdout)
+        answer = self.read(proc.stdout, stdin or "")
         if answer.error or (answer.text and proc.returncode == 0):
             return answer
         return self.failed(f"{self.program} exited {proc.returncode} without an answer: "
@@ -156,7 +159,7 @@ class CodexLLM(_Cli):
                 "--skip-git-repo-check", "--sandbox", "read-only", "--model", self.model,
                 "-c", 'model_reasoning_effort="high"', *off, "-"], text
 
-    def read(self, stdout: str) -> Completion:
+    def read(self, stdout: str, sent: str = "") -> Completion:
         text, error, usage, finished = "", None, {}, False
         for line in stdout.splitlines():
             try:
@@ -182,11 +185,27 @@ class CodexLLM(_Cli):
         return Completion(text, self.model, provider=self.name, priced=False, **counts)
 
 
+def in_parts(text: str, size: int) -> list[str]:
+    """``text`` cut at line ends into parts of at most ``size`` bytes, or inside a line that is longer than that."""
+    parts, part, used = [], [], 0
+    for line in text.splitlines(keepends=True):
+        while line:
+            piece = line.encode()[:size].decode(errors="ignore")
+            line, n = line[len(piece):], len(piece.encode())
+            if part and used + n > size:
+                parts.append("".join(part))
+                part, used = [], 0
+            part.append(piece)
+            used += n
+    return [*parts, "".join(part)] if part or not parts else parts
+
+
 class AntigravityLLM(_Cli):
-    """Gemini through ``agy -p``. The prompt is an argument: ``agy`` reads no plain prompt from stdin."""
+    """Gemini through ``agy -p``. The prompt is an argument, as ``agy`` reads no plain prompt from stdin; one over
+    ``AGY_MESSAGE`` goes on stdin as several messages of one conversation, and the last answer counts."""
 
     name, program, variable, default_model = "antigravity", "agy", "NIRMAAN_AGY", "gemini-helium-high"
-    context_chars = 800_000  # the prompt is one argument, and macOS allows 1 MiB of them
+    context_chars = 800_000
 
     def find(self) -> str | None:
         installed = Path.home() / ".gemini" / "bin" / "agy"
@@ -194,10 +213,26 @@ class AntigravityLLM(_Cli):
 
     def command(self, executable: str, text: str) -> tuple[list[str], str | None]:
         rules = json.dumps({"permissions": {"allow": [], "ask": [], "deny": list(AGY_DENY)}})
-        return [executable, "--model", self.model, "--output-format", "json", "--sandbox",
-                "--disable-slash-commands", "--settings", rules, f"-p={text}"], None
+        parts = in_parts(text, AGY_MESSAGE)
+        if len(parts) == 1:
+            return [executable, "--model", self.model, "--output-format", "json", "--sandbox",
+                    "--disable-slash-commands", "--settings", rules, f"-p={text}"], None
+        last = len(parts)
+        messages = [f"Part {i} of {last} of one prompt. Do not act on it yet: reply only OK.\n\n{part}" if i < last else
+                    f"Part {i} of {last}, the last. Now answer the whole prompt, all {last} parts together.\n\n{part}"
+                    for i, part in enumerate(parts, 1)]
+        return [executable, "--model", self.model, "--input-format", "stream-json", "--output-format", "stream-json",
+                "--sandbox", "--disable-slash-commands", "--settings", rules, "-p="], "".join(
+                    json.dumps({"event": "user", "message": {"role": "user", "content": m}}) + "\n" for m in messages)
 
-    def read(self, stdout: str) -> Completion:
+    def read(self, stdout: str, sent: str = "") -> Completion:
+        if sent:  # one message a line, each answered with one result
+            results = [json.loads(line)["result"] for line in stdout.splitlines()
+                       if line.startswith('{"event":"result"') and line.endswith("}")]
+            broken = next((r for r in results if r.get("status") != "SUCCESS"), None)
+            if broken is None and len(results) != sent.count("\n"):
+                return self.failed(f"agy answered {len(results)} of the {sent.count(chr(10))} parts of the prompt")
+            stdout = json.dumps(broken or results[-1])
         start = stdout.find("{")
         try:
             data = json.loads(stdout[start:]) if start >= 0 else {}
