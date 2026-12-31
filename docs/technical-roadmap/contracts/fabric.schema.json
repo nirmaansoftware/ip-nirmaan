@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fabric",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "initiators",
+    "targets",
+    "data_bits",
+    "id_bits",
+    "outstanding",
+    "clock"
+  ],
+  "properties": {
+    "protocol": {
+      "enum": [
+        "AXI4"
+      ]
+    },
+    "initiators": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "data_bits": {
+      "enum": [
+        32,
+        64
+      ]
+    },
+    "id_bits": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "outstanding": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "clock": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

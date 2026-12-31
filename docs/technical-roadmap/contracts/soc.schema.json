@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "soc",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "preset",
+    "cpu",
+    "clocks",
+    "control"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        1
+      ]
+    },
+    "preset": {
+      "enum": [
+        "mcu32-sim"
+      ]
+    },
+    "cpu": {
+      "enum": [
+        "picorv32",
+        "serv"
+      ]
+    },
+    "clocks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sys"
+      ],
+      "properties": {
+        "sys": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "hz"
+          ],
+          "properties": {
+            "hz": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clock",
+        "base",
+        "size",
+        "slot_bytes",
+        "bridge",
+        "decoder",
+        "devices"
+      ],
+      "properties": {
+        "clock": {
+          "enum": [
+            "sys"
+          ]
+        },
+        "base": {
+          "enum": [
+            1073741824
+          ]
+        },
+        "size": {
+          "enum": [
+            65536
+          ]
+        },
+        "slot_bytes": {
+          "enum": [
+            4096
+          ]
+        },
+        "bridge": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "timeout_cycles"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "axil_to_apb"
+              ]
+            },
+            "timeout_cycles": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "decoder": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "timeout_cycles"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "apb_decoder"
+              ]
+            },
+            "timeout_cycles": {
+              "enum": [
+                0
+              ]
+            }
+          }
+        },
+        "devices": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "kind",
+                  "slot",
+                  "irq"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "enum": [
+                      "apb_timer",
+                      "apb_gpio",
+                      "apb_uart"
+                    ]
+                  },
+                  "slot": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 15
+                  },
+                  "irq": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 31
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "kind",
+                  "slot",
+                  "output"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "enum": [
+                      "apb_intc"
+                    ]
+                  },
+                  "slot": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 15
+                  },
+                  "output": {
+                    "enum": [
+                      "cpu_irq"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

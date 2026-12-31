@@ -41,7 +41,7 @@ choices can be compared on evidence.
 prices per million tokens (input, output, cache read, cache write; `None` when
 unknown), and `for_testing`. Two ship:
 
-- `claude-opus-5-5` on provider `anthropic`: offers `structured_output` and
+- `claude-opus-5-6` on provider `anthropic`: offers `structured_output` and
   `files`; `context_chars` 400,000, the prompt budget the provider declares to
   VeriTriage's registry (the model's own window is 1M tokens); $4 input and $20
   output per million tokens, $0.20 cache reads, $5 cache writes (1.25 times
@@ -76,8 +76,8 @@ starts an agent (a lane brief, the review loop), not a runtime switch.
 | Work | Alias | Model id |
 |---|---|---|
 | Planning: wave plans, retrospective prep, chairing a council meeting (the chair's round), hardest debugging | `fable` | `claude-fable-5-2` |
-| RTL, runtime and harness code, review key 2, the Founder Proxy | `opus` | `claude-opus-5-5` |
-| Knowledge documents, eval cases, check records, fixes, review key 1 | `sonnet` | `claude-sonnet-5-5` |
+| RTL, runtime and harness code, review key 2, the Founder Proxy | `opus` | `claude-opus-5-6` |
+| Knowledge documents, eval cases, check records, fixes, review key 1 | `sonnet` | `claude-sonnet-5-6` |
 | Search and explore helpers, summaries, label and log checks | `haiku` | `claude-haiku-5-5` |
 
 The review loop already follows the table: key 1 and the fixer default to
@@ -95,6 +95,12 @@ work). It is a default, changed by editing this table and its test together.
 Not changed by this table: the model a live evaluation seats. It stays pinned in
 the harness, because a different model makes every level group stale; it changes
 only by a recorded decision.
+
+### 2026-12-31 model change
+
+Use [Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) for the default Anthropic, Claude Code and VeriTriage paths. Use [Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) for Sonnet assignments in the table. For an explicit Sonnet seat set `NIRMAAN_CLAUDE_CODE_MODEL=claude-sonnet-5-6` for that Claude Code invocation. The role table remains guidance. Keep explicit overrides, Fable, Haiku and the fallback order unchanged.
+
+Record the actual answering model. Keep historical 5.5 trials in their original groups. Recalibrate on 5.6 before claiming equivalent capability. Do not carry prior levels forward by renaming records.
 
 ## Tests (`tests/test_nirmaan_model_selection.py`)
 

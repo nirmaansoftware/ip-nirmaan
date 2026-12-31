@@ -64,24 +64,74 @@ def check_examples(tasks):
             raise ValueError(f"{cpu} fixture drift")
 
 
+def enrich(tasks, native):
+    routes = load("orchestration/workflow-mapping.json")
+    capabilities = load("orchestration/capability-mapping.json")
+    skills = load("orchestration/skill-mapping.json")
+    matrix = load("verification/regression-matrix.json")
+    ids = {t["id"] for t in tasks}
+    if any(set(table) != ids for table in (routes, capabilities, skills)):
+        raise ValueError("incomplete routing table")
+    expected = [{"task": t["id"], "check": t["accept"], "mutation": t["negative"],
+                 "artifact": t["output"]} for t in tasks]
+    if [{k: v for k, v in row.items() if k != "cadence"} for row in matrix] != expected:
+        raise ValueError("regression matrix drift")
+    if native:
+        from nirmaan.company import build_organization
+        from nirmaan.orchestrator import Orchestrator
+
+        org = build_organization()
+        planner = Orchestrator(org)
+    for task in tasks:
+        key = task["id"]
+        route = routes[key]
+        if not (HERE / route["architecture"]).is_file():
+            raise ValueError(f"{key} missing architecture")
+        task.update(route=route, capability=capabilities[key], requested_skills=skills[key])
+        if not native:
+            continue
+        if capabilities[key] not in org.capabilities or set(skills[key]) - org.skills.keys():
+            raise ValueError(f"{key} unknown capability or skill")
+        if route["planner_preview"] is None:
+            continue
+        state = planner.plan(route["requirement"]).state
+        if state.project.workflows != (route["planner_preview"],):
+            raise ValueError(f"{key} unexpected workflow {state.project.workflows}")
+        explicit = {s for stage in state.tasks.values() for s in stage.skills}
+        task["preview"] = dict(features=state.project.analysis.features,
+                               workflows=state.project.workflows,
+                               stage_skills=sorted(explicit),
+                               requested_but_not_explicit=sorted(set(skills[key]) - explicit))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--done", nargs="*", default=[], help="assumed complete for planning only")
     parser.add_argument("--task", help="show a single ready task")
+    parser.add_argument("--native", action="store_true", help="check the parent routes in memory")
+    parser.add_argument("--slices", choices=["P0.1"], help="preview local children, assuming parent readiness")
     args = parser.parse_args()
     try:
         manifest = load("tasks.json")
         if manifest["version"] != 1:
             raise ValueError("unknown task format")
         tasks = manifest["tasks"]
-        ready = validate(tasks, set(args.done))
+        validate(tasks, set())
         check_examples(tasks)
+        enrich(tasks, args.native)
+        children = load("orchestration/p0-slices.json")
+        validate(children["tasks"], set())
+        if children["parent"] != "P0.1" or len(children["tasks"]) != 12:
+            raise ValueError("P0.1 slice drift")
+        if args.slices:
+            tasks = children["tasks"]
+        ready = validate(tasks, set(args.done))
         if args.task:
             ready = [t for t in ready if t["id"] == args.task]
             if not ready:
                 raise ValueError("task unknown, complete or blocked")
         print(json.dumps({"task_count": len(tasks), "ready": ready}, indent=2))
-    except (KeyError, ValueError, OSError, TypeError, AttributeError) as exc:
+    except (ImportError, KeyError, ValueError, OSError, TypeError, AttributeError) as exc:
         parser.error(str(exc))
 
 

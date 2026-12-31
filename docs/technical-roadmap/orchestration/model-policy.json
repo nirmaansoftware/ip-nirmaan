@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "advisory": true,
+  "selection": "Choose a qualified runtime by task-specific evaluation, available context, cost and project policy.",
+  "defaults": {
+    "architecture": "opus",
+    "rtl": "opus",
+    "formal": "opus",
+    "verification": "independent qualified reviewer",
+    "documentation": "sonnet",
+    "regression": "lowest-cost qualified runtime",
+    "investigation": "qualified reasoning runtime with VeriTriage",
+    "approval": "authorized person"
+  },
+  "constraints": [
+    "No confidential or held-out inputs to free providers. Check every fallback before calling.",
+    "Respect project budgets and human gates. Stop if no eligible runtime remains.",
+    "Keep reviewer and owner separate. Prefer independent models for implementation and DV.",
+    "Use a single named model for calibration. Record actual provider, version, tokens and failures."
+  ]
+}

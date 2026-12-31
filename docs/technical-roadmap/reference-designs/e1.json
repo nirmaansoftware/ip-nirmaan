@@ -1,0 +1,9 @@
+{
+  "series": "E1",
+  "isa": "RV32IMC",
+  "issue": 1,
+  "retire": 1,
+  "rob": 0,
+  "physical_registers": 32,
+  "clock": "sys"
+}

@@ -42,7 +42,7 @@ SKILL = "rtl_design"
 #: A skill of the protocols domain (the pilot's apb cases).
 PROTOCOL = "apb"
 OTHER = "systemverilog"
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 AT = datetime(2026, 10, 19, 12, 0, tzinfo=timezone.utc)
 #: ``_record``'s default harness: the one ``record_run`` would record now.
 CURRENT = object()

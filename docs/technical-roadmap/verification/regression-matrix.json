@@ -1,0 +1,212 @@
+[
+  {
+    "task": "G0.1",
+    "check": "Join claims on component, revision, parameters and target. Reject evidence reuse across RAM depths.",
+    "mutation": "Change only depth from 64 to 128. The result must be unknown.",
+    "artifact": "catalog.json",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "G0.2",
+    "check": "List missing, extra and excluded configurations without changing source RTL. Use a synthetic inventory for public planning. Track private integration separately before S1 hardware qualification.",
+    "mutation": "Remove a report. Preserve unknown status and a reason.",
+    "artifact": "inventory.json",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "G1.1",
+    "check": "Resolve both S0 fixtures deterministically and reject every invalid edit before output.",
+    "mutation": "Duplicate a slot. Name both device paths.",
+    "artifact": "resolved.json",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "G1.2",
+    "check": "Emit decoder, header and table. Relocate timer0 to slot 5 and check old address stops decoding.",
+    "mutation": "Leave one stale header value and require a comparison failure.",
+    "artifact": "address_map.h",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "S0.1",
+    "check": "Compile and boot each CPU adapter with the intended device map and timer IRQ.",
+    "mutation": "Disconnect IRQ 2. The bounded interrupt test must fail.",
+    "artifact": "boot.log",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "S0.2",
+    "check": "Check sparse holes, byte enables, unmapped writes, debug isolation and timeout recovery.",
+    "mutation": "Deliver a late response after timeout and ensure it cannot satisfy a newer request.",
+    "artifact": "control-results.json",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "F1.1",
+    "check": "Reconstruct accepted transactions with independent AW and W timing and per-ID response order.",
+    "mutation": "Drop LAST and then swap two responses for one ID. Detect both.",
+    "artifact": "axi-scoreboard.json",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "F1.2",
+    "check": "Prove decode exclusivity, stable stalled payloads and response accounting. Exercise two masters using the same local ID.",
+    "mutation": "Block one target. Unrelated traffic must still progress under fair arbitration.",
+    "artifact": "crossbar.sv",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "S1.1",
+    "check": "Boot, transfer memory and paced UART data, take IRQ and recover after reset at two clock ratios.",
+    "mutation": "Reset while a DMA acknowledgement is crossing. Reject a duplicated transfer.",
+    "artifact": "dma.log",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "S1.2",
+    "check": "Record cold boot, checksum, UART loopback and watchdog restart with board and bitstream identity.",
+    "mutation": "A simulated transcript cannot satisfy the board gate.",
+    "artifact": "board-report.md",
+    "cadence": "target"
+  },
+  {
+    "task": "S1.3",
+    "check": "Check macro availability, equivalence, constraints, extracted timing, DRC and LVS on the locked design.",
+    "mutation": "An unconstrained clock must block closure.",
+    "artifact": "layout-report.md",
+    "cadence": "target"
+  },
+  {
+    "task": "C0.1",
+    "check": "Load a tiny ELF and compare two ordered event lanes against an independent reference.",
+    "mutation": "Reject a missing event, wrong value and killed store separately.",
+    "artifact": "trace-results.json",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "E1.1",
+    "check": "Test integer decode, hazards, redirects, interrupts, then enable M and C with separate manifests.",
+    "mutation": "Exercise a load-use hazard coincident with redirect.",
+    "artifact": "embedded-core.sv",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "E1.2",
+    "check": "Run the same application on E1 and a reference CPU. Compare output bytes and IRQ counts.",
+    "mutation": "An extra UART write must fail equivalence.",
+    "artifact": "firmware-diff.json",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "P0.1",
+    "check": "Test two capacities, intra-pair RAW and WAW, x0, free-list conservation, wrap and flush.",
+    "mutation": "Deliver a stale completion after tag reuse. It must not retire.",
+    "artifact": "rename-rob.sv",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "P0.2",
+    "check": "Execute the delayed-load scenario with observed early completion, ordered retirement and zero wrong-path MMIO.",
+    "mutation": "Inject an older trap on a dual-retire cycle. Suppress lane one.",
+    "artifact": "p0-trace.json",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "P1.1",
+    "check": "Add predictor, M, A and C in independently tested steps. Run differential, cache and IRQ regressions.",
+    "mutation": "Invalidate a reservation between LR and SC.",
+    "artifact": "p1-results.json",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "P1.2",
+    "check": "Verify uncached DMA ownership and byte lanes on the 32-bit control path.",
+    "mutation": "A 64-bit access to a 32-bit side-effect register must follow the documented rejection policy.",
+    "artifact": "ownership.log",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "U1.1",
+    "check": "Verify permissions, page walks, access faults and translation invalidation.",
+    "mutation": "Invalidate while a walk is pending. Reject a stale refill.",
+    "artifact": "translation.log",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "U1.2",
+    "check": "Boot one hart and test user faults, timers and device I/O on a pinned image.",
+    "mutation": "A device tree with the wrong IRQ must fail the device test.",
+    "artifact": "linux.log",
+    "cadence": "target"
+  },
+  {
+    "task": "U2.1",
+    "check": "Check ownership, latest data and progress under explicit fairness assumptions.",
+    "mutation": "Remove one invalidation acknowledgement and require a progress failure.",
+    "artifact": "coherence-report.md",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "U2.2",
+    "check": "Run memory-model litmus, dirty eviction, LR/SC and interprocessor interrupt tests.",
+    "mutation": "Detect stale data from a dirty owner under concurrent access.",
+    "artifact": "litmus-results.json",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "X1.1",
+    "check": "Boot SMP and compare matched workloads at two and four issue slots with timing and area.",
+    "mutation": "Reject comparisons with different compiler flags.",
+    "artifact": "matched-benchmarks.json",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "N1.1",
+    "check": "Demonstrate credit conservation and progress. Measure saturation and latency on identical traffic.",
+    "mutation": "Withhold a credit. Detect the accounting error.",
+    "artifact": "network-report.md",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "R1.1",
+    "check": "Document wait bounds and measure interrupt service under worst-case arbitration.",
+    "mutation": "Remove a wait bound and refuse a finite latency claim.",
+    "artifact": "latency.md",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "R2.1",
+    "check": "Record fault injection, detection latency and uncovered cases.",
+    "mutation": "Inject a divergent retirement value and observe a mismatch.",
+    "artifact": "faults.json",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "V1.1",
+    "check": "Compare masks, tails and restart points against an independent oracle.",
+    "mutation": "Modify one masked-off undisturbed element and require failure.",
+    "artifact": "vector.json",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "B1.1",
+    "check": "Test denied, corrupt, combined error, masks and ID mapping in both directions.",
+    "mutation": "Return SLVERR on a denied read and require the policy test to fail.",
+    "artifact": "bridge-results.json",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "B1.2",
+    "check": "Verify byte strobes, read reassembly, unsupported transfers and response reduction.",
+    "mutation": "Swap upper and lower bytes on an unaligned request.",
+    "artifact": "lane-results.json",
+    "cadence": "affected-change"
+  },
+  {
+    "task": "B1.3",
+    "check": "Check synchronizer structure and reset sequencing for payload and sidebands.",
+    "mutation": "Release one side early and reject phantom transfers.",
+    "artifact": "cdc-report.md",
+    "cadence": "affected-change"
+  }
+]

@@ -7,7 +7,7 @@ only waste an attempt.
 
 | Runtime | Model by default | Paid by | Set the model with |
 |---|---|---|---|
-| `claude-code` | Claude Opus 5.5 | the Claude plan | `NIRMAAN_CLAUDE_CODE_MODEL` |
+| `claude-code` | Claude Opus 5.6 | the Claude plan | `NIRMAAN_CLAUDE_CODE_MODEL` |
 | `codex` | `gpt-6.3-astra` | the ChatGPT plan | `NIRMAAN_CODEX_MODEL` |
 | `antigravity` | `gemini-helium-high` | the Google login's free quota | `NIRMAAN_AGY_MODEL` |
 | `openrouter` | `z-ai/glm-5.3:free` | free, limited per day | `NIRMAAN_OPENROUTER_MODEL` |

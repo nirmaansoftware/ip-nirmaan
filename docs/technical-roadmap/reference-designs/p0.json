@@ -1,0 +1,9 @@
+{
+  "series": "P0",
+  "isa": "RV64I",
+  "issue": 2,
+  "retire": 2,
+  "rob": 16,
+  "physical_registers": 48,
+  "clock": "sys"
+}

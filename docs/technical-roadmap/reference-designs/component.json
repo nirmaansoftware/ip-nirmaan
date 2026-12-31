@@ -1,0 +1,10 @@
+{
+  "component": "demo_ram",
+  "revision": "r1",
+  "parameters": {
+    "width": 32,
+    "depth": 64
+  },
+  "target": "sim",
+  "claim": "readback"
+}

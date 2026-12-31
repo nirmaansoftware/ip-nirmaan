@@ -70,7 +70,7 @@ class _Metered:
     name = "metered"
 
     def complete(self, prompt):
-        return dataclasses.replace(MockLLM().complete(prompt), model="claude-opus-5-5", provider="anthropic",
+        return dataclasses.replace(MockLLM().complete(prompt), model="claude-opus-5-6", provider="anthropic",
                                    input_tokens=1000, output_tokens=200)
 
 
@@ -85,7 +85,7 @@ def _profile(pid: str, offers=("structured_output", "files"), price=1.0, context
 
 def test_the_shipped_profiles():
     profiles = {p.id: p for p in model_profiles()}
-    opus = profiles["claude-opus-5-5"]
+    opus = profiles["claude-opus-5-6"]
     assert opus.provider == "anthropic" and opus.input_per_mtok == 4.0 and opus.output_per_mtok == 20.0
     assert opus.cache_read_per_mtok == 0.2 and not opus.for_testing
     assert profiles["mock-llm"].for_testing
@@ -135,7 +135,7 @@ def test_work_and_review_calls_are_recorded_with_tokens_and_cost(regression, fix
     calls = list(regression.state.model_calls.values())
     assert len(calls) == 1, report.detail
     call = calls[0]
-    assert call.task == triage and call.purpose == "work" and call.model == "claude-opus-5-5"
+    assert call.task == triage and call.purpose == "work" and call.model == "claude-opus-5-6"
     assert call.input_tokens == 1000 and call.output_tokens == 200
     assert call.cost_usd == pytest.approx(1000 * 4 / 1e6 + 200 * 20 / 1e6)
     assert any(e.action == "model.call" for e in regression.state.audit)
@@ -143,7 +143,7 @@ def test_work_and_review_calls_are_recorded_with_tokens_and_cost(regression, fix
 
 def test_a_declined_answer_still_records_its_call_and_unknown_usage_stays_unknown(regression):
     triage = _triage_ready(regression)
-    reply = Completion(text="I think it is an RTL bug.", model="claude-opus-5-5")
+    reply = Completion(text="I think it is an RTL bug.", model="claude-opus-5-6")
     report = run_task(regression, triage, ModelRuntime(MockLLM(script=[reply])))
     assert report.status is ResultStatus.DECLINED
     [call] = regression.state.model_calls.values()
@@ -163,7 +163,7 @@ def test_a_review_call_is_recorded(regression, fixture_log, tmp_path):
     run_task(regression, root, ModelRuntime(MockLLM()))
     before = len(regression.state.model_calls)
     review = Completion(text=json.dumps({"verdict": "approve", "uncertainty": 0.1, "comments": "fine"}),
-                        model="claude-opus-5-5", input_tokens=500, output_tokens=50)
+                        model="claude-opus-5-6", input_tokens=500, output_tokens=50)
     review_task(regression, root, ModelRuntime(MockLLM(script=[review])))
     new = [c for c in regression.state.model_calls.values()][before:]
     assert [c.purpose for c in new] == ["review"] and new[0].output_tokens == 50
@@ -172,7 +172,7 @@ def test_a_review_call_is_recorded(regression, fixture_log, tmp_path):
 def test_nirmaan_costs_adds_them_up(regression, tmp_path):
     triage = _triage_ready(regression)
     for tokens in (1000, 3000):
-        reply = Completion(text="unusable", model="claude-opus-5-5", input_tokens=tokens, output_tokens=100)
+        reply = Completion(text="unusable", model="claude-opus-5-6", input_tokens=tokens, output_tokens=100)
         run_task(regression, triage, ModelRuntime(MockLLM(script=[reply])))
     run_task(regression, triage, ModelRuntime(MockLLM(script=[Completion(text="unusable")])))
     report = cost_report(regression.state)
@@ -183,7 +183,7 @@ def test_nirmaan_costs_adds_them_up(regression, tmp_path):
     out = CliRunner().invoke(app, ["costs", regression.state.project.id, "--root", str(root), "--json"])
     assert out.exit_code == 0, out.output
     data = json.loads(out.output)
-    assert data["calls"] == 3 and data["by_model"]["claude-opus-5-5"]["calls"] == 2
+    assert data["calls"] == 3 and data["by_model"]["claude-opus-5-6"]["calls"] == 2
 
 
 def _fake_anthropic(monkeypatch, usage=True):
@@ -224,7 +224,7 @@ def test_an_evaluation_result_carries_its_calls(nirmaan_org, fixed_clock, tmp_pa
     from nirmaan.evals import load_case, run_case
 
     case = load_case(_spec_case(tmp_path, []))
-    reply = Completion(text="unusable", model="claude-opus-5-5", input_tokens=2000, output_tokens=100)
+    reply = Completion(text="unusable", model="claude-opus-5-6", input_tokens=2000, output_tokens=100)
     result = run_case(nirmaan_org, case, ModelRuntime(MockLLM(script=[reply]), runtime_id="metered"), repo=tmp_path,
                       sandbox=tmp_path / "sandbox", clock=fixed_clock)
     assert result.model_calls == 1 and result.input_tokens == 2000 and result.output_tokens == 100

@@ -61,7 +61,7 @@ head = json.dumps({{"uncertainty": 0.1, "artifacts": [], "tool_runs": [], "claim
                    "escalation": None, "notes": "fake claude"}})
 text = head + "\\n=== FILE: interface_spec.md ===\\n" + {spec!r} + "=== END FILE ===\\n"
 json.dump({{"type": "result", "subtype": "success", "is_error": False, "result": text,
-           "usage": {{"input_tokens": 12, "output_tokens": 345}}, "modelUsage": {{"claude-opus-5-5": {{}}}}}},
+           "usage": {{"input_tokens": 12, "output_tokens": 345}}, "modelUsage": {{"claude-opus-5-6": {{}}}}}},
           sys.stdout)
 """)
     script.chmod(script.stat().st_mode | stat.S_IEXEC)
@@ -189,7 +189,7 @@ head = json.dumps({{"uncertainty": 0.1, "artifacts": [], "tool_runs": [], "claim
                    "escalation": None, "notes": "fake claude"}})
 text = head + "\\n=== FILE: interface_spec.md ===\\n" + {spec!r} + "=== END FILE ===\\n"
 json.dump({{"type": "result", "subtype": "success", "is_error": False, "result": text,
-           "usage": {{"input_tokens": 12, "output_tokens": 345}}, "modelUsage": {{"claude-opus-5-5": {{}}}}}},
+           "usage": {{"input_tokens": 12, "output_tokens": 345}}, "modelUsage": {{"claude-opus-5-6": {{}}}}}},
           sys.stdout)
 """)
     script.chmod(script.stat().st_mode | stat.S_IEXEC)

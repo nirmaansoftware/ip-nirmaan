@@ -12,7 +12,7 @@ nirmaan run PROJECT TASK --runtime claude-code
 
 The executable is `NIRMAAN_CLAUDE_CODE`, else `claude` on PATH (the VS Code
 extension bundles one under `resources/native-binary/claude`; its path changes
-with each update). The model is `NIRMAAN_CLAUDE_CODE_MODEL`, else Claude Opus 5.5.
+with each update). The model is `NIRMAAN_CLAUDE_CODE_MODEL`, else Claude Opus 5.6.
 
 ## What is the same
 

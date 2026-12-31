@@ -56,6 +56,7 @@ DENY: dict[str, str] = {
 #: The fast path's tests, each with what it reads that the allowlist could change. Globs are
 #: expanded against the checkout, so a new knowledge test runs on the fast path the day it lands.
 FAST_TESTS: dict[str, str] = {
+    "tests/test_technical_roadmap.py": "the technical roadmap parent and child plans, fixtures and native routes",
     "tests/test_knowledge_*.py": "the knowledge site, its sources, scripts, catalog and templates",
     "tests/test_landing_site.py": "the static site",
     "tests/test_site_transformation.py": "homepage, Knowledge, product pages and evidence fixtures",

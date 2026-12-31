@@ -62,3 +62,11 @@ PY
 > Take G0.1 only. Read the catalog contract and synthetic cases. Propose the smallest public reader that can distinguish a matching record from absent or excluded evidence. Start with the 128-word RAM regression. Keep the fixture immutable. Report the failing and passing commands, changed files, unsupported inputs and next task. Do not claim a hardware run or change private IP.
 
 For future edits, update a changed task and its linked verification requirement together. Keep the same identifier for the same intent. If the claim changes, version the inputs and invalidate prior acceptance. Section numbers identify the source discussion, while the graph captures additional implementation prerequisites.
+
+## Planning with IP Nirmaan
+
+Follow the [execution guide](orchestration/execution-guide.md) for a native preview, separate owner and review responsibilities, model eligibility and the twelve P0.1 slices. The [verification strategy](verification/verification-strategy.md) defines the evidence path.
+
+The contracts directory contains JSON Schema 2020-12 inputs. Validate component.json, fabric.json and mcu.json in reference-designs against component, fabric and soc respectively. Validate e1.json, p0.json and p1.json against core. Validate both MCU fixtures here against soc. The evidence schema describes a future run reference. A well-formed document never establishes that a run occurred.
+
+Use the templates for [requirements](templates/requirement.md), [microarchitecture](templates/microarchitecture.md), [review](templates/design-review.md), [test planning](templates/verification-plan.md) and [handoff](templates/handoff.md). Every artifact remains subject to the repository's existing gates.

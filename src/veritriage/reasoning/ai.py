@@ -25,7 +25,7 @@ from veritriage.graph.graph import EvidenceGraph
 from veritriage.models import AIReview, ReasoningResult
 
 # Equal to Nirmaan's model profile (M47); a test keeps the two in sync.
-DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_MODEL = "claude-opus-5-6"
 
 _SYSTEM_PROMPT = """\
 You are an experienced CPU Design Verification engineer reviewing a

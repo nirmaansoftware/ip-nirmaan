@@ -1,0 +1,126 @@
+{
+  "G0.1": [
+    "python",
+    "design_automation"
+  ],
+  "G0.2": [
+    "artifact_management",
+    "configuration_management"
+  ],
+  "G1.1": [
+    "system_architecture",
+    "design_automation"
+  ],
+  "G1.2": [
+    "interface_specification",
+    "register_documentation"
+  ],
+  "S0.1": [
+    "ip_integration",
+    "embedded_firmware"
+  ],
+  "S0.2": [
+    "apb",
+    "directed_testing"
+  ],
+  "F1.1": [
+    "axi",
+    "reference_modelling"
+  ],
+  "F1.2": [
+    "axi",
+    "arbitration",
+    "interconnect_design"
+  ],
+  "S1.1": [
+    "cdc_verification",
+    "axi",
+    "embedded_firmware"
+  ],
+  "S1.2": [
+    "embedded_firmware",
+    "emulation_prototyping"
+  ],
+  "S1.3": [
+    "floorplanning",
+    "place_and_route",
+    "physical_verification"
+  ],
+  "C0.1": [
+    "reference_modelling",
+    "isa_compliance"
+  ],
+  "E1.1": [
+    "cpu_microarchitecture",
+    "pipeline_design"
+  ],
+  "E1.2": [
+    "embedded_firmware",
+    "diagnostics_software"
+  ],
+  "P0.1": [
+    "cpu_microarchitecture",
+    "rtl_design",
+    "formal_verification"
+  ],
+  "P0.2": [
+    "cpu_microarchitecture",
+    "pipeline_design"
+  ],
+  "P1.1": [
+    "cpu_microarchitecture",
+    "cache_microarchitecture"
+  ],
+  "P1.2": [
+    "axi",
+    "directed_testing"
+  ],
+  "U1.1": [
+    "memory_architecture",
+    "formal_verification"
+  ],
+  "U1.2": [
+    "linux",
+    "embedded_firmware"
+  ],
+  "U2.1": [
+    "cache_microarchitecture",
+    "model_checking"
+  ],
+  "U2.2": [
+    "cache_microarchitecture",
+    "ip_integration"
+  ],
+  "X1.1": [
+    "performance_modeling",
+    "cpu_microarchitecture"
+  ],
+  "N1.1": [
+    "noc_architecture",
+    "noc_protocol"
+  ],
+  "R1.1": [
+    "performance_verification",
+    "arbitration"
+  ],
+  "R2.1": [
+    "fault_modeling",
+    "directed_testing"
+  ],
+  "V1.1": [
+    "cpu_microarchitecture",
+    "isa_compliance"
+  ],
+  "B1.1": [
+    "axi",
+    "custom_interfaces"
+  ],
+  "B1.2": [
+    "axi",
+    "datapath_design"
+  ],
+  "B1.3": [
+    "cdc_verification",
+    "reset_design"
+  ]
+}
