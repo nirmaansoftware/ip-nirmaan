@@ -39,3 +39,10 @@ def test_roadmap_children_and_invalid_dependencies():
         validate(children[1:], set())
     with pytest.raises(ValueError):
         validate([dict(children[0], needs=["P0.1.12"]), *children[1:]], set())
+
+
+def test_evidence_command_allows_repeated_arguments():
+    # An argv such as iverilog -I rtl -I tb is ordered and may repeat flags.
+    command = runpy.run_path(str(HELPER))["load"]("contracts/evidence.schema.json")["properties"]["command"]
+    assert command["type"] == "array" and command["minItems"] == 1
+    assert not command.get("uniqueItems", False)

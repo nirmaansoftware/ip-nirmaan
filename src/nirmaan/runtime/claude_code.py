@@ -36,7 +36,7 @@ How the call is kept honest and clean:
   two harnesses and never pool (``docs/HARNESS.md``).
 
 The executable is ``NIRMAAN_CLAUDE_CODE`` or ``claude`` on PATH; the model is
-``NIRMAAN_CLAUDE_CODE_MODEL`` or the model profiles' ``DEFAULT_MODEL`` (Claude Opus 5.5). With no executable, the seat
+``NIRMAAN_CLAUDE_CODE_MODEL`` or the model profiles' ``DEFAULT_MODEL``. With no executable, the seat
 declines and nothing is called or counted. The flags, the cleared variables and
 the timeout are harness settings (M73, :mod:`nirmaan.runtime.harness`).
 """

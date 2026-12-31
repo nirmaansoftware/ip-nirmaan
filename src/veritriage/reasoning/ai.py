@@ -117,7 +117,7 @@ class AIReasoner:
         """Produce a structured AI review of the deterministic reasoning.
 
         Raises:
-            AIReasoningError: If the SDK is missing or the API call fails.
+            AIReasoningError: If the SDK is missing, the API call fails or the review is incomplete.
         """
         try:
             import anthropic
@@ -155,6 +155,10 @@ class AIReasoner:
             raise AIReasoningError(
                 "no Anthropic credentials (set ANTHROPIC_API_KEY or run `ant auth login`)"
             ) from exc
+
+        # A structured response can stop early even on HTTP 200. Never parse partial content.
+        if response.stop_reason != "end_turn":
+            raise AIReasoningError(f"AI review did not complete (stop_reason={response.stop_reason}).")
 
         text = "".join(block.text for block in response.content if block.type == "text").strip()
         if not text:
