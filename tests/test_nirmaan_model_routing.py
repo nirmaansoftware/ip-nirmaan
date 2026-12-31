@@ -8,8 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EXPECTED = {
     "fable": "claude-fable-5-2",
-    "opus": "claude-opus-5-5",
-    "sonnet": "claude-sonnet-5-5",
+    "opus": "claude-opus-5-6",
+    "sonnet": "claude-sonnet-5-6",
     "haiku": "claude-haiku-5-5",
 }
 
@@ -32,3 +32,10 @@ def test_each_kind_of_work_sits_on_its_model():
     assert "RTL" in work["opus"] and "key 2" in work["opus"] and "Founder Proxy" in work["opus"]
     assert "key 1" in work["sonnet"] and "eval cases" in work["sonnet"]
     assert "explore" in work["haiku"]
+
+
+def test_claude_code_accepts_the_sonnet_assignment(monkeypatch):
+    from nirmaan.runtime.claude_code import ClaudeCodeLLM
+
+    monkeypatch.setenv("NIRMAAN_CLAUDE_CODE_MODEL", EXPECTED["sonnet"])
+    assert ClaudeCodeLLM().model == EXPECTED["sonnet"]

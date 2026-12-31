@@ -1,0 +1,9 @@
+{
+  "series": "P1",
+  "isa": "RV64IMAC_Zicsr_Zifencei",
+  "issue": 2,
+  "retire": 2,
+  "rob": 32,
+  "physical_registers": 64,
+  "clock": "sys"
+}

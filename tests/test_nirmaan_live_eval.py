@@ -76,7 +76,7 @@ head = json.dumps({{"uncertainty": 0.1, "artifacts": [], "tool_runs": [], "claim
 text = head + "\\n" + "".join("=== FILE: " + n + " ===\\n" + c + "=== END FILE ===\\n" for n, _, c in files)
 json.dump({{"type": "result", "subtype": "success", "is_error": False, "result": text,
            "usage": {{"input_tokens": 12, "output_tokens": 345, "cache_read_input_tokens": 6000,
-                     "cache_creation_input_tokens": 800}}, "modelUsage": {{"claude-opus-5-5": {{}}}}}}, sys.stdout)
+                     "cache_creation_input_tokens": 800}}, "modelUsage": {{"claude-opus-5-6": {{}}}}}}, sys.stdout)
 """)
     script.chmod(script.stat().st_mode | stat.S_IEXEC)
     return script
@@ -99,10 +99,10 @@ def spec_claude(tmp_path, monkeypatch):
 def test_a_run_record_has_every_field(nirmaan_org, fixed_clock, tmp_path, spec_claude):
     path = record_run(nirmaan_org, [_case(SPEC_CASE)], "claude-code", trials=2, repo=REPO, out=tmp_path / "results",
                       command="nirmaan eval run --runtime claude-code --trials 2", clock=fixed_clock)
-    assert path.parent == tmp_path / "results" and path.name == "2026-09-28-claude-code-claude-opus-5-5"
+    assert path.parent == tmp_path / "results" and path.name == "2026-09-28-claude-code-claude-opus-5-6"
     manifest = json.loads((path / "manifest.json").read_text())
     assert manifest["format"] == "nirmaan.eval-run" and manifest["id"] == path.name
-    assert (manifest["runtime"], manifest["model"], manifest["replay"]) == ("claude-code", "claude-opus-5-5", False)
+    assert (manifest["runtime"], manifest["model"], manifest["replay"]) == ("claude-code", "claude-opus-5-6", False)
     assert manifest["trials"] == 2 and manifest["cases"] == [SPEC_CASE] and manifest["seats"] == ["interface-spec"]
     assert manifest["nirmaan_version"] == nirmaan.__version__ and "--trials 2" in manifest["command"]
     files = sorted((path / "spec_axi4-lite-interface").glob("*.json"))
@@ -110,9 +110,9 @@ def test_a_run_record_has_every_field(nirmaan_org, fixed_clock, tmp_path, spec_c
     for number, file in enumerate(files, 1):
         trial = EvalTrial.model_validate_json(file.read_text())
         assert trial.format == "nirmaan.eval-trial" and trial.record == path.name and trial.trial == number
-        assert trial.model == "claude-opus-5-5" and trial.result.runtime == "claude-code" and trial.result.passed
+        assert trial.model == "claude-opus-5-6" and trial.result.runtime == "claude-code" and trial.result.passed
         [answer] = trial.answers
-        assert answer.mode == "work" and answer.provider == "claude-code" and answer.model == "claude-opus-5-5"
+        assert answer.mode == "work" and answer.provider == "claude-code" and answer.model == "claude-opus-5-6"
         assert HEX64.match(answer.prompt_sha256) and HEX64.match(answer.packet_sha256)
         assert "=== FILE: interface_spec.md ===" in answer.text and "[req:AXIL-SLVERR]" in answer.text
         assert (answer.input_tokens, answer.output_tokens, answer.cache_read_tokens) == (12, 345, 6000)

@@ -1,0 +1,15 @@
+{
+  "protocol": "AXI4",
+  "initiators": [
+    "cpu",
+    "dma"
+  ],
+  "targets": [
+    "ram",
+    "control"
+  ],
+  "data_bits": 32,
+  "id_bits": 4,
+  "outstanding": 2,
+  "clock": "sys"
+}

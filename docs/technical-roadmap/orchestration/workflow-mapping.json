@@ -1,0 +1,242 @@
+{
+  "G0.1": {
+    "requirement": "Read synthetic component evidence by exact configuration key.",
+    "workflow": "generator-development",
+    "planner_preview": null,
+    "architecture": "architecture/catalog.md",
+    "repository": "ip-nirmaan",
+    "scope": "manual"
+  },
+  "G0.2": {
+    "requirement": "Reconcile catalog entries and explicit exclusions.",
+    "workflow": "generator-development",
+    "planner_preview": null,
+    "architecture": "architecture/catalog.md",
+    "repository": "ip-nirmaan",
+    "scope": "manual"
+  },
+  "G1.1": {
+    "requirement": "Resolve two control subsystem fixtures into a stable IR.",
+    "workflow": "soc-generation",
+    "planner_preview": null,
+    "architecture": "architecture/soc-integration.md",
+    "repository": "ip-nirmaan",
+    "scope": "manual"
+  },
+  "G1.2": {
+    "requirement": "Lower validated timer addresses into decoder and software outputs.",
+    "workflow": "soc-generation",
+    "planner_preview": null,
+    "architecture": "architecture/soc-integration.md",
+    "repository": "ip-nirmaan",
+    "scope": "manual"
+  },
+  "S0.1": {
+    "requirement": "Build a control subsystem with APB peripherals and interrupts.",
+    "workflow": "subsystem-integration",
+    "planner_preview": "new-ip",
+    "architecture": "architecture/peripherals.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "S0.2": {
+    "requirement": "Verify the APB control subsystem under timeouts and reset.",
+    "workflow": "block-verification",
+    "planner_preview": "block-verification",
+    "architecture": "architecture/peripherals.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "F1.1": {
+    "requirement": "Verify an AXI4 crossbar under independent channel stalls.",
+    "workflow": "block-verification",
+    "planner_preview": "block-verification",
+    "architecture": "architecture/interconnect.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "F1.2": {
+    "requirement": "Design a 2 port AXI4 interconnect with two targets.",
+    "workflow": "new-ip",
+    "planner_preview": "new-ip",
+    "architecture": "architecture/interconnect.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "S1.1": {
+    "requirement": "Verify a two-clock DMA subsystem with UART interrupts.",
+    "workflow": "subsystem-integration",
+    "planner_preview": "block-verification",
+    "architecture": "architecture/uncore.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "S1.2": {
+    "requirement": "Measure a cold boot on the selected FPGA board.",
+    "workflow": "platform-bringup",
+    "planner_preview": null,
+    "architecture": "architecture/soc-integration.md",
+    "repository": "ip-blocks",
+    "scope": "manual"
+  },
+  "S1.3": {
+    "requirement": "Run physical implementation on the locked MCU netlist.",
+    "workflow": "physical-implementation",
+    "planner_preview": "physical-implementation",
+    "architecture": "architecture/soc-integration.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "C0.1": {
+    "requirement": "Compare ordered RV64 retirement events with the reference loader.",
+    "workflow": "generator-development",
+    "planner_preview": null,
+    "architecture": "architecture/core-generator.md",
+    "repository": "ip-nirmaan",
+    "scope": "manual"
+  },
+  "E1.1": {
+    "requirement": "Design a RISC-V RV32I embedded core with interrupt support.",
+    "workflow": "core-development",
+    "planner_preview": "new-ip",
+    "architecture": "architecture/in-order-core.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "E1.2": {
+    "requirement": "Compare application output on E1 and the reference CPU.",
+    "workflow": "platform-bringup",
+    "planner_preview": null,
+    "architecture": "architecture/in-order-core.md",
+    "repository": "ip-blocks",
+    "scope": "manual"
+  },
+  "P0.1": {
+    "requirement": "Design a RISC-V RV64I reorder buffer block with precise retirement.",
+    "workflow": "core-development",
+    "planner_preview": "new-ip",
+    "architecture": "architecture/out-of-order-core.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "P0.2": {
+    "requirement": "Build a RISC-V RV64I issue and recovery block.",
+    "workflow": "core-development",
+    "planner_preview": "new-ip",
+    "architecture": "architecture/out-of-order-core.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "P1.1": {
+    "requirement": "Build a RISC-V RV64IMAC core with private caches.",
+    "workflow": "core-development",
+    "planner_preview": "new-ip",
+    "architecture": "architecture/memory-subsystem.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "P1.2": {
+    "requirement": "Verify a 64-bit DMA and MMIO interface.",
+    "workflow": "block-verification",
+    "planner_preview": "block-verification",
+    "architecture": "architecture/memory-subsystem.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "U1.1": {
+    "requirement": "Verify a RISC-V Sv39 page walker under invalidation.",
+    "workflow": "block-verification",
+    "planner_preview": "block-verification",
+    "architecture": "architecture/memory-subsystem.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "U1.2": {
+    "requirement": "Boot the pinned A1 Linux image and run user-mode tests.",
+    "workflow": "platform-bringup",
+    "planner_preview": null,
+    "architecture": "architecture/soc-integration.md",
+    "repository": "ip-blocks",
+    "scope": "manual"
+  },
+  "U2.1": {
+    "requirement": "Explore a two-agent MSI directory model.",
+    "workflow": "architecture-exploration",
+    "planner_preview": null,
+    "architecture": "architecture/cache-coherence.md",
+    "repository": "ip-blocks",
+    "scope": "manual"
+  },
+  "U2.2": {
+    "requirement": "Build a coherent dual-hart RISC-V subsystem.",
+    "workflow": "subsystem-integration",
+    "planner_preview": "new-ip",
+    "architecture": "architecture/cache-coherence.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "X1.1": {
+    "requirement": "Compare two and four issue slots on matched traces.",
+    "workflow": "architecture-exploration",
+    "planner_preview": null,
+    "architecture": "architecture/core-generator.md",
+    "repository": "ip-blocks",
+    "scope": "manual"
+  },
+  "N1.1": {
+    "requirement": "Compare crossbar and mesh latency at matched offered load.",
+    "workflow": "architecture-exploration",
+    "planner_preview": null,
+    "architecture": "architecture/interconnect.md",
+    "repository": "ip-blocks",
+    "scope": "manual"
+  },
+  "R1.1": {
+    "requirement": "Measure bounded interrupt latency with memory pressure.",
+    "workflow": "architecture-exploration",
+    "planner_preview": null,
+    "architecture": "architecture/in-order-core.md",
+    "repository": "ip-blocks",
+    "scope": "manual"
+  },
+  "R2.1": {
+    "requirement": "Verify a RISC-V lockstep comparator and ECC fault behavior.",
+    "workflow": "block-verification",
+    "planner_preview": "block-verification",
+    "architecture": "architecture/in-order-core.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "V1.1": {
+    "requirement": "Evaluate vector restart and mask semantics.",
+    "workflow": "architecture-exploration",
+    "planner_preview": null,
+    "architecture": "architecture/core-generator.md",
+    "repository": "ip-blocks",
+    "scope": "manual"
+  },
+  "B1.1": {
+    "requirement": "Build an AXI4 to TileLink bridge for uncached transactions.",
+    "workflow": "new-ip",
+    "planner_preview": "new-ip",
+    "architecture": "architecture/interconnect.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "B1.2": {
+    "requirement": "Build an AXI4 width conversion bridge.",
+    "workflow": "new-ip",
+    "planner_preview": "new-ip",
+    "architecture": "architecture/interconnect.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  },
+  "B1.3": {
+    "requirement": "Verify asynchronous AXI4 adapters during reset.",
+    "workflow": "block-verification",
+    "planner_preview": "block-verification",
+    "architecture": "architecture/uncore.md",
+    "repository": "ip-blocks",
+    "scope": "review-required"
+  }
+}

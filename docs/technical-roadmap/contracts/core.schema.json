@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "core",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "series",
+    "isa",
+    "issue",
+    "retire",
+    "rob",
+    "physical_registers",
+    "clock"
+  ],
+  "properties": {
+    "series": {
+      "enum": [
+        "E1",
+        "P0",
+        "P1"
+      ]
+    },
+    "isa": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issue": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "retire": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rob": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "physical_registers": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "clock": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "series": {
+          "const": "E1"
+        },
+        "isa": {
+          "const": "RV32IMC"
+        },
+        "issue": {
+          "const": 1
+        },
+        "retire": {
+          "const": 1
+        },
+        "rob": {
+          "const": 0
+        },
+        "physical_registers": {
+          "const": 32
+        }
+      }
+    },
+    {
+      "properties": {
+        "series": {
+          "const": "P0"
+        },
+        "isa": {
+          "const": "RV64I"
+        },
+        "issue": {
+          "const": 2
+        },
+        "retire": {
+          "const": 2
+        },
+        "rob": {
+          "const": 16
+        },
+        "physical_registers": {
+          "const": 48
+        }
+      }
+    },
+    {
+      "properties": {
+        "series": {
+          "const": "P1"
+        },
+        "isa": {
+          "const": "RV64IMAC_Zicsr_Zifencei"
+        },
+        "issue": {
+          "const": 2
+        },
+        "retire": {
+          "const": 2
+        },
+        "rob": {
+          "const": 32
+        },
+        "physical_registers": {
+          "const": 64
+        }
+      }
+    }
+  ]
+}

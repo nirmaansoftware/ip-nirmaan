@@ -96,3 +96,21 @@ def test_missing_credentials_raise_clean_error(fixture_log, monkeypatch):
     outcome = analyze(fixture_log("uvm_assertion.log"))
     with pytest.raises(AIReasoningError, match="no Anthropic credentials"):
         AIReasoner().review(outcome.graph, outcome.report.reasoning)
+
+
+@pytest.mark.parametrize("reason", ["schema_enforcement_failed", "refusal", "max_tokens", "end_turn"])
+def test_structured_review_requires_normal_completion(fixture_log, monkeypatch, reason):
+    import sys
+    from types import SimpleNamespace
+
+    # Even valid-looking JSON must not turn an incomplete response into a review.
+    text = json.dumps({"narrative": "complete", "missing_evidence": [], "hypothesis_notes": []})
+    response = SimpleNamespace(stop_reason=reason, content=[SimpleNamespace(type="text", text=text)])
+    client = SimpleNamespace(messages=SimpleNamespace(create=lambda **kwargs: response))
+    monkeypatch.setitem(sys.modules, "anthropic", SimpleNamespace(Anthropic=lambda: client, APIError=RuntimeError))
+    outcome = analyze(fixture_log("uvm_assertion.log"))
+    if reason == "end_turn":
+        assert AIReasoner().review(outcome.graph, outcome.report.reasoning).narrative == "complete"
+    else:
+        with pytest.raises(AIReasoningError, match=reason):
+            AIReasoner().review(outcome.graph, outcome.report.reasoning)

@@ -1,0 +1,138 @@
+{
+  "parent": "P0.1",
+  "tasks": [
+    {
+      "id": "P0.1.01",
+      "title": "Register ownership specification",
+      "needs": [],
+      "role": "CPU",
+      "output": "p0-01.md",
+      "accept": "Track free, committed and speculative mappings including x0",
+      "negative": "Duplicate physical ownership"
+    },
+    {
+      "id": "P0.1.02",
+      "title": "Free-list generator",
+      "needs": [
+        "P0.1.01"
+      ],
+      "role": "CPU",
+      "output": "p0-02.sv",
+      "accept": "Allocate two distinct nonzero tags or stall atomically",
+      "negative": "One tag left for a dual allocation"
+    },
+    {
+      "id": "P0.1.03",
+      "title": "Free-list proof",
+      "needs": [
+        "P0.1.02"
+      ],
+      "role": "DV",
+      "output": "p0-03.md",
+      "accept": "Prove conservation under allocate, release and redirect",
+      "negative": "Release the same tag twice"
+    },
+    {
+      "id": "P0.1.04",
+      "title": "Rename map",
+      "needs": [
+        "P0.1.01"
+      ],
+      "role": "CPU",
+      "output": "p0-04.sv",
+      "accept": "Resolve sources before overwriting a logical destination",
+      "negative": "Read and write the same register"
+    },
+    {
+      "id": "P0.1.05",
+      "title": "Pair forwarding",
+      "needs": [
+        "P0.1.04"
+      ],
+      "role": "CPU",
+      "output": "p0-05.sv",
+      "accept": "Use younger logical mapping only after the older assignment",
+      "negative": "Same-cycle RAW followed by WAW"
+    },
+    {
+      "id": "P0.1.06",
+      "title": "Committed map",
+      "needs": [
+        "P0.1.04"
+      ],
+      "role": "CPU",
+      "output": "p0-06.sv",
+      "accept": "Update in retirement order and restore on flush",
+      "negative": "Squash a second write to one destination"
+    },
+    {
+      "id": "P0.1.07",
+      "title": "ROB allocation",
+      "needs": [
+        "P0.1.01"
+      ],
+      "role": "CPU",
+      "output": "p0-07.sv",
+      "accept": "Reserve consecutive entries with a unique generation",
+      "negative": "Wrap with one free entry"
+    },
+    {
+      "id": "P0.1.08",
+      "title": "Completion tracking",
+      "needs": [
+        "P0.1.07"
+      ],
+      "role": "CPU",
+      "output": "p0-08.sv",
+      "accept": "Match generation and index before setting ready",
+      "negative": "Deliver a delayed response to a reused index"
+    },
+    {
+      "id": "P0.1.09",
+      "title": "Retirement",
+      "needs": [
+        "P0.1.06",
+        "P0.1.08"
+      ],
+      "role": "CPU",
+      "output": "p0-09.sv",
+      "accept": "Commit only a contiguous ready prefix",
+      "negative": "Head stalled and lane one ready"
+    },
+    {
+      "id": "P0.1.10",
+      "title": "Exceptions",
+      "needs": [
+        "P0.1.09"
+      ],
+      "role": "CPU",
+      "output": "p0-10.sv",
+      "accept": "Suppress all effects younger than the oldest fault",
+      "negative": "Trap with a ready second lane"
+    },
+    {
+      "id": "P0.1.11",
+      "title": "Recovery",
+      "needs": [
+        "P0.1.03",
+        "P0.1.05",
+        "P0.1.10"
+      ],
+      "role": "CPU",
+      "output": "p0-11.sv",
+      "accept": "Restore map, reclaim squashed tags and cancel stale responses",
+      "negative": "Redirect at wrap with simultaneous writeback"
+    },
+    {
+      "id": "P0.1.12",
+      "title": "Integrated verification",
+      "needs": [
+        "P0.1.11"
+      ],
+      "role": "DV",
+      "output": "p0-12.md",
+      "accept": "Compare architectural events and external stores against independent expectations",
+      "negative": "Wrong-path MMIO at both ROB sizes"
+    }
+  ]
+}

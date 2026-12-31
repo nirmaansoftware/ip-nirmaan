@@ -1,0 +1,16 @@
+{
+  "task_id": null,
+  "project_id": null,
+  "revision": null,
+  "input_digests": {},
+  "approved_upstream": [],
+  "owner": null,
+  "reviewer": null,
+  "allowed_runtimes": [],
+  "remaining_calls": null,
+  "required_tools": [],
+  "acceptance": null,
+  "negative_control": null,
+  "evidence_ids": [],
+  "gate": "pending"
+}
