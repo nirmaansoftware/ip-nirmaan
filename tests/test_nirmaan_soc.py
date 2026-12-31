@@ -89,6 +89,7 @@ def _drop(path: str):
     (_set("control.devices.1.irq", 32), ["devices[1].irq", "timer0", "32"]),
     (_set("control.devices.1.name", "uart0"), ["devices[0]", "devices[1]", "uart0"]),
     (_set("control.devices.1.name", "timer 0"), ["devices[1].name", "timer 0"]),
+    (_set("control.devices.1.name", "soc_control"), ["devices[1].name", "soc_control"]),
     (_set("control.devices.1.kind", "apb_clock"), ["devices[1].kind", "apb_clock"]),
     (_set("control.devices.1.slot", True), ["devices[1].slot", "True"]),
     (_set("control.devices.1.slot", 1.0), ["devices[1].slot", "1.0"]),
@@ -120,6 +121,13 @@ def test_an_invalid_edit_is_refused_and_named(edit, words):
     edit(intent)
     message = _refused(intent)
     assert all(w in message for w in words), message
+
+
+def test_a_slot_beyond_what_the_decoder_takes_is_refused():
+    intent = _intent()
+    intent["control"]["size"] = 0x40000
+    intent["control"]["devices"][1]["slot"] = 32
+    assert "devices[1].slot (timer0): 32" in _refused(intent)
 
 
 def test_every_problem_is_listed_at_once():

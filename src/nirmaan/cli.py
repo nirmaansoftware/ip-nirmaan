@@ -48,6 +48,8 @@ app.add_typer(eval_app, name="eval")
 regmap_app = typer.Typer(help="Register maps as data: check one, or lower it to a header or a table.",
                          no_args_is_help=True)
 app.add_typer(regmap_app, name="regmap")
+soc_app = typer.Typer(help="A small system from one description: its decoder, C header and address table.", no_args_is_help=True)
+app.add_typer(soc_app, name="soc")
 vplan_app = typer.Typer(help="Load and save verification plans: requirements and the items that prove them.",
                         no_args_is_help=True)
 app.add_typer(vplan_app, name="vplan")
@@ -1442,6 +1444,40 @@ def regmap_lower(path: Path, to: str = typer.Option(..., "--to", help="A registe
         typer.echo(lower(_regmap(path), to), nl=False)
     except (KeyError, ValueError) as exc:
         _fail(str(exc.args[0]))
+
+
+# --- Systems (M95) --------------------------------------------------------------------------
+
+
+def _soc(path: Path):
+    from nirmaan import soc
+
+    try:
+        return soc.resolve(soc.loads(path.read_text(encoding="utf-8")))
+    except (OSError, ValueError) as exc:
+        _fail(f"{path} cannot be built:\n{exc}")
+
+
+@soc_app.command("build")
+def soc_build(path: Path, out: Path = typer.Option(..., "--out", help="The folder to write into.")) -> None:
+    """Write everything made from a system's description. A description with problems writes nothing."""
+    from nirmaan.soc_outputs import write
+
+    for file in write(_soc(path), out):
+        console.print(escape(f"wrote {file}"), highlight=False, soft_wrap=True)
+
+
+@soc_app.command("check")
+def soc_check(path: Path, folder: Path) -> None:
+    """Compare the files in a folder with the description. Exits 1 when one is stale, edited or missing."""
+    from nirmaan.soc_outputs import differences
+
+    problems = differences(_soc(path), folder)
+    for problem in problems:
+        _err.print(escape(problem), highlight=False, soft_wrap=True)
+    if problems:
+        raise typer.Exit(1)
+    console.print("every file agrees with the description", highlight=False)
 
 
 @app.command()
