@@ -43,7 +43,8 @@ def test_evidence_for_64_words_is_not_evidence_for_128():
     known = catalog.load(CASES)
     assert known.lookup(_key(record)).fixture_id == "sample-A"
     answer = known.lookup(_key(record, parameters={"width": 32, "depth": 128}))
-    assert (answer.result, answer.fixture_id, answer.reason) == ("unknown", None, None)
+    assert (answer.result, answer.fixture_id) == ("unknown", None)
+    assert "parameters" in answer.reason
     assert answer.key.parameters["depth"] == 128
 
 
@@ -65,7 +66,7 @@ def test_a_missing_or_extra_parameter_is_unknown(parameters):
 
 
 @pytest.mark.parametrize("change", [
-    {"revision": None}, {"revision": ""}, {"parameters": {}}, {"parameters": {"width": True, "depth": 64}},
+    {"revision": None}, {"revision": ""}, {"parameters": None}, {"parameters": {"width": -1}}, {"parameters": {"width": True, "depth": 64}},
     {"parameters": {"width": 32.0, "depth": 64}}, {"parameters": {"width": "32", "depth": 64}},
     {"fixture_id": None}, {"note": "not a field"},
 ], ids=str)
