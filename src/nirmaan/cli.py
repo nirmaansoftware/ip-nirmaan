@@ -50,6 +50,8 @@ regmap_app = typer.Typer(help="Register maps as data: check one, or lower it to 
 app.add_typer(regmap_app, name="regmap")
 soc_app = typer.Typer(help="A small system from one description: its decoder, C header and address table.", no_args_is_help=True)
 app.add_typer(soc_app, name="soc")
+trace_app = typer.Typer(help="Compare what a RISC-V core did with a reference, event by event.", no_args_is_help=True)
+app.add_typer(trace_app, name="trace")
 vplan_app = typer.Typer(help="Load and save verification plans: requirements and the items that prove them.",
                         no_args_is_help=True)
 app.add_typer(vplan_app, name="vplan")
@@ -1478,6 +1480,64 @@ def soc_check(path: Path, folder: Path) -> None:
     if problems:
         raise typer.Exit(1)
     console.print("every file agrees with the description", highlight=False)
+
+
+# --- Traces of a CPU (M96) ------------------------------------------------------------------
+
+
+def _number(text: str) -> int:
+    return int(text, 0)
+
+
+@trace_app.command("image")
+def trace_image(elf_file: Path, base: int = typer.Option(..., parser=_number, metavar="ADDRESS"),
+                size: int = typer.Option(..., parser=_number, metavar="BYTES"), out: Path = typer.Option(..., "--out")) -> None:
+    """Write a 64-bit program as memory contents for $readmemh, 8 bytes on each line."""
+    from nirmaan import elf
+
+    try:
+        text = elf.readmemh(elf.load(elf_file.read_bytes()).image(base, size))
+    except (OSError, ValueError) as exc:
+        _fail(f"{elf_file}: {exc}")
+    out.write_text(text, encoding="utf-8")
+
+
+@trace_app.command("reference")
+def trace_reference(log: Path, elf_file: Path = typer.Option(..., "--elf"), out: Path = typer.Option(..., "--out")) -> None:
+    """Turn a log of Spike into a trace, from the entry of the program to its store to `tohost`."""
+    from nirmaan import elf, trace
+    from nirmaan.integrations import spike
+
+    try:
+        program = elf.load(elf_file.read_bytes())
+        if "tohost" not in program.symbols:
+            _fail(f"{elf_file} has no symbol tohost, which tells where the program ends")
+        events = trace.until_store(spike.parse(log.read_text(encoding="utf-8"), program.entry), program.symbols["tohost"])
+    except (OSError, ValueError) as exc:
+        _fail(f"{log}: {exc}")
+    out.write_text(trace.dumps(events), encoding="utf-8")
+
+
+@trace_app.command("compare")
+def trace_compare(
+    device: Path, reference: Path,
+    bus: Path | None = typer.Option(None, help="The writes seen outside the core, compared with the stores that retired."),
+    lanes: int = typer.Option(2, help="How many instructions the core can retire in a cycle."),
+    ignore_csr: list[str] = typer.Option([], help="A CSR that may differ, by number. Repeat for more."),
+) -> None:
+    """Stop at the first event that differs. Exits 1 when one does."""
+    from nirmaan import trace
+
+    try:
+        ours, theirs = (trace.loads(p.read_text(encoding="utf-8")) for p in (device, reference))
+        writes = None if bus is None else trace.loads_bus(bus.read_text(encoding="utf-8"))
+        ignored = frozenset(int(n, 0) for n in ignore_csr)
+    except (OSError, ValueError) as exc:
+        _fail(str(exc))
+    problem = trace.compare(ours, theirs, lanes, ignored) or (None if writes is None else trace.check_bus(ours, writes))
+    if problem:
+        _fail(problem)
+    console.print(f"{len(ours)} events agree" + ("" if writes is None else f", and {len(writes)} writes on the bus"), highlight=False)
 
 
 @app.command()

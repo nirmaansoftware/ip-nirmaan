@@ -155,6 +155,7 @@ The original preface of the section:
 - [M92-other-models](M92-other-models.md): Milestone 92 - Other companies' models in a seat
 - [M94-component-catalog](M94-component-catalog.md): Milestone 94 - The component catalog
 - [M95-system-intent](M95-system-intent.md): Milestone 95 - System intent
+- [M96-execution-traces](M96-execution-traces.md): Milestone 96 - Execution traces
 
 ## Before M43
 
