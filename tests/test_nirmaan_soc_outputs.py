@@ -151,3 +151,13 @@ def test_the_command_builds_checks_and_leaves_nothing_after_a_refusal(tmp_path):
     moved.write_text(_intent(timer_slot=5), encoding="utf-8")
     stale = CliRunner().invoke(app, ["soc", "check", str(moved), str(out)])
     assert stale.exit_code == 1 and "address_map.h" in stale.output
+
+
+def test_the_header_and_the_table_name_a_second_clock():
+    plain = soc.System.model_validate_json((FIXTURES / "picorv32.resolved.json").read_text(encoding="utf-8"))
+    uart, *others = plain.instances
+    system = plain.model_copy(update={"clocks": {"sys": 25000000, "per": 16000000}, "instances": [uart.model_copy(update={"clock": "per"}), *others]})
+    header, table = (soc_outputs.lower(system, name) for name in ("address_map.h", "address_map.md"))
+    assert "/* apb_uart, on clock per */" in header and "/* apb_timer */" in header
+    assert "#define SOC_CLOCK_PER_HZ 16000000UL" in header
+    assert "`apb_uart`, on clock per |" in table and table.count("on clock") == 1

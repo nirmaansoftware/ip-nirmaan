@@ -158,3 +158,45 @@ def test_revisions_are_carried_and_a_missing_one_is_left_open():
     system = soc.resolve(soc.loads(json.dumps(_intent())), revisions={"apb_timer": "r7"})
     found = {i.kind: i.revision for i in system.instances}
     assert found["apb_timer"] == "r7" and found["apb_uart"] is None
+
+
+# --- A second clock ---------------------------------------------------------------------------------
+
+
+def _two_clocks() -> dict:
+    intent = _intent()
+    intent["preset"] = "mcu32-dma-sim"
+    intent["clocks"]["per"] = {"hz": 16000000}
+    intent["control"]["devices"][0]["clock"] = "per"
+    intent["control"]["devices"].append({"name": "dma0", "kind": "axi_dma", "slot": 8, "irq": 8})
+    return intent
+
+
+def test_a_device_on_a_second_clock_changes_no_address():
+    system, plain = _resolve(_two_clocks()), _resolve(_intent())
+    assert {i.path: i.clock for i in system.instances} == {
+        "control.uart0": "per", "control.timer0": "sys", "control.gpio0": "sys", "control.intc0": "sys", "control.dma0": "sys"}
+    assert [(i.path, i.base, i.irq) for i in system.instances][:4] == [(i.path, i.base, i.irq) for i in plain.instances]
+    assert system.clocks == {"sys": 25000000, "per": 16000000}
+
+
+@pytest.mark.parametrize("edit, words", [
+    (_set("control.devices.0.clock", "usb"), ["devices[0].clock", "uart0", "usb"]),
+    (_set("control.devices.3.clock", "per"), ["devices[3].clock", "intc0", "per"]),
+    (_set("control.devices.4.clock", "per"), ["devices[4].clock", "dma0", "per"]),
+    (_set("control.devices.0.clock", 5), ["devices[0].clock", "uart0", "5"]),
+    (_set("preset", "mcu32-sim"), ["per, sys", "mcu32-sim"]),
+], ids=lambda x: "" if callable(x) else x[0])
+def test_a_clock_that_cannot_be_is_refused(edit, words):
+    intent = _two_clocks()
+    edit(intent)
+    message = _refused(intent)
+    assert all(w in message for w in words), message
+
+
+def test_a_third_clock_is_one_too_many():
+    intent = _two_clocks()
+    intent["clocks"]["usb"] = {"hz": 48000000}
+    _resolve(intent)  # named, and used by nobody
+    intent["control"]["devices"][1]["clock"] = "usb"
+    assert "per, sys, usb" in _refused(intent)

@@ -26,6 +26,9 @@ system.text()   # canonical JSON: the same system is always the same bytes
 - A device sits in one of the first 32 slots, which is what `apb_decoder` takes. Its
   name is a lower-case identifier that does not start with `soc_`: the C header uses
   that beginning for the window and the clocks.
+- A device may name a `clock` of its own, where the preset has two (`mcu32-dma-sim`). It
+  keeps its slot and address; the hardware needs a crossing in front of it. The interrupt
+  controller and the DMA controller stay on the clock of the window.
 - An instance's path is `control.<name>`. It does not depend on order or slot.
 - `intent_sha256` covers the intent with its object keys sorted. The order of the
   devices is kept, and counts.
