@@ -237,7 +237,7 @@ def test_the_end_of_a_program():
 @pytest.mark.parametrize("line, reason", [
     ("core   0: 3 0x0000000080000000 (0x00000093) x1  0x0000000000000000 vl 0x4", "is not understood"),
     ("core   0: exception trap_unheard_of, epc 0x0000000080000000", "is not known"),
-    ("core   0: 3 0x0000000080000000 (0x00006188) x10 0x0000000000000000 mem 0x0000000080000000", "size of the load"),
+    ("core   0: 3 0x0000000080000000 (0x00008188) x10 0x0000000000000000 mem 0x0000000080000000", "size of the load"),
     ("core   0: 3 0x0000000080000000 (0x00000093) x1  0x0000000000000000\ncore   1: 3 0x0000000080000000 (0x00000093)", "more than one hart"),
     ("core   0: 3 0x0000000080000004 (0x00000093)", "never reaches")])
 def test_a_log_that_is_not_understood_is_refused(line, reason):
@@ -245,9 +245,10 @@ def test_a_log_that_is_not_understood_is_refused(line, reason):
         spike.parse(line, 0x80000000)
 
 
-@pytest.mark.parametrize("word, size", [("4188", 4), ("4502", 4), ("2188", 8), ("2502", 8)])  # c.lw c.lwsp c.fld c.fldsp
-def test_a_load_of_16_bits_has_its_size(word, size):
-    line = f"core   0: 3 0x0000000080000000 (0x{word}) x10 0x0000000000000000 mem 0x0000000080000008"
+@pytest.mark.parametrize("word, register, size", [("4188", "x10", 4), ("4502", "x10", 4), ("2188", "f10", 8), ("2502", "f10", 8),  # c.lw c.lwsp c.fld c.fldsp
+                                                  ("6188", "x10", 8), ("6502", "x10", 8), ("6188", "f10", 4), ("6502", "f10", 4)])  # c.ld c.ldsp c.flw c.flwsp
+def test_a_load_of_16_bits_has_its_size(word, register, size):
+    line = f"core   0: 3 0x0000000080000000 (0x{word}) {register} 0x0000000000000000 mem 0x0000000080000008"
     assert spike.parse(line, 0x80000000)[0].memory == trace.access(0x80000008, size)
 
 
