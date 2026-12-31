@@ -57,6 +57,7 @@ DENY: dict[str, str] = {
 #: expanded against the checkout, so a new knowledge test runs on the fast path the day it lands.
 FAST_TESTS: dict[str, str] = {
     "tests/test_technical_roadmap.py": "the technical roadmap parent and child plans, fixtures and native routes",
+    "tests/test_nirmaan_catalog.py": "the catalog reader against the technical roadmap's synthetic records and queries",
     "tests/test_knowledge_*.py": "the knowledge site, its sources, scripts, catalog and templates",
     "tests/test_landing_site.py": "the static site",
     "tests/test_site_transformation.py": "homepage, Knowledge, product pages and evidence fixtures",

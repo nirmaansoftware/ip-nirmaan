@@ -316,7 +316,7 @@ Plan scan chains by clock domain, test-mode constraints, lockup handling, fault 
 
 These are work packages for future pull requests. Start with the first unchecked item whose dependencies are satisfied.
 
-- [ ] **G0.1, platform and DV.** Build the read-only synthetic catalog reader using [catalog-cases.json](docs/technical-roadmap/catalog-cases.json). Match the 64-word RAM fixture, report 128 words as unknown and 256 as excluded. Check all six queries without private RTL.
+- [x] **G0.1, platform and DV.** Build the read-only synthetic catalog reader using [catalog-cases.json](docs/technical-roadmap/catalog-cases.json). Match the 64-word RAM fixture, report 128 words as unknown and 256 as excluded. Check all six queries without private RTL.
 - [ ] **G0.2, IP owners.** Reconcile the 35 catalog targets with available blocks, starting with a FIFO, UART and RAM. Report missing metadata, unsupported parameters and missing evidence without changing RTL.
 - [ ] **G1.1, platform.** Commit the two S0 fixtures and negative cases. Validate before writing files. Snapshot the resolved IR.
 - [ ] **G1.2, platform and firmware.** Emit the timer address, IRQ constants, C header, integration table and decode wrapper. Run the relocation test.

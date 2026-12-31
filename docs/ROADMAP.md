@@ -145,6 +145,7 @@ new number. M1 to M42 are taken; see `docs/history/README.md`.
 | M90 | Seat C as the seat account: the program `fw.test` builds from seat C runs as `nirmaan-seat` in the live-eval jobs, and the credential test in C, given every target of the reach test, gates every whole-flow and firmware job that runs seat C, the re-judge included (gate WF17; no fingerprint changes) | reserved |
 | M91 | The compile screen: before anything is compiled, every backend that compiles a job's C refuses `#line`, absolute and `..` includes, files pulled in from outside the run's folders, and asm or file-reading assembler directives (gate SC1, council record 2026-11-19) | reserved |
 | M92 | Other companies' models in a seat: runtimes for Codex, Antigravity, OpenRouter and Groq, one shared `AGENTS.md`, and (second pull request) fallback between them with a scoreboard | reserved |
+| M94 | The component catalog: evidence looked up by exact configuration (technical roadmap G0) | reserved |
 
 <!-- review:milestone-numbers:end -->
 
