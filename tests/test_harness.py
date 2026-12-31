@@ -44,7 +44,7 @@ NOT_HARNESS = {
 }
 #: Module-level constants those files may hold; any other is a harness setting until shown otherwise.
 NOT_HARNESS_CONSTANTS = {"_OWNER_STATES", "_DONE_STATES", "T", "_BINDINGS", "_PROBES",
-                         "TIMEOUT", "CODEX_OFF", "AGY_DENY", "CLEARED", "ACCOUNT",  # M92: in the digest above
+                         "TIMEOUT", "CODEX_OFF", "AGY_DENY", "AGY_MESSAGE", "CLEARED", "ACCOUNT",  # M92: in the digest above
                          "ORDER", "REST"}  # M92: fallback.py, never in an evaluation
 
 
