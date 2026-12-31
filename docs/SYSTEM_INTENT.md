@@ -65,10 +65,11 @@ registry `soc.outputs`; `build` names none.
 `apb_decoder` itself is not in this repository. The tests simulate the wrapper on a
 small stand-in, `tests/fixtures/soc/apb_decoder_model.v`.
 
-## Adding a device
+## Adding a device or a CPU
 
 `register_device(name, DeviceKind(...))` adds a kind. The resolver names none. A
-test adds one and places it.
+test adds one and places it. `register_cpu(name)` does the same for a CPU; what it
+is made of is registered where the system is built (`register_core`).
 
 ## Limits
 

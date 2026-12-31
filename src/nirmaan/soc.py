@@ -30,7 +30,8 @@ _IRQS = range(1, 32)  # what the interrupt controller takes; 0 means no interrup
 
 #: Each preset, with the number of clocks its devices may be spread over.
 PRESETS = {"mcu32-sim": 1, "mcu32-dma-sim": 2}
-CPUS = ("picorv32", "serv")
+#: The CPUs an intent may name; :func:`register_cpu` adds one.
+CPUS: MutableMapping[str, str] = Registry("soc.cpus")
 
 
 class IntentError(ValueError):
@@ -61,6 +62,13 @@ def register_device(name: str, kind: DeviceKind) -> None:
     _DEVICES[name] = kind
 
 
+def register_cpu(name: str) -> None:
+    """Let an intent name this CPU. What it is made of is registered where the system is built."""
+    CPUS[name] = name
+
+
+register_cpu("picorv32")
+register_cpu("serv")
 for _name in ("apb_uart", "apb_timer", "apb_gpio", "apb_spi", "apb_i2c", "apb_watchdog"):
     register_device(_name, DeviceKind(bytes=4096, interrupts=True))
 register_device("apb_intc", DeviceKind(bytes=4096, controller=True, movable=False))
