@@ -147,6 +147,7 @@ new number. M1 to M42 are taken; see `docs/history/README.md`.
 | M92 | Other companies' models in a seat: runtimes for Codex, Antigravity, OpenRouter and Groq, one shared `AGENTS.md`, and (second pull request) fallback between them with a scoreboard | reserved |
 | M94 | The component catalog: evidence looked up by exact configuration (technical roadmap G0) | reserved |
 | M95 | System intent: a small system's description resolved into addresses and interrupts, and lowered to decoder, header and table (technical roadmap G1) | reserved |
+| M96 | Execution traces: a frozen record of what a RISC-V core did, a program loader and the comparison with Spike (technical roadmap C0) | reserved |
 
 <!-- review:milestone-numbers:end -->
 
