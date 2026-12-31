@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <title>Engineering evidence · IP Nirmaan</title>
+  <meta name="description" content="Inspect reference cases, reproducible checks and the limits of what they establish before starting a pilot." />
+  <link rel="canonical" href="https://ip.nirmaan.online/evidence/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="IP Nirmaan" />
+  <meta property="og:url" content="https://ip.nirmaan.online/evidence/" />
+  <meta property="og:title" content="Engineering evidence · IP Nirmaan" />
+  <meta property="og:description" content="Inspect reference cases, reproducible checks and the limits of what they establish before starting a pilot." />
+  <meta property="og:image" content="https://ip.nirmaan.online/og-image.png" />
+  <meta property="og:image:alt" content="IP Nirmaan" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- nirmaan.css is nirmaan.online's own stylesheet, copied unchanged, so every
+       shared component matches exactly; styles.css holds only what is IP Nirmaan's. -->
+  <link rel="stylesheet" href="/nirmaan.css" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <!-- Before first paint (the same script as nirmaan.online): apply a saved
+       theme choice, and opt in to motion only without a reduced-motion preference. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('nirmaan-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      root.classList.add('js');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion');
+      }
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+</head>
+<body class="page product-detail" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="navbar" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="/" aria-label="IP Nirmaan, home">
+      <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+      <span class="brand__word">IP Nirmaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <ul role="list">
+        <li><a href="/#idea">Idea</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#organization">Organization</a></li>
+        <li><a href="/#constitution">Constitution</a></li>
+        <li><a href="/veritriage/">VeriTriage</a></li>
+        <li><a href="/evidence/">Evidence</a></li>
+        <li><a href="/knowledge/">Knowledge</a></li>
+        <li><a href="/#partners">Partners</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Colour theme: match system">
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--system" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="1" y="4" width="1" height="1" style="--i:1"/><rect x="2" y="4" width="1" height="1" style="--i:2"/><rect x="3" y="4" width="1" height="1" style="--i:3"/><rect x="4" y="4" width="1" height="1" style="--i:4"/><rect x="0" y="3" width="1" height="1" style="--i:5"/><rect x="1" y="3" width="1" height="1" style="--i:6"/><rect x="4" y="3" width="1" height="1" style="--i:7"/><rect x="0" y="2" width="1" height="1" style="--i:8"/><rect x="1" y="2" width="1" height="1" style="--i:9"/><rect x="4" y="2" width="1" height="1" style="--i:10"/><rect x="0" y="1" width="1" height="1" style="--i:11"/><rect x="1" y="1" width="1" height="1" style="--i:12"/><rect x="4" y="1" width="1" height="1" style="--i:13"/><rect x="0" y="0" width="1" height="1" style="--i:14"/><rect x="1" y="0" width="1" height="1" style="--i:15"/><rect x="2" y="0" width="1" height="1" style="--i:16"/><rect x="3" y="0" width="1" height="1" style="--i:17"/><rect x="4" y="0" width="1" height="1" style="--i:18"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="4" y="4" width="1" height="1" style="--i:2"/><rect x="1" y="3" width="1" height="1" style="--i:3"/><rect x="2" y="3" width="1" height="1" style="--i:4"/><rect x="3" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="3" y="2" width="1" height="1" style="--i:8"/><rect x="4" y="2" width="1" height="1" style="--i:9"/><rect x="1" y="1" width="1" height="1" style="--i:10"/><rect x="2" y="1" width="1" height="1" style="--i:11"/><rect x="3" y="1" width="1" height="1" style="--i:12"/><rect x="0" y="0" width="1" height="1" style="--i:13"/><rect x="2" y="0" width="1" height="1" style="--i:14"/><rect x="4" y="0" width="1" height="1" style="--i:15"/></svg>
+        <svg class="glyph theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="1" y="4" width="1" height="1" style="--i:0"/><rect x="2" y="4" width="1" height="1" style="--i:1"/><rect x="3" y="4" width="1" height="1" style="--i:2"/><rect x="0" y="3" width="1" height="1" style="--i:3"/><rect x="1" y="3" width="1" height="1" style="--i:4"/><rect x="2" y="3" width="1" height="1" style="--i:5"/><rect x="0" y="2" width="1" height="1" style="--i:6"/><rect x="1" y="2" width="1" height="1" style="--i:7"/><rect x="0" y="1" width="1" height="1" style="--i:8"/><rect x="1" y="1" width="1" height="1" style="--i:9"/><rect x="2" y="1" width="1" height="1" style="--i:10"/><rect x="1" y="0" width="1" height="1" style="--i:11"/><rect x="2" y="0" width="1" height="1" style="--i:12"/><rect x="3" y="0" width="1" height="1" style="--i:13"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+      <button class="nav__burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+        <span class="nav__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="wrap menu__inner" aria-label="Mobile">
+    <ul class="menu__links" role="list">
+      <li><a href="/#idea">Idea</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#organization">Organization</a></li>
+      <li><a href="/#constitution">Constitution</a></li>
+      <li><a href="/veritriage/">VeriTriage</a></li>
+      <li><a href="/evidence/">Evidence</a></li>
+      <li><a href="/knowledge/">Knowledge</a></li>
+        <li><a href="/#partners">Partners</a></li>
+    </ul>
+    <div class="menu__foot">
+      <a class="btn menu__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a><p class="mono">nirmaansoftware@gmail.com</p>
+      <p class="mono">IP Nirmaan · Semiconductor IP</p>
+    </div>
+  </nav>
+</div>
+
+
+<main id="main" tabindex="-1">
+<section class="page-head" aria-labelledby="page-title">
+  <div class="page-head__grid" aria-hidden="true"></div>
+  <div class="wrap page-head__inner">
+    <div class="page-head__copy">
+      <nav aria-label="Breadcrumb" class="crumbs mono"><ol role="list"><li><a href="/">Home</a></li><li aria-current="page">Engineering evidence</li></ol></nav>
+      <p class="eyebrow">IP Nirmaan · Early stage</p>
+      <h1 class="page-head__title display" id="page-title">Engineering evidence</h1>
+      <p class="lede">Inspect reference cases, reproducible checks and the limits of what they establish before starting a pilot.</p>
+      <div class="actions"><a class="btn" href="/#partners">Become a design partner</a><a class="link-arrow" href="/">Explore the platform</a></div>
+    </div>
+  </div>
+</section>
+<section class="section" aria-labelledby="cases-title">
+  <div class="wrap">
+    <div class="section__head"><h2 class="section__title display" id="cases-title">Reference blocks and checks</h2><p class="section__text">The repository records reference-block tests and CI workflows. The design seats use scripted answers in these tests; this is not an autonomous design benchmark or a tapeout claim.</p></div>
+    <div class="detail-cards">
+      <article class="detail-card"><h3>AXI4-Lite register block</h3><p>Reference interface specification, RTL, testbench and formal checks. The end-to-end design workflow is described in <code>docs/DESIGN_AGENTS.md</code>.</p><p>Reproduce with <code>tests/test_axi4_lite_fixture.py</code>.</p></article>
+      <article class="detail-card"><h3>Synchronous FIFO</h3><p>Reference-model checks at depths 8 and 5, full and empty behavior, and unbounded formal properties. The fixture includes a deliberately wrong testbench.</p><p>Reproduce with <code>tests/test_sync_fifo_fixture.py</code>.</p><a href="/evidence/sync_fifo.v.txt" download>Download reference RTL</a><a href="/evidence/sync_fifo_tb.v.txt" download>Download reference testbench</a></article>
+      <article class="detail-card"><h3>Round-robin arbiter and APB register block</h3><p>Grant rotation, formal bounded-wait properties, APB strobes and unmapped-response checks.</p><p>Reproduce with <code>tests/test_rr_arbiter_fixture.py</code> and <code>tests/test_apb_regs_fixture.py</code>. The fixture design and test strategy are documented in <code>docs/IP_BLOCKS.md</code>.</p></article>
+    </div>
+  </div>
+</section><section class="section" aria-labelledby="reproduce-title">
+  <div class="wrap">
+    <div class="section__head"><h2 class="section__title display" id="reproduce-title">Reproduce the reference flow</h2><p class="section__text">Run from a repository checkout with the required open-source EDA tools installed. A skipped test is not a passing tool run.</p></div>
+    <div class="detail-cards">
+      <article class="detail-card"><h3>Install and test</h3><pre tabindex="0"><code>python -m pip install -e ".[dev]"
+python -m pytest tests/test_sync_fifo_fixture.py
+python -m pytest tests/test_nirmaan_more_blocks.py</code></pre><p>Required tools depend on the test: Verilator, Icarus Verilog, Yosys, SymbiYosys and Yices. See <code>context.md</code> and <code>docs/IP_BLOCKS.md</code>.</p></article>
+      <article class="detail-card"><h3>What the records establish</h3><p>Reference fixtures and their checks exercise the workflow, including failed checks and human gates. The physical-design CI workflow covers small blocks; consult <code>docs/PD_FINAL.md</code> for scope.</p><p>These records do not establish a commercial delivery or independent AI design capability.</p></article>
+      <article class="detail-card"><h3>What still needs measurement</h3><ul><li>Repeatable live RTL generation pass rates and failure records.</li><li>Functional coverage results tied to a defined verification plan.</li><li>Regression diagnosis agreement and debug time against a stated baseline.</li></ul><p>No measured aggregate numbers are published here.</p></article>
+    </div>
+  </div>
+</section><section class="section" aria-labelledby="next-title">
+  <div class="wrap">
+    <div class="section__head"><h2 class="section__title display" id="next-title">From reference cases to pilot work</h2><p class="section__text">A small-block pilot is not a customer delivery today. We are seeking design partners to evaluate real requirements under written terms.</p></div>
+    <div class="actions"><a class="btn" href="/#partners">Request a small-block pilot</a><a class="link-arrow" href="/veritriage/">Explore the VeriTriage example</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--lockup" href="/" aria-label="IP Nirmaan Semiconductor IP, home">
+          <svg class="logo brand__mark" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M0 0h1v5H0zM4 0h1v5H4zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3z"/></svg>
+          <span class="brand__stack">
+            <span class="brand__word">IP Nirmaan</span>
+            <span class="brand__descriptor">Semiconductor IP</span>
+          </span>
+        </a>
+        <p class="footer__blurb">A semiconductor IP company modeled as software: an organization that plans, routes, reviews, and gates the work, with evidence behind every claim.</p>
+        <ul class="footer__social" role="list">
+          <li><a href="https://x.com/Nirmaansoftware" rel="noopener noreferrer" target="_blank">X · @Nirmaansoftware<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="IP Nirmaan">
+        <p class="footer__heading mono">IP Nirmaan</p>
+        <ul role="list">
+          <li><a href="/#idea">Idea</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#organization">Organization</a></li>
+          <li><a href="/#constitution">Constitution</a></li>
+          <li><a href="/veritriage/">VeriTriage</a></li>
+          <li><a href="/evidence/">Evidence</a></li>
+          <li><a href="/knowledge/">Knowledge</a></li>
+        <li><a href="/#partners">Partners</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Nirmaan">
+        <p class="footer__heading mono">Nirmaan</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/">nirmaan.online</a></li>
+          <li><a href="https://www.nirmaan.online/services.html">Services</a></li>
+          <li><a href="https://www.nirmaan.online/projects.html">Projects</a></li>
+          <li><a href="https://www.nirmaan.online/process.html">Process</a></li>
+          <li><a href="https://www.nirmaan.online/technology.html">Technology</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading mono">Start</p>
+        <ul role="list">
+          <li><a href="https://www.nirmaan.online/contact.html">Talk to us</a></li>
+          <li><a href="mailto:nirmaansoftware@gmail.com">nirmaansoftware@gmail.com</a></li><li><a href="https://wa.me/919493833697" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span><span class="visually-hidden">(opens WhatsApp)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__base mono">
+      <span>© 2026 Nirmaan</span>
+      <span>Built by Nirmaan</span>
+      <span class="footer__legal"><a href="https://www.nirmaan.online/privacy.html">Privacy</a> <a href="https://www.nirmaan.online/terms.html">Terms</a></span>
+      <span class="footer__source">All rights reserved. <a href="https://github.com/nirmaansoftware/ip-nirmaan" rel="noopener">Source on GitHub</a></span>
+      <a href="#top" class="footer__top" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" data-dock aria-label="Quick actions" role="region">
+  <a class="btn dock__cta" href="https://www.nirmaan.online/contact.html">Talk to us <svg class="glyph btn__arrow" viewBox="0 0 5 5" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="2" y="4" width="1" height="1" style="--i:0"/><rect x="3" y="3" width="1" height="1" style="--i:1"/><rect x="0" y="2" width="1" height="1" style="--i:2"/><rect x="1" y="2" width="1" height="1" style="--i:3"/><rect x="2" y="2" width="1" height="1" style="--i:4"/><rect x="3" y="2" width="1" height="1" style="--i:5"/><rect x="4" y="2" width="1" height="1" style="--i:6"/><rect x="3" y="1" width="1" height="1" style="--i:7"/><rect x="2" y="0" width="1" height="1" style="--i:8"/></svg></a>
+  <a class="dock__link" href="/#how">How it works</a>
+</div>
+
+</body>
+</html>

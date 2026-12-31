@@ -58,6 +58,49 @@
   /* Sized so the graph labels sit near body-text size. */
   .graph { max-width: 38rem; margin-inline: auto; }
 
+  /* The homepage shows the engineering flow instead of a second oversized mark. */
+  .hero--workflow .hero__grid-fallback { display: block; }
+  .hero--workflow .hero__inner { min-height: 0; padding-block: clamp(2.5rem, 5vw, 5rem); pointer-events: auto; }
+  .hero--workflow .hero__title { font-size: min(clamp(2.2rem, 1.2rem + 3vw, 4.5rem), 12cqi); }
+  .hero--workflow .hero__side { align-self: center; order: 0; }
+  .hero-workflow { min-width: 0; border: 1px solid var(--line-2); padding: var(--s3); background: var(--paper); }
+  .hero-workflow ol { display: grid; gap: var(--s1); margin: var(--s2) 0; }
+  .hero-workflow li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s2); align-items: center; padding: var(--s2); border: 1px solid var(--line-2); }
+  .hero-workflow li > span { color: var(--blue); font: 500 0.875rem var(--mono); }
+  .hero-workflow li p, .hero-workflow__note, .partner-note { color: var(--ink-2); font-size: var(--fs-small); }
+  .hero-workflow li:last-child { border-color: var(--blue); }
+  .page--home:has(.hero--workflow) .section { padding-block: clamp(2.5rem, 5vw, 5rem); }
+  .page--home:has(.hero--workflow) .section__head { margin-bottom: var(--s4); }
+  .page--home:has(.hero--workflow) .build { margin-bottom: 0; }
+  .partner-note { margin-top: var(--s2); max-width: 70ch; }
+  .product-detail .section { padding-block: clamp(2.5rem, 5vw, 5rem); }
+  .product-detail .page-head__inner { min-height: 0; padding-block: var(--s6); }
+  .product-detail .page-head__title { font-size: clamp(2.4rem, 6vw, 5rem); }
+  .product-detail .page-head__title .line { white-space: normal; }
+  .product-detail .page-head__copy { min-width: 0; }
+  .detail-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--s3); }
+  .detail-card { border: 1px solid var(--line-2); background: var(--paper-2); padding: var(--s3); display: grid; gap: var(--s2); align-content: start; min-width: 0; }
+  .detail-card h3 { font-size: var(--fs-h3); font-family: var(--display); }
+  .detail-card p, .detail-card li { color: var(--ink-2); overflow-wrap: anywhere; }
+  .detail-card ul { list-style: disc; padding-left: 1.25rem; display: grid; gap: var(--s1); }
+  .detail-card pre { overflow-x: auto; white-space: pre; }
+  .detail-card a { overflow-wrap: anywhere; }
+  .route-filter { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: end; }
+  .route-filter[hidden], .kroute [hidden] { display: none; }
+  .route-filter label { display: grid; gap: var(--s1); flex: 1 1 12rem; }
+  .route-filter :is(input, select) { width: 100%; min-height: 2.75rem; padding: 0.5rem; border: 1px solid var(--line-2); color: var(--ink); background: var(--paper); }
+  .route-filter output { flex-basis: 100%; color: var(--ink-2); }
+  .route-progress { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s3); padding: var(--s2); border: 1px solid var(--line-2); }
+  .route-progress[hidden], .route-mark[hidden] { display: none; }
+  .route-progress p { flex-basis: 100%; color: var(--ink-2); font-size: var(--fs-small); }
+  .route-progress label, .route-mark { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; }
+  .route-progress input, .route-mark input { appearance: auto; width: 1.15rem; height: 1.15rem; accent-color: var(--blue); }
+  .route-mark { margin-left: 0.65rem; font-size: var(--fs-small); color: var(--ink-2); }
+  .product-detail .page-head__inner { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 60rem) {
+    .hero--workflow .hero__inner { align-content: start; }
+  }
+
   /* ---- Terminal ---- */
   .term { min-width: 0; }
   .term__bar {
@@ -105,10 +148,10 @@
   }
   .rung__state::before { content: ""; width: 0.6rem; height: 0.6rem; background: currentColor; flex: none; }
   .rung__need { font-size: var(--fs-small); color: var(--ink-2); }
-  .ladder__track { position: relative; height: 1px; margin-top: var(--s3); background: var(--line-2); }
+  .ladder__track { position: relative; height: 11px; margin-top: var(--s3); overflow: clip; background: linear-gradient(var(--line-2), var(--line-2)) center / 100% 1px no-repeat; }
   /* The token rides a full-width rail, so moving the rail by 25% of its own
      width moves the token exactly one rung. Resting state: the top rung. */
-  .ladder__token { position: absolute; left: 0; right: 0; top: -5px; height: 11px; transform: translateX(75%); }
+  .ladder__token { position: absolute; left: 0; right: 0; top: 0; height: 11px; transform: translateX(75%); }
   .ladder__token::before { content: ""; position: absolute; left: calc(12.5% - 5px); width: 11px; height: 11px; background: var(--blue); }
   .ladder__refusal { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75em; color: var(--ink-2); font-size: var(--fs-small); }
   .refused {

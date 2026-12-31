@@ -3,11 +3,13 @@
 The IP Nirmaan landing page, built from `docs/LANDING_PAGE_BRIEF.md`, and the
 knowledge section at `/knowledge/`.
 
-Three files, self-hosted fonts and icons; no build step, no dependencies, no tracking, and no third-party requests:
+Static HTML, self-hosted fonts and icons; no build step, no dependencies, no server-side tracking, and no third-party requests:
 
 | File | Role |
 |---|---|
 | `index.html` | All content. Every number and every line of the plan is in the HTML, so the page is complete without JavaScript. |
+| `veritriage/index.html`, `evidence/index.html` | Product details, a captured deterministic AXI fixture analysis, reproducible reference checks and honest pilot boundaries. |
+| `knowledge/route-filter.js` | Local search, level filtering and optional completion marks on the Knowledge overview; only completion marks use browser storage and can be cleared. No account or network request. |
 | `stats.json` | The numbers on the stat tiles, generated at release by `scripts/status.py --release`. |
 | `nirmaan.css`, `site.js`, `hero.js` | **nirmaan.online's own files, copied unchanged** (`nirmaansoftware/Nirmaan`: `styles.css`, `site.js`, `hero.js`). They give this site the same tokens, type, nav, phone menu, theme toggle, buttons, section heads, cards, hero and falling-blocks N, scroll scene engine, closing band, footer and phone dock, so the two sites cannot drift. Change them there first, then copy them here. |
 
@@ -90,9 +92,9 @@ preference, and every animated rule is scoped to it (a test checks this).
 
 | Piece | What moves | Why |
 |---|---|---|
-| Hero | The Nirmaan N assembles from falling blocks, bottom row first, and the grid lights under the pointer (or ripples from a tap). The headline rises line by line; the command is typed, then the plan (already on screen in dim grey) lights up line by line and each GATE stamps in | It is the product's real output, arriving the way it does in a terminal |
+| Hero | A static engineering workflow replaces the oversized mark. The command is typed, then the plan (already on screen in dim grey) lights up line by line and each GATE stamps in | The flow is illustrative; the terminal is real planning output |
 | Assurance ladder | A token climbs planned, executed, verified, approved; each rung latches as it arrives; then a self-approval is refused | "Planned is not done" and "an AI cannot approve its own work", shown rather than told |
-| How it works | A pinned scene scrubbed by scroll: the requirement arrives, splits into features and a written assumption, seven tasks route to their owners, each moves planned, executed, verified (gates: awaits human, approved), every change drops a block into the audit trail, and the deliverable closes it. Phones show only the step being told and zoom the scene to fit | The whole product in one story, at the reader's pace. Written in its finished state, so without motion it is one complete diagram |
+| How it works | A complete diagram in normal page flow; the scroll-pinned scene is no longer used on this page | Every step and illustration is readable with or without motion |
 | Organization | Stats count up to their real values; the org chart's root lands, the trunk draws, divisions drop in | Built from the top down, like the org itself |
 | VeriTriage | Inputs appear, edges draw, evidence nodes land, the top cause fills | Evidence first, conclusion last. Captioned as an illustration |
 
