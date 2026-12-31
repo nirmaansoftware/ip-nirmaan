@@ -30,14 +30,14 @@ All three are technical. Write for engineers: concrete, specific, and without hy
 
 A shorter tagline for the hero: **"A semiconductor IP company, as software."**
 
-On the page (2026-09-28) the hero headline reads **"Chip IP, built as software."**, with "Semiconductor IP" in the label above it. Each line then fits nirmaan.online's headline rule, so both sites' headlines are the same size; any line containing "semiconductor" is too wide for it.
+The homepage keeps "Chip IP, built as software." and clarifies the platform and its current early-stage scope. The final workflow diagram is explicitly illustrative; the real planning output remains separate.
 
 ## 4. Sections, in order
 
 ### Hero
-- Tagline, the one-sentence pitch, and two buttons: **Talk to us** (the nirmaan.online contact page) and **See how it works** (scrolls down).
+- Tagline, the platform pitch, and two buttons: **Become a design partner** (the on-page partner section) and **See a real plan** (the terminal example).
 - The page links to the source once, in the footer ("All rights reserved. Source on GitHub."; it follows the founder decision of 2026-10-30, recorded in `council/records/2026-10-18-capability-buildout.md`), never from the hero, the navigation or a call to action (founder decision, 2026-10-16, replacing the 2026-09-28 decision not to link it).
-- One visual: an excerpt of a real plan tree (sample in section 6), styled as a terminal.
+- The shared falling-blocks N in the hero, with an excerpt of a real plan tree (sample in section 6) immediately below, styled as a terminal.
 
 ### The idea
 Three short points:
@@ -87,7 +87,7 @@ Be honest and specific:
 After Status, before Design partners. One short teaser for the knowledge section (`/knowledge/`): eyebrow "Knowledge", title "How chips are made, designed and sold.", one line of text and a "Read the explainers" link. The explainers themselves follow `site/README.md` ("Knowledge section").
 
 ### Design partners
-After Knowledge. Follows `council/records/2026-10-16-commercial-model-and-design-partners.md`, which holds the exact copy. No price. No partner is named without their written consent. One call to action, "Talk to us". Status says "We have no design partners yet." until one has signed.
+After Knowledge. Follows `council/records/2026-10-16-commercial-model-and-design-partners.md`, which holds the exact copy. No price. No partner is named without their written consent. One call to action, "Request a design partner pilot", opens a prefilled email asking only for a non-confidential summary. Status says "We have no design partners yet." until one has signed.
 
 ### Footer
 "Talk to us", a link back to `nirmaan.online`, privacy and terms, and "Built by Nirmaan".
@@ -132,3 +132,9 @@ The assurance ladder, as a visual: `planned -> executed -> verified -> approved`
 - Light and dark mode.
 - Accessible: sufficient contrast, keyboard navigable, and animations off under `prefers-reduced-motion`.
 - DNS: a CNAME record for `ip` on `nirmaan.online`, pointing at the host.
+
+## Proposed supporting pages
+
+- `/veritriage/`: input formats, evidence and reasoning, the reproducible AXI timeout test fixture, and the offline pilot. The example reports actual deterministic analysis output, not a simulator run or measured diagnosis accuracy.
+- `/evidence/`: reference-block scope, exact downloadable fixture files, test commands and known limits. No aggregate performance numbers or customer-delivered IP claims.
+- Knowledge home: direct A to Z search, local title and level filtering, optional completion marks that reset on reload.

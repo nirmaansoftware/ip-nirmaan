@@ -1,0 +1,36 @@
+{
+  "input": "tests/fixtures/axi_timeout.log",
+  "classification": "timeout",
+  "rule_confidence": 85,
+  "evidence": [
+    {
+      "line": 7,
+      "snippet": "UVM_ERROR /tb/watchdog.sv(31) @ 10000000: uvm_test_top.env.wdog [WDOG] Watchdog timeout hit while read response outstanding for addr 0x40",
+      "node_id": "ev-8107973e67ec"
+    },
+    {
+      "line": 8,
+      "snippet": "UVM_FATAL /tb/watchdog.sv(35) @ 10000000: uvm_test_top.env.wdog [WDOG] Timeout, ending simulation",
+      "node_id": "ev-d61d8c4f98f1"
+    }
+  ],
+  "graph": {
+    "nodes": 5,
+    "edges": 1
+  },
+  "top_pattern": "axi.no-response-after-accept",
+  "pattern_score": 1.0,
+  "reached_states": [
+    "Address issued",
+    "Address accepted",
+    "Outstanding"
+  ],
+  "stopped_at": "Response",
+  "suggested_signals": [
+    "ARVALID",
+    "ARREADY",
+    "RVALID",
+    "RREADY",
+    "RLAST"
+  ]
+}

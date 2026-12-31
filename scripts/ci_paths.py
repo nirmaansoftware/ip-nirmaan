@@ -58,6 +58,7 @@ DENY: dict[str, str] = {
 FAST_TESTS: dict[str, str] = {
     "tests/test_knowledge_*.py": "the knowledge site, its sources, scripts, catalog and templates",
     "tests/test_landing_site.py": "the static site",
+    "tests/test_site_transformation.py": "homepage, Knowledge, product pages and evidence fixtures",
     "tests/test_status_docs.py": "docs/ROADMAP.md, docs/history/, docs/WHOLE_FLOW.md, docs/whole_flow/, site/stats.json, "
                                  "site/index.html (through scripts/status.py and scripts/history.py) and "
                                  "tests/test_landing_site.py's source",

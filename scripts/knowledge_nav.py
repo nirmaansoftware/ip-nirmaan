@@ -557,14 +557,24 @@ def write_home(cat: Catalog) -> tuple[Path, str]:
         cards.append(card(d, url(track.slug), track.label, f"{count} lesson{'s' * (count != 1)}", track.tagline,
                           text, "Open track", track.glyph))
     route = "\n".join(f'      <li>\n        <h3 class="kroute__course"><a href="{url(c.slug)}">{esc(c.title)}</a></h3>\n'
-                      f'        <p class="kroute__meta mono">{course_meta(c)}</p>\n{lesson_list(c.lessons, False)}\n'
+                      f'        <p class="kroute__meta mono">{course_meta(c)}</p>\n{lesson_list(c.lessons, False, filterable=True)}\n'
                       "      </li>" for c in published(cat))
     page = set_tabs(path.read_text(encoding="utf-8"), shell_tabs(cat, "/knowledge/"))
     page = fill(page, "tracks", grid(cards))
     page = fill(page, "route", '<section class="section" aria-labelledby="route-title">\n  <div class="wrap">\n'
                 '    <div class="section__head">\n      <h2 class="section__title display" id="route-title">'
                 'Suggested route</h2>\n      <p class="section__text">Every published lesson, course by course, in the'
-                ' order we suggest.</p>\n    </div>\n    <ol class="kroute" role="list">\n' + route
+                ' order we suggest.</p>\n    </div>\n    <div class="route-filter" role="search" data-route-filter hidden>\n'
+                '      <label for="route-q">Search lessons<input id="route-q" type="search" autocomplete="off" /></label>\n'
+                '      <label for="route-level">Learning level<select id="route-level"><option value="">All levels</option>'
+                '<option value="A">Anyone</option><option value="S">Students</option><option value="E">Engineers</option>'
+                '</select></label>\n      <output aria-live="polite"></output>\n    </div>\n'
+                '    <div class="route-progress" data-route-progress hidden>\n'
+                '      <label><input type="checkbox" id="route-progress-toggle" /> Show completion checkboxes</label>\n'
+                '      <p>Marks reset when you reload this page.</p>\n'
+                '      <output aria-live="polite"></output><button type="button" class="replay">Clear marks</button>\n'
+                '    </div>\n'
+                '    <ol class="kroute" id="lesson-route" role="list">\n' + route
                 + "\n    </ol>\n  </div>\n</section>")
     c = next(iter(published(cat)), None)
     first = (url(c.slug), "Start with the first course", c.title, c.tagline) if c else None
@@ -596,14 +606,16 @@ def write_track(cat: Catalog, i: int) -> tuple[Path, str]:
     return path, fill(page, "end", shell_end(prev, nxt))
 
 
-def lesson_list(lessons, detail: bool, indent: str = "        ") -> str:
+def lesson_list(lessons, detail: bool, indent: str = "        ", filterable: bool = False) -> str:
     """Lessons with their reading time, or "Coming soon" and no link if not yet live; on a course page also
     their level label and tagline."""
     def head(x: Lesson) -> str:
         if x.status != "live":
             return f'{esc(x.title)} <span class="kroute__time">Coming soon'
         return f'<a href="{x.url}">{esc(x.title)}</a> <span class="kroute__time">{about(minutes(x))}'
-    items = "\n".join(f"{indent}  <li>{head(x)}"
+    def attrs(x: Lesson) -> str:
+        return f' data-lesson-level="{x.level}"' if filterable else ""
+    items = "\n".join(f"{indent}  <li{attrs(x)}>{head(x)}"
                       + (f' · {LEVELS[x.level]}</span><span class="kroute__tag">{esc(x.tagline)}</span>' if detail
                          else "</span>") + "</li>" for x in lessons)
     return f'{indent}<ol class="kroute__lessons" start="{lessons[0].number}">\n{items}\n{indent}</ol>'
@@ -654,7 +666,7 @@ def write_course(cat: Catalog, course: Course, home: str) -> tuple[Path, str]:
 
 
 def write_sitemap(cat: Catalog) -> tuple[Path, str]:
-    urls = ["/", "/knowledge/"] + [url(t.slug) for t in cat.tracks]
+    urls = ["/", "/veritriage/", "/evidence/", "/knowledge/"] + [url(t.slug) for t in cat.tracks]
     urls += [u for c in published(cat) for u in [url(c.slug), *(x.url for x in c.live)]]
     urls += learner_urls(cat)
     return SITE / "sitemap.xml", ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/'

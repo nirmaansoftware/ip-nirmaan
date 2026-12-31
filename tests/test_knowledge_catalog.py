@@ -134,7 +134,7 @@ def _sitemap_urls() -> list[str]:
 
 
 def test_sitemap_is_exactly_the_live_pages() -> None:
-    live = ["/", "/knowledge/", *(f"/knowledge/{t.slug}/" for t in CAT.tracks)]
+    live = ["/", "/veritriage/", "/evidence/", "/knowledge/", *(f"/knowledge/{t.slug}/" for t in CAT.tracks)]
     for course in CAT.courses.values():
         if course.published:
             live += [f"/knowledge/{course.slug}/", *(lesson.url for lesson in course.live)]
