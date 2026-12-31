@@ -75,16 +75,17 @@ def _effects(text: str, instruction: int, number: int) -> dict:
         elif data:  # Spike writes as many digits as were stored
             memory += access(int(address, 16), len(data) // 2, int(data, 16))
         else:
-            memory += _load(int(address, 16), instruction, number)
+            memory += _load(int(address, 16), instruction, number, register)
     if text[at:].strip():
         raise TraceError(f"line {number}: {text[at:].strip()!r} is not understood")
     return {"register_write": register, "csrs": tuple(csrs), "memory": tuple(memory)}
 
 
-def _load(address: int, instruction: int, number: int) -> tuple[Access, ...]:
+def _load(address: int, instruction: int, number: int, register: Register | None) -> tuple[Access, ...]:
     """Spike does not say how many bytes a load reads; the instruction does."""
-    if instruction & 3 != 3:  # 16 bits: c.fld and c.fldsp, c.lw and c.lwsp. 3 is c.flw in RV32 and c.ld in RV64, so it stays unknown
-        size = {1: 8, 2: 4}.get(instruction >> 13) if instruction & 1 == 0 else None
+    if instruction & 3 != 3:  # 16 bits: c.fld and c.fldsp, c.lw and c.lwsp. 3 is c.ld in RV64, and c.flw in RV32, which writes a register f
+        long = 8 if register and register.name.startswith("x") else 4 if register else None
+        size = {1: 8, 2: 4, 3: long}.get(instruction >> 13) if instruction & 1 == 0 else None
         if size:
             return access(address, size)
     if instruction & 0x7F not in _SIZED_BY_FUNCT3:
