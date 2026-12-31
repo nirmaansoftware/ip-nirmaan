@@ -75,6 +75,8 @@ It was written apart from Spike, and agrees with it on every event of the progra
 ## Limits
 
 - Integer instructions, and the loads, stores and atomics whose size stands in
-  `funct3`. A compressed load in Spike's log is refused until a core needs it.
+  `funct3`, and the compressed loads `c.lw`, `c.lwsp`, `c.fld` and `c.fldsp`. The
+  encoding that is `c.flw` in RV32 and `c.ld` in RV64 is refused in Spike's log,
+  because the log does not say which of the two it is.
 - One hart. Traces of several harts cannot be compared one after another.
 - The loader takes linked little-endian programs. It does not relocate.
