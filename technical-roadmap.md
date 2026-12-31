@@ -322,7 +322,7 @@ These are work packages for future pull requests. Start with the first unchecked
 - [x] **G1.2, platform and firmware.** Emit the timer address, IRQ constants, C header, integration table and decode wrapper. Run the relocation test.
 - [x] **S0.1, integration.** Connect PicoRV32, boot firmware and test UART, timer, GPIO and holes. Repeat on SERV without a hand-edited wrapper.
 - [x] **F1.1, DV.** Build a passive AXI4 checker and scoreboard. Detect dropped final beats, swapped responses and premature ID reuse under stalls.
-- [ ] **F1.2, fabric.** Implement decoder, arbiter and 2-by-2 crossbar in that order. Include a slow target and simultaneous independent traffic.
+- [x] **F1.2, fabric.** Implement decoder, arbiter and 2-by-2 crossbar in that order. Include a slow target and simultaneous independent traffic.
 - [x] **C0.1, CPU and DV.** Freeze the trace schema and RV64 program loader. Prove that the comparison harness rejects a wrong register value, a missing event and a wrong-path store.
 - [ ] **P0.1, CPU.** Generate and test rename, free list and ROB at two sizes. Integrate the delayed-load demonstration before speculative optimization.
 - [ ] **S1.1, integration and physical design.** Close the two-clock DMA example in simulation, then produce independent board and layout records.
