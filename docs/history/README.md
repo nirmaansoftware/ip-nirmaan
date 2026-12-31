@@ -154,6 +154,7 @@ The original preface of the section:
 - [M91-compile-screen](M91-compile-screen.md): Milestone 91 - The compile screen: what C a job compiles may pull in, refused before anything compiles
 - [M92-other-models](M92-other-models.md): Milestone 92 - Other companies' models in a seat
 - [M94-component-catalog](M94-component-catalog.md): Milestone 94 - The component catalog
+- [M95-system-intent](M95-system-intent.md): Milestone 95 - System intent
 
 ## Before M43
 

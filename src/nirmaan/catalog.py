@@ -19,7 +19,9 @@ from collections.abc import Iterable
 from pathlib import Path, PurePosixPath
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from nirmaan import strict_json
 
 _Text = Annotated[str, Field(min_length=1)]
 _STRICT = ConfigDict(frozen=True, extra="forbid", strict=True)
@@ -160,15 +162,6 @@ def reconcile(wanted: Iterable[Key], known: Catalog, reports: Path) -> Inventory
 
 def load(path: Path | str) -> Catalog:
     try:
-        return Catalog.model_validate(json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=_object))
-    except (json.JSONDecodeError, UnicodeDecodeError, ValidationError) as error:
+        return Catalog.model_validate(strict_json.loads(Path(path).read_text(encoding="utf-8")))
+    except ValueError as error:  # also a wrong encoding, JSON that does not parse, and pydantic's own error
         raise CatalogError(f"{path}: {error}") from error
-
-
-def _object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-    seen: dict[str, Any] = {}
-    for name, value in pairs:
-        if name in seen:
-            raise CatalogError(f"{name!r} is written twice in one object")
-        seen[name] = value
-    return seen

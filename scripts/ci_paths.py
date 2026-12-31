@@ -58,6 +58,7 @@ DENY: dict[str, str] = {
 FAST_TESTS: dict[str, str] = {
     "tests/test_technical_roadmap.py": "the technical roadmap parent and child plans, fixtures and native routes",
     "tests/test_nirmaan_catalog.py": "the catalog reader against the technical roadmap's synthetic records and queries",
+    "tests/test_nirmaan_soc.py": "the system resolver on the technical roadmap's two systems",
     "tests/test_nirmaan_inventory.py": "the catalog reader against the technical roadmap's component contract",
     "tests/test_knowledge_*.py": "the knowledge site, its sources, scripts, catalog and templates",
     "tests/test_landing_site.py": "the static site",
