@@ -21,19 +21,38 @@ different configuration.
 
 There is no nearest size and no latest revision.
 
+## Reconciling
+
+`reconcile(wanted, catalog, folder)` answers for a whole list of configurations
+and lists the records nobody asked for (`extra`).
+
+A record in a catalog that is not synthetic carries `evidence`: the report's path
+and SHA-256, the tool, its version, the command and the result. When the report in
+`folder` is missing or has other bytes, the answer is `unknown` with that reason. A
+match hands over the evidence with its result, which may be `fail`: reading the
+result is the caller's job.
+
+Every `unknown` says why. For a missing record it names the first part of the key
+at which no record is left, so "no such block" and "not at this size" differ.
+
 ## What the reader refuses
 
 A name written twice in one object, an unknown or missing field, an empty text, a
-parameter that is not an integer (`true` and `32.0` are not), a record with neither
-a fixture nor a reason, and two records for one key, even when they agree. The
-whole file is refused, so no answer comes from a catalog that contradicts itself.
+parameter that is not an integer of 0 or more (`true` and `32.0` are not), a report
+outside the folder, a fixture in a catalog that is not synthetic, a record with
+neither a fixture nor evidence nor a reason, and two records for one key, even when
+they agree. The whole file is refused, so no answer comes from a catalog that
+contradicts itself.
+
+## What real blocks changed in the contract
+
+`contracts/component.schema.json` asked for at least one parameter, each of 1 or
+more. Real blocks have options that are off (0) and some have no parameter at all.
+Both are allowed now. The empty set is a key like any other: it matches no record
+that has parameters.
 
 ## Limits
 
-- It reads the synthetic format of `docs/technical-roadmap/catalog-cases.json`
-  only, and refuses a file that is not marked synthetic. A `fixture_id` is not
-  evidence. Real records must also bind the report's bytes, the tool's version,
-  the command and the outcome.
-- `contracts/component.schema.json` asks for parameters of 1 or more. The reader
-  takes any integer, because real blocks use 0 (an option switched off, a reset
-  value). Which of the two is right is to be settled in G0.2.
+A digest shows that a report is the one recorded, not that its tool ran or that its
+claim is right. Records of private blocks, and the script that writes them, stay in
+the private repository.

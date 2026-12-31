@@ -21,10 +21,9 @@
     },
     "parameters": {
       "type": "object",
-      "minProperties": 1,
       "additionalProperties": {
         "type": "integer",
-        "minimum": 1
+        "minimum": 0
       }
     },
     "target": {
