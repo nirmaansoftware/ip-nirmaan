@@ -8,12 +8,13 @@ import json
 import stat
 import urllib.error
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from nirmaan.runtime import available_runtimes, get_runtime, other_models
 from nirmaan.runtime.model import NO_CALL
-from nirmaan.runtime.other_models import AGY_DENY, CODEX_OFF, AntigravityLLM, CodexLLM, groq, openrouter, read_key
+from nirmaan.runtime.other_models import AGY_DENY, AGY_MESSAGE, CODEX_OFF, AntigravityLLM, CodexLLM, groq, in_parts, openrouter, read_key
 from nirmaan.runtime.prompt import WorkPrompt
 
 CODEX_OK = "\n".join([
@@ -79,6 +80,37 @@ def test_antigravity_denies_every_action_by_name(prompt, tmp_path):
     rules = json.loads(argv[argv.index("--settings") + 1])["permissions"]
     assert rules == {"allow": [], "ask": [], "deny": list(AGY_DENY)} and "*" not in rules["deny"]
     assert "--dangerously-skip-permissions" not in argv and argv[-1] == f"-p={prompt.render()}"
+
+
+def _result(text: str, status: str = "SUCCESS") -> str:
+    return json.dumps({"event": "result", "result": {"status": status, "response": text, "error": "quota exhausted",
+                                                     "usage": {"input_tokens": 40, "output_tokens": 7}}},
+                      separators=(",", ":")) + "\n"
+
+
+def test_a_long_prompt_reaches_antigravity_whole_in_parts(tmp_path):
+    text = "".join(f"line {i} \u20b9\n" for i in range(25_000)) + "x" * (AGY_MESSAGE + 5)
+    long = SimpleNamespace(render=lambda: text)
+    count = len(in_parts(text, AGY_MESSAGE))
+    program, record = _program(tmp_path, '{"event":"init"}\n' + _result("OK") * (count - 1) + _result("the answer"))
+    done = AntigravityLLM(executable=program).complete(long)
+    call = json.loads(record.read_text())
+    sent = [json.loads(line)["message"]["content"] for line in call["stdin"].splitlines()]
+    assert (done.text, done.error, done.input_tokens) == ("the answer", None, 40)
+    assert "".join(m.split("\n\n", 1)[1] for m in sent) == text and len(sent) == count > 2
+    assert all(len(m.encode()) < 191_000 for m in sent) and call["argv"][-1] == "-p="
+    assert json.loads(call["argv"][call["argv"].index("--settings") + 1])["permissions"]["deny"] == list(AGY_DENY)
+
+
+@pytest.mark.parametrize("stdout, says", [
+    (_result("OK"), "answered 1 of the 2 parts"),
+    ("", "answered 0 of the 2 parts"),
+    (_result("OK") + _result("", "ERROR"), "quota exhausted"),
+])
+def test_a_long_prompt_that_did_not_arrive_whole_is_a_failure(tmp_path, stdout, says):
+    long = SimpleNamespace(render=lambda: "y" * (AGY_MESSAGE + 1))
+    done = AntigravityLLM(executable=_program(tmp_path, stdout)[0]).complete(long)
+    assert done.text == "" and says in done.error
 
 
 @pytest.mark.parametrize("llm, stdout, says", [
