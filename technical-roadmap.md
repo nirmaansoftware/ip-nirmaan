@@ -324,8 +324,23 @@ These are work packages for future pull requests. Start with the first unchecked
 - [x] **F1.1, DV.** Build a passive AXI4 checker and scoreboard. Detect dropped final beats, swapped responses and premature ID reuse under stalls.
 - [x] **F1.2, fabric.** Implement decoder, arbiter and 2-by-2 crossbar in that order. Include a slow target and simultaneous independent traffic.
 - [x] **C0.1, CPU and DV.** Freeze the trace schema and RV64 program loader. Prove that the comparison harness rejects a wrong register value, a missing event and a wrong-path store.
-- [ ] **P0.1, CPU.** Generate and test rename, free list and ROB at two sizes. Integrate the delayed-load demonstration before speculative optimization.
+- [x] **P0.1, CPU.** Generate and test rename, free list and ROB at two sizes. Integrate the delayed-load demonstration before speculative optimization.
 - [ ] **S1.1, integration and physical design.** Close the two-clock DMA example in simulation, then produce independent board and layout records.
+
+State on 2027-01-01. The hardware is in the private repository. Everything below was checked in simulation and by proofs, most of them for a limited number of cycles. Nothing has been signed off by a person, and nothing has run on a board or in silicon.
+
+| Task | State |
+|---|---|
+| S1.1 | The two-clock DMA example is closed in simulation. The board (S1.2) and layout (S1.3) records are open |
+| B1.2, B1.3 | A width converter from 64 to 32 bits, and a fence for clock domains that are reset on their own |
+| E1.1, E1.2 | RV32I and RV32IMC cores. The second runs the firmware of the microcontroller with the same output as PicoRV32 |
+| P0.1, P0.2 | An out-of-order RV64I core that retires two instructions a cycle, with the exit test of section 4 |
+| P1.1, P1.2 | The same core with M, A, C, prediction and two caches. It runs that firmware too, with DMA, and refuses 64-bit access to 32-bit registers |
+| R1.1 | E1 with two scratchpads and a proven bound on interrupt latency. Without a bound on external waits none is claimed |
+| U2.1 | A model of a directory for two agents, with every reachable state checked. No RTL |
+| R2.1 | An experiment: that tile with a second core in lockstep and memories that correct one bit. Every flip-flop of a core had a fault; none gave a wrong result unreported. The faults it cannot see are listed. No safety level follows |
+| U1.1 | Translation of addresses (Sv39) with a page walker, checked alone. No core uses it yet |
+| B1.1 | Open: the specification of TileLink has to be cleared for use first |
 
 ### Decisions to record before expanding scope
 
