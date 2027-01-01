@@ -331,15 +331,18 @@ State on 2027-01-01. The hardware is in the private repository. Everything below
 
 | Task | State |
 |---|---|
-| S1.1 | The two-clock DMA example is closed in simulation. The board (S1.2) and layout (S1.3) records are open |
+| S1.1 | The two-clock DMA example is closed in simulation. The board record (S1.2) is open |
+| S1.3 | The logic of the microcontroller has a layout in SkyWater 130 nm with no violation in DRC, LVS or antennas, and timing met at nine corners with extracted wires. The netlist is proven equal to the RTL in steps, flip-flop by flip-flop, and boots the program. ROM and RAM are outside: the public macros have timing for one corner only, and there is no ROM macro. So it is not a finished chip, and it has no scan chain |
 | B1.2, B1.3 | A width converter from 64 to 32 bits, and a fence for clock domains that are reset on their own |
 | E1.1, E1.2 | RV32I and RV32IMC cores. The second runs the firmware of the microcontroller with the same output as PicoRV32 |
 | P0.1, P0.2 | An out-of-order RV64I core that retires two instructions a cycle, with the exit test of section 4 |
 | P1.1, P1.2 | The same core with M, A, C, prediction and two caches. It runs that firmware too, with DMA, and refuses 64-bit access to 32-bit registers |
 | R1.1 | E1 with two scratchpads and a proven bound on interrupt latency. Without a bound on external waits none is claimed |
-| U2.1 | A model of a directory for two agents, with every reachable state checked. No RTL |
+| U2.1 | A model of a directory for two agents, with every reachable state checked. RTL is U2.2 |
+| U2.2 | Two, three and four harts with coherent first-level caches and a hub. Litmus tests, dirty eviction, LR/SC and interrupts between harts pass, and 13 planted bugs are all noticed, stale data among them. The cache is checked for 21 clock cycles and the hub for 20, not without limit. The memory order of the cores is tested, not proven. Linux runs on one hart only |
 | R2.1 | An experiment: that tile with a second core in lockstep and memories that correct one bit. Every flip-flop of a core had a fault; none gave a wrong result unreported. The faults it cannot see are listed. No safety level follows |
-| U1.1 | Translation of addresses (Sv39) with a page walker, checked alone. No core uses it yet |
+| U1.1 | Translation of addresses (Sv39) with a page walker. The core of U1.2 uses it |
+| U1.2 | The core with supervisor mode and Sv39 boots OpenSBI 1.10 and Linux 6.12 on one hart in simulation. Ten tests from user space pass, among them user faults, timers and the serial port. With a wrong interrupt number in the device tree the boot does not get through, as the task asks. No driver of ours is in this Linux |
 | B1.1 | Adapters between AXI4 and TileLink's uncached level (TL-UL) in both directions, written from the public specification. Errors, masks and IDs have a result each, and the planted SLVERR on a denied read is caught. One direction is proven without a limit in time at three sizes, the other for 10 clock cycles. Not tried with a TileLink device of somebody else |
 
 ### Decisions to record before expanding scope
