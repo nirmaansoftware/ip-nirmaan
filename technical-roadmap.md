@@ -340,7 +340,7 @@ State on 2027-01-01. The hardware is in the private repository. Everything below
 | U2.1 | A model of a directory for two agents, with every reachable state checked. No RTL |
 | R2.1 | An experiment: that tile with a second core in lockstep and memories that correct one bit. Every flip-flop of a core had a fault; none gave a wrong result unreported. The faults it cannot see are listed. No safety level follows |
 | U1.1 | Translation of addresses (Sv39) with a page walker, checked alone. No core uses it yet |
-| B1.1 | Open: the specification of TileLink has to be cleared for use first |
+| B1.1 | Adapters between AXI4 and TileLink's uncached level (TL-UL) in both directions, written from the public specification. Errors, masks and IDs have a result each, and the planted SLVERR on a denied read is caught. One direction is proven without a limit in time at three sizes, the other for 10 clock cycles. Not tried with a TileLink device of somebody else |
 
 ### Decisions to record before expanding scope
 
