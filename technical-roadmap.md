@@ -327,7 +327,7 @@ These are work packages for future pull requests. Start with the first unchecked
 - [x] **P0.1, CPU.** Generate and test rename, free list and ROB at two sizes. Integrate the delayed-load demonstration before speculative optimization.
 - [ ] **S1.1, integration and physical design.** Close the two-clock DMA example in simulation, then produce independent board and layout records.
 
-State on 2027-01-01. The hardware is in the private repository. Everything below was checked in simulation and by proofs, most of them for a limited number of cycles. Nothing has been signed off by a person, and nothing has run on a board or in silicon.
+State on 2027-01-02. The hardware is in the private repository. Everything below was checked in simulation and by proofs, most of them for a limited number of cycles. Nothing has been signed off by a person, and nothing has run on a board or in silicon.
 
 | Task | State |
 |---|---|
@@ -339,11 +339,14 @@ State on 2027-01-01. The hardware is in the private repository. Everything below
 | P1.1, P1.2 | The same core with M, A, C, prediction and two caches. It runs that firmware too, with DMA, and refuses 64-bit access to 32-bit registers |
 | R1.1 | E1 with two scratchpads and a proven bound on interrupt latency. Without a bound on external waits none is claimed |
 | U2.1 | A model of a directory for two agents, with every reachable state checked. RTL is U2.2 |
-| U2.2 | Two, three and four harts with coherent first-level caches and a hub. Litmus tests, dirty eviction, LR/SC and interrupts between harts pass, and 13 planted bugs are all noticed, stale data among them. The cache is checked for 21 clock cycles and the hub for 20, not without limit. The memory order of the cores is tested, not proven. Linux runs on one hart only |
+| U2.2 | Two, three and four harts with coherent first-level caches and a hub. Litmus tests, dirty eviction, LR/SC and interrupts between harts pass, and 13 planted bugs are all noticed, stale data among them. The cache is checked for 21 clock cycles and the hub for 20, not without limit. The memory order of the cores is tested, not proven. Linux on these harts is X1.1. A later review found a real bug in this core, a false trap of one cache instruction (`cbo.inval`) in supervisor and user mode, which these tests had missed. It is corrected, and every result was made again |
 | R2.1 | An experiment: that tile with a second core in lockstep and memories that correct one bit. Every flip-flop of a core had a fault; none gave a wrong result unreported. The faults it cannot see are listed. No safety level follows |
 | U1.1 | Translation of addresses (Sv39) with a page walker. The core of U1.2 uses it |
 | U1.2 | The core with supervisor mode and Sv39 boots OpenSBI 1.10 and Linux 6.12 on one hart in simulation. Ten tests from user space pass, among them user faults, timers and the serial port. With a wrong interrupt number in the device tree the boot does not get through, as the task asks. No driver of ours is in this Linux |
 | B1.1 | Adapters between AXI4 and TileLink's uncached level (TL-UL) in both directions, written from the public specification. Errors, masks and IDs have a result each, and the planted SLVERR on a denied read is caught. One direction is proven without a limit in time at three sizes, the other for 10 clock cycles. Not tried with a TileLink device of somebody else |
+| X1.1 | OpenSBI and an unchanged Linux 6.12 boot on two and on four of these harts in simulation, twice each. Sixteen tests from user space pass, among them litmus tests, broken reservations, page rights taken away under another hart, and device interrupts on every hart. The same image on QEMU is the reference. Of 12 planted bugs 11 are reported and one only stands still. Four issue lanes against two, with the same program, compiler flags, caches and queues: 1.13 times fewer cycles, a clock of 56 against 65 MHz and 1.39 times the area before layout, so widening this core is not justified. Different compiler flags are refused. Linux does not run on the wide core |
+| N1.1 | A router with credits, used as a crossbar and as a mesh with the same traffic. Credits are proven to be kept for one router in four sizes, and a node that withholds one is reported at once. Up to 16 nodes the crossbar is smaller and needs fewer cycles. Before layout, so without the wires that count against it. No other block uses the network yet |
+| V1.1 | Research: an integer vector unit with 128-bit registers that stands alone, for a part of the V extension. Masks, tails, faults and restarts agree with Spike in 245,000 random instructions, and a changed masked-off element is refused. It is connected to no core and has no proofs |
 
 ### Decisions to record before expanding scope
 
